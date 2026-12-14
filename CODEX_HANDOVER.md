@@ -1,6 +1,6 @@
 # Marketing Academy — Codex Handover
 
-> Handover snapshot updated 2026-12-14 (Session 97, release branch).
+> Handover snapshot updated 2026-12-14 (Session 98, production release).
 > Canonical, always-current references live elsewhere; this file points at them and
 > captures the loose ends and open work as of today. When in doubt, trust the source
 > files and `docs/PROJECT_LOG.md`, not this snapshot.
@@ -35,19 +35,25 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 
 ## 2. Release status · 2026-12-14
 
-- The release branch is `codex/academy-lesson-and-release-fixes`. See [the project log](docs/PROJECT_LOG.md) for the release checks. Check the pull request for current CI and Vercel status.
-- The npm 10 lockfile dry run, TypeScript, ESLint, 102 tests and the production build passed. The build generated 982 pages. All 655 lesson routes and 1,155 project step links passed local checks. Both sharing-image endpoints returned 1200 × 630 PNGs.
+- [PR #41](https://github.com/Surya8991/Marketing-Academy/pull/41) merged into `main` on 14 December 2026 at 18:05 IST as [`c280e7f`](https://github.com/Surya8991/Marketing-Academy/commit/c280e7f0e34c1c469525279ae69490a65b2753ff). The merge tree matched the reviewed branch head `250843c`. All five PR checks passed.
+- Before merge, production Turso matched migrations 0000–0002 by timestamp and SQL checksum. Applied `0003_geo_audit_limits.sql`. A fresh connection verified all four records and the new table’s columns, primary key and cascading reference to `users.id`. No synthetic production users or paid requests were needed.
+- [Post-merge CI](https://github.com/Surya8991/Marketing-Academy/actions/runs/49287566495) and the identity check passed. [Vercel production](https://vercel.com/surya8991s-projects/marketing-academy/52WhcLqjEa257PAuMQY8nKrt1hF1) completed at 18:08 IST for the same merge commit. GitHub deployment 8535229616 recorded success.
+- All ten checks passed on the [live site](https://marketing-academy-roan.vercel.app). Home, Projects, AMP for Email, Solo Founder and GEO Auditor returned 200 with light mode as the default. The AMP lesson showed a Person author and the 14 December update. The public catalogs returned 807 projects and 1,799 search entries. Both share images returned 1200 × 630 PNGs. A signed-out POST to `/api/geo-audit` returned 401 before any paid request.
+
+**Pre-release checks**
+
+- The npm 10 lockfile dry run, TypeScript, ESLint, 102 tests and the production build passed. The build generated 982 pages. All 655 lesson routes and 1,155 project step links passed local checks.
 - Session 96 browser checks on the local production build covered projects, login, GEO Auditor, AMP for Email, profile and settings without configured authentication. All six started light and made zero Auth.js or sync requests. The server returned no 5xx responses. The two sharing images moved to the default Node.js runtime in Session 97.
 - Earlier browser checks in Sessions 94–95 covered search, Ctrl+K, a tool deep link, the mobile lesson resource tabs and signed-out GEO access. Guest audit requests returned 401. Verified capstone search, completion, 100 XP on the profile, repeat-click deduplication and portfolio persistence on loopback. First visits start light. Browser checks covered both theme controls, saved choices after reload and mobile layouts at 375px. The earlier guest-session error is addressed in Session 96. Live sign-in and paid audit calls remain unverified.
-- Sessions 94–96 and the author byline are included on the release branch. The owner requested a branch and PR. Merge and production rollout need separate authorization. Review the [page audit](docs/PAGE_AUDIT_2026-12-14.md) and apply migration 0003 to the intended database before rollout.
+- See [the page audit](docs/PAGE_AUDIT_2026-12-14.md) and [the project log](docs/PROJECT_LOG.md) for the earlier work and local checks. This release includes Sessions 94–97 and the lesson author byline.
 
 ## 3. Git and maintenance
 
-- The release branch includes the shared hooks under `.githooks`. The local hooks path is configured. Fresh clones need `git config core.hooksPath .githooks`. Keep the executable bit on `pre-push`.
+- The merged release includes the shared hooks under `.githooks`. The local hooks path is configured. Fresh clones need `git config core.hooksPath .githooks`. Keep the executable bit on `pre-push`.
 - PROJECT_OVERVIEW.md and PRE_PUSH_CHECKLIST.md have been corrected. Derive test counts from the suite.
 - Check branch ancestry and patch equivalence before any cleanup. The local and remote-tracking development branches differ. No branches were deleted.
 
-## 4. Decisions, changes and outstanding work
+## 4. Decisions, released changes and outstanding work
 
 Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verified still
 open against code this session where noted.
@@ -58,7 +64,7 @@ open against code this session where noted.
 - **Monetization / audience capture** — none exists (newsletter was removed). Open owner
   question (#20 / Perspective 6).
 
-**Session 96 on the release branch**
+**Session 96 in production**
 
 - Fixed the projects introduction and guest session handling. `authConfigured()` allows sessions for either configured provider. `emailAuthConfigured()` controls the magic-link UI. Guest deployments skip Auth.js entirely in the page shell, and `/login` skips the server session lookup when providers are unavailable.
 - Completed the [146-lesson review](docs/LESSON_AUDIT.md) across 15 categories. All 268 inline links rendered on the built pages. We revised 130 quiz sets and checked the structure of all 730 questions.
@@ -66,7 +72,7 @@ open against code this session where noted.
 - Across 642 canonical lessons, 450 have a rendered external Markdown link in the body and 192 others have a linked case-study source. The November audit used a different measure. This check establishes link presence only. Verify the underlying evidence when revising a claim.
 - All 1,155 project step links resolved to headings on the built pages. Author details, dates, a summary paragraph and one H1 were verified on all 655 lesson routes.
 
-**Session 95 on the release branch**
+**Session 95 in production**
 
 - Light is the default. The root layout honors saved theme choices before first paint. Settings and navigation follow the same document attribute.
 - **#16** Solo Founder shows four projects. Completing the final capstone awards 100 XP. Other projects award 40 XP. The track quiz and certificate rules are unchanged.
@@ -74,14 +80,14 @@ open against code this session where noted.
 - **#14 and #6c** Interview prep now links to the question bank from a practice plan. Both interview hubs and both cheat-sheet pages retain distinct canonicals. Interior pages have specific share cards.
 - [Lesson audit](docs/LESSON_AUDIT.md) covers 642 lessons, including 39 additional content revisions in Session 95.
 
-**Session 94 on the release branch**
+**Session 94 in production**
 
 - **#10** Both search interfaces share an on-demand index of lessons, tracks, projects, glossary terms and tools.
 - **#13 and #29** Added four loading states and consolidated lesson recommendations without removing sequential navigation.
 - **#21** GEO Auditor requires an active account. The database limits each account to 10 attempts per minute across instances.
 - Lesson resources now use the canonical lesson and the MDX list. Channel searches are labeled separately from direct videos. Five lessons and matching quizzes were revised.
 
-**#9 Author and publication details on the release branch**
+**#9 Author and publication details in production**
 
 - `src/lib/author.ts` supplies the name, initials, role, profile link and public profiles for the lesson byline and About page. Byline links point to `/about`. All 655 rendered lesson routes include a named Person author with profile links, publication date and modification date in structured data.
 - Session 97 regenerated `src/lib/lesson-dates.ts` from Git history. Rerun `node scripts/lesson-dates.mjs` after future lesson commits. The script treats commits touching more than 100 lessons as formatting sweeps.
@@ -99,9 +105,9 @@ bar.
 
 ---
 
-## 5. Deployment checks still outstanding
+## 5. Remaining integration checks
 
-Live integrations were outside the local verification pass. Confirm the target environment and existing settings before making changes.
+Confirm the target environment and existing settings before any further changes. The production database migration is complete.
 
 - **Email** — verify Gmail SMTP credentials in `EMAIL_SERVER`, the sender in `EMAIL_FROM` and the deployment’s `AUTH_SECRET` before testing magic links or transactional mail.
 - **Superadmin dashboard** — needs `SUPERADMIN_EMAILS` on the deployment to reach
@@ -110,7 +116,7 @@ Live integrations were outside the local verification pass. Confirm the target e
   (GitHub Actions cron, **not** `vercel.json` — Hobby caps crons at 2; do not add a
   `crons` key, Rule 81). Needs `CRON_SECRET` set identically as a **Vercel env var AND a
   GitHub Actions repo secret**.
-- **GEO Auditor and Turso** — apply `0003_geo_audit_limits.sql` before rollout. The migration script uses the shell's DATABASE_URL, defaulting to a local SQLite file. Verify the target and TURSO_AUTH_TOKEN first. Configure the server-only GROQ_API_KEY and email sign-in. Local SQLite passed the migration twice and a rolled-back quota test. The eleventh request was rejected and the expired window reset. Production Turso was untouched.
+- **GEO Auditor** — production already has migration 0003. A signed-in paid audit still needs end-to-end verification. The quota was exercised on local SQLite with a rolled-back test. It allowed ten attempts, denied the eleventh and reset after expiry. Keep `GROQ_API_KEY` server-only.
 - **Custom domain** — The owner selected `academy.suryalokesh.me` on an existing domain. Follow [domain setup](docs/DOMAIN_SETUP.md) for Vercel, Hostinger DNS, `NEXT_PUBLIC_SITE_URL` and Search Console. Live configuration has not been verified.
 
 ---
@@ -210,6 +216,16 @@ Options that respect the "no form-gating / no paywall" promise:
 - **Shareable public profile / shareable certificates** ("I completed the SEO track").
   Turns learners into distribution. ⚠️ Adds real privacy scope (what's public vs. private)
   — design the data boundary before building; flag to owner first.
+  - **Decisive design finding (local swarm-sim rehearsal, 2026-12-14; artifacts under the
+    gitignored `swarm-sim/`, not committed).** A persona simulation of the 7 learner types
+    reacting to blog + public profiles found the whole outcome hinges on **one lever: the
+    profile default.** Ship profiles **opt-in / private by default, one-tap (not auto-prompt)
+    sharing, showing real completed projects + passed quizzes** (not a bare badge) →
+    strong adoption, and the privacy-wary segment converts to advocates. Ship them
+    **public-by-default** → a privacy backlash that drags the launch down and (if not
+    reversed fast) becomes the worst outcome. The blog lands well in essentially every path;
+    only the *profiles* half is sensitive to this choice. Forecast across 3 runs + 2 cited
+    cases: strong adoption ~54% / blog-wins-profiles-quiet ~36% / modest 5% / backlash 5%.
 - **Monetization stance decision** — donations / "buy me a coffee", or stay purely free.
   Do NOT build a paywall; it contradicts the brand. Owner call (`IMPROVEMENT_PLAN.md #20`).
 
