@@ -11,14 +11,14 @@ export const lessonMeta = {
 
 Paid advertising is the practice of paying a platform like Google, Meta, TikTok, or LinkedIn to show your message to a specific group of people. Unlike a billboard you rent for a fixed monthly fee, digital ads work through an auction happening in milliseconds every time a page loads or a search is run. You set a budget, define who you want to reach, write your ad, and the platform decides whether to show it and what you pay.
 
-The global search ad market hit **$351.55 billion in 2025** (Digital Silk). In the US alone, businesses spent over **$140 billion** on search ads that same year. Paid advertising is not a niche tactic, it is the single largest category of marketing spend on earth.
+[Google’s Ad Rank guide](https://support.google.com/google-ads/answer/1722122) explains how an ad can qualify for a search result and where it might appear. The bid is one input among several.
 
 ## Quick Summary
 
-- Paid ads work through real-time auctions: the winner is not always the highest bidder, but the most relevant one
+- Auction outcomes depend on bids, ad quality and search context.
 - The core metrics are impressions, clicks, conversions, CTR (click-through rate), and CPC (cost per click)
-- Average Google Ads conversion rate across all industries is **7.52%** in 2025, but varies wildly by sector
-- Dedicated landing pages convert **65% better** than sending traffic to a homepage
+- Compare similar campaigns with the same conversion goal.
+- Match the landing page to the promise in the ad.
 - Paid ads give fast, measurable results, but traffic stops the moment you stop paying
 
 <Callout type="info">
@@ -46,21 +46,21 @@ These six numbers are the vocabulary of almost every paid advertising conversati
 
 ## How the Auction Works
 
-Every time someone searches on Google or scrolls through Instagram, the platform runs a private auction in under 200 milliseconds. You never see it happen. Here is what actually occurs:
+Consider a Google Search auction for a nearby fitness class.
 
 1. A user triggers an event (a search query, a page load, an app open)
 2. The platform checks which advertisers are eligible to show an ad to that person
-3. Each eligible advertiser has a **bid** (max they will pay) and a **Quality Score** (how relevant their ad is)
-4. The platform ranks advertisers by: `Bid x Quality Score`
-5. The highest-ranked ad wins the slot
-6. The winner pays just enough to beat the next person, not their full bid
+3. Google considers bids, competition and the context of the search.
+4. It assesses the usefulness of ads and landing pages at auction time.
+5. Ad Rank thresholds help determine eligibility and position.
+6. The eligible ads compete for the available placements.
 
-**The key insight:** a $2 bid with high relevance beats a $5 bid with low relevance. This is why understanding your audience matters as much as your budget.
+[Google describes Quality Score as a diagnostic](https://support.google.com/google-ads/answer/6167118). Multiplying a displayed score by a bid cannot tell you which ad wins.
 
 <Mermaid chart={`
 flowchart TD
-  A[User triggers event] --> B[Platform runs auction\nin under 200ms]
-  B --> C[Rank: Bid x Quality Score]
+  A[Search] --> B[Check eligibility]
+  B --> C[Evaluate Ad Rank]
   C --> D[Winning ad shown]
   D --> E{User clicks?}
   E -- Yes --> F[Landing page visit]
@@ -88,7 +88,7 @@ Google Search Ads, Microsoft (Bing) Ads, and Amazon Ads show up when someone is 
 
 - Best for: products or services people already know they want
 - Signal: keywords typed into a search bar
-- Average Google Search CTR in 2025: **6.66%** (WordStream)
+- Example outcome to track is a completed booking.
 
 ### 2. Audience-Based Ads (Social/Display)
 
@@ -96,7 +96,7 @@ Meta (Facebook/Instagram) Ads, TikTok Ads, LinkedIn Ads, and display banner ads 
 
 - Best for: building awareness, reaching audiences who do not know they need you yet
 - Signal: demographics, interests, behaviors, lookalike audiences
-- Average Facebook conversion rate: **8.78%** for e-commerce (WordStream, 2024-25)
+- Example outcome to track is a request for a product sample.
 
 <Callout type="info">
 Most brands use both. Search captures existing demand cheaply. Social creates new demand by reaching people who did not know they had the problem you solve. A complete paid ads strategy uses both in sequence, social builds awareness, search captures the intent it creates.
@@ -108,7 +108,7 @@ Most brands use both. Search captures existing demand cheaply. Social creates ne
 
 ### Glossier, Social Ads for Brand Building
 
-Glossier, the direct-to-consumer beauty brand, built its early growth engine on Instagram ads targeting women aged 18-34 interested in skincare. By 2019 they reported that 80% of their revenue came from peer recommendations and paid social, with Instagram ads consistently delivering a **3-5x ROAS** on new customer acquisition campaigns. They used user-generated content (real customer photos) as ad creative, which cut their creative production cost and dramatically increased CTR compared to polished studio images.
+For a beauty brand like Glossier, compare a customer demonstration with a studio photograph. With the same offer and audience, measure first purchases and customer acquisition cost.
 
 ### Booking.com, Search Ads at Scale
 
@@ -119,9 +119,9 @@ Booking.com spent an estimated **$5.9 billion on performance marketing in 2023**
 
 - Budget: $500/month
 - Target keyword: "yoga classes near me" + "yoga studio [city name]"
-- Average CPC in fitness/recreation: ~$2.05 (WordStream 2025)
+- Assume a cost per click of $2.05 for this exercise.
 - Budget buys approximately 244 clicks
-- If the landing page converts at 7% (industry average): ~17 new leads per month
+- At an assumed 7% conversion rate, expect roughly 17 leads.
 - If 30% become paying members at $80/month: ~5 new members = $400 recurring revenue from $500 ad spend
 
 That is a 0.8x first-month ROAS, which looks bad until you factor in lifetime value. A yoga member who stays 12 months is worth $960. The real ROAS on that $500 is closer to 9.6x over a year. **This is why lifetime value (LTV) matters more than first-purchase ROAS.**
@@ -159,16 +159,10 @@ flowchart TD
 | **CTR is low** | Your targeting is correct, ad copy needs work | Wrong audience, they are not interested |
 | **CTR is high, conversions are low** | Ad is promising something the page does not deliver | Fix the landing page or the offer |
 | **CPC is rising** | More competitors entering your auction | Consider long-tail keywords or narrower audiences |
-| **Conversion rate is below 2%** | Landing page problem, or wrong traffic | Check page load speed, headline match, single CTA |
-| **ROAS below 1x** | Losing money on ads | Pause, diagnose, is it the ad, the page, or the offer? |
+| **Conversion rate falls** | Check tracking, audience and page experience | Test the path on a phone |
+| **ROAS below 1x** | Reported revenue falls short of ad spend in this window | Check delayed sales, returns and margin |
 
-Average benchmarks from WordStream's 2025 data:
-- Average Google Ads CTR: **6.66%**
-- Average Google Ads conversion rate: **7.52%**
-- Average Google Ads CPC: **$5.26**
-- Average cost per lead: **$70.11**
-
-Your numbers will vary significantly by industry. Legal services average **$131.63 per lead**. Arts and entertainment average **$1.60 per click**. Always compare your performance to your own industry benchmark, not the overall average.
+Compare similar periods for the same conversion goal. A form submission and a paid membership have different value, even if both campaigns report a conversion.
 
 ---
 
@@ -177,7 +171,7 @@ Your numbers will vary significantly by industry. Legal services average **$131.
 <Callout type="warning">
 **Mistake 1: Sending ad traffic to your homepage.**
 
-A homepage tries to do ten things at once. Someone who clicked "project management software for remote teams" wants a page about exactly that, not a homepage with eight nav links and a generic tagline. Always send paid traffic to a dedicated landing page that matches the ad's exact promise. Research shows dedicated landing pages convert **65% better** than general website pages (Digital Silk, 2025).
+If your ad promises project management for remote teams, show that use case immediately after the click. Compare a dedicated landing page with the homepage using the same offer.
 </Callout>
 
 <Callout type="warning">
@@ -196,13 +190,9 @@ Platforms like Google run a "learning phase" when you launch or significantly ch
 
 ## The Budget Question
 
-How much should you spend? The honest answer: enough to get statistically meaningful data.
+Start with a planning example. At $3 per click, $300 buys about 100 clicks. At a 2% conversion rate you would expect only two conversions, so that test may tell you little about the difference between two ads.
 
-For Google Search Ads: you need roughly **100-200 clicks** to know if a keyword or ad group is working. If your CPC is $3, that means $300-$600 to test one theme properly.
-
-For Meta Ads: you need enough impressions for the algorithm's learning phase. Meta recommends at least **50 conversion events per week** per ad set. If your conversion rate is 3%, you need roughly 1,700 clicks per week to hit that, which at a $1 CPC means $1,700/week.
-
-Most businesses starting out should budget **$500-$1,500/month** for their first 60-90 days. This gives enough data to learn what works before scaling.
+Choose a budget using the outcome you can afford, expected cost per click and purchase delay. Decide when to pause before committing money.
 
 <Callout type="tip">
 **Before you spend on ads, check your landing page speed.** A page that takes more than 3 seconds to load loses roughly half its visitors before the ad even gets a chance to convert. Use Google PageSpeed Insights (free) to check. A slow landing page is the most expensive paid ads mistake no one talks about, you pay for the click, then lose the visitor before they read a word.
@@ -222,15 +212,15 @@ Paid advertising means paying a platform like Google, Meta, TikTok or LinkedIn t
 
 ### How does the Google Ads auction work?
 
-The platform ranks eligible advertisers by bid times Quality Score, and the highest-ranked ad wins the slot. The winner pays just enough to beat the next person, so a $2 bid with high relevance can beat a $5 bid with low relevance.
+Google considers the bid, ad quality, competition, thresholds and search context. The Quality Score in a report helps diagnose issues and cannot predict the winner by itself.
 
 ### How much should I spend on ads when starting out?
 
-Most businesses starting out should budget $500 to $1,500 a month for their first 60 to 90 days. For Google Search Ads you need roughly 100 to 200 clicks to know whether a keyword or ad group is working.
+Estimate how many clicks you can afford and how many purchases those clicks might generate. Account for conversion delays before interpreting the test.
 
 ### What is a good conversion rate for Google Ads?
 
-The average Google Ads conversion rate across all industries is 7.52% in 2025, per WordStream, but it varies widely by sector. Compare your results to your own industry benchmark, not the overall average.
+Compare with past campaigns that used the same goal, audience and reporting window.
 
 <ResourceList resources={[
   {
@@ -312,4 +302,4 @@ The average Google Ads conversion rate across all industries is 7.52% in 2025, p
 
 - [Google Search Ads](/learn/paid-ads/google-search-ads), How to apply these auction fundamentals specifically to Google's search network, including keyword match types and ad extensions.
 - [Meta Ads](/learn/paid-ads/meta-ads), How paid ad economics translate to Facebook and Instagram, where targeting is audience-based rather than intent-based.
-- [Quality Score](/learn/paid-ads/quality-score), The relevance metric Google uses alongside your bid to determine where your ad ranks, understanding it is how you beat bigger budgets.
+- [Quality Score](/learn/paid-ads/quality-score) explains how to diagnose relevance and landing page issues.

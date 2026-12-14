@@ -12,7 +12,7 @@ This lesson explains compliance obligations for marketers. It is not legal advic
 
 The Children's Online Privacy Protection Act (COPPA) passed in 1998, before smartphones, social apps, or in-app ads existed. It still governs almost every digital product a kid might touch today.
 
-COPPA applies to any "operator" of a website, app, or online service that is **directed to children under 13**, or that has **actual knowledge** it is collecting personal information from a child under 13. That second clause is the trap: you don't have to build a kids' product to be covered, you just have to find out a user is a kid and keep collecting their data anyway.
+Under the [FTC’s COPPA guidance](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions), covered operators include child-directed online services that collect personal information and general-audience services with actual knowledge of collection from a child under 13.
 
 "Personal information" under COPPA is broad. It covers name, email, geolocation, photos, voice recordings, and, since a 2025 rule update, biometric identifiers and persistent device identifiers used for ad targeting.
 
@@ -22,29 +22,29 @@ If your product could plausibly reach kids, this law is already relevant to you.
 
 The FTC looks at several factors to decide if a service is "directed to children": subject matter, animated characters, kid-oriented language, music, and whether the audience composition skews young. A general-audience app with a known population of under-13 users can still get pulled into COPPA's scope.
 
-Once you're covered, three obligations kick in before you collect a single data point:
+Start with three duties. Check the limited exceptions before collecting personal information without parental consent.
 
 - **Notice.** A clear, direct privacy notice to parents describing exactly what data you collect and why.
-- **Verifiable parental consent (VPC).** You must confirm a real parent, not the child, approved the collection before it happens.
+- **Verifiable parental consent (VPC).** Use a suitable method to verify parental authorization where required.
 - **Data minimization.** Collect only what you need for the activity, and don't retain it longer than necessary.
 
-VPC used to mean credit card verification or a signed consent form, both clunky for a mobile app's onboarding flow. The FTC's amended rule, effective June 23, 2025 with full compliance required by April 22, 2026, adds knowledge-based authentication and text message verification as acceptable methods, but only when used strictly to confirm parental identity, not to profile the child.
+The [amended rule](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule) took effect June 23, 2025, with most new requirements due by April 22, 2026. Don’t assume a text message by itself verifies a parent.
 
 <Callout type="info">
-The 2025 amendments also require **separate** verifiable parental consent before disclosing a child's data to third parties, including ad networks. Bundling that consent into your general sign-up flow no longer satisfies the rule.
+The [FTC’s 2025 amendments](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data) generally require separate parental permission for third-party disclosures, including targeted advertising, unless disclosure is integral to the service.
 </Callout>
 
 Consent isn't a one-time checkbox you can bury in onboarding, it's an ongoing obligation tied to every new use of the data.
 
 ## Ad targeting is where most brands get burned
 
-You cannot serve behaviorally targeted ads to a user you know is under 13 without separate parental consent for that specific purpose. Contextual ads, ads based on the content being viewed rather than the user's profile, are generally fine.
+Check what the ad partner actually collects. A contextual ad can still raise COPPA issues if its software builds a profile or reuses identifiers for another purpose.
 
-This distinction is exactly what took down Epic Games. In December 2022, the FTC and Epic settled two cases totaling $520 million: a record $275 million civil penalty for COPPA violations in Fortnite, plus $245 million in refunds for dark-pattern purchase tactics. Epic had collected data from millions of child players without parental notice and enabled on-by-default voice and text chat for kids, a Section 5 violation stacked on top of the COPPA one.
+The FTC’s Epic Games actions involved separate issues. A $275 million penalty concerned COPPA, while a [separate $245 million refund order](https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making) addressed unwanted purchases.
 
 Amazon is the cautionary tale for retention, not collection. In 2023, Amazon agreed to a $25 million penalty after the FTC and DOJ found it kept children's Alexa voice recordings and geolocation data indefinitely, even after parents explicitly asked for deletion, and used that data to improve its algorithms anyway.
 
-TikTok shows what happens when you ignore a prior order. In August 2024, the DOJ sued TikTok and ByteDance, alleging the platform kept letting under-13 users create accounts, failed to honor parental deletion requests, and built profiles on kids using its own "Kids Mode," despite being bound by a 2019 consent order from its Musical.ly predecessor. The government is seeking civil penalties of up to $51,744 per violation, per day.
+The [August 2024 complaint against TikTok and ByteDance](https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-investigation-leads-lawsuit-against-tiktok-bytedance-flagrantly-violating-childrens-privacy-law) alleged violations of COPPA and a 2019 order. A complaint states allegations, so distinguish it from a judgment.
 
 <Callout type="warning">
 None of these were small, careless startups. They were sophisticated companies with legal teams that either miscalculated the rules or bet the FTC wouldn't enforce them. Both bets were wrong.

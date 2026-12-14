@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import { CATEGORIES, uniqueLessonCount } from "@/lib/curriculum";
 import { classificationCode } from "@/lib/classificationCodes";
 import { TOPIC_GROUPS } from "@/lib/topic-groups";
@@ -9,8 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "All Marketing Lessons",
   alternates: { canonical: "/learn" },
-  description:
-    `Browse all ${uniqueLessonCount()}+ marketing lessons across ${CATEGORIES.length} topics: SEO, paid ads, growth, email, analytics, AI marketing, copywriting, CRO, and more. Free, structured Beginner to Advanced.`,
+  ...pageShare(`Browse all ${uniqueLessonCount()}+ marketing lessons across ${CATEGORIES.length} topics: SEO, paid ads, growth, email, analytics, AI marketing, copywriting, CRO, and more. Free, structured Beginner to Advanced.`, "All Marketing Lessons"),
 };
 
 const PREVIEW_COUNT = 3;

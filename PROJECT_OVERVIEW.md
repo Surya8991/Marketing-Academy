@@ -7,16 +7,16 @@
 
 ## 1. Executive Summary & Mission
 
-**Marketing Academy** is a free, vendor-neutral, open-access educational platform built to teach 24 core disciplines of digital marketing, growth, and modern AI automation. 
+**Marketing Academy** offers free lessons across 21 disciplines of digital marketing, growth and AI automation.
 
 ### Why This Project Exists
 Most digital marketing advice online is written with a hidden commercial agenda: to sell software subscriptions, push $2,000 "guru" mastermind courses, or generate affiliate referral clicks. 
 
 Marketing Academy was built to invert this model:
 * **Zero Paywalls & Zero Form Gating:** Every lesson, quiz, and project is immediately accessible without requiring an account, email address, or credit card.
-* **Empirical Research Only (AGENTS.md Rule 11):** Every strategy cites real numbers from verified sources (HubSpot, McKinsey, Statista, Basecamp, Stripe, Airbnb) rather than unverified opinion.
+* **Research standards (AGENTS.md Rule 11)** require lesson authors to cite primary sources and distinguish practice examples from measured results.
 * **Micro-Paced for Real Life:** Lessons take 3 to 5 minutes to read and apply, designed to fit into a morning coffee routine.
-* **Multilingual Commitment for Indian Learners (Rule 15):** Every lesson concludes with curated video resources in **Hindi**, **Tamil**, and **Telugu**, ensuring accessibility across linguistic backgrounds.
+* **Multilingual Commitment for Indian Learners (Rule 15):** Lessons offer direct video picks or clearly labeled channel searches in **Hindi**, **Tamil**, and **Telugu**.
 
 ---
 
@@ -24,16 +24,16 @@ Marketing Academy was built to invert this model:
 
 | Metric | Count | Details |
 | :--- | :--- | :--- |
-| **Unique Playbooks** | **642** | Peer-reviewed lessons spanning foundational to advanced levels |
-| **Disciplines** | **24** | From SEO and Copywriting to Programmatic Growth and AI Agents |
-| **Learning Tracks** | **24** | Structured career learning sequences with milestone completion |
+| **Unique Playbooks** | **642** | Lessons spanning foundational to advanced levels |
+| **Disciplines** | **21** | From SEO and Copywriting to Programmatic Growth and AI Agents |
+| **Learning Tracks** | **26** | Structured career learning sequences with milestone completion |
 | **Multilingual Resources** | **3 Languages** | Hindi (`hi`), Tamil (`ta`), and Telugu (`te`) in every single lesson |
 | **Interactive Widgets** | **4+ Core Simulators** | Real-time ROAS sliders, Copywriting diagnostic scorer, Dilemma tests |
 | **Gamification Habit** | **Streak Freezes** | Automatic loss-aversion streak shield engine protecting learner habits |
 
 ---
 
-## 3. The 4 Curriculum Suites (24 Disciplines)
+## 3. The 4 Curriculum Suites (21 Disciplines)
 
 ```mermaid
 flowchart TD
@@ -99,7 +99,7 @@ The platform's frontend is built around an **Interactive Marketing Lab** paradig
 * **Styling:** Tailwind CSS with CSS Variables for theme adaptability (Dark/Light).
 * **Content:** `@next/mdx` with custom globally-registered components (`Callout`, `Mermaid`, `Quiz`, `ResourceList`, `RoasCalculator`, `HeadlineTester`).
 * **State Management:** Custom React hooks (`useEngagement`, `useLessonProgress`) backed by localStorage event buses (`ma_engagement`, `ma_quiz_pass`).
-* **Test Suite:** Native Node.js test runner (`node --import tsx --test tests/*.test.ts`) with 75/75 passing tests verifying referential integrity, progress event firing, and API security gates.
+* **Test Suite:** Native Node.js test runner (`node --import tsx --test tests/*.test.ts`) covering referential integrity, progress event firing, and API security gates.
 
 ---
 

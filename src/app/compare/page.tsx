@@ -1,13 +1,14 @@
+import { pageShare } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TOOLS } from "@/lib/tools-directory";
 import CompareSelector from "./CompareSelector";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Tool Comparisons",
   alternates: { canonical: "/compare" },
-  description:
-    "Compare top marketing tools side-by-side. Get structured, data-driven comparisons for SEO, paid advertising, email marketing, analytics, social media, and testing tools.",
+  ...pageShare("Compare top marketing tools side-by-side. Get structured, data-driven comparisons for SEO, paid advertising, email marketing, analytics, social media, and testing tools.", "Compare Marketing Tools"),
 };
 
 const hoverCSS = `
@@ -84,7 +85,7 @@ export default function ComparePage() {
         <p className="text-xs font-data text-[var(--accent)] mb-1">Custom comparison</p>
         <h2 className="text-xl font-medium mb-1">Compare any two tools</h2>
         <p className="text-sm text-[var(--muted-foreground)] mb-6">Pick any two tools from our directory and get a side-by-side breakdown instantly.</p>
-        <CompareSelector />
+        <CompareSelector tools={Array.from(new Map(TOOLS.map(({ name, category }) => [category + "/" + name, { name, category }])).values())} />
       </div>
 
       {/* Curated / Popular Grid */}

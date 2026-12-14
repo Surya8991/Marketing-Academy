@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
+import { CATEGORIES, uniqueLessonCount } from "@/lib/curriculum";
 
-export const runtime = "edge";
 export const alt = "Marketing Academy: Free marketing education";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function RootOGImage() {
+  const lessons = uniqueLessonCount();
   return new ImageResponse(
     (
       <div
@@ -41,7 +42,9 @@ export default function RootOGImage() {
             marginBottom: "32px",
           }}
         >
-          <span style={{ fontSize: "52px" }}>📈</span>
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <path d="M4 40L19 25L29 32L48 10M33 10H48V25" stroke="#818cf8" strokeWidth="5" fill="none" />
+          </svg>
           <span
             style={{
               fontSize: "28px",
@@ -79,7 +82,7 @@ export default function RootOGImage() {
             marginBottom: "48px",
           }}
         >
-          SEO, paid ads, growth, social, email, analytics, AI, 642 lessons, 100% free.
+          Free lessons in SEO, paid advertising, growth, social media, email, analytics and AI.
         </div>
 
         <div
@@ -89,8 +92,8 @@ export default function RootOGImage() {
           }}
         >
           {[
-            { n: "642+", label: "Lessons" },
-            { n: "21", label: "Disciplines" },
+            { n: String(lessons), label: "Lessons" },
+            { n: String(CATEGORIES.length), label: "Disciplines" },
             { n: "0", label: "Paywalls" },
           ].map((s) => (
             <div

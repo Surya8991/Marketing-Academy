@@ -18,27 +18,27 @@ CAN-SPAM sets the baseline for any commercial email sent to US recipients, and i
 - **B2B commercial email is covered too**, "just business" isn't an exemption.
 
 <Callout type="warning">
-Penalties reach roughly $53,088 per violating email, and "per email" is doing a lot of work in that sentence. Send one non-compliant campaign to 50,000 people and the theoretical exposure is enormous, which is exactly why the two enforcement cases below settled instead of going to trial.
+The [FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) lists a $53,088 maximum per violating message under the 2025 adjustment. Keep dated records of when each request arrived and when suppression took effect.
 </Callout>
 
 ## The one-click standard nobody wrote into CAN-SPAM
 
 Here's the part that trips people up: CAN-SPAM itself never mandated a literal "one click" unsubscribe, it required something reasonably easy. Mailbox providers filled that gap themselves.
 
-In February 2024, Google and Yahoo rolled out bulk-sender requirements that made one-click unsubscribe functionally mandatory for anyone sending real volume. Any sender pushing more than 5,000 emails a day to Gmail addresses must support one-click unsubscribe via the List-Unsubscribe header, with the link visible in both the header and the message body.
+Under [Gmail’s bulk sender rules](https://support.google.com/a/answer/14229414?hl=en), sending close to 5,000 messages or more to personal Gmail accounts in 24 hours from the same primary domain can qualify you as a bulk sender. Marketing and subscribed messages then need one-click unsubscribe and a visible body link.
 
-Outlook and other major providers have followed the same pattern since. Miss this and your consequence isn't a lawsuit, it's your email landing in spam or getting throttled entirely, which is a faster and more common penalty than any FTC action.
+Check both headers in a delivered message. [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html) specifies an HTTPS address in `List-Unsubscribe` and `List-Unsubscribe=One-Click` in `List-Unsubscribe-Post`.
 
 <Callout type="info">
-As of October 10, 2024, unsubscribe links generated under these newer bulk-sender frameworks expire six months after creation. A stale, hard-coded unsubscribe link in an old template can quietly stop working, itself a compliance gap if you're still sending against that template.
+The one-click standard sets no universal six-month expiry. Test a previously delivered email after changing providers, since old links may still point at your former service.
 </Callout>
 
 ## GDPR and CASL: stricter siblings
 
 If your list includes EU or Canadian recipients, CAN-SPAM's floor isn't enough.
 
-- **GDPR** treats withdrawal of consent as a right that must be "as easy as" giving it. If someone opted in with one click, opting out behind a login wall or multi-step form is itself a violation, independent of any email-specific rule.
-- **CASL** (Canada's Anti-Spam Law) requires the unsubscribe mechanism to work at **no cost** and be processed within **10 business days**, mirroring CAN-SPAM's timeline but applying it to a broader definition of "commercial electronic message" that includes some SMS and social messaging.
+- **GDPR.** Article 7 requires withdrawal to be as easy as giving consent. If signup took one click, check whether an unnecessary login makes withdrawal harder.
+- **Canada** requires an unsubscribe route at no cost, valid for at least 60 days after sending. [CASL guidance](https://crtc.gc.ca/eng/com500/faq500.htm) gives senders up to 10 business days to act.
 - Both regimes expect the opt-out option to be **clearly and prominently displayed**, not buried in six-point grey font at the very bottom.
 
 <Callout type="tip">
@@ -55,7 +55,7 @@ These aren't exotic edge cases, they show up in real enforcement actions.
 - **Misleading subject lines that discourage opting out**, telling users an email "contains important account information" when it's actually promotional.
 
 <Callout type="example">
-In August 2024, the FTC and DOJ fined Verkada $2.95 million, the largest CAN-SPAM penalty on record, for sending over 30 million marketing emails over three years without functioning opt-out mechanisms and without honoring unsubscribe requests. A year earlier, Experian Consumer Services paid $650,000 for emails that lacked a working unsubscribe link and used misleading "account information" framing to discourage opt-outs, exactly the pattern above.
+In 2024, [Verkada agreed to pay $2.95 million](https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-takes-action-against-security-camera-firm-verkada-over-charges-it-failed-secure-videos-other) to settle allegations that included continuing to send marketing email after opt-outs. Test whether every sending system respects the same suppression list.
 </Callout>
 
 ## A quick self-audit
@@ -64,7 +64,7 @@ Run this against your current email program this week, not after the next campai
 
 - Click your own unsubscribe link from a real inbox, does it work in one click, no login?
 - Time how long it takes for a test opt-out to actually stop emails, is it under 10 business days?
-- Check whether your ESP supports the List-Unsubscribe header for Gmail and Yahoo compliance.
+- Verify both one-click headers in a delivered message and test the separate body link.
 - Confirm your preference center has a true "stop everything" option, not just frequency tiers.
 
 Unsubscribe compliance is one of the cheapest fixes in marketing law, mostly configuration, not litigation. Get it right once and it stays right.

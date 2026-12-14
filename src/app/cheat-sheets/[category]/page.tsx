@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CATEGORIES, getCategory } from "@/lib/curriculum";
 import { CategoryIcon } from "@/lib/ui-icons";
 import PrintButton from "./PrintButton";
-import { fitTitle, SITE_URL } from "@/lib/site";
+import { pageShare, fitTitle, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ category: string }> };
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {};
   return {
     title: fitTitle(`${cat.title} Cheat Sheet`),
-    description: `Printable quick reference for all ${cat.lessons.length} ${cat.title} lessons. Key concepts, frameworks, and tactics on one page.`,
+    ...pageShare(`Printable quick reference for all ${cat.lessons.length} ${cat.title} lessons. Key concepts, frameworks, and tactics on one page.`, cat.title, "Cheat sheet"),
     alternates: { canonical: `/cheat-sheets/${category}` },
   };
 }

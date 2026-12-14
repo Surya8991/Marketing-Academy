@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
-
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const title = (searchParams.get("title") ?? "").slice(0, 200) || "Marketing Academy";
@@ -75,7 +73,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <div style={{ fontSize: 26, color: "#b8b8c4", fontWeight: 600 }}>
-            📈 Marketing Academy
+            Marketing Academy
           </div>
           {level && (
             <div

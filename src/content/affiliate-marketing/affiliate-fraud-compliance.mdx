@@ -6,28 +6,28 @@ export const lessonMeta = {
 
 # Affiliate Fraud and Compliance: Cookie Stuffing and Coupon Abuse
 
-Every affiliate program leaks money to fraud eventually. The question is whether you catch it in month one or discover it after paying commissions on traffic that was never real.
+A partner with a high conversion rate could be sending well-qualified customers or simply appearing late in the checkout. Investigate how credit was assigned before deciding whether a partner broke the rules.
 
 ## Quick Summary
 
 - Cookie stuffing drops a tracking cookie on a visitor's browser without any real click or referral, stealing credit for sales the "affiliate" never influenced.
 - Coupon and loyalty extensions can hijack commissions at checkout by swapping the last-click cookie, even when they add no real discount.
 - Typosquatting and forced clicks on mobile (click injection) are the other two fraud patterns every program manager should watch for.
-- The FTC Endorsement Guides require affiliates to clearly disclose paid or commission relationships, and enforcement has real teeth.
+- For US endorsements, make unexpected commercial connections clear to the audience.
 - Detection is pattern-based: spending spikes without matching ROI, suspicious referrer headers, and conversion rates that beat your best channel by a mile.
 
 ## The Four Fraud Patterns
 
 **Cookie stuffing** is the classic. A fraudulent site force-drops your affiliate cookie onto every visitor's browser, often through invisible iframes or auto-redirects, with zero genuine referral behind it. When that visitor buys anything later, the fraudster gets paid.
 
-**Coupon-code hijacking** is subtler and newer. Browser extensions promise a discount at checkout, but instead simply swap in their own affiliate cookie at the last second, stealing credit from whoever actually earned the sale. The Honey extension controversy made this pattern famous: it was found replacing creators' tracking cookies with its own at checkout, even on orders where it applied no discount code at all.
+**Coupon-code hijacking** can occur when an extension claims an existing referral without adding value. In the [Honey litigation](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/), creators alleged that their commission credit was redirected even on some orders without savings. Those allegations alone do not establish liability.
 
 **Typosquatting** registers domains one keystroke off your brand name, then redirects that traffic through an affiliate link, capturing commission on visitors who typed your URL from memory.
 
 **Click injection on mobile** fakes a click event right before an app install completes, so the fraudster's affiliate ID gets attributed to an install they never influenced.
 
 <Callout type="warning">
-Google updated Chrome Web Store policy in 2025 to explicitly ban extensions from claiming affiliate commissions without providing an actual discount, a direct response to the coupon-hijacking pattern. If your program allows browser extensions as affiliates, audit what they actually deliver at checkout.
+[Google's 2025 Chrome Web Store update](https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025) requires disclosure, user action and a direct benefit when an extension applies affiliate tracking. The benefit can include cashback or a relevant offer as well as a discount.
 </Callout>
 
 ## How to Detect It Before It Costs You
@@ -45,7 +45,7 @@ Run these checks monthly, not annually. Fraud compounds quietly, and the longer 
 
 ## FTC Disclosure Requirements
 
-The FTC Endorsement Guides are not optional guidance, they are enforceable rules. Any affiliate, influencer, or reviewer who earns a commission on a purchase must clearly and conspicuously disclose that relationship, in a way an average reader would actually notice.
+The [US FTC Endorsement Guides](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) explain how the agency applies the FTC Act to endorsements. The guides themselves are advisory. If readers might not expect a financial connection that could affect how they weigh a recommendation, disclose it clearly and conspicuously.
 
 That means "#ad" buried at the bottom of a long caption after ten hashtags does not count. Disclosure has to sit where readers will see it before they click.
 
@@ -59,8 +59,8 @@ Programs that skip this step inherit legal risk alongside the traffic. The FTC h
 
 - Cookie stuffing, coupon-code hijacking, typosquatting, and click injection are the four fraud patterns to monitor in any affiliate program.
 - Detection is about spotting statistical outliers: spending spikes without ROI, implausible referrers, and conversion rates too good to be true.
-- The Honey extension case shows how coupon-hijacking can operate at scale before anyone notices the commission theft.
-- FTC Endorsement Guides require clear, conspicuous disclosure of any paid or commission relationship, from every affiliate in your program.
+- Investigate unexpected checkout credit using the order history, partner terms and benefit actually delivered.
+- Check disclosure placement on live content and correct gaps promptly.
 - Build fraud monitoring and disclosure verification into monthly program reviews, not an annual audit.
 
 <ResourceList resources={[

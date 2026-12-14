@@ -143,7 +143,7 @@ HubSpot's content team built thousands of definitional articles explicitly struc
 <Callout type="example">
 **Investopedia, entity completeness as a citation strategy (2024-2025)**
 
-Investopedia dominates zero-click real estate in the finance vertical by building what SEOs call "entity completeness." Every article defines related concepts, links to authoritative sources, and uses structured FAQ schema. BrightEdge's 2024 data showed Investopedia appearing in AI Overviews for over 60% of informational finance queries where it ranked in the top 10. The strategy: be so thorough about an entity (say, "compound interest") that Google trusts your page as the authoritative source to cite, not just to rank.
+Take a finance article on compound interest. A clear definition might answer a basic question in search, while a worked example or calculator gives a reader a reason to visit.
 </Callout>
 
 ---
@@ -166,14 +166,13 @@ Good: "Compound interest is interest calculated on both the initial principal an
 
 ### Step 3: Add schema markup
 
-Schema markup (a type of structured data code you add to your HTML) tells Google exactly what your content is about. For zero-click optimisation, prioritise:
+Structured data labels facts in your HTML. Select a feature in [Google’s search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) that matches what the page actually shows.
 
-- **FAQPage schema** for question-and-answer content
-- **HowTo schema** for step-by-step guides
-- **Organization schema** for brand knowledge panels
-- **LocalBusiness schema** for local search
+- Use **Organization** for details such as the name and logo of a business.
+- Use **LocalBusiness** for a branch address and hours.
+- Use **Product** for a specific item, with a current offer where relevant.
 
-You do not need to code this manually. Yoast, RankMath, and Schema Pro all generate it for you.
+Google retired [HowTo rich results in 2023](https://developers.google.com/search/blog/2023/08/howto-faq-changes) and [FAQ rich results in May 2026](https://developers.google.com/search/updates). A visible question and answer can still help a reader.
 
 ### Step 4: Build entity coverage
 
@@ -205,12 +204,12 @@ Not every query needs the same tactic. Here is how to match your approach to the
   A --> C[Local]
   A --> D[Transactional]
   A --> E[Navigational]
-  B --> F[Snippet bait + FAQ schema + entity coverage]
+  B --> F[Direct answers + examples]
   C --> G[Google Business Profile + LocalBusiness schema + reviews]
   D --> H[Product schema + pricing pages + comparison content]
   E --> I[Brand schema + knowledge panel + Wikipedia presence]`} />
 
-**Informational queries** ("how does X work"), your biggest zero-click risk. Use snippet bait paragraphs and FAQ schema. Accept the zero-click and optimise for brand impression instead.
+**Informational queries** (“how does X work?”) can end on the results page. Give a clear explanation and include something worth visiting, like a calculator or a worked example.
 
 **Local queries** ("best X near me"), the Local Pack intercepts most clicks. Optimise your Google Business Profile obsessively. Reviews, photos, hours, and service descriptions all influence Local Pack placement.
 
@@ -257,4 +256,4 @@ Pull every entity Google associates with your target topic using the Google Know
 ## Related Concepts
 - [Answer Engine Optimization (AEO)](/learn/seo/aeo), the discipline that grew out of zero-click: optimising to be the cited answer in AI engines.
 - [AI Overviews and Generative Engine Optimization](/learn/seo/ai-overviews-geo), the largest single accelerator of zero-click outcomes since 2024.
-- [Schema and Structured Data](/learn/seo/schema-structured-data), the markup layer that helps Google extract your content into snippets, knowledge panels, and AI Overviews.
+- [Schema and Structured Data](/learn/seo/schema-structured-data) explains eligibility for supported rich results.

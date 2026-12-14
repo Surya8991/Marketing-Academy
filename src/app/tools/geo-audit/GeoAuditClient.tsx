@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { Search, ExternalLink, Zap, AlertTriangle, CheckCircle, TrendingUp, Info, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 interface ScoreMap {
   entity_coverage: number;
@@ -49,7 +50,7 @@ const SCORE_TIPS: Record<keyof ScoreMap, string> = {
 
 function gradeColor(grade: string) {
   if (grade === "A") return "var(--success)";
-  if (grade === "B") return "#3b82f6";
+  if (grade === "B") return "var(--info)";
   if (grade === "C") return "var(--warning)";
   return "var(--danger)";
 }
@@ -93,7 +94,20 @@ function ScoreBar({ label, value, tip }: { label: string; value: number; tip: st
   );
 }
 
-export default function GeoAuditClient() {
+export default function GeoAuditClient({ signInAvailable }: { signInAvailable: boolean }) {
+  const { data: session, status } = useSession();
+  const user = session?.user as { id?: string; isSuspended?: boolean } | undefined;
+  const access = status === "loading" ? "loading"
+    : user?.isSuspended ? "suspended"
+    : user?.id ? "active"
+    : signInAvailable ? "guest" : "unavailable";
+
+  // Switching accounts must also discard the last URL and audit result.
+  return <Auditor key={access === "active" ? user?.id : access} access={access} />;
+}
+
+function Auditor({ access }: { access: "loading" | "suspended" | "guest" | "unavailable" | "active" }) {
+  const [expired, setExpired] = useState(false);
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -101,7 +115,7 @@ export default function GeoAuditClient() {
   const [auditedUrl, setAuditedUrl] = useState("");
 
   async function runAudit() {
-    if (!url.trim()) return;
+    if (access !== "active" || expired || !url.trim() || loading) return;
     setLoading(true);
     setError("");
     setResult(null);
@@ -113,7 +127,12 @@ export default function GeoAuditClient() {
         body: JSON.stringify({ url: url.trim() }),
       });
       const data = await res.json();
-      if (!res.ok || !data.ok) {
+      if (res.status === 401) {
+        setError("Please sign in again to run an audit.");
+        setExpired(true);
+      } else if (res.status === 503) {
+        setError("The auditor is temporarily unavailable. Please try again later.");
+      } else if (!res.ok || !data.ok) {
         setError(data.detail ?? data.error ?? "Audit failed. Check the URL and try again.");
       } else {
         setResult(data.result as AuditResult);
@@ -144,38 +163,61 @@ export default function GeoAuditClient() {
             GEO Auditor
           </h1>
           <p className="text-lg text-[var(--muted-foreground)] mb-8 leading-relaxed">
-            Paste any URL to score how likely AI models like ChatGPT, Claude, Perplexity, and Gemini are to cite that page in their answers. GEO is the 2026 layer above traditional SEO.
+            Check a public page for clear answers, original evidence and other signals that make it easier for AI systems to cite.
           </p>
 
-          <div className="flex gap-3">
-            <div className="flex-1 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 focus-within:border-[var(--accent)] transition-colors">
-              <Search size={16} strokeWidth={1.5} className="text-[var(--muted-foreground)] shrink-0" />
-              <input
-                type="url"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && !loading && runAudit()}
-                placeholder="https://yoursite.com/blog/your-article"
-                className="flex-1 bg-transparent outline-none text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
-              />
-              {auditedUrl && (
-                <a href={auditedUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-                  <ExternalLink size={16} strokeWidth={1.5} />
-                </a>
-              )}
-            </div>
-            <button
-              onClick={runAudit}
-              disabled={loading || !url.trim()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-medium text-sm hover:opacity-90 disabled:opacity-50 transition-opacity"
+          {access === "loading" ? (
+            <p role="status" className="text-sm">Checking sign-in…</p>
+          ) : access === "suspended" ? (
+            <p className="text-sm text-[var(--danger)]">This account is suspended.</p>
+          ) : access === "unavailable" ? (
+            <p className="text-sm">Audits require an account. Sign-in is unavailable on this deployment.</p>
+          ) : access === "guest" || expired ? (
+            <Link
+              href="/login?from=geo-audit"
+              className="inline-flex px-5 py-3 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-medium text-sm hover:opacity-90"
             >
-              <Zap size={16} strokeWidth={1.5} />
-              {loading ? "Auditing..." : "Audit"}
-            </button>
-          </div>
+              Sign in to run an audit
+            </Link>
+          ) : (
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="min-w-0 flex-1 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 focus-within:border-[var(--accent)] transition-colors">
+                <Search size={16} strokeWidth={1.5} className="text-[var(--muted-foreground)] shrink-0" />
+                <input
+                  type="url"
+                  aria-label="Public page URL"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && !loading && runAudit()}
+                  placeholder="https://yoursite.com/blog/your-article"
+                  className="min-w-0 flex-1 bg-transparent outline-none text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
+                />
+                {auditedUrl && (
+                  <a href={auditedUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+                    <ExternalLink size={16} strokeWidth={1.5} />
+                  </a>
+                )}
+              </div>
+              <button
+                onClick={runAudit}
+                disabled={loading || !url.trim()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-medium text-sm hover:opacity-90 disabled:opacity-50 transition-opacity"
+              >
+                <Zap size={16} strokeWidth={1.5} />
+                {loading ? "Auditing..." : "Audit"}
+              </button>
+            </div>
+          )}
+
+          {access === "active" && !expired && (
+            <p className="mt-3 text-sm text-[var(--muted-foreground)]">
+              Up to 10 attempts per minute per account. Only submit public URLs. Groq receives the URL and page text for analysis.
+            </p>
+          )}
 
           {error && (
             <div
+              role="alert"
               className="mt-4 flex items-start gap-2 rounded-lg px-4 py-3 text-sm"
               style={{ border: "1px solid rgba(220,38,38,0.3)", background: "rgba(220,38,38,0.08)", color: "var(--danger)" }}
             >

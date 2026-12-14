@@ -4,11 +4,11 @@ import { uniqueLessonCount } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/search" },
-  title: "Search Lessons",
+  title: "Search the Academy",
   robots: { index: false, follow: true },
   description:
     // uniqueLessonCount() (642), not flatLessons().length (655), per Rule 43.
-    `Search across ${uniqueLessonCount()} marketing lessons. Filter by category and level, SEO, paid ads, growth, social, email, analytics, AI, and more.`,
+    `Search ${uniqueLessonCount()} marketing lessons, learning tracks, practice projects, tools and glossary terms. Filter lessons by category and level.`,
 };
 
 export default function SearchPage() {

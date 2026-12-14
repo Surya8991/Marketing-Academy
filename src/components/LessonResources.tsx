@@ -1,15 +1,11 @@
-import { LESSON_RESOURCES } from "@/lib/lesson-resources";
-import LessonResourcesClient from "./LessonResourcesClient";
+import ResourceListForLesson from "./ResourceList";
+import type { Resource } from "@/lib/lesson-resources";
 
-export default function LessonResources({ slug }: { slug: string }) {
-  const data = LESSON_RESOURCES[slug];
-  if (!data) return null;
-
-  const hasContent =
-    data.videos.en.length + data.videos.hi.length + data.videos.te.length + data.videos.ta.length +
-    data.articles.length + data.docs.length + data.tools.length > 0;
-
-  if (!hasContent) return null;
-
-  return <LessonResourcesClient data={data} />;
+// MDX supplies the authored links. The lesson route supplies the canonical ID.
+export function lessonResourceComponents(category: string, slug: string) {
+  return {
+    ResourceList({ resources }: { resources: Resource[] }) {
+      return <ResourceListForLesson resources={resources} category={category} slug={slug} />;
+    },
+  };
 }

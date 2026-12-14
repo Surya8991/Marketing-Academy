@@ -1,71 +1,52 @@
 export const lessonMeta = {
   title: "Conversion Rate Math",
   level: "Beginner",
-  summary: "How to calculate conversion rates, project revenue lift, and understand why a 1% improvement compounds into your highest-ROI marketing lever.",
+  summary: "Calculate conversion rates, distinguish relative lift from percentage points, and estimate the effect on revenue and acquisition cost.",
 };
 
 # Conversion Rate Math
 
-In 2025, the average company spends $92 acquiring new visitors for every $1 it invests in converting them. That ratio is why conversion rate math is the most overlooked growth lever in digital marketing.
+A store converts 2% of its visitors. The owner wants a “1% improvement.” Does that mean reaching 2.02% or 3%? With 50,000 monthly visitors, the difference between those goals is 490 buyers.
 
 ## Quick Summary
 
-- Conversion rate = (Conversions / Visitors) x 100. It is the single number that links traffic to revenue.
-- The global average website conversion rate is 2.35% in 2025. Top 10% of pages convert at 11% or higher.
-- A 1% lift in conversion rate does not mean 1% more revenue. It means proportionally more revenue from the same ad spend.
-- Revenue per Visitor (RPV) is the metric that turns conversion rate math into a dollar figure.
-- Companies prioritizing CRO are 3.5x more likely to report year-over-year revenue growth than those that do not.
+- Divide the number of visitors who convert by all eligible visitors.
+- Specify whether a lift is relative or measured in percentage points.
+- Check revenue per visitor alongside conversion rate so you can see whether order values changed.
 
 ## What It Actually Is
 
 A conversion rate measures how many visitors complete a desired action out of all visitors who had the chance to. That action could be a purchase, a sign-up, a free trial start, a phone call, or a form submission.
 
-**The formula:** Conversion Rate = (Conversions / Total Visitors) x 100
+**Visitor conversion rate** = (unique visitors who converted ÷ eligible unique visitors) × 100.
 
-Think of it like a funnel with a hole in the bottom. Every visitor you pay to bring in falls through the top. Your conversion rate tells you how much of what you poured in actually came out the other side. CRO is the practice of patching the holes.
+Check the denominator in each tool. For example, [Google Ads](https://support.google.com/google-ads/answer/6270625) divides tracked conversions by eligible ad interactions, which may include multiple interactions by one person.
 
-**Concrete analogy:** You open a physical store and 100 people walk in each day. If 3 of them buy something, your conversion rate is 3%. Now imagine you could rearrange the shelves and signage so 4 people buy instead. That is a 1-percentage-point lift, but it is also a 33% increase in daily revenue, with zero extra foot traffic.
+For the worked examples below, assume each buyer places one order. If three of 100 visitors buy and the next version attracts four buyers out of 100, conversion rate rises by one percentage point, or about 33% relative to the original rate.
 
 ## Why It Matters (with data)
 
-### The spending gap makes CRO the highest-ROI channel
+### How to estimate the return on a conversion change
 
-According to [Keywords Everywhere's 2025 CRO report](https://keywordseverywhere.com/blog/conversion-rate-optimization-stats/), businesses spend $92 on customer acquisition for every $1 they spend on conversion optimization. This gap represents a massive arbitrage opportunity for any team willing to close it.
+To decide whether a conversion rate optimization (CRO) project is worth funding, compare the additional gross profit you expect with the cost of making the change.
 
-The ROI on CRO investments averages 223%, according to [Lead Forensics 2025 benchmarks](https://www.leadforensics.com/blog/cro/15-of-the-best-conversion-rate-optimization-statistics/). Marketers who prioritize CRO are 3.5x more likely to report revenue growth year-over-year.
+Suppose a change generates 100 extra orders worth $20 each in gross profit, or $2,000 in total. A $500 implementation leaves a $1,500 gain, while a $5,000 implementation leaves a $3,000 loss over the same period.
 
 ### Where the industry actually sits in 2025
 
-Based on [SmartInsights 2025 e-commerce benchmark data](https://www.smartinsights.com/ecommerce/ecommerce-analytics/ecommerce-conversion-rates/):
+In a March 2025 update, [Unbounce reported a median landing page conversion rate of 6.6%](https://unbounce.com/average-conversion-rates-landing-pages/). Its [underlying sample](https://unbounce.com/conversion-benchmark-report/methodology/) covered more than 41,000 landing pages from July 2023 to July 2024.
 
-- Average website conversion rate (all industries): 2.35%
-- E-commerce average: 1.8% to 2.5% globally
-- Top 10% of landing pages: 11% or higher
-- Average landing page conversion rate: 4.4%
-- High-intent landing pages: 9 to 12%
-
-Industry breakdown from [Lucky Orange 2025](https://www.luckyorange.com/blog/posts/good-conversion-rate):
-
-- Food and beverage: 4.9%
-- Personal care and beauty: 6.8%
-- Professional services: 4.6%
-- Electronics and home appliances: 3.6%
-- B2B SaaS: 1.1%
-- Fashion and jewelry retail: 1.9%
+That median describes pages in the sample. Compare your page with similar offers, traffic sources and conversion goals before setting a target.
 
 ### Device conversion gaps are significant
 
-Desktop users convert at 3.9% versus mobile at 1.8% in 2025, per [Triple Whale ecommerce benchmarks](https://www.triplewhale.com/blog/ecommerce-benchmarks). If your site is not mobile-optimized, you are likely leaving half your conversions on the table.
+Suppose desktop converts at 4% and mobile at 2%. If the traffic mix shifts toward mobile, the overall conversion rate can fall even when neither device rate changes.
+
+Check device-level rates before concluding that a redesign failed.
 
 ### Small page changes move the needle more than most teams expect
 
-- Reducing form fields from 7 to 3 increases conversions by 20 to 35%
-- Pages with a single CTA convert 32% better than pages with 2 or more CTAs
-- Adding video content increases conversions by up to 86%
-- Improving page load time from 5 seconds to 1 second can triple conversions
-- A 1-second delay in load time reduces conversions by 7%
-
-Source: [Keywords Everywhere CRO Stats 2025](https://keywordseverywhere.com/blog/conversion-rate-optimization-stats/)
+A shorter form can increase submissions and still reduce qualified leads. Test one change against your current version and track what happens after submission.
 
 ## How It Works: The Playbook
 
@@ -86,32 +67,34 @@ Source: [Keywords Everywhere CRO Stats 2025](https://keywordseverywhere.com/blog
 
 | Metric | Formula | What it tells you |
 |---|---|---|
-| Conversion Rate (CR) | Conversions / Visitors x 100 | Efficiency of your page |
-| Average Order Value (AOV) | Revenue / Orders | Quality of each conversion |
-| Revenue per Visitor (RPV) | AOV x Conversion Rate | Dollar value of each visitor |
-| Cost per Acquisition (CPA) | Ad Spend / Conversions | What each customer costs |
+| Conversion Rate (CR) | Converting visitors ÷ eligible visitors × 100 | Share who converted |
+| Average Order Value (AOV) | Revenue ÷ orders | Average order size |
+| Revenue per Visitor (RPV) | Revenue ÷ visitors | Average revenue across all visitors |
+| Cost per Acquisition (CPA) | Ad spend ÷ attributed acquisitions | Average ad cost per acquisition |
 
-RPV is the most powerful of these four because it collapses CR and AOV into one number. If your AOV is $80 and your CR is 2.5%, each visitor is worth $2.00. Lift CR to 3.5% and each visitor is worth $2.80. That is a 40% revenue increase with the same traffic and the same ad spend.
+With one order per buyer, RPV also equals AOV times CR expressed as a decimal. At an $80 AOV and 2.5% CR, RPV is $80 × 0.025 = $2.00.
+
+If buyers place multiple orders, use revenue divided by visitors directly.
 
 ### Step 2: Calculate your revenue lift before you start any test
 
 Use this three-step model to size the opportunity:
 
-1. **Baseline:** Monthly Visitors x Current CR x AOV = Current Monthly Revenue
-2. **Target:** Monthly Visitors x Target CR x AOV = Target Monthly Revenue
-3. **Annual lift:** (Target Monthly Revenue, Current Monthly Revenue) x 12
+1. **Baseline** = monthly visitors × current CR as a decimal × AOV
+2. **Target** = monthly visitors × target CR as a decimal × AOV
+3. **Annual lift** = (target monthly revenue − current monthly revenue) × 12
 
 **Worked example:**
 - 50,000 monthly visitors, 2% CR, $60 AOV
 - Current monthly revenue: 50,000 x 0.02 x $60 = $60,000
 - At 3% CR: 50,000 x 0.03 x $60 = $90,000
-- Annual lift: ($90,000, $60,000) x 12 = **$360,000 per year**
+- Annual lift = ($90,000 − $60,000) × 12 = **$360,000 per year**
 
-One percentage point. No new traffic. No higher AOV. Just the same visitors converting more often.
+A **1% relative lift** would instead take the conversion rate from 2% to 2.02%. That adds 10 buyers per month, or $7,200 in a year at $60 per order, assuming the change persists.
 
 ### Step 3: Calculate how CPA drops as CR rises
 
-If you spend $5,000 per month on paid ads:
+Suppose $5,000 in monthly ad spend brings in 500 eligible visitors, each of whom can become a customer once.
 
 | Conversion Rate | Customers Acquired | Cost per Acquisition |
 |---|---|---|
@@ -120,17 +103,17 @@ If you spend $5,000 per month on paid ads:
 | 3% (500 visitors) | 15 | $333 |
 | 4% (500 visitors) | 20 | $250 |
 
-Doubling your CR cuts your CPA in half. Every dollar of ad spend goes twice as far.
+With paid traffic and spend fixed, doubling the conversion rate halves CPA.
 
 <Mermaid chart={`flowchart TD
     A[Visitor Lands on Page] --> B{Did They Convert?}
     B -- Yes --> C[Count as Conversion]
-    B -- No --> D[Count as Exit or Bounce]
-    C --> E[CR = Conversions / Visitors x 100]
-    E --> F[RPV = AOV x CR]
-    F --> G[Annual Lift = Monthly Delta x 12]
-    G --> H[CPA = Ad Spend / Conversions]
-    H --> I[Higher CR = Lower CPA = Better ROAS]`} />
+    B -- No --> D[Count as a visitor without a conversion]
+    C --> E[Calculate conversion rate]
+    D --> E
+    E --> F[RPV = revenue divided by visitors]
+    F --> G[Compare monthly revenue at fixed traffic]
+    G --> H[Calculate CPA for paid acquisitions]`} />
 
 ### Step 4: Know what a realistic lift looks like
 
@@ -174,11 +157,11 @@ A mid-size apparel retailer added a dynamic shoe size recommendation widget to p
 
 **Mistake 1: Declaring a test winner too early**
 
-Only 20% of A/B tests reach 95% statistical significance before being called. Stopping a test early is the fastest way to act on noise instead of signal. Always calculate your required sample size before launching a test, and never call a result with fewer than 1,000 conversions per variant.
+Plan the sample before launching. The baseline rate, target lift, statistical power and significance level determine how many visitors you need for a standard two-group test.
 
 **Mistake 2: Optimizing conversion rate while ignoring revenue per visitor**
 
-A 10% CR lift means nothing if your AOV drops 30%. Always track RPV as your primary metric. RPV captures both dimensions of the revenue equation at once.
+If CR rises 10% relative while AOV falls 30%, revenue per visitor falls 23% under the one-order assumption. Multiply the two changes together to check the result, 1.10 × 0.70 = 0.77.
 
 **Mistake 3: Optimizing for low-quality traffic**
 
@@ -186,38 +169,36 @@ Targeting bargain hunters to boost sign-up rates inflates your CR while destroyi
 
 **Mistake 4: Testing the wrong things first**
 
-The highest-leverage CRO changes are page speed, CTA clarity, and form length. Yet many teams start with button color tests. Improving load time from 5 seconds to 1 second can triple conversions. Reducing form fields from 7 to 3 can lift completions by 20 to 35%. Start with these before anything else.
+Start by identifying a problem customers actually encounter. If shoppers abandon the form at the phone number field, try making it optional and monitor both completions and lead quality.
 
 **Mistake 5: Confusing relative and absolute lift**
 
-A headline that says "37% conversion rate improvement" sounds extraordinary. But if the baseline was 1.0% and the new rate is 1.37%, the absolute lift is 0.37 percentage points. On 10,000 monthly visitors at a $50 AOV, that is $1,850 more per month. Worth doing, but not a business transformation. Always anchor percentage gains to absolute numbers.
+A “37% conversion rate improvement” could mean a rise from 1.0% to 1.37%, a gain of 0.37 percentage points. At 10,000 monthly visitors and $50 per order, that is 37 additional orders worth $1,850 a month.
 
 ## Key Takeaways
 
-- **The formula is simple:** CR = (Conversions / Visitors) x 100. The math compounds fast at scale.
-- **RPV is the metric that matters most:** it tells you the dollar value of every single visitor before they buy.
-- **A 1 percentage point lift is not 1% more revenue:** it is proportionally more. Going from 2% to 3% CR is a 50% increase in revenue from the same traffic.
-- **CPA halves every time CR doubles:** CRO is the only marketing lever that makes your ad spend more efficient retroactively.
-- **The average CRO ROI is 223%:** yet companies spend $92 on acquisition for every $1 on conversion. The arbitrage is wide open.
-- **Only 20 to 30% of A/B tests win:** a rigorous test roadmap, not individual heroic tests, is what compounds gains over a year.
+- Use the same population and time window for the numerator and denominator.
+- Compare revenue per visitor when order sizes vary.
+- Moving from 2% to 3% is one percentage point, a 50% relative lift.
+- With fixed traffic and ad spend, doubling the acquisition rate halves CPA.
 
 ## Frequently Asked Questions
 
 ### How do I calculate conversion rate?
 
-Conversion rate equals conversions divided by total visitors, multiplied by 100. If 3 of the 100 people who walk into your store each day buy something, your conversion rate is 3%.
+Divide the number of visitors who convert by the number of eligible visitors and multiply by 100. If 3 of 100 visitors buy, your visitor conversion rate is 3%.
 
 ### What is a good conversion rate?
 
-The global average website conversion rate is 2.35% in 2025, and the top 10% of pages convert at 11% or higher. It varies by industry, from 1.1% for B2B SaaS to 6.8% for personal care and beauty.
+Unbounce reported a median of 6.6% across its landing page sample. A useful target depends on the offer, traffic source and action you measure.
 
 ### What is revenue per visitor and why does it matter?
 
-Revenue per visitor equals average order value times conversion rate. It collapses both into one dollar figure: with an $80 order value and a 2.5% conversion rate, each visitor is worth $2.00.
+Divide revenue by all eligible visitors, including those who did not buy. At one order per buyer, an $80 average order and a 2.5% conversion rate yield $2 per visitor.
 
 ### How much revenue does a 1% conversion lift add?
 
-A one percentage point lift is proportionally much more than 1% revenue. With 50,000 monthly visitors and a $60 order value, moving from 2% to 3% lifts revenue from $60,000 to $90,000 a month, or $360,000 a year.
+At 50,000 monthly visitors and $60 per order, a 1% relative increase from 2% to 2.02% adds $7,200 per year. A rise of one percentage point from 2% to 3% adds $360,000 per year if traffic and order value stay constant.
 
 <ResourceList resources={[
   { title: "51 Powerful CRO Stats 2025 - Keywords Everywhere", url: "https://keywordseverywhere.com/blog/conversion-rate-optimization-stats/", type: "article", free: true, note: "Comprehensive 2025 benchmark data with industry breakdowns and page element impact stats" },

@@ -6,24 +6,24 @@ export const lessonMeta = {
 
 # GA4 Setup and Events
 
-Google Analytics 4 (GA4) is the analytics platform that replaced Universal Analytics on July 1, 2023. Over 16.8 million websites now use it globally. Most teams still have a half-broken install: the default 2-month data retention window, no internal traffic filter, and event names that drift from page to page. This lesson walks you through a clean GA4 setup so the data you look at next quarter is actually trustworthy.
+If you place one test order, how many purchases should your analytics report show? Use that question to check a Google Analytics 4 (GA4) installation from the first page view to the final receipt.
 
 ## Quick Summary
 
-- GA4 tracks everything as "events" (not pageviews and sessions like the old system), giving you much more flexibility.
-- By default, GA4 only keeps your data for 2 months, you must change this to 14 months on day one.
-- Six types of interactions are tracked automatically with no coding required.
-- Internal traffic from your own team inflates your numbers, you must filter it out.
-- "Conversions" were renamed "key events" in 2024, same thing, new label.
+- GA4 records tracked interactions as events, each with a name and optional details.
+- Choose how long you need detailed data for explorations and funnel reports.
+- Test internal traffic filters before activating them. Excluded events cannot be recovered.
+- Choose meaningful key events and check them in DebugView.
 
 ## What GA4 Actually Is
 
-GA4 is an event-based analytics platform. "Event-based" means every single thing a user does on your site, viewing a page, clicking a button, watching a video, completing a purchase, is recorded in the same format. Think of it as a log where each line says: "User X did [action name] with [these details] at [this time]."
+An **event** describes an action your site reports to GA4. A page view can arrive automatically, while a purchase usually needs your store or developer to send the transaction details.
 
 The old system (Universal Analytics) tracked "sessions" and "hits." GA4 tracks events and parameters (a parameter is just extra detail attached to an event, like attaching a price tag to a purchase event).
 
 A checkout event looks like this in GA4:
 - Event name: `purchase`
+- Parameter: `transaction_id = TEST-001`
 - Parameter: `value = 59.99`
 - Parameter: `currency = USD`
 - Parameter: `items = [product list]`
@@ -31,25 +31,20 @@ A checkout event looks like this in GA4:
 This structure is powerful because every report in GA4 is built on the same foundation. Once you understand one event, you understand them all.
 
 <Callout type="info">
-GA4 is also privacy-first by design. It uses machine learning to fill in data gaps caused by cookie consent opt-outs and ad blockers. This matters more every year as privacy regulations tighten across Europe, North America, and beyond. As of early 2026, 14 EU/EEA states have issued formal enforcement guidance specifically about GA4 and data residency.
+Modeling can estimate some missing outcomes for eligible properties. Keep modeled estimates separate from transaction records when investigating an individual order.
 </Callout>
 
 ## Why These Numbers Matter
 
-Before you set up a single event, understand what is at stake:
+Imagine 40 people complete a trial registration, but a duplicated tag records two events per submission. The dashboard could show 80 submissions.
 
-- **16.8 million websites** use GA4 globally (up from 14.2 million in mid-2025), a 94% compound annual growth rate since launch.
-- **78% of enterprises** that fully migrated from Universal Analytics to GA4 reported measurably better audience segmentation accuracy.
-- Companies using GA4's active user model reduced wasted ad spend by **17.4% annually** and improved content engagement by 23%.
-- Brands using GA4 predictive purchase probability audiences in Google Ads achieved a **33% average improvement in cost-per-acquisition** versus interest-based targeting.
-
-The difference between a clean GA4 setup and a sloppy one is not cosmetic, it directly affects your ad spend efficiency and your ability to run year-over-year comparisons.
+With $800 in advertising spend, that would look like $10 per registration. After reconciling the 40 registrations, the cost is $20 each.
 
 <Mermaid chart={`flowchart TD
     A[Create GA4 Property] --> B[Add Web Data Stream]
     B --> C[Install via Google Tag Manager]
-    C --> D[Set Data Retention to 14 Months]
-    D --> E[Filter Internal Traffic]
+    C --> D[Review data retention]
+    D --> E[Test internal traffic filter]
     E --> F[Mark Key Events]
     F --> G[Register Custom Dimensions]
     G --> H[Verify in DebugView]
@@ -61,7 +56,7 @@ A clean first-time GA4 setup, in order:
 
 ### Step 1: Create the Property
 
-Go to Admin, then Create Property. Pick the correct reporting time zone and currency before you send a single event. Changing currency later does NOT retroactively convert historical revenue data. Get this right now.
+In Admin, create a property and select the reporting time zone and currency. Use the same time zone as the order report you plan to reconcile.
 
 ### Step 2: Add a Web Data Stream
 
@@ -69,9 +64,9 @@ A "data stream" is the connection between your website and GA4. Add a Web data s
 
 ### Step 3: Install via Google Tag Manager (GTM)
 
-Google Tag Manager (GTM) is a free tool that lets you add tracking code to your site without touching the actual code. Use GTM, not hardcoded gtag (the raw JavaScript snippet). Here is why: one GA4 Configuration tag firing on "Initialization, All Pages" keeps everything tidy. It ensures GA4 loads before any event tags fire, which prevents missed events.
+If your team uses [Google Tag Manager](https://support.google.com/tagmanager/answer/9442095), check whether the site already has a Google tag for the same destination. Then configure the **Google tag** with your ID, review its firing trigger and preview the container before publishing.
 
-If you hardcode gtag AND use GTM, you will double-count every page view. This bug is painful to track down. Use one method only.
+A direct installation with `gtag.js` is another option. If two installations send the same event to the same property, you can count it twice.
 
 <InAction
   concept="Install via Google Tag Manager (GTM), not hardcoded gtag"
@@ -87,19 +82,27 @@ If you hardcode gtag AND use GTM, you will double-count every page view. This bu
 
 ### Step 4: Bump Data Retention to 14 Months
 
-This is the single most impactful setting most teams miss. Go to Admin, then Data Settings, then Data Retention. The default is 2 months. Change it to 14 months, which is the maximum for the free tier. Also toggle "Reset user data on new activity" to on.
+In Admin, open Data retention under Data collection and modification. For a standard property, choose between 2 and 14 months of event data based on your reporting needs and retention policy.
 
-If you skip this and someone asks for last year's funnel data in month 3, you will have nothing to show them.
+[Google's retention guide](https://support.google.com/analytics/answer/7667196) explains that this setting affects explorations and funnel reports. Standard aggregated reports can still show older totals.
+
+If you need a year-over-year funnel comparison, check that the longer window is appropriate before you enable it. Increasing the period later cannot restore deleted events.
 
 ### Step 5: Filter Internal Traffic
 
-Your team visiting your own site will inflate your engagement metrics and pollute your conversion data. You must exclude it.
+Staff visits can inflate engagement. If you only need to hide them in a particular report, consider a report filter.
 
-Go to Admin, then Data Streams, then your stream, then Configure tag settings, then Define internal traffic. Add your office IP address and VPN IP addresses. Then activate the filter under Data Settings, then Data Filters. Switch it from "Testing" to "Active."
+To test a property-wide exclusion, define internal web traffic in your data stream's tag settings using a known office IP address. In Admin, open Data filters and keep the internal traffic filter in **Testing**.
+
+In Explore, check the **Test data filter name** dimension and compare known office visits with visits from another network. [Google says the filter can take 24 to 36 hours to apply](https://support.google.com/analytics/answer/10104470).
+
+<Callout type="warning">
+Only activate an exclusion after verifying the matches. Once active, matching events are permanently excluded from Analytics and its BigQuery export, even if you disable the filter later.
+</Callout>
 
 ### Step 6: Define Key Events
 
-In 2024, GA4 renamed "conversions" to "key events." They work the same way. Under Admin, then Events, mark events like `generate_lead`, `purchase`, or `sign_up` as key events. These are the actions that matter to your business.
+In Admin, open Events and mark outcomes such as `generate_lead` or `sign_up` as key events. [Google distinguishes Analytics key events from advertising conversions](https://support.google.com/analytics/answer/13965727), which have their own setup and reporting.
 
 <InAction
   concept="Define Key Events"
@@ -115,32 +118,32 @@ In 2024, GA4 renamed "conversions" to "key events." They work the same way. Unde
 
 ### Step 7: Register Custom Dimensions
 
-Any custom event parameter you create (like a product category or a user type) must be registered as a custom dimension before it shows up in your reports. Without this step, the data is being sent but shows up as "(not set)" in every report. Go to Admin, then Custom Definitions, then Custom Dimensions.
+For a custom text parameter like `form_location`, open Admin, then Custom definitions and create an event-scoped custom dimension using the exact parameter name. [Google advises allowing 24 to 48 hours](https://support.google.com/analytics/answer/14239696) after you create the dimension and send data before using it in reports.
 
 ### Step 8: Verify in DebugView
 
-Before calling it done, install the GA Debugger Chrome extension. Trigger your events on the site. Open GA4, go to Admin, then DebugView. Watch your events appear in real time. If they do not show up here, they will not show up in reports either.
+Use [Tag Assistant or GTM preview mode](https://support.google.com/analytics/answer/7201382) to enable debugging for your device. Open DebugView, trigger a test action and inspect the event name, count and parameters.
 
 <Callout type="example">
-**Currys (UK retailer), 2024:** When the UK electronics retailer Currys migrated to GA4, their analytics team discovered that 300+ physical store locations had not been excluded from web tracking. Internal staff browsing the website from store devices was inflating "engaged sessions" by roughly 12%. After adding IP-based internal traffic filters and switching data retention from 2 to 14 months, their year-over-year reporting became reliable enough to drive actual merchandising decisions. The fix took one afternoon. The data quality gain was permanent. (Source: Measureminds GA4 audit case studies)
+In a test property, place one $59.99 order with transaction ID TEST-001. Check for one purchase with that ID, the correct currency and the numeric value 59.99, then reload the receipt page to check for duplicates.
 </Callout>
 
 ## The Six Auto-Tracked Events
 
-GA4 auto-collects six types of "enhanced measurement" events out of the box with zero coding required:
+These six examples show what [enhanced measurement](https://support.google.com/analytics/answer/9216061) can capture when the relevant options are enabled.
 
-1. **page_view**, every page load
-2. **scroll**, when a user reaches 90% of the page
-3. **click**, clicks on links that leave your site
-4. **view_search_results**, when a user searches your site
-5. **video_engagement**, play, pause, complete on YouTube embeds
-6. **file_download**, clicks on PDFs, ZIPs, DOCs, etc.
+1. **page_view** records page loads and can also capture browser history changes.
+2. **scroll** records the first time 90% of a page comes into view.
+3. **click** tracks outbound links, excluding configured cross-domain destinations.
+4. **view_search_results** relies on recognized search query parameters.
+5. **video_start**, **video_progress** and **video_complete** track supported embedded YouTube players with the JavaScript API enabled.
+6. **file_download** tracks clicks on links with supported file extensions.
 
-Most teams never realize these exist and end up double-tracking them via Google Tag Manager. Check your DebugView before adding custom tracking for any of these six.
+Enhanced measurement also offers `form_start` and `form_submit`. Check whether they fire on your particular form before adding custom tags.
 
 ## Event Naming: Use the Standard Names
 
-GA4 has a list of reserved event names. These are names Google recognizes and uses to power its built-in reports and Google Ads integration. Always use them when they fit:
+Use recommended names and their expected parameters for common actions. Check for existing automatic collection before adding another tag.
 
 | Action | Use This Name |
 |---|---|
@@ -151,45 +154,40 @@ GA4 has a list of reserved event names. These are names Google recognizes and us
 | Lead form submitted | `generate_lead` |
 | Item viewed | `view_item` |
 
-If you use `product_purchased` instead of `purchase`, you break the Google Ads conversion import and the built-in Monetization reports. Stick to the standard names wherever possible.
+A custom name like `product_purchased` lacks the standard meaning of `purchase` in ecommerce reports. A custom event can still be marked as a key event.
 
 <Mermaid chart={`flowchart LR
-    A[User Action] --> B{Standard Name\nExists?}
-    B -- Yes --> C[Use Reserved\nEvent Name]
-    B -- No --> D[Create Custom\nEvent Name]
-    C --> E[Google Ads\nIntegration Works]
-    C --> F[Built-in Reports\nWork Automatically]
-    D --> G[Register as\nCustom Dimension]
-    D --> H[Manual Reports\nRequired]`} />
+    A[User Action] --> B{Recommended event exists?}
+    B -- Yes --> C[Use recommended event and parameters]
+    B -- No --> D[Choose custom event name]
+    C --> E[Verify in DebugView]
+    D --> E
+    E --> F[Check reports after processing]`} />
 
 ## Common Mistakes That Break Your Data
 
 <Callout type="warning">
-**The six most expensive GA4 mistakes:**
+**Check for these six mistakes.**
 
-1. **Leaving data retention at 2 months.** Sounds harmless until a stakeholder asks for last year's funnel and you have nothing.
-2. **Hardcoding gtag AND using GTM.** You will double-count every page view and the bug is painful to find.
-3. **Inventing event names when a reserved one exists.** Using `product_purchased` instead of `purchase` breaks Google Ads conversion import.
-4. **Forgetting to register custom dimensions.** The parameter is being sent, but it shows up as "(not set)" everywhere in the UI.
+1. **Leaving the retention decision too late.** Check your longest required exploration window.
+2. **Sending the same event twice.** Look for overlapping tags and automatic collection.
+3. **Renaming purchase events.** Use the recommended ecommerce event and its parameters.
+4. **Skipping custom definitions.** Register the custom dimensions you need to report on.
 5. **Not separating staging and production.** Test events pollute live reports and silently inflate key event counts.
 6. **Skipping DebugView.** Shipping events to production and discovering three weeks later that `value` was a string instead of a number is a real, recurring problem.
 </Callout>
 
 ## Real-World Impact: Why This Setup Matters
 
-Two concrete numbers from post-migration research:
+A monthly purchase total can look right even when individual records are wrong. For example, a duplicate $60 purchase could hide a missing $60 order.
 
-**Ad efficiency:** Companies using GA4's active user model (which counts people who actually engaged, not just anyone who loaded a page) reduced wasted ad spend by 17.4% annually compared to Universal Analytics session-based data. That is because UA often counted a bot visit or a 1-second bounce as a "session" worth the same as a real human reading your content for five minutes.
-
-**Attribution accuracy:** Cross-platform tracking in GA4 showed 31% higher customer lifetime value attribution accuracy. If your customer sees an Instagram ad, reads a blog post, and then buys three days later, GA4 can trace that path. Universal Analytics usually gave all the credit to the last click.
+Compare transaction IDs, order counts and amounts for the same time period. If the totals disagree, check refunds, currency, consent choices and time zones before changing a campaign.
 
 ## Key Takeaways
 
-- GA4 is event-first. Every interaction is an event with named parameters. Stick to reserved names where possible.
-- Change data retention to 14 months and filter internal traffic on day one, not day 90.
-- Install via GTM with one Configuration tag on Initialization. Register custom dimensions for any parameter you want to report on. Verify everything in DebugView before declaring it done.
-- Use the six auto-tracked enhanced measurement events, they are free and require no code.
-- "Key events" is the new name for "conversions" in GA4 as of 2024.
+- Use recommended events and check what enhanced measurement already records.
+- Review retention needs and test exclusions before activating them.
+- Verify a complete journey in DebugView and reconcile it against eligible records.
 
 ## The One-Line Takeaway
 
@@ -199,19 +197,19 @@ Two concrete numbers from post-migration research:
 
 ### What is GA4?
 
-GA4 is Google's event-based analytics platform, which replaced Universal Analytics on July 1, 2023. Every user action, such as a page view, click or purchase, is recorded as an event, with parameters that attach extra detail to it.
+GA4 is Google's event-based analytics platform. It records tracked actions such as page views or purchases as events, with parameters for additional details.
 
 ### How long does GA4 keep my data?
 
-By default only 2 months. Go to Admin, then Data Settings, then Data Retention, and change it to 14 months, the maximum on the free tier, on day one so you can still show last year's funnel data later.
+Standard properties offer 2 or 14 months of event data for explorations and funnel reports. The setting does not limit standard aggregated reports.
 
 ### Should I install GA4 with Google Tag Manager or gtag?
 
-Use Google Tag Manager, with one GA4 Configuration tag firing on Initialization, All Pages. If you hardcode gtag and also use GTM, you will double-count every page view, so use one method only.
+Either can work. Check for an existing installation and verify each intended action sends one event to the property.
 
 ### What is a key event in GA4?
 
-A key event is an event you flag as a meaningful business outcome, such as purchase, sign_up or generate_lead. In 2024 Google renamed conversions to key events, and they work the same way.
+A key event flags an important outcome such as a registration or purchase. Advertising conversions have separate setup and reporting.
 
 <ResourceList resources={[
   { title: "Google Analytics 4 Official Documentation", url: "https://support.google.com/analytics/answer/10089681", type: "docs", free: true },

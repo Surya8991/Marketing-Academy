@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import { TRACKS } from "@/lib/tracks";
 import { CATEGORIES } from "@/lib/curriculum";
 import TracksPageClient from "@/components/TracksPageClient";
@@ -13,8 +14,7 @@ const masteryTrackCount = TRACKS.filter((t) => t.kind === "mastery").length;
 export const metadata: Metadata = {
   title: "Learning Tracks",
   alternates: { canonical: "/tracks" },
-  description:
-    `${TRACKS.length} curated learning paths: ${roleTrackCount} role-based tracks built for your job title, plus ${masteryTrackCount} skill mastery tracks that go deep on one discipline. Pick the path that matches how you learn.`,
+  ...pageShare(`${TRACKS.length} curated learning paths: ${roleTrackCount} role-based tracks built for your job title, plus ${masteryTrackCount} skill mastery tracks that go deep on one discipline. Pick the path that matches how you learn.`, "Learning Tracks"),
 };
 
 export default function TracksPage() {

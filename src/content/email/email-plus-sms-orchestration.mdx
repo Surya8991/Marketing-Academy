@@ -16,7 +16,7 @@ A customer receives your email promotion. Maybe they open it. Maybe they don't. 
 
 Now add SMS to the mix. Your email goes out Monday. Wednesday, they get an SMS: "Last 24 hours on that sale we emailed Monday." The reminder lands on their phone, where you compete with notifications, not inbox clutter. If they click the SMS, you're sending them back to the same offer or a follow-up email.
 
-Cross-channel data shows 20–40% incremental revenue when SMS accompanies email. Why? Repetition with variety. The same message lands differently on a phone screen versus an inbox. Some people ignore email but read texts. Some read the long-form email and skip the SMS repeat. Together, you catch both.
+An extra reminder can produce more orders, annoy subscribers or simply take credit for sales that would have happened anyway. Measure what the second channel adds.
 
 But orchestration matters more than the channels themselves. Thoughtless repetition annoys customers. Strategic sequencing delights them.
 
@@ -36,29 +36,23 @@ Use SMS when the message must land immediately and can fit in one or two sentenc
 
 The classic winning pattern: Email → SMS reminder → Email follow-up.
 
-Day 1, Hour 0: Send your primary email. It has the full offer, context, and creative. Open rate typically runs 15–25% for a targeted segment.
+**Day 1.** Send the main email with the full offer and a link to the product.
 
-Day 2 or 3, Hour 0: Send an SMS to everyone in the segment, including non-openers. Keep it tight: "Still interested in [offer]? Tap here." SMS response rates hit 20–40% on good offers. Many of these responses come from people who didn't see the email.
+**Day 2 or 3.** Consider one text after 24–48 hours for customers who agreed to marketing texts and have yet to purchase. Check current permissions again immediately before sending.
 
-Day 5 or 7: Follow-up email to anyone who didn't click the SMS. This is your last-chance moment. Tone shifts to urgency: "Ending tonight" or "Only 3 left in stock."
+**Day 5.** Send a follow-up email only if the offer is still available and the recipient remains eligible. If the customer already purchased, end the sequence.
 
-This sequence typically converts 15–25% better than email alone, with minimal annoyance because the customer hears the message three different ways, not three times the same message.
-
-Timing matters. If you send email and SMS on the same day, you dilute impact, you look spammy. Space them by 24–48 hours. If you send the follow-up email within 6 hours of the SMS, you're nagging.
+Treat this spacing as a test. Stop the flow when someone opts out or the offer expires.
 
 ## Compliance Overlap: Separate Permissions, Same Customer
 
-Email and SMS are legally separate channels. This surprises many teams.
+Check exactly what someone agreed to receive. An email signup alone gives you no evidence of permission to send marketing texts.
 
-A customer who opts in to your email list is NOT opted in to SMS. You must collect explicit SMS consent separately, usually via a checkbox during signup or a dedicated SMS-preference link.
+In the US, [47 CFR §64.1200](https://www.law.cornell.edu/cfr/text/47/64.1200) generally requires prior express written consent for covered automated telemarketing texts. Applicability depends on the technology, recipient and message. Check applicable state requirements too.
 
-In the US, SMS is regulated by the TCPA (Telephone Consumer Protection Act). You need prior express written consent before sending any promotional SMS. Violate it and you face fines of $500–$1,500 per message. Email has no such per-message penalty, though CAN-SPAM rules apply.
+For UK individual subscribers, [ICO guidance on electronic marketing](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/) explains when consent or a limited soft opt-in can apply. Check EU countries’ own electronic marketing rules before extending a UK campaign to them.
 
-In the EU and UK, GDPR and the Privacy and Electronic Communications Regulations (PECR) require opt-in for both email and SMS, but SMS is treated more strictly, some jurisdictions require explicit phone-number consent, not just a checkbox.
-
-Best practice: build consent capture into every channel separately. During signup, show two checkboxes: "Email me offers and updates" and "Text me time-sensitive alerts." Let customers pick either, both, or neither. Store consent timestamps and the method of consent for audit purposes.
-
-If a customer unsubscribes from email, they might stay on SMS. If they unsubscribe from SMS, they stay on email. Respect each choice independently.
+Offer separate choices for email offers and marketing texts. Save the wording and the customer’s choices, then honor an opt-out across the scope they requested.
 
 ## Frequency Caps: Avoiding Over-Communication Across Channels
 
@@ -90,33 +84,21 @@ For most teams, **Klaviyo** balances feature depth, ease of use, and cost. For p
 
 How do you know SMS actually adds value, or is it just extra noise?
 
-Run an A/B test. Segment your audience randomly into two groups of equal size:
-- Control: Email only (your traditional flow)
-- Test: Email + SMS (the unified flow)
+Randomly split customers eligible for both channels into two equal groups. Send the same emails to both groups, adding the text reminder only in the test group.
 
-Run both groups through the same sequence (email → SMS → email) for the test group, email only for control. Track conversion rate and revenue per recipient.
+Suppose the email-only group of 1,000 generates $5,000 while the test group of 1,000 generates $5,500. The estimated revenue lift is $500, or 10% relative to the email-only group.
 
-If the test group converts 20% better, that's your incremental lift. Calculate the difference in revenue minus SMS costs and you have your ROI.
+At a 40% contribution margin, the extra revenue contributes $200 before messaging cost. If the text campaign costs $80, that leaves $120, a 150% return on the $80 spent.
 
-Many teams discover that SMS adds 15–30% incremental revenue when orchestrated correctly. Some see more. Others see marginal gains if their audience is email-native and unresponsive to SMS. Either way, the test shows you the truth, not assumptions.
+Check the uncertainty in the result and compare opt-outs. A single small test can easily overstate the effect.
 
 Run this test quarterly. As you refine sequencing and messaging, lift can increase.
 
 ## Quiet Hours and Send-Time Optimization Per Channel
 
-Email is time-insensitive. A customer opens your 3 AM send at 9 AM when they check email. Timing matters less.
+Check the recipient’s local time and applicable quiet hours before scheduling a reminder. Treat a vendor’s default as a starting setting to review.
 
-SMS is time-sensitive. A 3 AM text wakes people up. Most SMS platforms respect quiet hours (typically 8 PM to 8 AM) and hold sends until morning.
-
-But here's the nuance: some subscribers are night-shift workers. Some are in different time zones. Ideal send time is unique per person, not per channel.
-
-Advanced platforms (Klaviyo, Braze) support send-time optimization (STO), which learns when each subscriber typically engages and adjusts send windows accordingly. For email, STO can shift sends across a wide window (8 AM to 8 PM in their local time). For SMS, STO respects quiet hours but may adjust within daylight hours.
-
-Don't ignore this. A single SMS sent at 2 AM can trigger unsubscribes. Send the same message at 10 AM and no one complains.
-
-Configure quiet hours in your SMS tool (default: 8 PM–8 AM, but adjust for your audience's geography). Enable send-time optimization in your email tool. And test: a campaign sent at 9 AM converts differently than the same campaign at 5 PM.
-
-Unified orchestration means orchestrating not just channel choice, but timing as well. That's how you stay in someone's pocket without getting deleted.
+If a message queues overnight, check the offer deadline, order status and current permissions again in the morning. Cancel the message if the sale has ended or the customer has already ordered.
 
 <ResourceList resources={[
   { title: "Klaviyo, Email + SMS Marketing Automation", url: "https://www.klaviyo.com", type: "tool", free: false, note: "Industry-leading unified email and SMS platform" },

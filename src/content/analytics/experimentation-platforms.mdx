@@ -8,33 +8,41 @@ Most teams run A/B tests like they're rolling dice. A/B testing platforms have e
 
 ## Beyond A/B: What Modern Platforms Do
 
-A/B testing is just one button in a modern experimentation platform. These tools now handle feature flags (release features gradually to specific users), multivariate testing (test multiple variables at once), holdout groups (always reserve 5% of traffic for a control baseline), and sequential testing (stop early when confidence is high enough). This matters because simple A/B tests can waste weeks waiting for sample sizes, while sequential testing lets you stop confident experiments early.
+Feature flags control who sees a change. A holdout group keeps the previous experience so the team can measure what changed, and a sequential test allows early decisions under a defined statistical rule.
 
-The major platforms in 2026 each carve out a niche. **Optimizely** dominates enterprise with its full-stack experimentation suite and customer data integration. **VWO** (Visual Website Optimizer) remains strong for teams wanting visual editing without engineering lift. **Statsig** serves product teams who want feature flags and experiments tightly coupled in one system. **LaunchDarkly** leads in feature flag management for large engineering organisations. **Split.io** focuses on real-time feature impact analysis. **Eppo** serves data teams who want Bayesian inference and causal inference out of the box. Each tool makes different trade-offs between ease of use, statistical power, and engineering integration.
+Compare how platforms detect broken experiments. [Statsig’s guide to sample ratio mismatch](https://docs.statsig.com/experiments/monitoring/srm) explains how to flag differences between the expected allocation and the observed counts that are unlikely to arise by chance.
+
+Suppose you plan a 50/50 split and record 6,000 visitors in one group and 4,000 in the other. Check assignment, targeting and exposure logging before trusting any lift.
 
 ## Client-Side vs Server-Side Testing
 
-This distinction changes everything about reliability. Client-side testing (the old way) runs in the browser: the platform loads JavaScript, renders different variants, and users see a flicker before the test variant loads. This creates several problems. First, the flicker itself influences behaviour, users who see the control loading fast might behave differently than users who see a slower variant load. Second, users with JavaScript disabled or ad blockers never see the test, skewing results. Third, bots and non-human traffic pollute the sample.
+Client-side tests use browser code to show the assigned version. If it runs late, visitors may briefly see the original page, and if the script fails they may miss the variant entirely.
 
-Server-side testing fixes all of this. The decision happens at the backend, before the HTML renders, before any client request, so users never see flicker. Non-human traffic is filtered naturally because you control the server. The test is invisible to the user, making it more reliable. The trade-off: you need engineering to instrument server-side tests. But for any high-stakes experiment, that engineering cost pays itself back in cleaner data.
+Server-side assignment can deliver the intended version in the initial response, reducing the risk of flicker. You still need to identify unwanted traffic and verify that exposure events reflect what visitors actually saw.
 
 ## Setting Up a Proper Experiment
 
 A one-sentence hypothesis beats a vague goal. Instead of 'increase sign-ups,' write: 'Removing step 2 of the sign-up flow will increase conversion rate by 15% because fewer form fields reduce abandonment.' This clarity lets you predict what success looks like before you run the test.
 
-Pick one primary metric, the thing you actually care about optimising. Pick 2–3 guardrail metrics, things you don't want to break (latency, support volume, churn). Before running the test, calculate the minimum detectable effect (the smallest improvement you care about) and the sample size needed to detect it with 95% confidence and 80% power. A statistician's rule of thumb: if your sample size is huge, your effect size is tiny, and running the test for 8 weeks might show statistical significance but near-zero practical impact.
+Choose a primary metric and a few guardrails, such as latency and support volume. Plan the sample size using a baseline, the smallest effect worth detecting, a significance level and the desired power, meaning the chance of detecting that effect if it exists.
 
 ## Statistical Foundations You Actually Need
 
-A p-value of 0.05 means: 'If the null hypothesis were true (the variants are equal), we'd see a difference this extreme 5% of the time by random chance.' It does NOT mean 'there's a 95% chance this variant is better.' That confusion breaks more A/B tests than anything else. A 95% confidence interval means the true effect likely falls in that range, but 5% of the time it won't. Across 100 tests at 95% confidence, roughly 5 will be false positives.
+A p-value of 0.05 means that under the null hypothesis and the test assumptions, a result at least as extreme would occur 5% of the time. It does not give the probability that a variant is better.
 
-This is why running 20 tests simultaneously without adjustment is dangerous. If you run 20 independent tests with 0.05 significance, the probability that at least one shows a false positive is not 5%, it's roughly 64%. You need Bonferroni correction or sequential testing to stay safe.
+A 95% confidence interval comes from a procedure that would capture the true effect in 95% of repeated samples under its assumptions.
+
+Suppose all 20 independent comparisons have true null hypotheses and each test has a 5% false positive rate. The probability of at least one false positive is 1 − 0.95²⁰, about 64%.
+
+To limit false positives across this family of comparisons, [Bonferroni correction](https://docs.statsig.com/experiments/statistical-methods/methodologies/bonferroni-correction) divides the overall significance level by the number of comparisons. At 0.05 overall, each of the 20 tests uses 0.0025.
 
 ## Common Experiment Mistakes
 
-**Peeking** is the silent killer. You run the test for 3 days, the variant wins, you declare victory and ship it. But 3 days wasn't enough statistical power, you just got unlucky with which visitors saw which variant. The test finishes a week later and reverses. Always predetermine your sample size and stick to it. If you must peek early, use sequential testing frameworks that account for it mathematically.
+**Peeking** becomes a problem when you keep checking a fixed-sample test and end it as soon as it appears significant. Stick to the planned analysis or use a sequential design that accounts for repeated checks.
 
-**Mutual exclusion failures** happen when one user sees multiple conflicting tests simultaneously. If test A shows the blue button and test B shows the red button, which one does the user see? Optimizely solves this with mutual exclusion rules, declare which tests can't run together. **Novelty effect** is when users click the variant simply because it's new, not because it's better. Give behavioural changes 1–2 weeks to settle into normal patterns before checking significance.
+**Conflicting tests** can expose one person to two incompatible versions of a control. Assign mutually exclusive groups when one experiment would override the other.
+
+**Novelty effects** arise when users respond to a change because it looks new. Choose a duration that covers the relevant usage cycle and plan how to compare first visits with repeat use.
 
 ## Building an Experiment Backlog
 

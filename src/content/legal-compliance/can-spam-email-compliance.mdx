@@ -1,12 +1,14 @@
 export const lessonMeta = {
   title: "CAN-SPAM Compliance: The Rules Every Email Marketer Must Follow",
   level: "Beginner",
-  summary: "Learn the eight CAN-SPAM rules the FTC enforces, why 'unsubscribe' is not optional, and how a single bad send can cost over $53,000.",
+  summary: "Check your sender details, subject line and unsubscribe flow before sending commercial email in the US.",
 };
 
 Email marketing feels informal, a quick note to someone who already knows your brand. Legally, it is not informal at all.
 
-The CAN-SPAM Act (Controlling the Assault of Non-Solicited Pornography and Marketing Act) has governed commercial email in the United States since 2003. The FTC enforces it, and as of January 17, 2025, the maximum penalty is $53,088 per violating email. That is not per campaign, it is per message. Send a non-compliant blast to 10,000 people and the theoretical exposure runs into the hundreds of millions.
+The US CAN-SPAM Act has governed commercial email since 2003. The [FTC’s compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) lists a maximum civil penalty of $53,088 per violating email under the 2025 adjustment.
+
+Check the current amount before estimating exposure.
 
 <Callout type="warning">
 This lesson explains marketing obligations under CAN-SPAM. It is not legal advice. If you handle regulated data, run high-volume campaigns, or operate outside the US, talk to a lawyer familiar with your specific situation.
@@ -16,21 +18,25 @@ This lesson explains marketing obligations under CAN-SPAM. It is not legal advic
 
 CAN-SPAM applies to any email whose primary purpose is commercial, promotions, newsletters with product plugs, sale announcements, cold outreach.
 
-It does not apply to purely transactional emails, like a password reset or an order confirmation. But if that same email also pitches a discount code, the promotional content can trigger CAN-SPAM's rules.
+Even a purely transactional message must use accurate routing information. For a mixed message, consider the subject line and whether the transactional content appears mainly at the beginning.
 
-One more surprising fact: CAN-SPAM does not require opt-in consent. It is an opt-out law, you can email someone who never signed up, as long as you follow the rules below. That single detail trips up a lot of marketers who assume US law works like Europe's GDPR.
+CAN-SPAM generally uses an opt-out model. You still need to respect earlier opt-outs, provider policies and other applicable laws.
 
-Knowing the scope is step one, knowing the eight rules is what keeps you out of trouble.
+Use the checks below on a test message before you schedule the campaign.
 
 ## The eight things the FTC checks
 
-The FTC's compliance guide lists eight core requirements. Miss any one of them and the email is a violation, even if the content itself is honest.
+Here are eight practical checks drawn from the FTC guide. Start with what subscribers see in the inbox.
 
 - **Accurate headers.** The "From," "To," and routing information must identify you truthfully, no spoofed domains or fake reply-to addresses.
 - **Honest subject lines.** The subject must match what is actually inside the email, no "Re:" tricks to fake a reply thread.
-- **Clear ad disclosure.** The email must be identifiable as an advertisement, this can be subtle but cannot be hidden.
+- **Clear ad disclosure.** Identify the message as an ad clearly and conspicuously unless the prior affirmative consent exception applies.
+
+Next, check how a recipient can reach you or opt out.
+
 - **A real physical address.** Every email needs a valid postal address, a street address, PO box, or registered private mailbox.
-- **A working opt-out mechanism.** Recipients must be able to unsubscribe easily, and you must honor it within 10 business days.
+- **A working opt-out mechanism.** Keep the mechanism available for at least 30 days after sending.
+- **Prompt suppression.** Stop further commercial messages covered by the request within 10 business days.
 - **No fee or extra step to opt out.** You cannot charge money or require a login just to unsubscribe.
 - **Monitoring what others send for you.** If you hire an agency or affiliate to send on your behalf, you are still legally responsible for their compliance.
 
@@ -42,9 +48,9 @@ Notice how many of these are about honesty, not formatting. That is the spirit o
 
 ## Why the opt-out rule is the one that bites people
 
-Most CAN-SPAM violations that actually get enforced trace back to the unsubscribe process, not sloppy subject lines.
+A visible link can still fail. Check whether opting out in one tool stops the next campaign in another.
 
-The FTC's landmark 2024 case against Verkada Inc. resulted in a $2.95 million settlement, the largest CAN-SPAM penalty on record. Experian Consumer Services separately paid $650,000 for CAN-SPAM violations tied to how it handled marketing emails and opt-outs. Both cases show regulators care about the mechanics of consent removal, not just the initial send.
+The [FTC’s 2024 Verkada case](https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-takes-action-against-security-camera-firm-verkada-over-charges-it-failed-secure-videos-other) included a $2.95 million settlement over alleged CAN-SPAM violations. The complaint described missing opt-out options and continued emails after recipients asked to stop.
 
 Here is the practical bar you need to clear:
 
@@ -59,7 +65,7 @@ That last point matters more than people realize, opting out is supposed to actu
 
 The easiest way to stay compliant is to make CAN-SPAM part of your email template, not a checklist you remember at send time.
 
-Most modern email service providers, Mailchimp, Klaviyo, HubSpot, automatically append a compliant footer with your address and an unsubscribe link. That handles two of the eight rules by default. What software cannot do for you is write honest subject lines or keep your sender identity accurate, that discipline is on you and your team.
+Check the footer in the delivered message, including your postal address and unsubscribe link. Then test whether the opt-out reaches every vendor that sends that campaign.
 
 <Callout type="tip">
 Before every send, ask one question: would a recipient feel misled by the subject line, sender name, or list they are on? If the honest answer is yes, fix it before you hit send, not after a complaint.

@@ -6,6 +6,7 @@
  * Harmonized with the Paper White (#fafaf8) & Deep Ink (#191927) editorial design.
  */
 :root {
+  color-scheme: light;
   --background: #fafaf8;
   --foreground: #191927;
   --muted: #f4f4f0;
@@ -55,34 +56,8 @@
   --font-data: var(--font-data);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #0a0a0b;
-    --foreground: #f4f4f5;
-    --muted: #18181b;
-    --muted-foreground: #b8b8c4;
-    --border: #2a2a30;
-    --accent: #a5b4fc;
-    --accent-foreground: #0a0a0b;
-    --card: #131316;
-    --code-bg: #1c1c20;
-    --code-fg: #e4e4e7;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
-    /* Editorial tokens: dark tints so pastel sections keep readable text */
-    --bg: #0a0a0b;
-    --paper: #131316;
-    --ink: #f4f4f5;
-    --line: #2a2a30;
-    --lav: #1d1c35;
-    --blue: #142131;
-    --mint: #14261c;
-    --amber: #2b2214;
-  }
-}
-
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #0a0a0b;
   --foreground: #f4f4f5;
   --muted: #18181b;

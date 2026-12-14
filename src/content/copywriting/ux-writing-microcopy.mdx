@@ -17,7 +17,7 @@ Friction is any obstacle that slows down or prevents a user from completing a ta
 
 Reassurance microcopy is text placed near high-friction zones to ease user anxiety. These zones usually include credit card entries, email sign-ups, and account deletions.
 
-By placing a simple line like 'No credit card required' next to a trial signup button, you remove a major cognitive barrier. This microcopy acts as a psychological buffer that encourages the user to proceed.
+A trial signup can say "No credit card required" if people can actually start without one. Check the entire signup flow before publishing that promise.
 
 It is important to anticipate objections. Address them directly in the microcopy before the user hesitates.
 
@@ -39,22 +39,22 @@ Keep button text brief. Limit the copy to two or three words when possible.
 ## Inline Error Validation States
 Error messages are moments of extreme user friction. Traditional errors like 'Invalid input' or 'Error code 403' leave users feeling blamed and confused.
 
-Inline validation is the practice of checking user input in real time as they type, rather than waiting for them to hit submit. Good error microcopy must explain what went wrong and how to fix it immediately.
+Inline validation shows feedback next to the field that needs attention. A warning while someone is still typing can interrupt a correct answer.
 
 Instead of writing 'Password too short,' write 'Passwords must be at least 8 characters.' Use an empathetic, helpful tone that keeps the user moving forward.
 
 Never use hostile language. Avoid blaming the user for input mistakes.
 
-Use positive framing to guide the correction. Explain the rules clearly before the user makes a mistake to prevent errors entirely.
+Timing depends on the task. [GOV.UK's design system](https://design-system.service.gov.uk/patterns/validation/) recommends waiting until someone tries to continue, while [Baymard's checkout research](https://baymard.com/research-articles/inline-form-validation) describes benefits of earlier feedback when shoppers have finished an entry.
 
 <Mermaid chart={`graph TD
-    A[User Inputs Data] --> B{Valid Input?}
-    B -- Yes --> C[Show Green Checkmark]
+    A[User completes entry] --> B{Valid input?}
+    B -- Yes --> C[Clear any previous error]
     B -- No --> D[Show Empathetic Guidance]
-    D --> E[User Easily Resolves Error]`} />
+    D --> E[User corrects entry] --> B`} />
 
 ## Transactional Email Alerts
-Transactional emails, such as password resets and shipping confirmations, have exceptionally high open rates. Yet, many brands treat them as boring, automated templates.
+People open transactional emails to complete a task or check what just happened. A shipping confirmation should make it easy to find the order number and expected delivery window.
 
 Every transactional alert is an opportunity to build trust. Clear subject lines and direct instructions prevent confusion and reduce customer support volume.
 
@@ -81,23 +81,21 @@ Keep the product voice consistent across all channels. This builds a unified bra
 Always match button copy with the user's immediate intent. If they are signing up for a quick demo, use 'Watch 2-minute demo' instead of 'Get started.'
 </Callout>
 
-## Case Study: Duolingo's Intent Alignment (2025)
-In early 2025, the language learning app Duolingo optimized its user retention flow. They modified the button copy for returning users who were hesitating to start a new lesson.
+## Case study in matching words to the product
 
-They changed the generic CTA from 'Start Lesson' to 'Practice for 5 Minutes.' This minor copy change aligned with the user's actual time commitment.
+[In a 2020 account of its experiment](https://blog.duolingo.com/improving-the-streak/), Duolingo explained how it separated maintaining a streak from reaching a personal daily goal. Completing one lesson could now keep the streak going.
 
-As a result, Duolingo saw a 22% increase in daily active users. By reducing the perceived effort of the task, the microcopy eliminated user hesitation.
+The team reported a relative increase of 3.3% in retention after 14 days and 1% in daily active learners. The experiment changed the rules of the product, so these figures can't tell you how a button label alone would perform.
 
-The shorter time commitment felt less daunting. This encouraged users to build consistent daily habits.
+Try drafting a prompt for someone who has yet to practise today. "Finish one lesson to keep your streak" explains what counts without promising that the learner will reach a separate daily goal.
 
-## Case Study: Fintech App Onboarding (2024)
-In late 2024, a major fintech application redesigned its account creation sequence. The original form ended with a generic button labeled 'Next.'
+## Practice exercise in account creation
 
-The team replaced this button with 'Create account.' Directly below the button, they added a line of microcopy: 'We will never share your personal data.'
+Imagine a finance app with a final button labelled "Next." A first-time visitor might expect a review screen, even though pressing it immediately creates the account.
 
-This combined change resulted in a 14% increase in onboarding completion rates. Reassurance at the point of action successfully neutralized user security anxieties.
+Test "Create account" against the original label, keeping the rest of the page unchanged. Ask people what they expect before clicking and check completed signups alongside unwanted account creations.
 
-By addressing privacy concerns upfront, they built immediate credibility. Users felt comfortable completing the signup process.
+If people also hesitate over a phone number field, check how the service uses it before drafting a hint. Try that hint separately so you can tell which change helped.
 
 ## Summary Checklist for UX Writing
 - Use active voice and present tense for all button labels.
@@ -107,7 +105,8 @@ By addressing privacy concerns upfront, they built immediate credibility. Users 
 - Test button copy variants to see which actions resonate best.
 
 <ResourceList resources={[
-  { title: "UX Writing Hub Guides", url: "https://uxwritinghub.com/blog", type: "docs", lang: "en", free: true, note: "Industry guides for beginner UX writers" },
+  { title: "Duolingo, improving the streak", url: "https://blog.duolingo.com/improving-the-streak/", type: "article", lang: "en", free: true },
+  { title: "GOV.UK, recover from validation errors", url: "https://design-system.service.gov.uk/patterns/validation/", type: "docs", lang: "en", free: true },
   { title: "WsCube Tech, UX Writing & Microcopy Frameworks (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=UX+Writing+%26+Microcopy+Frameworks", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Copywriting", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Copywriting", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Copywriting", url: "https://www.youtube.com/@ODMTtelugu/search?query=Copywriting", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

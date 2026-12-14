@@ -1,10 +1,12 @@
 export const lessonMeta = {
   title: "CRO vs Growth Experiments: Know Which Mode You Are In",
-  level: "Intermediate",
-  summary: "CRO tightens what you already have; growth experiments find what you do not have yet. Confusing them burns budget and stalls teams.",
+  level: "Advanced",
+  summary: "Choose a metric, sample size and decision window that fit the difference between improving a funnel and testing a new offer.",
 };
 
-In 2025, Kameleoon surveyed 400+ experimentation teams and found that companies with mature testing programs are 69% more likely to hit their growth targets than companies that test ad-hoc. Yet the same report showed only 33.5% of A/B tests produce a positive result. The gap between those two numbers is explained almost entirely by one thing: teams that know whether they are running a CRO experiment or a growth experiment get far more out of both.
+Two teams work on the same pricing page. One makes the trial button easier to find, while the other asks whether offering a free trial for the first time will bring in more paying customers.
+
+The first team can measure registrations through an existing flow. The second needs to follow people through the trial and see how many pay, stay and cover their acquisition cost.
 
 ---
 
@@ -13,8 +15,8 @@ In 2025, Kameleoon surveyed 400+ experimentation teams and found that companies 
 - CRO (Conversion Rate Optimization) improves an existing funnel, it assumes the destination is right and fixes the road.
 - Growth experiments question the destination itself, they test whether a new channel, audience, product change, or business model unlocks faster growth.
 - The two modes share tools (A/B testing, analytics, user research) but have different hypotheses, success metrics, and timelines.
-- Mixing the two in a single sprint is the most common reason experimentation programs stall.
-- Mature programs run both in parallel with separate owners, separate KPIs, and a clear handoff protocol.
+- Agree on the primary outcome and how long each participant needs to reach it.
+- A team can run both kinds of work if it assigns clear ownership and checks for overlap.
 
 ---
 
@@ -34,15 +36,19 @@ The two modes are not ranked. Neither is senior to the other. A team that only r
 
 ### The CRO opportunity is real and measurable
 
-The 2025 CRO benchmark from Unbounce and Invesp put the average ecommerce conversion rate at 2.9%. Companies in the top quartile convert at 5.3% or higher. That 2.4 percentage point gap, at scale, is the difference between a profitable business and a break-even one. Invesp data also shows companies with structured CRO programs report an average ROI of 223% and a 3.5x correlation with revenue growth versus companies with no CRO program.
+Suppose 500 of 10,000 checkout visitors buy each month. Moving completion from 5% to 5.5% adds 50 orders at the same traffic level.
+
+At $20 in gross profit per order, that is an additional $1,000 a month before implementation costs. The estimate depends on order values and margins staying stable.
 
 ### Growth experiments have compounding returns
 
-Booking.com grew its global accommodation market share from 14% to 18% between 2019 and 2024. A significant portion of that growth came from its culture of running thousands of simultaneous experiments, many of them growth experiments testing new verticals (flights, attractions, taxis) rather than CRO experiments on existing hotel booking flows. The two types of experiments ran in separate squads with separate roadmaps.
+Suppose a new partner channel brings 100 additional paying customers each month. Each group can generate repeat purchases, but only if the people you attract keep buying.
+
+Track each month's new customers separately. Compare acquisition cost with the gross profit that group generates over time.
 
 ### Confusion between the two is expensive
 
-When a team runs a growth experiment (testing a new pricing model) and measures it with CRO metrics (immediate conversion rate), the experiment almost always "fails", because a new pricing model takes weeks to show up in conversion data and often depresses short-term conversion while training users on a new mental model. The experiment gets killed, and a potentially winning idea disappears. The reverse is also true: running a CRO test on a page that belongs to a growth experiment (where the product itself is still in flux) produces noisy, unreliable results.
+A new trial offer could reduce first-week paid sign-ups because customers now have a free period. Decide how long to wait before comparing paid conversion, then keep the checkout experience consistent across groups.
 
 ---
 
@@ -53,8 +59,8 @@ When a team runs a growth experiment (testing a new pricing model) and measures 
 1. **Pick one funnel stage.** Do not test the whole funnel at once. Choose the step with the largest drop-off: landing page, product page, checkout step 2, or activation email.
 2. **Diagnose before you hypothesise.** Use session recordings, heatmaps, and exit surveys to understand why users drop. A hypothesis without diagnostic data is a guess.
 3. **Write a falsifiable hypothesis.** Format: "If we [change X] for [audience Y], then [metric Z] will improve by [amount] because [reason]."
-4. **Size the test correctly.** Use a sample size calculator. Most CRO tests need 1,000+ conversions per variant to reach 95% confidence. Running for fewer produces false positives.
-5. **Measure the primary metric and one guardrail metric.** Example: primary = checkout conversion rate; guardrail = average order value. A test that lifts conversion by 8% but drops AOV by 15% is a net loss.
+4. **Size the test for the question.** For an [equal-split test of two conversion rates](https://www.stat.ethz.ch/R-manual/R-devel/library/stats/html/power.prop.test.html), choose your baseline, target change, significance threshold and power. Count all eligible visitors assigned to each group, including people who never buy.
+5. **Check a guardrail.** If checkout conversion rises 8% relative but average order value falls 15%, revenue per visitor falls 8.2% under a one-order assumption. Multiply 1.08 by 0.85 to get 0.918.
 6. **Ship or kill within the agreed window.** Do not extend a test because you do not like the result. Set the end date before you start.
 
 ### Growth Experiment Playbook
@@ -87,18 +93,22 @@ When a team runs a growth experiment (testing a new pricing model) and measures 
 
 ### Booking.com: parallel tracks, separate teams
 
-Booking.com runs over 1,000 experiments simultaneously. The company organises these into two distinct tracks. The CRO track owns the existing hotel booking funnel: search result ranking, price display, review snippets, urgency signals. The growth track owns new product lines: flights, attractions, taxis, and long-term stays. Each track has its own OKRs. Results from one track do not count toward the other team's targets. This separation is why Booking.com can ship improvements to its core product weekly while simultaneously testing entirely new business lines without the two efforts contaminating each other's data.
+In a [2017 paper](https://arxiv.org/abs/1710.08217), Booking.com researchers described more than 1,000 concurrent experiments and decentralized decision making. They also described sharing results so other teams could learn from previous work.
+
+Here is a hypothetical way to divide two questions across teams. One team could test whether clearer room descriptions improve booking completion, while another could test whether offering a new service increases repeat purchases.
 
 <Callout type="example">
-Booking.com CRO experiment: Testing whether showing "Only 2 rooms left" on search results increases click-through to the property page. Hypothesis: scarcity signal increases urgency. Metric: click-through rate from search to property page. Timeline: 2 weeks, 500k impressions per variant.
+For the room description test, measure bookings per eligible searcher. Monitor cancellations as a guardrail in case a change encourages bookings that shoppers later regret.
 </Callout>
 
 ### Airbnb: growth experiments at the platform level
 
-Airbnb's Q4 2025 results showed 16% gross booking value growth year-over-year, with 64% of bookings now coming through the app and a 20% year-over-year app growth rate. A meaningful part of this shift was driven by growth experiments at the platform level: testing whether pushing users toward the app (through app-exclusive pricing, app-only early access to new experiences, and app-first notifications) would improve retention and lifetime value. These were growth experiments, not CRO experiments, because the hypothesis was "a different platform mix produces better long-term economics" rather than "the existing web checkout has friction we can remove." Once the app-first hypothesis was validated, CRO teams went to work on onboarding flows, search ranking, and booking confirmation screens within the app.
+[Airbnb's Q4 2025 results](https://news.airbnb.com/airbnb-q4-2025-financial-results) reported 16% year-over-year growth in gross booking value. That company-wide result cannot establish the effect of a particular app feature.
 
 <Callout type="example">
-Airbnb growth experiment: Does offering app-exclusive early access to new Experience listings shift the platform mix toward mobile in a way that improves 90-day retention? Metric: 90-day retention by acquisition channel. Timeline: 8 weeks, new user cohort.
+Consider a hypothetical test of app-exclusive early access to listings. Randomly offer the benefit to some eligible customers and compare 90-day retention against a control group.
+
+If recruitment takes eight weeks, the last group still needs 90 days of follow-up after enrollment. An eight-week report could show early activation, but it cannot show complete 90-day retention.
 </Callout>
 
 ---
@@ -114,8 +124,9 @@ If the growth team is actively changing the product, CRO tests on that product p
 **Mistake 3: No pre-committed kill threshold.**
 Without a pre-committed "we will kill this if X does not happen by date Y," teams extend failing experiments indefinitely due to sunk-cost bias. This is more common in growth experiments (which feel more strategic and therefore harder to abandon) but happens in CRO too.
 
-**Mistake 4: One team owns both modes.**
-CRO and growth experiments have different cadences, different risk tolerances, and different success metrics. One team that owns both will almost always default to CRO (faster feedback, cleaner metrics, lower risk) and underfund growth experiments. Separate ownership, even if informal, produces better outcomes.
+**Mistake 4. Leaving ownership unclear.**
+
+One team can handle both kinds of experiments. Name an owner and decision date for each so that a fast button test does not quietly displace a longer retention study.
 
 **Mistake 5: Treating a winning CRO test as a growth strategy.**
 A 12% lift on a checkout page is real money. It is not a growth strategy. CRO compounds incrementally; growth experiments find step-change opportunities. Teams that celebrate CRO wins as "growth" stop asking the bigger strategic questions. Keep the two frames distinct in how you talk about results internally.
@@ -124,22 +135,20 @@ A 12% lift on a checkout page is real money. It is not a growth strategy. CRO co
 
 ## Key Takeaways
 
-- CRO fixes the road you are on; growth experiments ask if you are on the right road.
-- Companies with mature experimentation programs are 69% more likely to hit growth targets (Kameleoon, 2025).
-- Only 33.5% of A/B tests produce positive results, which means the quality of your hypothesis, not the quantity of your tests, determines outcomes.
-- CRO tests need a primary metric and a guardrail metric; growth experiments need a leading indicator and a pre-committed kill threshold.
-- Booking.com runs 1,000+ experiments simultaneously by separating CRO and growth tracks with different owners and different OKRs.
-- When a growth experiment wins, the next step is CRO: optimise the new funnel you just found.
+- Distinguish a change to an existing flow from a new offer or channel.
+- Choose an outcome and allow enough follow-up to observe it.
+- Check whether extra conversions come at the expense of order value or retention.
+- A promising new offer can become the next funnel to optimize.
 
 ---
 
 <ResourceList resources={[
-  { title: "Speero x Kameleoon - Why Mature Programs Grow Faster", url: "https://speero.com/post/why-mature-programs-grow-faster-speero-kameleoon-original-research", type: "article", free: true, note: "Primary source for the 69% mature-program growth stat and testing maturity benchmarks" },
-  { title: "Invesp CRO Statistics 2025", url: "https://www.invespcro.com/blog/the-state-of-conversion-rate-optimization/", type: "article", free: true, note: "Source for 223% average ROI and 3.5x revenue growth correlation" },
+  { title: "Booking.com researchers on running concurrent experiments", url: "https://arxiv.org/abs/1710.08217", type: "article", free: true },
+  { title: "R documentation for planning a test of two proportions", url: "https://www.stat.ethz.ch/R-manual/R-devel/library/stats/html/power.prop.test.html", type: "docs", free: true },
   { title: "Reforge - Growth vs Optimisation", url: "https://www.reforge.com/blog/growth-vs-optimization", type: "article", free: false, note: "Framework for separating growth experiments from conversion optimisation" },
   { title: "CXL Institute - A/B Testing Mastery", url: "https://cxl.com/institute/online-course/ab-testing-mastery/", type: "course", free: false, note: "Most rigorous A/B testing curriculum available; covers both CRO and growth experiment design" },
   { title: "Booking.com Engineering Blog - Experimentation Platform", url: "https://medium.com/booking-com-development/the-evolution-of-experimentation-at-booking-com-6f1b3ae4cda9", type: "article", free: true, note: "How Booking.com runs 1,000+ experiments simultaneously" },
-  { title: "Airbnb Newsroom - Q4 2025 Results", url: "https://news.airbnb.com/airbnb-q4-2025-financial-results/", type: "article", free: true, note: "Source for GBV growth and app booking share" },
+  { title: "Airbnb Newsroom - Q4 2025 Results", url: "https://news.airbnb.com/airbnb-q4-2025-financial-results", type: "article", free: true, note: "Gross booking value and revenue growth" },
   { title: "Optimizely - Experiment Types Guide", url: "https://www.optimizely.com/optimization-glossary/ab-testing/", type: "docs", free: true, note: "Reference for A/B, multivariate, and feature experiment types" },
   { title: "Lenny's Newsletter - The Ultimate Guide to A/B Testing (Ronny Kohavi)", url: "https://www.lennysnewsletter.com/p/the-ultimate-guide-to-ab-testing", type: "article", free: false, note: "Practitioner breakdown of experimentation at Airbnb, Microsoft, and Amazon" },
   { title: "WsCube Tech, CRO vs Growth Experimentation (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=CRO+vs+Growth+Experimentation", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

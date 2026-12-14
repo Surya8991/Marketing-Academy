@@ -1,12 +1,13 @@
 import GeoAuditClient from "./GeoAuditClient";
 import { shareImage } from "@/lib/site";
+import { emailAuthConfigured } from "@/lib/env";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/geo-audit" },
   title: "GEO Auditor - Score Any Page for AI Citability",
   description:
-    "Paste any URL and get an instant GEO (Generative Engine Optimization) score. See how likely ChatGPT, Claude, Perplexity and Gemini are to cite that page in their answers.",
+    "Sign in to audit a public page for AI citability. Review its sources, structure and direct answers, then get practical suggestions.",
   openGraph: {
     title: "GEO Auditor | Marketing Academy",
     description:
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function GeoAuditPage() {
-  return <GeoAuditClient />;
+  return <GeoAuditClient signInAvailable={emailAuthConfigured()} />;
 }

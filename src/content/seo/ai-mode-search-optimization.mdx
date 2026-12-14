@@ -9,27 +9,25 @@ export const lessonMeta = {
 
 ## What Is Google AI Mode?
 
-Google AI Mode launched in mid-2025 as a fully conversational search experience, distinct from the [AI Overviews panel](/learn/seo/ai-overviews-geo) that had appeared above results since 2023. Where AI Overviews adds a generated summary to a standard results page, AI Mode replaces the results page entirely, the interface becomes a multi-turn conversation powered by Gemini.
+An [AI Overview](/learn/seo/ai-overviews-geo) can appear alongside regular search results. Google AI Mode offers a conversational search experience where someone can ask follow-up questions and explore links.
 
-The practical difference matters for SEOs. AI Overviews appear on roughly 47% of queries as of Q1 2026. AI Mode, meanwhile, crossed 1 billion monthly users by Google's I/O 2026 conference, less than a year after launch, and has rolled out to nearly 200 countries in 98 languages.
+A buyer might start with “Which CRM works for a small team?” and then ask “What if three of us need offline access?” A useful product page addresses the second question as well as the first.
 
 ## The Zero-Click Reality You Can't Ignore
 
-Before optimizing, accept the baseline: 58.5% of U.S. Google searches already end without a single click (Similarweb, 2025). AI Mode accelerates this dramatically, Seer Interactive's 2026 data puts the AI Mode zero-click rate at roughly 93%, versus 83% for AI Overviews on the standard results page. When the search interface *is* the answer, there is no page two to fall back on.
+[Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) studied browsing activity from 900 US adults in March 2025. Users clicked a traditional result on 8% of visits with a Google AI summary and 15% of visits without one.
 
-The opportunity flips this around. Brands [cited inside AI-generated responses](https://www.frase.io/blog/what-is-answer-engine-optimization-the-complete-guide-to-getting-cited-by-ai) earn 35% more organic clicks and 91% more paid clicks than non-cited competitors on the same query. Getting cited is now worth more than holding the top organic position below an AI answer.
+Those figures cover ordinary results pages with and without summaries. To measure AI Mode, record citations and traffic separately instead of applying the summary figures to a different interface.
 
 ## How AI Mode Picks Its Sources
 
-AI Mode does not simply cite the #1 ranking page. It evaluates trust, formatting, and relevance independently of position. Research shows 46.5% of URLs cited in AI responses rank outside the top 50 organically, structure and authority can beat raw ranking.
+[Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) lists two technical conditions for appearing in generative search. Google must index the page and be able to display a snippet from it.
 
-The system looks for four things: clear factual claims it can extract, authoritative sourcing (named studies, data, or credentials), content structured so individual answers are scannable, and consistent brand signals across the web ([E-E-A-T](/learn/seo/eeat) at scale). A well-structured page at position 8 routinely outperforms a thin page at position 1.
+Eligibility leaves the source decision to Google. The following editorial practices also help readers assess your [experience and credibility](/learn/seo/eeat).
 
 ## Content Signals That Win Citations
 
-AI Mode favors content that answers a specific question in the first 1-2 sentences, then supports that answer with evidence. Think of it as writing for a researcher who needs a quotable fact, not a reader who wants to browse.
-
-Four signals that get cited most often:
+Give readers a quick answer and enough evidence to check it. Try four edits.
 
 - **Direct declarative answers**, lead with the answer, not the context
 - **Specific data points**, named sources, percentages, years, not vague claims
@@ -60,41 +58,37 @@ Structure is where most existing content fails. Long paragraphs bury citable fac
 
 **Lead each section with a direct answer.** The first sentence should be the answer. The second sentence adds one supporting detail. Everything after that is elaboration the AI may or may not include.
 
-**Add a comparison table when two concepts differ.** AI Mode frequently pulls tables verbatim. A clean table comparing AI Mode vs. AI Overviews is more citable than three paragraphs saying the same thing.
+**Add a comparison table when two concepts differ.** A table can make a distinction easier to scan.
 
 | | AI Overviews | AI Mode |
 |---|---|---|
-| Interface | Added above organic results | Replaces results entirely |
-| Session type | Single query | Multi-turn conversation |
-| Citation count | 3–7 sources | 2–4 per turn |
-| Coverage | ~47% of queries (Q1 2026) | 1B+ monthly users, ~200 countries (May 2026) |
+| Interface | Summary alongside results | Conversational search |
+| What to check | Does the summary cite the page? | Does the page appear on a relevant follow-up? |
 
-**Implement [schema markup](/learn/seo/schema-structured-data).** Structured data is no longer optional, it is one of the clearest signals AI systems use when interpreting content. Pages with Article, FAQ, or HowTo schema are significantly more likely to be parsed and cited accurately. Products with complete schema markup are 4.2x more likely to appear in AI-driven shopping results.
+**Choose [schema markup](/learn/seo/schema-structured-data) for a supported search feature.** Structured data can clarify product details, and [Google’s AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) explicitly says it is optional for generative search.
 
 <Callout type="tip">
-Add `speakable` schema to flag the exact sentences you want AI to quote. It is designed for voice and AI summary contexts and remains underused by most sites.
+Google documents [speakable markup](https://developers.google.com/search/docs/appearance/structured-data/speakable) for news playback on supported smart speakers. It gives publishers no control over which sentences AI Mode quotes.
 </Callout>
 
 ## Ranking in AI Mode vs. Organic Results
 
-These are now two separate tracks. You can rank #1 organically and never be cited in AI Mode. You can rank #40 and be cited on every relevant query. Chasing one does not guarantee the other.
+Check a set of questions relevant to your customers and record both organic rank and citations. Keep the language, location and date with your notes.
 
-Organic ranking still matters as a prerequisite, DA 50+ domains dominate AI Mode citations, and crawlability is table stakes. But the deciding factor is content quality at the section level, not page-level authority alone.
-
-The practical implication: stop measuring success only by position. Track citation rate, how often your domain appears in AI Mode responses for your target queries. Tools like BrightEdge, Semrush AI Toolkit, and Authoritas are adding AI citation tracking in 2025–2026.
+If a site appears in 6 of 20 sampled answers, its observed citation rate is 30%. Repeat the same questions before interpreting a change.
 
 ## Practical Audit Checklist
 
 <InAction
   concept="Structured data for AI citation"
-  companyName="Google"
-  where="Google's own Business Profile and Product Knowledge Panel schema, rendered inside AI Mode results"
-  why="A separate 2026 Ahrefs study of 1,885 pages found that adding generic JSON-LD schema alone produced no statistically significant citation lift, showing that structured data only helps when it maps to a specific, well-defined content type AI Mode already knows how to render."
-  what="Google's own panel-rendering subpaths, built on tightly-typed Business Profile and Product schema, became the fastest-growing citation source inside AI Mode."
-  benefit="Google.com's citation share inside AI Mode jumped 8.4x between April 15 and June 30, 2026, driven almost entirely by those two structured subpaths."
-  timeframe="April 15 - June 30, 2026"
+  companyName="Ahrefs"
+  where="an analysis of pages that added JSON-LD"
+  why="the team wanted to test whether AI citations changed after a site added structured data"
+  what="compared 1,885 pages that added markup with 4,000 matched control pages"
+  benefit="found no statistically significant citation lift in AI Mode, helping teams assess when to prioritize markup"
+  timeframe="August 2025 to March 2026"
   date="2026"
-  source="https://almcorp.com/news/google-ai-mode-self-citation-surge-2026/"
+  source="https://ahrefs.com/blog/schema-ai-citations/"
 />
 
 Run this against your highest-traffic pages before any new content work:
@@ -104,10 +98,10 @@ Run this against your highest-traffic pages before any new content work:
 - Does the first sentence of each section state the answer directly?
 - Are there any comparison tables that could replace side-by-side paragraphs?
 
-**Schema audit:**
-- Is Article or BlogPosting schema present with `author`, `datePublished`, and `dateModified`?
-- Are FAQ blocks marked up with [FAQPage schema](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)?
-- Is there a `speakable` specification on key answer sections?
+**Eligibility and markup audit**
+- Is Google indexing the page?
+- Can it show a snippet from the page?
+- If the page uses structured data, does it match the visible facts?
 
 **Authority audit:**
 - Does the page cite named sources with dates?
@@ -115,22 +109,22 @@ Run this against your highest-traffic pages before any new content work:
 - Are there inbound links from topically related pages on the same domain?
 
 **Freshness audit:**
-- Is `dateModified` current? AI systems deprioritize stale content.
-- Are statistics cited with years? A claim from '2022' is a red flag to AI evaluation.
+- Does `dateModified` reflect a real change?
+- Do the examples and statistics still apply to this question?
 
 <Callout type="warning">
-Do not pad content to hit a word count. AI Mode citation rate correlates with answer density, the ratio of useful facts to total words, not total length. A tight 600-word page with five citable facts outperforms a 3,000-word page that buries them.
+Try removing one paragraph that repeats the introduction. Use that space to show an example, name the source or explain an exception.
 </Callout>
 
 ## The Shift in How You Measure SEO
 
-The old metric was position. The emerging metric is presence, are you part of the AI-generated answer your audience sees, or are you invisible? Brands that adapt now are building a citation footprint that compounds: more citations mean more brand signals, which improve entity authority, which increases future citation probability.
+Compare a small set of pages over time. Track how often an answer links to the page, how many visits you can identify and how many visitors take a useful next step.
 
 <Callout type="info">
-**Google is monetizing this surface fast.** Ads appeared in about 25.5% of AI Overview result pages by March 2026, up 394% year-over-year from roughly 3% in January 2025. Once paid placements sit inside the same box you are trying to get cited in organically, presence in the free citation becomes even more valuable, it is the only spot competitors cannot simply outbid you for.
+For a CRM pricing page, one useful outcome is a trial signup. Check that the page answers follow-up questions about seat limits and offline access before treating low signups as a search visibility problem.
 </Callout>
 
-Start with your top 10 pages by impressions. Run them through the checklist above. Fix structure first, add schema second, update citations third. The barrier to entry is lower than it looks, most competitors are still optimizing for a results page that fewer users are seeing.
+Start with the pages that already receive impressions and retest the same questions after updating the content.
 
 <ResourceList resources={[
   { title: "Google AI Mode SEO Guide, seo.com", url: "https://www.seo.com/ai/google-ai-mode/", type: "article", free: true, note: "Comprehensive breakdown of what changed and what to do" },

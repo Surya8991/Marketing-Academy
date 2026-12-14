@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Product–Market Fit",
   level: "Advanced",
-  summary: "The only milestone that matters before you scale spend.",
+  summary: "Assess whether customers would miss your product and which segments are ready for a larger acquisition budget.",
   category: "fundamentals",
   slug: "product-market-fit",
   relatedConcepts: ["jtbd", "brand-vs-performance", "stp"],
@@ -19,7 +19,7 @@ Product-market fit (PMF) is the moment when what you're selling clicks with the 
 - Before PMF, marketing spend mostly creates noise. Ads accelerate toward a wall if the product is not resonating.
 - The Sean Ellis test is the standard benchmark: if 40% or more of users say they'd be "very disappointed" without your product, you likely have PMF.
 - Retention curves (how many users are still active after 30, 60, 90 days) are the most reliable signal, not signup numbers.
-- Only 11% of startups that raised seed funding since 2020 reached Series A by mid-2025, often because they scaled before finding PMF.
+- Review retention and customer feedback before expanding acquisition.
 
 <Callout type="info">
 **Why this lesson exists inside a marketing academy:** PMF is not a product team concept that marketers can ignore. If you run paid ads, manage SEO, or lead growth, PMF is the foundation every channel depends on. Marketing before PMF wastes budget. Marketing after PMF multiplies it.
@@ -46,9 +46,7 @@ PMF is not a switch that flips. It is a cluster of signals that show up together
 
 Sean Ellis (the marketer who coined the term "growth hacking") created a one-question survey in 2010: "How would you feel if you could no longer use this product?" with four answer options: Very Disappointed, Somewhat Disappointed, Not Disappointed, N/A.
 
-**The threshold:** If 40% or more of respondents answer "Very Disappointed," you likely have PMF.
-
-This is called the Sean Ellis test, and it is now the industry standard for a quick PMF gut-check.
+The [Superhuman account of Sean Ellis’s test](https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/) uses 40% answering “very disappointed” as a benchmark. Check who answered and whether comparable groups keep using the product.
 
 ### Signal 2: Retention Curves That Flatten
 
@@ -76,7 +74,7 @@ flowchart LR
   E --> B
   D -- Yes --> F[Sean Ellis Test:\n40%+ Very Disappointed?]
   F -- Below 40% --> E
-  F -- 40%+ --> G[PMF Found:\nScale Acquisition]
+  F -- 40%+ --> G[Check retention and cost\nbefore scaling]
 `} />
 
 You start with a hypothesis about a customer segment (a specific group of people) and their most painful unsolved problem. You build the smallest version of a solution that can test that hypothesis, not a polished product, but something real enough to reveal whether the pain you are solving actually matters. Then you put it in front of real customers and watch their behavior, not just their words.
@@ -114,9 +112,9 @@ Superhuman is an email client aimed at professionals who live in their inbox. In
 
 Instead of building more features, they segmented the survey results. They found that executives, founders, and business development professionals (high-volume email users who cared about speed) scored much higher than the general user base.
 
-They did two things: they removed non-fitting users from their acquisition funnel (stopped marketing to them), and they refined onboarding for the high-fit users. Within months, their Sean Ellis score climbed to 58%.
+[Superhuman’s founder reports](https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/) that segmentation took the score from 22% to 33%. Three quarters of product improvements brought it to 58%.
 
-**The lesson:** PMF is often a targeting problem, not a product problem. Narrowing who you sell to can improve your PMF score faster than adding features.
+A change in who answers and a change in the product can both move the score. Keep the survey population visible when reporting the trend.
 
 <Callout type="example" title="Slack's Day-One PMF Signal">
 When Slack launched publicly in August 2013, it signed up 8,000 companies in a single day, without any paid advertising. Within 24 hours of launch, it had 15,000 active users. By February 2015, daily active users had reached 500,000, and the company was adding $1 million in new annual contracts every 11 days. The metric that confirmed PMF was not the growth rate itself, it was near-zero churn among teams that hit the activation milestone of exchanging 2,000 messages. Teams refused to go back to email. CEO Stewart Butterfield described it as "the product selling itself."
@@ -128,15 +126,13 @@ When Spotify launched in 2006, music piracy was the dominant behavior. People do
 
 Spotify's PMF insight: people did not want to own music. They wanted access to all music, instantly, at a reasonable price. The legal streaming model solved the same job (listen to any song, any time) that piracy had been doing, but without the risk.
 
-By the time Spotify launched in the US in 2011, it already had 10 million users in Europe. By 2024, it had 626 million users across 180+ markets. That growth was not driven by marketing excellence alone, it was driven by a product that solved a genuinely underserved pain in a way no legal alternative had.
+Spotify illustrates the value of repeated use. For a streaming service, listening again after the trial can tell you more than the number of people who downloaded the app.
 
 ### Case Study 3: New Coke's PMF Failure (1985)
 
 This is the textbook example of what happens when you mistake one type of customer data for PMF.
 
-In 1985, Coca-Cola ran 190,000+ taste tests. Blind taste testers preferred New Coke over both Classic Coke and Pepsi. By the numbers, the data said "launch it."
-
-They launched. Consumers flooded the company with 8,000 complaints per day. After just 79 days, Coca-Cola reversed the decision and brought back Classic Coke.
+A blind taste test asks which sample someone prefers. Replacing the familiar drink also asks shoppers to give up a brand experience they may value.
 
 The taste tests measured the wrong thing. PMF is not just about whether customers like the product in isolation, it is about whether the product fits the full context of their life, identity, and habits. The emotional attachment to Classic Coke was invisible in a taste test but very real in the market.
 
@@ -148,8 +144,8 @@ The taste tests measured the wrong thing. PMF is not just about whether customer
 |---|---|---|
 | Sean Ellis test | % who say "very disappointed" if product disappeared | 40% or above |
 | Retention curve | % of users still active at day 30/60/90 | Curve flattens (stops falling) |
-| NPS (Net Promoter Score) | Likelihood to recommend, scored 0-10 | Above 40 is strong; above 50 is exceptional |
-| Churn rate (B2B SaaS) | % of customers who cancel per month | Below 5-7% indicates good fit |
+| NPS (Net Promoter Score) | Percentage of promoters minus percentage of detractors | Compare similar audiences over time |
+| Churn rate | Share of initial customers who cancel in a period | Compare cohorts at the same age |
 | Word-of-mouth rate | % of new signups from referral | Rising share of organic referrals |
 
 <Callout type="warning">

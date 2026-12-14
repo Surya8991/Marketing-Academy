@@ -2,6 +2,8 @@
 
 Plan for the 12 fixes in [SEO_AEO_GEO_AUDIT_2026-11-20.md](SEO_AEO_GEO_AUDIT_2026-11-20.md). Approved 2026-11-20 ("Yes, do fix all of these"). Nothing here is committed or pushed until the owner asks.
 
+> **Local update, 2026-12-14.** See the [lesson audit](LESSON_AUDIT.md) for the 146 flagged files and the separate AMP correction. The original 369 figure below is historical and used a different check. All 655 lesson routes now have a named author and linked profiles in structured data. The owner selected `academy.suryalokesh.me`. [Live domain setup](DOMAIN_SETUP.md) remains unverified. Changes are local pending release approval.
+
 **Status (2026-11-20):** steps 1-7 done and pushed to `main`; step 8 (owner questions) open. Deviations from the plan: the shared helpers live in `src/lib/site.ts` (not `env.ts`); lessons are not linked to the 7 comparison pages (low value, skipped); the `/about` Organization lists the founder already named in the page's own text, but lessons still carry the Organization as author.
 
 ## Scope, and what needs the owner
@@ -61,7 +63,7 @@ Plan for the 12 fixes in [SEO_AEO_GEO_AUDIT_2026-11-20.md](SEO_AEO_GEO_AUDIT_202
 - Local production check on port 3005 (unregister the service worker first): one H1, dates, FAQ JSON-LD, project links present while collapsed, og:image tags, sitemap contents. Re-run the audit's crawl and analysis scripts to compare against the baseline numbers.
 - Docs: AGENTS.md rules (lesson-dates script, `h1` mapping, FAQ format feeds JSON-LD, `SITE_URL`), `docs/PROJECT_LOG.md` session row, README Key Files.
 
-### Step 8. Ask the owner
+### Step 8. Original owner questions from November
 - Fix 3 scope: all 369 lessons, the affiliate-marketing category first, or the highest-traffic lessons only.
 - Fix 11: the `Person` author name and the official profile URLs.
 - Fix 12: the domain, once bought.

@@ -10,8 +10,7 @@
  *
  * Theme integration:
  *   Reads CSS variables (--foreground, --muted, --border, --accent) at render time
- *   so diagrams match the current light/dark theme automatically. Also registers a
- *   prefers-color-scheme media query listener to re-render when the OS theme changes.
+ *   so diagrams match the current light/dark theme automatically. Re-renders when the site theme changes.
  *
  * XSS protection:
  *   Mermaid renders user-supplied chart strings into SVG. The SVG is sanitized with
@@ -246,31 +245,16 @@ export default function Mermaid({ chart, caption }: MermaidProps) {
       }
     }
 
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-
-    // Site theme is driven by the `data-theme` attribute (see ThemeToggle.tsx), NOT the OS
-    // preference. Read it first; fall back to the OS query only for "system"/unset.
-    const isDarkNow = () => {
-      const attr = document.documentElement.getAttribute("data-theme");
-      if (attr === "dark") return true;
-      if (attr === "light") return false;
-      return mq.matches;
-    };
-
+    const isDarkNow = () => document.documentElement.dataset.theme === "dark";
     render(isDarkNow());
 
     // Re-render when the user toggles the in-app theme (data-theme attribute flips)
     const observer = new MutationObserver(() => render(isDarkNow()));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    // Re-render on OS theme change too, covers "system" mode where data-theme is absent
-    const onChange = () => render(isDarkNow());
-    mq.addEventListener("change", onChange);
-
     return () => {
       cancelled = true; // prevent stale async render from overwriting a newer one
       observer.disconnect();
-      mq.removeEventListener("change", onChange);
     };
   }, [visible, chart, mermaidId]); // re-runs when visible, or when chart/id changes
 

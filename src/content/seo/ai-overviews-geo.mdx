@@ -16,7 +16,7 @@ Google search used to give you a list of links. Now, millions of searches return
 - AI Overviews appeared on about 47% of Google queries in Q1 2026, up from 32% a year earlier, and queries that trigger one see zero-click rates averaging 83% (rising to 93% inside Google's newer AI Mode).
 - GEO (Generative Engine Optimization) means making your content easy for AI to find, quote, and credit, not tricking it.
 - Structure beats length: a two-sentence definition followed by a numbered list beats a 500-word essay every time.
-- Trust signals matter as much as format: named authors, cited research, and schema markup all increase your odds of being cited.
+- Named authors and links to original research help readers check an answer.
 - Ahrefs' 2026 study of 75,000 brands found web mentions predict AI Overview citation roughly 3x better than backlinks, and cited sources still earn 35% more organic clicks and 91% more paid clicks than uncited ones on the same query.
 
 ## What Changed in Search
@@ -72,7 +72,7 @@ GEO is not a replacement for SEO, it is an extension of it. Here is the core log
 
 **Structured formatting.** Numbered lists, definition blocks, comparison tables, and FAQ sections are the formats AI retrieval systems parse most efficiently. A wall of prose is hard to excerpt cleanly. A numbered how-to list is trivially easy.
 
-**Credibility signals.** AI Overviews draw from the same trust signals Google has always used, named authors with credentials, links to primary research, current publication dates, and schema markup (machine-readable labels that tell the AI what type of content a page contains). Think of each page as a potential deposition: every claim should be citable, sourced, and unambiguous.
+**Credibility signals.** Name the author, link to primary research and date time-sensitive claims. [Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) requires indexing and snippet eligibility for generative search and says no special markup is needed.
 
 **Brand mentions over backlinks.** The research is clear: getting your brand name mentioned in context across Reddit threads, YouTube comments, review sites, and forums is now more valuable for AI visibility than collecting backlinks. AI models are trained on the whole internet, not just link graphs.
 
@@ -89,7 +89,7 @@ mindmap
     Credibility
       Named authors
       Cited research
-      Schema markup
+      Verifiable sources
       Fresh dates
     Brand Presence
       Reddit mentions
@@ -146,7 +146,7 @@ The second version is structured for both humans and AI retrieval. The AI can qu
 </Callout>
 
 <Callout type="warning">
-**Treating GEO as separate from E-E-A-T.** Adding bullet points and FAQ schema to thin, untrustworthy content does not work. AI Overviews draw from the same authority signals Google has always used. A site with anonymous authors, no cited sources, and sparse external recognition will not be cited no matter how well formatted it is. Fix the trust signals first, then optimize the format.
+**Treating GEO as separate from E-E-A-T.** A bulleted list can make instructions easier to follow, but readers still need evidence. For a product review, show how you tested it and explain any limits.
 </Callout>
 
 <Callout type="tip">
@@ -166,7 +166,7 @@ For every important page on your site, run through these:
 3. Is there a TL;DR or Key Takeaway block near the top?
 4. Does the page have a named author with a bio and credentials?
 5. Are statistics cited with source names and years?
-6. Is schema markup (Article, HowTo, FAQ) implemented?
+6. Can Google index the page and display a snippet from it?
 7. Has the topic been discussed authentically on Reddit, forums, or YouTube?
 8. Are there 5+ interlinked articles on related sub-topics pointing to this page?
 
@@ -252,5 +252,5 @@ For every important page on your site, run through these:
 
 ## Related Concepts
 - [E-E-A-T](/learn/seo/eeat), the trust and expertise framework Google uses to evaluate sources, which directly determines whether your content is eligible to appear in AI Overviews
-- [Schema & Structured Data](/learn/seo/schema-structured-data), machine-readable markup that helps AI systems understand what type of content a page contains and how to attribute it correctly
+- [Schema & Structured Data](/learn/seo/schema-structured-data) covers how to describe visible facts for supported rich results.
 - [Content Clusters](/learn/seo/content-clusters), building deep topical coverage across interlinked pages, which signals the breadth of expertise AI models look for when selecting authoritative sources

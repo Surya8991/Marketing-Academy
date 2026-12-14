@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Behavioral Email Triggers",
   level: "Advanced",
-  summary: "Send because they did X, not because it is Tuesday, the most relevant email you can send.",
+  summary: "Decide which customer actions warrant an email and when to stop an automated sequence.",
 };
 
 # Behavioral Email Triggers
@@ -16,17 +16,17 @@ This is fundamentally different from broadcast email (newsletters, promotions se
 
 ## Real-World Example
 
-Lands' End, the American clothing retailer, built a behavioral trigger program using first-party data: email activity, purchase history, browsing behavior, and product interest signals. They created more than 15 personalized trigger emails tied to specific customer actions. The result was a 158% higher conversion rate than the industry average, sustained over time because each email arrived at a moment of genuine intent.
+[Klaviyo’s flow documentation](https://help.klaviyo.com/hc/en-us/articles/115002779051) distinguishes an entry trigger from a profile filter. The trigger can start a sequence, while filters determine whether an individual qualifies for a message.
 
 <Callout type="example">
-**Lands' End: 158% higher conversion rate with behavioral triggers**
+**When a shopper buys between messages**
 
-Lands' End replaced generic batch emails with 15+ trigger sequences tied to real customer actions, browsing, buying, clicking, and going quiet. Each email matched the moment. Conversion rates ran 158% above the industry average. The program worked because relevance beat frequency.
+A shopper starts checkout and leaves. Before the next reminder, check whether the order is complete. If it is, skip the reminder and send the normal receipt.
 </Callout>
 
 ## Why It Matters
 
-Triggered emails generate up to 10 times more revenue than standard broadcast campaigns (Omnisend, 2024). Abandoned cart emails alone carry an average open rate of 45%, compared to roughly 20-25% for a typical newsletter.
+In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent.
 
 The business problem behavioral triggers solve is relevance at scale. A human salesperson naturally follows up when a prospect shows interest. Behavioral triggers replicate that instinct automatically, for thousands of customers at once, without requiring a human to watch every click.
 
@@ -80,7 +80,7 @@ Marketers set up triggers for every action and forget to connect them. A custome
 <Callout type="tip">
 **Start with one high-value trigger, not ten average ones.**
 
-Cart abandonment or the welcome sequence will almost always outperform everything else combined. Nail the timing, the copy, and the exit logic on one trigger before you build the next. Complexity is the enemy of execution.
+Try a welcome sequence or cart reminder first if the underlying events are reliable. Measure completed actions and opt-outs before expanding.
 </Callout>
 
 ## The One-Line Takeaway

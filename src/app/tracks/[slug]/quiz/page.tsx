@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!track) return {};
   return {
     title: `${track.title} Quiz`,
-    description: `Test your knowledge across all ${track.lessons.length} lessons in the ${track.title}.`,
+    ...pageShare(`Test your knowledge across all ${track.lessons.length} lessons in the ${track.title}.`, track.title, "Track quiz"),
     alternates: { canonical: `/tracks/${slug}/quiz` },
   };
 }

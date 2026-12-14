@@ -32,6 +32,10 @@ a rewritten commit.
 
 ---
 
+### Local pre-push checks
+
+Where the shared hook is installed, verify `git config --get core.hooksPath` points to `.githooks`. The local hook runs the build only with `PREPUSH_FULL=1`. Run the full chain below even if the hook is unavailable.
+
 ## 0. Sync with `main` first
 
 - [ ] `git fetch origin`, then `git log --oneline HEAD..origin/main`, see what
@@ -53,14 +57,9 @@ npm run build
 - [ ] `tsc` reports no errors
 - [ ] `eslint` reports 0 errors (warnings are reviewed, not auto-blocking,
       but a NEW warning your change introduced still needs a look)
-- [ ] `npm test` reports the full count passing, 0 failed (currently 75,
-      the number grows; note it going up, investigate if it goes down)
+- [ ] `npm test` reports the full count passing, 0 failed. Compare against the previous run and investigate any decrease.
 - [ ] `npm run build` prints `✓ Compiled successfully` **and** the full route
-      table with no `Error occurred prerendering page` lines, this repo
-      statically generates 1,700+ pages (642 lessons, 800+ projects, 155+
-      glossary terms, 26 tracks); a single bad prerender is easy to miss in
-      a wall of successful ones, so actually scan for the word `Error`, don't
-      just check the exit code
+      table with no `Error occurred prerendering page` lines. Scan for `Error` as well as checking the exit code. Some routes render on demand.
 - [ ] Run these **in this order**, a build can succeed on code that fails
       `tsc`/`eslint` if you skip straight to `npm run build` (Next's build
       does its own type-check, but running `tsc --noEmit` first gives a

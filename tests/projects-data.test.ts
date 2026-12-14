@@ -25,28 +25,48 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import type { Project } from "@/lib/projects/types";
+import { projectCatalog, projectPreview, stepLessonUrls, trackProjects } from "@/lib/project-catalog";
+import { getTrack } from "@/lib/tracks";
 import { CASE_COMPANIES } from "@/lib/case-companies";
 import { TOOLS } from "@/lib/tools-directory";
+import { AI_MARKETING_PROJECTS } from "@/lib/projects/ai-marketing";
 import { ANALYTICS_PROJECTS } from "@/lib/projects/analytics";
+import { BRAND_STRATEGY_PROJECTS } from "@/lib/projects/brand-strategy";
 import { CONTENT_PROJECTS } from "@/lib/projects/content";
 import { COPYWRITING_PROJECTS } from "@/lib/projects/copywriting";
+import { CRO_PROJECTS } from "@/lib/projects/cro";
 import { EMAIL_PROJECTS } from "@/lib/projects/email";
+import { EVENTS_EXPERIENTIAL_PROJECTS } from "@/lib/projects/events-experiential";
 import { FUNDAMENTALS_PROJECTS } from "@/lib/projects/fundamentals";
 import { GROWTH_PROJECTS } from "@/lib/projects/growth";
 import { MENTAL_MODELS_PROJECTS } from "@/lib/projects/mental-models";
 import { PAID_ADS_PROJECTS } from "@/lib/projects/paid-ads";
+import { PR_COMMUNICATIONS_PROJECTS } from "@/lib/projects/pr-communications";
+import { PRODUCT_MARKETING_PROJECTS } from "@/lib/projects/product-marketing";
+import { PSYCHOLOGY_PROJECTS } from "@/lib/projects/psychology";
 import { SEO_PROJECTS } from "@/lib/projects/seo";
+import { SOCIAL_PROJECTS } from "@/lib/projects/social";
+import { TOOLS_PROJECTS } from "@/lib/projects/tools";
 
 const MODULES: Record<string, Record<string, Project[]>> = {
-  analytics: ANALYTICS_PROJECTS,
-  content: CONTENT_PROJECTS,
-  copywriting: COPYWRITING_PROJECTS,
-  email: EMAIL_PROJECTS,
-  fundamentals: FUNDAMENTALS_PROJECTS,
-  growth: GROWTH_PROJECTS,
+  "ai-marketing": AI_MARKETING_PROJECTS,
+  "analytics": ANALYTICS_PROJECTS,
+  "brand-strategy": BRAND_STRATEGY_PROJECTS,
+  "content": CONTENT_PROJECTS,
+  "copywriting": COPYWRITING_PROJECTS,
+  "cro": CRO_PROJECTS,
+  "email": EMAIL_PROJECTS,
+  "events-experiential": EVENTS_EXPERIENTIAL_PROJECTS,
+  "fundamentals": FUNDAMENTALS_PROJECTS,
+  "growth": GROWTH_PROJECTS,
   "mental-models": MENTAL_MODELS_PROJECTS,
   "paid-ads": PAID_ADS_PROJECTS,
-  seo: SEO_PROJECTS,
+  "pr-communications": PR_COMMUNICATIONS_PROJECTS,
+  "product-marketing": PRODUCT_MARKETING_PROJECTS,
+  "psychology": PSYCHOLOGY_PROJECTS,
+  "seo": SEO_PROJECTS,
+  "social": SOCIAL_PROJECTS,
+  "tools": TOOLS_PROJECTS,
 };
 
 const companyIds = new Set(CASE_COMPANIES.map((c) => c.id));
@@ -60,21 +80,6 @@ for (const [category, mod] of Object.entries(MODULES)) {
   }
 }
 
-/**
- * Heading ids as rehype-slug generates them: lowercase, punctuation stripped,
- * whitespace collapsed to hyphens. Mirrors scripts/audit-projects.mjs.
- */
-function headingIdsFor(category: string, slug: string): Set<string> | null {
-  const mdxPath = path.join(process.cwd(), `src/content/${category}/${slug}.mdx`);
-  if (!fs.existsSync(mdxPath)) return null;
-  const mdx = fs.readFileSync(mdxPath, "utf8");
-  const headings = [...mdx.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => m[1].trim());
-  return new Set(
-    headings.map((h) =>
-      h.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-")
-    )
-  );
-}
 
 describe("projects: referential integrity", () => {
   it("every companyId resolves to a real CASE_COMPANIES entry", () => {
@@ -104,14 +109,16 @@ describe("projects: referential integrity", () => {
     }
   });
 
-  it("every lessonAnchor resolves to a real heading in its lesson's MDX", () => {
+  it("every lessonAnchor resolves to a real heading in its lesson's MDX", async () => {
+    const { headingIdsFor } = await import("../scripts/lesson-headings.mjs");
     for (const { category, slug, project } of allProjects) {
-      const headingIds = headingIdsFor(category, slug);
-      if (headingIds === null) continue; // covered by the MDX-exists test below
       const anchors = [
         ...(project.steps ?? []).map((s) => s.lessonAnchor),
         ...(project.stages ?? []).map((s) => s.lessonAnchor),
       ];
+      if (!anchors.length) continue;
+      const headingIds = headingIdsFor(path.join("src/content", category, slug + ".mdx"));
+      assert.ok(headingIds, project.id);
       for (const raw of anchors) {
         const anchor = raw.replace(/^#/, "");
         assert.ok(
@@ -252,6 +259,36 @@ describe("projects: simulation-specific rules", () => {
             `${project.id}, stage ${stage.stageId}, option ${opt.id}: nextStageId "${opt.nextStageId}" is neither a real stage nor a terminal sentinel (${[...TERMINAL_STAGE_IDS].join(", ")})`
           );
         }
+      }
+    }
+  });
+});
+
+describe("project catalog", () => {
+  it("lists each authored project once and keeps full briefs out of catalog rows", () => {
+    const ids = [...allProjects.map(p => p.project.id), ...trackProjects.map(p => p.id)];
+    assert.deepEqual(projectCatalog.map(p => p.id).sort(), ids.sort());
+    assert.equal(new Set(ids).size, ids.length);
+    for (const entry of [...projectCatalog, ...allProjects.map(p => projectPreview(p.project))]) {
+      assert.ok(entry.companyName);
+      assert.ok(!("steps" in entry || "stages" in entry || "sampleOutput" in entry));
+    }
+  });
+
+  it("places the capstone last and resolves milestone links to actual lesson headings", async () => {
+    const { headingIdsFor } = await import("../scripts/lesson-headings.mjs");
+    assert.equal(trackProjects.filter(p => p.trackSlug === "solo-founder" && p.capstone).length, 1);
+    for (const p of trackProjects) {
+      const track = getTrack(p.trackSlug);
+      const row = projectCatalog.find(r => r.id === p.id);
+      assert.ok(track && row?.track && row.category === track.slug);
+      assert.equal(row.capstone, p.capstone);
+      assert.ok(track.lessons[p.afterLessonIndex]);
+      if (row.capstone) assert.equal(p.afterLessonIndex, track.lessons.length - 1);
+      for (const url of stepLessonUrls(row, p)) {
+        const [route, anchor] = url.split("#");
+        assert.ok(track.lessons.some(l => route === "/learn/" + l.category + "/" + l.slug), url);
+        assert.ok(headingIdsFor(route.replace("/learn/", "src/content/") + ".mdx")?.has(anchor), url);
       }
     }
   });

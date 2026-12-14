@@ -4,71 +4,94 @@ export const lessonMeta = {
   summary: "What a US company must collect and file when paying domestic and international affiliates, including 1099-NEC thresholds and W-8BEN forms.",
 };
 
-Nobody starts an affiliate program thinking about tax forms, then a year in you're paying dozens of people across a dozen countries and realize you've built an unintentional compliance headache. Get the paperwork right early, it's far easier than fixing it after the IRS notices a gap.
+Two affiliates earn $2,400 each for promoting your product. One receives a check directly from your business, while the other receives a payment through a qualifying payment network. Should the same company issue both tax forms?
+
+Before approving a payout, check who the payee is, what the payment covers, where the work happened and who settles the transaction. Each detail can change the answer.
+
+<Callout type="info">
+This lesson covers US federal reporting for a business paying independent affiliates for promotional services. Ask a qualified tax adviser to review your program, particularly when a contract also covers licensing, resale or work in several countries.
+</Callout>
 
 ## The domestic case: 1099-NEC
 
-If you pay a US-based affiliate $600 or more in a calendar year by direct deposit, ACH, wire, or check, you're required to file Form 1099-NEC with the IRS and send a copy to the affiliate, with a January 31 filing deadline. That threshold is changing though: starting with the 2026 tax year, the reporting threshold rises to $2,000, so check which rule year applies before you file.
+Start with [Form W-9](https://www.irs.gov/instructions/iw9) for a US person. It gives your finance team the payee's name, taxpayer identification number (TIN) and federal tax classification.
 
-Here's the part that trips people up: if you pay affiliates through PayPal or a credit-card-based processor instead of ACH or check, you generally don't file the 1099-NEC yourself. The payment processor reports that income on Form 1099-K instead, since they're the one who moved the money.
+For a direct payment to a nonexempt US independent contractor, **Form 1099-NEC** generally reports what your business paid for services during the calendar year. [The IRS sets different thresholds by payment year](https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return).
 
-- Collect a **Form W-9** from every US affiliate before their first payout, it captures their legal name, entity type, and Taxpayer ID Number
-- Track cumulative payouts per affiliate per year, not per payment, since the $600 (or $2,000 from 2026) threshold is an annual total
-- File by January 31 for the prior tax year, both to the IRS and to the affiliate
-- Late filing penalties run $60 to $310 per form, and they compound fast once you're managing a program with real scale
+| Year paid | Federal reporting threshold for these services |
+|---|---|
+| 2025 | $600 |
+| 2026 | $2,000 |
+| After 2026 | Check IRS Publication 1099 for the inflation-adjusted amount |
+
+For example, four direct payments of $500 to the same eligible sole proprietor in 2026 total $2,000. The annual total reaches the threshold, even though no single transfer does.
+
+[IRS filing instructions](https://www.irs.gov/instructions/i1099mec) generally exempt payments to corporations, with exceptions. A business name ending in “LLC” alone does not tell you whether it is taxed as a corporation.
+
+**Check the payment route.** Payment card transactions and qualifying third-party network transactions fall under the Form 1099-K rules. The settlement entity handles applicable reporting, so exclude those payments from your own 1099-NEC calculation.
+
+A payout app can offer different payment services. Check the transaction type with the provider and remember that [1099-K reporting has its own thresholds](https://www.irs.gov/businesses/understanding-your-form-1099-k).
 
 <Callout type="warning">
-Collect the W-9 before the first payout, not after. Chasing tax paperwork from an affiliate who's already been paid is far harder than making it a gate on their onboarding flow.
+The normal deadline to file Form 1099-NEC with the IRS and provide the recipient's copy is January 31 of the following year. Under the IRS weekend and holiday rule, the deadline for 2026 payments moves from Sunday, January 31 to Monday, February 1, 2027.
 </Callout>
 
 ## The international case: W-8BEN and W-8BEN-E
 
-A 1099 is a domestic US reporting requirement, it does not apply to affiliates based outside the United States. Instead, international affiliates need to complete a **W-8BEN** (for individuals) or **W-8BEN-E** (for business entities), a form that certifies their foreign status to the IRS.
+An overseas address alone cannot tell you which form to request. For example, a US citizen living abroad generally uses Form W-9.
 
-The W-8BEN matters for a specific reason: it determines whether you're required to withhold US tax from that affiliate's payout before it leaves your account. Depending on whether the affiliate's country has a tax treaty with the US, the default withholding rate can run as high as 30% without the form on file, or a reduced treaty rate with it.
+A foreign individual who owns the income may document foreign status with [Form W-8BEN](https://www.irs.gov/instructions/iw8ben). A foreign entity may need [Form W-8BEN-E](https://www.irs.gov/instructions/iw8bene), while intermediaries and some other payees require different documentation.
 
-At year end, US companies furnish a **Form 1042-S** to any international affiliate who earned income, or had tax withheld, from the program during that tax year. This is the international counterpart to the domestic 1099-NEC, and skipping it is a common gap once programs expand past US borders.
+The affiliate gives the form to the payer or withholding agent. Finance uses the documentation along with the type and source of the income to determine reporting and withholding.
+
+For personal services, [the IRS generally looks at where the work was performed](https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income). The location of the paying company or bank alone does not settle that question.
 
 <Callout type="example">
-A US SaaS company runs an affiliate program with partners in India, the UK, and Brazil. Each completes a W-8BEN on signup. The UK affiliate's country has a favorable tax treaty, so no withholding applies; without a treaty in place, the company would default to withholding 30% of that affiliate's payout before sending it.
+Suppose a US company pays a documented nonresident individual for promotional services performed entirely outside the United States. That service income is generally foreign-source, and [the 2026 Form 1042-S instructions](https://www.irs.gov/pub/irs-prior/i1042s--2026.pdf) generally exclude foreign-source income from reporting.
+
+If the same affiliate travels to the US to deliver part of the campaign, record the work locations and dates. Finance may need to allocate the compensation between US and foreign sources and assess withholding, treaty eligibility and Form 1042-S reporting.
 </Callout>
 
 ## Building this into your program, not bolting it on
 
-The cleanest way to handle this at scale is making tax form collection a hard gate before an affiliate's first payout clears, not a follow-up email after they've already earned commission. Most modern affiliate platforms (Refersion, Tipalti, Tax1099) can automate W-9 and W-8BEN collection and even auto-generate 1099-NEC and 1042-S filings at year end.
+Ask your finance team to approve the onboarding questions and designate who can view tax documents. Store forms in the approved secure system and keep taxpayer IDs out of shared campaign trackers.
 
-Manually chasing tax forms from hundreds of affiliates in December is a miserable, error-prone project. Automating it at onboarding means the form is already on file long before the deadline crunch arrives.
+1. Record the payee's tax status and the type of work covered by the agreement.
+2. Collect the appropriate documentation before the first payout and route exceptions to finance.
+3. Track payment dates, gross amounts, payment channels and any tax withheld.
+4. Reconcile totals by payee and payment route each month, including payouts across multiple campaigns.
+5. Review changes in status or work location before the next payment.
 
-- Gate first payout behind a completed W-9 (US) or W-8BEN/W-8BEN-E (international)
-- Use a platform that auto-classifies affiliates by country and routes the correct form
-- Reconcile payout totals against filed 1099/1042-S amounts each January, not after a mismatch surfaces
-- Consult a tax professional once your program crosses into multiple countries, treaty rules vary enough that generic advice stops being reliable
+Test the process with a fictitious partner who earns $1,500 by direct transfer and $900 through a qualifying payment network in 2026. With no backup withholding or other exception, the $1,500 direct total falls below the 1099-NEC threshold even though the campaign dashboard shows $2,400.
 
 ## The backup withholding trap
 
-Here's a gap that catches even organized programs: if a US affiliate never returns a completed W-9, or the Taxpayer ID Number they provide doesn't match IRS records, you may be required to apply **backup withholding**, holding back 24% of every future payout and remitting it directly to the IRS rather than paying the affiliate in full.
+**Backup withholding** means the payer keeps back tax from a reportable payment and sends it to the IRS. The [IRS rate is 24%](https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding).
 
-This isn't optional once triggered. Most affiliate platforms won't apply it automatically unless you configure the rule yourself, so a program that gates payout on "some" tax form but doesn't verify TIN matches can end up under-withholding without realizing it.
+For a nonexempt US contractor who supplies no TIN or an obviously invalid one, [IRS guidance requires immediate backup withholding on reportable payments](https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding-b-program). If the IRS later sends a name and TIN mismatch notice, follow the notice procedures and deadlines with finance.
 
 <Callout type="example">
-An affiliate program pays a US-based creator $3,000 across a quarter without ever collecting a W-9, assuming the platform "handles it." At year end, the affiliate never returns the form, and the company should have withheld 24% ($720) from those payouts starting 30 days after the first request went unanswered. Instead it owes that shortfall itself, since the IRS holds the payer responsible for backup withholding it failed to apply, not the unresponsive payee.
+A reportable $3,000 service payment is subject to backup withholding. Withhold $3,000 × 0.24 = $720 and pay the affiliate $2,280.
+
+If your business withheld federal tax under the backup withholding rules, [file Form 1099-NEC for that compensation even below the usual reporting threshold](https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return).
 </Callout>
 
 ## Common mistakes that create IRS exposure
 
-- **Assuming the payment processor always handles reporting.** ACH and wire payouts still require you to file the 1099-NEC yourself; only card-network and certain third-party processor payments shift to 1099-K.
-- **Never triggering backup withholding on missing or mismatched W-9s.** The 24% withholding requirement is automatic once a form request goes unanswered past the deadline, not something you can quietly skip.
-- **Treating every international affiliate as tax-exempt because they're "outside the US."** Without a completed W-8BEN on file, the default withholding rate is 30%, treaty rates never apply automatically.
-- **Filing 1099s based on payments made, not income earned in that tax year.** A December payout for November's sales belongs to the year it was actually paid, a common reconciliation error.
-- **Skipping state-level filing requirements.** Several states require their own 1099 copy or have different thresholds than the federal $600 (soon $2,000) rule, and missing a state filing is a separate penalty from missing the federal one.
+- **Choosing a tax form from the mailing address.** Confirm US or foreign tax status and the type of payee.
+- **Counting the same payment twice.** Separate qualifying network payments from direct payments before calculating totals.
+- **Assuming a treaty automatically removes withholding.** Ask finance to confirm coverage, eligibility and the required documents.
+- **Using the sales date for the annual payment total.** Reconcile against the calendar year in which the business actually paid the affiliate.
+- **Stopping at federal reporting.** Have finance check the relevant state requirements separately.
 
-Getting this system built once means every future affiliate just flows through it. That's the whole point, compliance should be infrastructure, not an annual fire drill.
+A reliable payout report should explain why each amount was included, excluded or sent for review.
 
 <ResourceList resources={[
-  { title: "Do You Need to Send a 1099 to Your Affiliates? Tax Rules for DTC Brands", url: "https://www.referralcandy.com/blog/do-you-need-to-send-a-1099-to-your-affiliates-tax-rules-for-dtc-brands-in-2025", type: "article", free: true },
-  { title: "Affiliate Tax Compliance Made Easy: W-9, W-8BEN and Beyond", url: "https://www.i-payout.com/blog/affiliate-tax-compliance-made-easy-w-9-w-8ben-and-beyond", type: "article", free: true },
-  { title: "Automating Affiliate Taxes: W9s, 1099s for Affiliates", url: "https://blog.goaffpro.com/automating-affiliate-taxes-how-to-handle-w9-1099-forms/", type: "article", free: true },
-  { title: "IRS Instructions for Form W-8BEN", url: "https://www.irs.gov/forms-pubs/about-form-w-8-ben", type: "docs", free: true },
+  { title: "IRS reporting thresholds by payment year", url: "https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return", type: "docs", free: true },
+  { title: "IRS instructions for Forms 1099-MISC and 1099-NEC", url: "https://www.irs.gov/instructions/i1099mec", type: "docs", free: true },
+  { title: "IRS instructions for requesters of Forms W-8", url: "https://www.irs.gov/instructions/iw8", type: "docs", free: true },
+  { title: "IRS Form 1042-S instructions for 2026", url: "https://www.irs.gov/pub/irs-prior/i1042s--2026.pdf", type: "docs", free: true },
+  { title: "IRS backup withholding guidance", url: "https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding-b-program", type: "docs", free: true },
   { title: "WsCube Tech, Affiliate Payouts and Tax Compliance (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Affiliate+Payouts+and+Tax+Compliance", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Affiliate & Partner Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Affiliate+%26+Partner+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Affiliate & Partner Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Affiliate+%26+Partner+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

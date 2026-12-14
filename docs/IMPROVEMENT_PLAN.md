@@ -11,7 +11,7 @@ the `CATEGORY_INDEX` bundle regression, no `llms.txt`, no monetization/lead-capt
 
 ---
 
-## ⭐ Recommended priority: remaining open work (2026-09-17)
+## Priorities updated 2026-12-14
 
 Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested features first.
 
@@ -22,18 +22,13 @@ Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested fea
 4. ~~**#28 Re-engagement email**~~, ✅ code-complete (2026-09-17).
 5. ~~**#30 Superadmin dashboard + user management**~~, ✅ code-complete (2026-09-17). Owner asked to build it directly instead of waiting for review.
 
-**Tier 2, SEO/AEO + growth**
-6. **#10 Global search** covers glossary/tools/projects (not just lessons+tracks).
-7. **#6d Blog build** (design ready; also lands #9 author/date signals on fresh content).
-8. **#2 remaining freshness**, lesson byline + Article `dateModified`/`datePublished`; `digital-marketing-cheat-sheet` 2026 data refresh.
-9. **#6c / #6 remaining**, meta-description quality; glossary-list `ItemList`/`DefinedTermSet`.
+**Tier 2, SEO and growth**
 
-**Tier 3, Perf / polish / decisions**
-10. **#29 Lesson-page "related" clutter** `⭐ owner-flagged`, dedupe the 3 stacked related/nav blocks into one row (quick, high visual payoff).
-11. **#12 Client-bundle trims**, `CASE_COMPANIES`/`TOOLS`/`PROJECTS_INDEX` off the client.
-12. **#13 Route loading skeletons.**
-13. **#14 IA dedup**, `/interview-prep` vs `/interview-questions`, cheat-sheet routes.
-14. **#16 `bigProject` XP** `⚠️ decision`, wire capstone or drop the tier.
+Global search, bylines, publication dates and sharing cards are on the release branch. The blog (#6d) and a full lesson index (#6e) remain separate projects.
+
+**Tier 3, performance and navigation**
+
+The release branch includes the related-lesson cleanup (#29), smaller project previews (#12), loading states (#13), links between related hubs (#14) and 100 XP for track capstones (#16). GEO access (#21) passed local SQLite checks. Production migration and live sign-in remain pending.
 
 **Tier 4, LAST (large batch)**
 15. **#22 Per-lesson interlink map** (642 lessons; 9 SEO done, resume category-by-category on Sonnet). **Owner note (2026-09-17): paused, owner will resume this personally.**
@@ -54,27 +49,27 @@ Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested fea
 ### P1: Real gaps, moderate effort
 - [x] **6. Structured data gaps**, ✅ DONE (2026-09-17). Added `BreadcrumbList` JSON-LD to `compare/[slug]`, `cheat-sheets/[category]`, `digital-marketing-cheat-sheet`, and `projects/[category]/[slug]` (+ a `LearningResource` schema on project pages). Verified in browser. *(Glossary-list `ItemList`/`DefinedTermSet`, minor, deferred; individual terms already carry `DefinedTerm`.)*
 - [x] **6b. Title double-suffix bug (~30 pages)**, ✅ DONE (2026-09-17). Stripped `| Marketing Academy` from the **document** title on 30 pages (left `openGraph.title` branded, since the template doesn't apply there). Verified in browser: `/about` → "About | Marketing Academy" (was doubled). `tsc`/lint clean. *(See Perspective 9.)*
-- [ ] **6c. Meta description quality**, `glossary/[slug]` description is a hard `slice(0,155)` (cuts mid-word); interior pages (glossary term, interview category, cheat-sheet category, compare) set no page-specific `openGraph`/image → generic social cards.
+- [x] **6c.** Glossary descriptions use word boundaries. Interior glossary, interview, cheat-sheet, comparison and hub pages have specific share images. (2026-12-14, release branch)
 - [ ] **6d. Blog / articles hub**, ✅ APPROVED by owner (2026-09-17), design below; build queued as a future task. A content-education site has no fresh-article surface, the most linkable, AI-citable, keyword-targetable content shape. See **"Blog design"** section below.
-- [ ] **6e. Interlinking depth**, `/learn` index links only 5 lessons/category (`PREVIEW_COUNT`), so 642 lessons sit 3 clicks deep with no master index; no topical-cluster hubs; contextual in-body cross-links between related lessons are sparse (only the structured RelatedLessons/RelatedConcepts blocks). *(See Perspective 9.)*
-- [ ] **7. In-place core navigation**, make lesson Prev/Next + "Continue where you left off" navigate in the same tab (keep cross-references new-tab).
+- [ ] **6e. Interlinking depth.** The learning index previews three lessons per category. The shared search index covers all lesson entries. The owner is handling in-body links separately under #22.
+- [ ] **7. In-place core navigation.** The proposed same-tab change for previous, next and recently viewed lessons conflicts with the new-tab convention in AGENTS Rule 60. Keep the current behavior pending a product decision.
 - [x] **8. Accessibility fixes**, ✅ DONE (2026-09-17). `error.tsx` red box → theme-aware rgba; search input `type=search` + `aria-label`; notes textarea `aria-label`; `Callout` label text → `--foreground` (was failing-AA `-500` on tint, icon stays brand-coloured). Newsletter `aria-live` moot (component deleted). Verified in browser. `tsc`/lint clean.
-- [ ] **9. Author/citability signals (AEO)**, Article `datePublished` + named `Person` author (E-E-A-T); render `lessonMeta.summary` as an extractable TL;DR/direct-answer block.
-- [ ] **10. Global search scope**, add glossary (158), tools (157), projects (803) to `/search` + ⌘K (currently lessons + tracks only).
+- [x] **9. Author and citation details.** The lesson header shows a summary and author. The article metadata includes the named author and dates from the lesson history. (Verified locally 2026-12-14)
+- [x] **10.** Global search covers lessons, tracks, projects, glossary terms and tools. Both interfaces fetch the same static index on demand. (2026-12-14, release branch)
 - [x] **11. `robots.ts`**, ✅ DONE (2026-09-17). `disallow` `/api/` + 8 personal routes; added `robots: { index: false }` metadata to achievements/settings/account/login/skill-map/certificates(+[slug] via a new server layout)/search. Verified: robots.txt + `/settings` `noindex, nofollow`.
-- [ ] **12. `CASE_COMPANIES` / `PROJECTS_INDEX` / `TOOLS` client-bundle trimming**, pass minimal props instead of importing full data modules into `"use client"` files.
+- [x] **12.** Company names and tool choices are resolved on the server. Project cards use previews and the public catalog loads on demand. (2026-12-14, release branch)
 
 ### P2: Polish / cleanup / decisions
-- [ ] **13. Route `loading.tsx` skeletons**, client pages flash blank divs.
-- [ ] **14. IA de-duplication**, `/interview-prep` vs `/interview-questions`; `/cheat-sheets` vs `/digital-marketing-cheat-sheet`. Pick canonical + cross-link.
-- [ ] **29. Lesson-page "related" clutter, dedupe the stacked blocks** `⭐ owner-flagged (2026-09-17, screenshot)`, the bottom of every lesson stacks **THREE** near-identical navigation blocks: **RELATED CONCEPTS** (`RelatedConcepts.tsx`, curated from `lessonMeta.relatedConcepts`) + **You Might Also Like** (`RelatedLessons.tsx`, auto first-3-same-category) + **Prev/Next**. They overlap heavily (e.g. "Search Intent" appeared 3×, "On-Page SEO" 2× in one screenshot) → 6–9 redundant cards. This is the duplication AGENTS.md Rule 51/53 already flagged. **Fix (preferred): show only ONE related-cards row**, when a lesson has curated `relatedConcepts`, render those and **hide "You Might Also Like"** (or filter out lessons already shown above); fall back to the auto "You Might Also Like" only when no curated concepts exist. Result: `[3 Related cards] → [Prev/Next]`. Touches the lesson page (`learn/[category]/[lesson]/page.tsx`) + `RelatedLessons.tsx`/`RelatedConcepts.tsx`. Low risk, high visual payoff.
+- [x] **13.** Loading skeletons cover the learning catalog, lesson reader, projects and search. (2026-12-14, release branch)
+- [x] **14.** Interview prep links to the question bank from a practice plan. Both hubs and the two distinct cheat-sheet resources have self-canonicals and reciprocal links. (2026-12-14, release branch)
+- [x] **29.** One row of related lessons prefers authored picks and excludes previous and next destinations. The reader retains sequential navigation. (2026-12-14, release branch)
 - [x] **15. `/compare/[slug]` "coming soon" copy**, ✅ DONE (2026-09-17). Replaced the "coming soon" promise with an honest label + a cross-link to the comparisons hub.
-- [ ] **16. `bigProject` XP tier (100 XP) unreachable** `⚠️ DECISION`, defined in `engagement.ts` but no project awards it. Needs a product call: designate capstone projects to grant it, or drop the tier. Left open.
-- [ ] **17. Dead newsletter code**, orphaned component + 501 endpoint. Finish or delete. *(see #20)*
+- [x] **16.** Final track capstones award 100 XP. Solo Founder has the first one. The other three milestones award 40 XP each. (2026-12-14, release branch)
+- [x] **17. Newsletter cleanup.** The old component and endpoint have already been removed. (Verified locally 2026-12-14)
 - [x] **18. Doc drift**, ✅ DONE (2026-09-17). README routes table: added `/review`, `/compare`(+`/[slug]`), `/tools/geo-audit`, `/quizzes`, `/llms.txt`, `/robots.txt`. AGENTS.md Rule 41's now-false claim is corrected by the new `category-index.ts` module + Rule 79/#5 note. *(A dedicated Rule 41 amendment is optional follow-up.)*
 - [x] **19. PostHog consent**, ✅ DONE (2026-09-17, owner: disable autocapture). `layout.tsx` init now sets `autocapture:false, disable_session_recording:true, respect_dnt:true` (keeps only the PII-free explicit `capture()` events + pageleave). No banner needed.
 - [x] **20. Monetization / newsletter**, ✅ DONE (2026-09-17, owner: remove dead code). Deleted orphaned `NewsletterSignup.tsx` + `/api/newsletter` (501 stub). README updated. *(Broader monetization/audience-capture strategy remains an open owner decision, no code path today.)*
-- [ ] **21. `⚠️ DECISION`, `/api/geo-audit` abuse vector**, unauthenticated, in-memory rate limit, proxies paid Groq. Needs a decision (auth-gate, shared-store limit, or usage cap).
+- [x] **21.** GEO Auditor requires an active account and enforces a shared 10-attempt window per minute per account. Deploy migration 0003 before rollout. (2026-12-14, release branch)
 
 ### 🏁 LAST: largest task (run after everything above)
 - [ ] **22. Per-lesson interlink map (642 lessons)** `🏁 FINAL / HUGE`, **IN PROGRESS.** For **each lesson**, weave **2–3 internal links** (to related lessons/glossary) and **2–3 external authoritative links** **INLINE into the article body** (owner clarification 2026-09-17: contextual anchors in the prose, NOT end sections like "## Related Concepts"/"## Further Reading").
@@ -206,7 +201,7 @@ Added 2026-09-17 per owner request. Some overlaps with SEO/AEO above; collected 
 ### Interlinking / crawlability
 | # | Finding | Ref |
 |---|---|---|
-| 6e | `/learn` index links only 5 lessons/category (`PREVIEW_COUNT=5`) → 642 lessons 3 clicks deep, no full master index | `learn/page.tsx:20` |
+| 6e | `/learn` index previews 3 lessons/category (`PREVIEW_COUNT=3`) → 642 lessons 3 clicks deep, no full master index | `learn/page.tsx:20` |
 | 7 | Sitewide `target="_blank"` on internal lesson links (incl. Prev/Next) fragments sessions + dwell signals | many (see Perspective 1/2) |
 |, | No topical-cluster hub pages (pillar→cluster internal-linking model) |, |
 |, | No in-body contextual cross-links between related lessons (only structured Related blocks) |, |

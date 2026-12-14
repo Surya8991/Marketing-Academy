@@ -1,41 +1,22 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import Fuse from "fuse.js";
-import { CATEGORIES, flatLessons, type FlatLesson } from "@/lib/curriculum";
-import { TRACKS, type Track } from "@/lib/tracks";
+import { Search, ArrowRight } from "lucide-react";
+import { CATEGORY_INDEX } from "@/lib/category-index";
+import { useSearchIndex } from "@/lib/useSearchIndex";
 import LevelBadge from "@/components/LevelBadge";
-import { Search, ArrowRight, Map } from "lucide-react";
+import SearchQuerySync from "@/components/SearchQuerySync";
 
-const ALL_LESSONS: FlatLesson[] = flatLessons();
-
-// Session 85 branch-cleanup follow-up: tracks were never searchable here at
-// all (lessons only), so "SEO track" or "B2B marketer" returned nothing even
-// though both are real pages. A single discriminated-union index keeps one
-// Fuse instance and one results list instead of two parallel search UIs.
-type SearchItem =
-  | { kind: "lesson"; lesson: FlatLesson }
-  | { kind: "track"; track: Track };
-
-const ALL_ITEMS: SearchItem[] = [
-  ...ALL_LESSONS.map((lesson) => ({ kind: "lesson" as const, lesson })),
-  ...TRACKS.map((track) => ({ kind: "track" as const, track })),
-];
-
-const fuse = new Fuse(ALL_ITEMS, {
-  keys: [
-    { name: "lesson.title", weight: 3 },
-    { name: "track.title", weight: 3 },
-    { name: "lesson.summary", weight: 2 },
-    { name: "track.description", weight: 2 },
-    { name: "lesson.categoryTitle", weight: 1 },
-    { name: "lesson.level", weight: 0.5 },
-  ],
-  threshold: 0.35,
-  includeScore: true,
-  minMatchCharLength: 2,
-});
+const TYPES = {
+  all: "All results",
+  lesson: "Lessons",
+  track: "Tracks",
+  project: "Projects",
+  glossary: "Glossary",
+  tool: "Tools",
+};
+const PAGE_SIZE = 30;
 
 const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
 
@@ -68,41 +49,31 @@ export default function SearchClient() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeLevel, setActiveLevel] = useState<string>("all");
 
-  const isFiltered = activeCategory !== "all" || activeLevel !== "all";
+  const [type, setType] = useState("all");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const lessonFilters = activeCategory !== "all" || activeLevel !== "all";
+  const showEmptyState = !query.trim() && type === "all" && !lessonFilters;
+  const { search, failed, retry } = useSearchIndex(!showEmptyState);
+  const filteredResults = useMemo(
+    () => search && !showEmptyState ? search(query, type, activeCategory, activeLevel) : [],
+    [search, query, type, activeCategory, activeLevel, showEmptyState],
+  );
 
-  const searchResults = useMemo<SearchItem[]>(() => {
-    const q = query.trim();
-    if (!q) {
-      return isFiltered ? ALL_LESSONS.map((lesson) => ({ kind: "lesson" as const, lesson })) : [];
-    }
-    return fuse.search(q).map((r) => r.item);
-  }, [query, isFiltered]);
-
-  // Category/level filter chips only mean anything for lessons (a track spans
-  // several categories and levels by design), so a track result quietly drops
-  // out once either filter is active rather than trying to force a match.
-  const filteredResults = useMemo<SearchItem[]>(() => {
-    if (!isFiltered) return searchResults;
-    return searchResults.filter((item) => {
-      if (item.kind !== "lesson") return false;
-      const categoryMatch =
-        activeCategory === "all" || item.lesson.categorySlug === activeCategory;
-      const levelMatch =
-        activeLevel === "all" || item.lesson.level === activeLevel;
-      return categoryMatch && levelMatch;
-    });
-  }, [searchResults, activeCategory, activeLevel, isFiltered]);
-
-  const showEmptyState = !query.trim() && !isFiltered;
+  function chooseType(value: string) {
+    setType(value);
+    setActiveCategory("all");
+    setActiveLevel("all");
+    setLimit(PAGE_SIZE);
+  }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-3xl font-semibold text-[var(--foreground)] mb-2">Search Lessons</h1>
+      <h1 className="text-3xl font-semibold text-[var(--foreground)] mb-2">Search the academy</h1>
       <p className="text-[var(--muted-foreground)] mb-8">
-        Search across all {ALL_LESSONS.length} marketing lessons.
+        Find lessons, tracks, practice projects, glossary terms and tools.
       </p>
 
-      {/* Search input */}
+      <SearchQuerySync onQuery={setQuery} />
       <div className="relative mb-6">
         <Search
           size={18}
@@ -111,56 +82,71 @@ export default function SearchClient() {
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_SIZE); }}
           placeholder="Search for a topic, concept, or tool…"
-          aria-label="Search lessons and tracks"
+          aria-label="Search the academy"
           autoFocus
           className="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] text-sm"
         />
       </div>
 
-      {/* Category filter chips */}
-      <div className="relative mb-3">
-        <div className="overflow-x-auto flex gap-2 pb-2 -mx-1 px-1">
-          <Chip active={activeCategory === "all"} onClick={() => setActiveCategory("all")}>
-            All
+      <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Result type">
+        {Object.entries(TYPES).map(([value, label]) => (
+          <Chip
+            key={value}
+            active={value === (lessonFilters ? "lesson" : type)}
+            onClick={() => chooseType(value)}
+          >
+            {label}
           </Chip>
-          {CATEGORIES.map((cat) => (
-            <Chip
-              key={cat.slug}
-              active={activeCategory === cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
-            >
-              {cat.title}
-            </Chip>
-          ))}
-        </div>
+        ))}
       </div>
 
-      {/* Level filter chips */}
-      <div className="relative mb-6">
-        <div className="overflow-x-auto flex gap-2 pb-2 -mx-1 px-1">
-          <Chip active={activeLevel === "all"} onClick={() => setActiveLevel("all")}>
-            All Levels
-          </Chip>
-          {LEVELS.map((level) => (
-            <Chip
-              key={level}
-              active={activeLevel === level}
-              onClick={() => setActiveLevel(level)}
-            >
-              {level}
-            </Chip>
-          ))}
-        </div>
-      </div>
+      {(type === "all" || type === "lesson") && (
+        <fieldset className="min-w-0">
+          <legend className="text-xs text-[var(--muted-foreground)] mb-2">Filter lessons by topic and level</legend>
+          <div className="relative mb-3">
+            <div className="overflow-x-auto flex gap-2 pb-2 -mx-1 px-1">
+              <Chip active={activeCategory === "all"} onClick={() => setActiveCategory("all")}>
+                All topics
+              </Chip>
+              {CATEGORY_INDEX.map((cat) => (
+                <Chip
+                  key={cat.slug}
+                  active={activeCategory === cat.slug}
+                  onClick={() => { setActiveCategory(cat.slug); setLimit(PAGE_SIZE); }}
+                >
+                  {cat.title}
+                </Chip>
+              ))}
+            </div>
+          </div>
 
-      {/* Empty state: show categories */}
+          {/* Level filter chips */}
+          <div className="relative mb-6">
+            <div className="overflow-x-auto flex gap-2 pb-2 -mx-1 px-1">
+              <Chip active={activeLevel === "all"} onClick={() => setActiveLevel("all")}>
+                All Levels
+              </Chip>
+              {LEVELS.map((level) => (
+                <Chip
+                  key={level}
+                  active={activeLevel === level}
+                  onClick={() => { setActiveLevel(level); setLimit(PAGE_SIZE); }}
+                >
+                  {level}
+                </Chip>
+              ))}
+            </div>
+          </div>
+
+        </fieldset>
+      )}
       {showEmptyState ? (
         <div>
           <p className="text-xs text-[var(--muted-foreground)] mb-4 font-data">Browse by topic</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {CATEGORIES.map((cat, idx) => (
+            {CATEGORY_INDEX.map((cat, idx) => (
               <Link
                 key={cat.slug}
                 href={`/learn/${cat.slug}`}
@@ -171,13 +157,17 @@ export default function SearchClient() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate group-hover:text-[var(--accent)] transition-colors">{cat.title}</p>
-                  <p className="text-xs text-[var(--muted-foreground)] tabular-nums">{cat.lessons.length} lessons</p>
+                  <p className="text-xs text-[var(--muted-foreground)] tabular-nums">{cat.lessonCount} lessons</p>
                 </div>
                 <ArrowRight size={14} strokeWidth={1.5} className="shrink-0 text-[var(--muted-foreground)] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
             ))}
           </div>
         </div>
+      ) : failed ? (
+        <p role="alert">Search is unavailable. <button className="underline" onClick={retry}>Try again</button></p>
+      ) : !search ? (
+        <p role="status">Loading search…</p>
       ) : (
         <>
           {/* Result count */}
@@ -190,61 +180,41 @@ export default function SearchClient() {
           {/* Results */}
           {filteredResults.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-[var(--muted-foreground)] text-lg">No lessons found for that search.</p>
+              <p className="text-[var(--muted-foreground)] text-lg">No results found for that search.</p>
               <p className="text-[var(--muted-foreground)] text-sm mt-2">Try a different term, e.g. &ldquo;funnel&rdquo;, &ldquo;email&rdquo;, &ldquo;TikTok&rdquo;</p>
             </div>
           ) : (
             <ul className="divide-y divide-[var(--border)]">
-              {filteredResults.map((item) =>
-                item.kind === "track" ? (
-                  <li key={`track-${item.track.slug}`}>
-                    <Link
-                      href={`/tracks/${item.track.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start justify-between gap-4 py-4 group"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-[var(--foreground)] font-medium group-hover:text-[var(--accent)] transition-colors truncate">
-                          {item.track.title}
-                        </p>
-                        <p className="text-sm text-[var(--muted-foreground)] mt-0.5 line-clamp-1">
-                          {item.track.description}
-                        </p>
-                        <p className="text-xs text-[var(--muted-foreground)] mt-1">
-                          {item.track.lessons.length}-lesson track
-                        </p>
-                      </div>
-                      <span className="shrink-0 mt-0.5 inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "rgba(234, 88, 12, 0.15)", color: "rgba(234, 88, 12, 0.9)" }}>
-                        <Map size={10} /> Track
-                      </span>
-                    </Link>
-                  </li>
-                ) : (
-                  <li key={`${item.lesson.categorySlug}/${item.lesson.slug}`}>
-                    <Link
-                      href={`/learn/${item.lesson.categorySlug}/${item.lesson.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start justify-between gap-4 py-4 group"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-[var(--foreground)] font-medium group-hover:text-[var(--accent)] transition-colors truncate">
-                          {item.lesson.title}
-                        </p>
-                        <p className="text-sm text-[var(--muted-foreground)] mt-0.5 line-clamp-1">
-                          {item.lesson.summary}
-                        </p>
-                        <p className="text-xs text-[var(--muted-foreground)] mt-1">
-                          {item.lesson.categoryTitle}
-                        </p>
-                      </div>
-                      <LevelBadge level={item.lesson.level} className="shrink-0 mt-0.5" />
-                    </Link>
-                  </li>
-                )
-              )}
+              {filteredResults.slice(0, limit).map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    prefetch={false}
+                    className="flex items-start justify-between gap-4 py-4 group"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs text-[var(--muted-foreground)] mb-1 capitalize">
+                        {item.type}
+                        {item.category && ` · ${CATEGORY_INDEX.find(cat => cat.slug === item.category)?.title}`}
+                      </p>
+                      <p className="font-medium group-hover:text-[var(--accent)] transition-colors break-words">
+                        {item.title}
+                      </p>
+                      <p className="text-sm text-[var(--muted-foreground)] mt-0.5 line-clamp-2">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    {item.level ? <LevelBadge level={item.level} className="shrink-0 mt-1" />
+                      : <ArrowRight size={16} className="mt-1 shrink-0 text-[var(--muted-foreground)]" />}
+                  </Link>
+                </li>
+              ))}
             </ul>
+          )}
+          {filteredResults.length > limit && (
+            <button className="mt-4 underline" onClick={() => setLimit(n => n + PAGE_SIZE)}>Show more results</button>
           )}
         </>
       )}

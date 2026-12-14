@@ -6,36 +6,31 @@ export const lessonMeta = {
 
 # Analytics 101
 
-If you cannot define a "session" or a "user," you cannot trust a single number in your dashboard. This lesson gives you the working vocabulary of modern web analytics. When a stakeholder asks "why did traffic drop?" you will be able to answer. It is written for marketers, founders, and product managers who inherited a Google Analytics 4 (GA4) property and feel like everyone else is speaking a different language.
+A colleague asks why traffic went up while trial sign-ups fell. To answer, you need to know what Google Analytics 4 (GA4) counts and which actions your site actually reports.
 
 ## Quick Summary
 
-- Every interaction on your website is recorded as an **event** in GA4. Sessions group events. Users own sessions.
-- GA4's "Users" card actually shows **Active Users**: people who had a meaningful visit, not just any visit.
-- A session ends after **30 minutes of inactivity**, not when the browser tab closes.
-- Vanity metrics (total pageviews, follower counts) look impressive but rarely tie to revenue. Track **actionable metrics** instead.
-- 88% of marketers use analytics tools daily, but most only look at the surface numbers. Learn the vocabulary and you will stand out.
+- GA4 records tracked actions as **events** and groups them into **sessions**.
+- A new web visitor can count as an **active user** even on a brief visit.
+- The default session timeout is **30 minutes of inactivity**.
+- Track outcomes such as completed trials alongside page views.
 
 ## What Analytics Actually Is
 
-Web analytics is the practice of measuring how people interact with your site or app, then using those measurements to make better decisions. Think of it like a store security camera crossed with a receipt printer. The camera shows you what people did. The receipt shows you what they bought. Analytics combines both.
+Web analytics measures how people interact with a website or app so you can decide what to change. Start with a single visit to your pricing page.
 
-In GA4, every interaction is recorded as an **event** (a data point about one action). Events are grouped into **sessions** (one continuous visit). Sessions are tied to **users** (individual people). That is the entire data model in three words: events, sessions, users.
+A visitor opens the page (`page_view`) and scrolls until 90% of its height has come into view (`scroll`, with enhanced measurement enabled). They click an internal trial button and complete registration.
 
-**Concrete example:** A visitor lands on your pricing page (event: `page_view`), scrolls 75% down (event: `scroll`), clicks "Start Trial" (event: `click`), and signs up (event: `sign_up`). Those four events belong to one session, attributed to one user.
+Your team can track the button with a custom `trial_click` event and send `sign_up` when the account is created. Those two actions need their own implementation.
 
 ## Why This Matters
 
-Analytics is no longer optional for any business with a website. According to Forrester Consulting's 2024 research, companies that incorporate customer behavioral data into their marketing see:
+Imagine your site records 100 trial button clicks but only 40 completed registrations. Counting clicks as trials would overstate sign-ups by 60.
 
-- **83% improvement** in customer acquisition costs
-- **78% increase** in customer satisfaction
-- **72% boost** in ROI
-
-The global web analytics market was valued at $6.26 billion in 2025 and is projected to reach $25.7 billion by 2034. Companies were also projected to put over 30% of their marketing budgets into customer-experience analytics by 2025, a share that has kept climbing since. If you cannot read the dashboard, you cannot defend the budget.
+Check whether the sign-up form actually lost visitors or whether the completion event failed. Compare the 40 recorded sign-ups with eligible accounts created during the same period.
 
 <Callout type="info">
-In 2024, Google renamed "conversions" to "key events" inside GA4. If you are reading old tutorials or looking at older screenshots, you will see the word "conversions" where modern GA4 now says "key events." Do not panic, they mean the same thing. The vocabulary changed, the concept did not.
+A **key event** flags a business outcome in Analytics. You can also create an advertising conversion based on that event, as [Google explains in its reporting guide](https://support.google.com/analytics/answer/13965727).
 </Callout>
 
 ## The 5 Terms You Must Know
@@ -43,31 +38,30 @@ In 2024, Google renamed "conversions" to "key events" inside GA4. If you are rea
 Learn these five terms in order. They build on each other like floors of a building.
 
 <Mermaid chart={`graph TD
-  A[User visits page] --> B[Event fires]
-  B --> C{Session active?}
-  C -- Yes --> D[Add to session]
-  C -- No --> E[Start new session]
-  D --> F{Engaged session?}
-  E --> F
-  F -- Yes --> G[Count as Active User]
-  F -- No --> H[Excluded from Active Users]
-  G --> I[Key Event fired?]
-  I -- Yes --> J[Conversion counted]
-  I -- No --> K[Regular session]`} />
+  A[Visitor opens pricing page] --> B[Record page_view]
+  B --> C{Trial button clicked?}
+  C -- Yes --> D[Record custom trial_click]
+  C -- No --> E[No trial start observed]
+  D --> F{Account created?}
+  F -- Yes --> G[Record sign_up as a key event]
+  F -- No --> H[Check where registration stopped]`} />
 
 ### 1. Event
 
-Any tracked interaction. GA4 automatically tracks these without any setup: `page_view`, `session_start`, `first_visit`, `scroll`, `click`. You can also define your own custom events (for example, `video_play` or `form_submit`).
+An event is a tracked interaction. With [enhanced measurement](https://support.google.com/analytics/answer/9216061) enabled, the standard `scroll` event fires once per page at 90% depth, and `click` tracks outbound links with some exceptions for cross-domain measurement.
 
-Each event can carry up to 25 **parameters** (extra details). For example, a `click` event could carry parameters like `button_label: "Start Trial"` and `page: "pricing"`. This makes your data queryable and useful.
+Events can carry **parameters**, or extra details. For example, sending `button_location` with a value of `hero` on `trial_click` lets you distinguish the top button from the footer button.
 
 ### 2. Session
 
-A group of events from one user in one visit. A session starts on the first event and ends after **30 minutes of inactivity**. Important: unlike the older Universal Analytics, GA4 does NOT start a new session when a user clicks a campaign link mid-visit. This is a major reason why session counts look lower in GA4 than in older reports.
+A session groups the events from one visit. [GA4's default timeout](https://support.google.com/analytics/answer/9191807) is **30 minutes of inactivity**, and an administrator can change it.
+
+A new campaign link clicked mid-visit does not restart a GA4 session.
 
 ### 3. Engaged Session
 
-Not all sessions are equal. An engaged session is one that meets at least one of these three criteria:
+Under the default settings, a web session is engaged if it meets at least one of these criteria.
+
 - Lasted **longer than 10 seconds**
 - Fired at least one **key event**
 - Had at least **2 page views**
@@ -76,13 +70,15 @@ This is GA4's quality filter. A user who landed and immediately hit the back but
 
 ### 4. User (vs. Active User)
 
-A user is a unique visitor, identified by a client ID stored in a browser cookie. If you log users in, you can also pass a User ID to track them across devices.
+**Total users** counts distinct users who recorded an event in your date range. A browser identifier can represent one visitor, but the same person on two devices may appear twice.
 
-**Active Users** is the number GA4 shows by default on its home screen. It only counts users who had at least one engaged session. This is different from the older Universal Analytics "Users" count, which included anyone who landed, even instant bouncers. Never compare GA4 Active Users to Universal Analytics Users as if they are the same metric.
+On the web, [Google counts an active user](https://support.google.com/analytics/answer/12253918) when it records an engaged session, a `first_visit` event or the `engagement_time_msec` parameter.
+
+A new visitor who leaves after three seconds can therefore count as active through `first_visit` even if their session was unengaged.
 
 ### 5. Key Event
 
-Formerly called "conversions." A key event is any event you have flagged as a meaningful business outcome: `purchase`, `sign_up`, `lead_submit`, `book_demo`. You decide which events become key events based on your goals. If everything is a key event, nothing is. Pick 1 to 3 outcomes per funnel stage.
+A key event is an event that matters to your business, such as `sign_up` or `purchase`. In the trial example, use `trial_click` to diagnose interest and `sign_up` to measure completed registrations.
 
 ## The Three Questions That Replace Every Report
 
@@ -100,14 +96,10 @@ This is the most important concept in the entire lesson. There are two types of 
 
 **Vanity metrics** look good in a report but do not connect to revenue or decisions. Examples: total pageviews, total social media followers, number of emails sent.
 
-**Actionable metrics** connect directly to business outcomes and tell you what to do next. Examples: conversion rate, cost per acquisition (CAC), engagement rate, revenue per session.
+**Actionable metrics** help you choose what to do. If the number of trial clicks stays steady while the share of people completing sign-up drops, test the registration form.
 
 <Callout type="example">
-Netflix reportedly runs over 250 A/B tests per year using behavioral analytics data. In the early 2010s, they used analytics to discover that adding a specific type of thumbnail (a character's face showing emotion) increased click-through rates significantly. Their decision to personalize thumbnails per user was driven entirely by event-level data, not gut instinct. The insight only became visible because they were tracking the right actionable metric: content click-through rate, not just total streams.
-</Callout>
-
-<Callout type="example">
-Airbnb used analytics data in 2017 to discover that listings with professional photos had significantly higher booking rates. This was a data-driven insight from tracking user behavior (time spent on listing pages, bounce rate from listing to booking). They built a photography program around this finding. Revenue impact was directly tied to acting on an actionable metric rather than watching vanity metrics like total site visits.
+Suppose you spent $600 to acquire 12 new paying customers. Your customer acquisition cost (CAC) is $50 per customer if that $600 includes all relevant acquisition costs.
 </Callout>
 
 ## The S.M.A.R.T. Framework for Analytics Goals
@@ -153,30 +145,24 @@ Different channels need different metrics. Here is where to focus:
 ## Common Mistakes
 
 <Callout type="warning">
-**Mistake 1: Comparing GA4 numbers to Universal Analytics numbers directly.** They measure differently. Session counts, user counts, and bounce rates all changed definitions when GA4 launched. If you see a "traffic drop" in 2023-2024 that aligns with a switch to GA4, the data model changed, not your traffic.
+**Comparing GA4 directly with Universal Analytics.** Check user and session definitions before interpreting a change across the migration.
 
-**Mistake 2: Marking every event as a key event.** If 15 events are all key events, your "conversion rate" is meaningless. Pick the 1 to 3 events that directly represent revenue or pipeline.
+**Marking every event as a key event.** If page views qualify, nearly every visit may appear to reach a business goal.
 
-**Mistake 3: Stuffing context into event names.** `button_click_pricing_page_hero_v2_mobile` is a reporting nightmare. Use parameters instead: `event: click`, `location: hero`, `page: pricing`, `device: mobile`. Parameters are filterable and reusable.
+**Stuffing context into event names.** A reusable event such as `trial_click` with a location parameter makes it easier to compare buttons.
 
-**Mistake 4: Reading session counts without engagement rate.** A 40% jump in sessions paired with a 50% drop in engagement rate almost always means bot traffic or a broken tracking setup, not real growth.
+**Reading sessions without engagement.** A rise in sessions alongside a fall in engagement could reflect traffic mix or a tracking issue. Check by source and device.
 
-**Mistake 5: Tracking without a goal.** Data without a question to answer is just storage cost. Define your S.M.A.R.T. goal before opening the dashboard.
+**Tracking without a goal.** State the decision the report will inform before adding more events.
 </Callout>
 
 ## Privacy and First-Party Data (The 2024-2025 Shift)
 
-One more concept that every beginner needs to know right now: the data landscape is changing fast.
+A first-party cookie can help your site recognize a returning browser. A third-party cookie can allow an embedded service to recognize a browser across sites.
 
-As of 2026, over 80% of the global population is covered by data protection laws (GDPR in Europe, CCPA in California, and many others), a share that keeps climbing as more countries pass legislation. Third-party cookies, the old way of tracking users across websites, are being phased out.
+On April 22, 2025, [Google confirmed that Chrome would keep third-party cookie controls in Settings](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps). Incognito blocks them by default.
 
-What this means for you:
-
-- **First-party data** (data collected on your own site, with user consent) is now the most valuable asset in marketing analytics.
-- **Consent management** (giving users a choice about being tracked) is no longer optional in most markets.
-- GA4 was built for this world. Its privacy-first architecture is one reason Google pushed everyone to migrate from Universal Analytics.
-
-You do not need to become a privacy lawyer. You do need to know that your analytics data is only as reliable as your consent setup.
+Test your analytics with different consent choices and browser settings. Document which visits can appear in your report before treating missing events as lost customers.
 
 ## The One-Line Takeaway
 
@@ -186,15 +172,15 @@ You do not need to become a privacy lawyer. You do need to know that your analyt
 
 ### What is a session in Google Analytics 4?
 
-A session is a group of events from one user in one visit. It starts on the first event and ends after 30 minutes of inactivity, and GA4 does not start a new session when a user clicks a campaign link mid-visit.
+A session groups events from one visit. By default it ends after 30 minutes of inactivity, and a new campaign click during the visit does not restart it.
 
 ### What is the difference between users and active users in GA4?
 
-A user is a unique visitor identified by a client ID in a browser cookie. Active Users, the number GA4 shows by default, only counts users who had at least one engaged session, so it is not the same as the old Universal Analytics Users count.
+Total users counts distinct users with an event in the date range. On the web, an engaged session, a first_visit event or the engagement_time_msec parameter can qualify a user as active.
 
 ### What counts as an engaged session in GA4?
 
-A session is engaged if it lasted longer than 10 seconds, fired at least one key event, or had at least 2 page views. A visitor who lands and immediately hits the back button does not count as an engaged session.
+With the default web settings, a session is engaged if it lasts longer than 10 seconds, records at least one key event or includes at least two page views.
 
 ### What is the difference between vanity metrics and actionable metrics?
 

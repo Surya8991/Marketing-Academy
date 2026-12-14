@@ -36,27 +36,8 @@
  * exact path and the aggregation described in `procedure`).
  *
  * ---------------------------------------------------------------------------
- * A note on `ProjectStep.lessonAnchor` for a MULTI-lesson project
- * ---------------------------------------------------------------------------
- * `ProjectStep.lessonAnchor` was designed for a single-lesson `Project`
- * (see src/lib/projects/mental-models.ts's header comment: it is rendered as
- * a literal `href="#${lessonAnchor}"` by `ProjectStep.tsx`, which assumes
- * every step's heading lives on the one lesson page the project is attached
- * to). A `TrackBigProject` has no such single page, it renders inside
- * `TrackLessonList` on the track page (PROJECTS_PLAN.md 2.7's planned
- * `TrackProjectCard.tsx`, not yet built). There is currently no per-step
- * field naming which lesson (of the several in `synthesizes`) a given step's
- * anchor belongs to.
- *
- * Resolution used here: every `lessonAnchor` below is still the exact,
- * verified rehype-slug id of a real heading (per the hard requirement that
- * it "resolve to that heading's id"), computed from the actual MDX file
- * named in that step's `where` comment. `TrackProjectCard.tsx`, when built,
- * will need to resolve which lesson each step belongs to before it can link
- * correctly — the straightforward approach is matching the anchor id against
- * each `synthesizes` lesson's heading id list (one match should be unique in
- * practice) rather than assuming the bare `#id` href pattern `ProjectStep.tsx`
- * uses today. Flagging this now so it isn't rediscovered as a bug later.
+ * Each step names its source lesson because heading IDs can recur across a track.
+ * Only the explicitly marked final capstone earns bigProject XP.
  */
 
 import type { TrackBigProject } from "@/lib/projects/types";
@@ -98,6 +79,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "map-competitors",
           concept: "Mapping Loopwork against real competitor positioning to find an actual gap",
+          lessonSlug: "value-proposition",
           lessonAnchor: "the-four-levels-of-a-value-proposition",
           theoryRecap:
             "A value proposition only means something relative to what else a buyer could choose. The four levels (functional, emotional, social, identity) are where you differentiate; the target audience is where you decide who you're differentiating for.",
@@ -141,6 +123,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "four-levels-draft",
           concept: "Drafting and pressure-testing the four-level value proposition",
+          lessonSlug: "value-proposition",
           lessonAnchor: "how-to-write-your-first-draft",
           theoryRecap:
             "A first draft only earns its place once it survives the 'so what' test three times: state the claim, ask 'so what' out loud, restate one level deeper, repeat until the answer is a reason a specific person would care, not a feature list.",
@@ -177,6 +160,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "cac-from-funnel",
           concept: "Forecasting channel-level CAC from a real 30-day funnel export",
+          lessonSlug: "marketing-math",
           lessonAnchor: "the-four-formulas",
           theoryRecap:
             "CAC is what you spend, divided by how many of those visitors actually become paying customers. It only means something at the channel level, a blended average hides which channel is actually working.",
@@ -219,6 +203,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "ltv-payback",
           concept: "Estimating LTV and payback from a real cohort-retention curve",
+          lessonSlug: "marketing-math",
           lessonAnchor: "how-the-four-metrics-work-together",
           theoryRecap:
             "LTV and payback only mean something together: LTV tells you what a customer is worth over their lifetime, payback tells you how long you wait to get your CAC back. A great LTV with a 24-month payback can still sink a bootstrapped founder.",
@@ -254,6 +239,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "pmf-signal-retention",
           concept: "Reading whether the retention curve actually shows PMF Signal 2 (flattening)",
+          lessonSlug: "product-market-fit",
           lessonAnchor: "the-three-signals-of-pmf",
           theoryRecap:
             "Signal 2 isn't 'retention exists', it's the curve flattening into a horizontal line instead of curving toward zero. A curve that's merely decelerating is a promising trend, not yet a confirmed signal.",
@@ -293,6 +279,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "pmf-signal-toolkit",
           concept: "Building the Sean Ellis PMF survey template for the next 40 signups",
+          lessonSlug: "product-market-fit",
           lessonAnchor: "how-to-measure-pmf-the-practical-toolkit",
           theoryRecap:
             "Signal 1 (the Sean Ellis test) asks one question, \"how would you feel if you could no longer use this product?\", and needs roughly 40 responses before the % who say 'very disappointed' means anything.",
@@ -330,6 +317,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "pmf-when-to-spend",
           concept: "Deciding what the $2,000 pre-seed budget actually funds next",
+          lessonSlug: "product-market-fit",
           lessonAnchor: "pmf-and-marketing-when-to-spend-what",
           theoryRecap:
             "Before PMF is confirmed, marketing spend belongs on cheap signal (surveys, retention tracking, organic content), not on scaling acquisition. Scaling paid spend before retention is proven is the single most common way early-stage budget gets wasted.",
@@ -364,6 +352,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "final-brief-assembly",
           concept: "Assembling the one-page brief and testing it on a cold reader",
+          lessonSlug: "value-proposition",
           lessonAnchor: "why-it-matters",
           theoryRecap:
             "A value proposition that only the founder understands hasn't done its job yet, it has to survive being read cold by someone who wasn't in the room for any of the reasoning.",
@@ -498,6 +487,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "deconstruct-need",
           concept: "Deconstructing each keyword to the actual human need underneath it",
+          lessonSlug: "first-principles-thinking",
           lessonAnchor: "the-playbook-the-three-step-method",
           theoryRecap:
             "First-principles thinking means deconstructing a claim to what's actually true underneath it, questioning the assumption everyone repeats, then rebuilding from there, instead of copying what 'everyone does for SEO'.",
@@ -533,6 +523,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "avoid-borrowed-strategy",
           concept: "Checking whether the emerging plan is derived reasoning or just copying a competitor",
+          lessonSlug: "first-principles-thinking",
           lessonAnchor: "common-mistakes",
           theoryRecap:
             "The most common first-principles failure is borrowed reasoning dressed up as derived reasoning, copying what the market leader does and calling it a strategy, instead of re-deriving from your own actual constraints and audience.",
@@ -566,6 +557,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "raw-opportunity-scan",
           concept: "Running the keyword-research process's expansion stage and surfacing the naive top picks",
+          lessonSlug: "keyword-research",
           lessonAnchor: "the-keyword-research-process",
           theoryRecap:
             "The 4-stage process is: seed list, expand with a tool, filter by intent, evaluate and prioritize. This export is already the output of stage 2, expanded, so the real work starts at stage 3.",
@@ -601,6 +593,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "filter-by-intent-and-icp",
           concept: "Filtering by intent and cross-checking against Loopwork's actual buyer",
+          lessonSlug: "keyword-research",
           lessonAnchor: "stage-3-filter-by-intent",
           theoryRecap:
             "Volume and difficulty tell you how big and how contested a keyword is. Intent tells you what the searcher actually wants to do next, and that's what determines whether they can ever become a customer.",
@@ -634,6 +627,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "prioritize-final-three",
           concept: "Scoring the shortlist and committing to exactly 3 keywords for 90 days",
+          lessonSlug: "keyword-research",
           lessonAnchor: "stage-4-evaluate-and-prioritize",
           theoryRecap:
             "Prioritization under a real constraint (one part-time writer, 90 days) means picking a small number of keywords that together cover the funnel, not a long list that guarantees none of them get finished.",
@@ -669,6 +663,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "match-search-intent",
           concept: "Writing the intent-match brief for the flagship page",
+          lessonSlug: "keyword-research",
           lessonAnchor: "the-search-intent-layer",
           theoryRecap:
             "Ranking isn't the finish line, matching what the searcher expects to see in the first 5 seconds is. A page that ranks but doesn't match intent still loses the click or bounces immediately.",
@@ -702,6 +697,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "onpage-signal-stack",
           concept: "Applying the 8-part on-page signal stack to the flagship page",
+          lessonSlug: "on-page-seo",
           lessonAnchor: "how-on-page-seo-works-the-signal-stack",
           theoryRecap:
             "On-page SEO is 8 stacked signals working together: title tag, URL slug, H1, H2/H3 subheadings, body depth, image alt text, internal links, and meta description. Weak in any one weakens the whole stack.",
@@ -741,6 +737,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "prose-test-draft",
           concept: "Running the prose test on the flagship page's opening paragraph",
+          lessonSlug: "writing-to-think",
           lessonAnchor: "the-playbook-the-prose-test",
           theoryRecap:
             "The prose test: write the argument as real sentences a reader could follow aloud, not a bullet list. If it doesn't hold together read aloud, the thinking underneath it isn't finished yet, no amount of formatting fixes that.",
@@ -773,7 +770,8 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "publishing-cadence",
           concept: "Sequencing the 3 pieces into a cadence one part-time writer can sustain",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonSlug: "what-is-content-marketing",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "A content plan is only real once it's sequenced against actual available time. Three great keyword choices with no realistic calendar behind them is still just a wish list.",
           question:
@@ -807,6 +805,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "will-not-publish-list",
           concept: "Writing the explicit 'will not publish' list",
+          lessonSlug: "content-strategy",
           lessonAnchor: "step-6-write-the-will-not-publish-list",
           theoryRecap:
             "A content plan is defined as much by what it excludes as what it includes. Writing the exclusion list explicitly stops scope creep from quietly eating the 90 days one 'quick extra post' at a time.",
@@ -939,6 +938,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "benchmark-from-real-sends",
           concept: "Setting a real open/click benchmark from an actual SaaS send history",
+          lessonSlug: "email-marketing-101",
           lessonAnchor: "key-metrics-to-track",
           theoryRecap:
             "Open rate, click rate, and unsubscribe rate only mean something against a real baseline. A 'good' number for a cold newsletter and a 'good' number for a welcome email someone is actively expecting are very different.",
@@ -974,6 +974,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "define-email1-job",
           concept: "Defining the single job of email 1, not the whole series",
+          lessonSlug: "email-marketing-101",
           lessonAnchor: "1-welcome-email",
           theoryRecap:
             "The welcome email's job is to confirm the signup was worth it, immediately, not to explain every feature at once.",
@@ -1006,6 +1007,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "why-series-not-single",
           concept: "Confirming a series beats a single email using real focused-vs-generic send data",
+          lessonSlug: "welcome-series",
           lessonAnchor: "why-a-series-beats-a-single-email",
           theoryRecap:
             "A single info-dump welcome email underperforms a short series of focused, single-topic emails, each one easier to act on than a wall of everything at once.",
@@ -1040,6 +1042,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "map-series-structure",
           concept: "Mapping the 4-email arc across the first 7 days",
+          lessonSlug: "welcome-series",
           lessonAnchor: "how-the-series-works",
           theoryRecap:
             "A welcome series typically runs across the first week, each email spaced to match when the new user is likely to need that next piece of information, not on an arbitrary daily cadence.",
@@ -1075,6 +1078,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "design-conditional-split",
           concept: "Designing the one behavioral conditional split the series actually needs",
+          lessonSlug: "welcome-series",
           lessonAnchor: "conditional-splits-the-feature-most-brands-ignore",
           theoryRecap:
             "Most brands send the same welcome series to everyone regardless of what they've actually done. A single well-chosen conditional split (did they take the key action, yes/no) meaningfully improves relevance for almost no added complexity.",
@@ -1108,6 +1112,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "draft-subject-lines",
           concept: "Drafting and predicting 3 subject line variants for email 1",
+          lessonSlug: "welcome-series",
           lessonAnchor: "subject-line-strategy",
           theoryRecap:
             "A welcome email's subject line has an advantage over cold sends, it's expected, so it can be direct rather than needing a curiosity hook to earn the open.",
@@ -1142,6 +1147,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "run-headline-workflow",
           concept: "Running the winning subject line candidate through the headline-writing workflow",
+          lessonSlug: "headlines",
           lessonAnchor: "the-headline-writing-workflow",
           theoryRecap:
             "The headline workflow checks a candidate for specificity, a clear benefit, and whether it survives being read in isolation, out of context, the way an inbox actually presents it.",
@@ -1176,6 +1182,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "check-psychological-triggers",
           concept: "Choosing honest triggers and rejecting manipulative ones for B2B SaaS",
+          lessonSlug: "headlines",
           lessonAnchor: "psychological-triggers-that-work",
           theoryRecap:
             "Psychological triggers work, but not every trigger fits every context. Fake urgency or artificial scarcity on a $15/mo B2B tool reads as manipulative and damages trust with exactly the buyer Loopwork needs to keep.",
@@ -1209,6 +1216,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "draft-aida-body",
           concept: "Drafting the full email 1 body using the AIDA structure",
+          lessonSlug: "copywriting-101",
           lessonAnchor: "how-it-works-the-aida-playbook",
           theoryRecap:
             "AIDA, Attention, Interest, Desire, Action, structures copy so each sentence earns the reader's attention for the next one, rather than front-loading everything at once.",
@@ -1245,6 +1253,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "finalize-specific-cta",
           concept: "Confirming the CTA is specific and low-friction enough for a brand-new user",
+          lessonSlug: "copywriting-101",
           lessonAnchor: "step-4-action",
           theoryRecap:
             "A CTA has to be specific enough that the reader knows exactly what happens next, and low-friction enough that a person 10 minutes into a free trial will actually click it.",
@@ -1339,6 +1348,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
       id: "solo-founder-big-4-north-star-metric-audit",
       trackSlug: "solo-founder",
       afterLessonIndex: 17,
+      capstone: true,
       synthesizes: ["what-is-growth", "north-star-metric", "analytics-101"],
       tier: "big",
       archetype: "audit",
@@ -1367,6 +1377,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "candidate-nsm-from-value",
           concept: "Turning the value statement's verb into a candidate metric",
+          lessonSlug: "what-is-growth",
           lessonAnchor: "step-1-choose-your-north-star-metric",
           theoryRecap:
             "A North Star Metric starts from the verb inside your own value statement, the specific action a customer takes that means they're actually getting the value you promised, not a generic business KPI.",
@@ -1400,6 +1411,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "run-four-step-playbook",
           concept: "Running the candidate through the four-step NSM playbook",
+          lessonSlug: "north-star-metric",
           lessonAnchor: "the-four-step-playbook-to-find-your-nsm",
           theoryRecap:
             "The four-step playbook, write the value statement, turn the verb into a metric, test against three criteria, decompose into input metrics, turns a plausible-sounding candidate into a metric you can actually manage day to day.",
@@ -1434,6 +1446,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "test-three-criteria",
           concept: "Testing the candidate NSM against the three criteria",
+          lessonSlug: "north-star-metric",
           lessonAnchor: "step-3-test-against-three-criteria",
           theoryRecap:
             "A real NSM has to be a leading indicator of value (not a lagging one like revenue), something the team can actually influence, and simple enough to explain to anyone on the team in one sentence.",
@@ -1468,6 +1481,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "check-business-model-pattern",
           concept: "Checking the NSM against known patterns for this business model",
+          lessonSlug: "north-star-metric",
           lessonAnchor: "nsm-patterns-by-business-model",
           theoryRecap:
             "Different business models tend toward different NSM shapes, a seat-based B2B collaboration tool's NSM usually centers on active usage by a team, not individual logins or raw signups.",
@@ -1500,6 +1514,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "loop-vs-funnel-check",
           concept: "Checking whether current acquisition is a loop or still a linear funnel",
+          lessonSlug: "what-is-growth",
           lessonAnchor: "growth-loops-vs-linear-funnels",
           theoryRecap:
             "A linear funnel spends to acquire, once. A growth loop reinvests each new user's output (content, invites, referrals) back into acquiring the next one, compounding rather than resetting to zero every cycle.",
@@ -1532,6 +1547,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "audit-utm-hygiene",
           concept: "Auditing the real UTM export for a genuine tracking bug before trusting any channel numbers",
+          lessonSlug: "analytics-101",
           lessonAnchor: "the-5-terms-you-must-know",
           theoryRecap:
             "Before any channel comparison means anything, confirm what's actually being measured. A 'session' with inconsistent source/medium tagging silently fragments one channel into several, undercounting it in every downstream report.",
@@ -1571,6 +1587,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "actionable-vs-vanity",
           concept: "Separating actionable channel signal from vanity session counts",
+          lessonSlug: "analytics-101",
           lessonAnchor: "actionable-vs-vanity-metrics",
           theoryRecap:
             "A channel with a big session count and a terrible conversion rate is a vanity number if you judge it on volume alone. The actionable read is conversion rate and revenue per session, not raw traffic.",
@@ -1613,6 +1630,7 @@ export const TRACK_BIG_PROJECTS: Record<string, TrackBigProject[]> = {
         {
           stepId: "assign-channel-kpis",
           concept: "Assigning the right headline KPI to each live channel",
+          lessonSlug: "analytics-101",
           lessonAnchor: "key-metrics-by-channel",
           theoryRecap:
             "Different channels are measured by different primary numbers, an organic content channel is judged on ranking/indexed pages and assisted conversions, an owned email channel on open/click and list growth, and a paid channel on conversion rate and CAC, not the same one-size-fits-all metric for all three.",

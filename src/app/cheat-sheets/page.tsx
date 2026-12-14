@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/curriculum";
@@ -6,8 +7,7 @@ import { CategoryIcon } from "@/lib/ui-icons";
 export const metadata: Metadata = {
   title: "Marketing Cheat Sheets",
   alternates: { canonical: "/cheat-sheets" },
-  description:
-    "Printable quick reference cards for every marketing category. Get the key concepts, frameworks, and tactics for SEO, paid ads, email, analytics, and more, one page per topic.",
+  ...pageShare("Printable quick reference cards for every marketing category. Get the key concepts, frameworks, and tactics for SEO, paid ads, email, analytics, and more, one page per topic.", "Marketing Cheat Sheets"),
 };
 
 const hoverCSS = `
@@ -73,10 +73,10 @@ export default function CheatSheetsPage() {
               All-in-one quick reference
             </div>
             <div style={{ fontSize: "1.3rem", fontWeight: 600, lineHeight: 1.2, marginBottom: "0.5rem" }}>
-              Digital Marketing Cheat Sheet 2025
+              Digital Marketing Formulas and Benchmarks
             </div>
             <p style={{ margin: 0, opacity: 0.85, fontSize: "0.9rem", lineHeight: 1.5, maxWidth: "480px" }}>
-              Every metric, formula, benchmark, SEO rule, paid ads term, email stat, and AI tactic in one printable page.
+              Print a single reference for common formulas and 2025 benchmarks, or choose a topic below.
             </p>
           </div>
           <div style={{ fontSize: "0.9rem", fontWeight: 600, whiteSpace: "nowrap", opacity: 0.9 }}>

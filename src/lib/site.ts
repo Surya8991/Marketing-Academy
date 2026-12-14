@@ -24,3 +24,14 @@ export function shareImage(title: string, category = "", level = "") {
     twitter: { card: "summary_large_image" as const, images: [url] },
   };
 }
+
+/** Keep a page's description, preview text and share image in sync. */
+export function pageShare(summary: string, title: string, category = "") {
+  const description = clip(summary);
+  const { images, twitter } = shareImage(title, category);
+  return {
+    description,
+    openGraph: { type: "website" as const, title, description, images },
+    twitter: { ...twitter, title, description },
+  };
+}

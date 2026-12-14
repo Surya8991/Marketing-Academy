@@ -1,53 +1,36 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 import { THEME_KEY } from "@/lib/events";
 
-type Theme = "light" | "dark" | "system";
+// The pre-paint script sets the initial theme. Both the navigation and settings
+// controls follow the same attribute, even when storage is unavailable.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
-function getEffective(theme: Theme): "light" | "dark" {
-  if (theme !== "system") return theme;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function isDarkTheme() {
+  return document.documentElement.dataset.theme === "dark";
 }
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
-  const [mounted, setMounted] = useState(false);
+  const isDark = useSyncExternalStore(subscribe, isDarkTheme, () => false);
 
-  useEffect(() => {
-    let stored: Theme = "system";
+  function toggle() {
+    const next = isDarkTheme() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
     try {
-      stored = (localStorage.getItem(THEME_KEY) as Theme) ?? "system";
+      localStorage.setItem(THEME_KEY, next);
     } catch {
-      /* localStorage blocked (privacy mode, disabled site data), fall back to system */
+      // The choice still applies to the current document.
     }
-    setTheme(stored);
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const effective = getEffective(theme);
-    document.documentElement.setAttribute("data-theme", effective);
-    try {
-      if (theme === "system") {
-        localStorage.removeItem(THEME_KEY);
-      } else {
-        localStorage.setItem(THEME_KEY, theme);
-      }
-    } catch {
-      /* localStorage blocked, theme still applies for this session via data-theme */
-    }
-  }, [theme, mounted]);
-
-  if (!mounted) return <div className="w-8 h-8" />;
-
-  const effective = getEffective(theme);
-  const isDark = effective === "dark";
+  }
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="p-2 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors"

@@ -1,23 +1,25 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
-import { emailAuthConfigured } from "@/lib/env";
+import { authConfigured, emailAuthConfigured } from "@/lib/env";
 import SignInButton from "./SignInButton";
 
 export const metadata = { title: "Sign in", robots: { index: false, follow: true } };
 
-type Props = { searchParams: Promise<{ suspended?: string; error?: string }> };
+type Props = { searchParams: Promise<{ suspended?: string; error?: string; from?: string }> };
 
 export default async function LoginPage({ searchParams }: Props) {
-  const { suspended, error } = await searchParams;
+  const { suspended, error, from } = await searchParams;
+  const destination = from === "geo-audit" ? "/tools/geo-audit" : "/";
   const isSuspended = suspended === "1" || error === "AccessDenied";
 
-  const session = await auth();
+  const canSignIn = emailAuthConfigured();
+  const session = authConfigured() ? await auth() : null;
   // A suspended user's own session still resolves truthy (isSuspended just
   // marks it), only redirect away a genuinely active, non-suspended session,
   // or this page can never show the "your account was suspended" message.
   const user = session?.user as { isSuspended?: boolean } | undefined;
-  if (session?.user && !user?.isSuspended) redirect("/");
+  if (session?.user && !user?.isSuspended) redirect(destination);
 
   return (
     <div className="max-w-md mx-auto px-4 py-24 text-center">
@@ -29,15 +31,16 @@ export default async function LoginPage({ searchParams }: Props) {
         >
           This account has been suspended. If you believe this is a mistake, contact support.
         </p>
-      ) : (
-        <p className="text-[var(--muted-foreground)] mb-8 leading-relaxed">
-          Optional, everything on Marketing Academy already works without an
-          account. Enter your email and we&apos;ll send a one-time link, no
-          password to set or remember.
-        </p>
-      )}
-      {isSuspended ? null : emailAuthConfigured() ? (
-        <SignInButton />
+      ) : canSignIn ? (
+        <>
+          <p className="text-[var(--muted-foreground)] mb-8 leading-relaxed">
+            {from === "geo-audit"
+              ? "Sign in to run the GEO Auditor."
+              : "Learn without an account, or sign in to sync your progress and use the GEO Auditor."}
+            {" "}Enter your email and we&apos;ll send a one-time sign-in link.
+          </p>
+          <SignInButton redirectTo={destination} />
+        </>
       ) : (
         <p className="text-sm text-[var(--muted-foreground)] border border-[var(--border)] rounded-lg p-4">
           Sign-in isn&apos;t configured on this deployment yet.

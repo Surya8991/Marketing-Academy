@@ -8,14 +8,14 @@ export const lessonMeta = {
 
 Accessibility used to sound like a developer's problem. It is now a marketer's problem too, because most ADA website lawsuits target the pages marketing owns: the homepage, the landing pages, the checkout flow.
 
-More than 5,000 digital accessibility lawsuits were filed in the US by the end of 2025 alone. This lesson covers why that number matters to you and what you can fix without a developer.
+Start with a campaign someone can finish using a keyboard or a screen reader. An accessible home page won't help if the registration form blocks the final step.
 
 ## Quick Summary
 
-- Federal website accessibility lawsuits rose sharply in 2025, plaintiffs filed over 3,100 in federal court, up 27% from 2024.
-- More than a third of new lawsuits target companies that were already sued once before for the same issue.
-- WCAG 2.2 is the current technical standard courts and regulators point to when judging "accessible enough."
-- The marketer-relevant parts of WCAG are narrow: alt text, color contrast, and readable structure cover most of your exposure.
+- Test the entire customer journey, including third-party forms.
+- A previous audit covers the version you tested. Recheck new pages and templates.
+- WCAG gives teams testable criteria. Which legal requirements apply depends on who runs the service.
+- Retest forms, checkout and navigation as well as landing pages.
 - New York and California account for the large majority of state-level filings, but any US business with a public website can be sued regardless of where it is based.
 
 <Callout type="warning">
@@ -24,25 +24,25 @@ This lesson is educational content for marketers, not legal advice. Accessibilit
 
 ## Why This Is a Real Legal Risk, Not a Nice-to-Have
 
-The Americans with Disabilities Act (ADA) was written in 1990, before most businesses had websites. Courts have since ruled, inconsistently but frequently, that a company's website counts as a "place of public accommodation" under the law, same as a physical store.
+The [US Department of Justice explains](https://www.ada.gov/resources/web-guidance/) how the Americans with Disabilities Act applies to businesses open to the public. Barriers to accessing those businesses’ goods and services online can raise issues under Title III.
 
-That interpretation has turned into a lawsuit machine. Plaintiffs filed 3,117 website accessibility lawsuits in federal court in 2025, a 27% jump from 2024, and combined federal and state filings pushed the yearly total past 5,000 for the first time.
+Public entities have a separate Title II rule for web content and mobile apps. Its technical baseline is WCAG 2.1 Level AA, with specific exceptions.
 
 <Callout type="info">
-Of the 2025 filings, 1,427 targeted companies that had already faced an ADA web accessibility claim before. Fixing an issue once and never checking again is not a durable defense, sites regress every time a new landing page or campaign microsite goes live without the same review.
+Under the [2026 deadline extension](https://www.ada.gov/assets/pdfs/2026-ifr.pdf#page=1), state and local governments serving 50,000 or more people generally have until April 26, 2027. Smaller entities and special district governments have until April 26, 2028.
 </Callout>
 
-The pattern is geographic too: New York accounts for well over a third of state-level filings, with New York and California courts combined handling nearly 2,000 cases in 2025. But the underlying federal law applies nationwide, a business in Texas or Ohio can be sued in a New York court if enough of its traffic or business activity touches the state.
+Those deadlines concern public entities. A retailer should assess its own obligations separately.
 
 ## WCAG 2.2: The Parts That Are Actually Your Job
 
-WCAG (Web Content Accessibility Guidelines) is the technical standard courts and settlement agreements reference. The full spec is deep and mostly a developer's concern, but three parts sit squarely in marketing's lane.
+The [W3C’s WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) gives design, development and marketing teams a shared testing vocabulary. Start with the three checks below.
 
-**Alt text on every meaningful image.** Screen readers cannot interpret an image, they read whatever text description ("alt text") is attached to it. Missing alt text is one of the most commonly cited issues in ADA complaints, and it is entirely a content problem, not a code problem.
+**Text alternatives.** Describe the purpose of a meaningful image. Give purely decorative images empty alt text so screen readers can skip them.
 
 **Color contrast on text.** WCAG 2.2 requires a 4.5:1 contrast ratio for normal text against its background, and 3:1 for large text (18pt and above, or 14pt bold and above). Marketing teams break this constantly with light gray text on white backgrounds because it looks "clean."
 
-**Readable structure.** Headings must be nested in order (an H2 should not jump straight to an H4), and links must describe their destination ("read the Q3 report" beats "click here"). Both of these live inside your CMS, not your codebase.
+**Readable structure.** Use headings that describe the page hierarchy. Make each link’s purpose clear in context.
 
 <Mermaid chart={`graph TD
     A[Marketing publishes a page] --> B{Does every image have alt text?}
@@ -56,10 +56,10 @@ WCAG (Web Content Accessibility Guidelines) is the technical standard courts and
     G --> H`} />
 
 <Callout type="example">
-A common failure: a promotional banner built as a single image with all the sale details ("50% off, ends Sunday") baked into the graphic, and no alt text describing the offer. A screen reader user hits the banner and hears nothing, they miss the entire promotion and, separately, the page fails an accessibility audit on a purely marketing-owned asset.
+Consider a promotional banner that puts “50% off, ends Sunday” in the image alone. Without a text equivalent, a screen reader user could miss both the offer and the deadline.
 </Callout>
 
-Text-in-image banners are the single most common marketing-team accessibility failure. Swap the graphic for real HTML text with a background image whenever the copy is the point.
+Promotional graphics can hide prices or deadlines from screen reader users. Put the offer in real text and use an appropriate alternative for the image.
 
 ## Practical Steps for Owned Pages and Campaigns
 
@@ -77,11 +77,11 @@ Free tools cover almost all of this: WebAIM's Contrast Checker for color, the WA
 
 ## Key Takeaways
 
-- Website accessibility lawsuits are rising fast: 3,117 federal filings in 2025, up 27% year over year, and repeat targets are common.
-- WCAG 2.2 is the reference standard, but marketers only need to own three parts: alt text, color contrast, and readable structure.
-- Text baked into promotional images without alt text is the most common marketing-caused accessibility gap.
-- A five-item pre-publish checklist, alt text, contrast, heading order, descriptive links, and campaign-page re-checks, covers most of your real exposure.
-- Free tools (WebAIM Contrast Checker, WAVE) catch the majority of issues without developer involvement.
+- Test a real task, from the first campaign link to confirmation.
+- Use WCAG to check contrast, text alternatives and structure.
+- Put essential details in readable text.
+- Test again when the campaign changes.
+- Combine automated tools with keyboard and screen reader checks.
 
 <ResourceList resources={[
   { title: "ADA Web Lawsuit Trends for 2026: What 2025 Filings Reveal (UsableNet)", url: "https://blog.usablenet.com/ada-web-lawsuit-trends-2026", type: "article", free: true, note: "Primary source for 2025 filing statistics" },

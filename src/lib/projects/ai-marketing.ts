@@ -970,7 +970,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-task-boundedness",
           concept: "Task Boundedness & Scope Definition",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "Step 1 of the lesson's playbook dictates starting with narrow, bounded tasks (e.g. ad headline variants, meta descriptions, subject lines) rather than open-ended strategic mandates like 'run our content strategy'.",
           question:
@@ -1088,7 +1088,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-4-governance-measurement",
           concept: "Human-in-the-Loop Governance & Measurement",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "Step 6 of the playbook mandates A/B testing AI-generated variants against human baselines and establishing an explicit human-in-the-loop review step before publishing.",
           question:

@@ -6,88 +6,78 @@ export const lessonMeta = {
 
 Your email delivered. Great. But where did it land?
 
-That's the question separating 45% open rates from 4%. Deliverability and inbox placement are cousins, not twins. Deliverability means your message made it past the ISP's front door. Placement means it landed in the inbox, promotions tab, or spam folder. A 99% delivery rate means nothing if 80% hits the junk folder.
+A receiving server can accept an email and put it in spam. Delivery tells you whether the server accepted it, while placement tells you where it appeared. Gmail’s Promotions tab is part of the inbox.
 
-ISPs score sender reputation on four core signals, and each one moves the needle on where your mail ends up.
+Use the following four checks to investigate a change in placement. Each gives you a different piece of evidence.
 
 ## The Four Pillars of ISP Reputation Scoring
 
-**Engagement Rate** is the heavyweight. Gmail, Yahoo, and Outlook watch how many recipients open your mail, click links, and reply. High engagement? Your sender IP gets a higher whitelist score. Low engagement pushes you toward the spam folder.
+**Engagement.** Compare clicks, replies and purchases for similar audiences. A fall in recorded opens alone cannot tell you which folder received the message.
 
-The brutal part: if subscribers don't engage, ISPs treat you like a spammer, even if you follow every technical rule. A pristine SPF/DKIM setup with 0% opens is worse than a setup with imperfect authentication but 25% engagement.
+**Complaints.** Compare daily spam reports with your sending calendar. If they rose after a new signup source appeared, review what those subscribers agreed to receive.
 
-**Complaint Rate** is your second signal. Every time a user marks you as spam, that ISP records it. Yahoo and Gmail apply strict thresholds, hit 0.3% complaints per month and you risk bulk folder relegation. Most ISPs won't tell you your complaint rate; you have to infer it from placement metrics.
+**Bounces.** Read the receiving server’s response. A temporary problem at one provider calls for a different response from a list full of invalid addresses.
 
-**Bounce Rate** tells the ISP whether you're list-hygiene conscious or spraying into the void. Hard bounces (invalid email, domain doesn't exist) damage reputation. Soft bounces (full mailbox, server temporarily down) are less severe but still counted. Over 5% bounce rate on a send and ISPs start treating you with suspicion.
-
-**Sending Consistency** is often forgotten but potent. Sending 100,000 emails one day, silence for a week, then 200,000 the next day triggers ISP anomaly detection. Spammers operate in bursts; legitimate senders maintain steady patterns. Daily or weekly cadence builds trust.
-
-These four signals don't exist in silos, ISPs apply them with machine-learning models that weight them differently per sender. A new sending domain gets scrutinized harder than an established one with a year of clean history.
+**Sending consistency.** Watch for volume spikes, especially when introducing new mail streams. If you usually send 5,000 messages per day and suddenly send 50,000, check which campaign caused the change.
 
 ## BIMI: The Brand Logo in Your Inbox Advantage
 
-BIMI (Brand Indicators for Message Identification) is the newest player in authentication. It's not a requirement, but it's free reputation capital.
+Brand Indicators for Message Identification (BIMI) lets participating inboxes show a brand logo next to an authenticated sender. It requires more work than uploading a profile picture.
 
-BIMI lets you display your brand logo directly in the inbox next to your sender name, before recipients even open your mail. It requires three things: a valid DMARC policy (p=reject or p=quarantine), a VMC (Verified Mark Certificate) from a trusted CA, and a logo image hosted on your domain.
+[Google added support for Common Mark Certificates in September 2024](https://workspaceupdates.googleblog.com/2024/09/gmail-additional-bimi-protections.html). A Common Mark Certificate (CMC) can enable the logo, while a Verified Mark Certificate (VMC) can also enable Gmail’s verified checkmark.
 
-The ROI is measurable. Companies implementing BIMI report 10–15% open rate lift. Why? Humans trust familiar logos. A branded inbox entry feels official, not generic or phishing-adjacent.
-
-Most platforms (Google Workspace, HubSpot, Klaviyo) now support BIMI rendering. The VMC costs $200–500 per year, but the engagement boost pays for itself after the first high-volume send.
+Check the certificate requirements and cost with your provider. Measure recognition or engagement in your own audience before projecting a return.
 
 ## DMARC Progression: From None to Reject
 
 DMARC (Domain-based Message Authentication, Reporting, and Conformance) is the glue that binds SPF and DKIM into a coherent authentication story. Your DMARC policy tells receiving ISPs what to do when a message fails authentication.
 
-Start with `p=none`. This publishes your DMARC record but doesn't enforce anything, you just collect reports. Use this phase to audit your sending infrastructure and identify authentication failures. Most companies spend 2–4 weeks here.
+Start with `p=none` and configure aggregate reports. Identify every service sending for the domain, including receipts, password resets and newsletters.
 
-Next, graduate to `p=quarantine`. Now failing messages don't get rejected outright; ISPs move them to spam or a holding queue. This is your safety net phase. You can still receive mail, and subscribers have a chance to whitelist you.
+Check whether the visible From domain aligns with a passing SPF or DKIM domain. SPF checks which servers can send for a domain, and DKIM verifies a digital signature on the message.
 
-Finally, reach `p=reject`. Now ISPs reject messages that fail DMARC authentication before they even hit inboxes. This is the gold standard, but only move here after you've verified that 100% of legitimate mail from your domain passes SPF or DKIM checks. One misconfigured sending channel and you'll start losing mail silently.
+When legitimate senders pass, `p=quarantine` asks receivers to treat failures as suspicious. A later move to `p=reject` asks receivers to refuse failing messages.
 
-The progression takes discipline. Rush it and you'll mysteriously stop receiving replies. Move at it deliberately and you signal to ISPs that you're a diligent sender.
+Review results after each change. A forgotten invoicing service could lose delivery even if every marketing campaign passes.
 
 ## Gmail's February 2024 Changes: What Actually Shifted
 
-In February 2024, Gmail announced enforcement of stricter authentication rules for bulk senders (>5,000 messages per day to Gmail). The requirements weren't revolutionary, but the enforcement teeth were.
+[Gmail’s sender guidelines](https://support.google.com/a/answer/81126) introduced bulk requirements in February 2024. Think of a sender reaching roughly 5,000 messages in 24 hours to personal Gmail accounts across one primary domain.
 
-Gmail now mandates SPF or DKIM alignment, a clear unsubscribe link (one-click via `List-Unsubscribe-Post` header), and low bounce rates. Non-compliance doesn't mean instant rejection, instead, Gmail subjectively scores your mail lower in ranking algorithms. You might still reach the inbox, but below competitors' mail in the thread list.
+- Set up **both SPF and DKIM** and publish DMARC. For direct mail, the From domain must align with a passing SPF or DKIM domain.
+- For marketing and subscribed messages, implement one-click unsubscribe using the `List-Unsubscribe` and `List-Unsubscribe-Post` headers. Include a visible unsubscribe link in the message too.
+- Check [Gmail’s daily spam rate](https://support.google.com/a/answer/14229414). Aim below 0.1% and avoid reaching 0.3% or higher.
 
-The real shift was the complaint threshold tightening. Gmail moved from 0.5% to 0.3% as the spam complaint ceiling. Exceed it and your mail trends toward bulk folder. This caught many senders off guard because complaint rates fluctuate week to week, and retroactive enforcement meant penalties arrived without warning.
-
-The lesson: monitor your complaint rate weekly, not monthly. Use Gmail Postmaster Tools (free, requires domain verification) to watch your reputation metrics in real time.
+[Postmaster Tools data](https://support.google.com/a/answer/14668346) typically updates within 24 hours and can take longer. Low-volume days may have no data, so a blank chart cannot establish a zero complaint rate.
 
 ## Inbox Placement Testing: Seeing Where You Actually Land
 
-You can't fix what you don't measure. Inbox placement testing tools simulate mail delivery across ISPs and show you exactly which folder your message landed in.
+A seed list is a small set of test inboxes. Send the campaign to these addresses and inspect the folders in each account.
 
-GlockApps, Litmus, and Mail-Tester are the industry standards. You send a test message, and they receive it across Gmail, Outlook, Yahoo, AOL, and corporate providers. Then you get a report: "Inbox 85%, Spam 10%, Promotions 5%." Some tools score sender reputation numerically (Mail-Tester's 1–10 scale is beginner-friendly).
+For example, if eight of ten test accounts receive a message in the inbox, the observed inbox placement is 80% for that test. Your subscribers have different histories with your mail, so the same percentage may not hold across the list.
 
-Run these tests before major sends. A sudden drop in placement rate (e.g., 95% to 75%) signals an authentication misconfiguration or reputation decline. Catch it before your full list sees degraded delivery.
+Keep a record of the subject, send time, audience and authentication results. Change one variable at a time before retesting.
 
 ## List Hygiene Cadence: When to Sunset Subscribers
 
-Engagement fuels ISP reputation. Dead weight drags it down. The longer you keep unengaged subscribers, the worse your engagement rate looks to ISPs.
+Match the review period to the buying cycle. Someone who orders once a year may still welcome a seasonal reminder after months of silence.
 
-Industry practice: re-engagement campaigns every 12 months. Send one final message to subscribers who haven't opened in 365 days. Offer a reason to re-engage (exclusive offer, survey, new content preview). Anyone who doesn't interact gets removed.
+Compare purchases, clicks and explicit preferences before deciding whom to contact again. Exclude people who unsubscribed or reported spam.
 
-Some aggressive senders do quarterly hygiene passes for subscribers inactive 6+ months. Others keep a "low-interest" segment and send half as frequently. The cadence depends on list size, domain age, and ISP policies.
-
-The math is simple: 1,000 engaged subscribers beats 50,000 dormant ones. Every time.
+For people who still expect your mail, test a lower frequency or ask whether they want to continue receiving the newsletter.
 
 ## Diagnosing Poor Placement: Reading the Signals
 
 Placement problems surface in three places: bounce codes, spam filter verdicts, and engagement metrics.
 
-Bounce codes come in two flavors. Hard bounces (5xx codes like 550, 554) mean permanent failure, invalid address, domain doesn't exist. Soft bounces (4xx codes like 421, 450) mean temporary issues, mailbox full, server slow. Soft bounces are recoverable; hard bounces are terminal.
+A 4xx response generally indicates a temporary failure, while a 5xx response indicates a permanent failure for that request. Read the accompanying explanation before assuming the address is invalid.
 
-Spam filter verdicts come from ISP logs. If Mail-Tester or GlockApps shows high spam-folder placement, check your headers for red flags: no authentication (missing SPF/DKIM pass), too many links, suspicious link shorteners, or spam-trigger keywords ("limited time offer" repeated three times in one sentence).
+If the provider accepted the mail, compare the authentication results on a received message with your seed inboxes. Check for the same issue at a second provider.
 
-Engagement tells the story. If your open rate dropped from 15% to 5% overnight but bounce rates stayed flat, you're not being rejected, you're landing in spam or promotions. Fix authentication and content quality, then test placement again.
-
-Inbox placement isn't magic. It's a scorecard. Learn to read it, and your mail will earn the space it deserves.
+If opens fall from 15% to 5% while bounces stay flat, investigate placement, tracking changes and shifts in the audience. Check clicks and purchases before concluding that delivery changed.
 
 <ResourceList resources={[
-  { title: "Gmail Postmaster Tools, Authentication Reports", url: "https://postmaster.google.com", type: "tool", free: true, note: "Real-time sender reputation and authentication diagnostics" },
+  { title: "Google Postmaster Tools dashboards", url: "https://support.google.com/a/answer/14668346", type: "docs", free: true, note: "How to interpret delayed data, missing values and authentication reports." },
   { title: "Mail-Tester, Inbox Placement Testing", url: "https://www.mail-tester.com", type: "tool", free: true, note: "Quick 10/10 inbox placement score checker" },
   { title: "Litmus, Advanced Email Testing & Analytics", url: "https://www.litmus.com", type: "tool", free: false, note: "Professional placement testing across 100+ ISPs" },
   { title: "GlockApps, Email Deliverability Monitoring", url: "https://www.glockapps.com", type: "tool", free: false, note: "Continuous inbox placement monitoring and alerts" },

@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Deliverability: SPF, DKIM, DMARC",
   level: "Advanced",
-  summary: "Why your beautifully designed email never arrived -- and the three authentication protocols that fix it.",
+  summary: "Check how SPF, DKIM and DMARC work together, then investigate missing email using Gmail Postmaster Tools.",
   category: "email",
   slug: "deliverability",
 };
@@ -10,72 +10,63 @@ export const lessonMeta = {
 
 ## What It Is
 
-Email deliverability is the measure of how reliably your emails reach the recipient's inbox, not just their server. An email can be "sent" successfully and still end up in spam, the Promotions tab, or quietly deleted before anyone sees it. According to Validity's 2024 Email Deliverability Benchmark, roughly one in six legitimate marketing emails never reaches the inbox. The gap between "sent" and "seen" is where revenue quietly disappears.
+Email deliverability describes how reliably your mail reaches people’s inboxes. A receiving server can accept a newsletter and still put it in spam. Gmail’s Promotions tab counts as part of the inbox.
 
 ## Quick Summary
 
-- Email authentication uses three DNS-based protocols: SPF, DKIM, and DMARC. Together they prove your emails are real and untampered.
-- Gmail and Microsoft now actively reject (not just filter) bulk emails that fail all three checks, effective since early 2024 for Gmail and mid-2025 for Microsoft.
-- SPF checks whether the sending IP address is authorized. DKIM checks whether the message body was modified. DMARC ties both checks to the visible From address your recipient sees.
-- Fully authenticated senders are 2.7x more likely to reach the inbox than unauthenticated senders (Mailreach, 2025).
-- Start DMARC at `p=none` to monitor traffic safely, then graduate to `p=quarantine` and finally `p=reject` over 60 to 90 days.
+- SPF checks whether the sending server is authorized for the envelope domain.
+- DKIM verifies a signature over particular parts of a message.
+- DMARC checks whether a passing SPF or DKIM result aligns with the domain in the visible From address.
+- Track delivery errors, complaints and engagement separately. Each answers a different question.
 
 ## Why It Matters
 
 <Callout type="info">
-**The scale of the problem is bigger than most marketers realize.**
-
-The global inbox placement rate in 2024 was approximately 83.5% (Validity). That sounds decent until you break it down: Gmail places 87.2% of emails in inboxes, but only 57.8% of those land in the Primary tab, the rest go to Promotions. Microsoft Outlook has a 75.6% inbox rate with a 14.6% spam rate. Organizations sending over 1 million emails per month face inbox placement below 28% on average, meaning more than 7 in 10 of their emails are filtered or rejected (Landbase, 2025). Authentication is your first and most impactful lever to fix this.
+**Imagine sending a newsletter to 10,000 people.** If servers accept 9,900 messages, your delivery rate is 99%. You still need separate evidence to tell how many landed in an inbox or reached a reader.
 </Callout>
 
 Here is why every email marketer needs to understand authentication:
 
-- **Provider enforcement is hard rejection now.** Since May 2025, Microsoft and Gmail reject (not just filter) bulk emails that fail authentication. Bounce rates spike, sender reputation tanks, and future emails suffer even after you fix the issue.
-- **Domain spoofing destroys customer trust.** Without DMARC, anyone can send email "from" your domain. Phishing campaigns using your brand damage customer relationships even though you did nothing wrong.
-- **Adoption gaps create a competitive advantage.** DMARC adoption has grown fast, over half of internet domains now publish a record, but enforcement lags: only about 11.5% of domains sit at full `p=reject` enforcement, with another 19.8% at `p=quarantine` (EasyDMARC, 2026). Senders with full authentication stand out positively to inbox placement algorithms.
-- **Authentication multiplies the value of every other optimization.** At 80% deliverability, 20% of your work on subject lines, send-time testing, and segmentation is wasted before it even starts.
-- **BIMI requires DMARC enforcement.** BIMI (Brand Indicators for Message Identification) is the standard that displays your logo in Gmail and Apple Mail inboxes. It only works at `p=quarantine` or `p=reject`. Early deployers report up to 10% open rate lifts from logo visibility alone.
+- **Provider requirements.** [Gmail’s February 2024 bulk sender rules](https://support.google.com/a/answer/81126) require SPF, DKIM and DMARC for high-volume senders to personal Gmail accounts. The DMARC policy can be `p=none`.
+- **Reader trust.** Authentication helps a receiving service distinguish mail from a legitimate sender from attempts to impersonate the domain.
+- **Subscriber choice.** For marketing and subscribed messages, Gmail requires bulk senders to support one-click unsubscribe and include a visible unsubscribe link in the message.
 
 ## Real-World Examples
 
 <Callout type="example">
-**Heal Your Nervous System, Open Rates Up 84%, Enrollments Up 216% (2022)**
+**How HMRC measured impersonation**
 
-Dr. Linnea Passaler, founder of the mental health brand Heal Your Nervous System (HYNS), watched her email open rates collapse from 30% to under 10% after launching new campaigns in early 2022. The problem was a deliverability failure, not content quality.
+In 2018, [the UK tax authority HMRC reported](https://www.gov.uk/government/news/record-number-of-fake-hmrc-websites-deactivated) that DMARC had helped block half a billion phishing emails since 2016. The figure measures attempts to impersonate the organization.
 
-Her team ran inbox placement testing through GlockApps (a diagnostic tool), segmented her subscriber list by engagement level, and implemented proper authentication alongside ongoing deliverability monitoring via InboxAlly. The results: inbox placement climbed to over 90%, open rates recovered to a range of 39% to 84%, and enrollment in her new membership program increased by 216%. Her subscriber list also grew by 139% as a result of restored sender reputation.
+**What an email marketer can measure**
 
-The fix was almost entirely technical. The content was already good. Authentication and list health unlocked the audience that was already there.
+Suppose a newsletter’s recorded open rate falls from 40% to 12%. Check delivery errors and spam complaints, then compare clicks and purchases from similar audiences.
 
-**UK HMRC, Inbox Rate Jumps from 18% to 98% After DMARC Enforcement**
-
-Before implementing DMARC, the UK tax authority HMRC had an inbox placement rate of just 18%. Fraudsters were spoofing the hmrc.gov.uk domain to run phishing campaigns. Receiving mail servers had no way to tell real HMRC emails from fakes, so they filtered everything cautiously.
-
-After deploying DMARC with a `p=reject` policy, inbox placement climbed from 18% to 98%. In the first year, DMARC blocked over 500 million phishing emails impersonating HMRC. The improvement came entirely from authentication, no content changes, no new send times, no list cleanup required. For a commercial sender generating $500,000 annually from email, a 5-point deliverability lift from DMARC enforcement recovers roughly $25,000 to $50,000 per year in lost revenue.
+If the inbox tests look normal and purchases are steady, investigate whether open tracking changed. An open-rate drop alone cannot tell you which folder received the message.
 </Callout>
 
 ## How the Three Protocols Work Together
 
-Think of it like airport security with three layers of checks. SPF is the passport check (is this sender on the approved list?). DKIM is the baggage seal (has anything been tampered with?). DMARC is the officer who verifies that the passport and the face on it actually match.
+The receiving server can check both the source of the message and its signature. DMARC connects those results to the sender name your reader can inspect.
 
 ### SPF (Sender Policy Framework)
 
-SPF is a text record (called a DNS TXT record) published in your domain's settings. It lists every IP address and mail service authorized to send email on your behalf. When a receiving server gets an email claiming to be from `yourcompany.com`, it checks your DNS for the SPF record and verifies the sending IP is on the approved list.
+A sender publishes an SPF policy in a DNS TXT record, a text entry in the domain’s settings. The recipient’s mail server checks the sending IP address against the policy for the envelope domain.
 
-Example SPF record:
+This simplified example uses an address reserved for documentation.
 ```
-v=spf1 include:mailchimp.com include:sendgrid.net ip4:203.0.113.5 ~all
+v=spf1 ip4:203.0.113.5 ~all
 ```
 
-The `~all` at the end means "soft-fail anything not on this list" (mark as suspicious but deliver). The stricter `-all` means "reject anything not on this list." Use `~all` during setup, then graduate to `-all` after testing.
+Here `~all` indicates a soft fail for addresses outside the list. The stricter `-all` indicates a fail, and the receiver decides how to handle the message.
 
 **SPF's blind spot:** SPF checks the envelope sender (a technical `Return-Path` address used during sending), not the `From:` address your recipient actually sees. A spoofer can pass SPF while showing a completely different From address. This is why SPF alone is not enough.
 
 ### DKIM (DomainKeys Identified Mail)
 
-DKIM adds a cryptographic signature (think of it as a tamper-proof digital wax seal) to every outgoing email. Your sending mail server signs the message with a private key. A matching public key is published in your DNS. The receiving server fetches that public key and checks the signature, confirming two things: the email came from an authorized sender, and the message body was not changed in transit.
+A mail server signs selected message headers and a representation of the body with a private key. The receiving server uses the corresponding public key in DNS to check the signature.
 
-DKIM handles forwarded email better than SPF. When someone forwards your newsletter, SPF fails (different sending IP), but DKIM survives as long as the message body is unchanged.
+Forwarding may change the sending IP address and cause SPF to fail. A DKIM signature can still pass if the signed content stays intact.
 
 **DKIM's blind spot:** DKIM validates a technical domain tag inside the email headers, which can differ from the visible `From:` address your recipient sees. A sophisticated spoofer can exploit this gap. DMARC closes it.
 
@@ -86,61 +77,56 @@ DKIM handles forwarded email better than SPF. When someone forwards your newslet
   companyName="Rakuten Card"
   where="Rakuten Card's email domain, a frequent target of phishing campaigns impersonating the brand to Rakuten's Japanese customer base"
   why="Customer support was fielding a steady stream of calls from customers who had received spoofed 'Rakuten Card' phishing emails and could not tell them apart from real account notices"
-  what="Rakuten's security team rolled out DMARC on the Rakuten Card domain and moved the policy from monitor-only to enforcement at p=reject, blocking any message that failed SPF or DKIM alignment with the visible From address"
+  what="Rakuten's security team moved the Rakuten Card domain from DMARC monitoring to p=reject, asking receivers to reject messages when neither SPF nor DKIM produced an aligned pass"
   benefit="Phishing-related customer support call volume dropped by roughly 50% after enforcement went live"
   timeframe="Presented at Rakuten Technology Conference 2019, reflecting the rollout completed that year"
   date="2019"
   source="https://www.slideshare.net/kitaurakenji/rtc-2019-emailsecuritycasestudy"
 />
 
-DMARC closes the gap left by SPF and DKIM by adding "alignment." Alignment means the domain in the `From:` header (the address your recipient sees) must match the domain authenticated by SPF or DKIM. DMARC then gives the receiving server a policy telling it what to do when alignment fails.
+[DMARC alignment](https://www.rfc-editor.org/rfc/rfc9989.html) compares the domain in the visible From address with a domain that passed SPF or DKIM. Under relaxed alignment, those domains can share an organizational domain. Strict alignment requires the same domain.
+
+For example, mail from `news@example.com` can pass DMARC with a valid DKIM signature from `example.com` even if forwarding caused SPF to fail. Gmail separately requires bulk senders to set up both SPF and DKIM.
 
 A DMARC record looks like this:
 ```
-v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@yourcompany.com; pct=100
+v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com
 ```
 
-Here is what each part means:
-- `p=none`: monitor only, take no action (use this during initial rollout)
-- `p=quarantine`: send failing emails to spam
-- `p=reject`: block failing emails entirely (the end goal)
-- `rua=`: where aggregate XML reports go (use a DMARC report processor tool, not your personal inbox)
-- `pct=`: the percentage of emails the policy applies to (ramp from 10% up to 100% over several weeks)
+The policy and report settings serve different purposes.
 
-DMARC also mandates reporting. Receiving mail servers send you XML reports showing how much mail is passing or failing authentication, and from which IP addresses. This visibility reveals forgotten tools, rogue ESP (Email Service Provider) configurations, and active spoofing attacks against your domain.
+- `p=none` requests monitoring without a specific action on failing mail.
+- `p=quarantine` asks receivers to treat failing mail as suspicious.
+- `p=reject` asks receivers to refuse failing mail.
+- `rua=` requests aggregate reports at the specified destination.
+
+Receivers that send these reports can help you spot an old billing tool that still sends invoices under your domain. [The May 2026 DMARC standard](https://www.rfc-editor.org/rfc/rfc9989.html#appendix-A.6) removed the older `pct` tag because receivers applied partial percentages inconsistently.
 
 ### The Full Authentication Flow
 
 <Mermaid chart={`flowchart TD
-    A[You send email from yourcompany.com] --> B[Receiving server gets the message]
-    B --> C{SPF Check}
-    C -->|Sending IP is authorized| D{DKIM Check}
-    C -->|IP not authorized| E[SPF FAIL]
-    D -->|Valid signature, body intact| F{DMARC Alignment}
-    D -->|Signature invalid or missing| G[DKIM FAIL]
-    F -->|From domain matches SPF or DKIM| H[Auth PASS]
-    F -->|Domains do not align| I[DMARC FAIL]
-    E --> I
-    G --> I
-    I --> J{DMARC Policy?}
-    J -->|p=none| K[Deliver and send report]
-    J -->|p=quarantine| L[Spam folder + report]
-    J -->|p=reject| M[Block email + report]
-    H --> N[Other inbox factors]
-    N --> O[Content, engagement, list health]
-    O --> P[Inbox or Promotions tab]`} />
+    A[Receiving server] --> B{SPF passes and aligns?}
+    A --> C{DKIM passes and aligns?}
+    B --> D{At least one aligned pass?}
+    C --> D
+    D -->|Yes| E[DMARC passes]
+    D -->|No| F[DMARC fails]
+    F --> G[Review requested policy]
+    G --> H[Receiver applies local rules]
+    E --> H
+    H --> I[Delivery decision]`} />
 
 ## Beyond Authentication: The Other Deliverability Pillars
 
-Authentication gets your emails through the door. These factors determine where they land once inside.
+A message can pass authentication and still land in spam. Use the following checks to narrow down the reason.
 
 ### Sender Reputation
 
-Your sender reputation is a score that mail providers assign to your sending domain and IP address. It is built on your history of engagement and complaint rates. Key signals:
+Reputation reflects the provider’s experience of your mail. Track signals you can investigate.
 
-- **Spam complaint rate:** Keep this below 0.1%. Gmail's Postmaster Tools lets you monitor it directly. ActiveCampaign leads all major ESPs (Email Service Providers) at 94.2% inbox placement in 2025, partly because their platform enforces low complaint thresholds.
-- **Bounce rate:** Keep hard bounces (permanent failures like invalid addresses) below 1.5%. Exceeding this can trigger provider-level filtering on your entire domain.
-- **Engagement history:** Providers watch open rates, clicks, and whether recipients move your emails out of spam or delete without opening. Low engagement signals unwanted mail.
+- **Spam complaints.** [Gmail calculates its spam rate daily](https://support.google.com/a/answer/14229414). Aim below 0.1% and avoid reaching 0.3% or higher.
+- **Bounces.** Read the server’s error message to distinguish an invalid address from a temporary problem or policy rejection.
+- **Engagement.** Compare clicks, replies and purchases among subscribers who joined through similar forms.
 
 ### List Hygiene
 
@@ -157,58 +143,60 @@ Your sender reputation is a score that mail providers assign to your sending dom
   source="https://www.toptal.com/external-blogs/growth-collective/double-opt-in"
 />
 
-List hygiene means regularly cleaning your subscriber list to remove addresses that do not engage or cannot receive email. Nearly 60% of email senders now practice regular list cleaning (Mailreach, 2025), but only 23.6% verify lists before each campaign.
+Review how you acquired each address and whether the person still wants these messages.
 
-- Remove hard bounces immediately after each campaign.
-- Suppress subscribers who have not opened any email in 90 to 180 days. Send a re-engagement sequence first, then remove non-responders.
-- Use double opt-in (where subscribers confirm their address by clicking a link) for new sign-ups. It reduces list size but dramatically improves quality.
-- Validate email addresses at the point of collection using a tool like NeverBounce or ZeroBounce.
+- Suppress unsubscribes and confirmed invalid addresses promptly.
+- Review recent clicks, purchases and preferences before treating someone as inactive.
+- Use double opt-in to let new subscribers confirm their address.
+- Investigate unexpected complaints by signup source.
 
 ### Domain Warm-Up
 
-If you switch to a new sending domain or IP address, you cannot immediately send thousands of emails. Mail providers have no reputation history for the new domain and will treat it with suspicion. Domain warm-up means gradually increasing send volume over 4 to 8 weeks, starting with your most engaged subscribers. Research shows domain warm-up increases inbox placement by approximately 20% (Mailreach, 2025).
+For a new sending domain or IP address, start with a smaller group of people who recently requested your emails. Increase volume gradually while monitoring delivery errors and complaints.
 
 <Mermaid chart={`flowchart LR
-    A[Week 1: 50 to 200 emails/day] --> B[Week 2: 500 to 1000 emails/day]
-    B --> C[Week 3 to 4: 2000 to 5000 emails/day]
-    C --> D[Week 5 to 8: Scale to full volume]
-    D --> E[Full sending volume unlocked]`} />
+    A[Small subscriber group] --> B[Review errors and complaints]
+    B --> C{Signs of trouble?}
+    C -->|Yes| D[Pause increases and investigate]
+    C -->|No| E[Increase gradually]
+    E --> B`} />
 
 ## Step-by-Step Implementation
 
-1. **Audit every sending source.** List every service that sends email from your domain: your ESP, your transactional email tool, your CRM, your helpdesk, your billing platform, calendar invites. Missing even one is the most common cause of broken SPF.
-2. **Publish SPF** using `~all` (soft fail) to start. Verify it with MXToolbox or by running `nslookup -type=TXT yourdomain.com`. Stay under the 10 DNS lookup limit. If you use more than 4 or 5 email services, use an SPF flattening service (dmarcian or EasyDMARC) to combine lookups into flat IP ranges.
-3. **Enable DKIM in every ESP.** Each platform generates a key pair. You publish their public key as a DNS TXT record. Use 2048-bit keys minimum and rotate them annually.
-4. **Publish DMARC at `p=none`** with a `rua=` address pointing to a DMARC report processor (Postmark's free analyzer, Valimail Monitor, or dmarcian).
-5. **Read the reports for 2 to 4 weeks.** Identify every source of mail that fails alignment. Fix each one before moving to the next step.
-6. **Ramp to `p=quarantine`** starting at `pct=10`, then increase to 25, 50, and 100 over several weeks.
-7. **Ramp to `p=reject`** using the same gradual approach. Most teams complete the full rollout in 60 to 90 days.
+1. **List sending sources.** Include the newsletter, billing system, support platform and password resets.
+2. **Check SPF.** Ask your email administrator to compare the actual sending services with the envelope domain’s published policy.
+3. **Verify DKIM.** Check a message from each service for a passing signature and the expected signing domain.
+4. **Start with monitoring.** Publish DMARC with `p=none` and request aggregate reports at a monitored address.
+5. **Review a full sending cycle.** Include infrequent mail such as monthly invoices and resolve failures from legitimate sources.
+6. **Strengthen the policy carefully.** Consider `p=quarantine`, review the effect on real mail and move to `p=reject` when the evidence supports it.
 
 ## Common Mistakes
 
 <Callout type="warning">
 **Mistake 1: Going straight to `p=reject` without auditing your senders first.**
 
-If any legitimate email service (helpdesk, billing tool, partner integration) is missing from your SPF record or lacks DKIM setup, those emails are immediately blocked when you enforce `p=reject`. Transactional receipts, password resets, and invoice emails vanish before customers see them. Always start at `p=none`, read the reports, fix every sending source, then ramp gradually.
+If a billing service fails both routes to alignment, a receiving provider may reject legitimate invoices. Test each mail stream and resolve alignment problems before requesting stricter enforcement.
 
 **Mistake 2: Exceeding the SPF 10 DNS lookup limit.**
 
-SPF allows a maximum of 10 DNS lookups during evaluation. Every `include:` statement counts as one lookup, and some includes chain to further lookups internally. Senders using 5 or more ESPs routinely exceed this limit, causing SPF to return a permanent error (`permerror`), which DMARC treats the same as a failure. Use an SPF flattening service to resolve all includes into flat IP ranges.
+[SPF limits evaluation to ten DNS-querying terms](https://www.rfc-editor.org/rfc/rfc7208.html#section-4.6.4), including terms reached through nested includes. Ask your administrator to check for redundant or obsolete services if you see a permanent SPF error.
 
 **Mistake 3: Pointing `rua=` at a human inbox.**
 
-DMARC aggregate reports are XML files sent by every major mail provider that processes your email. A domain at moderate send volume receives dozens per day, each containing hundreds of rows of data. These files are unreadable without a parsing tool. Use Postmark's free DMARC analyzer, Valimail Monitor (free tier), or dmarcian. The reports are how you discover a forgotten marketing tool from three years ago that is quietly failing authentication every day.
+Aggregate reports arrive as XML files. A dedicated mailbox and a reporting tool make it easier to group failures by sender and find systems that need attention.
 </Callout>
 
 <Callout type="tip">
-**Set up Google Postmaster Tools and monitor it weekly.**
+**Verify your domain in [Google Postmaster Tools](https://postmaster.google.com/).**
 
-Google Postmaster Tools is a free dashboard from Google that shows your domain reputation, IP reputation, spam rate, and authentication pass rate specifically for Gmail (which holds roughly 35% of global email market share). It is the clearest signal available for how Google's filters view your sending practices. Connect it at postmaster.google.com using the domain you send from. If your domain reputation drops below "High," investigate immediately before it cascades into widespread filtering.
+[Postmaster Tools v2](https://support.google.com/mail/answer/16594218?hl=en) omits the old Domain and IP Reputation dashboards. Start with Compliance status, then compare the Spam rate, Authentication and Delivery errors dashboards with your send dates.
+
+[Dashboard data](https://support.google.com/a/answer/14668346) usually updates within 24 hours and can take longer. A low-volume day may show no data, so check more than one day before drawing conclusions.
 </Callout>
 
 ## The One-Line Takeaway
 
-**Without SPF, DKIM, and DMARC at `p=reject`, Gmail and Microsoft do not filter your emails, they delete them before anyone has a chance to open them.**
+**Verify each sending service, check alignment and use delivery evidence before changing policy.**
 
 <ResourceList resources={[
   { title: "Gmail Bulk Sender Requirements (official Google documentation)", url: "https://support.google.com/a/answer/81126", type: "docs", free: true, note: "The official source for Gmail's SPF, DKIM, and DMARC requirements for bulk senders. Start here before anything else." },
@@ -216,7 +204,7 @@ Google Postmaster Tools is a free dashboard from Google that shows your domain r
   { title: "Mailgun Deliverability Academy", url: "https://www.mailgun.com/resources/deliverability-academy/", type: "course", free: true, note: "Comprehensive free course covering authentication, reputation, list hygiene, and inbox placement from Mailgun engineers." },
   { title: "Selzy Free Email Deliverability Course", url: "https://selzy.com/en/courses/email-deliverability-course/", type: "course", free: true, note: "Short, focused free course covering the core deliverability concepts for beginners." },
   { title: "MXToolbox SPF and DMARC Checker", url: "https://mxtoolbox.com/SuperTool.aspx", type: "tool", free: true, note: "Free diagnostic tool to check SPF, DKIM, DMARC, and blacklist status for any domain. Use after every DNS change." },
-  { title: "Validity 2024 Email Deliverability Benchmark Report", url: "https://www.validity.com/resource-center/2025-email-deliverability-benchmark-report/", type: "article", free: true, note: "The most cited industry benchmark. Real data on inbox placement rates by provider, region, and authentication status." },
+  { title: "Gmail Postmaster Tools dashboards", url: "https://support.google.com/a/answer/14668346", type: "docs", free: true, note: "Interpret authentication, spam rate and delivery errors for mail sent to personal Gmail accounts." },
   { title: "Mailreach Email Deliverability Statistics 2025", url: "https://www.mailreach.co/blog/email-deliverability-statistics", type: "article", free: true, note: "Data-heavy breakdown with ISP-specific inbox rates, authentication impact stats, and regional benchmarks." },
   { title: "WsCube Tech, Deliverability (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Deliverability", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

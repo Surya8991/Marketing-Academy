@@ -1,6 +1,10 @@
 import { NextRequest } from "next/server";
 import dns from "node:dns/promises";
 import net from "node:net";
+import { auth } from "@/auth";
+import { authConfigured } from "@/lib/env";
+import { db } from "@/server/db/client";
+import { checkGeoAuditAccess } from "@/server/geo-audit-access";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -111,20 +115,6 @@ Scoring guide:
 
 Return ONLY the JSON object, no markdown, no explanation.`;
 
-// Rate limit: 10 audits/minute per IP
-const auditBuckets = new Map<string, { count: number; resetAt: number }>();
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const bucket = auditBuckets.get(ip);
-  if (!bucket || now > bucket.resetAt) {
-    auditBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
-    return true;
-  }
-  if (bucket.count >= 10) return false;
-  bucket.count++;
-  return true;
-}
-
 /**
  * Fetches the page with SSRF guards: the hostname is DNS-resolved and checked against
  * private/reserved ranges BEFORE each request (blocks decimal/hex/octal IP encodings,
@@ -175,14 +165,13 @@ async function fetchPageText(startUrl: string): Promise<string> {
 }
 
 export async function POST(req: NextRequest) {
+  const session = authConfigured() ? await auth() : null;
+  const denied = await checkGeoAuditAccess(db, session?.user);
+  if (denied) return denied;
+
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return Response.json({ error: "groq_not_configured" }, { status: 503 });
-  }
-
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-  if (!checkRateLimit(ip)) {
-    return Response.json({ error: "rate_limited", detail: "Max 10 audits per minute." }, { status: 429 });
   }
 
   let rawBody: unknown;

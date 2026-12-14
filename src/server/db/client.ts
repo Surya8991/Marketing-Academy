@@ -7,11 +7,8 @@ import * as schema from "./schema";
  * LAZY on purpose. `@libsql/client`'s createClient() is EAGER for a `file:`
  * URL — it opens the SQLite file at construction time and throws if the
  * parent directory doesn't exist. `src/auth.ts` imports this module at
- * module scope, and SessionProvider in the root layout hits
- * /api/auth/session on every page load, so an eager throw here would 500
- * EVERY page on a fresh checkout / fresh deploy with zero env vars set —
- * exactly the "everything runs unchanged with no new env vars" case the
- * accounts feature guarantees.
+ * module scope, including on routes that only use auth conditionally.
+ * A fresh checkout without a database must still be able to import them.
  *
  * Constructing on first real use instead means importing this module (or
  * anything that imports it, i.e. `@/auth`, i.e. most pages) is always safe;

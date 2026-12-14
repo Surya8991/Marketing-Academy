@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { SessionProvider } from "next-auth/react";
+import { THEME_KEY } from "@/lib/events";
 import Nav from "@/components/Nav";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import SyncProvider from "@/components/SyncProvider";
@@ -11,7 +11,7 @@ import AchievementToast from "@/components/AchievementToast";
 import OnboardingModal from "@/components/OnboardingModal";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
 import StorageWarning from "@/components/StorageWarning";
-import { emailAuthConfigured } from "@/lib/env";
+import { authConfigured, emailAuthConfigured } from "@/lib/env";
 import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 };
 
 // Inline script runs before React hydration (no-flash theme detection).
-// Cannot import THEME_KEY here, raw string only. Must stay in sync with THEME_KEY in src/lib/events.ts ("theme").
+// HTML starts light. Only a saved choice can override it, even on a dark OS.
 //
 // Dev note: React emits a "Encountered a script tag" console warning for ANY <script> in the
 // component tree — both raw <script> and <Script> from next/script produce it. The warning is
@@ -70,11 +70,9 @@ export const viewport: Viewport = {
 // See: https://github.com/vercel/next.js/discussions/49506
 const themeScript = `
 try {
-  var t = localStorage.getItem('theme');
-  if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  var t = localStorage.getItem(${JSON.stringify(THEME_KEY)});
+  if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.setAttribute('data-theme', 'dark');
-  } else if (t === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
   }
 } catch(e) {}
 `.trim();
@@ -83,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="light"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -93,26 +92,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="application/rss+xml" title="Marketing Academy" href={`${BASE}/feed.xml`} />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
-        <SessionProvider>
-          <SyncProvider>
-            <PostHogProvider>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-[var(--accent-foreground)] focus:font-medium focus:text-sm"
-              >
-                Skip to content
-              </a>
-              <Nav authConfigured={emailAuthConfigured()} />
-              <main id="main-content" className="pt-16 flex-1">{children}</main>
-              <Footer />
-              <ScrollToTop />
-              <AchievementToast />
-              <OnboardingModal />
-              <CommandPaletteLoader />
-              <StorageWarning />
-            </PostHogProvider>
-          </SyncProvider>
-        </SessionProvider>
+        <SyncProvider enabled={authConfigured()}>
+          <PostHogProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-[var(--accent-foreground)] focus:font-medium focus:text-sm"
+            >
+              Skip to content
+            </a>
+            <Nav authConfigured={emailAuthConfigured()} />
+            <main id="main-content" className="pt-16 flex-1">{children}</main>
+            <Footer />
+            <ScrollToTop />
+            <AchievementToast />
+            <OnboardingModal />
+            <CommandPaletteLoader />
+            <StorageWarning />
+          </PostHogProvider>
+        </SyncProvider>
         {/* Service worker registration, PRODUCTION ONLY (AGENTS.md Rule 50/59): the
             SW caches JS/CSS bundles per-origin regardless of localhost vs prod, so a
             dev tab that registers it starts silently serving stale chunks after every

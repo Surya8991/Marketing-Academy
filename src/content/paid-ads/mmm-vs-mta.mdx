@@ -17,8 +17,8 @@ Imagine you ran five different ads last month: a TV spot, a Google search campai
 
 - MMM (Marketing Mix Modeling) looks at months or years of aggregated data to estimate how much each channel contributed to revenue
 - MTA (Multi-Touch Attribution) tracks individual users across digital touchpoints and assigns credit to each interaction
-- MMM is slow, strategic, and privacy-safe; MTA is fast, granular, but breaks without cookies or device IDs
-- iOS 14 and cookie deprecation have made MTA less reliable since 2021, giving MMM a major comeback
+- MMM can use weekly totals, while MTA depends on being able to link events into journeys.
+- Cookie settings and app permissions can leave gaps in those journeys.
 - The smartest teams use both: MMM for budget decisions, MTA for in-campaign optimization
 
 <Callout type="info">
@@ -45,11 +45,11 @@ Get this wrong and you will systematically defund the channels that are quietly 
 
 This matters even more now because:
 
-- Apple's iOS 14 update (2021) broke the user-level tracking that MTA depends on
-- Third-party cookies are being phased out across browsers
-- Privacy laws like GDPR and CCPA restrict how user data can be collected and used
+- An app user can decline tracking across apps.
+- [Google retained user choice in Chrome in April 2025](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps). Incognito blocks third-party cookies by default.
+- A customer may research on a phone and buy on a different device.
 
-All three of these trends hurt MTA and pushed marketers toward MMM.
+These gaps make some paths harder to reconstruct. MMM can still work from totals, provided the business measures sales and spending consistently.
 
 ## How Each Model Works
 
@@ -111,11 +111,11 @@ In 2022, Airbnb ran a large-scale brand awareness campaign across TV, digital di
 |---|---|---|
 | Data granularity | Aggregated (channel-level) | User-level (touchpoint-level) |
 | Speed | Weeks to months to build | Near real-time |
-| Privacy safe | Yes | No (requires cookies or IDs) |
+| Data granularity | Aggregated sales and spend | Linked events or identifiers |
 | Covers offline media | Yes (TV, radio, OOH) | Rarely |
 | Best for | Budget allocation | Campaign optimization |
 | Minimum data needed | 2+ years | Ongoing user events |
-| Affected by iOS 14 | No | Yes, significantly |
+| Effect of app tracking limits | Lower if totals stay reliable | Paths may be incomplete |
 | Cost to build | High (data team or vendor) | Lower (in-platform tools exist) |
 
 ## When to Use Each
@@ -243,6 +243,6 @@ These tools have lowered the barrier to entry for MMM significantly, dropping th
 ]} />
 
 ## Related Concepts
-- [iOS Attribution](/learn/paid-ads/ios-attribution), Understanding how Apple's ATT framework broke user-level MTA and why MMM became more valuable post-iOS 14
+- [iOS Attribution](/learn/paid-ads/ios-attribution) explains how permission choices affect measurement.
 - [Bidding Strategies](/learn/paid-ads/bidding-strategies), MTA data feeds directly into smart bidding algorithms; knowing its limits helps you set realistic tROAS and tCPA targets
 - [Google Shopping & PMax](/learn/paid-ads/google-shopping-pmax), Performance Max campaigns use Google's own attribution model internally, making external MMM validation especially important for understanding true incremental contribution

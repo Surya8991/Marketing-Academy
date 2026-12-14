@@ -17,9 +17,9 @@
 
 import React, { useState } from "react";
 import { Clock, Building2, ArrowUpRight } from "lucide-react";
-import type { ProjectCardData } from "@/lib/projects-index";
+import type { CatalogRow } from "@/lib/project-catalog";
 import type { ProjectTier, Archetype, ProjectMode } from "@/lib/projects/types";
-import { CASE_COMPANIES } from "@/lib/case-companies";
+import { useProjectCatalog } from "@/lib/useProjectCatalog";
 
 type SortOption = "time-asc" | "time-desc" | "alpha";
 
@@ -59,8 +59,6 @@ const SORT_LABELS: Record<SortOption, string> = {
   alpha: "Alphabetical",
 };
 
-const ITEMS_PER_PAGE = 9;
-
 const cardCss = `
 .project-card {
   transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
@@ -80,10 +78,15 @@ function titleCase(slug: string) {
 }
 
 type ProjectsClientProps = {
-  projects: ProjectCardData[];
+  initial: CatalogRow[];
+  total: number;
+  categories: string[];
+  archetypes: Archetype[];
+  modes: ProjectMode[];
+  tiers: ProjectTier[];
 };
 
-export default function ProjectsClient({ projects }: ProjectsClientProps) {
+export default function ProjectsClient({ initial, total, categories, archetypes, modes, tiers: available }: ProjectsClientProps) {
   const [search, setSearch] = useState("");
   const [activeTier, setActiveTier] = useState<ProjectTier | "All">("All");
   const [activeArchetype, setActiveArchetype] = useState<Archetype | "All">("All");
@@ -92,16 +95,20 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
   const [sortBy, setSortBy] = useState<SortOption>("time-asc");
   const [page, setPage] = useState(1);
 
-  const categories = Array.from(new Set(projects.map((p) => p.category))).sort();
-  const archetypes = Array.from(new Set(projects.map((p) => p.archetype))).sort();
-  const modes = Array.from(new Set(projects.map((p) => p.mode))).sort();
-  const tiers = TIER_ORDER.filter((t) => projects.some((p) => p.tier === t));
-
+  const tiers = TIER_ORDER.filter(t => available.includes(t));
+  const hasFilters =
+    activeTier !== "All" || activeArchetype !== "All" || activeMode !== "All" || activeCategory !== "All";
+  const { rows, loading, failed, retry } = useProjectCatalog(
+    hasFilters || !!search.trim() || sortBy !== "time-asc" || page > 1
+  );
+  const projects = rows ?? initial;
+  const q = search.trim().toLowerCase();
   const filtered = projects.filter((project) => {
-    const q = search.toLowerCase();
     const matchesSearch =
       !q ||
       project.title.toLowerCase().includes(q) ||
+      project.companyName.toLowerCase().includes(q) ||
+      (project.capstone && "capstone".includes(q)) ||
       project.lessonTitle.toLowerCase().includes(q) ||
       project.conceptsCovered.some((c) => c.toLowerCase().includes(q));
 
@@ -119,12 +126,10 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
     return a.title.localeCompare(b.title);
   });
 
-  const totalPages = Math.ceil(sorted.length / ITEMS_PER_PAGE);
+  const resultCount = rows ? sorted.length : total;
+  const totalPages = Math.ceil(resultCount / initial.length);
   const safePage = Math.min(page, Math.max(1, totalPages));
-  const paginated = sorted.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
-
-  const hasFilters =
-    activeTier !== "All" || activeArchetype !== "All" || activeMode !== "All" || activeCategory !== "All";
+  const paginated = sorted.slice((safePage - 1) * initial.length, safePage * initial.length);
 
   function clearAll() {
     setActiveTier("All");
@@ -274,8 +279,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
         {/* Sort + results count */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <p className="text-sm text-[var(--muted-foreground)]">
-            Showing {paginated.length} of {sorted.length} projects
-            {totalPages > 1 && ` (page ${safePage} of ${totalPages})`}
+            {loading ? "" : `Showing ${paginated.length} of ${resultCount} projects (page ${safePage} of ${totalPages})`}
           </p>
 
           <select
@@ -292,7 +296,11 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
         </div>
 
         {/* Empty state */}
-        {sorted.length === 0 ? (
+        {loading ? (
+          <div role="status" className="py-12 text-center">
+            {failed ? <button onClick={retry} className="underline">Couldn’t load projects. Retry</button> : "Loading projects…"}
+          </div>
+        ) : sorted.length === 0 ? (
           <div className="text-center py-16 text-[var(--muted-foreground)]">
             No projects found for your filters. Try adjusting your search.
           </div>
@@ -307,7 +315,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
               }}
             >
               {paginated.map((project) => {
-                const company = CASE_COMPANIES.find((c) => c.id === project.companyId);
+                const company = project.companyName;
                 return (
                   <div
                     key={project.id}
@@ -334,7 +342,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                           ...TIER_STYLES[project.tier],
                         }}
                       >
-                        {TIER_LABELS[project.tier]}
+                        {project.capstone ? "Capstone" : TIER_LABELS[project.tier]}
                       </span>
                       <span className="text-xs font-medium text-[var(--muted-foreground)]">
                         {ARCHETYPE_LABELS[project.archetype]}
@@ -346,7 +354,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
 
                     {/* Lesson link */}
                     <a
-                      href={`/learn/${project.category}/${project.lessonSlug}#project-${project.id}`}
+                      href={project.track ? `/tracks/${project.category}#project-${project.id}` : `/learn/${project.category}/${project.lessonSlug}#project-${project.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors"
@@ -363,7 +371,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                       {company && (
                         <span className="inline-flex items-center gap-1">
                           <Building2 size={12} />
-                          {company.name}
+                          {company}
                         </span>
                       )}
                     </div>
@@ -436,9 +444,10 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                   &larr; Prev
                 </button>
 
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                {Array.from({ length: totalPages }, (_, i) => i + 1).filter(p => p === 1 || p === totalPages || Math.abs(p - safePage) <= 2).map((p) => (
                   <button
                     key={p}
+                    aria-current={safePage === p ? "page" : undefined}
                     onClick={() => setPage(p)}
                     style={{
                       padding: "0.5rem 0.85rem",

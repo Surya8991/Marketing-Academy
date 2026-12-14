@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Reverse ETL",
   level: "Advanced",
-  summary: "Warehouse-to-tool sync (Hightouch, Census), the new layer in the modern marketing stack.",
+  summary: "Map fields from your data warehouse into marketing tools and check that each sync respects consent and suppression rules.",
 };
 
 # Reverse ETL
@@ -12,14 +12,14 @@ ETL stands for Extract, Transform, Load. Traditional ETL moves data from your bu
 
 Think of your warehouse as a brain. It holds every customer event, purchase, lifetime value score, and churn prediction your data team has built. Without Reverse ETL, that intelligence stays locked inside dashboards that only analysts can read. With Reverse ETL, that same intelligence flows directly into Salesforce, HubSpot, Facebook Ads, or Braze, where your team can act on it.
 
-The global Reverse ETL market was valued at $485 million in 2024 and is growing at roughly 35% annually, driven by demand for real-time personalization (Integrate.io, 2024). The leading tools in this space are Hightouch (300+ destinations) and Census ($60M Series C), along with RudderStack and Polytomic.
+[Hightouch’s guide to reverse ETL](https://hightouch.com/blog/reverse-etl) describes syncing modeled warehouse data to operational systems. A sales rep could see an account’s latest usage tier directly in the customer relationship management tool.
 
 ## Real-World Example
 
-Wyze, the smart home device company, used RudderStack to build complete customer profiles inside their data warehouse. They computed metrics like churn score and customer lifetime value (LTV) directly in the warehouse, then synced those scores to Braze (their email and push platform) via Reverse ETL. The result: Wyze shipped 3x more campaigns driven by machine learning models, leading to measurable conversion increases, all without requiring engineers to rebuild that logic inside Braze.
+In [RudderStack’s Wyze case study](https://www.rudderstack.com/customers/wyze-complete-profiles-rudderstack-snowflake/), the team brought data from six sources into Snowflake. Models scored churn risk and lifetime value, and the team synced those scores into Braze for campaigns.
 
 <Callout type="example">
-Wyze built churn scores and LTV predictions inside their data warehouse. Reverse ETL (via RudderStack) synced those scores into Braze automatically. Marketing teams could then trigger personalized campaigns based on real warehouse data, no SQL access needed. They shipped 3x more ML-driven campaigns as a result.
+Suppose a customer moves from high to low churn risk. Test whether the next sync removes them from the retention campaign as well as updating the score on their profile.
 </Callout>
 
 ## Why It Matters
@@ -35,7 +35,7 @@ Key use cases for marketing teams:
 - **Email personalization**: sync LTV tiers or product usage signals into HubSpot or Klaviyo to trigger the right message
 - **Suppression lists**: sync churned customers out of ad audiences to stop wasting budget
 
-Companies using Reverse ETL report 20-35% improvement in campaign conversion rates and 15-30% reduction in customer acquisition cost through better targeting (Integrate.io, 2024).
+Measure the effect by comparing conversions in eligible accounts randomly assigned to receive the new targeting with a holdout group that keeps the existing experience.
 
 ## How It Works
 
@@ -44,7 +44,7 @@ The process has four distinct steps. First, a data team builds a model (a SQL qu
 <Mermaid chart={`flowchart TD
   A[Data Sources\nCRM, Ads, Website, App] --> B[Data Warehouse\nSnowflake / BigQuery / Databricks]
   B --> C[Transform\ndbt models, SQL, ML scores]
-  C --> D[Reverse ETL Tool\nHightouch / Census / RudderStack]
+  C --> D[Reverse ETL Tool\nHightouch / Fivetran Activations / RudderStack]
   D --> E1[CRM\nSalesforce / HubSpot]
   D --> E2[Ad Platforms\nFacebook / Google Ads]
   D --> E3[Email / Push\nBraze / Klaviyo]
@@ -68,7 +68,7 @@ A second common mistake is syncing too frequently without checking API limits. F
   { title: "Hightouch - What is Reverse ETL? The Definitive Guide", url: "https://hightouch.com/blog/reverse-etl", type: "article", free: true, note: "Comprehensive guide from the leading Reverse ETL vendor" },
   { title: "Integrate.io - Reverse ETL Usage Statistics 2024", url: "https://www.integrate.io/blog/reverse-etl-usage-statistics/", type: "article", free: true, note: "40+ data points on Reverse ETL adoption and outcomes" },
   { title: "RudderStack - Top Reverse ETL Use Cases", url: "https://www.rudderstack.com/knowledge-base/top-reverse-etl-use-cases/", type: "article", free: true, note: "Practical use cases with real examples" },
-  { title: "Census - Reverse ETL Benchmark Series", url: "https://www.getcensus.com/blog/reverse-etl-benchmark-series-pt-3-census-87x-faster-than-hightouch-for-crm-syncs", type: "article", free: true, note: "Technical comparison of sync speeds for CRM destinations" },
+  { title: "Fivetran Activations, formerly Census", url: "https://www.fivetran.com/blog/census-joins-fivetrans-consumption-based-pricing", type: "article", free: true, note: "How Fivetran incorporated Census into its platform" },
   { title: "MessageGears - Reverse ETL Use Cases and Examples", url: "https://messagegears.com/resources/blog/reverse-etl-use-cases/", type: "article", free: true, note: "Email and messaging-focused Reverse ETL applications" },
   { title: "McGaw.io - From Warehouse to Action: What is Reverse ETL", url: "https://mcgaw.io/blog/from-warehouse-to-action-a-guide-to-reverse-etl/", type: "article", free: true, note: "Practical guide aimed at growth and marketing teams" },
   { title: "WsCube Tech, Reverse ETL (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Reverse+ETL", type: "video", lang: "hi", free: true, note: "India top Hindi digital marketing channel" },

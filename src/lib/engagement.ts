@@ -12,7 +12,7 @@
  *   const unlocked = checkAchievements(newState);   // ← must be outside addXP (needs cross-cutting state)
  *   window.dispatchEvent(new CustomEvent(ENGAGEMENT_EVENT, { detail: { state: newState, unlocked } }));
  *
- * XP values: complete=30, quiz=20, bookmark=5.
+ * XP values: complete=30, quiz=20, bookmark=5, project=40, bigProject=100.
  * Deduplication:
  *   - "complete" is deduped PERMANENTLY per id (PROJECTS_PLAN.md Stage 1.7,
  *     decided): a lesson is only completed for the first time once. Without
@@ -37,6 +37,10 @@ export const XP_VALUES: Record<XPAction, number> = {
   project: 40,
   bigProject: 100,
 };
+
+export function projectXPAction(capstone = false) {
+  return capstone ? "bigProject" : "project";
+}
 
 export type EngagementState = {
   xp: number;

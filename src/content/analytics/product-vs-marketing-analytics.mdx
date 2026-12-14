@@ -14,7 +14,7 @@ To build a high-performing product-led growth engine, you must bridge the gap be
 - Product Analytics tracks behavioral events inside the application, focusing on activation, retention, and feature usage.
 - Product Qualified Leads (PQLs) are users who experience the core value of your product, making them ready for sales.
 - Integrating Google Analytics 4 (GA4) with Amplitude or Mixpanel allows you to connect an ad click to a product activation event.
-- Modern teams export raw GA4 data to BigQuery to build a unified profile of the customer journey.
+- [Google’s GA4 BigQuery Export](https://support.google.com/analytics/answer/9358801) makes raw events available for analysis. To join them to product events, you still need a permitted shared identifier.
 
 ## Understanding the Analytic Divide
 
@@ -54,25 +54,23 @@ Once you identify these events, assign them a point value. Combine this usage sc
 
 When a user crosses your scoring threshold, trigger an alert for your sales team. This ensures sales only contacts prospects who are already active.
 
-## Case Study 1: Calendly (2024 Data Unification)
+## Worked Example 1 — Comparing Scheduling Campaigns
 
-In 2024, Calendly rebuilt its analytics infrastructure to support product-led sales. They integrated GA4 acquisition parameters with Amplitude behavioral tracking.
+Use Calendly as a familiar example for a modeling exercise. The figures below are hypothetical.
 
-By doing this, their growth team could see which ad creatives drove users who set up active calendar links. They stopped optimizing campaigns for simple signups and shifted focus to active calendar integrations.
+Suppose each of two campaigns costs $1,000. Campaign A generates 100 signups and 20 active scheduling links, while campaign B generates 80 signups and 32 active links.
 
-This integration resulted in a 16% increase in account activation rates within their target enterprise segment. It proved that marketing optimization must extend past the signup form.
+A wins on cost per signup. B wins on cost per activation at $31.25 versus $50, assuming each active link represents one newly activated account.
 
-Aligning acquisition with product behavior changed how they allocated ad spend. Marketing budgets became directly tied to product metrics.
+Before shifting budget, check whether both groups had the same amount of time to activate.
 
-## Case Study 2: Gorgias (2024 PQL Scoring)
+## Worked Example 2 — Scoring a Support Platform Lead
 
-During 2024, customer support platform Gorgias implemented a warehouse-centric PQL scoring model. They exported GA4 session data and product usage events into Google BigQuery.
+Imagine designing a qualification rule for a support platform like Gorgias. This exercise uses a proposed threshold, independent of the company’s actual results.
 
-They built a model that identified accounts that connected their Shopify store and resolved 10 support tickets in the first week. These accounts were automatically flagged as PQLs.
+Flag an account if it connects a Shopify store and resolves at least 10 tickets in its first week. Send the flag to the sales team only after checking the account identifier, timing and permission to contact.
 
-Using a reverse ETL pipeline, they synced these lead scores directly to Salesforce. The sales team contacted these users immediately to offer help with team onboarding.
-
-This program drove a 60% lift in customer acquisition and doubled their paid media match rates. It demonstrated the power of real-time behavioral scoring.
+Compare subsequent paid conversion for accounts above and below that threshold. If you want to measure the effect of sales outreach itself, randomly hold out some eligible accounts from that outreach.
 
 ## Common Mistakes
 

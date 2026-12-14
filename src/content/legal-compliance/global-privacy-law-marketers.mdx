@@ -8,14 +8,14 @@ export const lessonMeta = {
 
 Most marketers think privacy law means "email opt-ins." That was true in 2018. It is not true anymore.
 
-Today the same rules govern your ad pixels, your customer data platform, your retargeting lists, and every cookie your site drops before a visitor clicks anything. This lesson covers the cross-channel version of privacy law, the parts that live outside your inbox.
+Check your ad pixels, customer data platform (CDP) and retargeting lists separately. One customer journey can involve several different legal questions.
 
 ## Quick Summary
 
-- GDPR's three core principles, consent, right to be forgotten, and data minimization, apply to ad targeting and tracking, not just email.
-- 20 US states now have comprehensive privacy laws in effect as of January 2026, and they do not all say the same thing.
-- Cookie consent and ad-tech enforcement is the fastest-growing GDPR category: a French court upheld a 40 million euro fine against ad-tech firm Criteo in March 2026.
-- Your CDP is a compliance surface now: it holds the exact data trail regulators ask for first.
+- Check the lawful basis for processing, how to respond to deletion requests and which data you really need.
+- US state privacy laws vary in coverage, thresholds and rights.
+- Test the actual behavior of the banner and the tags behind it.
+- Trace what your CDP sends to each destination.
 - This lesson covers cross-channel data practices. For email-specific rules (CAN-SPAM, list consent), see the companion lesson in the email category.
 
 <Callout type="warning">
@@ -24,57 +24,61 @@ This lesson is educational content for marketers, not legal advice. Privacy law 
 
 ## GDPR's Three Ideas That Apply Everywhere You Track Someone
 
-GDPR was written for the EU, but its core ideas now show up inside US state laws too. Learn these three and you can read almost any privacy law fast.
+Use these three questions as a starting point for the [EU’s GDPR](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679). Articles 5, 6 and 17 cover principles, lawful bases and erasure.
 
-**Consent** means a visitor must take a clear, affirmative action before you process their data for marketing purposes. A pre-checked cookie banner box is not consent, courts have said so repeatedly. This applies to your ad pixel firing on page load just as much as it applies to a newsletter signup.
+**Lawful basis.** Identify the legal basis for each purpose. Consent is one option and requires a genuine affirmative choice.
 
-**Right to be forgotten** means a person can ask you to delete their data, and you must actually be able to do it. If your CDP synced that person's profile to six ad platforms, all six copies need to go, not just the record in your database.
+Separate rules can apply to electronic marketing and tracking.
+
+**Erasure.** People can request deletion in specified circumstances. Check for exceptions, such as a legal obligation to retain a record.
 
 **Data minimization** means you only collect what you actually need. Marketing teams love collecting "just in case" data, every field, every event, every scroll depth. Regulators increasingly ask "why did you need this," and "we might use it someday" is not an answer they accept.
 
 <Callout type="tip">
-Enforcement in 2026 has shifted specifically toward ad tech. CNIL fined Google 325 million euros and Shein 150 million euros in September 2025, both over cookie consent failures, and a French court upheld a 40 million euro fine against Criteo in March 2026 for its targeted advertising and consent banner practices. Most of these fines cite one specific failure: tracking tags firing before consent was given, not bad banner wording.
+In September 2025, [France’s CNIL fined SHEIN €150 million](https://www.cnil.fr/en/cookies-placed-without-consent-shein-fined-150-million-euros-cnil) over cookie practices. Compare the choices the banner offers with what the browser actually stores.
 </Callout>
 
 ## Ad Targeting, Tracking, and CDPs: Where the Rules Actually Bite
 
 Cookie banners get the attention, but the real compliance surface is everywhere data moves after collection.
 
-**Retargeting pixels.** A Meta or Google pixel that fires before a visitor accepts cookies is a live GDPR violation the moment it fires, regardless of what your banner says. Consent management platforms exist specifically to block tag firing until consent is confirmed.
+**Retargeting pixels.** Where consent is required, block the pixel until the visitor grants it. Verify the result on a fresh visit and after rejection.
 
-**Server-side tracking and CDPs.** Moving tracking server-side does not remove the consent requirement, it just moves where the enforcement question gets asked. Your CDP is now the single place regulators point to when they ask "show me everywhere this person's data went."
+**Server-side tracking and CDPs.** Moving data through a server changes its route. Document the purpose, lawful basis and recipients of each transfer.
 
-**Lookalike and custom audiences.** Uploading a customer list to build a lookalike audience is a data-sharing event under GDPR and most US state laws. If your original collection consent did not cover "sharing with ad platforms for audience matching," the upload itself is the violation.
+**Custom audiences.** Before uploading a customer list, check the original notice, the proposed use, the platform agreement and any objections or opt-outs. The [European Commission’s list guidance](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/legal-grounds-processing-data/can-data-received-third-party-be-used-marketing_en) explains how to assess data received from a third party.
 
 <Callout type="example">
-A mid-size ecommerce brand syncs its full customer list to Meta and Google nightly to build lookalike audiences. Under CCPA, that sync is a "sale" or "share" of personal information, triggering a required opt-out link ("Do Not Sell or Share My Personal Information") regardless of whether money changes hands. The brand had no such link. That gap alone is enough to trigger a state attorney general inquiry.
+A retailer sends customer identifiers to a platform for cross-context behavioral advertising. For a covered business, this can count as sharing under [California’s CCPA](https://oag.ca.gov/privacy/ccpa) even without payment.
+
+Check the platform’s role and applicable exceptions, then implement the required opt-out methods and test preference signals.
 </Callout>
 
-Momentum matters here: fix the pixel-firing order before you fix the banner copy. Regulators are checking the former, not the latter.
+Test the wording and the actual data flow together.
 
-## The US State Privacy Patchwork Is Now 20 States Deep
+## How to check US state privacy rules
 
-The US never passed a federal privacy law. Instead, states filled the gap one at a time, and by January 2026, 20 states have comprehensive privacy laws in effect, with Indiana, Kentucky, and Rhode Island the newest additions.
+Check the [IAPP state privacy tracker](https://www.iapp.org/resources/article/us-state-privacy-legislation-tracker) for effective dates and coverage. A state with no comprehensive law can still regulate specific data or practices.
 
 Each law sets its own thresholds and rights, which means a site serving customers in California, Colorado, and Texas must satisfy all three simultaneously, not just the strictest one.
 
 <Mermaid chart={`flowchart TD
     A[Visitor lands on your site] --> B{Which state are they in?}
     B --> C[California: CCPA/CPRA]
-    B --> D[Colorado, Virginia, 17 others]
+    B --> D[Colorado or another covered state]
     B --> E[State with no law yet]
     C --> C1[Opt-out of sale/share required]
-    C1 --> C2[Sensitive data needs opt-in]
-    D --> D1[Opt-out model, similar to Virginia CDPA]
-    D1 --> D2[Right to access, delete, correct]
-    E --> E1[No state law applies]
+    C1 --> C2[Check limits on sensitive data use]
+    D --> D1[Check applicable rights]
+    D1 --> D2[Check access and deletion procedures]
+    E --> E1[Check other laws and data types]
     E1 --> E2[GDPR may still apply if EU traffic exists]`} />
 
-Three things almost every state law shares, so build to these first:
+Use these three questions for each jurisdiction.
 
-- **A visible opt-out link** for the sale or sharing of personal data, most commonly labeled "Do Not Sell or Share My Personal Information."
-- **Access and deletion rights**, a way for a person to request their data or ask you to erase it, usually within 45 days.
-- **Sensitive data rules**, precise geolocation, health data, and racial or ethnic origin usually need opt-in consent, not just an opt-out option.
+- **Opt-outs.** Which activities qualify as sales, sharing or targeted advertising? Check how to honor preference signals.
+- **Access and deletion.** Record the response deadline for each applicable law.
+- **Sensitive data.** Some laws require prior consent. California gives people a right to limit certain uses and disclosures.
 
 CCPA and its update CPRA remain the strictest and most detailed of the twenty, so building to California's standard covers most of the others by default.
 
@@ -82,8 +86,8 @@ CCPA and its update CPRA remain the strictest and most detailed of the twenty, s
 
 You do not need a legal degree to get the fundamentals right. Start with the parts your team actually controls.
 
-1. **Audit every tracking script on your site.** List every pixel, tag, and third-party script, and confirm each one waits for consent before firing. Most violations trace back to one forgotten tag, not a systemic failure.
-2. **Add a real "Do Not Sell or Share" link** if you sync customer data to any ad platform. This single link resolves the most common US state law gap.
+1. **Audit tracking scripts.** Map each script to a purpose and check that consent-dependent tags wait for permission.
+2. **Test opt-outs.** Check the required links and browser-based signals for covered sales and sharing.
 3. **Map your data flows.** Know where a customer record goes after it enters your CDP, every ad platform sync, every email tool, every analytics export. You cannot delete data you cannot find.
 4. **Set a deletion SLA.** Decide, in writing, how fast your team can fulfill a deletion request across every connected tool, and test it once a quarter.
 
@@ -93,10 +97,10 @@ Treat privacy compliance like technical debt: something breaks quietly when a ne
 
 ## Key Takeaways
 
-- GDPR's consent, right to be forgotten, and data minimization principles now apply well past email, especially to ad pixels, CDPs, and retargeting.
-- Cookie and ad-tech enforcement is accelerating: the Criteo, Google, and Shein fines all landed within a single year.
-- 20 US states have privacy laws now, each with its own thresholds, but nearly all require an opt-out link and access/deletion rights.
-- Audit your tracking scripts and data flows before you worry about banner wording, most fines cite pre-consent tag firing.
+- Identify a lawful basis and minimize data before creating new audience segments.
+- Test the banner against the actual behavior of each tag.
+- Review coverage and rights by state rather than relying on a national count.
+- Follow a deletion request across connected systems.
 - This lesson is the cross-channel companion to the email-specific GDPR/CAN-SPAM lesson, read both if you run multi-channel campaigns.
 
 <ResourceList resources={[

@@ -1,0 +1,233 @@
+# Marketing Academy — Codex Handover
+
+> Handover snapshot updated 2026-12-14 (Session 97, release branch).
+> Canonical, always-current references live elsewhere; this file points at them and
+> captures the loose ends and open work as of today. When in doubt, trust the source
+> files and `docs/PROJECT_LOG.md`, not this snapshot.
+
+---
+
+## 1. What this is
+
+A Next.js 16 marketing academy with free guest access to lessons, quizzes and projects. The GEO Auditor requires sign-in. The app uses static and dynamic rendering,
+deployed to Vercel, production is `main` (every push to `main` auto-deploys — there is
+no staging). Optional accounts (Google + Gmail-SMTP magic link) back cross-device
+progress sync, a `/profile` hub and an admin dashboard. Public lessons work without credentials. Sign-in, sync, paid audit requests and email need their deployment settings.
+
+**Real counts (verified from source 2026-12-14 — use these, not any doc that disagrees):**
+
+| Thing | Count | Source of truth |
+|---|---|---|
+| Lessons (unique MDX) | **642** | `src/content/**/*.mdx` / `flatLessons()` = 655 refs, 642 unique (13 cross-listed, Rules 31 and 43) |
+| Disciplines (categories) | **21** | `CATEGORIES.length` in `src/lib/curriculum.ts` |
+| Tracks | **26** | `TRACKS.length` in `src/lib/tracks.ts` |
+| Practice projects | **807** | 803 from 18 category modules plus four track milestones in `src/lib/track-projects.ts` |
+| Tools directory | **160 records, 157 distinct names** | `TOOLS.length` in `src/lib/tools-directory.ts` |
+| Glossary terms | **158** | `GLOSSARY_TERMS.length` in `src/lib/glossary.ts` |
+| Tests | **102** | `npm test` |
+
+To re-derive any count (Rule 74 — doc copies drift independently, never trust one):
+```bash
+node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; console.log(TOOLS.length)"
+```
+
+---
+
+## 2. Release status · 2026-12-14
+
+- The release branch is `codex/academy-lesson-and-release-fixes`. See [the project log](docs/PROJECT_LOG.md) for the release checks. Check the pull request for current CI and Vercel status.
+- The npm 10 lockfile dry run, TypeScript, ESLint, 102 tests and the production build passed. The build generated 982 pages. All 655 lesson routes and 1,155 project step links passed local checks. Both sharing-image endpoints returned 1200 × 630 PNGs.
+- Session 96 browser checks on the local production build covered projects, login, GEO Auditor, AMP for Email, profile and settings without configured authentication. All six started light and made zero Auth.js or sync requests. The server returned no 5xx responses. The two sharing images moved to the default Node.js runtime in Session 97.
+- Earlier browser checks in Sessions 94–95 covered search, Ctrl+K, a tool deep link, the mobile lesson resource tabs and signed-out GEO access. Guest audit requests returned 401. Verified capstone search, completion, 100 XP on the profile, repeat-click deduplication and portfolio persistence on loopback. First visits start light. Browser checks covered both theme controls, saved choices after reload and mobile layouts at 375px. The earlier guest-session error is addressed in Session 96. Live sign-in and paid audit calls remain unverified.
+- Sessions 94–96 and the author byline are included on the release branch. The owner requested a branch and PR. Merge and production rollout need separate authorization. Review the [page audit](docs/PAGE_AUDIT_2026-12-14.md) and apply migration 0003 to the intended database before rollout.
+
+## 3. Git and maintenance
+
+- The release branch includes the shared hooks under `.githooks`. The local hooks path is configured. Fresh clones need `git config core.hooksPath .githooks`. Keep the executable bit on `pre-push`.
+- PROJECT_OVERVIEW.md and PRE_PUSH_CHECKLIST.md have been corrected. Derive test counts from the suite.
+- Check branch ancestry and patch equivalence before any cleanup. The local and remote-tracking development branches differ. No branches were deleted.
+
+## 4. Decisions, changes and outstanding work
+
+Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verified still
+open against code this session where noted.
+
+**Owner-decision / product calls (do NOT auto-execute):**
+- **#6d Blog / articles hub** — approved, not built. No `src/content/blog/` exists.
+  The design lives in `docs/IMPROVEMENT_PLAN.md` under “Blog design”. Keep launch work separate from lesson maintenance.
+- **Monetization / audience capture** — none exists (newsletter was removed). Open owner
+  question (#20 / Perspective 6).
+
+**Session 96 on the release branch**
+
+- Fixed the projects introduction and guest session handling. `authConfigured()` allows sessions for either configured provider. `emailAuthConfigured()` controls the magic-link UI. Guest deployments skip Auth.js entirely in the page shell, and `/login` skips the server session lookup when providers are unavailable.
+- Completed the [146-lesson review](docs/LESSON_AUDIT.md) across 15 categories. All 268 inline links rendered on the built pages. We revised 130 quiz sets and checked the structure of all 730 questions.
+- Also corrected [AMP for Email](src/content/email/amp-for-email.mdx), its catalog summary and quiz. The earlier scan had counted URLs inside a code sample. All six inline links in the revised lesson rendered.
+- Across 642 canonical lessons, 450 have a rendered external Markdown link in the body and 192 others have a linked case-study source. The November audit used a different measure. This check establishes link presence only. Verify the underlying evidence when revising a claim.
+- All 1,155 project step links resolved to headings on the built pages. Author details, dates, a summary paragraph and one H1 were verified on all 655 lesson routes.
+
+**Session 95 on the release branch**
+
+- Light is the default. The root layout honors saved theme choices before first paint. Settings and navigation follow the same document attribute.
+- **#16** Solo Founder shows four projects. Completing the final capstone awards 100 XP. Other projects award 40 XP. The track quiz and certificate rules are unchanged.
+- **#12** Project pages send smaller previews. The portfolio and project filters use `/projects/catalog.json` on demand. Tool and company lookups happen on the server.
+- **#14 and #6c** Interview prep now links to the question bank from a practice plan. Both interview hubs and both cheat-sheet pages retain distinct canonicals. Interior pages have specific share cards.
+- [Lesson audit](docs/LESSON_AUDIT.md) covers 642 lessons, including 39 additional content revisions in Session 95.
+
+**Session 94 on the release branch**
+
+- **#10** Both search interfaces share an on-demand index of lessons, tracks, projects, glossary terms and tools.
+- **#13 and #29** Added four loading states and consolidated lesson recommendations without removing sequential navigation.
+- **#21** GEO Auditor requires an active account. The database limits each account to 10 attempts per minute across instances.
+- Lesson resources now use the canonical lesson and the MDX list. Channel searches are labeled separately from direct videos. Five lessons and matching quizzes were revised.
+
+**#9 Author and publication details on the release branch**
+
+- `src/lib/author.ts` supplies the name, initials, role, profile link and public profiles for the lesson byline and About page. Byline links point to `/about`. All 655 rendered lesson routes include a named Person author with profile links, publication date and modification date in structured data.
+- Session 97 regenerated `src/lib/lesson-dates.ts` from Git history. Rerun `node scripts/lesson-dates.mjs` after future lesson commits. The script treats commits touching more than 100 lessons as formatting sweeps.
+
+**The big one, deliberately last (owner is doing it personally):**
+- **#22 Per-lesson interlink map (642 lessons)** — weave 2–3 inline internal + 2–3
+  external links into each lesson body by linkifying *existing phrases only* (never
+  rewrite prose). 9 SEO lessons done; rest paused. Full safety rules in IMPROVEMENT_PLAN
+  #22. Owner said they'd resume this themselves.
+
+**Content backlog:** `docs/BACKLOG.md` lists ~60 proposed new lessons/tracks (zero-click
+search, programmatic SEO, SMS, ABM, etc.). Every new lesson must ship with its projects +
+a concept scenario in the same commit (Rule 38), and must pass the Rule 11 real-research
+bar.
+
+---
+
+## 5. Deployment checks still outstanding
+
+Live integrations were outside the local verification pass. Confirm the target environment and existing settings before making changes.
+
+- **Email** — verify Gmail SMTP credentials in `EMAIL_SERVER`, the sender in `EMAIL_FROM` and the deployment’s `AUTH_SECRET` before testing magic links or transactional mail.
+- **Superadmin dashboard** — needs `SUPERADMIN_EMAILS` on the deployment to reach
+  `/admin/users`. `/admin` + `/admin/users` are built and gated.
+- **Engagement cron emails** — driven by `.github/workflows/engagement-emails.yml`
+  (GitHub Actions cron, **not** `vercel.json` — Hobby caps crons at 2; do not add a
+  `crons` key, Rule 81). Needs `CRON_SECRET` set identically as a **Vercel env var AND a
+  GitHub Actions repo secret**.
+- **GEO Auditor and Turso** — apply `0003_geo_audit_limits.sql` before rollout. The migration script uses the shell's DATABASE_URL, defaulting to a local SQLite file. Verify the target and TURSO_AUTH_TOKEN first. Configure the server-only GROQ_API_KEY and email sign-in. Local SQLite passed the migration twice and a rolled-back quota test. The eleventh request was rejected and the expired window reset. Production Turso was untouched.
+- **Custom domain** — The owner selected `academy.suryalokesh.me` on an existing domain. Follow [domain setup](docs/DOMAIN_SETUP.md) for Vercel, Hostinger DNS, `NEXT_PUBLIC_SITE_URL` and Search Console. Live configuration has not been verified.
+
+---
+
+## 6. How to work in this repo (read before touching code)
+
+**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **86 numbered
+rules**, every one from a real shipped bug. Read the relevant guide in
+`node_modules/next/dist/docs/` before writing framework code. Highlights that bite hardest:
+
+- **Push policy:** commit/push/merge **only when explicitly asked, every time**. No
+  standing go-ahead. Branch before committing on `main`. Default git/gh identity is
+  `Surya8991` (not `edstellarmarketing` — CI blocks the wrong identity).
+- **Verify chain, in this exact order, every push** (`PRE_PUSH_CHECKLIST.md` is the full
+  gate): `npx tsc --noEmit` → `npx eslint .` → `npm test` → `npm run build`. Different
+  bugs are caught by different gates — never skip to `npm test`/`build` alone (Rules
+  57, 67–71). Scan the build output for prerender errors.
+- **`npm ci` lock-file sanity** (Rule 23 / checklist §1a): CI runs Node 20 / npm ~10. If
+  you touch `package.json`, regenerate the lock with `npx npm@10 install` or CI's
+  `npm ci` fails while local passes.
+- **Design system (Rules 5, 19, 49, 82):** CSS variables only, never Tailwind `dark:` or
+  hardcoded color classes; status text uses `--success`/`--warning`/`--danger`.
+- **Integrity gate (Rules 36, 40):** anything calling `markComplete()` must check
+  `getQuizPassed()` first; never shuffle `Quiz.options[]` without recomputing `correct`.
+- **Sync (Rule 77):** every localStorage progress-writer must dispatch
+  `PROGRESS_CHANGED_EVENT`, or it silently never syncs.
+- **Access control (Rules 44, 78, 80, 81):** API routes need authentication or a documented exemption.
+  `tests/api-auth-coverage.test.ts` enforces it mechanically.
+- **Projects data (Rules 45, 57, 67–71):** `archetype` and `mode` are independent unions;
+  `tests/projects-data.test.ts` is the real gate, not `tsc`.
+- **Docs are part of the change (Rule 23):** update `docs/PROJECT_LOG.md`, `README.md`,
+  `AGENTS.md` when affected; the commit message must say which docs changed or why none did.
+
+---
+
+## 7. Key file map
+
+| Area | Files |
+|---|---|
+| Curriculum / content | `src/lib/curriculum.ts`, `src/content/<category>/<slug>.mdx`, `mdx-components.tsx` (root) |
+| Quizzes | `src/lib/quizzes.ts` (~2.4MB, server-only — keep it off the client), `src/lib/quiz-keys.ts`, `src/components/Quiz.tsx` |
+| Projects | `src/lib/projects/*.ts`, `src/lib/projects/types.ts`, `src/lib/projects-index.ts` (generated), `src/lib/track-projects.ts`, `src/lib/project-catalog.ts`, `scripts/merge-projects-batch.mjs`, `scripts/audit-projects.mjs` |
+| Progress / sync | `src/components/SyncProvider.tsx`, `src/lib/progress.ts`, `progress-snapshot.ts`, `engagement.ts`, `sync-client.ts`, `events.ts` |
+| Auth / DB / admin | `src/auth.ts`, `src/server/db/` (schema + migrations), `src/app/api/admin/*`, `src/app/admin/*` |
+| Email | `src/lib/email/`, `src/lib/cron-auth.ts`, `src/app/api/cron/*`, `.github/workflows/engagement-emails.yml` |
+| SEO | `src/lib/site.ts` (`SITE_URL`, `fitTitle`, `shareImage`), `src/lib/lesson-dates.ts` (generated by `scripts/lesson-dates.mjs`), `src/lib/faq.ts`, `src/app/sitemap.ts`, `src/app/llms.txt/route.ts` |
+| Design | `src/app/globals.css`, `src/lib/ui-icons.tsx`, `docs/DESIGN_GUIDE.md` |
+
+---
+
+## 8. Canonical docs (trust these over this snapshot)
+
+- `AGENTS.md` — the 86 rules (the single most important file).
+- `PRE_PUSH_CHECKLIST.md` — the full release gate.
+- `docs/PROJECT_LOG.md` — session-by-session history; the top "Last audited" block is the
+  freshest ground truth.
+- `docs/IMPROVEMENT_PLAN.md` — the open-work tracker (§4 above summarizes it).
+- [Lesson audit](docs/LESSON_AUDIT.md) — editorial changes, source coverage and limitations.
+- [Persona rehearsal](docs/PERSONAS_AND_CHANGES.md) records simulated feedback and proposed priorities.
+- [Page audit](docs/PAGE_AUDIT_2026-12-14.md) — original findings and local verification of the projects copy, counts and guest session fix.
+- `docs/BACKLOG.md` — proposed new content.
+- `docs/PROJECTS_PLAN.md` / `docs/PROJECTS_AUTHORING_GUIDE.md` — the projects layer.
+- `README.md` + `PROJECT_OVERVIEW.md` — product/architecture overview (see §3).
+
+---
+
+## 9. Feature ideas & future roadmap (owner brainstorm 2026-12-14)
+
+**Framing (read first).** The site is already feature-rich — 642 lessons, 807 projects,
+quizzes/XP/streaks/achievements/certificates, spaced review, accounts + sync, admin +
+superadmin dashboards, engagement emails, a `/profile` hub, glossary, tools directory,
+interview prep, cheat sheets, and the GEO-audit tool. **The real bottleneck is
+distribution and an audience loop, not more widgets.** Weight new work toward reach and
+retention. Don't build a full forum/community (moderation sink), a native mobile app (the
+PWA covers it), or deeper gamification (near the useful ceiling) without a specific reason.
+
+> Already closed by Session 94 — do NOT re-propose these: global search scope (#10, now
+> covers lessons/tracks/projects/glossary/tools), route loading states (#13), lesson-
+> recommendation consolidation (#29), and `/api/geo-audit` auth + rate limit (#21).
+
+### Tier 1 — Growth / reach (highest leverage)
+- **Ship the blog** (`IMPROVEMENT_PLAN.md #6d`, approved, not built). Plan a separate PR with 3–5 launch posts researched under Rule 11. Existing lessons already have bylines and dates. See `docs/IMPROVEMENT_PLAN.md` for the blog content model and routes.
+- **Custom domain + Google Search Console.** Domain decided: **`academy.suryalokesh.me`**
+  (subdomain of an owned domain, DNS at Hostinger, app stays on Vercel). Steps in
+  `docs/DOMAIN_SETUP.md`. Set `NEXT_PUBLIC_SITE_URL=https://academy.suryalokesh.me` and
+  redeploy (Rule 83 — one env var moves every canonical/OG/sitemap URL). Then add the
+  domain to GSC and submit `/sitemap.xml`. Use Search Console to monitor indexing.
+- **In-body interlinking (#22)** — owner's own task; compounds crawl depth + dwell time.
+
+### Tier 2 — Audience capture (real gap; needs a product decision)
+There is **no lead capture or growth loop** today (`IMPROVEMENT_PLAN.md` Perspective 6).
+Options that respect the "no form-gating / no paywall" promise:
+- **Guest "weekly digest" email opt-in** — email-only, no account required. The one
+  capture surface that fits the free ethos. Reuses the existing `src/lib/email/` layer and
+  the `weekly-digest` template; needs a guest-subscriber store (new table) + double opt-in
+  + the existing unsubscribe-token flow.
+- **Shareable public profile / shareable certificates** ("I completed the SEO track").
+  Turns learners into distribution. ⚠️ Adds real privacy scope (what's public vs. private)
+  — design the data boundary before building; flag to owner first.
+- **Monetization stance decision** — donations / "buy me a coffee", or stay purely free.
+  Do NOT build a paywall; it contradicts the brand. Owner call (`IMPROVEMENT_PLAN.md #20`).
+
+### Tier 3 — Engagement / retention
+- **Opt-in XP leaderboard** — cheap, drives return visits. (`DailyChallenge` already
+  exists in `src/components/gamification/` — don't rebuild it.)
+- **Personalized "resume + recommended next"** on the homepage for returning learners —
+  the data already exists (`profile-stats.ts`, `spaced-review.ts`).
+- **Per-lesson comments/reactions** — only if wanted; it's a moderation burden. A forum is
+  explicitly out.
+
+### Tier 4 — UX / technical polish
+- **PWA "install app" prompt** — the service worker already ships; an install affordance
+  is nearly free and gives a home-screen icon.
+
+### Content
+`docs/BACKLOG.md` lists ~60 proposed topics (zero-click search, programmatic SEO, SMS,
+ABM, CTV ads…). Every new lesson ships with its projects + a concept scenario in the same
+commit (Rule 38) and must clear the Rule 11 real-research bar.
+
+The owner kept this round focused on lessons and existing pages. Blog launch and deployment to the selected domain remain separate work.
