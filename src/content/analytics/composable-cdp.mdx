@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Composable CDP: The Warehouse-Native Customer Data Platform",
   level: "Advanced",
-  summary: "Learn how composable CDPs flip the traditional model by using your existing data warehouse as the source of truth, and why 25%+ of CDP buyers now choose this approach.",
+  summary: "Examine how a warehouse-based customer data platform connects identity, audience selection and activation.",
 };
 
 ## What a CDP Actually Does
@@ -30,15 +30,15 @@ The core mechanism is **Reverse ETL**, a process that takes your already-unified
 Think of composable CDP as: warehouse = brain, Reverse ETL = the hands that push decisions into every tool you use.
 </Callout>
 
-According to the CDP Institute's January 2026 Industry Update, composable and warehouse-native vendors grew employment by 7.8% in the second half of 2025, nearly six times the 1.3% industry average. More than 25% of CDPs now support a warehouse-centric architecture.
+[Hightouch describes a composable CDP](https://hightouch.com/blog/composable-cdp) as a set of capabilities built around data already in your warehouse. To evaluate a proposal, ask where the customer record lives and where the team maintains its audience definitions.
 
 ## The Three Core Tools
 
-**Hightouch** is the market leader for data activation. It connects directly to your warehouse and syncs audiences and computed attributes to 200+ destinations including Meta, Google, Salesforce, and Braze. Hightouch was named a Leader in the 2026 Gartner Magic Quadrant for CDPs, positioned highest in Ability to Execute.
+**Hightouch** can sync customer attributes and audiences from your warehouse. Check whether a connector supports updating and removing members in your chosen destination.
 
-**Census** built its reputation in RevOps use cases, syncing lead scores, product usage signals, and account health data into Salesforce and HubSpot. Fivetran acquired Census in May 2025 to fold reverse ETL natively into its data movement platform, which is a signal of where the market is heading.
+**Census** became [Fivetran Activations after Fivetran acquired it](https://www.fivetran.com/blog/census-joins-fivetrans-consumption-based-pricing). A sales team could use it to send product usage scores to its CRM.
 
-**RudderStack** is the best option when you need both event streaming (replacing Segment's collection layer) and warehouse-native activation in one open-source-friendly stack. It raised $138M to build out its pipeline-first approach.
+**RudderStack** supports event collection and activation. In [the Wyze example](https://www.rudderstack.com/customers/wyze-complete-profiles-rudderstack-snowflake/), warehouse scores fed marketing campaigns in Braze.
 
 ## What You Can Actually Do With It
 
@@ -55,7 +55,7 @@ A SaaS company uses BigQuery to calculate a 'churn risk score' nightly. Hightouc
 
 ## Why Composable Wins in 2026
 
-Data teams already have warehouses. Rebuilding that foundation inside a packaged CDP is redundant. Warehouse-native platforms cut total cost of ownership by 30–50% at scale because you are not paying per-event ingestion fees on top of compute you already own.
+Reusing a well-maintained warehouse may reduce duplicate work. Compare the costs of compute, connectors, engineering support and ongoing monitoring with the price of a packaged CDP.
 
 The architectural advantages compound fast:
 - No vendor lock-in, your data lives in your warehouse regardless of which activation tool you use
@@ -64,7 +64,7 @@ The architectural advantages compound fast:
 - Faster iteration, swap activation tools without migrating data
 
 <Callout type="warning">
-Real-time activation is still a gap. Forrester found only 25% of composable CDP users achieve sub-minute sync latency due to reverse ETL scheduling constraints. If you need millisecond personalization on a live website, evaluate carefully.
+A scheduled sync can leave a recent purchase out of a campaign audience until the next run. [Streaming reverse ETL](https://hightouch.com/blog/announcing-streaming-reverse-etl) offers another option, but measure the entire delay from a test purchase to suppression in the destination.
 </Callout>
 
 ## When Packaged CDPs Still Win
@@ -81,7 +81,7 @@ Ask three questions before choosing:
 2. Is your marketing team blocked on data access, or is the data team the bottleneck? Composable accelerates data teams; packaged accelerates marketing independence.
 3. Is vendor lock-in a concern in your procurement process? Composable wins clearly here.
 
-The market has answered for itself. Composable vendors growing at 6x the industry average is not a trend, it is a structural shift in how customer data infrastructure is built.
+Run a trial with one audience. Compare the time to build it, how reliably changes reach each destination and who responds when a sync fails.
 
 <ResourceList resources={[
   { title: "Composable CDP vs. Packaged CDP: The Definitive Guide", url: "https://icanautomate.medium.com/composable-cdp-vs-packaged-cdp-the-definitive-guide-fef5d0c351ae", type: "article", free: true, note: "Deep architectural comparison" },
@@ -90,7 +90,7 @@ The market has answered for itself. Composable vendors growing at 6x the industr
   { title: "Customer Data Platform 2026: Build, Buy, or Skip It", url: "https://www.digitalapplied.com/blog/cdp-2026-build-buy-or-skip-decision-matrix", type: "article", free: true, note: "Decision matrix for CDP selection" },
   { title: "Reverse ETL Usage Statistics 2026", url: "https://www.integrate.io/blog/reverse-etl-usage-statistics/", type: "article", free: true, note: "40+ data points on Reverse ETL adoption" },
   { title: "Hightouch, Data Activation Platform", url: "https://hightouch.com", type: "tool", free: false, note: "Leading composable CDP activation tool" },
-  { title: "Census, Reverse ETL for RevOps", url: "https://getcensus.com", type: "tool", free: false, note: "Acquired by Fivetran May 2025" },
+  { title: "Fivetran Activations, formerly Census", url: "https://www.fivetran.com/blog/census-joins-fivetrans-consumption-based-pricing", type: "article", free: true, note: "Product and pricing changes after the acquisition" },
   { title: "RudderStack, Open Source Customer Data Platform", url: "https://rudderstack.com", type: "tool", free: true, note: "Open-source event streaming + activation" },
   { title: "CMSWire: Customer Data Platforms See Growth But Composable Still Trails", url: "https://www.cmswire.com/customer-data-platforms/customer-data-platforms-see-growth-lack-new-players/", type: "article", free: true },
   { title: "WsCube Tech, Composable CDP (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Composable+CDP", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

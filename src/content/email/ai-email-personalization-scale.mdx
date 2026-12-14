@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "AI Email Personalization at Scale: From Merge Tags to 1:1 Messages",
   level: "Advanced",
-  summary: "How AI generates truly individual emails for every subscriber, and the data, tools, and guardrails you need to do it right.",
+  summary: "Choose which parts of an email to personalize, set limits on customer data use and test the result.",
 };
 
 Most email 'personalization' is a lie. Inserting `{first_name}` into a subject line is mail merge, not personalization, it's the same message wearing different name tags. Real 1:1 email means every subscriber receives copy that reflects their specific behavior, preferences, and relationship with your brand. In 2026, that's no longer a pipe dream. It's a production workflow.
@@ -29,11 +29,9 @@ Predictive scores are especially powerful because they let you personalize based
 
 Several platforms have moved beyond segmentation into genuine AI-generated content.
 
-**Klaviyo AI** generates subject lines and optimizes send times per subscriber using individual open-pattern analysis. Klaviyo's 2026 benchmarks show AI product recommendations lifting click rates to 3.75% on average, with top performers reaching 8.79%. Send-time optimization alone delivers 5–23% open rate improvement by hitting each subscriber at their personal peak hour rather than blasting the entire list at once.
+[Klaviyo’s product feeds](https://help.klaviyo.com/hc/en-us/articles/115005082787) let you select which shopping signals inform recommendations. For a returning customer, test a recommendation based on earlier purchases against the same store’s popular products.
 
-**Salesforce Einstein** handles large enterprise datasets and personalizes at the campaign and trigger level. Programs using at least three of Einstein's four core optimization functions see 30%+ lift after 90 days of continuous optimization; programs using one or two functions see more modest gains of 8–14%.
-
-**Persado** takes a different angle, it focuses on emotion-based language optimization, trained on 17 billion+ data points of real marketing language. A large global retailer using Persado for subject line language triggers saw a 47% improvement in open rates. Financial services clients cut email operations time by up to 75% while increasing conversions 20% on average.
+A small team can start with one product block. Compare purchases per recipient, then inspect a few messages sent to customers with no purchase history to check the fallback.
 
 **Iterable AI** offers journey-level personalization, adapting channel, timing, and content based on real-time behavioral signals. **Movable Ink** handles dynamic visual content, swapping hero images, offer banners, and product imagery at open time based on subscriber attributes, making the email feel freshly assembled when the recipient opens it.
 
@@ -51,9 +49,9 @@ At scale, this runs as a batch job before the send window, generating thousands 
 
 ## Subject Line Personalization: The Numbers
 
-Subject line AI is the easiest entry point because it's one string, easy to test, and directly measurable via open rate. The data is compelling. Studies across 2025–2026 show AI-generated subject lines outperform manually written alternatives by 22–26% on average. Brands with already-optimized subject lines see 35% additional lift from AI. Brands starting from generic subject lines see up to 95% improvement.
+Use a subject line test to compare a generated draft with an existing subject. Hold the audience, delivery time and offer steady, and measure clicks or orders alongside opens.
 
-The mechanism matters: AI doesn't just A/B test two variants, it generates a unique subject line per subscriber based on their profile. A lapsed customer might get urgency-framed copy ('Your cart is still waiting, and so is your discount'). A loyal repeat buyer gets appreciation-framed copy ('Something new just dropped, you'll want first look'). Same send, different emotional register, different subscriber response.
+A repeat buyer might get a reminder about a refill. A new subscriber may need a guide to choosing the first product.
 
 ## Content Block Personalization
 
@@ -79,14 +77,14 @@ AI-generated email at scale introduces failure modes that manual email doesn't h
 
 Don't try to ship full AI-generated body copy on day one. Build up in tiers:
 
-**Tier 1, Send-time optimization.** Lowest risk, fastest ROI. Activate it in Klaviyo, Salesforce, or Iterable and let it learn. Expect 5–15% open rate improvement within 60 days. No prompt engineering needed.
+**Tier 1, Send-time optimization.** Compare the tool’s recommended time with your usual schedule. This test changes timing while keeping the copy fixed.
 
 **Tier 2, Subject line AI.** One string, directly measurable, easy to revert. Integrate your subscriber data profile with a subject line generation prompt. Run AI-generated subjects against your existing best-performing subject as a control. Ship when AI wins consistently.
 
-**Tier 3, Full body AI with dynamic content blocks.** Requires a clean data pipeline, a prompt framework, hallucination guardrails, and brand voice QA. This is where the 30–47% lift numbers live, but it's also where the failure modes are. Don't skip Tier 1 and Tier 2 first.
+**Tier 3, Dynamic content.** Verify product details, stock and pricing before the send. Test the fallback message for missing data.
 
 <Callout type="tip">
-Automated emails are only 2% of sends but drive 30% of total email revenue (Klaviyo, 2025). AI personalization amplifies exactly these high-leverage triggered moments, welcome sequences, cart abandonment, post-purchase flows. Start your AI personalization investment there, not in broadcast campaigns.
+In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent. This comparison does not isolate the effect of AI.
 </Callout>
 
 <Callout type="warning">
@@ -126,7 +124,7 @@ Never ask the LLM to 'remember' product prices or availability. Always inject li
         "Product recommendation blocks",
       ],
       correct: 2,
-      explanation: "Send-time optimization is lowest risk, requires no prompt engineering, and delivers 5–15% open rate improvement within 60 days, making it the right starting point.",
+      explanation: "Testing timing first lets you keep the offer and copy fixed. Measure the result against your normal schedule.",
     },
   ]}
   category="email"

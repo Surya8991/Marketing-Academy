@@ -9,17 +9,16 @@ export const lessonMeta = {
 
 # Answer Engine Optimization (AEO)
 
-Answer Engine Optimization (AEO) is the practice of writing and structuring content so AI-powered search tools can pull a direct answer from your page and show it to the user, often without them ever clicking through to your site. Instead of chasing the tenth blue link on Google, you are competing to become the box at the very top that gives the user what they need in 40 words.
+Answer Engine Optimization (AEO) means writing and organizing content so a search engine or assistant can use it to answer a question. Someone asking how to cancel a subscription might need just the first step and a link to the right settings page.
 
-Featured snippets, People Also Ask (PAA) accordions, voice assistant replies, and AI chatbot citations (on tools like ChatGPT and Perplexity) are all examples of "answer engine surfaces." AEO is the skill of making sure the engine picks your answer, not your competitor's.
+Direct answers can appear in featured snippets, People Also Ask (PAA) boxes, voice assistant replies and AI chatbots. Each system chooses its own sources.
 
 ## Quick Summary
 
 - AEO optimizes content to appear inside AI-generated answers, not just ranked pages.
-- Roughly 69% of Google searches now end without a single click to any website, up from 56% before AI Overviews launched.
-- Structured content (clear headings, tight 40-60 word answers, schema markup) wins citations.
-- AEO traffic converts 12-18% higher than traditional search traffic because intent is ultra-specific.
-- The same content structure that wins Google featured snippets also wins ChatGPT and Perplexity citations.
+- Use a question heading, a concise answer and enough detail for readers to check it.
+- Track mentions, clicks and conversions separately.
+- A page can appear in an AI answer even when the reader never visits your site.
 
 ## Why AEO Is the Skill You Need Right Now
 
@@ -35,17 +34,12 @@ Featured snippets, People Also Ask (PAA) accordions, voice assistant replies, an
   source="https://x.com/rauchg/status/1910093634445422639"
 />
 
-Search behavior shifted fast, and by 2026 it has not slowed down. Here is what the data shows:
+[Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) studied browsing data from 900 US adults in March 2025. Users clicked a traditional result on 8% of visits to Google results pages with an AI summary, versus 15% on pages without one.
 
-- Google's AI Overviews now trigger on somewhere between 30% and 50% of US searches depending on the study and query type, up from 13.14% in March 2025, the fastest-growing SERP feature Google has ever shipped.
-- ChatGPT logged an estimated 5.72 billion visits in January 2026 and now accounts for roughly 89% of all AI-assistant search sessions, dwarfing every other chatbot combined.
-- Perplexity has kept growing off a smaller base, up an estimated 200%+ year over year and now handling somewhere near 50 million weekly queries.
-- 51% of B2B software buyers now start their research in an AI chatbot, more often than they use Google.
-
-The practical implication: if your content is not structured for extraction, you are invisible on a growing share of queries, even if you rank #1 on Google.
+The searches differed, so the gap alone cannot tell you how many clicks an AI summary cost a particular site.
 
 <Callout type="info">
-**Zero-click is already the default.** Zero-click Google searches climbed from roughly 56% to 69% in the two years after AI Overviews launched (Similarweb, 2025). If you are not the answer being shown, you are invisible on those queries, even if you rank first organically. AEO is the strategy for surviving zero-click search.
+**Measure two outcomes.** Record whether the answer mentions your page, then check how many people actually follow a link and sign up.
 </Callout>
 
 ## AEO vs. Traditional SEO: What Actually Changes
@@ -55,16 +49,16 @@ Traditional SEO optimizes for rankings and clicks. AEO optimizes for citations a
 | Traditional SEO | AEO |
 |---|---|
 | Target: top 10 blue links | Target: featured snippet / PAA / AI citation |
-| Signal: keyword density + backlinks | Signal: answer completeness + structured data |
+| Task focus and relevant links | Clear answers supported by evidence |
 | Success metric: organic clicks | Success metric: share of voice in AI answers |
-| Average query length: 3.37 words | AI prompt length: 23 words on average |
+| Example query about email segmentation | Follow-up about segmenting first-time buyers |
 | User reads your page | User reads AI's summary of your page |
 
-The longer query length matters a lot. When someone types 23 words into ChatGPT, they are describing a specific situation. The source that answers that specific situation precisely gets cited. Generic content does not win.
+Someone asking how to segment a list of first-time buyers needs a rule they can apply. A definition alone leaves that reader stuck.
 
 ## How Answer Engines Actually Work
 
-An answer engine, whether Google's featured snippet system, a voice assistant, or ChatGPT, follows the same basic loop:
+Here is a simplified model for thinking about answer formats. Different services can summarize and combine multiple sources.
 
 <Mermaid chart={`flowchart TD
   Q[User asks a question] --> I[Engine classifies intent]
@@ -72,26 +66,26 @@ An answer engine, whether Google's featured snippet system, a voice assistant, o
   R --> E[Extracts best-matching passage]
   E --> F{Does it fit the answer format?}
   F -->|Yes, short paragraph| S[Featured snippet]
-  F -->|Yes, numbered steps| P[How-to result]
+  F -->|Yes, numbered steps| P[Step list]
   F -->|Yes, cited source| A[AI chatbot answer]
   F -->|No match found| L[Standard blue link only]`} />
 
-Your page wins a citation when two things are true at the same time:
+For [Google’s generative search features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), start with two eligibility checks.
 
-1. **It ranks well enough to be a candidate**, typically top 10 for that query.
-2. **It contains a passage that fits the target format almost perfectly**, no rewriting needed by the engine.
+1. Has Google indexed the page?
+2. Can Google show a snippet, the short preview shown with a search result?
 
-That second point is where most sites fail. The engine does not want to work hard. It wants to copy-paste a 50-word block from your page and look smart. Your job is to write those 50-word blocks.
+Passing both checks leaves the selection to Google. A top-ten ranking and an exact passage length are not stated requirements.
 
 ## The "Answer Unit" Framework
 
-Stop thinking of your content as pages. Start thinking of it as a portfolio of "answer units." A single 2,000-word article can contain 15 to 30 extractable answer units, each of which can rank independently for a different question.
+An answer unit is a short section that makes sense even if someone lands on it halfway through the page.
 
 Each answer unit has three parts:
 
-1. **The question as the heading**, Use the exact phrasing users type. "What is content velocity?" wins. "Our Take On Content Velocity" never does.
-2. **The 40-60 word direct answer in the first paragraph**, Define the term or answer the question before adding any context. Engines scan the first sentence under a heading first.
-3. **The supporting detail below**, Lists, tables, examples, and data that expand on the direct answer. This is for humans who want depth.
+1. **Ask a specific question.** Try “What is content velocity?” if readers need a definition.
+2. **Give the direct answer.** Use 40–60 words as a drafting exercise and adjust the length to fit the question.
+3. **Add evidence or an example.** Show readers how to put the answer to work.
 
 <Callout type="example">
 **Worked example: rewriting a weak heading into an answer unit**
@@ -102,60 +96,40 @@ Weak version (AEO fails):
 
 Strong version (AEO wins):
 - Heading: "What is email segmentation?"
-- First paragraph: "Email segmentation is the practice of splitting your subscriber list into smaller groups based on shared traits, like purchase history, location, or engagement level, so each group receives more relevant messages. Segmented campaigns earn 46% higher open rates than non-segmented ones (Mailchimp, 2024)."
+- First paragraph: "Email segmentation means grouping subscribers by a shared trait so each group receives a relevant message. For example, a shop can send a care guide to first-time buyers and a refill reminder to customers who bought the same product twice."
 
 The strong version is citation-ready. The weak version is not.
 </Callout>
 
 ## Real Company Examples
 
-**HubSpot, the AEO compounding effect (2025)**
+**Vercel measured signups.** The company tracked how often ChatGPT appeared as the source of a new signup. That answers a business question about acquisition.
 
-HubSpot built one of the most-cited blogs on the open web by treating every post as a stack of snippet-ready answer units. Each post opens with a bold one-sentence definition, then a tight 40-60 word paragraph, then expands.
-
-The result: HubSpot's blog regularly captures featured snippets for tens of thousands of commercial queries. Semrush's March 2025 data confirmed HubSpot among the most-cited domains inside Google's AI Overviews. According to HubSpot's own data, AEO-driven leads converted at 3x the rate of other sources, a direct result of the ultra-specific intent behind answer engine queries.
-
-**Early AEO Adopters vs. Late Movers (2024-2025 industry data)**
-
-Companies that built dedicated AEO content strategies in early 2024 captured 3.4x more answer engine traffic than competitors who delayed.
-
-When a competitor publishes 100+ interlinked AEO pages in your category before you do, AI systems develop a preference for citing that source. Reversing that preference requires outbuilding the existing authority over 6-12 months. The window for cheap AEO authority is closing in 2025-2026.
+**Reddit appeared in answers.** In [Pew’s sample](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), Reddit, YouTube and Wikipedia together accounted for 15% of sources cited in Google AI summaries. That tells us about visibility, without measuring revenue from those citations.
 
 ## The Five Core AEO Techniques
 
 ### 1. Write question-first headings
 
-Mine Google's "People Also Ask" boxes, AlsoAsked.com, and Search Console for the literal phrasings users type. Use those exact phrases as your H2 and H3 headings. People Also Ask boxes now appear on 40-60% of all Google queries and grew 34.7% in US visibility from February 2024 to January 2025 (Semrush).
+Look at People Also Ask, AlsoAsked and queries in Search Console. Group questions that call for the same answer, then choose a heading your readers would recognize.
 
 ### 2. Lead with the answer, then expand
 
-Put your definition or direct answer in the first 40-60 words under each heading. Use the inverted pyramid: most important information first, context and detail below. This feels abrupt for human readers but is exactly what engines need.
+Put the key fact first. If a customer asks when a refund arrives, lead with the expected wait and explain bank processing times afterward.
 
 ### 3. Use schema markup
 
-Schema markup is machine-readable labels that tell the engine what your content is. The most valuable schema types for AEO:
+Use structured data to describe visible facts, such as the author of an article or a product price. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) makes clear that structured data is optional for AI answers.
 
-- **FAQPage**: marks up question-and-answer sections
-- **HowTo**: marks up step-by-step processes
-- **Article with dateModified**: signals freshness (more on this below)
-- **Speakable**: marks up passages optimized for voice assistants
-- **Organization**: establishes entity identity for your brand
-
-Content with structured schema markup receives 42% more answer engine citations than equivalent content without it.
+Google retired [HowTo rich results in 2023](https://developers.google.com/search/blog/2023/08/howto-faq-changes) and [FAQ rich results in May 2026](https://developers.google.com/search/updates). Keep visible questions or steps when they help readers.
 
 ### 4. Prioritize freshness
 
-AirOps found that 95% of ChatGPT citations come from content published or updated within the last 10 months. Pages with a visible "last updated" timestamp earn 1.8x more citations.
-
-The 2026 data sharpens that further: 83% of AI citations on commercial-stage queries now come from pages updated within the past 12 months, and pages that go three months without a real update are roughly 3x more likely to lose the citations they already hold (AirOps, 2026).
-
-Update cadence, not just structure, has become an AEO signal. When you refresh, change real content (add new stats, update examples). LLM crawlers fingerprint passages and can detect timestamp-only updates.
+Set a reminder to check time-sensitive answers. Update the example, source and revision date when a plan changes price or a product changes its settings.
 
 ### 5. Build multi-channel authority
 
-AI engines do not just crawl your website. They crawl Reddit, LinkedIn, YouTube, industry publications, and research reports.
-
-A brand that is mentioned positively across many authoritative channels is more likely to be cited as a trusted source. Brands recognized as authoritative in answer engine results report 29% higher trust scores in consumer perception studies compared to competitors who rarely appear in AI-generated answers.
+Check whether your website, help videos and public support answers agree. An old video that points to the wrong menu can confuse customers even when your current article is accurate.
 
 <InAction
   concept="Build multi-channel authority beyond your own domain"
@@ -169,41 +143,35 @@ A brand that is mentioned positively across many authoritative channels is more 
   source="https://ziptie.dev/blog/why-reddit-dominates-chatgpt-perplexity-and-google-ai-overviews/"
 />
 
-A citation you do not own is still a citation. If your brand is not being discussed on the channels answer engines already trust, no amount of on-page structure closes that gap alone.
+If a community thread mentions your product, read the full conversation before counting it as an endorsement.
 
 <Callout type="warning">
-**The most common AEO mistake: burying the answer.** Writing 300 words of warm-up before defining the term is the single biggest AEO failure. If the engine has to scroll past your intro to find the answer, it picks a competitor. The definition belongs in the first sentence under the H2, even if it feels abrupt to a human reader. Lead with the answer, every time.
+**Avoid burying the answer.** Try reading just the first paragraph under each heading. If a reader still has to scroll to find the answer, move the key fact up.
 </Callout>
 
 ## AEO and the LLM Connection
 
 AEO is not just about Google featured snippets. It is the direct predecessor to LLMO (Large Language Model Optimization), the practice of getting cited by ChatGPT, Claude, and Perplexity.
 
-The mechanics that make content snippet-friendly are the same mechanics that make content LLM-friendly:
+These habits help readers and give search systems clear material to work with.
 
 - Clean question headings
 - Tight definitions in the first sentence
 - Structured lists and tables
-- Schema markup
+- Links to supporting evidence
 - Fresh, credible sources
 
-AI Overviews on Google now trigger on 13.14% of all searches (Semrush, March 2025). The pages winning those citations are overwhelmingly the same pages that won featured snippets in 2022. AEO infrastructure is LLM infrastructure. Master AEO now, and LLMO becomes a natural extension.
+Repeat the same question across services and record which sources appear. Answers may change between runs.
 
 ## What AEO Traffic Actually Delivers
 
-The traffic quality case for AEO is strong:
+Suppose 8 of 200 visitors from identifiable AI referrals sign up, compared with 30 of 1,000 organic search visitors. That gives you a 4% signup rate for AI referrals and 3% for organic search.
 
-- Answer engine citations deliver 27% higher click-through rates to cited sources versus standard search placements.
-- AEO-sourced traffic converts 12-18% higher than traditional organic traffic.
-- When brands appear inside AI-generated answers, they see a 38% lift in organic clicks and a 39% increase in paid ad clicks.
-- Organizations running comprehensive AEO strategies capture 23% more total search visibility compared to traditional SEO-only approaches.
-- Citations are concentrated, not evenly spread: the top 15 domains in any given category capture roughly 68% of all AI citation share, so a handful of authoritative sources take most of the visibility (industry citation-tracking data, 2026).
-
-The conversion lift exists because answer engine queries are longer (23 words on average) and hyper-specific. Someone who found you through a 23-word AI prompt has already described their exact problem. They are closer to a decision.
+Organic search still brought in more signups. Compare like-for-like pages over the same period, and remember that an untracked referral may be missing from the AI group.
 
 ## The One-Line Takeaway
 
-**Write 40-to-60-word answer units under question headings, that single habit earns you Google snippets, PAA boxes, and AI chatbot citations all at once.**
+**Answer a real question clearly, show the evidence and measure what happens after the answer appears.**
 
 <ResourceList resources={[
   { title: "Answer Engine Optimization: The Complete Guide", url: "https://www.semrush.com/blog/answer-engine-optimization/", type: "article", note: "Semrush's 2025 AEO guide with original data on AI Overview prevalence and citation patterns.", free: true },
@@ -220,5 +188,5 @@ The conversion lift exists because answer engine queries are longer (23 words on
 
 ## Related Concepts
 - [LLM Optimization (LLMO)](/learn/seo/llmo), AEO's structural disciplines are the foundation LLMO builds on for ChatGPT and Claude citations.
-- [AI Overviews & GEO](/learn/seo/ai-overviews-geo), Google's AI Overviews preferentially pull from the same passages that historically won featured snippets.
-- [Schema & Structured Data](/learn/seo/schema-structured-data), FAQPage, HowTo, and Article schema are the machine-readable ground truth answer engines rely on when extraction is ambiguous.
+- [AI Overviews & GEO](/learn/seo/ai-overviews-geo) explores how Google presents answers from multiple sources.
+- [Schema & Structured Data](/learn/seo/schema-structured-data) explains which details can appear in rich results.

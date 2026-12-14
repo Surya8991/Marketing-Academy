@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Automated Insight Generation: AI That Tells You What Changed and Why",
   level: "Advanced",
-  summary: "Move beyond dashboards you have to read, learn how AI insight engines detect anomalies, explain root causes, and deliver findings in plain language before you even know to look.",
+  summary: "Investigate automated anomaly alerts and test possible explanations before changing a campaign.",
 };
 
 ## The Dashboard Problem Nobody Talks About
@@ -14,21 +14,19 @@ This is not a data problem, it is an attention problem. There is more signal in 
 
 AI analytics systems flip the model: instead of you reading the data, the system reads it and tells you what matters. Three capabilities make this work.
 
-**Anomaly detection** runs statistical baselines on every metric, not just revenue, but micro-metrics like step-level funnel drop-off, session length by device, and click-through rate on secondary CTAs. When a metric moves outside its expected range, the system flags it automatically. According to Gartner's 2025 agentic AI forecast, 40% of enterprise applications were expected to feature task-specific AI agents by the end of 2026, up from under 5% in 2025, and automated anomaly detection is one of the most commonly deployed patterns.
+**Anomaly detection** flags unusual changes against an expected range. [Google’s Analytics Intelligence guide](https://support.google.com/analytics/answer/9443595) distinguishes automatically generated insights from custom insights that monitor conditions you select.
 
-**Root-cause analysis** goes one layer deeper. Knowing that conversions dropped 18% on Tuesday is useful. Knowing they dropped because iOS 18.4 users on mobile saw a payment form timeout, while desktop users were unaffected, is actionable. AI systems correlate the anomaly against dimensions (device, browser, geography, traffic source, cohort) and surface the slice that explains the most variance.
+**Segment comparisons** help narrow the investigation. If checkout completions fall 18% and the drop is concentrated on one mobile browser, reproduce the issue and check payment logs before naming the cause.
 
 **Natural language explanation** turns the statistical output into a sentence a non-analyst can act on. The system does not output a table, it outputs a paragraph: 'Checkout completions dropped 18% on Tuesday. The drop is isolated to mobile Safari users on the payment step. Desktop and Android were flat. This pattern matches a similar incident in February linked to a form rendering bug.'
 
 ## The Tools Leading This Shift
 
-**Amplitude AI** (formerly Ask Amplitude) lets you type questions in plain English, 'What is our conversion rate from signup to first purchase this month?', and returns a visualization with the answer. Its AI-Generated Insights layer runs continuously in the background, flagging anomalies and correlating them with product changes or traffic shifts without being prompted.
+**Analytics Intelligence** can alert you to changes in selected metrics. Define a custom insight for a business question, such as whether purchases fell unusually far compared with the previous week.
 
-**Mixpanel Spark** takes a similar approach for product analytics. Ask 'Which features do retained users engage with most in their first 14 days?' and Spark translates that into a query, runs it, and explains the result. Mixpanel expanded Spark in June 2025 to include metric trees and automated anomaly detection that surfaces key patterns and suggests next steps, reducing analysis time significantly.
+**Funnel exploration** lets you investigate the alert. [Google’s funnel guide](https://support.google.com/analytics/answer/9327974) distinguishes an open funnel, where users may enter at any step, from a closed funnel, where users must start at step one.
 
-**Looker Studio Conversational Analytics**, powered by Google Gemini, lets users type questions directly inside dashboards and receive AI-generated charts. Since 2025, the feature has been available to all Looker Studio Pro users and includes an experimental Code Interpreter that translates natural language into Python for forecasting and advanced anomaly detection, no SQL or code required.
-
-**ThoughtSpot** has offered natural language search ('ask your data') longer than most competitors. Its Sage layer adds generative explanations to search results, and its SpotIQ engine proactively surfaces insights it calculates you have not looked at yet.
+Compare the same sequence and dates across devices. Changing from an open funnel to a closed one could shift the counts even when visitors behave exactly as before.
 
 ## 'Ask Your Data' vs Pre-Built Dashboards
 
@@ -38,21 +36,21 @@ Dashboards are best for recurring operational checks, daily active users, weekly
 
 ## Automated Alerts That Find You First
 
-Rather than querying for problems, modern insight engines push alerts to Slack, email, or PagerDuty the moment something breaks threshold. Traffic drop alerts, conversion spike notifications, and funnel break warnings are the three most valuable.
+Set a route for critical alerts and name someone to review them. Check the actual delivery schedule and notification options in your tool.
 
-A funnel break alert is particularly powerful: if step 3 of your checkout suddenly has a 60% drop-off when the baseline is 12%, the system pings the team before the support queue fills up with complaints. The alert includes the affected segment, the time window, and a confidence score, not just a raw percentage change that could be explained by low sample size.
+Suppose checkout drop-off rises from 12% to 60%. Include the affected segment, dates and counts in the alert so a reviewer can tell whether three of five visitors dropped out or 3,000 of 5,000 did.
 
 ## AI-Generated Weekly Insight Reports
 
-Several platforms now auto-generate weekly summaries in plain language: what moved, what drove it, what to investigate next. Amplitude, Mixpanel, and third-party tools like Improvado produce these reports on a schedule and deliver them via email or Slack.
+A useful weekly summary separates observations from possible explanations. Ask for the metric, baseline, current value, size of the affected group and a link to the underlying report.
 
-The reports are not replacements for analyst work, they are pre-work. Instead of an analyst spending Monday morning figuring out what changed last week, they receive a structured briefing and spend that time deciding what to do about it. The leverage is significant: teams report reclaiming 4-6 hours per analyst per week by automating the 'what happened' layer.
+Track how often a reviewer confirms the finding and how long each investigation takes. These two measures tell you whether automation saves time without flooding the team with false alarms.
 
 ## Data Quality Is the Hidden Prerequisite
 
 AI insight engines are powerful exactly to the degree that your underlying data is clean. A system detecting anomalies in mislabeled events will produce confident-sounding nonsense. Garbage in, hallucinated insight out.
 
-Before deploying any AI analytics layer, audit your event taxonomy for duplicate events, missing properties, and inconsistent naming conventions. Tools like Trackingplan and RudderStack's data quality layer run continuous validation checks, flagging when an event that fired 10,000 times per day suddenly fires 200 times, which usually means a tracking implementation broke rather than traffic dropped.
+Before deploying alerts, check for duplicate events, missing properties and inconsistent naming. If an event drops from 10,000 daily occurrences to 200, compare it with an independent source such as completed orders.
 
 The rule of thumb: AI insights should be trusted only when your data validation layer shows green. A weekly data quality check is not optional once you start acting on automated alerts.
 
@@ -62,10 +60,10 @@ The worst version of AI analytics is replacing analyst judgment with algorithm o
 
 In practice, this means the AI handles: anomaly detection, initial root-cause slicing, report generation, and alert routing. The analyst handles: validating whether the AI's hypothesis makes sense, connecting the finding to product or business context, deciding what action to take, and communicating clearly to non-technical stakeholders.
 
-Analysts who adopt this model consistently outperform those who resist it, not because the AI is smarter, but because the AI is tireless. It checks every metric, every slice, every hour. The analyst's job is to be the judgment layer on top of that coverage.
+Judge the system by the useful findings it surfaces, the incidents it misses and the time analysts spend reviewing false alarms.
 
 <Callout type="info">
-Amplitude, Mixpanel, and Looker Studio all offer free tiers or trials. Run a parallel test: turn on AI insights for two weeks while keeping your existing dashboard workflow. Compare what the AI surfaced vs. what you would have found on your own.
+Try a two-week comparison alongside your dashboard routine. Record which issues the tool flagged first and which ones the team found independently.
 </Callout>
 
 <Callout type="warning">

@@ -9,17 +9,16 @@ export const lessonMeta = {
 
 # YouTube Ads
 
-YouTube Ads put your video in front of over 2.7 billion monthly active users who are already in a watching mindset. Unlike banner ads people scroll past, video ads capture attention through motion, sound, and storytelling.
+YouTube ads let you demonstrate a product while someone watches a video or looks for something to watch. A coffee shop could show how its cold brew is made, then invite nearby viewers to order a bottle for pickup.
 
-The difference from old-school TV advertising: YouTube's targeting engine lets you reach a precise audience instead of blasting a general market.
+Before filming, choose the outcome you care about. Introducing the store to new customers and generating pickup orders call for different measurements.
 
 ## Quick Summary
 
-- YouTube ad revenue hit $36.1 billion in 2024, it is one of the largest digital ad platforms on earth
-- The average cost per view (CPV) runs $0.02-$0.03, making video reach surprisingly affordable
-- 70% of campaign effectiveness comes from the creative itself, not the targeting (Google's own research)
-- The first 5 seconds of a skippable ad are non-negotiable, hook viewers before the skip button appears
-- Refreshing your creative every 14-18 days keeps performance from decaying
+- Match the campaign type to your goal, such as reach, video views or purchases.
+- Make the product recognizable before a skippable ad’s five-second skip point.
+- Check your bid strategy to understand how Google charges you.
+- Report conversions after an engaged view separately from conversions after an impression alone.
 
 ---
 
@@ -30,7 +29,7 @@ At its core, YouTube advertising is a branch of Google Ads. You create video cam
 Because Google owns both the ad platform and YouTube, you can combine intent signals from Search (what people typed into Google) with behavioral signals from YouTube (what they have watched) to target with unusual precision.
 
 <Callout type="info">
-YouTube generated **$36.1 billion in ad revenue in 2024** (Alphabet earnings report). That makes it larger than most traditional TV networks combined. Advertisers follow audiences, and YouTube now commands more watch time among 18-49 year olds in the US than any cable network.
+[Google stopped accepting new Video Action campaigns in April 2025](https://support.google.com/google-ads/answer/15110871). For a new conversion-focused video campaign, consider Demand Gen and use channel controls to select YouTube if you want the campaign to run there exclusively.
 </Callout>
 
 ---
@@ -49,22 +48,22 @@ YouTube generated **$36.1 billion in ad revenue in 2024** (Alphabet earnings rep
   source="https://rededge.com/case-studies/google-featurers-our-brand-bump-cato/"
 />
 
-Choosing the right format is half the battle. Here is what each one does:
+[Google’s video format guide](https://support.google.com/google-ads/answer/2375464) covers these four common choices as well as Shorts and Masthead ads.
 
-**Skippable in-stream ads** play before or during a video. Viewers can skip after 5 seconds. You only pay if someone watches 30 seconds or to the end (whichever comes first). This is the most common format and the best starting point.
+**Skippable in-stream ads** give viewers a skip option after five seconds. With cost-per-view (CPV) bidding, an interaction, 30 seconds watched or completion of a shorter ad can trigger a charge, whichever happens first.
 
-**Non-skippable in-stream ads** are 15 seconds and must be watched in full. You pay per thousand impressions (CPM), not per view. Good for brand messages that need to land completely without interruption.
+**Non-skippable in-stream ads** play without a skip option. The maximum length depends on the campaign subtype, so check it before commissioning a cut.
 
-**Bumper ads** are 6-second non-skippable clips. Perfect for reinforcing a message to people who already know your brand. Think of them as reminders, not introductions.
+**Bumper ads** last up to six seconds. Try one recognizable visual and a single point, like a bottle of cold brew with its pickup location.
 
-**In-feed ads** (formerly called discovery ads) appear in YouTube search results and on the homepage. They look like a recommended video, not an ad. A viewer has to actively click to watch, which means self-selection makes these viewers highly engaged.
+**In-feed ads** can appear on the YouTube homepage or in search results. A viewer can click the thumbnail, and [Google also measures qualifying inline autoplay views](https://support.google.com/google-ads/answer/2375431).
 
 <Mermaid chart={`
 flowchart TD
   A[Campaign Goal] --> B{Awareness or Action?}
-  B -->|Brand Awareness| C[Bumper 6s or\nNon-Skip 15s]
+  B -->|Brand Awareness| C[Bumper or\nNon-skippable ad]
   B -->|Consideration| D[Skippable In-Stream\nor In-Feed]
-  B -->|Conversions| E[Video Action Campaign\nTarget CPA bidding]
+  B -->|Conversions| E[Demand Gen\nYouTube channels]
   C --> F[Measure: Brand Lift\nAd Recall]
   D --> G[Measure: View Rate\nSite Visits]
   E --> H[Measure: CPA\nROAS]
@@ -78,18 +77,18 @@ When a viewer matches your targeting criteria and loads a YouTube video, Google 
 
 **Bidding options:**
 
-- **CPV (cost per view):** You set the max you will pay per view. Good for skippable ads when you want to control cost per engaged viewer.
-- **CPM (cost per thousand impressions):** You pay for every 1,000 times your ad is shown. Used for non-skippable and bumper ads.
-- **Target CPA (cost per acquisition):** Google's algorithm automatically adjusts bids to find viewers most likely to convert. Used in Video Action campaigns.
+- **Target CPV** sets the average amount you aim to pay per view.
+- **CPM** measures cost per thousand impressions. It helps you compare the cost of showing ads.
+- **[Target CPA](https://support.google.com/google-ads/answer/6268632)** aims for an average cost per acquisition. Some conversions can cost more than your target.
 
-**2024-2025 benchmark numbers** (from Adzoola's analysis of $14.32 billion in YouTube ad spend, Feb 2024, Jan 2025):
+For a worked example, suppose $300 buys 30,000 impressions, 9,000 qualifying views and 12 orders.
 
-| Metric | Benchmark |
-|--------|-----------|
-| Average CPV | $0.02, $0.03 |
-| Average CPM (video) | $9.29 |
-| Average CTR | ~0.65% |
-| Average view rate | ~31.9% |
+| Metric | Calculation | Result |
+|--------|-------------|--------|
+| Cost per view | $300 / 9,000 views | $0.033 |
+| Cost per thousand impressions | $300 / 30,000 × 1,000 | $10 |
+| View rate | 9,000 / 30,000 | 30% |
+| Cost per order | $300 / 12 | $25 |
 
 ---
 
@@ -100,10 +99,10 @@ YouTube targeting is layered. You combine multiple signals to narrow down exactl
 - **Demographics:** Age, gender, parental status, household income
 - **Affinity audiences:** People with long-term interests (example: "cooking enthusiasts," "sports fans")
 - **In-market audiences:** People actively researching a purchase right now (example: "people comparing car insurance")
-- **Custom intent segments:** People who searched specific keywords on Google in the past 7 days, this is the most powerful targeting option unique to YouTube/Google
+- **Custom segments:** Use relevant search terms or sites to describe an audience, where the campaign supports it.
 - **Your own data:** Remarketing to website visitors, customer email lists, or people who watched your previous videos
 
-The layering is what separates a precise YouTube buy from a broad television buy. You can target "women aged 25-34, in the market for skincare, who watched skincare tutorial videos in the past 30 days, but exclude existing customers." No TV station can do that.
+Start with a plausible audience and check how much reach remains after adding exclusions. For the coffee shop, a local pickup radius may matter more than a narrow interest segment.
 
 ---
 
@@ -121,27 +120,27 @@ The result: **33% growth in brand awareness** measured by YouTube Brand Lift sur
 
 ### Creative Refresh Rate and Growth
 
-Data from 5,000+ advertisers (Adzoola, 2024) shows a clear pattern: advertisers who refresh their creative every 14 days or fewer see **+1.67% month-over-month growth** on average. Those who wait more than 30 days between creative updates see **-0.95% month-over-month decline**.
+Review creative when you have enough comparable impressions. If repeat exposure rises while view rate and orders decline, test another opening against the existing one.
 
-The fastest-growing small and mid-sized advertisers deploy 47% more creative variations than average. Creative fatigue is real, and it kills performance quietly.
+Keep the audience and offer steady during that comparison. A holiday promotion ending on the same day could otherwise explain the change.
 
 ---
 
 ## The Creative Framework: ABCD
 
-Google's own research found that **70% of YouTube campaign effectiveness is determined by the creative itself**, not the targeting. The ABCD framework gives you a repeatable structure:
+Use [Google’s ABCD framework](https://support.google.com/google-ads/answer/14783551) to review a rough cut.
 
-- **A, Attract:** Hook the viewer in the first 5 seconds. Use a surprising visual, a bold statement, or a direct question.
-- **B, Brand:** Make the brand visible early. Do not save the logo reveal for the end.
-- **C, Connect:** Build emotional relevance. Show a problem your audience recognizes or a moment they relate to.
-- **D, Direct:** Give a clear call to action. Tell people exactly what to do next.
+- **Attention.** Open with a close-up of cold brew pouring over ice.
+- **Branding.** Show the shop name on the bottle early.
+- **Connection.** Show a commuter picking up the order on the way to work.
+- **Direction.** Invite viewers to order ahead.
 
 <Mermaid chart={`
 flowchart LR
-  A["A: Attract\n(0-5 sec: hook before skip)"] --> B["B: Brand\n(visible early, not end)"]
-  B --> C["C: Connect\n(emotion or relevance)"]
-  C --> D["D: Direct\n(clear CTA)"]
-  D --> E["Test variants\nRefresh every 14-18 days"]
+  A["A: Attention\nOpen with the product"] --> B["B: Branding\nShow the shop name"]
+  B --> C["C: Connection\nShow the morning routine"]
+  C --> D["D: Direction\nInvite an order"]
+  D --> E["Test a second opening"]
 `} />
 
 ---
@@ -149,11 +148,11 @@ flowchart LR
 ## The Audience Funnel: Cold, Warm, Hot
 
 <Callout type="warning">
-**The single biggest mistake on YouTube:** running one video to every audience with no separation. A viewer who has never heard of your brand needs a totally different message than someone who visited your pricing page last week. Mixing cold and warm audiences in the same ad group wastes budget and feels irrelevant to everyone.
+A first-time viewer may need a product demonstration. A returning shopper might need only a reminder about store hours.
 
-Always build three separate audience tiers, and use exclusions to prevent overlap:
-- **Cold:** People matching your interest/demographic targeting but no prior brand contact
-- **Warm:** People who watched 50%+ of a previous ad, visited your site, or engaged with your content
+These three audience groups can help you plan the message when you have enough people to compare them.
+- **Cold:** People with no known prior contact with the brand
+- **Warm:** People who engaged with your channel or visited your site
 - **Hot:** Remarketing to cart abandoners, high-intent page visitors, or existing customers for upsell
 </Callout>
 
@@ -175,29 +174,30 @@ Always build three separate audience tiers, and use exclusions to prevent overla
 
 YouTube is a multi-touch platform. Clicks alone do not tell the story.
 
-**View rate** (views divided by impressions): Industry average is around 31.9%. Below 15% on a skippable ad usually signals a weak hook in the first 5 seconds.
+**View rate** divides qualifying views by impressions. Compare the same format over time because view definitions differ by format.
 
 **Quartile data:** Google Ads shows what percentage of viewers watched 25%, 50%, 75%, and 100% of your video. A big drop between 25% and 50% means you lost them early, fix the middle of the video.
 
-**Brand Lift surveys:** Google offers free Brand Lift measurement (available above certain spend thresholds, typically around $50,000). It shows whether your ads are improving ad recall, brand awareness, or purchase intent, even for viewers who did not click. Many campaigns that look weak on click metrics are quietly winning the consideration battle.
+**Brand Lift surveys** can help eligible campaigns compare ad recall or awareness between groups. Check account eligibility before planning a survey.
 
-**View-through conversions:** A viewer sees your ad, does not click, but buys within 30 days. YouTube gets credit for a view-through conversion. This is why YouTube's impact is consistently underestimated by last-click attribution models.
+**[Engaged-view conversions](https://support.google.com/google-ads/answer/10048752)** can count when someone watches at least 10 seconds of a skippable in-stream ad, or completes a shorter one, then converts within the applicable window without clicking.
+
+**[View-through conversions](https://support.google.com/google-ads/answer/16542520)** can follow an impression without an ad interaction. Check the configured window and other ad interactions before assigning credit.
 
 <Callout type="tip">
-If you are spending under $50,000 and cannot access Brand Lift yet, use a simple proxy: run a branded search campaign alongside your YouTube campaign and watch branded search volume. If YouTube awareness is working, branded searches increase. It is not perfect but it is free and directional.
+Imagine someone watches 12 seconds of a 30-second skippable ad and buys later that day without clicking. Check the engaged-view conversion window first. A sale a month later has no automatic entitlement to credit.
 </Callout>
 
 ---
 
 ## Campaign Setup Checklist
 
-1. Choose objective (awareness, consideration, or conversions), this changes what bidding options appear
-2. Select format: skippable for most campaigns; bumper for retargeting and reinforcement
-3. Build three audience groups: cold, warm, hot, with exclusions between them
-4. Upload minimum 3 creative variants per ad group (test different hooks)
-5. Set frequency caps: 3-5 impressions per viewer per week for skippable; higher for bumper
-6. Connect Google Analytics 4 and import conversion events before launching
-7. Set a creative review reminder for day 14, refresh before fatigue sets in
+1. Choose one objective and the metric that will determine success.
+2. Select a campaign type and check the available ad formats.
+3. Confirm the audience, locations and channels.
+4. Prepare a second opening so you can compare creative versions.
+5. Test the conversion action and inspect its attribution windows.
+6. Record the launch settings and set a review date.
 
 ---
 
@@ -211,7 +211,7 @@ If you are spending under $50,000 and cannot access Brand Lift yet, use a simple
 
 ## The One-Line Takeaway
 
-**On YouTube, your creative is your targeting, if the first 5 seconds do not earn attention, no algorithm can save the campaign.**
+**Show the product early, then measure the outcome you asked the campaign to deliver.**
 
 <ResourceList resources={[
   {
@@ -271,5 +271,5 @@ If you are spending under $50,000 and cannot access Brand Lift yet, use a simple
 ## Related Concepts
 
 - [Meta Ads](/learn/paid-ads/meta-ads), the other major video and awareness platform; understanding both lets you allocate budget between intent-driven (YouTube/Search) and interruption-based (Meta) channels
-- [Creative Testing](/learn/paid-ads/creative-testing), YouTube's 70% creative-dependency rule makes systematic creative testing essential; the same frameworks apply here
+- [Creative Testing](/learn/paid-ads/creative-testing) explains how to compare openings while keeping the offer steady.
 - [MMM vs MTA](/learn/paid-ads/mmm-vs-mta), YouTube drives view-through conversions and brand lift that last-click attribution misses entirely; choosing the right measurement model changes how you evaluate YouTube spend

@@ -14,19 +14,21 @@ Customer Lifetime Value (CLV) is the total net revenue a business can expect fro
 
 There are two versions in active use. Historic CLV sums all past purchases from a customer, minus the cost to serve them. Predictive CLV projects what a customer will spend in the future, using cohort modeling or machine learning that factors in purchase frequency trends, recency of engagement, average order value trajectories, and behavioral signals like email open rates. Predictive CLV is the more useful version for active strategy -- it tells you what a specific customer is worth before you decide how to treat them, not after.
 
-The standard formula starts simply: CLV = Average Order Value x Purchase Frequency x Customer Lifespan. A more accurate version folds in margin: CLV = (AOV x Purchase Frequency x Customer Lifespan) x Gross Margin %. For serious segmentation work, the advanced predictive form is: CLV = Sum of (Predicted Revenue x Predicted Margin x Survival Rate) / (1 + Discount Rate)^t, where survival rate captures the probability the customer is still active at time t. Each layer of complexity adds accuracy, but even the basic formula used consistently beats making acquisition and retention decisions with no CLV anchor at all.
+Estimate revenue CLV by multiplying average order value, purchases per year and active years. Multiply that amount by gross margin as a decimal to estimate lifetime gross profit.
 
 ## Real-World Example
 
 <Callout type="example">
-Amazon Prime is the canonical CLV case study. Prime members spend roughly $1,400 per year versus $600 for non-members -- more than double the average order value, at significantly higher purchase frequency. Prime converts a transactional relationship into a subscription relationship, dramatically extending average customer lifespan. The annual fee covers part of the acquisition math, but the core play is CLV: Amazon calculated that the lifetime value of a retained Prime member justified subsidizing shipping, video content, and cloud storage that would be unprofitable on a per-order basis. By knowing their CLV ceiling, Amazon could make retention investments that looked like losses quarter-to-quarter but were rational long-term bets. In ecommerce more broadly, a 2025 benchmark from Rivo found average ecommerce CLV sits between $100 and $300, while subscription-based brands typically achieve 2-3x higher CLV than one-time purchase models -- a gap driven almost entirely by churn rate differences.
+[Klaviyo defines predicted CLV](https://help.klaviyo.com/hc/en-us/articles/360020919731) as expected spending within the account’s prediction period, which defaults to one year. Check the period before comparing that figure with a multiyear calculation.
+
+A buyer spending $50 three times per year for four years generates $600 in lifetime revenue under this model. At a 40% gross margin, that leaves $240 in gross profit before acquisition and other costs.
 </Callout>
 
 ## Why It Matters
 
-CLV is the permission slip for your entire acquisition budget. The standard benchmark in 2025 is a CLV:CAC ratio of 3:1 -- you should generate at least three dollars in lifetime value for every dollar spent acquiring a customer. Below 3:1, you are buying customers at a loss. Above 5:1, you are almost certainly underinvesting in growth and leaving market share on the table.
+Divide lifetime gross profit by customer acquisition cost (CAC) to see how much gross profit you expect per acquisition dollar. If CAC is $80, the example above gives $240 / $80, or 3 to 1.
 
-A 2025 analysis by Genesys Growth found that a 5% increase in customer retention can produce a profit boost of 25% to 95%, because retained customers cost far less to serve and their average order value tends to rise over time. This is why CLV should anchor your email marketing strategy specifically: email subscribers carry a 320% higher lifetime value than non-subscribers, and automated email sequences generate 30x higher returns than one-off campaigns (GroupMail, 2025). Email is the highest-CLV channel in most stacks because it compounds -- every nurture sequence, win-back flow, and loyalty trigger adds purchases to a customer's lifetime without resetting acquisition costs.
+Whether that works depends on overhead, payback time and uncertainty in future purchases. Compare acquisition cohorts before changing the budget.
 
 CLV also changes how you segment. A customer who has spent $50 three times is worth dramatically more than one who spent $150 once, if the repeat buyer's predicted lifespan is longer. Without CLV as a lens, most marketers optimize for revenue instead of value, and end up over-investing in one-time buyers while under-investing in high-frequency loyalists.
 
@@ -58,7 +60,7 @@ The process for operationalizing CLV in email marketing follows a four-phase loo
 </Callout>
 
 <Callout type="tip">
-Prioritize second-purchase conversion above almost everything else in your email program. Customers who make a second purchase within 90 days of their first consistently show 3-5x the lifetime value of those who do not. A dedicated post-purchase sequence -- triggered at days 7, 14, and 30 after the first order, focused entirely on driving order two -- will have more long-term CLV impact than any top-of-funnel campaign you run this quarter.
+Try a post-purchase care email and compare repeat purchases with a holdout group. Measure margin after any discount so that a larger order count does not hide a loss.
 </Callout>
 
 ## The One-Line Takeaway

@@ -16,10 +16,10 @@ Schema markup is code you add to your HTML. It uses a shared dictionary defined 
 ## Quick Summary
 
 - Schema markup is code that tells search engines exactly what your content means, not just what it says.
-- It can earn you "rich results" (star ratings, prices, FAQs visible in search), which get up to 30% higher click-through rates than plain listings.
-- Only 31% of websites use structured data, making it a real competitive opportunity right now.
+- Supported markup can make a listing eligible for extra details such as a price, a rating or a recipe photo.
+- Google decides when to display these details. Track actual impressions and clicks after launch.
 - JSON-LD is Google's preferred format: it lives in a script tag and does not touch your page design.
-- Structured data also feeds AI search tools like Google's AI Overviews, making it critical for the future of SEO.
+- Google can cite pages without structured data in AI Overviews.
 
 ## Why This Matters
 
@@ -35,18 +35,17 @@ Schema markup is code you add to your HTML. It uses a shared dictionary defined 
   source="https://developers.google.com/search/case-studies/jobrapido-case-study"
 />
 
-Rich results are those eye-catching search listings with star ratings, prices, FAQ dropdowns, recipe thumbnails, or product availability shown directly on the search page. They earn more clicks and build instant credibility.
+Imagine choosing between two recipes on your phone. A result showing a 20-minute cook time and a photo helps you decide whether the dish fits tonight’s schedule.
 
 <Callout type="info">
-Rich results receive 30% higher click-through rates (CTR) on average compared to standard blue-link listings. Users click on rich results 58% of the time, versus 41% for non-rich results. Yet only 31% of websites implement any structured data, meaning early movers still have a real advantage. (Source: Ranktracker, 2025)
+A listing with extra details like these is called a **rich result**. A shopper who sees the price may skip the page, so measure purchases as well as click-through rate (CTR), the share of impressions that lead to clicks.
 </Callout>
 
 Reach for schema markup when:
 
-- **You want to stand out in search results.** Rich results, stars, prices, FAQs, and images dramatically increase CTR compared to standard listings.
-- **You are competing in a crowded SERP (search engine results page).** If competitors already have rich results and you do not, you are at a visual disadvantage before anyone reads a word.
-- **You publish content with clear structure.** Recipes, products, events, articles, local businesses, job postings, and courses all have dedicated schema types designed to unlock richer display formats.
-- **You want to appear in AI Overviews.** Google's AI-generated answers increasingly pull from pages that clearly signal content type through structured data. A Data World study found that GPT-4 jumped from 16% to 54% correct responses when content used structured data.
+- **You sell a product.** Show the price and stock status on the product page and keep your markup in sync with both.
+- **You publish recipes.** Include ingredients, cooking times and a photo of the finished dish.
+- **You maintain event listings.** Give each event a page with the venue and date, and keep changes to the schedule up to date.
 
 ## How It Works
 
@@ -58,21 +57,22 @@ flowchart LR
   D -- Yes --> B
   D -- No --> E[Google Crawls Page]
   E --> F[Rich Result Eligibility]
-  F --> G[Enhanced SERP Listing]
-  G --> H[Higher CTR]
+  F --> G{Rich result shown?}
+  G -- Yes --> H[Measure clicks and sales]
+  G -- No --> I[Review guidelines and indexing]
 `} />
 
-Structured data is written in one of three formats: JSON-LD, Microdata, or RDFa. Google strongly recommends JSON-LD, and it is by far the most practical choice. It lives in a `<script>` tag in your page's `<head>`, completely separate from your visible HTML, so you can add or update it without touching your design or content.
+Google supports JSON-LD, Microdata and RDFa. Its preferred format, JSON-LD, sits inside a `<script>` element in the page’s `<head>` or `<body>` and leaves the visible layout intact.
 
-Here is what a minimal JSON-LD block looks like:
+Here is a fictional product example. Only use ratings and prices that match the real values displayed on your page.
 
-```json
+```html
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "Marketing Academy Pro Plan",
-  "description": "Full access to all SEO and growth courses.",
+  "name": "Linen notebook",
+  "description": "A5 notebook with 160 lined pages.",
   "offers": {
     "@type": "Offer",
     "price": "49.00",
@@ -89,36 +89,34 @@ Here is what a minimal JSON-LD block looks like:
 
 The `@context` points to schema.org. The `@type` declares what kind of thing the page describes. From there, you add properties that match that type. A `FAQPage` gets an array of `Question` and `Answer` objects. A `LocalBusiness` gets an address, phone number, and opening hours.
 
-After adding the markup, validate it using Google's Rich Results Test at search.google.com/test/rich-results. It shows exactly what rich result types Google can detect and flags any errors.
+Run the page through [Google’s Rich Results Test](https://search.google.com/test/rich-results). Fix errors, then check the published URL in Search Console to make sure Google can index it.
 
-Once your pages are crawled with valid markup, eligible pages begin appearing with enhanced formatting. It is not guaranteed, Google treats structured data as a strong signal, not an override, but valid, accurate markup is the prerequisite.
+A passing test confirms the markup checks that the tool can perform. Google still decides whether to show extra details for a particular search.
 
 ## The Schema Types That Actually Move the Needle
 
-Not all schema types trigger visible rich results. Focus on the ones Google actively rewards:
+Start with [Google’s gallery of supported features](https://developers.google.com/search/docs/appearance/structured-data/search-gallery). Schema.org defines many more types than Google displays.
 
-| Schema Type | What It Unlocks | Best For |
+| Schema Type | Possible details | Best For |
 |---|---|---|
 | `Product` | Prices, ratings, availability | E-commerce, SaaS |
-| `FAQPage` | Expandable Q&A in SERP | Any content page |
 | `Article` / `NewsArticle` | Author, date, headline display | Blogs, news sites |
 | `LocalBusiness` | Map pack info, hours, phone | Brick-and-mortar businesses |
 | `Recipe` | Image, cook time, calories | Food blogs |
 | `Event` | Date, location, ticket price | Event promoters |
-| `HowTo` | Step-by-step rich result | Tutorial content |
 | `Review` | Star rating in SERP | Review sites, comparison pages |
 
 ## Real Company Results
 
-**Rotten Tomatoes** implemented schema markup across their movie and TV show pages. Pages showing as rich results in search saw an 82% higher CTR than non-rich-result pages. Pages with schema specifically saw a 25% higher CTR compared to pages without it. (Source: Google Case Studies)
+[Google’s case studies](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) compare different groups of pages. **Rotten Tomatoes** added markup to 100,000 pages and measured 25% higher CTR on pages with markup than on those without it.
 
-**Rakuten** added recipe schema markup to their content pages. The result was a 2.7x increase in traffic and a 1.5x increase in average session duration, meaning users stayed longer once they arrived, because schema had pre-qualified their intent in the search results.
+**Nestlé** measured an 82% higher CTR on pages that appeared as rich results compared with those that did not. That comparison depends on what Google actually displayed, and the two figures answer different questions.
 
 <Callout type="example">
-An independent test by SEO professional Alan Bleiweiss involved adding only ItemList schema to a set of pages, no other changes. Unique pageviews more than doubled year-over-year. Within two weeks of implementation, CTR rose significantly. No content was changed, no links were built. The only variable was structured data.
-</Callout>
+Suppose a product listing earned 40 clicks from 1,000 impressions before launch and 50 from 1,000 afterward. CTR went from 4% to 5%, a rise of one percentage point or 25% relative to the baseline.
 
-A nonprofit organization added FAQPage schema to health-related content pages. Over six months, those pages generated 3,600+ clicks and 129,000 impressions, from markup alone, with no other optimization changes.
+Check whether rankings, demand or promotions changed during the same period before crediting the markup.
+</Callout>
 
 ## Common Mistakes
 
@@ -139,18 +137,16 @@ A nonprofit organization added FAQPage schema to health-related content pages. O
 ## Pro Tips for Faster Wins
 
 <Callout type="tip">
-Start with FAQ schema on your highest-traffic pages. It is one of the easiest types to implement correctly, requires no third-party data, and regularly triggers expandable FAQ rich results in the SERP, giving your single listing the visual footprint of three or four results. Most pages can go from zero to eligible in under an hour. One SEO clarity test found FAQ schema drove an average CTR improvement of nearly 25% month-over-month on tested pages.
+Google retired [HowTo rich results in 2023](https://developers.google.com/search/blog/2023/08/howto-faq-changes) and [FAQ rich results in May 2026](https://developers.google.com/search/updates). Keep useful answers and instructions on the page, and choose a supported feature when planning a new implementation.
 </Callout>
 
-For e-commerce sites, Product schema with `aggregateRating` is the highest-ROI implementation. Product schema with ratings and prices in search results increases e-commerce CTR by 25-35% on average, according to Searchmetrics research.
+Test one product template first. If a sale ends at midnight, check the visible price and the JSON-LD together the next morning.
 
-For local businesses, `LocalBusiness` schema feeding into Google's local pack is essential. Without it, your map listing may miss key details like hours, phone number, and accepted payment methods that users look for before clicking.
+For a local business, compare holiday hours on the website, in `LocalBusiness` markup and in the business profile. A discrepancy gives you a concrete fix.
 
 ## Schema and AI Search: The 2025-2026 Shift
 
-This is the part most guides miss. Structured data is not just for traditional search anymore.
-
-Google's AI Overviews, ChatGPT's Browse feature, and Perplexity all use structured data signals to identify authoritative sources and pull accurate information. When your page has clear schema, AI systems can identify exactly what type of content you have, who authored it, when it was published, and how reliable it is.
+[Google’s AI search guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says a page needs to be indexed and eligible for a search snippet to appear in its generative features. It requires no special markup.
 
 ### Why Structured Data Feeds AI Systems
 
@@ -166,24 +162,24 @@ Google's AI Overviews, ChatGPT's Browse feature, and Perplexity all use structur
   source="https://www.schemaapp.com/schema-markup/case-study-entity-linking-increases-aio-visibility/"
 />
 
-The Data World research cited earlier is striking: GPT-4 went from 16% accuracy to 54% accuracy when relying on structured-data-annotated content. Structured data does not just help you rank in Google, it helps AI systems cite you correctly.
+Schema App reports a change on its own pages. Its experience gives you a hypothesis to test, and results elsewhere may differ.
 
-For marketers, this means schema is now a tactic for two separate channels: classic Google search and AI-generated answers. Both reward the same investment.
+Track rich result impressions separately from citations. For example, a price can appear in a product listing even when an AI answer links to a different store.
 
 <Mermaid chart={`
 mindmap
   root((Schema Markup))
     Traditional SEO
       Rich Results
-      Higher CTR
-      Better Visibility
-    AI Search
-      AI Overviews
-      ChatGPT Citations
-      Perplexity Results
+      Click-through rate
+      Sales
+    AI Search Checks
+      Indexing
+      Snippet eligibility
+      Observed citations
     Content Types
       Products
-      FAQs
+      Recipes
       Articles
       Local Business
       Events
@@ -195,7 +191,7 @@ mindmap
 
 ## The One-Line Takeaway
 
-**Schema markup is the one SEO investment that simultaneously wins you more clicks today and positions you to be cited by AI search tomorrow.**
+**Choose a supported feature, match the visible content, then measure what searchers actually see and do.**
 
 <ResourceList resources={[
   {
@@ -276,5 +272,5 @@ mindmap
 ## Related Concepts
 
 - [Technical SEO](/learn/seo/technical-seo), Schema is one layer of technical SEO; crawlability, site speed, and indexability form the foundation that makes structured data worthwhile.
-- [E-E-A-T](/learn/seo/eeat), Structured data for authors, organizations, and reviews signals Experience, Expertise, Authoritativeness, and Trustworthiness directly to Google's quality systems.
-- [AI Overviews & GEO](/learn/seo/ai-overviews-geo), Schema markup helps AI systems identify and cite your content accurately, making it a key tactic for Generative Engine Optimization.
+- [E-E-A-T](/learn/seo/eeat) explains how readers can assess a source’s experience and credibility.
+- [AI Overviews & GEO](/learn/seo/ai-overviews-geo) covers how to monitor whether Google cites your pages.

@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "CAN-SPAM, GDPR, CASL",
   level: "Advanced",
-  summary: "The legal floor every email marketer must know -- and why regulators are enforcing it harder than ever.",
+  summary: "Compare permission, identification and unsubscribe requirements before sending across borders.",
   category: "email",
   slug: "compliance",
 };
@@ -10,37 +10,35 @@ export const lessonMeta = {
 
 ## What It Is
 
-Email compliance law is the body of legislation that governs when, how, and to whom you can send commercial email. Three laws dominate global practice: the US CAN-SPAM Act (2003), Canada's Anti-Spam Legislation (CASL, in force since July 2014), and the EU General Data Protection Regulation (GDPR, enforceable from May 2018). Each operates on a different philosophical model, which is why understanding all three -- not just the one that covers your home country -- is essential for any marketer whose list crosses borders.
+Before sending a commercial email, check who is sending it, who will receive it, where each party is located and what the message asks the reader to do. A single campaign may face several rules.
 
-CAN-SPAM is an opt-out law: you can email anyone you like, but you must give recipients a clear, working mechanism to opt out and honor that request within ten business days. CASL and GDPR are opt-in laws: you need consent before you send. GDPR requires the stricter "express" consent -- a freely given, specific, informed, and unambiguous affirmative action. CASL also recognizes "implied" consent, which lasts two years from a purchase or business inquiry and six months from a job application. These distinctions matter because list-building tactics that are legal in the US may be illegal in Canada or Europe.
+In the US, [the FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) sets requirements for commercial email, including business-to-business messages. In Canada, [the CRTC](https://crtc.gc.ca/eng/com500/faq500.htm) describes the usual requirements for commercial electronic messages as consent, identification and a way to unsubscribe, subject to exceptions.
 
-The penalties are not theoretical. As of January 17, 2025, the FTC set the CAN-SPAM per-email fine at $53,088 -- and both the sender and the advertised brand can face separate fines on the same campaign. GDPR fines can reach 20 million euros or 4% of global annual turnover, whichever is higher, and cumulative GDPR fines exceeded 5.88 billion euros across 2,245 enforcement actions by early 2025. CASL caps corporate penalties at CA$10 million per violation. A 2024 PerformLine audit of 5.7 million marketing assets found that 1 in 5 were flagged for potential compliance issues -- violations are widespread, not rare.
+In Europe, distinguish the lawful basis for processing personal data from permission to use a particular communication channel. Check the electronic marketing rules that apply in each country.
 
 ## Real-World Example
 
 <Callout type="example">
-In March 2024, the FTC announced a $2.95 million settlement against Verkada, a commercial security-camera company -- the largest CAN-SPAM penalty the FTC had ever imposed at that time. Verkada sent marketing emails to thousands of recipients without any functional unsubscribe mechanism. The case is notable because Verkada was not a fly-by-night spammer but a well-funded B2B tech company, signaling that the FTC has shifted toward higher-profile targets. On the GDPR side, LinkedIn Ireland was fined 310 million euros by Ireland's Data Protection Commission in October 2024 for using member data for behavioral advertising without a valid legal basis -- a reminder that "we have a business relationship" is not equivalent to "we have consent."
+On September 4, 2024, the [FTC published its case against Verkada](https://www.ftc.gov/legal-library/browse/cases-proceedings/2123068-verkada-inc-us-v), including allegations under CAN-SPAM. For your own campaign, give a reviewer the final message and ask them to find the sender and stop future offers. Then verify that the next audience export excludes the test address.
 </Callout>
 
 ## Why It Matters
 
-- **Your recipients' locations determine which law applies, not your company's location.** A US company emailing a Canadian subscriber must follow CASL. Emailing an EU resident means GDPR applies. Many marketers incorrectly assume CAN-SPAM governs their entire operation.
-- **Per-message penalties compound fast.** CAN-SPAM treats each non-compliant email as a separate violation. A campaign of 100,000 emails with a broken unsubscribe link is 100,000 potential violations at $53,088 each.
-- **Spam complaints destroy deliverability.** 54% of email users will report a message as spam if they never gave permission to receive it; 49% will do so if the email lacks an unsubscribe option. High complaint rates wreck sender reputation across your entire domain.
-- **Inbox providers now enforce compliance independently.** Google, Microsoft, and Yahoo require bulk senders (5,000 or more emails per day to their domains) to authenticate with SPF, DKIM, and DMARC, maintain spam complaint rates below 0.3%, and support one-click unsubscribe headers. Non-compliance means delivery blocking, not just legal risk.
-- **Eight new US state privacy laws took effect in 2025** -- Delaware, Iowa, Nebraska, New Hampshire, New Jersey, Tennessee, Minnesota, and Maryland -- each adding consent and retention requirements layered on top of CAN-SPAM.
+- **Audience.** A personal account, a corporate inbox and a sole trader can require different treatment. Record the market and recipient type.
+- **Purpose.** A receipt and a seasonal sale have different purposes. Reassess any receipt template that also pitches another product.
+- **Delivery.** Check [Gmail’s bulk sender requirements](https://support.google.com/a/answer/81126) separately. Marketing and subscribed messages from bulk senders need one-click unsubscribe and a visible link in the message.
 
 ## How It Works
 
-The three laws differ on four key dimensions: consent model, identification requirements, opt-out mechanics, and data retention.
+Use the diagram to identify the checks to investigate. Several branches can apply to one campaign.
 
 <Mermaid chart={`flowchart TD
-    A[Subscriber Location] --> B{Which law applies?}
-    B --> C[US Recipient -- CAN-SPAM]
-    B --> D[Canadian Recipient -- CASL]
-    B --> E[EU/UK Recipient -- GDPR]
+    A[Proposed email] --> B{Which rules apply?}
+    B --> C[US CAN-SPAM]
+    B --> D[Canadian CASL]
+    B --> E[European privacy and channel rules]
 
-    C --> C1[Opt-out model: can email without prior consent]
+    C --> C1[Check commercial purpose]
     C1 --> C2[Honest From name and subject line]
     C2 --> C3[Physical postal address in every email]
     C3 --> C4[Working unsubscribe link]
@@ -48,22 +46,21 @@ The three laws differ on four key dimensions: consent model, identification requ
 
     D --> D1[Opt-in model: express or implied consent required]
     D1 --> D2[Express: unchecked checkbox or signed form]
-    D2 --> D3[Implied: purchase or inquiry within 2 years]
+    D2 --> D3[Check dates for any implied consent]
     D3 --> D4[Identify sender clearly in every message]
-    D4 --> D5[Working unsubscribe honored within 10 days]
+    D4 --> D5[Honor opt-out within 10 business days]
 
-    E --> E1[Opt-in model: express consent only]
-    E1 --> E2[Freely given, specific, informed, unambiguous]
-    E2 --> E3[Log consent: timestamp, IP, form version, wording]
-    E3 --> E4[Right to withdraw at any time, easily]
-    E4 --> E5[Data minimization and erasure within 30 days]`} />
+    E --> E1[Check local electronic marketing rules]
+    E1 --> E2[Identify lawful basis]
+    E2 --> E3[Record evidence]
+    E3 --> E4[Honor objections and withdrawals]`} />
 
 **CAN-SPAM -- the six requirements per email:**
 
 1. The From name and address must accurately identify who is sending.
 2. Subject lines must not be misleading.
-3. Commercial messages must be clearly identified as advertisements (unless you have a pre-existing transactional relationship).
-4. A physical postal address -- office, P.O. box, or registered agent -- must appear in the body.
+3. Clearly identify advertising. Check the scope of any exception for prior affirmative consent.
+4. Include a valid physical postal address, such as the business street address or a properly registered post office box.
 5. A clear, functional opt-out mechanism must be present.
 6. Opt-out requests must be honored within 10 business days. You cannot charge a fee for opting out.
 
@@ -72,27 +69,27 @@ The three laws differ on four key dimensions: consent model, identification requ
 1. Document the form of consent and the date it was obtained.
 2. Express consent: use an unchecked checkbox. Pre-checked boxes are invalid under CASL.
 3. At the time of consent collection, identify your organization and describe what the subscriber is signing up for.
-4. Implied consent expires: two years from a purchase or inquiry, six months from a resume submission.
-5. Every message must clearly identify the sender and include a working unsubscribe mechanism honored within 10 days.
+4. [Check the CRTC’s time limits](https://crtc.gc.ca/eng/com500/guide.htm) when relying on an existing business relationship. A qualifying purchase can support two years of implied consent, while a qualifying inquiry or application can support six months.
+5. Include required sender details and a working unsubscribe mechanism. Act without delay and within ten business days.
 
 **GDPR -- consent and data rights:**
 
-1. Obtain express consent before sending. No soft opt-ins, no pre-ticked boxes, no consent bundled into Terms of Service.
-2. Record the consent artifact: who gave it, when, via which form, and the exact wording they saw. This is what regulators ask for.
-3. Every message must include your company identity and an easy route to withdraw consent.
-4. Honor data subject requests: access, erasure, and restriction must all be handled within 30 days.
-5. If you use a third-party email service provider, you need a Data Processing Agreement (DPA) with them.
+1. Identify the lawful basis for using the address. Check national electronic marketing rules before deciding whether email is allowed.
+2. Where you rely on consent, make it freely given, specific, informed and unambiguous. Keep evidence of the choice.
+3. Make withdrawal easy. Stop processing the person’s data for direct marketing if they object to it.
+4. Separate EU rules from UK rules. The [UK ICO explains the PECR soft opt-in](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/), including the conditions for marketing similar products to an existing customer.
+5. Keep only the data needed for a clear purpose. Agree who handles a request when an email provider processes data for you.
 
 ## Common Mistakes
 
 <Callout type="warning">
-**Treating CAN-SPAM as global coverage.** Many US-based marketers assume that following CAN-SPAM is sufficient for all their email sends. If even one subscriber is in Canada, CASL applies. If one is in the EU, GDPR applies. Running a single opt-out list globally exposes you to six- and seven-figure fines under GDPR and CASL. Segment your compliance posture by the location captured at signup -- not by where you are headquartered.
+**Treating one opt-out link as a complete compliance program.** A working link helps someone stop future messages. It cannot establish that you had permission to send the first one.
 
-**Relying on implied consent that has already expired.** Under CASL, a purchase more than two years ago no longer gives you implied consent to email that contact. Most CRMs do not clean this automatically, so marketers unknowingly send to lapsed-consent subscribers for years. Automate an implied-consent expiry workflow: flag contacts at 18 months and run a re-permission campaign before the 24-month clock runs out. If they do not re-consent, suppress them.
+**Reusing expired permission.** A Canadian prospect asked for a quote eight months ago and never purchased. That inquiry alone falls outside the six-month window, so find another valid ground before sending a promotion.
 </Callout>
 
 <Callout type="tip">
-Store consent metadata alongside every subscriber record at the moment of capture -- not just the email address. Log the consent type (express or implied), the source (which form or transaction), the timestamp, the IP address, and the exact consent language the subscriber saw. Under both GDPR and CASL, the burden of proof is on the marketer to demonstrate valid consent. Without that log, you have no defense when a regulator asks.
+Store the basis, date and source alongside the address. For consent, retain the wording the person saw. Test how a withdrawal propagates to pending sends, exports and sales tools.
 </Callout>
 
 ## The One-Line Takeaway

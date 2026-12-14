@@ -10,40 +10,37 @@ export const lessonMeta = {
 
 ## What It Is
 
-Email marketing is the practice of sending messages to opted-in subscribers to build relationships, drive purchases, or deliver value. It is the oldest active digital marketing channel and consistently the highest-ROI one. Email returns an average of $36 to $42 for every $1 spent (industry benchmarks, 2026), and over 52% of email marketers have reported doubling their ROI in recent years (Sopro). With 376.4 billion emails sent daily and 4.97 billion users projected by 2028, the channel is not going anywhere.
+Email marketing uses messages to reach subscribers who want updates, advice or offers. To decide what to send next, distinguish a requested service message from a promotion.
 
 ## Quick Summary
 
-- Email delivers $36 in return for every $1 spent, the highest ROI of any digital channel.
-- There are two main email types: transactional (triggered by a user action) and marketing (sent proactively to a list).
-- Within marketing email, broadcasts are one-time sends; automations are triggered sequences.
-- Automated emails generate 37% of all email-driven sales while making up only 2% of volume sent.
-- You own your email list, unlike social media reach, no algorithm can cut you off.
+- Decide what the recipient needs before choosing the format.
+- A broadcast goes to a selected audience once.
+- An automation responds to a condition or an event.
+- Review permission and opt-outs before sending.
 
 ## Real-World Example
 
 <Callout type="example">
-Airbnb runs three distinct email streams simultaneously. Their transactional layer sends booking confirmations and host payout receipts within seconds of a trigger, these hit open rates above 60% because users are actively waiting for them. Their broadcast layer sends curated destination guides to the full subscriber list roughly once a week. Their automation layer runs a 5-email welcome sequence for new hosts, triggered on sign-up and spaced over 14 days. In a 2023 case study published by Iterable, Airbnb attributed a 30% lift in host activation to replacing a single broadcast welcome email with that multi-step automated sequence. The same audience, reached at the right moment via automation, outperformed a broadcast to the same people by a wide margin.
+In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent. A cart reminder reaches someone close to buying, so compare it with a group of similar shoppers who received no reminder.
 </Callout>
 
 ## Why It Matters
 
-Email is the only major channel where you own the audience. Social media reach is rented and controlled by algorithms. Paid ads stop the moment you stop paying. A properly built email list is a durable business asset.
+A subscriber can choose to hear from your business directly. Keeping that relationship useful takes more than collecting addresses.
 
 Key reasons marketers invest here:
 
-- **Reach without algorithms:** Email lands in the inbox directly. The average open rate across industries was 35.9% in 2024, far above organic social reach of 1 to 5%.
-- **ROI leadership:** At $36 return per $1 spent, email outperforms paid search, display, and social advertising in most industry benchmarks (Litmus, 2025).
-- **Personalization at scale:** Personalized emails drive 20% higher open rates and 139% higher click rates vs. generic sends (Sopro, 2025).
-- **Owned data:** Your list is yours. Compliance rules like GDPR (Europe's data protection law) and CAN-SPAM (the US law governing commercial email) push marketers toward building trust, which reinforces long-term list health.
-- **Automation leverage:** Automated sequences run around the clock without ongoing manual effort. Behavior-triggered emails achieve open rates of 30.6% and click-through rates of 7.4%, vs. 20.7% and 2.3% for standard broadcasts (ActiveCampaign Benchmarks, 2025).
+- **Timing.** Send a guide when someone requests it.
+- **Relevance.** A new buyer may welcome setup instructions while an existing customer needs replacement parts.
+- **Feedback.** A monitored inbox lets customers ask a real person for help.
 
 ## How It Works
 
 The first distinction every email marketer must understand is the difference between **transactional** and **marketing** emails.
 
-- **Transactional emails** are triggered by a user action: a purchase confirmation, a password reset, a shipping notification. They are expected, high-trust, and almost always opened.
-- **Marketing emails** are sent proactively to a list: a newsletter, a promotional offer, or a product announcement.
+- **Transactional emails** help complete a request or an existing transaction, such as an order receipt.
+- **Marketing emails** promote an offer or relationship. They can also be triggered by a user action. [The FTC explains how purpose affects US commercial email rules](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business).
 
 Mixing the two, or treating them with the same strategy, is one of the most common beginner mistakes in the channel.
 
@@ -55,9 +52,9 @@ Within marketing email, there is a second axis: **broadcast** vs. **automation**
 Understanding these two axes gives you the mental model that underlies every email strategy.
 
 <Mermaid chart={`flowchart TD
-    A[New Contact] --> B{How did they arrive?}
-    B -->|Took an action, purchase, signup, reset| C[Transactional Email]
-    B -->|Joined your list voluntarily| D[Marketing Email]
+    A[Planned email] --> B{Primary purpose?}
+    B -->|Complete a transaction| C[Transactional Email]
+    B -->|Promote an offer| D[Marketing Email]
     D --> E{One-time or triggered?}
     E -->|One-time send to segment or full list| F[Broadcast]
     E -->|Triggered by condition or behavior| G[Automation Sequence]
@@ -70,29 +67,29 @@ Understanding these two axes gives you the mental model that underlies every ema
 
 A modern email program has four layers. Build them in this order:
 
-1. **Transactional foundation.** Order receipts, shipping updates, password resets, login alerts. Use a deliverability-focused provider (Postmark, Resend, SendGrid). Never mix these with marketing sends on the same sending domain, you will damage inbox placement for both.
+1. **Transactional foundation.** Test delivery of receipts, password resets and account alerts separately from marketing mail.
 2. **Welcome automation.** A 3 to 5 email sequence triggered by signup. Introduce the brand, set expectations, deliver the lead magnet, and ask one qualifying question. This is the highest-engagement window you will ever get.
 3. **Behavioral automations.** Cart abandonment, browse abandonment, post-purchase, win-back at 60 or 90 days of inactivity. These run indefinitely once built.
 4. **Broadcast campaigns.** Weekly or biweekly newsletter, product announcements, seasonal promotions. Segment by behavior, not just demographics.
 
 Key metrics to track from day one:
 
-- **Open rate:** percentage of delivered emails opened. Industry average: 35.9% in 2024. Note that Apple Mail Privacy Protection inflates this figure for Apple users.
-- **CTR (click-through rate):** percentage of delivered emails where at least one link was clicked. Industry average: 2.3%.
-- **CTOR (click-to-open rate):** clicks divided by opens. This strips out deliverability variance and shows how compelling your content is to people who actually read it. Industry average: 6.4% in 2024.
-- **Unsubscribe rate:** a healthy benchmark is below 0.2% per send. Higher signals a list-audience mismatch or send frequency problem.
-- **Revenue per recipient:** the truest measure of email program health.
+- **Open rate** counts recorded opens among delivered messages. [Apple Mail Privacy Protection can inflate these counts](https://mailchimp.com/help/apple-privacy-faq/).
+- **Click-through rate** measures the share of delivered messages registering a click.
+- **Click-to-open rate** divides unique clickers by recorded unique opens and inherits the limits of open tracking.
+- **Unsubscribe rate** helps you spot messages that prompt people to leave.
+- **Revenue per recipient** divides attributed revenue by recipients. Compare it with costs.
 
 ## Common Mistakes
 
 <Callout type="warning">
-**Mistake 1, Mixing transactional and marketing on the same sending domain.** Promotional unsubscribes and spam complaints will poison the deliverability (ability to reach the inbox) of your receipts. Use a separate subdomain (e.g., mail.brand.com for marketing, tx.brand.com for transactional). Sending marketing content inside a transactional email also violates CAN-SPAM and GDPR rules in most cases.
+**Mistake 1. Assuming every automated email is transactional.** A discount email triggered by a visit can still be marketing.
 
-**Mistake 2, Using only broadcasts and skipping automation.** Automated emails generate 37% of all email-driven sales while making up only 2% of total volume sent (InboxAlly, 2025). A 2024 MoEngage study found that behavior-based emails produced conversion rates up to 16x higher than generic broadcast sends in e-commerce. Building even one automation, a 3-email welcome sequence, outperforms months of broadcast consistency.
+**Mistake 2. Reporting every email together.** Compare newsletters with newsletters and triggered messages with similar flows.
 </Callout>
 
 <Callout type="tip">
-Write your welcome email before you write any broadcast. The welcome email goes to every new subscriber at their peak interest moment and averages open rates above 60% (Sopro, 2025). A well-structured welcome sequence, three emails over seven days covering who you are, what you offer, and a soft call to action, sets list expectations and dramatically reduces future unsubscribes.
+Write the welcome message before the signup form goes live. [Klaviyo’s welcome series guide](https://help.klaviyo.com/hc/en-us/articles/115002775172) uses a list signup to trigger the flow, so test it with a new address and verify delivery of any promised resource.
 </Callout>
 
 ## The One-Line Takeaway
@@ -103,7 +100,7 @@ Write your welcome email before you write any broadcast. The welcome email goes 
 
 ### What is the difference between transactional and marketing emails?
 
-Transactional emails are triggered by a user action, like a purchase confirmation or password reset, and are expected and almost always opened. Marketing emails are sent proactively to a list, such as a newsletter or promotional offer.
+A transactional email helps complete an existing request or transaction. A marketing message can advertise an offer even if software sends it automatically.
 
 ### What is the difference between a broadcast and an automation email?
 
@@ -111,7 +108,7 @@ A broadcast is a one-time send to a segment or your full list, like a weekly new
 
 ### Why is email marketing worth it?
 
-Email returns an average of $36 to $42 for every $1 spent, and it is the only major channel where you own the audience. Social reach is rented from algorithms, while a well-built email list is a durable business asset.
+Email can help subscribers act on a request or offer at a useful time. Compare additional purchases with the cost of running the program.
 
 ### What should I build first in an email program?
 

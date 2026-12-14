@@ -11,16 +11,18 @@ You do not need to know SQL to read a dashboard well. You need to know where das
 ## Quick Summary
 
 - Correct data can still mislead. Chart choices (axis range, timeframe, comparison) shape the story as much as the numbers do.
-- A truncated y-axis can distort a small change so it "looks" up to 400% bigger than it really is, per Nielsen Norman Group research.
+- A truncated axis on a bar chart can exaggerate the difference between two values.
 - Correlation is not causation. Seasonal spikes, reverse causality, and hidden third variables all fake a relationship that is not real.
-- Only 21% of employees feel confident working with data, even though 75% of executives assume they are proficient, per Accenture.
+- Read the date range and underlying counts before interpreting a change.
 - A five-question habit, source, definition, timeframe, comparison, and confidence, catches most dashboard traps before you act on a bad number.
 
 ## How a Correct Number Still Misleads You
 
 Nobody needs to fake data to mislead you. They just need to frame it.
 
-Start with the y-axis. If a chart's vertical axis starts at 95 instead of 0, a 20-unit gap between two bars looks enormous, even though the real difference is tiny. One retail team shifted $600K in marketing spend after a regional performance chart made one region's bars look three times taller than another's, when the actual gap was far smaller once the axis started at zero.
+Imagine bars showing 100 and 105 sales on an axis starting at 95. The second bar looks twice as long even though sales differ by just 5%.
+
+The [UK Government Analysis Function’s chart guide](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/) recommends a zero baseline for bars because length encodes value. A line chart can use a narrower, clearly labeled range to show a trend.
 
 Timeframe selection does the same trick. "Four straight quarters of growth" sounds like a trend. Zoom out to three years and that same data might show significant volatility, with the growth streak sitting right after a steep decline. Ask what the chart is not showing you, not just what it is.
 
@@ -36,7 +38,7 @@ Two lines moving in the same direction on a dashboard feels like proof. It rarel
 
 Seasonal patterns are the most common false signal. Back-to-school and Black Friday periods push both ad spend and sales up at the same time, so the chart implies your ads caused the lift when the calendar did most of the work. Reverse causality is sneakier still: a brand increases ad budget *because* sales already started climbing, which then makes the ad spend look like the cause of a trend it only followed.
 
-eBay ran into this directly. Paid search spend and sales moved together for years, reinforcing "ads drive revenue." Only when they switched off branded-keyword ads in select markets did they discover much of that spend was buying clicks from people who would have converted anyway.
+[Field experiments at eBay](https://www.nber.org/system/files/working_papers/w20171/w20171.pdf) found no measurable short-term benefit from ads on the company’s brand keywords. When those ads stopped, organic search captured nearly all of the displaced clicks and attributed sales in the tests.
 
 A dashboard answers "what happened." It cannot answer "what caused it" or "what happens if we change it" on its own, that needs a controlled test (holdout groups, geo experiments, incrementality tests), not a prettier chart.
 
@@ -60,17 +62,17 @@ Keep these five questions on a sticky note next to your monitor for your first m
 
 Use this before any meeting where a dashboard number will drive a decision.
 
-- **Confirm the axis starts at zero**, or that any truncation is clearly labeled with a visible break mark.
+- **Read the baseline.** Bars should start at zero. Check the scale on a line chart before deciding how large a change is.
 - **Check for a "last updated" timestamp.** No timestamp means you cannot know if you are looking at live data or a stale snapshot from last week.
 - **Look for a comparison anchor**: previous period, target, or year-over-year, not a lone number floating in space.
 - **Ask "who defined this metric"** if two dashboards show different numbers for what sounds like the same thing.
 - **Separate correlation claims from tested claims.** If someone says a channel "drove" a result, ask whether that was measured with a holdout test or just observed alongside a trend.
-- **Distrust round, dramatic percentages** (like "conversions up 200%!") until you see the underlying volume. A jump from 2 to 6 conversions is technically 200% and statistically meaningless.
+- **Check the counts.** Going from two conversions to six is a 200% increase, but you need traffic volumes and uncertainty estimates to assess whether performance improved.
 
 Most dashboard mistakes are not fraud, they are a rushed builder and an unquestioning viewer. You only need to be the second person who stops rushing.
 
 <Callout type="example">
-A SaaS marketing team saw a dashboard tile showing website signups "up 45% week over week" and nearly reallocated budget toward the channel it credited. One team member asked for the raw counts: signups had gone from 11 to 16, during a week their competitor's site was down for maintenance. The percentage was accurate. The story it implied was not.
+Imagine a signup dashboard reports 45% growth in a week. If signups rose from 11 to 16, check visitor counts and the usual weekly variation before reallocating budget.
 </Callout>
 
 ## Key Takeaways

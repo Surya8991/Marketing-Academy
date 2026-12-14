@@ -1,20 +1,20 @@
 export const lessonMeta = {
   title: "Privacy Sandbox and Post-Cookie Web",
   level: "Advanced",
-  summary: "Topics API, FLEDGE, Attribution Reporting, Chrome's privacy-first replacement.",
+  summary: "Why Google retired several advertising APIs and how browser cookie controls affect measurement.",
 };
 
 # Privacy Sandbox and Post-Cookie Web
 
-For six years, every analytics, ad-ops, and growth team built contingency plans around Chrome killing third-party cookies and replacing them with the Privacy Sandbox APIs. In October 2025 that plan collapsed. If you own measurement, attribution, or audience strategy, you need to understand what Privacy Sandbox actually shipped, why it failed, and what survived the wind-down.
+Two different Google decisions often get confused. One concerned the controls people have over third-party cookies in Chrome. The other concerned the advertising interfaces that Google had developed as potential alternatives.
 
 ## What It Actually Is
 
 Privacy Sandbox was a Google-led set of browser APIs designed to replicate the jobs third-party cookies do (interest-based ads, remarketing, conversion measurement, anti-fraud) without exposing individual user identifiers across sites. The three headline APIs were:
 
-- **Topics API**, Chrome locally classifies your browsing into coarse interest topics (e.g. "Fitness", "Travel"). When an ad tech calls the API it gets three topics from the last three weeks, not a user ID.
-- **Protected Audience API (formerly FLEDGE)**, on-device remarketing auctions. The browser, not a server, decides which ad to show from interest groups it joined while you visited advertiser sites.
-- **Attribution Reporting API (ARA)**, measures conversions by joining ad clicks and conversions inside the browser, then sending noisy, aggregated reports on a delay so individual users can't be re-identified.
+- **Topics API** let a browser share broad interests inferred from browsing activity.
+- **Protected Audience API (formerly FLEDGE)** supported auctions on the device for ads aimed at previous visitors.
+- **Attribution Reporting API (ARA)** connected ad interactions to later actions and offered limited event-level and aggregate reports.
 
 ## Why It Matters (with data)
 
@@ -30,15 +30,15 @@ Privacy Sandbox was a Google-led set of browser APIs designed to replicate the j
   source="https://marketingplatform.google.com/about/resources/nemlig-gathers-new-insights-and-grows-conversions/"
 />
 
-Chrome holds roughly 65 percent of global browser share, so anything it does to identifiers reshapes the entire ad stack. After delaying cookie deprecation from 2022 to 2023 to 2024 to early 2025, Google reversed course in July 2024 and said cookies would stay. In April 2025 they dropped the planned user-choice prompt too, leaving cookies fully in place ([Usercentrics](https://usercentrics.com/knowledge-hub/what-is-google-privacy-sandbox/)).
+On April 22, 2025, [Google confirmed](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps) that Chrome would keep third-party cookie choices in Settings and skip a separate prompt. Incognito blocks third-party cookies by default.
 
-Then on October 17, 2025, VP Anthony Chavez announced the retirement of ten Privacy Sandbox technologies, including Topics, Protected Audience, and Attribution Reporting on both Chrome and Android ([Google Privacy Sandbox blog](https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies)). Industry coverage flagged low adoption, weak measurement performance versus cookies, and ongoing UK CMA competition concerns as the drivers ([Seresa](https://seresa.io/blog/data-loss/google-killed-privacy-sandbox-after-6-years-of-industry-preparation)).
+On October 17, 2025, [Google announced plans to retire several technologies](https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies), citing low adoption and feedback on their expected value. [Google's feature status page](https://privacysandbox.google.com/overview/status) now lists Topics, Protected Audience and Attribution Reporting as removed in Chrome.
 
-What survives matters too. CHIPS (partitioned cookies), FedCM (federated sign-in), Private State Tokens (anti-fraud), and a new interoperable attribution standard continue development.
+Google said it would continue supporting CHIPS for partitioned cookies, FedCM for federated sign-in and Private State Tokens for fraud prevention. Its proposed interoperable attribution standard is a separate project.
 
 ## How It Works / The Playbook
 
-Even though the APIs are being phased out, the underlying problems Privacy Sandbox tried to solve are still your job. Here is the post-October-2025 playbook:
+If your team reports campaign performance, start by finding out which identifiers your reports depend on.
 
 <InAction
   concept="Server-side tagging and first-party data"
@@ -52,30 +52,30 @@ Even though the APIs are being phased out, the underlying problems Privacy Sandb
   source="https://stape.io/blog/leads-increase-for-finobo-case-study"
 />
 
-1. **Stop budgeting for a cookie cliff.** Third-party cookies are not being removed in Chrome. Re-plan media and measurement on the assumption they persist, but treat them as fragile (Safari and Firefox blocked them years ago).
-2. **Invest in server-side tagging and first-party data.** Use Google Tag Manager server-side, a CDP, and consented first-party identifiers (hashed email, login ID) as the spine of measurement.
-3. **Adopt consent-mode and modeled conversions.** Google Ads and GA4 now lean on consent mode v2 plus modeling for unconsented traffic. The EU enforced this since March 2024.
-4. **Pilot the surviving APIs.** CHIPS lets you keep embed/iframe use cases working under partitioning. FedCM is becoming the path for "Sign in with Google" as third-party cookies get blocked by other browsers.
-5. **Watch the interoperable attribution standard.** Google, Apple, Meta, and the W3C PATCG are converging on a cross-browser measurement spec to replace ARA. Track the PATCG work if you own attribution.
-6. **Diversify by browser.** Safari (ITP) and Firefox (Total Cookie Protection) already block third-party cookies. Build measurement that works without them, not just for Chrome's hypothetical future.
+1. **Check browser coverage.** [Safari blocks third-party cookies by default](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). [Firefox normally partitions cookies by site](https://support.mozilla.org/en-US/kb/introducing-total-cookie-protection-standard-mode), so the same embedded service gets a separate cookie store on each site.
+2. **Check your own records.** Compare eligible orders with distinct transaction IDs recorded in analytics. Investigate missing and repeated IDs separately.
+3. **Respect consent choices.** [Google's requirements for EEA data](https://support.google.com/google-ads/answer/14009343) govern access to specific advertising features. Check applicable legal obligations separately.
+4. **Review embedded tools.** CHIPS lets a widget keep separate state on each site. FedCM helps people sign in through an identity provider.
+5. **Review vendor claims.** Ask which browser feature powers each report and how the vendor handles missing observations.
 
 <Callout type="example">
-The IAB Tech Lab's 2024 evaluation of Protected Audience found that on-device auctions added latency and reduced ad relevance versus cookie-based retargeting, and that Attribution Reporting delivered conversion counts with material noise and delay. Criteo publicly reported in 2024 that ARA-measured conversions came in roughly 40 percent lower than their cookie baseline in early tests, one of the data points cited by groas.ai and Seresa when explaining the wind-down ([groas.ai](https://groas.ai/post/privacy-sandbox-october-2025-what-advertisers-need-to-know-right-now)).
+A booking widget appears on two travel sites. With CHIPS, the widget can remember a visitor's selected dates on the first site without exposing that cookie to the widget on the second.
+
+If the visitor books on the second site, the reservation system can still record a sale. An analyst cannot use that partitioned cookie alone to credit a promotion seen on the first site.
 </Callout>
 
 ## Common Mistakes
 
-- Still telling leadership a "cookiepocalypse" is coming in 2025. It is not. Update the deck.
-- Treating server-side GTM as a privacy fix. It is plumbing, not consent. You still need consent mode and a lawful basis.
-- Ignoring Safari and Firefox because Chrome dominates. Roughly a third of your traffic already has no third-party cookies.
-- Building bespoke pipelines on Topics or Protected Audience after October 2025. They are scheduled to be removed; do not put production budget there.
-- Confusing CHIPS (partitioned third-party cookies, still alive) with the deprecated APIs. CHIPS is a real tool you can use today.
+- Assuming one browser's default applies to everyone. Test regular and private browsing separately.
+- Treating a server container as proof of consent. Check which events and fields each destination receives.
+- Applying a single assumed loss percentage to every campaign. Compare delivery against your own eligible records.
+- Treating a proposed measurement standard as a production dependency. Check implementation status before budgeting.
 
 ## Key Takeaways
 
-- Privacy Sandbox as a cookie replacement is over. Google retired Topics, Protected Audience, and Attribution Reporting on October 17, 2025.
-- Third-party cookies remain in Chrome, but Safari and Firefox still block them, so first-party data and consent-mode modeling are non-negotiable.
-- CHIPS, FedCM, Private State Tokens, and the W3C interoperable attribution work are the parts of the privacy-web roadmap that will actually ship.
+- Chrome retained user choice for third-party cookies and retired several advertising APIs.
+- Cookie partitioning can support embedded tools while limiting cross-site recognition.
+- Count purchases separately from claims about which ads deserve credit.
 
 <ResourceList resources={[
   { title: "Update on Plans for Privacy Sandbox Technologies (Google, Oct 17 2025)", url: "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies", type: "article", free: true },

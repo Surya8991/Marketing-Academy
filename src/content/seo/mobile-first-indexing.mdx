@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Mobile-First Indexing",
   level: "Beginner",
-  summary: "Google only sees your mobile site now, and content missing there is content that does not exist.",
+  summary: "Check what Google can read on a phone, find missing product details and links, and verify a mobile template fix.",
   category: "seo",
   slug: "mobile-first-indexing",
   relatedConcepts: ["technical-seo", "core-web-vitals", "on-page-seo"],
@@ -11,114 +11,93 @@ export const lessonMeta = {
 
 ## What It Actually Means
 
-Mobile-first indexing means Google uses the mobile version of your site, not the desktop version, as the primary source for crawling, indexing, and ranking. Google finished rolling this out globally in mid-2024, so it is no longer a "transition" happening in the background. It is simply the permanent default for every site on the web.
+A shopper searches for a washing machine that fits under an 85 cm counter. Your product page has the exact height on desktop, but the mobile page leaves out the dimensions.
 
-Here is the part that surprises people: this is not "mobile matters too." It is "mobile is now the only version Google actually looks at." If your mobile page is missing a section, a link, or a paragraph that exists on desktop, Google effectively cannot see it at all.
+That missing line matters even when the shopper searches from a laptop. **Mobile-first indexing** means Google uses the version its smartphone crawler can access to understand and rank your page for searches across devices.
+
+The crawler, called Googlebot Smartphone, visits pages automatically. Indexing is the next step, when Google processes what it found and decides what to store for search.
 
 ## Quick Summary
 
-- Google crawls and ranks based on your mobile page, desktop is now the secondary version
-- Content, links, and structured data must match between mobile and desktop, or the missing pieces are invisible to Google
-- Responsive design (one URL, one HTML file, CSS media queries) is the safest architecture, it makes mismatch impossible by design
-- Separate `m.` subdomains are the highest-risk setup, since two different HTML files can quietly drift apart
-- Mobile-only "read more" toggles are fine if the text is already in the HTML, hiding it visually is not the same as removing it from the page
-
----
+- Give phone users the same important facts, images and links as desktop users.
+- Rearrange the layout to suit the screen. A table can become a set of expandable sections.
+- Make sure essential information loads before anyone taps, swipes or types.
+- Check a real URL again after changing a template, even if the desktop preview looks perfect.
 
 ## Why This Happened
 
-For most of Google's history, a desktop crawler visited your site, and mobile was treated as a secondary concern. That made sense when most searches happened on a desktop computer. That has not been true for a long time. Mobile devices now account for well over half of most sites' traffic, and Google's own crawling infrastructure switched to match that reality.
+Google introduced the change gradually. In March 2020, [Google reported that 70% of sites appearing in its results](https://developers.google.com/search/blog/2020/03/announcing-mobile-first-indexing-for) had already switched.
 
-<Callout type="info">
-**The rollout is finished, this is not still "coming."** Google completed the global mobile-first indexing migration in mid-2024. Any content strategy built around "desktop is still what Google reads" is working from outdated information. Test your own site today, not from memory of how it worked a few years ago.
-</Callout>
+[Google’s June 2024 announcement](https://developers.google.com/search/blog/2024/06/mobile-indexing-vlast-final-final.doc) set July 5, 2024 as the cutoff for moving the remaining sites to smartphone crawling for Search. You may still see a desktop crawler in server logs for specific features such as product listings.
+
+A separate mobile website is optional. A single page that works on both screens can give Google and your customers everything they need.
 
 ## The Content Parity Problem
 
-The single biggest risk with mobile-first indexing is content parity, meaning your mobile page must contain everything your desktop page contains. Not a summary. Not a "see full details on desktop" link. The same text, the same images, the same internal links, the same structured data.
+**Content parity** means both versions answer the same important questions. On a product page, start with what buyers need to decide whether the product fits, works and ships to them.
 
-**Where parity breaks in practice:**
+| Desktop feature | Mobile version | What to check |
+| --- | --- | --- |
+| Specifications table | Collapsed specifications | Are the values already in the rendered page? |
+| Category links | Menu behind an icon | Are there real links with destinations before you tap? |
+| Price and availability | Short product card | Do the visible details agree with the page’s structured data? |
+| Installation guide | Missing entirely | Can phone users still find the guide? |
 
-1. **Simplified mobile navigation** that drops links to important pages to save space
-2. **Truncated product descriptions** that show a shortened version on mobile "for readability"
-3. **Structured data added only to desktop templates**, because the dev team built mobile and desktop as separate components
-4. **Hidden FAQ or comparison tables** that only render after a user taps, and the underlying text is not in the page's HTML at all
-5. **Legacy `m.example.com` subdomains** running an older, thinner template that never got the content updates the main site received
+**Structured data** is a machine-readable description of the page. For example, a product can identify its price and currency in code alongside the price a shopper sees.
 
 <Callout type="warning">
-**Hiding content visually is fine. Removing it from the HTML is not.** A collapsed accordion or a "read more" toggle is not a parity problem as long as the full text is already present in the page's HTML, just styled with `display: none` or similar, and expands on click. Google can still read DOM content that is visually hidden. The real danger is content that only loads after a click, fetched from an API the crawler never triggers.
+Two identical-looking accordions can behave differently. One reveals text already on the page, while the other downloads it only after a tap.
+
+[Google’s mobile indexing guidance](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) explains why the second design can hide important details from the crawler. Test the page before interacting with it.
 </Callout>
 
 ## How to Check Your Own Site
 
+You’ll need access to your site in Google Search Console for this exercise. Google [retired the Mobile Usability report in December 2023](https://developers.google.com/search/blog/2023/04/page-experience-in-search), so start with [URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en).
+
+1. **Choose a page and a phrase.** Copy the full product URL and a distinctive detail from desktop, such as the exact dimensions.
+2. **Inspect the saved result.** Paste the URL into Search Console’s inspection bar. Record the last crawl date and indexing status, then open **View crawled page** if available.
+3. **Check the current version.** Select **Test live URL**, then **View tested page**. Search the HTML for the detail, check the screenshot and review failed resources under **More info**.
+4. **Check access and markup.** If a page is excluded, look for a crawl block or a `noindex` instruction that asks search engines to leave it out. Use the [Rich Results Test](https://search.google.com/test/rich-results) to check supported product markup with the smartphone crawler.
+5. **Repeat on a phone.** Try to reach the same detail and follow its links. A crawler can read a link that a customer struggles to tap.
+
 <Mermaid chart={`
 flowchart TD
-  A[Open Search Console] --> B[Check Mobile Usability report]
-  B --> C{Any errors flagged?}
-  C -- Yes --> D[Fix tap targets, viewport, text size]
-  C -- No --> E[Compare mobile vs desktop HTML manually]
-  E --> F{Content, links, schema all match?}
-  F -- No --> G[Add missing content to mobile template]
-  F -- Yes --> H[Re-check quarterly after redesigns]
+  A[Inspect the product URL] --> B{Can the live test load the page?}
+  B -- No --> C[Check access and failed resources]
+  B -- Yes --> D{Is the key detail present before a tap?}
+  D -- No --> E[Load the detail with the page]
+  C --> A
+  E --> A
+  D -- Yes --> F[Compare with the last crawl and test on a phone]
 `} />
 
-1. Open **Search Console's Mobile Usability report** first, it flags tap targets that are too small, text that is too tiny to read without zooming, and viewport configuration errors.
-2. Use the **URL Inspection tool** and view the rendered HTML Google actually crawled. Compare it line by line against what a desktop browser shows.
-3. Check that **meta robots tags match** between versions, a `noindex` tag that only exists on one version is a common, easy-to-miss bug after a redesign.
-4. Confirm **structured data renders on mobile**, not just desktop. Run the mobile-rendered URL through the Rich Results Test specifically, do not assume the desktop schema audit covers both.
-5. Test your **primary navigation and internal links** on an actual phone, not just a resized browser window, some mobile menus hide links entirely rather than collapsing them into a hamburger menu.
-
 <Callout type="example">
-**Worked example: a hidden ranking regression**
+**Practice with a sample product page**
 
-A B2B software company rebuilt their site with a leaner mobile template to improve load speed. The redesign dropped the footer's category links from mobile (to save vertical space) and shortened product page descriptions from 400 words to 120 words "for mobile readability."
+Suppose the desktop specifications say the washer is 84 cm tall. The phone shows a “Dimensions” button, but the live test contains no height and your browser fetches it only when you tap.
 
-Three months later, organic traffic to those product pages had fallen 22%, despite desktop looking identical to before. The cause: Google's mobile-first index was now working from the shorter description and the missing footer links, effectively serving a thinner version of the page than what ranked well previously. Restoring full content parity recovered most of the lost traffic within six weeks.
+Write a request your developer can test. “Include the 84 cm height in the initial product content and keep the section collapsible. Verify that the live test contains the height before any interaction.”
+
+After the change, the live test shows 84 cm, but the saved crawl still predates the release. Check again after Google recrawls before drawing conclusions about search performance.
 </Callout>
 
 ## Why Marketers Should Care, Not Just Developers
 
-Responsive design (one URL, one set of HTML, adjusted only by CSS media queries) is the safest architecture precisely because it makes a parity mismatch structurally difficult. There is only one HTML file to keep updated, so a content or SEO team adding a new FAQ section or updating copy cannot accidentally update only one version.
+Responsive design uses the same URL and HTML across devices, with styling that adapts to screen size. It reduces the work of maintaining two templates, though scripts can still remove content on smaller screens.
 
-Separate mobile subdomains and app-shell architectures that fetch content differently on mobile carry real, ongoing risk. Every future content update becomes a two-place job, and it is exactly the kind of thing that quietly drifts out of sync after a redesign, a rushed launch, or a new hire who does not know both templates exist.
+When you publish a new feature or price, add one mobile acceptance check to the brief. Pick a detail that could change a purchase decision and verify it on a representative page from each affected template.
 
-<Callout type="success">
-**The good news: fixing this is usually cheap.** Unlike a Core Web Vitals overhaul or a full technical SEO audit, content parity fixes are often just "add the missing text back" or "unhide the footer links on mobile." Low-effort, high-leverage, and a genuinely common finding in site audits.
-</Callout>
+If traffic drops, compare affected pages with similar pages that kept their original layout. A missing specification gives you a concrete issue to fix, but the timing alone cannot tell you how much traffic it cost.
 
 ## The One-Line Takeaway
 
-**Google only reads your mobile page now, so anything missing there is not "less prominent," it is invisible, audit for content, link, and schema parity every time your site gets redesigned.**
+Choose a fact your customer needs and verify that both a phone user and Google’s smartphone crawler can find it.
 
 <ResourceList resources={[
-  {
-    title: "Mobile-First Indexing Best Practices, Google Search Central",
-    url: "https://developers.google.com/search/mobile-sites/mobile-first-indexing",
-    type: "docs",
-    note: "Google's own official guidance on what mobile-first indexing means and how to audit for parity issues.",
-    free: true,
-  },
-  {
-    title: "Mobile Usability Report, Search Console Help",
-    url: "https://support.google.com/webmasters/answer/6155909",
-    type: "docs",
-    note: "How to read and act on the Mobile Usability report inside Search Console.",
-    free: true,
-  },
-  {
-    title: "Mobile-First Indexing: What SEOs Need to Know in 2025, Search Engine Journal",
-    url: "https://www.searchenginejournal.com/mobile-first-indexing/",
-    type: "article",
-    note: "Practical audit checklist for content parity, structured data, and navigation issues.",
-    free: true,
-  },
-  {
-    title: "Rich Results Test",
-    url: "https://search.google.com/test/rich-results",
-    type: "tool",
-    note: "Test structured data specifically on the mobile-rendered version of a URL, not just desktop.",
-    free: true,
-  },
+  { title: "Mobile-first indexing best practices", url: "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing", type: "docs", free: true },
+  { title: "URL Inspection in Search Console", url: "https://support.google.com/webmasters/answer/9012289?hl=en", type: "docs", free: true },
+  { title: "Rich Results Test", url: "https://search.google.com/test/rich-results", type: "tool", free: true },
   {
     title: "WsCube Tech, Mobile-First Indexing (Hindi)",
     url: "https://www.youtube.com/@WsCubeTech/search?query=Mobile-First+Indexing",
@@ -147,6 +126,6 @@ Separate mobile subdomains and app-shell architectures that fetch content differ
 
 ## Related Concepts
 
-- [Technical SEO](/learn/seo/technical-seo), mobile-first indexing is the crawling foundation that the rest of technical SEO builds on, a page that renders incompletely on mobile has the same problem as one blocked from crawling.
-- [Core Web Vitals](/learn/seo/core-web-vitals), Google's page-experience metrics are measured primarily from mobile traffic, since that is where most real users are.
-- [On-Page SEO](/learn/seo/on-page-seo), titles, headings, and content depth only count if they are present in the version Google actually indexes, the mobile one.
+- [Technical SEO](/learn/seo/technical-seo) helps you separate crawl access problems from missing content.
+- [Core Web Vitals](/learn/seo/core-web-vitals) explains how to measure loading speed, responsiveness and visual stability.
+- [On-Page SEO](/learn/seo/on-page-seo) helps you choose which headings and details deserve attention on both screens.

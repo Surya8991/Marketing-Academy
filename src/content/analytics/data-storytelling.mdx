@@ -13,10 +13,9 @@ This lesson teaches you how to do that, for client reports, exec presentations, 
 ## Quick Summary
 
 - Data storytelling combines three things: accurate data, clear visuals, and a narrative that drives action.
-- People remember facts from a story 22 times better than facts presented as a list or table.
-- 92% of business leaders say data storytelling is the most effective way to communicate analytics results (Gartner, 2024).
+- Put the most important comparison in the chart title so the reader knows what to look for.
 - Every data story needs a clear "so what", the one decision the audience should make after seeing it.
-- Spotify Wrapped is the most-studied example: in 2024 it generated 2.1 million social media mentions in 48 hours by turning personal listening data into shareable stories.
+- Spotify Wrapped turns personal listening data into stories listeners can share.
 
 ## What Data Storytelling Actually Is
 
@@ -29,22 +28,18 @@ Data storytelling is not the same as data visualization (making pretty charts). 
 Remove any one layer and the story breaks. Data without narrative is a spreadsheet nobody reads. Narrative without data is an opinion. Visuals without context are decoration.
 
 <Callout type="info">
-Gartner projected that by 2025, 75% of all data stories would be generated automatically by augmented analytics tools (tools that use AI to surface insights). That timeline has already passed, and AI-drafted story structures are now standard in most BI tools. Even so, a human still has to decide which story matters and what action it calls for. Automation handles the "what", you handle the "so what."
+An automated summary can spot a change in the data. Ask who needs to act on that change and what evidence they need before they decide.
 </Callout>
 
 ## Why This Skill Is Worth Your Time
 
-The business case for data storytelling is not subtle.
+Imagine a sales team deciding whether to renew a campaign. A chart showing 120 leads this month and 100 last month gives them only part of the story.
 
-- **92%** of business leaders and data professionals agree that data storytelling is an effective way to communicate analytics results (Gartner, 2024).
-- **93%** of business executives agree that strong data storytelling directly increases company revenue.
-- **87%** of leadership teams say they would make better data-informed decisions if insights were presented more clearly and compellingly.
-- People remember story-based facts **22 times better** than facts presented in a plain list or table (Stanford research, referenced in multiple 2024 analytics industry reports).
-- Data-driven stories can boost audience **engagement by up to 300%** compared to plain data presentations.
-- Storytelling-enhanced content raises conversion rates by **30%** on average.
-- Despite all of this, only **49%** of organizations have enough data storytelling skill to use their data well (Passivesecrets, 2024).
+- **Volume grew 20%.** The campaign brought in 20 more leads.
+- **Quality fell.** Only 18 leads met the sales criteria this month, down from 25 last month.
+- **The decision depends on cost.** At the same spend, each qualified lead now costs more.
 
-That gap between "data we have" and "stories we can tell" is your competitive advantage.
+Before renewing, check whether sales had enough time to qualify both groups. A change in review time could explain the apparent drop.
 
 ## The Three-Layer Framework
 
@@ -70,7 +65,7 @@ A great story built on bad data destroys trust the moment someone checks the sou
 - How fresh is it? (Is this last week or last year?)
 - Is it consistent with related numbers? (If revenue went up 20% but transactions only went up 2%, something is off.)
 
-Data scientists spend roughly 45% of their time cleaning data before they can use it (IBM, 2024). As a marketer, you will not go that deep, but you need to at least run a basic sanity check before you present any number.
+Check the reporting dates, currency and definition of each metric before you present a comparison.
 
 ### Layer 2, Pick the Right Visual
 
@@ -92,20 +87,20 @@ This is where most marketers stop short. They share a chart and say "here is the
 
 Storytelling means answering:
 - **What happened?** (The fact: "CAC rose from $42 to $67 in Q3.")
-- **Why did it happen?** (The cause: "Meta CPMs increased 38% industry-wide as Q4 competition started early.")
+- **What might explain it?** (A hypothesis to check against campaign data might be that the cost per thousand impressions rose.)
 - **What should we do?** (The action: "We recommend shifting 20% of Meta budget to email retargeting for the next 6 weeks.")
 
 <Callout type="example">
-Creative Click Media, a digital agency, was spending 280 billable hours every month generating manual client reports. They rebuilt their reporting process around data storytelling principles: clean automated data, pre-built visualizations, and a fixed narrative template that answered "what happened, why, and next steps" for every metric. The result was recovering 245 of those 280 hours per month while client satisfaction improved because reports were clearer and more actionable (AgencyAnalytics case study, 2024).
+Suppose a monthly report shows acquisition cost rising while the number of sales holds steady. Show spend alongside sales, mark any changes in campaign targeting and ask the team to test the most plausible explanation.
 </Callout>
 
 ## Real-World Examples That Work
 
 ### Spotify Wrapped (2024)
 
-Spotify Wrapped is the gold standard of data storytelling at scale. Every December, Spotify takes each user's 12 months of listening data (plays, artists, minutes, genres) and turns it into a personalized visual story the user shares on social media.
+In its [December 2024 Wrapped announcement](https://newsroom.spotify.com/2024-12-04/wrapped-user-experience-2024/), Spotify described personalized highlights including listeners’ top artists. A ranking gives each listener a way to tell a story about their year.
 
-The 2024 campaign result: **2.1 million social media mentions in 48 hours**, with approximately **10.5 million users actively sharing their results**. Spotify's app saw a **40% spike in engagement** during launch week.
+Notice how the comparison changes the meaning of a number. A hundred plays becomes more memorable when you learn that the artist was your favorite of the year.
 
 What makes it work as a story:
 - **Personal data**: The numbers are yours, not an average.
@@ -113,9 +108,9 @@ What makes it work as a story:
 - **Narrative hook**: "You were in the top 1% of Billie Eilish listeners" is a story, not a stat.
 - **Emotional angle**: Pride, nostalgia, and identity all activate sharing behavior.
 
-### ASUS Global Marketing Reporting
+### Worked Example for a Regional Marketing Report
 
-ASUS unified marketing data from all global regions into a centralized dashboard system built on data storytelling principles. Before the change, regional teams produced disconnected reports with no shared narrative. After the change, the company saved **90 hours per week** on manual reporting. Work that took days now takes minutes, and global marketing leadership can read one consistent story instead of 12 regional data dumps.
+As a reporting exercise, imagine you are comparing regional campaigns for ASUS. Before combining their reports, check whether all regions count purchases at checkout or after the return window closes.
 
 ## The Five Building Blocks of a Great Data Story
 
@@ -157,7 +152,7 @@ The same underlying data needs a different story for different people in your or
 - Use plain language. No acronyms without definitions.
 - End with a clear recommendation, not a list of options.
 
-Example structure: "Revenue from paid search dropped 18% this quarter. The cause is a 31% rise in CPCs (cost per click, what we pay Google every time someone clicks our ad) driven by increased competition. We recommend reallocating $40,000 from branded search to non-branded, which our A/B test data shows delivers 2.3x more new customer acquisition."
+Example for a budget review — “Paid search revenue dropped 18% this quarter, while cost per click rose 31%. Before changing spend, compare conversion rate and order value for brand and non-brand searches.”
 
 ### For Campaign Managers
 
@@ -188,7 +183,7 @@ You do not need expensive software to tell data stories. Here is the practical t
 | Google Slides | Simple, shareable presentations with basic chart support | Free |
 | Datawrapper | Create clean, publication-quality charts with no code | Free |
 
-For most marketers, **Looker Studio** for live reports and **Canva or Google Slides** for one-off presentations covers 90% of use cases.
+Choose a live dashboard for recurring reviews and a short presentation when you need a decision on a specific campaign.
 
 ## Common Mistakes to Avoid
 
@@ -200,7 +195,7 @@ For most marketers, **Looker Studio** for live reports and **Canva or Google Sli
 
 ## Building the Habit
 
-73.67% of marketers already use storytelling to convey sales-related information. But only 21.33% prioritize data visualization as part of that storytelling (Passivesecrets, 2024). That means most marketers are telling data stories without the visual layer, and losing impact.
+Try reading just the chart titles aloud. If a colleague can identify the problem and the proposed action from those titles, the presentation has a clear narrative.
 
 Start small: take the next report you have to write and run it through this checklist before you send it.
 

@@ -9,8 +9,8 @@ export const lessonMeta = {
 - Identity resolution is the process of matching the same person across devices, cookies, emails, and offline touchpoints into one profile.
 - **Deterministic matching** uses exact identifiers (email, login, phone). High confidence, limited coverage.
 - **Probabilistic matching** uses statistical signals (IP, device fingerprint, behavior). Wide coverage, lower confidence.
-- Most mature stacks run a hybrid: deterministic first, probabilistic to fill gaps.
-- Aggressive probabilistic matching is drawing real regulatory attention in 2026, including a record $2.75M CCPA settlement over cross-device recognition.
+- A hybrid design can use verified identifiers first and leave uncertain links unresolved.
+- Test whether opt-outs reach the accounts, devices and services they cover.
 
 ## Why a Single Customer View Even Matters
 
@@ -19,7 +19,7 @@ A customer opens your email on their phone, clicks through on their laptop three
 A single customer view (SCV) merges those fragments into one profile. That profile is what lets you suppress an unsubscribed user across every channel, cap ad frequency per person instead of per device, and measure true customer lifetime value instead of session-level noise.
 
 <Callout type="info">
-A composable CDP gives you the warehouse to store a unified profile. Identity resolution is the matching logic that decides what actually gets merged into it.
+A composable CDP can use an existing warehouse to store profiles. Identity resolution determines which records belong together.
 </Callout>
 
 Get this wrong and two failure modes follow. Merge too loosely and you conflate two different people, sending one person's abandoned-cart email to their roommate. Merge too strictly and you miss obvious matches, treating a returning customer as brand new every visit.
@@ -28,13 +28,13 @@ Get this wrong and two failure modes follow. Merge too loosely and you conflate 
 
 Deterministic matching links records only when an exact, verifiable identifier appears in both. Think logged-in email address, a loyalty card number, a phone number entered at checkout.
 
-The logic is simple: if identifier A in record 1 equals identifier A in record 2, they're the same person. No inference, no probability score.
+When two records share a verified account ID, you can apply a consistent rule to link them. A shared phone or recycled email address can still connect different people.
 
-- **Strength**: near-zero false positives. You're matching on something the customer explicitly provided.
-- **Weakness**: coverage gaps. Anonymous browsing, guest checkout, and logged-out sessions produce no deterministic key at all.
+- **Strength**: you can explain which identifier triggered the link.
+- **Weakness**: some visits lack a reliable shared key.
 - **Where it wins**: post-login personalization, loyalty programs, transactional email, anywhere accuracy matters more than volume.
 
-Retailers commonly report deterministic match rates in the 20 to 40% range across all traffic, because most visitors never log in or leave an email on a given session.
+[Hightouch’s identity resolution guide](https://hightouch.com/blog/what-is-identity-resolution) distinguishes exact identifiers from statistical signals. To estimate coverage, divide the number of eligible records linked to a profile by all eligible records in the same period.
 
 ## Probabilistic Matching: Broad but Inferred
 
@@ -46,30 +46,30 @@ Device fingerprinting is the workhorse technique here: combining dozens of low-e
 Probabilistic matching answers "how likely," not "is it." Every vendor sets a confidence threshold, match above it, discard below it, and that threshold is a business decision with real tradeoffs.
 </Callout>
 
-The upside is coverage: probabilistic models can link 3 to 5x more sessions to a known profile than deterministic matching alone. The cost is precision, a false match sends the wrong content to the wrong person, and at scale that erodes trust quietly.
+Probabilistic matching may increase coverage while introducing false links. Check precision by reviewing how many accepted matches are correct in a labeled test sample.
 
 ## The Hybrid Approach Marketers Actually Use
 
-Neither method alone is sufficient for a real single customer view. The practical pattern is layered.
+A team with reliable logins may choose exact matching alone. If you have a valid purpose and permission to use additional signals, consider this sequence.
 
-1. Run deterministic matching first on every available exact identifier, this becomes your high-confidence backbone.
-2. Apply probabilistic matching only to unresolved records, using it to extend, not override, deterministic links.
-3. Set a conservative confidence threshold (commonly 90%+) before a probabilistic match writes to the profile.
-4. Re-run resolution regularly, matches strengthen as more deterministic signals accumulate over time.
+1. Start with verified identifiers and flag conflicts.
+2. Consider statistical signals only for unresolved records.
+3. Choose a threshold using labeled examples and the cost of a false merge.
+4. Recheck matches as data changes, and keep a way to undo mistakes.
 
-This is exactly how vendors like Amperity, BlueConic, and Redpoint Global structure their identity graphs: deterministic edges as ground truth, probabilistic edges as a lower-confidence supplement that never overwrites a verified match.
+Suppose 80 of 100 eligible records receive a match, and 76 of those links are correct. Coverage is 80%, while precision is 76 divided by 80, or 95%.
 
 ## The Privacy Tension, and Why It's Getting Sharper in 2026
 
-Deterministic matching is relatively low-risk from a privacy standpoint, the customer gave you the identifier directly, usually with some form of consent already attached. Probabilistic matching is where regulators are focusing.
+An identifier provided for one purpose does not automatically authorize a different use. Check the purpose, permissions and applicable rules before linking records.
 
-Under GDPR, data used to build a device fingerprint counts as personal data because it can identify an individual, meaning explicit, informed consent is required before collecting it for advertising purposes. In the US, 20 states now have comprehensive privacy laws, with Indiana, Kentucky, and Rhode Island's taking effect January 1, 2026, and enforcement is catching up to the technology.
+The [UK Information Commissioner’s guidance on device fingerprinting](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/) explains that combining device characteristics can identify a device. Regulation 6 of the UK’s Privacy and Electronic Communications Regulations applies when a technique stores information on or accesses information from the user’s device.
 
 <Callout type="warning">
-The California Attorney General secured a $2.75 million settlement with Disney in 2026, the largest CCPA enforcement action to date. The core finding: Disney could recognize consumers across devices for advertising, but opt-outs only worked on a single device. The regulator's principle was blunt, recognition architecture and rights architecture must align. If you can probabilistically match someone across devices, you must let them opt out across those same devices.
+In 2026, the [California Attorney General announced a $2.75 million settlement with Disney](https://oag.ca.gov/news/press-releases/california-wont-let-it-go-attorney-general-bonta-announces-275-million) over allegations that some opt-outs applied only to an individual device or service even when Disney could associate activity across them.
 </Callout>
 
-That single case reframes identity resolution as a compliance surface, not just a data engineering problem. Every probabilistic link you create is a link a consumer must also be able to sever.
+Use a test account to opt out on one device. Check every covered destination, including what happens when the person signs in again.
 
 ## How It Fits Together
 
@@ -82,15 +82,15 @@ That single case reframes identity resolution as a compliance surface, not just 
     F -->|Yes| E
     F -->|No| G[Discard, Keep Separate]
     E --> H[Single Customer View]
-    H --> I[Opt-Out Must Cover\nSame Scope as Recognition]
+    H --> I[Verify Opt-Outs Across\nCovered Devices and Services]
 `} />
 
 ## Key Takeaways
 
-- Deterministic matching is exact and low-risk but leaves coverage gaps from anonymous traffic.
-- Probabilistic matching closes those gaps using statistical signals like device fingerprints, at the cost of precision.
-- A hybrid approach, deterministic backbone plus thresholded probabilistic supplementation, is the current industry standard.
-- Regulators now treat cross-device recognition and cross-device opt-out as one obligation, not two separate features.
+- Exact identifiers can still be shared or reassigned.
+- Measure precision and coverage separately.
+- Keep uncertain records separate when the cost of a false merge is high.
+- Check the scope of each preference before using a linked profile.
 - Before deploying probabilistic matching, confirm your opt-out mechanism reaches every device your matching logic can link.
 
 <ResourceList resources={[

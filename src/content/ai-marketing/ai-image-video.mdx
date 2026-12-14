@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "AI Image and Video Creation",
   level: "Intermediate",
-  summary: "How to use Midjourney, DALL-E, Runway, and Kling to produce studio-quality visuals in minutes, with real brand examples and 2025 data.",
+  summary: "Plan a product visual, test an image prompt and turn an approved still into a short video with tools such as GPT Image and Runway.",
 };
 
 # AI Image and Video Creation
@@ -10,8 +10,8 @@ In 2025, the average time to produce a 60-second marketing video dropped from 13
 
 ## Quick Summary
 
-- AI image generators (Midjourney, DALL-E 3, Adobe Firefly) turn a text description into a still image in seconds.
-- AI video generators (Runway, Kling, Sora, Pika) produce short clips from a text prompt, a still image, or a reference video.
+- AI image generators such as Midjourney, GPT Image and Adobe Firefly can produce a still image from a description.
+- Video generators such as Runway and Kling can use a still image as the starting point for motion.
 - Traditional video production costs roughly $4,500 per minute. AI production costs around $400 per minute, a 91% reduction ([Zebracat, 2025](https://www.zebracat.ai/post/ai-video-creation-statistics)).
 - 78% of marketing teams now use AI-generated video in at least one campaign per quarter.
 - The hard skill is prompt writing and brand review, not clicking "generate."
@@ -24,8 +24,10 @@ Think of it like a vending machine for visuals: you put in a description, pull a
 
 Two categories exist and they complement each other:
 
-- **Image generators:** Midjourney, DALL-E 3, Adobe Firefly, Stable Diffusion. Input: text prompt. Output: still image. Best for product visuals, ad creatives, social thumbnails, and concept mockups.
-- **Video generators:** Runway Gen-3, Kling, Sora, Pika, Luma Dream Machine. Input: text prompt or still image. Output: 5 to 60-second video clip. Best for short-form ads, product demos, and social content.
+- **Image generators** such as Midjourney and GPT Image can help you test a composition, a product backdrop or a social thumbnail.
+- **Video generators** such as Runway and Kling can animate an approved still for a short product demo. Check each tool’s input and duration limits before planning a sequence.
+
+If an older tutorial calls for DALL-E 3, [OpenAI has removed it from the API](https://developers.openai.com/api/docs/models/dall-e-3). Use the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) to choose a supported model and check its input format.
 
 The two workflows connect naturally: generate a still image first, then animate it using an image-to-video tool. This two-step approach gives you far more control than going straight to text-to-video.
 
@@ -141,7 +143,9 @@ Text-to-video is powerful but unpredictable. The safer workflow for brand-contro
 4. Keep clips under 10 seconds for social use. Longer clips compound any errors.
 
 <Callout type="tip">
-**The two-step method for controllable video:** Generate your hero image in Midjourney or DALL-E first. Then import it into Runway Gen-3 or Kling and use the image-to-video feature to add subtle motion. You keep full control of the composition, background, and color palette from the still image phase, and you only add motion in the video phase. This dramatically reduces the chance of AI hallucinations, distorted objects, morphing faces, or logic-breaking movement, that plague pure text-to-video generation.
+**Try a two-step workflow.** First generate a still with the composition you want and check it against an approved product reference. Then use an image-to-video tool to add one motion, such as a slow camera move.
+
+Compare the first, middle and last frames. If a logo changes shape or a label becomes unreadable, revise the shot before publishing.
 </Callout>
 
 ## Real Company Examples
@@ -196,7 +200,7 @@ Most teams regenerate good prompts from scratch every time because no one saved 
   { title: "Midjourney Documentation - Prompt Guide", url: "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics", type: "docs", free: true, note: "Official guide to writing effective Midjourney prompts with syntax examples" },
   { title: "Runway Gen-3 Alpha - Capabilities Overview", url: "https://runwayml.com/research/introducing-gen-3-alpha", type: "article", free: true, note: "Overview of Runway text-to-video and image-to-video capabilities" },
   { title: "Adobe Firefly for Enterprise", url: "https://www.adobe.com/products/firefly.html", type: "tool", free: false, note: "Brand-safe AI image generation with integrated brand kit support" },
-  { title: "OpenAI DALL-E 3 Image Generation Documentation", url: "https://platform.openai.com/docs/guides/images", type: "docs", free: true, note: "API reference and prompt guide for DALL-E 3" },
+  { title: "OpenAI image generation guide", url: "https://developers.openai.com/api/docs/guides/image-generation", type: "docs", free: true, note: "Supported models, image inputs and editing examples" },
   { title: "9 AI Marketing Campaigns Pushing Creative Boundaries - Superside", url: "https://www.superside.com/blog/ai-marketing-campaigns", type: "article", free: true, note: "In-depth case studies on how leading brands structure AI visual campaigns" },
   { title: "State of Generative Media Survey 2025 - Artificial Analysis", url: "https://artificialanalysis.ai/media/survey-2025", type: "article", free: true, note: "Independent survey of AI media tool quality and marketer adoption patterns" },
   { title: "WsCube Tech, AI Image & Video Creation (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AI+Image+%26+Video+Creation", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

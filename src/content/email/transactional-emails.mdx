@@ -1,18 +1,16 @@
 export const lessonMeta = {
   title: "Transactional Emails",
-  level: "Beginner",
-  summary: "Learn how transactional emails work, why they outperform marketing emails, and how to turn every order confirmation and password reset into a revenue opportunity.",
+  level: "Intermediate",
+  summary: "Distinguish service messages from promotions and design confirmations that help customers complete the next step.",
 };
 
-Transactional emails are the automatic messages your business sends after a customer does something specific. Think order confirmations, password resets, shipping updates, and welcome messages. They are not promotional blasts. They respond to an action the customer already took.
+Transactional emails help someone complete a request or follow an existing transaction. A password reset or receipt fits this purpose. A marketing sequence can also be automated, so check what the message actually says.
 
 ## Quick Summary
 
-- Transactional emails average 40-70% open rates, roughly 2-3x higher than marketing emails.
-- They account for only 2% of all emails sent, but drive 30% of total email revenue.
-- Each triggered email generates an average of $2.87 in revenue, vs. $0.18 for a standard campaign email.
-- Order and shipping confirmation emails convert 22x better than regular campaign emails (Omnisend, 2025).
-- You can send transactional emails without an unsubscribe link under CAN-SPAM and CASL, because they serve the customer directly.
+- Put the requested information first.
+- Review the subject and content before adding offers.
+- Track whether the customer completes the task after delivery.
 
 ---
 
@@ -23,10 +21,10 @@ People open transactional emails because they need something. They just bought a
 Compare that to a promotional email, which interrupts the reader. The reader had no reason to open it today. That is the core difference.
 
 <Callout type="info">
-Transactional emails achieve 40-70% open rates depending on type. Order confirmations hit 60-70%. Shipping notifications hit 50-65%. Password resets hit 40-55%. Standard marketing email open rates sit at 30-43%. The gap is massive, and it is structural, not luck. (Source: MailerToGo Benchmarks, 2025)
+Open tracking has limits. [Mailchimp explains](https://mailchimp.com/help/apple-privacy-faq/) that Apple Mail Privacy Protection can preload tracking pixels before a person reads a message.
 </Callout>
 
-Here is another way to think about it: 6x higher click rates, 19x higher conversion rates than marketing emails. That is not a small improvement. That is a completely different category of performance.
+For a password reset, compare completed resets with valid requests. Someone who needs a second request may have received the first link too late.
 
 ---
 
@@ -67,11 +65,11 @@ Every transactional email fits into one of four groups:
     C --> C1[Order confirmation]
     C --> C2[Shipping notification]
     C --> C3[Delivery confirmation]
-    D --> D1[Welcome email]
+    D --> D1[Account confirmation]
     D --> D2[Email verification]
     E --> E1[Password reset]
     F --> F1[Ticket confirmation]
-    F --> F2[Feedback request]`} />
+    F --> F2[Resolution update]`} />
 
 ---
 
@@ -79,11 +77,11 @@ Every transactional email fits into one of four groups:
 
 ### Airbnb, Post-Booking Confirmation
 
-Airbnb sends a multi-part transactional sequence after every booking. The booking confirmation includes the property details, check-in instructions, host contact, and a link to message the host. In 2023, Airbnb reported that guests who engaged with at least one transactional email before their stay had a 15% lower cancellation rate. The emails reduce buyer anxiety by giving the guest everything they need before they even ask.
+Imagine reviewing a booking confirmation for an Airbnb stay. Can the guest find the dates, the location and a way to contact the host without searching through promotional material?
 
 ### Dropbox, Welcome + Onboarding Sequence
 
-Dropbox uses a triggered onboarding sequence that begins with a standard welcome email and follows up based on whether the user has installed the desktop app. If the user has not installed it within 48 hours, they get a second email with a single CTA (call to action, a button or link asking you to do one thing). This behavior-based approach helped Dropbox increase free-to-paid conversion rates by roughly 10% in their 2024 product-led growth tests. One email, one ask, based on what the user actually did.
+For a Dropbox-style signup, separate account verification from an optional invitation to try a paid plan. A reminder can be triggered automatically and still have a promotional purpose.
 
 ---
 
@@ -117,71 +115,54 @@ Transactional emails are often the most-opened emails your business sends. That 
 
 ### 5. Include One Optional CTA
 
-You can add a secondary CTA to transactional emails, as long as it does not distract from the primary purpose. An order confirmation can include "You might also like..." below the order details. A welcome email can include a link to your getting-started guide. But keep it below the fold (at the bottom, visible only if the user scrolls) and keep it one item.
+Keep a secondary action tied to the task. For an order receipt, “Track my package” is easier to justify than “Shop our new collection.”
 
 <Callout type="warning">
-Do not put a promo code or product recommendation above your transactional information. ISPs (internet service providers) and spam filters classify emails based on intent. If your order confirmation looks more like a marketing email than a receipt, it goes to spam. Then your customer never sees their order number. Always lead with the transaction, end with the optional marketing.
+A discount at the bottom of a receipt can still change the assessment of a message. Review the full email, including the subject.
 </Callout>
 
 ### 6. Optimize for Mobile
 
-Over 50% of users delete emails that are not mobile-friendly (Mailgun, 2024). Transactional emails are often opened on a phone immediately after the triggering action. Use a single-column layout. Make your CTA button at least 44px tall (tall enough to tap with a thumb). Keep your font size above 14px. Test on both iOS Mail and Gmail on Android before you ship.
+Use a single column on a narrow screen. Check that a reader can find the order number and tap the tracking link without zooming.
 
 ---
 
 ## Transactional vs. Marketing Emails, The Legal Line
 
-This distinction matters legally. Marketing emails require an unsubscribe option under CAN-SPAM (US law), GDPR (EU), and CASL (Canada). Transactional emails do not, because they are providing a service the customer requested.
+The [US FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) looks at the primary purpose of the message. An email containing only qualifying transactional information is exempt from most CAN-SPAM requirements, although its routing information must still be truthful.
 
-The rule of thumb: if the customer triggered the email by doing something, it is transactional. If you decided to send the email based on a marketing goal, it is promotional and needs an unsubscribe option.
+For a mixed message, a promotional subject line or transactional details buried after an offer can make the primary purpose commercial. In that case apply the commercial rules, including an opt-out.
 
-Mix too much promotional content into a transactional email and it legally becomes a marketing email. The FTC (US Federal Trade Commission) looks at the "primary purpose" of the message to decide which rules apply.
+Compare “Order 405 shipped” with “Save 25% today” above the same receipt. The second subject tells the reader to expect an advertisement. Check other countries’ requirements separately.
 
 ---
 
 ## Choosing a Transactional Email Service
 
-Your standard email marketing platform (Mailchimp, Klaviyo, etc.) is built for bulk campaigns. Transactional emails need different infrastructure: instant delivery, high deliverability, and detailed per-message logs. The leading dedicated services are:
+Compare support for message logs, retries, delivery alerts and separation of marketing from account notifications. Send test messages and record the time between the request and receipt.
 
-| Service | Best For | Approximate Cost |
-|---|---|---|
-| Postmark | Speed and reliability | $15/month |
-| Amazon SES | High volume, low cost | $0.10 per 1,000 emails |
-| Twilio SendGrid | Enterprise scale | $19.95/month |
-| Brevo | Small business, all-in-one | $9/month |
-| Mailtrap | Developer testing | $15/month |
+For high-priority messages, decide who investigates a delay and where a customer can request help. A dedicated sending service can make individual messages easier to trace.
 
 ---
 
 ## How to Measure Transactional Email Performance
 
 <Mermaid chart={`flowchart LR
-    A[Send Email] --> B[Delivery Rate]
-    B --> C[Open Rate]
-    C --> D[Click Rate]
-    D --> E[Conversion Rate]
-    B --> F{Below 95%?}
-    C --> G{Below 40%?}
-    D --> H{Below 5%?}
-    F --> F1[Check spam filters]
-    G --> G1[Fix subject line]
-    H --> H1[Fix CTA or timing]`} />
+    A[Reset requested] --> B[Message accepted]
+    B --> C[Link used]
+    C --> D[Reset completed]`} />
 
-Target benchmarks by email type (MailerToGo, 2025):
+Suppose 100 people request a reset, 98 messages are accepted, 90 people use the link and 85 complete the reset. The completion rate per request is 85%.
 
-- **Delivery rate:** Above 98%
-- **Order confirmations:** 60-70% open rate, 10-20% CTR (click-through rate)
-- **Shipping notifications:** 50-65% open rate, 12-22% CTR
-- **Welcome emails:** 50-60% open rate, 25-40% conversion within 24 hours
-- **Password resets:** 40-55% open rate, 70-85% conversion (the user completes the reset)
-
-If your open rates fall significantly below these numbers, your emails are likely hitting spam folders. Check your sender reputation using tools like Google Postmaster Tools or MxToolbox.
+- Inspect errors for the two messages the provider refused.
+- Check delays and inbox placement for people who never reached the form.
+- Test the form for the five people who opened it and stopped there.
 
 ---
 
 ## The One-Line Takeaway
 
-**Transactional emails are the most-read emails you send, treat every order confirmation and shipping update as a brand moment, not a system message.**
+**Lead with the information a customer requested, then measure whether they finished the task.**
 
 ---
 
