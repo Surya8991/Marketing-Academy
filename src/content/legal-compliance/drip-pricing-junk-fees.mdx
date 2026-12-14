@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Drip Pricing and Junk Fees: What the FTC's All-In Pricing Rule Requires",
   level: "Intermediate",
-  summary: "The FTC's 2024/2025 rule forcing hotels, ticketing platforms, and subscriptions to show total price upfront, and why the related click-to-cancel rule got vacated in court.",
+  summary: "How the FTC’s pricing rule covers live-event tickets and short-term lodging, and why subscription cancellation is a separate issue.",
 };
 
 <Callout type="warning">
@@ -18,20 +18,23 @@ The FTC has treated this as a form of deceptive advertising for years under gene
 
 ## The rule that actually has teeth now
 
-On December 17, 2024, the FTC finalized its **Rule on Unfair or Deceptive Fees**, targeting live-event ticketing and short-term lodging specifically. It took effect May 12, 2025.
+The [FTC's Rule on Unfair or Deceptive Fees](https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions) took effect on May 12, 2025. It covers businesses that advertise, display or offer live-event tickets or short-term lodging, including resellers and third-party booking platforms.
 
-The rule requires two things from covered businesses:
+The FTC distinguishes the price shown during shopping from the final amount due.
 
-- **Total price, prominently displayed.** Any price shown to a consumer for a hotel room, vacation rental, or event ticket must include all mandatory fees, and that total has to be presented more prominently than any other pricing figure on the page.
-- **No fee misrepresentation.** Businesses can't mislabel what a fee is for, or claim a charge is optional when it's actually required to complete the purchase.
+- **Advertised total.** Include mandatory charges such as a resort fee. Display this total more prominently than other price figures, with a separate rule for the final amount due.
+- **Permitted exclusions.** Government charges such as taxes, qualifying physical shipping charges and genuinely optional extras may be left out of that initial total.
+- **Final payment.** Before asking for payment, explain the nature, purpose and amount of excluded charges and what they cover. Show the final amount at least as prominently as the earlier total.
 
-Notably, the rule doesn't cap fees or ban them outright, a company can still charge a $40 "resort fee." It just has to be baked into the number the customer sees first, not sprung on them at the final screen.
+Businesses can still set fees, but they must describe them accurately. Calling a compulsory charge optional would mislead a shopper.
 
-<Callout type="info">
-The FTC estimated the rule would save consumers up to 53 million hours per year previously spent hunting for the real total price, worth more than $11 billion over the following decade.
+<Callout type="example">
+Suppose a one-night stay costs $99 plus a mandatory $40 resort fee. The advertised total must include the fee, so show $139.
+
+If the stay also incurs $14 in government taxes, disclose the tax and show $153 before asking for payment. A receipt after payment comes too late.
 </Callout>
 
-If your pricing page, cart, or ticketing widget still shows a base price and adds mandatory charges later in the flow, this rule almost certainly applies to you.
+A subscription service selling software does not fall under this rule simply because it bills customers online. Review recurring charges and cancellation separately.
 
 ## What tripped up the companion rule
 
@@ -43,18 +46,18 @@ That rule didn't survive. On July 8, 2025, the Eighth Circuit Court of Appeals *
 Vacatur on procedural grounds doesn't mean subscription traps are legal again. Companies with hard-to-cancel flows are still exposed under the Restore Online Shoppers' Confidence Act (ROSCA), general Section 5 unfairness authority, and a growing list of state autorenewal laws that were written independently of the federal rule.
 </Callout>
 
-The FTC has signaled it intends to revisit rulemaking with the proper procedural steps this time, so treat this as a pause, not a green light. Building an easy-cancel flow now is cheaper than retrofitting one under a future deadline.
+In February 2026, the [FTC restored the earlier rule text](https://www.ftc.gov/policy/public-comments/revision-negative-option-rule-withdrawal-cars-rule-removal-non-compete-rule-conform-these-rules-0). In March, it [requested public comments on possible changes](https://www.ftc.gov/legal-library/browse/rules/negative-option-rule). A request for comments creates no new cancellation deadline.
 
 ## What to actually change in your checkout
 
-Whether or not your category is directly covered by the ticketing/lodging rule, the direction of travel is unmistakable: state attorneys general, the FTC, and now several states have their own all-in pricing laws. Build toward the strictest standard rather than the narrowest one that technically applies to you today.
+Start by identifying what you sell and which jurisdictions apply. For a covered booking or ticket purchase, walk through the whole flow on mobile and desktop.
 
-- **Show the full total on the first price a shopper sees**, not just at checkout. If your product has a mandatory fee, it's part of the price, not an add-on.
-- **Label fees honestly.** "Service fee" for something that funds general overhead, not the specific service implied, invites a deception claim.
-- **Make cancellation match signup.** If someone can subscribe in two clicks online, they should be able to cancel in two clicks online, don't force a phone call.
-- **Audit third-party checkout widgets.** Ticketing and booking plugins you didn't build can still make your site the one holding non-compliant pricing.
+- **Review the first price.** Check search ads, results pages and booking widgets for fees that appear only at checkout.
+- **Review labels.** Confirm that every charge described as a tax actually goes to the government.
+- **Test optional add-ons.** Try completing a purchase without selecting them and verify the price stays accurate.
+- **Check the final screen.** Verify the final payment amount and all excluded charges appear before the shopper is asked to pay.
 
-Fee transparency used to be a nice-to-have differentiator. Now it's baseline legal exposure for any business selling hotel rooms, tickets, or subscriptions online.
+For subscriptions, separately test how a customer finds and completes cancellation. Record any mandatory phone calls, unavailable controls or repeated offers for legal review.
 
 <ResourceList resources={[
   { title: "FTC: Rule on Unfair or Deceptive Fees Takes Effect May 12, 2025", url: "https://www.ftc.gov/news-events/news/press-releases/2025/05/ftc-rule-unfair-or-deceptive-fees-take-effect-may-12-2025", type: "docs", free: true },

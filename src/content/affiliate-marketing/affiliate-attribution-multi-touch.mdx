@@ -12,9 +12,9 @@ Three different affiliates might touch the same sale, a comparison blog that spa
 
 - **Last-click attribution** gives 100% of the commission to whichever affiliate link was clicked last before purchase, ignoring every earlier touchpoint.
 - **Multi-touch attribution** splits credit across multiple touchpoints in the customer journey, rewarding the affiliates who actually built purchase intent.
-- Multi-touch is becoming the standard for sophisticated programs because it better reflects how customers actually shop, researching across several sources before buying.
-- Cross-device tracking is a growing challenge: over 40% of conversion paths go untracked without it, since a customer's research phone session and purchase laptop session look like two different people.
-- Chrome reversed its plan to kill third-party cookies in April 2025, but Safari and Firefox already block them by default, so affiliate networks are building cookie-independent tracking regardless.
+- Multi-touch reports can reveal earlier interactions even when only one partner gets paid.
+- Switching devices can leave gaps when no permitted identifier connects the sessions.
+- Browser privacy settings vary, so test what your reports actually capture.
 
 ## Why Last-Click Attribution Persists
 
@@ -37,7 +37,7 @@ Multi-touch attribution assigns partial credit to every touchpoint in a customer
 - **U-shaped**, weights the first touch (discovery) and last touch (conversion) most heavily, with smaller credit in between.
 - **Position-based/custom**, lets a program define its own weighting, for example crediting the first content affiliate 40%, and the closing affiliate 30%.
 
-Multi-touch attribution has become the standard for sophisticated marketing organizations because it aligns with how customers behave in reality, researching across several sources before ever reaching checkout.
+[Impact's contribution report](https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/cross-channel-performance-insights/optimize-reports/contribution-report) separates first, intermediate and last touches from the partner actually credited. Use it to check whether a partner introduces customers even when a later click earns the commission.
 
 Affiliate networks that support this let a brand configure, for instance, that the first affiliate click in a 30-day window earns 60% of commission and the last click earns 40%, instead of an all-or-nothing split.
 
@@ -49,7 +49,7 @@ If you manage an affiliate program still running pure last-click, check whether 
 
 Attribution gets harder before it gets easier. A shopper might read a review on their phone during a commute, then complete the purchase on a laptop at home hours later, two devices, two sessions, and by default, two separate, disconnected people as far as a cookie-based tracker is concerned.
 
-Without cross-device tracking, more than 40% of conversion paths go missing entirely, and without a server-side Conversion API layer, 30 to 40% of conversions are lost outright. That's not a rounding error, that's a huge chunk of affiliate-driven revenue nobody gets properly credited for.
+A shopper might discover the offer on a phone and check out on a laptop. A server-side purchase record establishes that an order occurred, but it cannot identify the earlier referral unless you have a reliable, permitted way to connect the two.
 
 Networks are closing this gap with a few approaches:
 
@@ -59,12 +59,12 @@ Networks are closing this gap with a few approaches:
 
 ## The Cookie Deprecation Reversal
 
-For years, the industry planned around Chrome killing third-party cookies, the tracking mechanism most affiliate attribution has depended on. That plan changed.
+Third-party cookies can help connect activity across sites. Other implementations use a referral identifier passed to the merchant, so check how your own programme records visits before estimating the impact of a browser change.
 
-In April 2025, Google officially abandoned its plan to deprecate third-party cookies in Chrome, meaning Chrome keeps supporting them for the foreseeable future. But this didn't reset the clock: Safari has blocked third-party cookies by default since 2020, and Firefox followed years ago, so a meaningful share of traffic was already cookie-blind regardless of what Chrome decided.
+[Google's April 2025 update](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps) kept the existing third-party cookie choice in Chrome settings and dropped plans for a separate prompt. Chrome's Incognito mode already blocked third-party cookies by default.
 
 <Callout type="info">
-Don't treat Chrome's reversal as "problem solved." Ad blockers keep growing in adoption, Safari and Firefox users are permanently cookie-blocked, and privacy regulation keeps tightening. The programs and networks that already built cookie-independent tracking are simply better positioned either way.
+Test journeys under different browser and consent settings. A missing identifier should remain an attribution gap when the user hasn't permitted the relevant tracking.
 </Callout>
 
 The practical move for 2025 and beyond is treating first-party data, server-side tracking, and multi-touch modeling as the baseline, not a contingency plan for a cookie apocalypse that may or may not fully arrive.
@@ -73,9 +73,9 @@ The practical move for 2025 and beyond is treating first-party data, server-side
 
 - Last-click attribution pays whoever clicked last, systematically undervaluing the affiliates who actually built purchase intent earlier in the journey.
 - Multi-touch models like linear, time-decay, and U-shaped attribution split credit more fairly across the full customer path.
-- Cross-device tracking gaps are a bigger problem than cookies alone, over 40% of conversion paths go untracked without it.
-- Chrome reversed its third-party cookie deprecation plan in April 2025, but Safari and Firefox already block them, so cookie-independent tracking is still the safer long-term bet.
-- Server-side conversion APIs and deterministic matching are how leading affiliate networks are closing the attribution gap in 2024 and 2025.
+- Measure gaps by comparing eligible orders with matched referrals.
+- Document which journeys you can link with permission and which remain unknown.
+- Keep contribution reports separate from contractual commission decisions.
 
 <ResourceList resources={[
   { title: "What Changes Are Happening in Attribution Models? (Post Affiliate Pro)", url: "https://www.postaffiliatepro.com/faq/attribution-models-changes/", type: "article", free: true },

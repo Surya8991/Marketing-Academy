@@ -13,7 +13,7 @@ A shopper adds an item to their cart, a coupon popup appears, they click it, and
 - Coupon sites like RetailMeNot and cashback platforms like Rakuten earn commission by being the last click before checkout, regardless of whether they influenced the purchase.
 - Browser extensions like Honey (owned by PayPal) automate this by popping up at checkout and, according to a class-action lawsuit, swapping in their own cookie even without applying a discount.
 - "Last-click coupon theft" is the brand-side complaint: an affiliate who added zero value gets paid because they were technically the final touchpoint.
-- A January 2025 lawsuit against PayPal alleges Honey's cookie-swap cost content creators real commission revenue, with damages sought exceeding $5 million.
+- A code can also determine credit independently of a click, depending on programme settings.
 - Fair coupon-affiliate deals require exclusive codes, no-discount clawback rules, and attribution windows that respect who actually drove the sale.
 
 ## How Coupon and Cashback Sites Work
@@ -31,10 +31,10 @@ Here is the scenario that frustrates brands and content creators alike: a shoppe
 **Last-click attribution** is the default model most affiliate networks still use, crediting whichever link was clicked last before purchase. That is precisely the vulnerability coupon extensions exploit.
 
 <Callout type="warning">
-The Honey browser extension, owned by PayPal, is at the center of a January 2025 class-action lawsuit alleging it swaps a content creator's affiliate cookie for its own at checkout, even when no discount code is actually applied. Plaintiffs are seeking damages exceeding $5 million. PayPal disputes the claims, stating Honey "follows industry rules and practices, including last-click attribution."
+A [2026 court order in the Honey litigation](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/) describes creators' allegations that PayPal's extension redirected affiliate credit even when no discount or cashback was offered. Treat this as an allegation when discussing the case.
 </Callout>
 
-The technical mechanism: when a shopper clicks the extension's popup, it briefly loads the retailer's site with PayPal's own affiliate tag, resetting the cookie. Whoever clicked last, even a browser extension that added nothing, wins the commission.
+Check the actual programme settings. [Awin's voucher attribution](https://help.awin.com/developers/docs/voucher-attribution) can assign a sale from the voucher code alone, so a change in who gets credit doesn't always mean a browser cookie was replaced.
 
 ## Why This Matters for Program Managers
 
@@ -48,7 +48,7 @@ Watch for these patterns in your own program data:
 - **Complaints from top content affiliates** that their converting traffic isn't matching their commission reports.
 
 <Callout type="tip">
-Run a controlled test: disable coupon and cashback affiliates from your program for two weeks and watch whether total conversions actually drop, or whether they simply shift back to the content affiliates who originally drove the traffic. Many brands find the coupon affiliate was never incremental at all.
+Where contracts allow, compare randomly selected groups with and without an eligible coupon offer during the same period. Track total orders, margin after discounts and partner credit separately.
 </Callout>
 
 ## Structuring Fair Coupon-Affiliate Deals
@@ -56,7 +56,7 @@ Run a controlled test: disable coupon and cashback affiliates from your program 
 You don't have to ban coupon and cashback partners, you have to structure the deal so they earn only what they actually contribute.
 
 - **Exclusive codes only.** Give coupon affiliates their own unique code so you can measure their real contribution instead of guessing.
-- **No-discount, no-commission.** If the "applied" code does nothing, no commission should trigger, full stop.
+- **Define the benefit.** Specify whether discounts, cashback or other services qualify for a payout.
 - **First-click or content-priority attribution.** Some networks let you weight credit toward the first meaningful touchpoint instead of the last click, protecting the creator who actually generated interest.
 - **Separate commission tiers.** Pay coupon and cashback affiliates a lower rate than content affiliates, since they typically intercept demand rather than create it.
 - **Extension audits.** Periodically test what your own coupon-partner extensions actually do at checkout, don't take their marketing claims at face value.
@@ -66,7 +66,7 @@ Getting this right protects the content creators who build genuine trust with yo
 ## Key Takeaways
 
 - Coupon and cashback sites earn commission by being the last click before checkout, which creates a structural incentive to intercept, not originate, sales.
-- The Honey/PayPal lawsuit, filed January 2025, alleges the extension swaps affiliate cookies even without applying a real discount, with damages sought over $5 million.
+- Separate what a customer received from how the tracking system assigned credit.
 - Last-click attribution is the root vulnerability, whoever clicks last gets paid, regardless of who actually influenced the purchase.
 - Program managers should test conversion authenticity, use exclusive codes, and consider first-click or weighted attribution to protect genuine content affiliates.
 - Fair deals pay coupon affiliates for real, verifiable value, not for popping up at the last second.

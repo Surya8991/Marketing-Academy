@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Dark Patterns: The FTC's Crackdown on Deceptive UX",
   level: "Intermediate",
-  summary: "How the FTC treats manipulative checkout, cancellation, and consent flows as illegal deception, and what marketers need to change before the next $2.5 billion settlement.",
+  summary: "Recognize misleading signup and cancellation flows and distinguish current consumer protections from vacated rules.",
 };
 
 Dark patterns are UI and UX choices designed to trick users into doing something they would not otherwise do, like staying subscribed, sharing more data, or buying an add-on. What used to be dismissed as 'aggressive growth tactics' is now a federal enforcement target with billion-dollar price tags.
@@ -10,14 +10,14 @@ If your growth team has ever debated hiding a cancel button or pre-checking an u
 
 ## The Amazon case that changed the conversation
 
-In September 2025, the FTC secured a $2.5 billion settlement against Amazon over Prime enrollment and cancellation practices. The breakdown: $1 billion in civil penalties and $1.5 billion in consumer refunds, the largest civil penalty ever tied to an FTC rule violation.
+In 2025, the [FTC’s Amazon Prime settlement](https://www.ftc.gov/enforcement/refunds/amazon-refunds) totaled $2.5 billion. The case concerned how people enrolled and how they could cancel.
 
-The complaint centered on two things. First, Amazon repeatedly prompted shoppers to enroll in Prime during checkout while obscuring the decline option. Second, canceling required navigating what Amazon's own internal documents called the 'Iliad Flow,' a four-page, six-click, fifteen-option maze.
+The [FTC’s complaint](https://www.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v) described unwanted enrollments and a complicated cancellation path. Try the journey yourself and count how many times the interface asks you to reconsider.
 
-That internal name is the tell. When your own team nicknames a cancellation flow after a ten-year siege, you already know it is a dark pattern.
+A useful test is whether someone can decline or cancel without guessing which control will end the charge.
 
 <Callout type="warning">
-The FTC did not need a special dark-patterns law to win this case. It used Section 5 of the FTC Act, the decades-old ban on 'unfair or deceptive acts or practices.' That means dark-pattern liability already applies to your funnel today, rule or no rule.
+The FTC alleged violations of Section 5 of the FTC Act and the Restore Online Shoppers’ Confidence Act. A settlement resolves the case without a trial on those allegations.
 </Callout>
 
 ## What actually counts as a dark pattern
@@ -34,11 +34,11 @@ Each of these shares one trait: they add friction to the choice the business doe
 
 ## Why "Click to Cancel" still matters even though it was vacated
 
-The FTC finalized its Negative Option Rule, nicknamed 'Click to Cancel,' in late 2024. It required that canceling a subscription be at least as easy as signing up for one.
+The FTC adopted a revised Negative Option Rule in 2024 that included easier cancellation requirements for recurring charges.
 
-In July 2025, the Eighth Circuit Court of Appeals vacated the rule, ruling that the FTC skipped a required preliminary economic analysis under Section 22 of the FTC Act. That is a procedural loss, not a philosophical one.
+The Eighth Circuit vacated that revision in July 2025. The [FTC’s 2026 rule notice](https://public-inspection.federalregister.gov/2026-02866.pdf#page=2) explains the procedural issue and the return to the earlier rule.
 
-The FTC has said enforcement continues under its existing Section 5 authority, and it has already proven that with the Amazon case and an $8 million settlement against Care.com in the summer of 2025. Several state attorneys general are also writing 'click to cancel' style rules into state law, so the compliance bar keeps rising even without a federal rule on the books.
+Other protections remain. Review Section 5 of the FTC Act, the Restore Online Shoppers’ Confidence Act for covered online offers, and relevant state renewal laws.
 
 <Callout type="info">
 Practical takeaway: build your cancellation flow to the 'as easy as sign-up' standard regardless of whether a specific rule is in force. Courts vacate rules over paperwork technicalities, not over whether the underlying practice was fair.
@@ -56,7 +56,7 @@ Growth and lifecycle teams touch dark-pattern risk constantly, often without fra
 None of these require malicious intent to become a legal problem. Regulators look at the design outcome, not the Slack conversation that led to it.
 
 <Callout type="example">
-Care.com's $8 million settlement involved allegations of deceptive subscription enrollment and renewal practices aimed at caregivers, a population the FTC specifically flagged as economically vulnerable. Enforcement risk increases when the affected users have less power to walk away.
+Consider a subscription page that hides its renewal price behind a collapsed link. Show the amount, frequency and cancellation method before customers agree, then test whether they can explain the renewal in their own words.
 </Callout>
 
 ## Building a defensible flow

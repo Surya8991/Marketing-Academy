@@ -1,43 +1,55 @@
 export const lessonMeta = {
   title: "The 2026 US State Privacy Law Patchwork",
   level: "Intermediate",
-  summary: "Twenty US states now have comprehensive privacy laws in effect, and no two are identical, here's how to build one compliance program that satisfies all of them.",
+  summary: "Compare state privacy thresholds, opt-out rights and sensitive data rules before expanding a campaign.",
 };
 
-Twenty. That's how many US states have a comprehensive consumer privacy law in effect as of 2026, and every one of them defines "sale" of data slightly differently.
+Suppose a business handles personal data from 30,000 Indiana customers each year. Is it covered by the state’s consumer privacy law? You need another fact before you can answer.
 
-There is still no federal privacy law. Instead, marketers operating nationally are stitching together compliance across a growing patchwork: California, Colorado, Connecticut, Delaware, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, Virginia, and Washington all have laws live this year, according to MultiState's 2026 tracker. Indiana, Kentucky, and Rhode Island joined most recently, with Kentucky and Indiana both taking effect January 1, 2026.
+Start with an [up-to-date state tracker](https://www.iapp.org/resources/article/us-state-privacy-legislation-tracker), then check the relevant statutes and regulator guidance. Federal rules for particular sectors and data types can apply alongside state law.
 
 ## Why "just comply with California" doesn't work anymore
 
-For years, the shortcut was simple: meet CCPA/CPRA requirements and you're probably fine everywhere. That shortcut is dying.
+A privacy notice written for California may miss a different state’s coverage test, request process or definition of sensitive data.
 
-Rhode Island's law applies to businesses controlling data of just 35,000 residents, a far lower bar than Indiana and Kentucky's 100,000-resident threshold (MultiState, 2026). That means a mid-size regional business that never triggered California's larger thresholds can still be squarely covered in Rhode Island.
+[Indiana’s attorney general](https://www.in.gov/attorneygeneral/files/Consumer_Data-Bill-of-Rights.pdf#page=7) describes two thresholds for businesses in scope. One is handling at least 100,000 Indiana consumers’ data.
 
-The laws also disagree on what counts as a "sale." Some states, following Virginia's model, define sale narrowly as an exchange for money. Others, following California, include any exchange of data for "valuable consideration," which sweeps in most ad-tech data sharing and cross-device tracking deals.
+The other combines at least 25,000 consumers with **more than 50%** of gross revenue from selling personal data.
+
+For the example above, selling data for 60% of gross revenue would meet the second threshold. At 10%, neither threshold is met.
+
+Check the other coverage conditions and exemptions before concluding the law applies.
+
+Compare this with [California’s criteria](https://oag.ca.gov/privacy/ccpa). Annual gross revenue is one way a qualifying business can fall within scope, and [the 2025 adjustment](https://cppa.ca.gov/announcements/2024/20241217.html) raised that threshold to more than $26,625,000.
 
 <Callout type="warning">
-If your ad tech stack shares data with third parties for targeting, "we don't sell data" is not automatically true across all 20 states even if it's true under a narrow, money-only definition. Check each state's sale definition before publishing that claim in a privacy policy.
+California distinguishes a sale for monetary or other valuable consideration from sharing for cross-context behavioral advertising. Check both definitions and their exceptions before promising that no data is sold or shared.
 </Callout>
 
 ## Where the real differences show up for marketers
 
 Four areas consistently trip up marketing teams operating across states.
 
-- **Opt-out rights for targeted advertising.** Most of the 20 states require an opt-out for targeted ads and data sales; a handful (Colorado, Connecticut, and others building on it) also require honoring browser-level opt-out signals like Global Privacy Control automatically, not just a manual form.
+- **Advertising opt-outs.** [Colorado’s attorney general](https://coag.gov/opt-out/) explains how covered controllers must honor recognized opt-out signals for targeted advertising and sales.
 - **Sensitive data and consent.** States increasingly require opt-in consent, not just opt-out, before processing sensitive categories like precise geolocation, health data, or data about minors, with Connecticut and Arkansas tightening minors' protections further in 2025-2026 updates (MultiState).
 - **Universal opt-out mechanisms.** Some states mandate recognizing these signals starting on specific dates; missing the technical implementation is a compliance gap even if your privacy policy language is perfect.
 - **Right to cure.** Several early laws gave companies a window to fix violations before facing penalties; newer laws increasingly drop that grace period entirely, meaning first offenses can now draw fines with no warning shot.
 
-Each of these differences changes what your consent banner, ad pixel firing logic, and email preference center actually need to do, not just what your privacy policy says.
+For example, Colorado’s recognition requirement began July 1, 2024. Test it with a browser sending a recognized opt-out signal before the first page loads.
+
+1. Use a synthetic customer profile and record the advertising destinations enabled for that visit.
+2. Repeat with the signal enabled. Check the preference record and which data the advertising partners receive.
+3. Run the next scheduled audience export and confirm the choice still applies there.
+
+A pass on the first page can hide a failure in the overnight export. Save the evidence for both paths.
 
 ## A practical approach: build to the strictest common denominator
 
-Chasing 20 separate compliance configurations is how legal budgets and engineering sprints disappear. The workable approach most privacy counsel now recommends: build your consent infrastructure to the strictest applicable standard, then apply it nationwide.
+Build a reusable baseline for collecting preferences, recording requests and propagating them to vendors. Document which parts vary by jurisdiction.
 
-That means opt-in consent for sensitive data by default, honoring Global Privacy Control signals everywhere, and a data subject request process that meets the shortest response deadline across all your applicable states (many cluster around 45 days, some allow 45+45 extensions, don't assume you get the longer window).
+Your team could adopt opt-in for sensitive data and honor recognized opt-out signals nationwide. Keep a separate table of state deadlines, exceptions and appeal rights.
 
-This costs more upfront than building state-by-state exceptions. It costs far less than 20 separate legal reviews every time a state amends its law, which is happening constantly.
+Test the process with a synthetic request. Confirm the relevant data stops flowing to downstream ad platforms.
 
 <Callout type="tip">
 Assign one person or a rotating quarterly owner to track state privacy law changes. New states and amendments are arriving multiple times a year now; a static compliance doc from 2024 is already out of date.
@@ -45,13 +57,13 @@ Assign one person or a rotating quarterly owner to track state privacy law chang
 
 ## How this differs from GDPR and why that still matters
 
-US state laws borrow GDPR's vocabulary, consent, purpose limitation, data minimization, but stay meaningfully weaker in enforcement teeth. GDPR gives regulators authority to fine up to 4% of global annual revenue; most US state laws cap civil penalties per violation, often in the thousands of dollars, with attorney general enforcement rather than a dedicated regulator (except California, which has the CPPA).
+GDPR and state privacy laws use some similar terms. Compare their coverage, regulators, remedies and request deadlines before reusing a European workflow.
 
-If your company already built GDPR-compliant consent flows for EU traffic, you're most of the way to US state compliance structurally. But do not assume GDPR compliance equals US state compliance; the definitions of "sale," "sensitive data," and required disclosures don't map one-to-one.
+For example, an EU cookie choice may stop a browser tag without affecting a separate customer-list upload. Check both routes when testing a US opt-out.
 
 ## The takeaway
 
-There is no federal floor yet, so "compliant" now means checking your data practices against a moving 20-state list, not a single national rulebook. Build your consent and data-rights infrastructure once, to the strictest common standard, and you convert 20 separate problems into one manageable system.
+Start with the states where you have customers. Record the date and source for each coverage decision, then update the matrix when your business or the law changes.
 
 <ResourceList resources={[
   { title: "MultiState: 20 State Privacy Laws in Effect in 2026", url: "https://www.multistate.us/insider/2026/2/4/all-of-the-comprehensive-privacy-laws-that-take-effect-in-2026", type: "article", free: true },

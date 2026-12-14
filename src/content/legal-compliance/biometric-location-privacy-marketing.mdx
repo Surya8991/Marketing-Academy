@@ -6,37 +6,41 @@ export const lessonMeta = {
 
 Facial recognition filters, geofenced ads around a competitor's store, retargeting someone who walked past a clinic — these all sound like ordinary 2020s marketing tactics. Two categories of data behind them, biometrics and precise location, are now regulated more aggressively than almost anything else in the marketing stack.
 
-Get this wrong and the exposure isn't a warning letter, it's statutory damages that don't even require proving harm.
+Ask what the tool measures, which identifiers it retains and where it operates. Those details change which laws apply.
 
 ## Why biometric data is legally radioactive
 
-**Biometric identifiers** are physical or behavioral traits used to identify a person: fingerprints, facial geometry, iris scans, voiceprints. Illinois' Biometric Information Privacy Act (BIPA), passed in 2008, is the toughest law governing them — and the only state biometric law with a **private right of action**, meaning individuals can sue directly, not just wait for a regulator.
+Illinois’ [Biometric Information Privacy Act](https://law.justia.com/codes/illinois/2024/chapter-740/act-740-ilcs-14/) covers specified identifiers, including voiceprints and scans of face geometry. It gives an aggrieved individual a private right of action, meaning they can sue directly.
 
-BIPA damages: $1,000 per negligent violation, $5,000 per intentional or reckless violation, plus attorney fees. Courts have held that a person doesn't need to prove any actual harm beyond the statutory violation itself — the violation *is* the harm.
+Section 20 provides for $1,000 in liquidated damages for negligence or $5,000 for intentional or reckless violations, or actual damages if greater. A prevailing party may also recover fees and costs.
 
-That combination (private lawsuits plus no-harm-required damages) is why BIPA has generated the most expensive privacy settlements in US history: Meta settled a BIPA case for $650 million in 2021, and Clearview AI's 2025 settlement handed plaintiffs a 23% equity stake in the company in lieu of cash. A 2024 amendment narrowed future exposure somewhat, capping damages to one recovery per person per method of collection rather than per-scan — but the underlying $1,000/$5,000 statutory framework remains intact.
+The 2024 amendment limits repeated collection of the same biometric data from the same person by the same method in violation of Section 15(b) to one recovery. For repeated disclosure under Section 15(d), the recipient must also be the same.
 
-If a campaign uses facial filters, photo tagging, or voice-based personalization and touches an Illinois resident, BIPA applies regardless of where your company is headquartered.
+An ordinary photograph and a scan of face geometry are different under BIPA. Ask the vendor what the filter actually creates before deciding whether notice, a written release and a retention policy are required.
+
+Section 15(a) also addresses retention. The general destruction deadline is the earlier of fulfilling the initial purpose or three years after the person’s last interaction with the business.
+
+Suppose a kiosk collects a covered face scan solely to fit a virtual pair of glasses. If that purpose ends when the session closes, the three-year limit doesn’t justify retaining the scan for a later ad campaign. Ask the vendor which records it deletes when a visitor leaves.
 
 ## Geofencing around sensitive locations
 
-**Geofencing** draws a virtual boundary around a physical location and targets ads at devices that entered it. It's a legitimate, widely used tactic — until the fence goes around a health clinic, place of worship, or addiction treatment center.
+**Geofencing** draws a virtual boundary around a physical place. A device’s presence can reveal sensitive information even without a customer’s name.
 
-The precedent case predates this decade but set the template regulators still use: Copley Advertising was found to have geofenced reproductive health clinics to target "abortion-minded women" with anti-abortion ads, and settled with the Massachusetts Attorney General in 2017, agreeing never to use geofencing to infer a person's health status or medical condition near a healthcare facility again.
+[Washington law](https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.080) restricts geofencing around in-person health care providers for specified purposes. Those include tracking people seeking care and sending ads related to health services.
 
-Post-*Dobbs*, that theory of enforcement has only intensified.
+In 2024, the [FTC’s InMarket order](https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-inmarket-prohibiting-it-selling-or-sharing-precise-location-data) also restricted a specific company’s use of precise location data. Use these questions to review a vendor proposal.
 
-- State attorneys general treat geofencing around reproductive health facilities as inherently likely to expose sensitive health status, not a neutral targeting choice
-- The legal theory extends to any sensitive-location category: clinics, shelters, places of worship, addiction treatment centers
-- "We didn't know it was a clinic" is a weak defense when geofencing platforms let you draw the boundary on a map with the clinic clearly visible
+- Could a location reveal a health care visit?
+- Can the vendor exclude sensitive places before any audience is created?
+- Can you verify how it collected and shared the data?
 
 The safest posture: exclude sensitive-location categories from geofence campaigns entirely, rather than trying to defend inference after the fact.
 
 ## Facial recognition ad targeting bans
 
-A growing list of cities and states have gone further than data-handling rules and banned facial recognition outright for certain uses. Portland, Oregon's ban, effective January 2021, is unusually broad: it covers **private businesses**, not just government agencies, making it one of the few laws that reaches commercial and marketing use directly.
+[Portland, Oregon’s ordinance](https://www.portland.gov/code/34/10) covers private entities’ use of facial recognition in places of public accommodation within the city, subject to exceptions. Check the site, activity and exemptions before buying a system.
 
-- Portland (private-sector ban), Boston and several other cities (government-use bans) each have different scope, so "facial recognition is banned in my city" needs a specific check against the actual ordinance
+- Separate restrictions on government use from those on private entities.
 - A ban on government use doesn't protect a marketing team using facial recognition in a retail or ad-tech context in the same city
 - These bans compound with BIPA and similar state laws rather than replacing them
 
@@ -52,7 +56,7 @@ None of this rules out personalization or location-based marketing, it just requ
 - Treat "we bought it from a data broker" as no defense at all — courts have held companies liable for a vendor's collection practices
 
 <Callout type="warning">
-BIPA plaintiffs don't need to show they were harmed, only that biometric data was collected without proper notice and consent. That's what makes it different from almost every other privacy statute, and why the settlements run into hundreds of millions of dollars.
+A statutory violation can support a claim under Illinois law even without a separate financial loss. Check the facts and jurisdiction with counsel.
 </Callout>
 
 <ResourceList resources={[

@@ -8,7 +8,7 @@ You can't run a clean A/B test on an affiliate's traffic the way you would on yo
 
 ## Why affiliate testing isn't paid-ads testing
 
-In paid media, you own the ad account, so you can split traffic 50/50 with statistical confidence in days. In affiliate, traffic arrives from many independent sources, each with its own audience quality, device mix, and intent level.
+In paid media you may control how visitors are assigned to ads. An affiliate can choose which creative to run, so differences between publishers can affect the result.
 
 A banner that converts great on a coupon site might flop on a content blog, not because the creative is worse, but because the visitor mindset is different. That means affiliate creative testing has to control for *which publisher* sent the traffic, not just which creative version they saw.
 
@@ -16,7 +16,7 @@ This is the single biggest mistake new affiliate managers make: they pool result
 
 ## What to test, and in what order
 
-Start with the landing page, since it does the actual conversion work; the banner's only job is to earn the click. Test in this order, from highest impact to lowest:
+Start where the data suggests a problem. For example, if clicks are healthy but checkout starts are scarce, work through these candidate tests beginning with the landing page.
 
 - **Landing page offer framing**: percentage-off vs. dollar-off vs. free-gift framing
 - **Landing page CTA copy**: "Shop Now" vs. "Get My Discount" vs. "Claim Offer"
@@ -24,7 +24,7 @@ Start with the landing page, since it does the actual conversion work; the banne
 - **Banner copy**: benefit-led ("Save 20%") vs. urgency-led ("Ends Tonight")
 - **Direct link vs. landing page**: sending clicks straight to a product page vs. a dedicated affiliate landing page
 
-Landing-page A/B testing best practice emphasizes hero headline, CTA wording and placement, and hero imagery as the highest-leverage variables to test first, and that pattern holds inside affiliate funnels too. Test one variable at a time within a single traffic source, or you can't tell which change moved the needle.
+[Google's experiment guidance](https://support.google.com/displayvideo/answer/9040669) recommends changing one variable at a time. Apply that principle within the same publisher and use random assignment when the site supports it.
 
 <Callout type="tip">
 Ask your top 3-5 affiliates by volume to split-test independently on their own site if their platform supports it. Their audience is consistent, so their in-house test is cleaner than any test you'd run pooling every partner together.
@@ -45,18 +45,22 @@ Neither is a true randomized experiment, but both beat guessing. The goal is dir
 
 Click-through rate on the banner and conversion rate on the landing page are two separate numbers, and you need both before declaring a winner. A banner that gets more clicks but sends worse-fit traffic can actually lower your overall EPC (earnings per click), the core metric affiliates and networks use to judge an offer's quality.
 
-Watch EPC as your north star metric across a test, not raw clicks or raw conversions alone. A banner CTR test should track click-through rate as its primary metric, while the landing page test downstream should track conversion rate, and multiplying the two gives you the EPC affiliates actually care about when deciding whether to keep running your offer.
+**Earnings per click (EPC)** equals total commission divided by clicks. With one commission per conversion, it also equals conversion rate per click multiplied by average commission per conversion.
+
+Click-through rate multiplied by conversion rate gives conversions per impression, a different measure. Keep all three denominators visible in your test report.
 
 Once you find a winning combination, don't retire the losing variant immediately. Some affiliates' audiences may respond better to it, so offering 2-3 proven variants long-term often outperforms forcing everyone onto a single "best" creative.
 
 <Callout type="info">
-Refresh winning creative every 60-90 days regardless of performance. Even a strong-converting banner fatigues once repeat visitors on high-traffic publisher sites have seen it a dozen times.
+Schedule a creative review after the test. Refresh an asset when the offer changes or when comparable placements show a sustained decline, then measure the replacement.
 </Callout>
 
 ## A worked example: when higher CTR loses
 
 <Callout type="example">
-Two banner variants ran across the same 12 affiliates for three weeks. Banner A used urgency-led copy ("Sale Ends Tonight"): 4,200 clicks, a 2.1% CTR, and 84 conversions at a $3.50 average commission per sale, for $294 in total commission. Banner B used benefit-led copy ("Save 20% on Every Order"): 3,100 clicks, a 1.6% CTR, and 93 conversions at a $5.20 average commission per sale (the urgency framing pulled in cheaper impulse buys, while the benefit framing attracted shoppers adding more to their cart), for $483.60 in total commission.
+Suppose two banners run across 12 affiliates. Banner A earns 4,200 clicks, a 2.1% click-through rate and 84 conversions at $3.50 commission per sale, or $294.
+
+Banner B earns 3,100 clicks, a 1.6% click-through rate and 93 conversions at $5.20 commission per sale, or $483.60. The data alone can't tell you why average commission differs.
 
 Banner A wins on CTR by a wide margin. But EPC tells the real story: Banner A earned $0.07 per click ($294 divided by 4,200), while Banner B earned $0.156 per click ($483.60 divided by 3,100), more than double. If the team had scaled Banner A to every affiliate based on CTR alone, they would have pushed the weaker earner across the whole program.
 </Callout>
@@ -65,7 +69,7 @@ Banner A wins on CTR by a wide margin. But EPC tells the real story: Banner A ea
 
 - **Testing during a sitewide sale or holiday push.** A seasonal discount overwhelms whatever creative difference you're trying to measure, so results reflect the calendar, not the creative.
 - **Trusting a test with too few conversions per variant.** Twenty total sales across a test isn't enough volume to call a real winner; wait for at least 30-50 conversions per variant before deciding.
-- **Applying paid-media confidence thresholds affiliate data can't support.** A 95% statistical confidence bar assumes a controlled random split you don't have here; treat affiliate results as a directional signal, not a lab result.
+- **Confusing precision with causation.** A narrow confidence interval cannot fix biased assignment of offers to publishers.
 - **Forgetting that old creative doesn't disappear when you "retire" it.** Some affiliates cache banners or don't refresh their site for months, so set a firm cutoff date and follow up individually with your top partners.
 - **Skipping compliance checks on new creative.** A banner claiming "up to 50% off" needs the same substantiation and disclosure compliance as any other ad, regardless of who's hosting it.
 
