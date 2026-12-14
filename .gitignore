@@ -58,3 +58,6 @@ Marketing_Academy_Lab*
 .cursor/
 .windsurf/
 scratch/
+
+# swarm-sim run artifacts
+swarm-sim/
