@@ -33,6 +33,7 @@
  */
 
 import { readFileSync, existsSync } from "node:fs";
+import { headingIdsFor } from "./lesson-headings.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -71,17 +72,6 @@ if (scopeLessons) {
   if (missing.length) console.warn(`Warning: --lessons named slugs not found in ${category}.ts: ${missing.join(", ")}`);
 }
 
-function headingIdsFor(slug) {
-  const mdxPath = path.join(ROOT, `src/content/${category}/${slug}.mdx`);
-  if (!existsSync(mdxPath)) return null;
-  const mdx = readFileSync(mdxPath, "utf8");
-  const headings = [...mdx.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => m[1].trim());
-  return new Set(
-    headings.map((h) =>
-      h.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-")
-    )
-  );
-}
 
 // Isolate each lesson's array body by slicing from its own key to the START of
 // the next top-level key (or EOF). Do NOT terminate on a `\n  ],\n` match: an
@@ -112,7 +102,7 @@ for (const slug of targetSlugs) {
     issues.push(`${slug}: could not isolate its array body (check file formatting)`);
     continue;
   }
-  const headingIds = headingIdsFor(slug);
+  const headingIds = headingIdsFor(path.join(ROOT, "src/content", category, slug + ".mdx"));
   if (headingIds === null) issues.push(`${slug}: no MDX file found at src/content/${category}/${slug}.mdx`);
 
   const projectStarts = [...body.matchAll(/\n    \{\n      id: "([^"]+)"/g)];

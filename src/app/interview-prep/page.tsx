@@ -3,21 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/curriculum";
 import { QUIZZES } from "@/lib/quizzes";
-import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
+
 
 export const metadata: Metadata = {
   alternates: { canonical: "/interview-prep" },
-  title: "Marketing Interview Questions 2026",
-  description:
-    `Marketing interview questions and answers covering SEO, paid ads, content marketing, analytics, brand strategy, and ${INTERVIEW_SECTIONS.length} topics in all.`,
+  title: "Marketing Interview Practice Plan",
+  description: "Rehearse answers aloud, turn projects into interview examples and check your marketing knowledge with sample questions.",
   openGraph: {
-    title: "Marketing Interview Questions 2026 | Marketing Academy",
-    description:
-      `Marketing interview questions and answers covering SEO, paid ads, content marketing, analytics, brand strategy, and ${INTERVIEW_SECTIONS.length} topics in all.`,
+    title: "Marketing Interview Practice Plan",
+    description: "Build a preparation plan with sample questions and examples from your portfolio.",
     type: "website",
-    images: shareImage("Marketing Interview Questions").images,
+    images: shareImage("Marketing Interview Practice Plan").images,
   },
-  twitter: shareImage("Marketing Interview Questions").twitter,
+  twitter: shareImage("Marketing Interview Practice Plan").twitter,
 };
 
 const FAQS = [
@@ -43,11 +41,6 @@ const FAQS = [
   },
 ];
 
-const hoverCSS = `
-.interview-cat-card:hover {
-  border-color: var(--accent) !important;
-}
-`;
 
 export default function InterviewPrepPage() {
   const quizEntries = Object.entries(QUIZZES).slice(0, 12);
@@ -68,7 +61,6 @@ export default function InterviewPrepPage() {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
     />
-    <style dangerouslySetInnerHTML={{ __html: hoverCSS }} />
     <div
       style={{
         background: "var(--background)",
@@ -95,7 +87,7 @@ export default function InterviewPrepPage() {
             color: "var(--foreground)",
           }}
         >
-          Marketing Interview Questions
+          Marketing Interview Practice Plan
         </h1>
         <p
           style={{
@@ -106,9 +98,7 @@ export default function InterviewPrepPage() {
             lineHeight: 1.6,
           }}
         >
-          Ace your next marketing interview with question-by-question prep across
-          {INTERVIEW_SECTIONS.length} topics. Each topic links to a full lesson so you can study, not
-          just memorize.
+          Choose a role, rehearse an answer aloud and back it up with a project you can explain. Use the question bank to practice one topic at a time.
         </p>
         <div
           style={{
@@ -119,7 +109,7 @@ export default function InterviewPrepPage() {
           }}
         >
           <Link
-            href="/learn"
+            href="/interview-questions"
             style={{
               display: "inline-block",
               padding: "0.75rem 1.5rem",
@@ -131,7 +121,7 @@ export default function InterviewPrepPage() {
               fontSize: "0.95rem",
             }}
           >
-            Browse All Topics
+            Open the question bank
           </Link>
           <Link
             href="/learn/fundamentals"
@@ -184,79 +174,6 @@ export default function InterviewPrepPage() {
       </section>
 
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem" }}>
-        {/* Browse by Discipline */}
-        <section style={{ padding: "3rem 0" }}>
-          <h2
-            style={{
-              fontSize: "1.5rem",
-              fontWeight: 600,
-              marginBottom: "1.5rem",
-              color: "var(--foreground)",
-            }}
-          >
-            Browse by Discipline
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fill, minmax(180px, 1fr))",
-              gap: "1rem",
-            }}
-          >
-            {INTERVIEW_SECTIONS.map((section) => {
-              const qCount = section.conceptualQAs.length + section.scenarioQAs.length;
-              return (
-                <Link
-                  key={section.id}
-                  href={`/interview-questions/${section.id}`}
-                  style={{ textDecoration: "none" }}
-                >
-                  <div
-                    className="interview-cat-card"
-                    style={{
-                      border: "1px solid var(--border)",
-                      borderRadius: "0.75rem",
-                      padding: "1.25rem 1rem",
-                      background: "var(--card)",
-                      textAlign: "center",
-                      transition: "border-color 0.15s, background 0.15s",
-                      cursor: "pointer",
-                      height: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "0.5rem",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontWeight: 600,
-                        fontSize: "0.875rem",
-                        color: "var(--foreground)",
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {section.categoryLabel}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: "0.75rem",
-                        color: "var(--accent)",
-                        fontWeight: 500,
-                        marginTop: "auto",
-                      }}
-                    >
-                      {qCount} questions
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
         {/* Sample Questions */}
         <section
           style={{
@@ -272,7 +189,7 @@ export default function InterviewPrepPage() {
               color: "var(--foreground)",
             }}
           >
-            Sample Interview Questions
+            Warm up with lesson questions
           </h2>
           <p
             style={{

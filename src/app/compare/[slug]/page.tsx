@@ -1,4 +1,4 @@
-import { fitTitle, SITE_URL } from "@/lib/site";
+import { pageShare, fitTitle, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: fitTitle(`${toolA.name} vs ${toolB.name} Comparison`),
-    description: `Compare ${toolA.name} vs ${toolB.name} side-by-side. Read structured features, pros & cons, pricing tiers, and expert software recommendations.`,
+    ...pageShare(`Compare ${toolA.name} vs ${toolB.name} side-by-side. Read structured features, pros & cons, pricing tiers, and expert software recommendations.`, `${toolA.name} vs ${toolB.name}`, "Tool comparison"),
     alternates: {
       // Alias slugs (e.g. ga4-vs-mixpanel) render the same content; point them at the full slug
       canonical: `${SITE_URL}/compare/${slugify(toolA.name)}-vs-${slugify(toolB.name)}`,

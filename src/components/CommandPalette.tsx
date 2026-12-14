@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { useRouter } from "next/navigation";
-import Fuse from "fuse.js";
-import { COMMAND_INDEX, type CommandEntry } from "@/lib/commandIndex";
+import Link from "next/link";
+import { useSearchIndex } from "@/lib/useSearchIndex";
+import type { CommandEntry } from "@/lib/commandIndex";
 import { COMMAND_PALETTE_EVENT } from "@/lib/events";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
@@ -40,6 +40,14 @@ const TYPE_BADGE: Record<CommandEntry["type"], { label: string; style: React.CSS
       border: "1px solid rgba(234, 88, 12, 0.3)",
     },
   },
+  project: {
+    label: "Project",
+    style: {
+      background: "rgba(13, 148, 136, 0.15)",
+      color: "var(--foreground)",
+      border: "1px solid rgba(13, 148, 136, 0.3)",
+    },
+  },
   nav: {
     label: "Nav",
     style: {
@@ -57,32 +65,17 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
 
   // Traps Tab focus inside the palette and restores focus to the trigger on close.
   useFocusTrap(dialogRef, open);
 
-  const index = COMMAND_INDEX;
-
-  const fuse = useMemo(
-    () =>
-      new Fuse(index, {
-        keys: ["title", "subtitle"],
-        threshold: 0.3,
-        includeScore: true,
-      }),
-    [index]
+  const { search, failed, retry } = useSearchIndex(open);
+  const results = useMemo(
+    () => open && search ? search(query, "palette").slice(0, MAX_RESULTS) : [],
+    [open, query, search],
   );
-
-  const results: CommandEntry[] = useMemo(() => {
-    if (!query.trim()) return index.slice(0, MAX_RESULTS);
-    return fuse
-      .search(query)
-      .slice(0, MAX_RESULTS)
-      .map((r) => r.item);
-  }, [query, fuse, index]);
 
   const openPalette = useCallback(() => {
     setOpen(true);
@@ -95,14 +88,6 @@ export default function CommandPalette() {
     setQuery("");
     setActiveIndex(0);
   }, []);
-
-  const navigate = useCallback(
-    (entry: CommandEntry) => {
-      closePalette();
-      router.push(entry.href);
-    },
-    [router, closePalette]
-  );
 
   // Listen for the custom event fired by Nav / Cmd+K handler
   useEffect(() => {
@@ -132,13 +117,17 @@ export default function CommandPalette() {
       }
       if (e.key === "Enter") {
         e.preventDefault();
-        if (results[activeIndex]) navigate(results[activeIndex]);
+        if (failed) retry();
+        else if (results[activeIndex]) {
+          // Trigger the same link as a mouse click, including new-tab behavior.
+          listRef.current?.querySelector<HTMLAnchorElement>('[aria-selected="true"]')?.click();
+        }
         return;
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [open, results, activeIndex, navigate, closePalette]);
+  }, [open, results, activeIndex, closePalette, failed, retry]);
 
   // Reset active index when results change
   useEffect(() => {
@@ -219,9 +208,11 @@ export default function CommandPalette() {
             role="combobox"
             aria-expanded={true}
             aria-controls="cmd-palette-listbox"
-            aria-activedescendant={results[activeIndex] ? `cmd-option-${results[activeIndex].id}` : undefined}
+            aria-activedescendant={results[activeIndex] ? `cmd-option-${activeIndex}` : undefined}
             aria-autocomplete="list"
-            placeholder="Search lessons, glossary, tools…"
+            aria-label="Search the academy"
+            placeholder="Search lessons, tracks, projects, tools, glossary…"
+            className="min-w-0"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             style={{
@@ -250,7 +241,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Results */}
-        <ul
+        <div
           ref={listRef}
           id="cmd-palette-listbox"
           role="listbox"
@@ -264,7 +255,7 @@ export default function CommandPalette() {
           }}
         >
           {results.length === 0 ? (
-            <li
+            <div
               style={{
                 padding: "20px 16px",
                 textAlign: "center",
@@ -272,20 +263,27 @@ export default function CommandPalette() {
                 fontSize: 14,
               }}
             >
-              No results for &ldquo;{query}&rdquo;. Try a broader word, like &ldquo;SEO&rdquo; or &ldquo;email&rdquo;.
-            </li>
+              {failed ? <button onClick={retry}>Search unavailable. Retry</button>
+                : !search ? "Loading search…"
+                : <>No results for &ldquo;{query}&rdquo;. Try a broader word, like &ldquo;SEO&rdquo; or &ldquo;email&rdquo;.</>}
+            </div>
           ) : (
             results.map((entry, i) => {
               const badge = TYPE_BADGE[entry.type];
               const isActive = i === activeIndex;
               return (
-                <li
-                  key={entry.id}
-                  id={`cmd-option-${entry.id}`}
+                <Link
+                  key={entry.href}
+                  href={entry.href}
+                  target={entry.type === "project" || entry.type === "lesson" ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  prefetch={false}
+                  tabIndex={-1}
+                  id={`cmd-option-${i}`}
                   role="option"
                   aria-selected={isActive}
                   onMouseEnter={() => setActiveIndex(i)}
-                  onClick={() => navigate(entry)}
+                  onClick={closePalette}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -358,11 +356,11 @@ export default function CommandPalette() {
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   )}
-                </li>
+                </Link>
               );
             })
           )}
-        </ul>
+        </div>
 
         {/* Footer hint */}
         <div

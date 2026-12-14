@@ -1,4 +1,4 @@
-import { fitTitle, clip, SITE_URL } from "@/lib/site";
+import { pageShare, fitTitle, clip, SITE_URL } from "@/lib/site";
 import { getCategory } from "@/lib/curriculum";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!term) return {};
   return {
     title: fitTitle(`${term.term}: Marketing Glossary`),
-    description: clip(term.definition),
+    ...pageShare(clip(term.definition), term.term, "Marketing glossary"),
     alternates: { canonical: `/glossary/${slug}` },
   };
 }

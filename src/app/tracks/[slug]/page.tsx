@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { TRACKS, getTrack } from "@/lib/tracks";
 import TrackLessonList from "@/components/TrackLessonList";
+import { TRACK_BIG_PROJECTS } from "@/lib/track-projects";
+import { projectXPAction, XP_VALUES } from "@/lib/engagement";
 import TrackShareButton from "@/components/TrackShareButton";
 import { fitTitle, clip, shareImage, SITE_URL } from "@/lib/site";
 
@@ -100,7 +102,11 @@ export default async function TrackDetailPage({ params }: Props) {
         </div>
 
         {/* Lesson list with client-side progress */}
-        <TrackLessonList track={track} />
+        <TrackLessonList track={track} milestones={(TRACK_BIG_PROJECTS[slug] ?? []).map(p => ({
+          id: p.id, title: p.title, afterLessonIndex: p.afterLessonIndex,
+          minutes: p.timeMinutes, capstone: !!p.capstone,
+          xp: XP_VALUES[projectXPAction(p.capstone)],
+        }))} />
       </div>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+import SearchQuerySync from "@/components/SearchQuerySync";
 import { ExternalLink } from "lucide-react";
 
 export type PricingTier = "Free" | "Freemium" | "Paid" | "Open Source";
@@ -62,6 +63,13 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
   const [activePricing, setActivePricing] = useState<PricingTier | "All">("All");
   const [page, setPage] = useState(1);
 
+  const applyQuery = useCallback((query: string) => {
+    setSearch(query);
+    setPage(1);
+    setActiveCategory("All");
+    setActivePricing("All");
+  }, []);
+
   const filtered = tools.filter((tool) => {
     const q = search.toLowerCase();
     const matchesSearch =
@@ -80,7 +88,7 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
   const safePage = Math.min(page, Math.max(1, totalPages));
   const paginated = filtered.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
 
-  const hasFilters = activeCategory !== "All" || activePricing !== "All";
+  const hasFilters = !!search || activeCategory !== "All" || activePricing !== "All";
 
   function clearAll() {
     setActiveCategory("All");
@@ -96,15 +104,18 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
 
   return (
     <>
+      <SearchQuerySync onQuery={applyQuery} />
       <style dangerouslySetInnerHTML={{ __html: toolCardCss }} />
       <div className="flex flex-col gap-6 font-ui-sans">
         {/* Search */}
         <input
-          type="text"
+          id="tool-search"
+          aria-label="Search tools"
+          type="search"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           placeholder="Search tools by name, description, or tag..."
-          className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors text-sm"
+          className="scroll-mt-24 w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors text-sm"
         />
 
         {/* Category filters */}
@@ -154,6 +165,7 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
               <span className="text-[var(--muted-foreground)]">
                 Filtered:{" "}
                 {[
+                  search,
                   activeCategory !== "All" ? activeCategory : null,
                   activePricing !== "All" ? activePricing : null,
                 ]
@@ -188,9 +200,9 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
                 gap: "1.25rem",
               }}
             >
-              {paginated.map((tool) => (
+              {paginated.map((tool, index) => (
                 <div
-                  key={tool.name}
+                  key={`${tool.name}-${index}`}
                   className="tool-card"
                   style={{
                     background: "var(--card)",

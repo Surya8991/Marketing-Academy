@@ -1278,7 +1278,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Reducing form fields to only what fulfillment requires",
           lessonAnchor: "step-3----reduce-form-fields",
           theoryRecap:
-            "The lesson's Step 3 cites Baymard research: the median checkout asks for 14.88 fields but only needs 8 to fulfill an order. Company name, address line 2, phone (unless used for SMS), duplicate email confirmation, and separate billing address are the common cuts.",
+            "Baymard's 2024 benchmark found an average of 11.3 checkout fields. Most checkouts need only eight. Company name, address line 2, phone (unless used for SMS), duplicate email confirmation, and separate billing address are the common cuts.",
           question:
             "This 18-field FirstCry spec includes company name, a duplicate email field, and a separate billing address block. Which fields survive the cut, and which get removed or made optional?",
           toolName: "Google Sheets",

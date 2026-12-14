@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fitTitle, SITE_URL } from "@/lib/site";
+import { pageShare, fitTitle, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
 import CopyQuestionsButton from "./CopyQuestionsButton";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const total = section.conceptualQAs.length + section.scenarioQAs.length;
   return {
     title: fitTitle(`${section.title} 2026`),
-    description: `${total} real ${section.categoryLabel} interview questions with detailed answers, ${section.conceptualQAs.length} conceptual and ${section.scenarioQAs.length} scenario-based questions for 2026.`,
+    ...pageShare(`${total} real ${section.categoryLabel} interview questions with detailed answers, ${section.conceptualQAs.length} conceptual and ${section.scenarioQAs.length} scenario-based questions for 2026.`, section.categoryLabel, "Interview questions"),
     alternates: { canonical: `/interview-questions/${category}` },
   };
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { TOOLS, ToolCategory } from "@/lib/tools-directory";
+import type { ToolCategory } from "@/lib/tools-directory";
 
 const CATEGORIES: ToolCategory[] = [
   "SEO",
@@ -25,14 +25,14 @@ function slugify(name: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-export default function CompareSelector() {
+export default function CompareSelector({ tools }: { tools: { name: string; category: ToolCategory }[] }) {
   const router = useRouter();
   const [category, setCategory] = useState<ToolCategory>("SEO");
   const [toolA, setToolA] = useState("");
   const [toolB, setToolB] = useState("");
   const [error, setError] = useState("");
 
-  const filteredTools = TOOLS.filter((t) => t.category === category);
+  const filteredTools = tools.filter((t) => t.category === category);
 
   const handleCompare = (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PROJECTS_INDEX } from "@/lib/projects-index";
 import PortfolioClient from "@/components/PortfolioClient";
 import PageMasthead from "@/components/PageMasthead";
 
@@ -37,7 +36,7 @@ export default function PortfolioPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <PortfolioClient projects={PROJECTS_INDEX} />
+        <PortfolioClient />
       </section>
     </>
   );

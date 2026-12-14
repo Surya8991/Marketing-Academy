@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { PROJECTS_INDEX } from "@/lib/projects-index";
+import { projectCatalog, stepLessonUrls, trackProjects } from "@/lib/project-catalog";
+import ToolStack from "@/components/ToolStack";
 import { getProjectByCategoryAndId } from "@/lib/projects/lookup";
 import { getCategory } from "@/lib/curriculum";
 import PageMasthead from "@/components/PageMasthead";
@@ -29,16 +30,17 @@ const BASE = SITE_URL;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, slug } = await params;
-  const row = PROJECTS_INDEX.find((p) => p.category === category && p.id === slug);
+  const row = projectCatalog.find((p) => p.category === category && p.id === slug);
   if (!row) return {};
 
   // fitTitle drops the layout's "| Marketing Academy" suffix when it would push past 60 chars (Rule 79).
   const socialTitle = `${row.title} | Marketing Academy Projects`;
-  const project = await getProjectByCategoryAndId(category, slug);
+  const project = row.track ? trackProjects.find(p => p.id === slug && p.trackSlug === category)
+    : await getProjectByCategoryAndId(category, slug);
   const description = clip(
     project?.objective ?? `A hands-on ${row.archetype} project (~${row.timeMinutes} min) for the "${row.lessonTitle}" lesson.`,
   );
-  const { images, twitter } = shareImage(row.title, getCategory(category)?.title, "Practice project");
+  const { images, twitter } = shareImage(row.title, row.track ? row.lessonTitle : getCategory(category)?.title, row.capstone ? "Track capstone" : "Practice project");
 
   return {
     title: fitTitle(row.title),
@@ -51,13 +53,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { category, slug } = await params;
-  const row = PROJECTS_INDEX.find((p) => p.category === category && p.id === slug);
+  const row = projectCatalog.find((p) => p.category === category && p.id === slug);
   if (!row) notFound();
 
-  const project = await getProjectByCategoryAndId(category, slug);
+  const project = row.track ? trackProjects.find(p => p.id === slug && p.trackSlug === category)
+    : await getProjectByCategoryAndId(category, slug);
   if (!project) notFound();
 
-  const categoryTitle = getCategory(category)?.title ?? category;
+  const categoryTitle = row.track ? row.lessonTitle : getCategory(category)?.title ?? category;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -73,7 +76,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name: row.title,
-    description: `A hands-on ${row.archetype} project (~${row.timeMinutes} min) for the "${row.lessonTitle}" lesson.`,
+    description: clip(project.objective),
     url: `${BASE}/projects/${category}/${slug}`,
     learningResourceType: "Project",
     educationalUse: "practice",
@@ -97,7 +100,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </Link>
           <span>&middot;</span>
           <Link
-            href={`/learn/${category}/${row.lessonSlug}#project-${project.id}`}
+            href={row.track ? `/tracks/${category}#project-${project.id}` : `/learn/${category}/${row.lessonSlug}#project-${project.id}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[var(--accent)] transition-colors"
@@ -106,7 +109,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           </Link>
         </div>
 
-        <ProjectCard project={project} variant="full" />
+        <ProjectCard project={project} variant="full" companyName={row.companyName}
+          capstone={row.capstone} stepUrls={stepLessonUrls(row, project)}
+          tools={<ToolStack stack={project.toolStack} />} />
       </section>
     </>
   );

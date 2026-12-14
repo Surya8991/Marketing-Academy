@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import type { Metadata } from "next";
 import { ExternalLink, BookOpen, Users } from "lucide-react";
 import { RESOURCES, BOOKS, COMMUNITIES } from "@/lib/resources";
@@ -6,8 +7,7 @@ import PageMasthead from "@/components/PageMasthead";
 export const metadata: Metadata = {
   title: "Curated Resources",
   alternates: { canonical: "/resources" },
-  description:
-    "Every newsletter, course, channel, and community worth your time. Curated picks for marketers - no noise.",
+  ...pageShare("Every newsletter, course, channel, and community worth your time. Curated picks for marketers - no noise.", "Marketing Resources"),
 };
 
 const TIER_STYLES: Record<string, { bg: string; fg: string; label: string }> = {

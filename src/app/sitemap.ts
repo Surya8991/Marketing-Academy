@@ -3,7 +3,7 @@ import { CATEGORIES } from "@/lib/curriculum";
 import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { TRACKS } from "@/lib/tracks";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
-import { PROJECTS_INDEX } from "@/lib/projects-index";
+import { projectCatalog } from "@/lib/project-catalog";
 import { LESSON_DATES } from "@/lib/lesson-dates";
 import fs from "fs";
 import path from "path";
@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Every practice project has its own statically-generated, indexable page.
-  const projectRoutes: MetadataRoute.Sitemap = PROJECTS_INDEX.map((p) => ({
+  const projectRoutes: MetadataRoute.Sitemap = projectCatalog.map((p) => ({
     url: `${BASE}/projects/${p.category}/${p.id}`,
     priority: 0.6,
     changeFrequency: "monthly" as const,

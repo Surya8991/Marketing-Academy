@@ -43,14 +43,14 @@ export const env = envSchema.parse(withoutBlanks(process.env));
 export const adminEmails = env.ADMIN_EMAILS.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 export const superAdminEmails = env.SUPERADMIN_EMAILS.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 
-/** True only when every var required for real sign-in is present. */
+/** Allow session lookups when either provider in src/auth.ts is ready. */
 export function authConfigured(): boolean {
-  return Boolean(env.AUTH_SECRET && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  return emailAuthConfigured() || Boolean(env.AUTH_SECRET && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
 /**
  * True only when Gmail-SMTP magic-link sign-in is fully configured
- * (IMPROVEMENT_PLAN #26). This, not authConfigured()/Google, is the gate
+ * (IMPROVEMENT_PLAN #26). This is the narrower gate
  * that drives whether sign-in UI shows: Google OAuth stays wired in
  * src/auth.ts as a provider but is deliberately not the enabled path.
  */

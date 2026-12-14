@@ -7,10 +7,7 @@
  * them as interview-ready evidence: title, company, deliverable context,
  * and a link to the project's own dedicated page.
  *
- * Reads ONLY the slim ProjectCardData rows from projects-index.ts, never a
- * full Project (AGENTS.md Rule 41) — mirrors ProjectsClient.tsx's pattern,
- * including reusing CASE_COMPANIES for display names (the same precedent
- * ProjectsClient.tsx already sets for this exact "use client" context).
+ * The shared public catalog loads only after a local completion is found.
  *
  * "Export as JSON" builds a Blob client-side and triggers a download via a
  * transient <a download> + object URL, the standard browser pattern (this
@@ -20,9 +17,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Clock, Building2, ArrowUpRight, Download, Briefcase } from "lucide-react";
-import type { ProjectCardData } from "@/lib/projects-index";
+import { SITE_URL } from "@/lib/site";
 import type { ProjectTier, Archetype, ProjectMode } from "@/lib/projects/types";
-import { CASE_COMPANIES } from "@/lib/case-companies";
+import { useProjectCatalog } from "@/lib/useProjectCatalog";
 import { getProjectProgress, PROJECT_TOGGLE_EVENT } from "@/lib/projects-progress";
 
 const TIER_LABELS: Record<ProjectTier, string> = { mini: "Mini", core: "Core", big: "Big" };
@@ -65,11 +62,7 @@ const cardCss = `
 }
 `;
 
-type PortfolioClientProps = {
-  projects: ProjectCardData[];
-};
-
-export default function PortfolioClient({ projects }: PortfolioClientProps) {
+export default function PortfolioClient() {
   // Completed-ids read happens client-side only (localStorage), so start
   // empty and populate after mount, avoiding an SSR/client hydration
   // mismatch (the same pattern MarkComplete.tsx and Quiz.tsx use).
@@ -82,17 +75,19 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
     return () => window.removeEventListener(PROJECT_TOGGLE_EVENT, handler);
   }, []);
 
-  if (completedIds === null) {
+  const { rows, loading, failed, retry } = useProjectCatalog(!!completedIds?.length);
+  if (loading && failed) return <button onClick={retry}>Couldn’t load your projects. Retry</button>;
+  if (completedIds === null || loading) {
     // Loading/SSR placeholder, matches height roughly to avoid layout jump.
-    return <div style={{ minHeight: "200px" }} />;
+    return <p role="status" className="min-h-48">Loading your portfolio…</p>;
   }
 
-  const completed = projects.filter((p) => completedIds.includes(p.id));
+  const ids = new Set(completedIds);
+  const completed = (rows ?? []).filter(p => ids.has(p.id));
   const totalMinutes = completed.reduce((sum, p) => sum + p.timeMinutes, 0);
 
   function downloadJson() {
     const payload = completed.map((p) => {
-      const company = CASE_COMPANIES.find((c) => c.id === p.companyId);
       return {
         title: p.title,
         lesson: p.lessonTitle,
@@ -101,9 +96,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
         archetype: p.archetype,
         mode: p.mode,
         timeMinutes: p.timeMinutes,
-        company: company?.name ?? p.companyId,
+        company: p.companyName,
         conceptsCovered: p.conceptsCovered,
-        url: `https://marketingacademy.com/projects/${p.category}/${p.id}`,
+        url: `${SITE_URL}/projects/${p.category}/${p.id}`,
       };
     });
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -177,7 +172,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           }}
         >
           {completed.map((project) => {
-            const company = CASE_COMPANIES.find((c) => c.id === project.companyId);
+            const company = project.companyName;
             return (
               <div
                 key={project.id}
@@ -203,7 +198,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                       ...TIER_STYLES[project.tier],
                     }}
                   >
-                    {TIER_LABELS[project.tier]}
+                    {project.capstone ? "Capstone" : TIER_LABELS[project.tier]}
                   </span>
                   <span className="text-xs font-medium text-[var(--muted-foreground)]">
                     {ARCHETYPE_LABELS[project.archetype]}
@@ -225,7 +220,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                   {company && (
                     <span className="inline-flex items-center gap-1">
                       <Building2 size={12} />
-                      {company.name}
+                      {company}
                     </span>
                   )}
                 </div>

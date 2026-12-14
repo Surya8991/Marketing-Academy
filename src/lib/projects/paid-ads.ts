@@ -8426,7 +8426,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-event-id-pairing",
           concept: "Diagnosing double-counted conversions from a missing event_id",
-          lessonAnchor: "meta-capi-pixel-server-not-eitheror",
+          lessonAnchor: "meta-capi-pixel--server-not-eitheror",
           theoryRecap: "The lesson's Meta CAPI section explains that running Pixel and CAPI in parallel requires an identical event_id on both payloads for the same event, or Meta counts it twice, artificially lowering apparent CPA and causing Smart Bidding to over-spend chasing a target that isn't real.",
           question: "Of 15 purchase events logged this week, 15 fired from the Pixel and 15 fired from CAPI. Pairing them by order ID, 4 pairs share no matching event_id. What does the dashboard report versus what actually happened?",
           toolName: "Google Sheets",
@@ -8848,7 +8848,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-search-term-sort",
           concept: "Sorting a search terms report into negatives vs. Standard Search candidates",
-          lessonAnchor: "search-term-reporting-monitoring-adding-negatives",
+          lessonAnchor: "search-term-reporting-monitoring--adding-negatives",
           theoryRecap: "The lesson's workflow: export search terms, sort by conversions, add low-relevance bottom performers as negatives, and identify high-converting patterns as candidates for their own Standard Search brand campaign.",
           question: "Two rows stand out: 'robinhood app free download' (340 clicks, 0 conversions) and 'robinhood options trading fees explained' (85 clicks, 9 conversions). What does each become?",
           toolName: "Google Ads",

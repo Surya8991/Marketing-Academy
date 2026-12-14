@@ -1,6 +1,6 @@
 import { shareImage } from "@/lib/site";
 import type { Metadata } from "next";
-import { PROJECTS_INDEX } from "@/lib/projects-index";
+import { projectCatalog } from "@/lib/project-catalog";
 import ProjectsClient from "./ProjectsClient";
 import PageMasthead from "@/components/PageMasthead";
 
@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "Practice Projects",
   alternates: { canonical: "/projects" },
   description:
-    `Hands-on practice projects tied to real lessons: ${PROJECTS_INDEX.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies. Free-tool path on every one.`,
+    `Hands-on practice projects tied to real lessons: ${projectCatalog.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies. Free-tool path on every one.`,
   openGraph: {
     title: "Practice Projects | Marketing Academy",
     description:
-      `Hands-on practice projects tied to real lessons: ${PROJECTS_INDEX.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies.`,
+      `Hands-on practice projects tied to real lessons: ${projectCatalog.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies.`,
     type: "website",
     images: shareImage("Practice Projects").images,
   },
@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const totalProjects = PROJECTS_INDEX.length;
-  const categories = new Set(PROJECTS_INDEX.map((p) => p.category));
-  const companies = new Set(PROJECTS_INDEX.map((p) => p.companyId));
-  const totalMinutes = PROJECTS_INDEX.reduce((sum, p) => sum + p.timeMinutes, 0);
+  const totalProjects = projectCatalog.length;
+  const categories = new Set(projectCatalog.filter(p => !p.track).map(p => p.category));
+  const companies = new Set(projectCatalog.map((p) => p.companyName));
+  const totalMinutes = projectCatalog.reduce((sum, p) => sum + p.timeMinutes, 0);
 
   const stats = [
     { code: "01", value: String(totalProjects), label: `Project${totalProjects === 1 ? "" : "s"}` },
@@ -46,12 +46,11 @@ export default function ProjectsPage() {
           Practice Projects
         </h1>
         <p className="text-lg text-[var(--muted-foreground)] max-w-2xl mb-8 font-ui-sans leading-relaxed">
-          Reading a lesson tells you the answer.{" "}
+          Put what you learned to work. Choose from{" "}
           <span className="text-[var(--foreground)] font-medium">
             {totalProjects} hands-on project{totalProjects === 1 ? "" : "s"}
           </span>{" "}
-          makes you use it, on a real dashboard, under a clock, with something at stake, every one built on a{" "}
-          <span className="text-[var(--foreground)] font-medium">real, cited case company</span>.
+          and practice making decisions with a deadline, a budget or a customer problem to solve.
         </p>
 
         {/* Stats — same specimen-row pattern as Home's credibility strip */}
@@ -68,7 +67,14 @@ export default function ProjectsPage() {
 
       {/* Interactive client section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <ProjectsClient projects={PROJECTS_INDEX} />
+        <ProjectsClient
+          initial={[...projectCatalog].sort((a, b) => a.timeMinutes - b.timeMinutes).slice(0, 9)}
+          total={totalProjects}
+          categories={Array.from(new Set(projectCatalog.map(p => p.category))).sort()}
+          archetypes={Array.from(new Set(projectCatalog.map(p => p.archetype))).sort()}
+          modes={Array.from(new Set(projectCatalog.map(p => p.mode))).sort()}
+          tiers={Array.from(new Set(projectCatalog.map(p => p.tier)))}
+        />
       </section>
     </>
   );

@@ -15,10 +15,7 @@
  * entry"). When not found, we fall back to ToolRef.inlineUrl/inlinePricing,
  * and to a letter-avatar in place of an emoji.
  *
- * No "use client" needed here: no state, no event handlers, only a fully
- * static <a> for pricing/emoji resolution. The component that imports this
- * (ProjectCard) is a client component, that's fine per Next's server-can-
- * import-client rule (and this file needs none of that itself).
+ * Rendered on the server and passed as a slot to ProjectCard.
  */
 
 import { TOOLS, type PricingTier } from "@/lib/tools-directory";
@@ -58,7 +55,7 @@ function letterAvatar(name: string) {
 function ToolRow({ tool }: { tool: ToolRef }) {
   const matched = TOOLS.find((t) => t.name === tool.toolName);
   const pricing: PricingTier | undefined = matched?.pricing ?? tool.inlinePricing;
-  const href = matched ? "/tools" : tool.inlineUrl;
+  const href = matched ? `/tools?${new URLSearchParams({ q: tool.toolName })}#tool-search` : tool.inlineUrl;
 
   return (
     <div

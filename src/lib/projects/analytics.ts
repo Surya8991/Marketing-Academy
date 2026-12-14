@@ -2282,7 +2282,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-key-event-triage",
           concept: "Marking only the real ones as key events",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook says to flag only bottom-of-funnel events as GA4 key events. Upstream signals stay as regular events so smart bidding doesn't optimize toward the cheapest, least valuable action.",
           question:
@@ -2398,7 +2398,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-plain-english-inventory",
           concept: "Writing a conversion inventory before opening a tag manager",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook step 1 says to list every event that matters, in plain English, before touching a tag manager, and assign each a monetary value even if estimated.",
           question:
@@ -2431,7 +2431,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-ga4-name-mapping",
           concept: "Using GA4's recommended event names",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook step 2 says to stick to GA4's recommended event names in snake_case wherever they fit, because Google's automated reports and Ads integrations only light up for those names.",
           question:
@@ -2791,7 +2791,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-saturation-read",
           concept: "Reading saturation curves to spot over-invested channels",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook step 6 says: fit the response curves, then solve for the spend mix that maximizes revenue at the current budget. A channel past its saturation point returns less per dollar than one still climbing its curve.",
           question:
@@ -2899,7 +2899,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-calibrate-prior",
           concept: "Calibrating MMM against experimental ground truth (the step amateurs skip)",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "Step 5 of the lesson's playbook: run geo-lift or conversion-lift tests on your two biggest channels and use the measured lifts as priors. Uncalibrated MMM is astrology.",
           question:
@@ -2957,7 +2957,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-stress-test",
           concept: "Stress-testing a reallocation at plus/minus 20% budget",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "Step 6: use the fitted response curves to solve for the spend mix that maximizes revenue at the current budget, then stress-test at plus/minus 20% budget.",
           question:
@@ -4674,7 +4674,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-prioritize-next-action",
           concept: "Prioritizing first-party data and server-side tagging over dead APIs",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook ranks server-side tagging, first-party identifiers, and consent-mode modeling above piloting any surviving Privacy Sandbox API, because those are the pieces that carry measurement whether or not Chrome ever changes cookie behavior.",
           question:
@@ -4751,7 +4751,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-benchmark-forecast",
           concept: "Consent Mode v2 and modeled conversions",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook item 3 says Google Ads and GA4 lean on consent mode v2 plus modeling for unconsented traffic, enforced in the EU since March 2024. The lesson's example callout cites real 2024 field data: Protected Audience added latency and reduced relevance versus cookies, and Attribution Reporting delivered noisy, delayed counts, with Criteo reporting roughly 40 percent lower ARA-measured conversions than their cookie baseline.",
           question:

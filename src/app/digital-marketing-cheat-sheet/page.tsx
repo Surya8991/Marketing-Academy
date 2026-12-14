@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PrintButton from "./PrintButton";
-import { SITE_URL } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
 
 const tableStyle: React.CSSProperties = {
   width: "100%",
@@ -40,9 +40,8 @@ const sectionHeadingStyle: React.CSSProperties = {
 
 export const metadata = {
   alternates: { canonical: "/digital-marketing-cheat-sheet" },
-  title: "Digital Marketing Cheat Sheet 2025: Key Metrics, Formulas & Benchmarks",
-  description:
-    "Quick-reference cheat sheet: marketing metrics, funnel stages, SEO, paid ads, email benchmarks, AI/GEO tactics, and social media stats for 2025.",
+  title: "Digital Marketing Formulas and 2025 Benchmarks",
+  ...pageShare("Quick-reference cheat sheet: marketing metrics, funnel stages, SEO, paid ads, email benchmarks, AI/GEO tactics, and social media stats for 2025.", "Digital Marketing Formulas and 2025 Benchmarks"),
 };
 
 export default function CheatSheetPage() {
@@ -111,7 +110,7 @@ export default function CheatSheetPage() {
               marginBottom: "0.5rem",
             }}
           >
-            Digital Marketing Cheat Sheet 2025
+            Digital Marketing Formulas and Benchmarks
           </h1>
           <p
             style={{
@@ -121,7 +120,7 @@ export default function CheatSheetPage() {
             }}
           >
             Metrics, formulas, benchmarks, AI/GEO tactics, and social stats,
-            every number you need in one page. Updated for 2025.
+            with 2025 benchmarks for historical context. Compare them with your own recent results.
           </p>
         </div>
         <PrintButton />

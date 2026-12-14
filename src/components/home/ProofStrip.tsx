@@ -6,7 +6,7 @@ const PROOF_POINTS = [
   { code: "01", label: "Free to read", desc: "No email gate or paywall" },
   { code: "02", label: "Sourced", desc: "Stats come with citations" },
   { code: "03", label: "Quiz after every lesson", desc: "Check what stuck" },
-  { code: "04", label: "Hindi, Tamil & Telugu", desc: "Video picks in every lesson" },
+  { code: "04", label: "Hindi, Tamil & Telugu", desc: "Video picks and channel searches" },
 ];
 
 export default function ProofStrip() {

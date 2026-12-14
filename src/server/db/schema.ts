@@ -67,6 +67,13 @@ export const verificationTokens = sqliteTable("verificationTokens", {
   expires: integer("expires", { mode: "timestamp_ms" }).notNull(),
 }, (t) => ({ pk: primaryKey({ columns: [t.identifier, t.token] }) }));
 
+// One short-lived counter per account. No IPs, audited URLs or page content.
+export const geoAuditLimits = sqliteTable("geoAuditLimits", {
+  userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  count: integer("count").notNull(),
+  resetAt: integer("resetAt").notNull(), // Unix seconds from the database clock
+});
+
 // --- App table ---
 export const progress = sqliteTable("progress", {
   userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),

@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import Link from "next/link";
 import { BookOpen, FileText, Trophy } from "lucide-react";
 import { CATEGORIES } from "@/lib/curriculum";
@@ -10,7 +11,7 @@ const QUESTION_COUNT = Object.values(QUIZZES).reduce((sum, q) => sum + q.length,
 
 export const metadata: Metadata = {
   title: "Marketing Quizzes | Test Your Knowledge",
-  description: `Test your marketing knowledge with ${QUESTION_COUNT.toLocaleString("en-US")} quiz questions across ${CATEGORIES.length} topics: SEO, Paid Ads, Growth, Email, Analytics, AI Marketing and more. Free interactive quizzes.`,
+  ...pageShare(`Test your marketing knowledge with ${QUESTION_COUNT.toLocaleString("en-US")} quiz questions across ${CATEGORIES.length} topics: SEO, Paid Ads, Growth, Email, Analytics, AI Marketing and more. Free interactive quizzes.`, "Marketing Quizzes"),
   alternates: { canonical: "/quizzes" },
 };
 

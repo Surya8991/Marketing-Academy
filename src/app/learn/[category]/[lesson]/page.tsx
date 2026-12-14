@@ -6,18 +6,20 @@ import ReadingProgress from "@/components/ReadingProgress";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import Quiz from "@/components/Quiz";
 import { QUIZZES } from "@/lib/quizzes";
+import { projectPreview } from "@/lib/project-catalog";
 import ProjectList from "@/components/ProjectList";
 import type { Project } from "@/lib/projects/types";
 import ShareButtons from "@/components/ShareButtons";
 import BookmarkButton from "@/components/BookmarkButton";
 import RelatedLessons from "@/components/RelatedLessons";
-import RelatedConcepts from "@/components/RelatedConcepts";
 import LessonNotes from "@/components/LessonNotes";
-import LessonResources from "@/components/LessonResources";
+import { lessonResourceComponents } from "@/components/LessonResources";
+import type { MDXProps } from "mdx/types";
 import LessonViewTracker from "@/components/LessonViewTracker";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { LESSON_DATES } from "@/lib/lesson-dates";
+import { AUTHOR } from "@/lib/author";
 import { parseFaq } from "@/lib/faq";
 import { fitTitle, clip, SITE_URL } from "@/lib/site";
 import fs from "fs";
@@ -82,7 +84,7 @@ export default async function LessonPage({ params }: Props) {
   const lessonRef = cat.lessons.find((l) => l.slug === lesson);
   const sourceCat = lessonRef?.sourceCategory ?? category;
 
-  let LessonContent!: React.ComponentType;
+  let LessonContent!: React.ComponentType<MDXProps>;
   let lessonMeta: { title: string; level: string; summary: string; relatedConcepts?: string[] } | undefined;
   try {
     const mod = await import(`@/content/${sourceCat}/${lesson}.mdx`);
@@ -147,7 +149,7 @@ export default async function LessonPage({ params }: Props) {
     name: lessonMeta?.title ?? lesson,
     description: lessonMeta?.summary ?? "",
     url: `${BASE}/learn/${sourceCat}/${lesson}`,
-    author: { "@type": "Organization", name: "Marketing Academy", url: BASE },
+    author: { "@type": "Person", name: AUTHOR.name, url: `${BASE}${AUTHOR.url}`, sameAs: AUTHOR.sameAs },
     publisher: {
       "@type": "Organization",
       name: "Marketing Academy",
@@ -237,6 +239,14 @@ export default async function LessonPage({ params }: Props) {
                   {lessonMeta.summary}
                 </p>
               )}
+              <Link href={AUTHOR.url} className="inline-flex items-center gap-2 w-fit mb-4 group">
+                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--muted)] border border-[var(--border)] font-data text-xs font-semibold text-[var(--accent)]">
+                  {AUTHOR.initials}
+                </span>
+                <span className="text-sm font-ui-sans text-[var(--muted-foreground)]">
+                  By <span className="text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">{AUTHOR.name}</span>
+                </span>
+              </Link>
               <div className="flex items-center gap-2 flex-wrap font-data text-xs tabular-nums text-[var(--muted-foreground)]">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                 <span>{lessonMeta?.level}</span>
@@ -281,10 +291,8 @@ export default async function LessonPage({ params }: Props) {
 
             {/* MDX content */}
             <article className="prose prose-slate max-w-none">
-              <LessonContent />
+              <LessonContent components={lessonResourceComponents(sourceCat, lesson)} />
             </article>
-
-            <LessonResources slug={lesson} />
 
             {/* Practice: Quiz / Projects / Notes as a matched set of
                 accordion cards (docs-style redesign, Session 75). Quiz has no
@@ -313,16 +321,10 @@ export default async function LessonPage({ params }: Props) {
                 </details>
               )}
 
-              {hasProjects && <ProjectList projects={lessonProjects} category={sourceCat} />}
+              {hasProjects && <ProjectList projects={lessonProjects.map(projectPreview)} category={sourceCat} />}
 
               <LessonNotes category={sourceCat} slug={lesson} />
             </div>
-
-            {/* Related Concepts (curated, when the lesson has them) sits above
-                the broader "You Might Also Like" pick, as its own cards
-                rather than folded into an accordion — it's where the reader
-                goes next, not a practice action. */}
-            <RelatedConcepts category={sourceCat} slugs={lessonMeta?.relatedConcepts} />
 
             {category === "tools" && (
               <div className="mt-10 p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
@@ -341,9 +343,9 @@ export default async function LessonPage({ params }: Props) {
               </div>
             )}
 
-            <RelatedLessons currentCategory={category} currentSlug={lesson} level={lessonMeta?.level ?? "Beginner"} />
+            <RelatedLessons category={category} slug={lesson} slugs={lessonMeta?.relatedConcepts} />
 
-            <nav className="grid grid-cols-2 gap-3 mt-10">
+            <nav aria-label="Previous and next lessons" className="grid grid-cols-2 gap-3 mt-8">
               {prev ? (
                 <Link
                   href={`/learn/${prev.categorySlug}/${prev.slug}`}

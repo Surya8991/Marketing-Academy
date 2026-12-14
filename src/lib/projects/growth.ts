@@ -709,7 +709,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-sample-size-check",
           concept: "Calculating required sample size before launch",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 2 requires calculating sample size from baseline rate, MDE, 95% confidence, and 80% power before launch, not checking it after the fact.",
           question:
@@ -819,7 +819,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-hypothesis",
           concept: "Writing a testable hypothesis",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 1 requires the template 'Because we observed [data], we believe [change] will cause [metric] to improve by [amount] for [audience].' If you cannot fill every blank, it is a guess, not a hypothesis.",
           question:
@@ -851,7 +851,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-sample-size-calc",
           concept: "Calculating required sample size before launch",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 2 requires four inputs before launch: baseline conversion rate, minimum detectable effect, 95% confidence, and 80% power.",
           question:
@@ -883,7 +883,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-metrics",
           concept: "Picking one primary metric with guardrail metrics",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 3 requires committing to one primary decision metric before launch, plus guardrail metrics tracked to catch regressions without deciding the winner.",
           question:
@@ -1192,7 +1192,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-map-the-four-parts",
           concept: "Mapping input, action, output, and re-investment",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook says a real loop must answer four questions without ever saying 'and then we run an ad': what triggers a cycle (input), what happens inside the product (action), what artifact gets produced (output), and how that artifact becomes a fresh input.",
           question:
@@ -1268,7 +1268,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-calculate-loop-factor",
           concept: "Calculating the loop factor from conversion, yield, and velocity",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson defines loop factor as conversion rate x yield rate x loop velocity, multiplied together, with 1.0 as the break-even line between leaking and compounding.",
           question:
@@ -3165,7 +3165,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-find-aha-behavior",
           concept: "Finding the aha behavior via cohort comparison",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 1 says: pull the retained-past-day-30 cohort and the churned-before-day-30 cohort, then look for the earliest behavior that separates them. The activation event is not the behavior most hosts do, it is the behavior that correlates with sticking around.",
           question:

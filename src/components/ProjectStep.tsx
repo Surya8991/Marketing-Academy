@@ -27,6 +27,7 @@ import {
 
 type Props = {
   step: ProjectStepData;
+  lessonUrl: string;
 };
 
 const OWNER_LABEL: Record<ProjectStepData["owner"], string> = {
@@ -72,7 +73,7 @@ const EFFORT_STYLE: Record<Effort, { background: string; color: string; border: 
   },
 };
 
-export default function ProjectStep({ step }: Props) {
+export default function ProjectStep({ step, lessonUrl }: Props) {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -100,7 +101,9 @@ export default function ProjectStep({ step }: Props) {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex flex-col gap-1 min-w-0">
           <a
-            href={`#${step.lessonAnchor}`}
+            href={lessonUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold w-fit hover:underline"
             style={{ color: "var(--accent)" }}
           >

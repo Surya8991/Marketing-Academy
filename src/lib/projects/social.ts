@@ -318,7 +318,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-one-goal-per-channel",
           concept: "Assigning one goal per channel",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 4 says each channel gets exactly one job, awareness, traffic, leads, or direct sales. Mixing goals produces content that does none of them well.",
           question:
@@ -426,7 +426,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-define-audience",
           concept: "Defining one specific audience",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 1 requires a single written sentence: who exactly you're talking to. If you can't write that sentence, you're not ready to pick a platform.",
           question:
@@ -457,7 +457,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-map-to-platform",
           concept: "Mapping audience to platform demographics",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 2 demographic table maps under-25 lifestyle audiences to TikTok, Instagram Reels, and YouTube Shorts, and visual products to Instagram and Pinterest.",
           question:
@@ -487,7 +487,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-cadence-and-metric",
           concept: "Setting a sustainable posting cadence",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 5 recommends 3 quality posts per week for 12 weeks over a burst of posts followed by silence, and Step 4 requires one goal and one metric per channel.",
           question:
@@ -3943,7 +3943,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "threads-cadence-audit-step-1",
           concept: "Ranking signal order: reply depth, time spent, follows, likes, reposts",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's ranking model weights reply depth, time spent reading the post, follows generated, likes, then reposts, with recency only as a tiebreaker. A post's first 30 minutes of reply activity determines whether the algorithm boosts it into the For You feed at all.",
           question:

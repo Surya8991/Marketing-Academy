@@ -11,20 +11,30 @@
  * Collapsed by default: the lesson page accumulated a lot of post-content
  * sections (resources, quiz, projects, notes, related, prev/next), so this
  * section starts closed behind a one-line summary + toggle rather than
- * rendering both full project cards open on page load. Each ProjectCard's
- * own internal expand/collapse state (its "Open project" button) is
- * unaffected by this outer toggle.
+ * rendering both full project cards open on page load. Direct links from the catalog expand the associated preview.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp, ClipboardList } from "lucide-react";
 import ProjectCard from "./ProjectCard";
-import type { Project } from "@/lib/projects/types";
+import type { ProjectPreview } from "@/lib/project-catalog";
 
-export default function ProjectList({ projects, category }: { projects: Project[]; category: string }) {
+export default function ProjectList({ projects, category }: { projects: ProjectPreview[]; category: string }) {
   const [open, setOpen] = useState(false);
 
-  if (!projects || projects.length === 0) return null;
+  useEffect(() => {
+    function revealProject() {
+      const id = window.location.hash.slice(1);
+      if (!projects.some(p => id === "project-" + p.id)) return;
+      setOpen(true);
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
+    revealProject();
+    window.addEventListener("hashchange", revealProject);
+    return () => window.removeEventListener("hashchange", revealProject);
+  }, [projects]);
+
+  if (!projects.length) return null;
 
   // Small "concept map" nice-to-have: concepts covered by 2+ projects in
   // this list, so a learner can see at a glance what's reinforced twice.
@@ -68,7 +78,7 @@ export default function ProjectList({ projects, category }: { projects: Project[
           this list is the only internal link most project pages get. */}
       <div className="flex flex-col gap-4 mt-4" hidden={!open}>
         {projects.map((p) => (
-          <ProjectCard project={p} category={category} key={p.id} id={`project-${p.id}`} />
+          <ProjectCard variant="preview" companyName={p.companyName} project={p} category={category} key={p.id} id={`project-${p.id}`} />
         ))}
       </div>
     </section>

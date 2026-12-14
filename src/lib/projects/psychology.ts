@@ -58,7 +58,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-honesty-check",
           concept: "Auditing whether urgency and scarcity claims are honest",
-          lessonAnchor: "where-it-backfires-ethical-limits",
+          lessonAnchor: "where-it-backfires--ethical-limits",
           theoryRecap:
             "The lesson's clean test is: if the customer found out exactly how the persuasion worked, would they still feel respected? Fabricated urgency, like a countdown that resets on refresh, fails that test and has drawn real regulatory fines.",
           question:
@@ -2306,7 +2306,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           label: "Day 14: Recovering from the Fake-Urgency Backlash",
           elapsed: "Day 14",
           concept: "Sludge vs nudge ethical line",
-          lessonAnchor: "where-it-backfires-ethical-limits",
+          lessonAnchor: "where-it-backfires--ethical-limits",
           situation:
             "The fake countdown timer is still live. Cancellations are up, not down, and a consumer-advocacy newsletter has flagged Chewy alongside other 'dark pattern' subscription complaints.",
           dashboard: "Month-1 Autoship retention: 64% (down from 71%). App Store rating: dropped from 4.7 to 4.4 in two weeks.",
@@ -2450,7 +2450,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-classify-nudge-vs-sludge",
           concept: "Distinguishing an ethical nudge from sludge",
-          lessonAnchor: "where-it-backfires-ethical-limits",
+          lessonAnchor: "where-it-backfires--ethical-limits",
           theoryRecap:
             "The lesson defines sludge, Thaler's term, as choice architecture that benefits the architect at the chooser's expense: fake countdowns, hidden opt-outs, confirmshaming, roach-motel cancellation flows.",
           question: "For every mechanism you logged, is the underlying claim true and the opt-out visible in the same screen? Which ones pass, and which ones would you flag to legal?",
@@ -2642,7 +2642,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-ethical-test",
           concept: "The face-to-face ethical test",
-          lessonAnchor: "where-it-backfires-ethical-limits",
+          lessonAnchor: "where-it-backfires--ethical-limits",
           theoryRecap:
             "The ethical line is whose interest the default serves: would you be comfortable explaining the default to the customer face-to-face? If no, redesign it.",
           question:

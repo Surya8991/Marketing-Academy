@@ -1,76 +1,90 @@
-import { CATEGORIES } from "@/lib/curriculum";
+import { CATEGORIES, type Level } from "@/lib/curriculum";
 import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { TOOLS } from "@/lib/tools-directory";
 import { TRACKS } from "@/lib/tracks";
+import { projectCatalog } from "@/lib/project-catalog";
 
 export type CommandEntry = {
-  id: string;
-  type: "lesson" | "glossary" | "tool" | "nav" | "track";
+  type: "lesson" | "glossary" | "tool" | "nav" | "track" | "project";
   title: string;
   subtitle?: string;
   href: string;
+  category?: string;
+  level?: Level;
+  alsoIn?: string[];
 };
 
 const NAV_ENTRIES: CommandEntry[] = [
-  { id: "nav-home",         type: "nav", title: "Home",          href: "/" },
-  { id: "nav-learn",        type: "nav", title: "Learn All",     href: "/learn" },
-  { id: "nav-tracks",       type: "nav", title: "Tracks",        href: "/tracks" },
-  { id: "nav-glossary",     type: "nav", title: "Glossary",      href: "/glossary" },
-  { id: "nav-tools",        type: "nav", title: "Tools",         href: "/tools" },
-  { id: "nav-search",       type: "nav", title: "Search",        href: "/search" },
-  { id: "nav-achievements", type: "nav", title: "Achievements",  href: "/achievements" },
-  { id: "nav-skill-map",    type: "nav", title: "Skill Map",     href: "/skill-map" },
+  { type: "nav", title: "Home", href: "/" },
+  { type: "nav", title: "Learn All", href: "/learn" },
+  { type: "nav", title: "Tracks", href: "/tracks" },
+  { type: "nav", title: "Glossary", href: "/glossary" },
+  { type: "nav", title: "Tools", href: "/tools" },
+  { type: "nav", title: "Projects", href: "/projects" },
+  { type: "nav", title: "Search", href: "/search" },
+  { type: "nav", title: "Achievements", href: "/achievements" },
+  { type: "nav", title: "Skill Map", href: "/skill-map" },
 ];
 
-function toSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
+// Server only. Both search interfaces load this public projection on demand.
 export function buildCommandIndex(): CommandEntry[] {
-  const lessons: CommandEntry[] = CATEGORIES.flatMap((cat) =>
-    cat.lessons.map((l) => ({
-      id: `lesson-${cat.slug}/${l.slug}`,
-      type: "lesson" as const,
-      title: l.title,
-      subtitle: cat.title,
-      href: `/learn/${cat.slug}/${l.slug}`,
-    }))
-  );
+  const entries = [...NAV_ENTRIES];
+  const aliases = new Map<string, string[]>();
+  for (const category of CATEGORIES) {
+    for (const lesson of category.lessons) {
+      if (!lesson.sourceCategory) continue;
+      const key = `${lesson.sourceCategory}/${lesson.slug}`;
+      aliases.set(key, [...(aliases.get(key) ?? []), category.slug]);
+    }
+  }
+  for (const category of CATEGORIES) {
+    for (const lesson of category.lessons) {
+      if (lesson.sourceCategory) continue;
+      const key = `${category.slug}/${lesson.slug}`;
+      entries.push({
+        type: "lesson",
+        title: lesson.title,
+        subtitle: lesson.summary,
+        href: `/learn/${key}`,
+        category: category.slug,
+        level: lesson.level,
+        alsoIn: aliases.get(key),
+      });
+    }
+  }
 
-  const glossary: CommandEntry[] = GLOSSARY_TERMS.map((g) => ({
-    id: `glossary-${g.slug}`,
-    type: "glossary" as const,
-    title: g.term,
-    subtitle: g.definition.slice(0, 60) + "...",
-    href: `/glossary/${g.slug}`,
-  }));
-
-  const tools: CommandEntry[] = TOOLS.map((t) => {
-    const slug = toSlug(t.name);
-    return {
-      id: `tool-${slug}`,
-      type: "tool" as const,
-      title: t.name,
-      subtitle: t.category,
-      href: `/tools#${slug}`,
-    };
-  });
-
-  // Session 85 branch-cleanup follow-up: tracks were never indexed in search
-  // or the command palette at all (only lessons/glossary/tools/nav), so a
-  // learner searching "SEO track" or "B2B marketer" found nothing.
-  const tracks: CommandEntry[] = TRACKS.map((t) => ({
-    id: `track-${t.slug}`,
-    type: "track" as const,
-    title: t.title,
-    subtitle: `${t.lessons.length}-lesson track`,
-    href: `/tracks/${t.slug}`,
-  }));
-
-  return [...NAV_ENTRIES, ...lessons, ...tracks, ...glossary, ...tools];
+  for (const track of TRACKS) {
+    entries.push({
+      type: "track",
+      title: track.title,
+      subtitle: `${track.lessons.length} lessons · ${track.description}`,
+      href: `/tracks/${track.slug}`,
+    });
+  }
+  for (const term of GLOSSARY_TERMS) {
+    entries.push({
+      type: "glossary",
+      title: term.term,
+      subtitle: term.definition,
+      href: `/glossary/${term.slug}`,
+    });
+  }
+  // The directory lists some tools more than once under the same name.
+  for (const tool of new Map(TOOLS.map(t => [t.name, t])).values()) {
+    entries.push({
+      type: "tool",
+      title: tool.name,
+      subtitle: `${tool.category} · ${tool.pricing} · ${tool.description}`,
+      href: `/tools?${new URLSearchParams({ q: tool.name })}#tool-search`,
+    });
+  }
+  for (const project of projectCatalog) {
+    entries.push({
+      type: "project",
+      title: project.title,
+      subtitle: `${project.lessonTitle} · ${project.timeMinutes} min`,
+      href: `/projects/${project.category}/${project.id}`,
+    });
+  }
+  return entries;
 }
-
-export const COMMAND_INDEX: CommandEntry[] = buildCommandIndex();

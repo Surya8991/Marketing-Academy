@@ -60,6 +60,13 @@ describe("PROGRESS_CHANGED_EVENT fires from every progress-writing function", ()
     assert.equal(fired, 1);
   });
 
+  test("only the track capstone earns 100 XP and a repeat click earns nothing", async () => {
+    const { addXP, projectXPAction } = await import("../src/lib/engagement.js");
+    assert.equal(addXP(projectXPAction(false), "milestone").xp, 40);
+    assert.equal(addXP(projectXPAction(true), "capstone").xp, 140);
+    assert.equal(addXP(projectXPAction(true), "capstone").xp, 140);
+  });
+
   test("engagement.ts addXP() fires once on a real award, not on the dedupe no-op branch", async () => {
     const { addXP } = await import("../src/lib/engagement.js");
     let fired = 0;

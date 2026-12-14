@@ -13,7 +13,7 @@
  *     regardless of entry point.
  *   - "full": the same summary header, but instead of the link, the
  *     mode-specific body always renders:
- *       - project.steps        -> one <ProjectStep step={s} /> row per step
+ *       - project.steps        -> one ProjectStep row per step
  *                                  (diagnostic/audit/teardown-as-steps)
  *       - project.stages        -> <SimulationRunner stages liveTrack />
  *       - project.teardownItems -> <TeardownItemCard item={item} /> per item
@@ -52,10 +52,10 @@ import { ArrowUpRight, CheckCircle2, Circle, Download, HelpCircle } from "lucide
 import ProjectStep from "./ProjectStep";
 import SimulationRunner from "./SimulationRunner";
 import TeardownItemCard from "./TeardownItemCard";
-import ToolStack from "./ToolStack";
+import type { ProjectPreview } from "@/lib/project-catalog";
 import DecisionBox from "./DecisionBox";
 import OutputSample from "./OutputSample";
-import { CASE_COMPANIES } from "@/lib/case-companies";
+
 import type { Project, ProjectTier } from "@/lib/projects/types";
 import {
   isProjectComplete,
@@ -63,7 +63,7 @@ import {
   markProjectIncomplete,
   PROJECT_TOGGLE_EVENT,
 } from "@/lib/projects-progress";
-import { addXP, ENGAGEMENT_EVENT } from "@/lib/engagement";
+import { addXP, ENGAGEMENT_EVENT, projectXPAction, XP_VALUES } from "@/lib/engagement";
 import { checkAchievements } from "@/lib/achievements";
 
 const tierLabels: Record<ProjectTier, string> = {
@@ -138,16 +138,14 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title?: string
   );
 }
 
-type Props = {
-  project: Project;
-  id?: string;
-  /** Needed to build the "Open project" link (/projects/{category}/{id}). Unused in "full" variant. */
-  category?: string;
-  /** "preview" (default) links out to the dedicated page; "full" renders the body inline, no link. */
-  variant?: "preview" | "full";
-};
+type Props = { id?: string; companyName: string } & (
+  | { variant: "preview"; project: ProjectPreview; category: string; tools?: never; stepUrls?: never }
+  | { variant: "full"; project: Project; tools: React.ReactNode; stepUrls: string[]; capstone?: boolean }
+);
 
-export default function ProjectCard({ project, id, category, variant = "preview" }: Props) {
+export default function ProjectCard(props: Props) {
+  const { project, id, companyName, variant, tools, stepUrls } = props;
+  const isCapstone = props.variant === "full" && props.capstone;
   // The dedicated project page has no other h1, so the full variant's title is the page heading.
   const TitleTag = variant === "full" ? "h1" : "h3";
   // Initial false matches SSR output exactly (localStorage is client-only),
@@ -174,7 +172,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
     setDone(next);
     if (next) {
       markProjectComplete(project.id);
-      const newState = addXP("project", project.id);
+      const newState = addXP(projectXPAction(isCapstone), project.id);
       const unlocked = checkAchievements(newState);
       window.dispatchEvent(new CustomEvent(ENGAGEMENT_EVENT, { detail: { state: newState, unlocked } }));
     } else {
@@ -185,8 +183,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
     );
   }
 
-  const company = CASE_COMPANIES.find((c) => c.id === project.companyId);
-  const stepCount = project.steps?.length ?? 0;
+  const stepCount = variant === "full" ? project.steps?.length ?? 0 : 0;
 
   return (
     <div
@@ -208,7 +205,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
                 ...tierStyles[project.tier],
               }}
             >
-              {tierLabels[project.tier]}
+              {isCapstone ? `Track capstone · ${XP_VALUES.bigProject} XP` : tierLabels[project.tier]}
             </span>
             <span className="font-data text-xs text-[var(--muted-foreground)]">
               {archetypeLabels[project.archetype]}
@@ -222,7 +219,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
             style={
               done
-                ? { background: "rgba(22,163,74,0.15)", color: "rgb(22 163 74)", border: "1px solid rgba(22,163,74,0.3)" }
+                ? { background: "rgba(22,163,74,0.15)", color: "var(--success)", border: "1px solid rgba(22,163,74,0.3)" }
                 : { background: "var(--muted)", color: "var(--muted-foreground)", border: "1px solid var(--border)" }
             }
           >
@@ -235,10 +232,10 @@ export default function ProjectCard({ project, id, category, variant = "preview"
           {project.title}
         </TitleTag>
 
-        {company && (
+        {companyName && (
           <div className="flex items-center gap-2">
-            {companyAvatar(company.name)}
-            <span className="text-sm text-[var(--muted-foreground)]">{company.name}</span>
+            {companyAvatar(companyName)}
+            <span className="text-sm text-[var(--muted-foreground)]">{companyName}</span>
           </div>
         )}
 
@@ -269,9 +266,9 @@ export default function ProjectCard({ project, id, category, variant = "preview"
           </div>
         )}
 
-        {variant === "preview" && category && (
+        {props.variant === "preview" && (
           <a
-            href={`/projects/${category}/${project.id}`}
+            href={`/projects/${props.category}/${project.id}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 self-start text-sm font-semibold mt-1"
@@ -308,7 +305,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
                 ))}
               </dl>
             )}
-            <ToolStack stack={project.toolStack} />
+            {tools}
             {project.datasetUrl && (
               <a
                 href={project.datasetUrl}
@@ -329,7 +326,7 @@ export default function ProjectCard({ project, id, category, variant = "preview"
                   <p className="font-data text-xs tracking-[0.06em] text-[var(--muted-foreground)] m-0">
                     Step {String(i + 1).padStart(2, "0")} of {String(stepCount).padStart(2, "0")}
                   </p>
-                  <ProjectStep step={s} />
+                  <ProjectStep step={s} lessonUrl={stepUrls[i]} />
                 </div>
               ))}
             </Section>

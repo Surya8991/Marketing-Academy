@@ -17,7 +17,10 @@ import type { Track } from "@/lib/tracks";
  * three such call sites (MarkComplete.tsx, here, TrackQuizPageClient.tsx);
  * a fourth site would reopen the completion-integrity hole.
  */
-export default function TrackLessonList({ track }: { track: Track }) {
+export default function TrackLessonList({ track, milestones }: {
+  track: Track;
+  milestones: { id: string; title: string; afterLessonIndex: number; minutes: number; capstone: boolean; xp: number }[];
+}) {
   const router = useRouter();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
@@ -150,8 +153,8 @@ export default function TrackLessonList({ track }: { track: Track }) {
           const locked = mounted && !done && !getQuizPassed(lesson.category, lesson.slug);
 
           return (
-            <li
-              key={id}
+            <li key={id}>
+            <div
               className="flex items-center gap-3 p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] group hover:border-[var(--accent)] transition-colors"
             >
               {/* Checkbox / lock */}
@@ -191,6 +194,17 @@ export default function TrackLessonList({ track }: { track: Track }) {
               <span className="shrink-0 text-xs text-[var(--muted-foreground)] hidden sm:block capitalize">
                 {lesson.category.replace(/-/g, " ")}
               </span>
+            </div>
+            {milestones.filter(p => p.afterLessonIndex === i).map(p => (
+              <Link key={p.id} id={`project-${p.id}`} href={`/projects/${track.slug}/${p.id}`}
+                target="_blank" rel="noopener noreferrer"
+                className="block scroll-mt-24 ml-5 my-4 pl-4 border-l-2 border-[var(--accent)] hover:underline">
+                <span className="block text-xs text-[var(--muted-foreground)]">
+                  {p.capstone ? "Track capstone" : "Practice milestone"} · {p.minutes} min · {p.xp} XP
+                </span>
+                <span className="font-medium">{p.title} ↗</span>
+              </Link>
+            ))}
             </li>
           );
         })}

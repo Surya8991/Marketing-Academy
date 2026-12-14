@@ -1,3 +1,4 @@
+import { pageShare } from "@/lib/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
@@ -7,8 +8,7 @@ const QA_COUNT = INTERVIEW_SECTIONS.reduce((sum, s) => sum + s.conceptualQAs.len
 export const metadata: Metadata = {
   alternates: { canonical: "/interview-questions" },
   title: "Digital Marketing Interview Questions 2026",
-  description:
-    `Ace your next marketing job interview with ${QA_COUNT} real digital marketing interview questions and answers across ${INTERVIEW_SECTIONS.length} topics: behavioral, SEO, paid ads, content, analytics, email, growth, AI marketing, social, copywriting, CRO, brand strategy, product marketing, psychology, and tools.`,
+  ...pageShare(`Practice ${QA_COUNT} marketing interview questions with answers across ${INTERVIEW_SECTIONS.length} topics, including conceptual and scenario questions.`, "Marketing Interview Questions"),
   keywords: [
     "digital marketing interview questions 2026",
     "marketing interview questions and answers 2026",
@@ -141,6 +141,9 @@ export default function InterviewQuestionsPage() {
             questions that test your knowledge and scenario-based questions that test your judgment. Pick a category to
             start.
           </p>
+          <Link href="/interview-prep" className="mt-3 inline-block text-sm text-[var(--accent)] underline">
+            Build an interview practice plan →
+          </Link>
         </div>
 
         {/* Stats row */}

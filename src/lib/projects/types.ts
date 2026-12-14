@@ -119,6 +119,8 @@ export type Effort = "5 min" | "30 min" | "half day" | "dev ticket";
  * number in a real tool, decide what it means, decide what to do about it.
  */
 export type ProjectStep = {
+  /** Selects the source lesson for a step in a multi-lesson project. */
+  lessonSlug?: string;
   concept: string;
   lessonAnchor: string;
   theoryRecap: string;
@@ -279,6 +281,7 @@ export type Project = {
 export type TrackBigProject = Project & {
   trackSlug: string;
   afterLessonIndex: number;
+  capstone?: boolean;
   synthesizes: string[];
 };
 

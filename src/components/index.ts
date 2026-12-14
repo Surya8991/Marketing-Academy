@@ -20,7 +20,7 @@ export { default as MarkComplete } from "./MarkComplete";
 export { default as ReadingProgress } from "./ReadingProgress";
 export { TableOfContentsDesktop, TableOfContentsMobile } from "./TableOfContents";
 export { default as LessonNotes } from "./LessonNotes";
-export { default as LessonResources } from "./LessonResources";
+export { lessonResourceComponents } from "./LessonResources";
 export { default as RelatedConcepts } from "./RelatedConcepts";
 export { default as RelatedLessons } from "./RelatedLessons";
 

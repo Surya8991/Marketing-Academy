@@ -3272,7 +3272,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-required-disclosures",
           concept: "Capturing consent with required disclosures",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 1 requires the welcome message to include rate/frequency ('up to 4 msgs/month'), 'msg and data rates may apply', and a STOP/HELP instruction, on top of a double opt-in with stored timestamp, IP, and disclosure text.",
           question:
@@ -3301,7 +3301,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-lock-screen-copy",
           concept: "Writing for the lock screen",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 4 says lock-screen copy needs the brand name first, one link, one CTA, conversational tone, and a hard cap of 160 characters or fewer.",
           question:
@@ -3383,7 +3383,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-frequency-vs-optout",
           concept: "Capping frequency against opt-out risk",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Step 3 caps most ecommerce SMS programs at 4-6 messages/month, warning that beyond that ceiling opt-outs spike and reach degrades, citing a 3.5% industry-average opt-out benchmark from the lesson's Bushbalm example.",
           question:
@@ -3412,7 +3412,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-automated-vs-broadcast-revenue",
           concept: "Automated flows beat broadcasts on revenue per recipient",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson states automated flows (cart, browse, post-purchase) beat broadcast sends by 3 to 10x on revenue per recipient, so a frequency cap should be spent on automation first, broadcasts second.",
           question:

@@ -107,14 +107,15 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
   return (
     <div className="not-prose mt-10 mb-2">
       <p className="text-xs font-medium text-[var(--muted-foreground)] mb-3">
-        Free Resources
+        Lesson resources
       </p>
 
       {/* Tab bar */}
-      <div className="flex gap-1 mb-4 border-b border-[var(--border)]">
+      <div className="flex flex-wrap gap-1 mb-4 border-b border-[var(--border)]">
         {TABS.map(t => (
           <button
             key={t.id}
+            aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-sm font-medium rounded-t-md transition-colors -mb-px border-b-2 ${
               tab === t.id
@@ -135,6 +136,7 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
             {(["en","hi","te","ta"] as Lang[]).filter(l => data.videos[l].length > 0).map(l => (
               <button
                 key={l}
+                aria-pressed={lang === l}
                 onClick={() => setLang(l)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                   lang === l
@@ -160,7 +162,7 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
         <div className="space-y-2">
           {data.articles.length > 0 && (
             <>
-              <p className="text-xs font-medium text-[var(--muted-foreground)] mb-2">Articles</p>
+              <p className="text-xs font-medium text-[var(--muted-foreground)] mb-2">Articles and courses</p>
               {data.articles.map((a, i) => (
                 <LinkRow key={i} item={a} icon={<FileText size={15} className="text-[var(--accent)]" />} />
               ))}
@@ -168,7 +170,7 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
           )}
           {data.docs.length > 0 && (
             <div className="mt-4">
-              <p className="text-xs font-medium text-[var(--muted-foreground)] mb-2">Official docs</p>
+              <p className="text-xs font-medium text-[var(--muted-foreground)] mb-2">Guides and documentation</p>
               {data.docs.map((d, i) => (
                 <LinkRow key={i} item={d} icon={<BookOpen size={15} className="text-[var(--info)]" />} />
               ))}

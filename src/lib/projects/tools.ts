@@ -27,7 +27,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-suite-vs-stack-scorecard",
           concept: "Weighing suite vs best-of-breed by data gravity and ops maturity",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook says to map the data of record and score operational maturity before anything else: teams with no CRM and generalist staff are the profile a suite's all-in-one contact record is built for, not the profile that needs Marketo-grade complexity.",
           question:
@@ -456,7 +456,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-map-current-work-to-categories",
           concept: "Five-category framework for mapping tools to jobs",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson groups every AI marketing tool into five jobs: writing, images, video, research, automation. The lesson's rule is to pick the job first, then the tool, never the reverse.",
           question:
@@ -488,7 +488,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-sequence-within-budget",
           concept: "Start with one writing tool and one automation tool before expanding",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's rule of thumb: start with one writing tool plus one automation tool, that combination covers roughly 70% of weekly time savings before image or video tools are even considered.",
           question:
@@ -1837,7 +1837,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-one-tool-per-job",
           concept: "Picking one tool per job instead of stacking redundant tools in the same job",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's ten-tool stack groups into five jobs: research, writing, optimization, design, and distribution. Its Common Mistakes section specifically warns against stacking two tools that do the same job, like running both Ahrefs and Semrush before hitting 100 articles a year.",
           question: "With a $200/month budget and 4 articles a month, which single tool covers each of the five jobs, and where can Instacart go free?",
@@ -1977,7 +1977,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-esp-comparison-matrix",
           concept: "Matching ESP to business model and revenue stage, not brand recognition",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's own choosing guide splits by business model: e-commerce stores under $1M graduate to Klaviyo around $500k revenue, while Mailchimp's automation is paywalled below its higher tiers.",
           question:
@@ -2228,7 +2228,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-brand-kit-setup",
           concept: "Setting up a Brand Kit once so every asset snaps into brand automatically",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook names the Brand Kit as one of the two features (with Magic Resize) that cover 80 percent of weekly Canva output, and Common Mistakes warns that skipping it on day one means every later asset has to be checked by hand instead of snapping into brand.",
           question:
@@ -2314,7 +2314,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-stack-selection",
           concept: "Choosing free tiers across every marketing layer",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's Playbook stage maps 10 marketing layers (analytics, SEO, email, design, social, content, CRM, local, forms, link tracking) to a specific free-tier tool for each, noting the free tiers that quietly cap you (Mailchimp's 2026 drop to 250 contacts and 500 sends) versus the generous ones (Brevo's 300 sends/day with automation included).",
           question:
@@ -3752,7 +3752,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-route-three-questions",
           concept: "Routing an analytics question to the correct tool by job-to-be-done, not by brand",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook routes by question type: 'Where is traffic coming from?' goes to GA4 (session-based, tuned for channel attribution). 'Where are users dropping off in onboarding?' goes to Mixpanel or Amplitude (event-based, built for funnels and cohorts). 'Why are they dropping off?' goes to a qualitative tool, not either analytics platform.",
           question:
@@ -4003,7 +4003,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-hypothesis-and-sample-size",
           concept: "Writing a testable hypothesis with sample-size discipline",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook format is: 'Because we saw X, we believe changing Y for Z users will lift conversion by N%,' followed by calculating sample size up front using the platform's built-in calculator and refusing to peek early.",
           question:
@@ -4034,7 +4034,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-pair-behavioral-tool",
           concept: "Triangulating a quantitative test result with behavioral evidence before shipping",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's final playbook step is to 'triangulate,' pairing the quantitative result with replays and survey responses before shipping a winning variant.",
           question: "The A/B test shows the inline guidance variant winning by 6%. What behavioral evidence closes the loop before you ship it to 100% of traffic?",
@@ -4120,7 +4120,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-four-layer-map",
           concept: "Auditing a growth stack against the connect-capture-convert-retain framework",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook states a real stack has four layers, connector, CRM, conversion, and data pipeline, and to 'buy one tool per layer, not three.'",
           question:
@@ -4209,7 +4209,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-select-and-justify-stack",
           concept: "Selecting one tool per growth-stack layer instead of three redundant ones",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson splits the ten tools into four jobs: connect, capture, convert, retain, and warns against 'buying HubSpot Enterprise before you have 1,000 contacts' or picking a tool because it's cheap without the team able to support it.",
           question:
@@ -4622,7 +4622,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-job-to-tool-mapping",
           concept: "Matching each AI-native tool to the specific job it replaces",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook maps 4 jobs to 4 tools: research to Perplexity, meetings and discovery to Granola, production work to Cursor, live calls to Cluely.",
           question:
@@ -4745,7 +4745,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "no-code-lead-flow-audit-step-1",
           concept: "Mapping the automation chain before debugging it",
-          lessonAnchor: "how-it-works-the-playbook",
+          lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
             "The lesson's playbook says to map every trigger, condition, and action on paper before touching a tool, and to add error handling like a fallback email if the automation fails silently.",
           question:

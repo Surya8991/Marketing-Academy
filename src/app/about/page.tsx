@@ -6,15 +6,13 @@ import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { TOOLS } from "@/lib/tools-directory";
 import { TRACKS } from "@/lib/tracks";
 import PageMasthead from "@/components/PageMasthead";
-import { SITE_URL } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
+import { AUTHOR } from "@/lib/author";
 
 export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
-  description:
-    // uniqueLessonCount() (642), not flatLessons().length (655, double-counts
-    // the 13 cross-listed lessons), per AGENTS.md Rule 43 (Stage 2.1).
-    `Marketing Academy is a free, structured marketing education site built by Surya L from Bangalore. ${uniqueLessonCount()} lessons across ${CATEGORIES.length} topics, no paywalls, no email required.`,
+  ...pageShare(`Marketing Academy is a free, structured marketing education site built by ${AUTHOR.name} from Bangalore. ${uniqueLessonCount()} lessons across ${CATEGORIES.length} topics, no paywalls, no email required.`, "About Marketing Academy"),
 };
 
 const hoverCSS = `
@@ -77,7 +75,7 @@ export default function AboutPage() {
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
       description: metadata.description,
-      founder: { "@type": "Person", name: "Surya L", address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" } },
+      founder: { "@type": "Person", name: AUTHOR.name, url: `${SITE_URL}${AUTHOR.url}`, sameAs: AUTHOR.sameAs, address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" } },
       sameAs: ["https://github.com/Surya8991/Marketing-Academy", "https://twitter.com/SURYA_L1998"],
     },
   };
@@ -142,16 +140,14 @@ export default function AboutPage() {
           <p className="font-data text-xs text-[var(--accent)] mb-1.5">§2</p>
           <h2 className="font-display font-semibold text-2xl mb-6">Who Built This</h2>
           <div className="flex items-start gap-5 p-6 border border-[var(--border)] rounded-lg">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://avatars.githubusercontent.com/u/85568108?v=4"
-              alt="Surya L"
-              width={72}
-              height={72}
-              className="rounded-full shrink-0 border-2 border-[var(--border)]"
-            />
+            <div
+              aria-hidden="true"
+              className="flex items-center justify-center w-[72px] h-[72px] rounded-full shrink-0 border-2 border-[var(--border)] bg-[var(--muted)] font-display font-semibold text-2xl text-[var(--accent)]"
+            >
+              {AUTHOR.initials}
+            </div>
             <div className="min-w-0 font-ui-sans">
-              <h3 className="font-display font-semibold text-lg leading-tight">Surya L</h3>
+              <h3 className="font-display font-semibold text-lg leading-tight">{AUTHOR.name}</h3>
               <p className="text-sm text-[var(--muted-foreground)] mb-3">
                 Bangalore, India: Web developer and marketing enthusiast.
               </p>

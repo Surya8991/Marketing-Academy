@@ -8,7 +8,7 @@ import { Mail } from "lucide-react";
  * picker, Gmail SMTP is the only enabled sign-in path. The Nodemailer
  * provider's id is literally "nodemailer" (@auth/core/providers/nodemailer.js).
  */
-export default function SignInButton() {
+export default function SignInButton({ redirectTo }: { redirectTo: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -18,7 +18,7 @@ export default function SignInButton() {
     if (!trimmed) return;
     setStatus("sending");
     try {
-      const res = await signIn("nodemailer", { email: trimmed, redirect: false });
+      const res = await signIn("nodemailer", { email: trimmed, redirect: false, redirectTo });
       setStatus(res?.error ? "error" : "sent");
     } catch {
       setStatus("error");
