@@ -6,13 +6,13 @@ export const lessonMeta = {
 
 # Behavioral Design Patterns: Fogg Model Applied to UX
 
-In 2025, the companies converting at 15%+ are not running more ads or raising prices. They are engineering behavior change into their product experience. BJ Fogg's Behavior Model, developed at Stanford and tested across 100,000+ user sessions, provides a framework that turns vague design intuition into testable behavior mechanics.
+A person wants to sign up, but the form asks for a document they do not have. Sending another reminder will do little until the person has a way to finish.
 
-The model states that behavior happens only when three factors converge: Motivation (desire to act), Ability (ease of acting), and a Prompt (reminder to act) all arrive at the same moment. Most products fail because designers address only one or two. This lesson maps Fogg's model to real conversion funnels and shows where to find the 10-30% lifts competitors are missing.
+[BJ Fogg’s Behavior Model](https://www.behaviormodel.org/) asks whether motivation, ability and a prompt come together at the moment a person can act. Use those three questions to diagnose a specific step.
 
 ## Quick Summary
 
-- Fogg's Behavior Model: B = M × A × P. All three must be non-zero.
+- Fogg uses B = MAP to describe motivation, ability and a prompt coming together.
 - Motivation levers: pleasure/pain (immediate), hope/fear (future), social acceptance/rejection (belonging).
 - Ability: reduce steps, lower cognitive load, minimize physical or emotional effort.
 - Prompt types: spark (motivates low-ability users), facilitator (enables high-ability users), signal (reinforces when ready).
@@ -22,7 +22,7 @@ The model states that behavior happens only when three factors converge: Motivat
 
 ## What It Actually Is
 
-BJ Fogg's Behavior Model is a three-factor framework for understanding why people do (or do not do) specific actions. The equation is simple: B = M × A × P. Behavior requires Motivation, Ability, and Prompt occurring together. If any factor is zero or near-zero, no behavior happens.
+B = MAP is a mnemonic for diagnosing behavior. The letters describe conditions you can investigate without assigning a numerical score to each one.
 
 Most product teams build for high-motivation users and then wonder why conversion flatlines. They are ignoring the model. A visitor landing on your signup page has motivation (they clicked to get here), but often lacks Ability (the form is eight fields long) or encounters no clear Prompt (the button says "Submit" not "Claim Your Free Account").
 
@@ -30,14 +30,13 @@ The model is not theory. Fogg's lab tested it on thousands of user sessions. The
 
 ## Why It Matters (with data)
 
-The gap between a 2% conversion rate and an 8% conversion rate is rarely the traffic quality. It is the behavior design. Companies optimizing all three factors report:
+Suppose 200 people reach a form and 60 complete it. A 30% completion rate identifies a drop-off, but it does not explain why the others left.
 
-- **Signup conversion:** One-click signup increases completion by 32-54% compared to multi-step forms, per Optimizely's analysis of 200+ SaaS products (2024). The ability factor: fewer steps means faster action.
-- **Onboarding retention:** Products using tiny habits in onboarding achieve 40-60% higher day-7 retention than control products. The mechanism: repeating a small behavior for seven days creates neural pathways that make the behavior feel automatic.
-- **Mobile conversions:** Removing social login as an option drops mobile signup completion by 28-42% across ecommerce benchmarks. The prompt factor: easy recognition of a familiar login option removes friction at the critical moment.
-- **Progressive profiling:** Splitting a 15-field form into three 5-field steps increases completion by 34% compared to one-stage forms. The ability factor: smaller commitment windows feel less daunting.
-- **Micro-commitment sequences:** Asking for a 30-second email verification before a full onboarding doubles users who complete the full flow versus jumping directly to the full form. The motivation factor: early small wins create momentum.
-- **Dark pattern conversion penalty:** Products relying on dark patterns (hidden unsubscribe, misleading CTAs, friction-by-design) achieve 12-18% higher immediate conversion but suffer 5-7x higher refund and churn rates. The cost is customer lifetime value, not just ethics.
+- **Motivation.** Ask whether people understood the benefit and terms.
+- **Ability.** Observe whether the form works with the devices and information people have.
+- **Prompt.** Check whether people notice the next action at the right moment.
+
+Avoid misleading prompts. The [FTC’s 2022 report on dark patterns](https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers) describes fake countdown timers that make a standing offer look temporary.
 
 ## How It Works: Mapping Fogg to Your Funnel
 
@@ -76,7 +75,7 @@ Two-step process instead of a form:
 1. Visitor clicks "Sign Up With Google."
 2. Google OAuth confirms identity; profile auto-fills.
 
-Result: Ability is near-maximum (zero friction). Conversion increases 32-54%.
+Compare completed registrations per eligible visitor and failed sign-in attempts.
 
 ### Pattern 2: Progressive Profiling
 
@@ -86,7 +85,7 @@ Instead of a 15-field signup form, split into three pages:
 2. After signup: name + company (two decisions).
 3. After first login: role + goals + budget (three decisions).
 
-Spreads cognitive load. Completion rate increases 34% compared to all-in-one forms because early commitment (step 1) creates momentum for steps 2 and 3.
+Test the split form against the original. More screens can add work even when each screen looks simpler.
 
 ### Pattern 3: Social Login Options
 
@@ -94,7 +93,7 @@ Place Google, Apple, and Microsoft login buttons above email/password fields.
 
 Social login removes three friction points: password creation, password memorization, and email confirmation. It is a facilitator prompt for users with high motivation but low ability.
 
-Removing social login options drops signup completion by 28-42% depending on platform.
+Offer an alternative for visitors who cannot use the supported identity provider.
 
 ### Pattern 4: Micro-Commitments
 
@@ -103,7 +102,7 @@ Before the full onboarding, ask for a tiny commitment:
 - "Verify your email (30 seconds)" → then start full onboarding.
 - Or: "Choose your learning style (3 options)" → then start the course.
 
-Early small wins create momentum. Users who complete the micro-commitment are 2x more likely to finish the full flow because the initial action already lowered their psychological resistance.
+Check whether people complete the full flow. An easy first step can attract many starts without increasing completions.
 
 ### Pattern 5: Friction-Aware CTAs
 
@@ -117,9 +116,13 @@ Button placement also follows Fogg. Put the facilitator (easy option) button bef
 
 ## Real Company Examples
 
-### Slack: Tiny Habits in Onboarding (2024 Data)
+The following exercises borrow familiar product contexts. The suggested timings and flows are examples for testing.
 
-Slack's onboarding guides new users through five micro-habits in the first 24 hours:
+<span id="slack-tiny-habits-in-onboarding-2024-data" />
+
+### Slack and small onboarding tasks
+
+Imagine introducing someone to a team workspace like Slack. Here are five tasks and illustrative time estimates.
 
 1. Create a channel (1 minute).
 2. Invite a teammate (1 minute).
@@ -127,31 +130,35 @@ Slack's onboarding guides new users through five micro-habits in the first 24 ho
 4. React with an emoji (30 seconds).
 5. Use search (1 minute).
 
-Each habit takes under two minutes. Completing all five by day 1 predicts 87% day-30 retention versus 34% for users who skip the onboarding. The mechanism: small repeated behaviors feel automatic by day 7, making Slack feel necessary rather than optional.
+Measure how many new users complete the first task and how many return after 30 days. People who complete onboarding may already be more motivated.
 
 <Callout type="example">
-Slack's onboarding works because it respects ability, each habit is a single action, not a choice tree. Users also encounter prompts at the right moments (in-app guides appear when ability is high, not during confusing features).
+Start with one useful action and prompt the next step when the user has a reason to take it.
 </Callout>
 
-### Airbnb: Progressive Profiling for Booking (2024)
+<span id="airbnb-progressive-profiling-for-booking-2024" />
 
-Airbnb's checkout does not ask for payment details and reservation preferences in a single form. Instead:
+### Airbnb and progressive profiling for booking
+
+Consider an Airbnb-style booking form. You could test the following order.
 
 1. Select dates and guests (three decisions).
 2. Confirm price and fees (one decision).
 3. On the next screen: enter payment info (four decisions).
 
-By splitting decisions into ability-matched steps, Airbnb moved the motivation factor (social proof from host reviews, guest count) to step one, creating momentum before payment friction. Result: 22% higher booking completion compared to a single-form competitor.
+In a booking flow, ask for travel dates before requesting payment details. Test whether the sequence helps shoppers compare relevant options.
 
 <Callout type="example">
-This is progressive profiling applied to checkout. Splitting decisions across multiple screens works because each step feels like a commitment that builds toward the final action, rather than a barrier to it.
+Staging a form can make each screen easier to scan. Watch for extra steps that simply move the drop-off to another screen.
 </Callout>
 
-### Duolingo: Tiny Habits Driving 67% Day-7 Retention (2025)
+<span id="duolingo-tiny-habits-driving-67-day-7-retention-2025" />
 
-Duolingo's onboarding places users in a five-minute lesson on day one. The prompt: a notification at the same time each day. The habit: a three-minute daily lesson (high ability, repeatable).
+### Duolingo and short daily lessons
 
-Users who complete lessons on days 1, 2, and 3 achieve 67% day-30 retention. Users who skip onboarding habits fall to 18%. The mechanism is pure Fogg: three repetitions of a small action create a neural pathway that makes the next action feel automatic.
+Imagine a language-learning app like Duolingo. Try a three-minute lesson and let learners choose when to receive a practice reminder.
+
+To test the habit hypothesis, randomly offer a short practice reminder to eligible learners. Compare later activity for everyone assigned to each group, including people who ignore the reminder.
 
 ## Common Mistakes
 
@@ -159,7 +166,7 @@ Users who complete lessons on days 1, 2, and 3 achieve 67% day-30 retention. Use
 
 **2. Using the wrong prompt type.** If motivation is already high, a spark (a motivational message) wastes the moment. Use a facilitator (easier path) or signal (confirmation button) instead. Wrong prompt type means wasted attention.
 
-**3. Dark patterns that destroy lifetime value.** Hiding unsubscribe links or making cancellation difficult increases immediate conversions by 12-18% but creates 5-7x higher refund rates and churn. Ethical design outperforms dark patterns on metrics that matter (lifetime value, NPS, referral rate).
+**3. Making cancellation difficult.** Check cancellations, support contacts, complaints and refunds. A customer who cannot leave is a poor indicator of product satisfaction.
 
 **4. Designing for average motivation instead of low-motivation users.** If some users are ready to act and others are not, design for the low-motivation users. Use sparks to increase motivation, not triggers for highly motivated users. You will not lose the high-motivation segment.
 
@@ -171,7 +178,7 @@ Users who complete lessons on days 1, 2, and 3 achieve 67% day-30 retention. Use
 - Motivation drivers are universal: pleasure/pain, hope/fear, social acceptance/rejection. Pick one per funnel stage.
 - Ability is about reducing friction: fewer decisions, less time, simpler paths. One-click options always outperform multi-step ones when ability is the blocker.
 - Match prompt type to user state: spark when motivation is low, facilitator when ability is low, signal when both are high.
-- Tiny habits (small repeated actions) create neural pathways. Onboarding with daily micro-commitments doubles retention versus all-at-once onboarding.
+- Test whether a small early task makes later engagement more likely.
 - Ethical design and high conversion go together. Dark patterns convert today but destroy lifetime value.
 
 <ResourceList resources={[

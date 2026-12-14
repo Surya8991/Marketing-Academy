@@ -1,6 +1,6 @@
 export const lessonMeta = {
   title: "Checkout Optimization",
-  level: "Intermediate",
+  level: "Advanced",
   summary: "Cut cart abandonment and lift revenue by removing friction from every step of the checkout flow.",
 };
 
@@ -29,10 +29,10 @@ The goal is a frictionless, trustworthy path from "I want this" to "order confir
 ## Why It Matters
 
 <Callout type="info">
-Baymard Institute's 2025 aggregate study across 50,000+ checkouts found an average cart abandonment rate of **70.22%**. The average checkout form contains **23.48 form elements**, nearly double what most purchases actually require. Baymard estimates **$260 billion** in orders are recoverable each year in the US and EU alone through better checkout UX.
+[Baymard's review of 50 studies](https://baymard.com/blog/cart-abandonment-rate) published from 2006 through 2025 found an average cart abandonment rate of **70.22%**. In separate survey research, 42% of US online shoppers said they had abandoned a cart while browsing or before they were ready to buy.
 </Callout>
 
-A 1% improvement in checkout conversion on a $2M/year store adds $20,000 in revenue with zero additional ad spend. That math scales linearly, which is why checkout is the highest-ROI page in your funnel.
+On a store with $2 million in annual revenue, a 1% relative rise in checkout completion adds $20,000 if order value and checkout traffic stay constant. Check how many exits you can realistically address before forecasting a gain.
 
 ---
 
@@ -63,25 +63,27 @@ Common drop-off nodes:
 />
 
 <Callout type="example">
-An A/B test on a mid-size apparel brand collapsed a 5-step checkout into a 2-step accordion flow. Conversion increased **22%** in a 4-week test with statistical significance above 95%. The only change was layout, not copy or pricing.
+Imagine moving 15 fields from five screens onto two. The checkout looks shorter on a flowchart, but buyers still need to enter the same information.
+
+Now try letting buyers reuse their shipping address for billing. That change can eliminate several fields even if the screen count stays the same.
 </Callout>
 
-Target: guest checkout reachable in 3 clicks or fewer. Every additional page or modal adds abandonment risk.
+Make guest checkout easy to find. If you combine screens, check whether the resulting page is still easy to scan.
 
 Tactics:
 - Enable guest checkout as the default (offer account creation post-purchase)
-- Use a single-page or accordion checkout instead of multi-page
+- Group related fields and check whether shoppers understand each section
 - Show a persistent progress bar if steps cannot be eliminated
 - Pre-fill fields using browser autofill attributes (`autocomplete="shipping address-line1"`)
 
 ### Step 3 -- Reduce Form Fields
 
-Baymard's research shows the median US checkout asks for 14.88 form fields but only needs 8 to fulfill an order. Every extra field is a chance to lose the buyer.
+[Baymard's 2024 benchmark](https://baymard.com/research-articles/checkout-flow-average-form-fields) found **11.3 fields on average**, while most sites could handle checkout with **8**. Its usability research found that the number of fields matters more than the number of steps.
 
 What to cut:
 - "Company name" (optional, collapsed by default)
 - "Address line 2" (optional, collapsed by default)
-- "Phone number" (collect only if you actually use it for SMS updates)
+- Phone number, unless there is a clear need such as delivery coordination
 - Duplicate email confirmation field (not needed with modern browsers)
 - Separate billing address when it matches shipping (add a checkbox instead)
 
@@ -92,32 +94,30 @@ What to cut:
   companyName="Shopify (Shop Pay)"
   where="Checkout across Shopify-powered merchant stores"
   why="Standard checkout still required buyers to manually type shipping, contact, and payment details on every purchase, adding friction on repeat and first-time orders alike"
-  what="Shopify analyzed over 100 million Shop Pay transactions, comparing accelerated Shop Pay checkout against standard checkout across its merchant base"
-  benefit="Shop Pay converted at 1.72x the rate of standard checkout and completed 70% faster by pre-filling shipping, payment, and contact details"
-  timeframe="2024 analysis of transaction data"
-  date="2024"
-  source="https://www.shopify.com/blog/shop-pay"
+  what="Shopify published an external comparison of its accelerated checkout with guest checkout"
+  benefit="Shopify reported up to 50% higher conversion relative to guest checkout in that study"
+  timeframe="Study completed in April 2023"
+  date="2023-07-26"
+  source="https://www.shopify.com/blog/shop-pay-checkout"
 />
 
-Shopify published data in 2024 showing Shop Pay converts at **1.72x the rate** of standard checkout and completes **70% faster** because it pre-fills shipping, payment, and contact details from a stored profile.
+Saved address and payment details can shorten repeat purchases. Compare adoption, completed orders and payment failures by device before expanding a new option.
 
-Amazon's one-click checkout is estimated to generate $300M or more in additional annual revenue by eliminating the checkout flow entirely for returning customers. HotelTonight reported a **26% increase in order volume** after introducing one-tap payment for repeat users.
-
-Implement at minimum:
+Choose methods that fit your shoppers and location.
 - Shop Pay, Apple Pay, or Google Pay (depending on your platform)
 - PayPal as a fallback (high consumer trust, especially for first-time buyers)
 - Buy Now Pay Later (Klarna, Afterpay) for higher-AOV categories
 
 ### Step 5 -- Recover Abandoned Carts
 
-Not every abandonment is permanent. Retargeting emails sent within 30 minutes of abandonment recapture **18 to 26% of lost transactions**, according to Klaviyo benchmark data from 2024.
+For shoppers eligible for reminders, test whether a message generates additional purchases. Randomly hold out a group that receives no reminder, then compare orders per eligible shopper over the same period.
 
-A 3-email sequence outperforms a single email:
+Try a short sequence and stop messages when the shopper buys or opts out.
 1. **Email 1 (30 min):** "You left something behind" -- no discount, just a reminder
 2. **Email 2 (24 hrs):** Address the likely objection (free shipping threshold, return policy)
 3. **Email 3 (72 hrs):** Optional time-limited offer (10% off, free shipping)
 
-SMS abandonment flows perform even better on mobile-first audiences, with open rates above 90%.
+If you offer a discount, compare profit after discounts with the holdout. Some shoppers would have returned at full price.
 
 ---
 
@@ -126,74 +126,61 @@ SMS abandonment flows perform even better on mobile-first audiences, with open r
 <Mermaid chart={`
 flowchart TD
     A[Customer adds to cart] --> B{Views checkout?}
-    B -->|30% exit here| C[Remarketing audience]
-    B -->|70% continue| D{Sees shipping cost?}
-    D -->|25% exit here| E[Exit: surprise shipping cost]
-    D -->|75% continue| F{Account required?}
-    F -->|18% exit here| G[Exit: forced registration]
-    F -->|82% continue| H{Payment accepted?}
-    H -->|12% exit here| I[Exit: preferred method missing]
-    H -->|88% continue| J{Trust signals visible?}
-    J -->|8% exit here| K[Exit: security concern]
-    J -->|92% complete| L[Order confirmed]
-
-    C --> M[Email / SMS / Retargeting]
-    E --> N[Show shipping cost on product page]
-    G --> O[Enable guest checkout]
-    I --> P[Add express pay options]
-    K --> Q[Add SSL badge, reviews, policy links]
+    B -->|No| C[Check shopping intent]
+    B -->|Yes| D{Shipping cost clear?}
+    D -->|No| E[Show total earlier]
+    D -->|Yes| F{Guest checkout available?}
+    F -->|No| G[Offer guest checkout]
+    F -->|Yes| H{Payment succeeds?}
+    H -->|No| I[Inspect method availability and errors]
+    H -->|Yes| L[Verify order confirmation]
 `} />
 
 ---
 
 ## Real Company Examples
 
-**Shopify / Shop Pay (2024)**
-Shopify analyzed over 100 million Shop Pay transactions and found that the accelerated checkout converted at 1.72x the rate of non-accelerated flows. The primary driver was pre-filled buyer data eliminating the form-completion burden entirely.
+**Shopify and express checkout**
 
-**Amazon One-Click**
-Introduced in 1999, patented until 2017. The single-click purchase eliminated every step after "add to cart." Analysts estimate it contributed $300M+ in incremental annual revenue. When the patent expired, every major platform adopted equivalent functionality.
+[Shopify's July 2023 report](https://www.shopify.com/blog/shop-pay-checkout) describes conversion up to 50% higher for Shop Pay compared with guest checkout. The comparison is specific to the study and its baseline.
 
-**HotelTonight**
-After introducing one-tap payment for returning customers, HotelTonight measured a 26% lift in order completion rate. The insight: mobile users on time-sensitive purchases (last-minute hotel rooms) have near-zero patience for multi-step forms.
+**Baymard and field count**
 
-**Baymard Institute Benchmarks (2025)**
-The top 10% of e-commerce checkouts average 7 form fields and 2 checkout steps. The bottom 10% average 24 form fields and 6 steps. The performance gap between the two groups in conversion rate exceeds 35 percentage points.
+Baymard's 2024 research measured 5.1 checkout steps on average. If your store has five steps, first check how much information people must supply and how easily they can fix errors.
 
 ---
 
 ## Common Mistakes
 
 <Callout type="warning">
-**1. Revealing shipping cost late.** Showing it only on the final checkout page is the single largest driver of abandonment. Display it on the product page and in the cart.
+**1. Revealing shipping cost late.** Show the amount or an estimate early and explain any conditions.
 
-**2. Forcing account creation before purchase.** Over 23% of buyers abandon when they cannot check out as a guest (Baymard, 2025). Offer account creation as an optional step after the order confirms.
+**2. Forcing account creation.** Offer guest checkout and invite shoppers to create an account after confirmation.
 
-**3. Not supporting the buyer's preferred payment method.** In Germany, SEPA bank transfer is expected. In Brazil, Boleto. In India, UPI. Defaulting to credit card only loses segments of your audience entirely.
+**3. Ignoring preferred payment methods.** Check the options people use in each market and monitor failures.
 
-**4. Generic error messages.** "Invalid card number" is unhelpful. "The card number you entered has 15 digits -- Visa and Mastercard numbers are 16 digits" is actionable.
+**4. Generic error messages.** Identify the field that needs attention and explain how to fix it. Preserve valid entries.
 
-**5. No mobile keyboard optimization.** A numeric keypad should appear for card number fields. An email keyboard for email. Missing `inputmode` attributes add seconds of friction per field on mobile.
+**5. Missing mobile input hints.** Use the appropriate keyboard for each field and test autofill on real devices.
 
-**6. Abandoning the A/B test too early.** Checkout tests need statistical significance at 95% confidence or higher before declaring a winner. A 2-day test with 200 transactions is not significant. Run for at least 2 weeks and 1,000 completions per variant.
+**6. Calling a winner too early.** For a two-group checkout test, [plan the sample](https://www.stat.ethz.ch/R-manual/R-devel/library/stats/html/power.prop.test.html) using baseline completion, target change, significance level and power. Count eligible shoppers assigned to each group, including those who abandon, and wait for the planned purchase window.
 </Callout>
 
 ---
 
 ## Key Takeaways
 
-- 70.22% of carts are abandoned -- most of it is recoverable friction, not buyer regret
-- The average checkout has 2x more form fields than a purchase actually requires
-- Express checkout options (Shop Pay, Apple Pay) can lift conversion by 1.72x with no other changes
-- Revealing shipping cost early is the highest-ROI single change for most stores
-- Cart abandonment emails within 30 minutes recover 18 to 26% of lost transactions
-- Measure drop-off by step before changing anything -- fix the worst node first
+- Separate casual browsing from problems that prevent a purchase.
+- Remove unnecessary fields before compressing the layout.
+- Make costs, guest checkout and payment choices easy to find.
+- Compare completed orders per eligible shopper using a preplanned test.
 
 ---
 
 <ResourceList resources={[
   { title: "Baymard Institute: E-Commerce Checkout Usability Research", url: "https://baymard.com/checkout-usability", type: "article", free: false, note: "The most comprehensive checkout research database available. Some reports free." },
-  { title: "Shopify: Shop Pay Conversion Rate Data (2024)", url: "https://www.shopify.com/blog/shop-pay", type: "article", free: true, note: "Official Shopify data on Shop Pay vs standard checkout conversion rates." },
+  { title: "Shopify on Shop Pay and guest checkout (2023)", url: "https://www.shopify.com/blog/shop-pay-checkout", type: "article", free: true },
+  { title: "Baymard on checkout fields and steps (2024)", url: "https://baymard.com/research-articles/checkout-flow-average-form-fields", type: "article", free: true },
   { title: "Klaviyo: 2024 Email Marketing & SMS Benchmark Report", url: "https://www.klaviyo.com/marketing-resources/benchmark-report-2024", type: "article", free: true, note: "Abandonment email timing and recovery rate benchmarks." },
   { title: "Google: Web Payments API Documentation", url: "https://developers.google.com/web/fundamentals/payments", type: "docs", free: true, note: "Technical guide to implementing Google Pay and Payment Request API." },
   { title: "CXL Institute: CRO for Ecommerce Growth Course", url: "https://cxl.com/institute/online-course/cro-for-ecommerce/", type: "course", free: false, note: "Covers product page and checkout optimization to reduce cart abandonment." },

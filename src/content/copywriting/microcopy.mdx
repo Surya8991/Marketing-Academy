@@ -1,15 +1,15 @@
 export const lessonMeta = {
-  title: "Microcopy: Small Words, Big Conversions",
+  title: "Microcopy: Buttons, Forms, Empty States",
   level: "Intermediate",
-  summary: "How button labels, form hints, error messages, and empty states drive or kill conversions, with real data from Expedia, MailChimp, and Baymard Institute.",
+  summary: "The tiny words that decide whether people finish what they started.",
 };
 
 ## Quick Summary
 
 - Microcopy is every small UI string: button labels, placeholder text, error messages, tooltips, empty states
-- Expedia removed one field label and gained $12M in annual revenue
-- MailChimp lifted CTR 18% by changing "Submit" to "Send Campaign"
-- Baymard Institute (2024) found 31% of top ecommerce sites still lack live inline validation
+- Ask whether the form needs a field before you spend time rewriting it
+- Match the button label to the action that happens on this screen
+- Give users enough time to finish typing before showing an error
 - The principle: microcopy reduces friction by replacing user anxiety with clarity and confidence
 
 ---
@@ -24,19 +24,21 @@ Because it is small, microcopy is routinely written last, delegated to developer
 
 ## Why Microcopy Moves Metrics
 
-### The Expedia $12M Field Label
+### Which fields do you need?
 
-Travel researcher Jared Spool documented how Expedia removed a single form field, "Company Name", from its booking flow. Users were filling it in with their bank's name instead of leaving it blank, which caused payment failures. Removing the field (and its label) recovered $12 million in annual revenue from abandoned transactions.
+Imagine a travel booking form asking for a company name during payment. Someone travelling for leisure may pause to work out whether the field refers to their employer or their bank.
 
-The copy was not wrong. The field's presence created a question users did not know how to answer correctly.
+If only business travellers need a company name on the invoice, show the field when they request a business invoice. Ask for the "Company name to print on your invoice" so they know where the answer will appear.
 
-### MailChimp's Button Experiment
+### A send button experiment
 
-MailChimp tested renaming their campaign send button from "Submit" to "Send Campaign." The outcome-specific label produced an 18% lift in click-through rate. "Submit" describes what the button does to a form. "Send Campaign" describes what happens to the user's work.
+In a campaign editor, "Submit" might mean save, preview or send. If the next screen is a preview, try "Review campaign" and reserve "Send campaign" for the final step.
+
+Track how often people go back to check what happened and how often campaigns are sent by mistake. More button clicks could be a sign of confusion.
 
 ### Baymard Institute 2024 Benchmark
 
-The Baymard Institute's 2024 checkout usability benchmark reviewed the top 100 ecommerce sites and found that 31% still do not implement live inline validation on form fields. Users who encounter validation errors only after submitting a form abandon at significantly higher rates than users who receive field-level feedback in real time.
+In its [January 2024 checkout research](https://baymard.com/research-articles/inline-form-validation), Baymard found that roughly a third of benchmarked sites lacked inline validation, which checks entries as the shopper works through the form. It also saw people hesitate when errors appeared before they'd finished typing.
 
 ---
 
@@ -44,7 +46,7 @@ The Baymard Institute's 2024 checkout usability benchmark reviewed the top 100 e
 
 ### 1. Button Labels
 
-The default button label is "Submit." It is also the worst. "Submit" is system-centric: it describes what happens inside the software. Outcome-centric labels tell users what they will receive.
+Imagine you're about to send an email to 40,000 people. Would "Submit" give you enough information to click confidently?
 
 | Default | Outcome-centric | Context |
 |---|---|---|
@@ -54,10 +56,10 @@ The default button label is "Submit." It is also the worst. "Submit" is system-c
 | Buy Now | Reserve My Seat | Event ticketing |
 | Continue | See My Quote | Insurance form |
 
-Michael Aagaard, a conversion researcher at ContentVerve, documented a 17.18% conversion lift by switching button copy from a generic action verb to a first-person outcome phrase. The pattern is: "Get / Start / Send / See + [what the user receives]."
+Start with a verb and say what the user will get or do. Check whether the result matches the words you've chosen.
 
 <Callout type="example">
-Magic Spoon, the cereal brand, uses "Build My Box" on its product customization CTA instead of "Add to Cart." The phrase signals agency and personalization, two things their audience values, while still being a clear action.
+For a cereal subscription, "Build my box" fits a screen where the shopper picks flavours. "Add box to cart" makes sense once the selection is complete.
 </Callout>
 
 ### 2. Form Fields
@@ -68,12 +70,12 @@ Every form field has three layers of microcopy opportunity:
 2. **Helper text**, explains why the field exists or what format is expected
 3. **Reassurance text**, reduces anxiety about how the data will be used
 
-The Expedia case above failed at layer 1. The field label was not wrong, it was present when it should not have been.
+In the booking example, you can remove a potential distraction by showing the invoice field only to the people who need it.
 
-A stronger example is checkout forms that include the line "We'll only contact you about your order" beneath an email field. Bohme, a women's fashion retailer, saw measurable checkout completion improvement after adding brief reassurance strings to its email and phone fields because users were hesitant to share contact information without knowing how it would be used.
+A delivery form could say "The courier may call if they can't find your address." Verify the actual use of the number before making that promise.
 
 <Callout type="tip">
-Never use placeholder text as a label. Once the user starts typing, the placeholder disappears. If they pause mid-form they cannot remember what the field was for.
+[W3C's guide to form instructions](https://www.w3.org/WAI/tutorials/forms/instructions/) explains why a placeholder can't replace a label. As soon as someone types, the placeholder vanishes and they lose the prompt they may need to check their answer.
 </Callout>
 
 ### 3. Error Messages
@@ -91,7 +93,7 @@ Default error messages fail on two dimensions: they are technical ("Invalid inpu
 | Card declined | Your card was declined. Try a different card or contact your bank. |
 | Required field | Please enter your shipping address to continue |
 
-Inline validation, showing errors at the field level as the user moves to the next field rather than after form submission, reduces abandonment. The Baymard 2024 data confirms that 31% of top sites still do not do this, which means fixing inline validation is a competitive advantage for those who add it.
+A shopper entering a postal code needs time to finish. If you flag an incomplete code after they leave the field, clear the warning once they correct it and keep their other answers intact.
 
 ### 4. Empty States
 
@@ -99,7 +101,7 @@ Empty states appear when a user has no data yet: an empty inbox, a dashboard wit
 
 A strong empty state does two things: it explains the state and it prompts the next action.
 
-Slack's empty channel state reads: "This is the very beginning of the [channel name] channel." It then shows a button to invite people. The copy is warm, it establishes context, and it moves the user forward.
+A new team channel might say "Nobody else has joined this channel yet" and offer an "Invite teammates" button. For an existing channel with no matching search results, offer "Clear filters" instead.
 
 ---
 
@@ -123,13 +125,13 @@ Slack's empty channel state reads: "This is the very beginning of the [channel n
 
 1. **Using "Submit" as a default button label**, it describes server behavior, not user outcome
 2. **Placeholder-only forms**, no visible label once the user starts typing
-3. **Page-level error messages**, showing all errors only after the user clicks submit
+3. **Page-level errors alone**, leaving people to hunt for the fields they need to fix
 4. **Vague error text**, "Invalid input" with no explanation of what valid looks like
 5. **No reassurance on sensitive fields**, email and phone fields without a one-line privacy note
 6. **Empty states that display nothing**, missing the opportunity to guide the user to a next step
 
 <Callout type="example">
-In 2023, Magic Spoon updated its add-to-cart experience to show a brief confirmation micro-toast: "Added to your box, keep building!" This small string reduced the "did my click work?" anxiety that causes users to click a button multiple times or abandon.
+Imagine adding a cereal box and seeing "Box added. Your cart now has two boxes." The quantity gives shoppers a way to catch a duplicate addition before paying.
 </Callout>
 
 ---
@@ -140,12 +142,13 @@ In 2023, Magic Spoon updated its add-to-cart experience to show a brief confirma
 2. List every error state your product can produce, check whether each one is actionable
 3. Check your empty states, do they explain context and suggest a next step?
 4. Test your most important CTA button label against an outcome-centric alternative
-5. Add inline validation to any form field that currently only validates on submit
+5. Watch someone correct a mistake and check whether feedback appears at a useful time
 
 ---
 
 <ResourceList resources={[
-  { title: "Jared Spool: The $300 Million Button", url: "https://articles.uie.com/three_hund_million_button/", type: "article", free: true, note: "Classic case study on form field microcopy impact" },
+  { title: "Baymard, usability testing of inline form validation", url: "https://baymard.com/research-articles/inline-form-validation", type: "article", free: true },
+  { title: "W3C, form instructions", url: "https://www.w3.org/WAI/tutorials/forms/instructions/", type: "docs", free: true },
   { title: "NN/g: UI Copy - UX Guidelines for Command Names and Keyboard Shortcuts", url: "https://www.nngroup.com/articles/ui-copy/", type: "article", free: true, note: "Research-backed guidance on writing precise interface labels" },
   { title: "NN/g: The 3 I's of Microcopy - Inform, Influence, and Interact", url: "https://www.nngroup.com/articles/3-is-of-microcopy/", type: "article", free: true, note: "Nielsen Norman Group overview with examples" },
   { title: "CXL: Mastering the Call to Action - Words, Color, Size, and Location", url: "https://cxl.com/blog/call-to-action/", type: "article", free: true, note: "Aggregated CTA button research including copy testing findings" },

@@ -12,7 +12,7 @@ Two hours in, an intern checks the checkout page. The 'Buy Now' button is broken
 
 ## Quick Summary
 
-- Occam's Razor: when multiple explanations fit the facts, the one requiring the fewest assumptions is usually correct.
+- Occam's Razor favors a simpler explanation when the competing explanations account for the evidence equally well.
 - The principle is named after William of Ockham, a 14th-century English friar and logician, though the reasoning predates him by centuries.
 - Marketers over-complicate root-cause analysis because a dull answer ('we broke something') feels less satisfying than a clever one ('the market shifted').
 - Elaborate theories also feel safer politically, since 'the algorithm changed' blames nobody in the room.
@@ -20,13 +20,13 @@ Two hours in, an intern checks the checkout page. The 'Buy Now' button is broken
 
 ## The Principle and Its Origin
 
-Occam's Razor states that among competing explanations for the same observation, the one that requires the fewest new assumptions should be preferred. It is not a claim that the simple answer is always true, only that it should be tested first, because it is easier to disprove and more often correct.
+The [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/simplicity/) emphasizes a condition that matters for marketing decisions. Simplicity is a reason to prefer one explanation when other things are equal.
 
 The name comes from William of Ockham (c. 1287 to 1347), a Franciscan friar who used the principle heavily in his writings on logic and theology, phrased as "plurality should not be posited without necessity." He did not invent the idea. Aristotle argued something close to it 1,600 years earlier, and Isaac Newton later restated it as a rule for natural philosophy: nature does more with less, so explanations should not multiply causes beyond what the evidence demands.
 
 The mechanism is statistical, not mystical. Every extra assumption in an explanation is another place it can be wrong. A theory with five unproven conditions is five times more fragile than a theory with one, even if each condition sounds individually plausible.
 
-That is the whole test, count the assumptions, and start with whichever explanation needs the fewest.
+First compare the evidence each explanation accounts for. If both fit, start by checking the one that needs fewer assumptions.
 
 ## Where Marketers Skip the Razor
 
@@ -35,12 +35,14 @@ Picture a mid-size DTC brand watching email open rates fall from 28% to 11% in a
 Nobody checks the sending domain until day three. The DNS record for SPF authentication had silently expired, and most of the list was landing in spam. The explanation was not clever. It was a renewal date somebody forgot.
 
 <Callout type="warning">
-This is not a rare failure mode. HubSpot's own writeup on cognitive bias in sales and marketing decisions notes that teams gravitate toward the explanation that best fits an existing narrative, not the one best supported by evidence, which is exactly backward from what Occam's Razor asks for.
+A theory can sound convincing just because it matches an old complaint about the market. Ask what observation would rule it out.
 </Callout>
 
-The pattern repeats across three common marketing surprises. A landing page's conversion rate craters, and the instinct is to blame audience fatigue or ad fraud, when a broken form field or a slow-loading image is the far more common culprit. A paid campaign's cost-per-click spikes, and the instinct is to blame a competitor's bid war, when a forgotten negative-keyword list or an expired promo code is more likely. Organic traffic falls, and the instinct is a Google penalty, when a redirect chain broken during a recent site migration explains the same drop with zero new assumptions.
+If conversion falls, test the form on the affected devices. If cost per click rises, check whether your bidding settings or query mix changed.
 
-Checking the boring explanation first costs an hour. Building a strategy deck around the wrong theory costs a quarter.
+For a traffic drop after a migration, test the redirects on the URLs that lost traffic. If those pages still work, move on to the next explanation.
+
+A quick check can save the team a long debate.
 
 ## When the Razor Should Not Apply
 
@@ -58,7 +60,7 @@ Start with the explanation that needs the fewest new assumptions, verify it fast
 
 ## Key Takeaways
 
-- Occam's Razor favors the explanation with the fewest assumptions, not the most interesting one, a rule traced to William of Ockham and, before him, Aristotle.
+- Occam's Razor favors fewer assumptions when the evidence fits both explanations equally well.
 - Marketing teams default to complex theories because they feel more sophisticated and assign less individual blame than "we broke something."
 - The highest-value habit is a pre-meeting technical checklist: check what changed, expired, or deployed recently, before anyone theorizes about markets or algorithms.
 - The razor is a starting point, not a verdict, keep testing until the simple explanation is confirmed or genuinely ruled out.

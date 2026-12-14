@@ -19,14 +19,14 @@ Every marketing decision comes down to four numbers: how much it costs to get a 
 - **LTV** (Lifetime Value) is the gross profit you expect from that customer over their full relationship with you.
 - **ROAS** (Return on Ad Spend) is revenue divided by ad spend for a campaign, a fast, short-horizon efficiency check.
 - **Payback period** is how many months it takes for a customer's margin to cover what you spent acquiring them.
-- A healthy business targets LTV:CAC above 3:1 and payback under 18 months.
+- Compare payback time and expected lifetime gross profit with your cash and risk limits.
 
 ---
 
 ## Why These Numbers Matter
 
 <Callout type="info">
-**The era of "growth at all costs" is over.** iOS 14.5 (2021) shattered last-click attribution (the old method of giving 100% credit to the final ad a user clicked). Meta CPMs (cost per 1,000 ad impressions) rose 89% between 2020 and 2023. Zero-interest-rate free money dried up. Boards now ask for unit economics, CAC, LTV, and payback, before approving budget. The marketers who speak this language control the budget.
+A shop can buy more orders and still run short of cash if each new customer takes a year to repay the cost of acquiring them. Check both margin and time before increasing spend.
 </Callout>
 
 Here is why each metric earns its place:
@@ -46,11 +46,7 @@ Here is why each metric earns its place:
 
 "Total spend" means everything: ad spend, agency fees, marketing salaries, sales team salaries, CRM (customer relationship management) tools, and any other cost that exists to win new business. Divide by the number of new paying customers you brought in during the same period.
 
-**2024 industry benchmarks (average CAC):**
-- SaaS (Software as a Service): $205
-- Retail: $87
-- Fashion: $129
-- E-commerce average: $70
+[Stripe’s CAC example](https://stripe.com/resources/more/cac-in-saas) divides $50,000 of sales and marketing costs by 250 new customers. That works out to $200 each. Match costs to the period that generated those customers when the sales cycle is long.
 
 <Callout type="warning">
 **The most common CAC mistake:** Using "paid CAC", just ad spend divided by customers, and ignoring salaries, agencies, and tools. Fully loaded CAC is typically 2 to 3 times the ad-spend-only number. If your dashboard says CAC is $50 but you have a $15,000/month marketing manager and a $5,000/month agency, your real CAC is much higher.
@@ -78,14 +74,10 @@ Gross margin (the percentage of revenue left after subtracting what it costs to 
 
 A 4:1 ROAS means $4 of revenue for every $1 spent on ads. This is a fast read on campaign efficiency. It is gross revenue, not profit, and it ignores everything that happens after the first purchase. Think of ROAS as the speedometer, useful, but not the destination.
 
-**2025 benchmarks:**
-- Median ROAS across e-commerce brands on Triple Whale (a major analytics platform): **2.04**
-- E-commerce brands typically target 4:1
-- B2B services often accept 2:1 because their customer lifetime is longer
-- Google Ads average conversion rate across all industries in 2025: **7.52%**
+Suppose a shop spends $1,000 on ads and records $4,000 in sales. ROAS is 4x. If gross margin is 20%, the orders contribute $800 before advertising and leave a $200 shortfall after it.
 
 <Callout type="info">
-**Platform ROAS inflation warning:** A 2025 analysis of 200+ e-commerce brands found that marketing platforms overstate true ROAS by an average of 2.3 times. Meta was found to inflate ROAS for Shop ads by counting shipping fees as revenue, boosting reported results by 17 to 19%. Always cross-check platform-reported ROAS against your own revenue data.
+Check what counts as revenue. Shipping charges, discounts, refunds and overlapping attribution windows can change the comparison.
 </Callout>
 
 ---
@@ -96,10 +88,7 @@ A 4:1 ROAS means $4 of revenue for every $1 spent on ads. This is a fast read on
 
 Payback period tells you how many months of margin you need before that customer's gross profit covers what you spent acquiring them. A 12-month payback means you are cash-negative on that customer for a full year.
 
-**2025 benchmarks:**
-- Ideal for SaaS: under 12 months
-- Median SaaS payback in 2025: **approximately 20 months** (up from the historical 12 to 18 month band, driven by higher paid-media costs and longer sales cycles)
-- If payback exceeds 18 months and LTV:CAC is below 3:1, you have a unit economics problem, not a marketing problem
+A shorter payback can free cash for the next group of customers. Set your limit using cash reserves, retention and the time needed to generate another sale.
 
 ---
 
@@ -107,36 +96,29 @@ Payback period tells you how many months of margin you need before that customer
 
 <Mermaid chart={`flowchart TD
   A["Total Sales and\nMarketing Spend"] --> B["CAC = Spend / New Customers"]
-  B --> C{"CAC reasonable\nfor your sector?"}
-  C -- No --> D["Fix conversion rate\nor cut leaky channels"]
-  C -- Yes --> E["Calculate LTV\n= Margin x Lifetime"]
-  E --> F{"LTV:CAC ratio?"}
-  F -- "Below 3:1" --> G["Fix retention or price\nbefore adding spend"]
-  F -- "3:1 to 5:1" --> H["Healthy: scale spend"]
-  F -- "Above 5:1" --> I["Under-investing\nin growth"]
-  H --> J["Payback = CAC / Monthly Margin"]
-  J --> K{"Payback over 18 months?"}
-  K -- Yes --> L["Unit economics issue -\nnot a marketing issue"]
-  K -- No --> M["Green light: grow"]`} />
+  B --> C["Estimate lifetime gross profit"]
+  C --> D["Divide by CAC"]
+  D --> E["Check payback against cash limits"]
+  E --> F{"Can we fund the next cohort?"}
+  F -- No --> G["Review costs and retention"]
+  F -- Yes --> H["Test the next spending level"]`} />
 
 **The workflow in plain English:**
 
-1. Calculate your fully loaded CAC. Compare it to sector benchmarks.
-2. Calculate LTV using gross profit, not revenue.
-3. Divide LTV by CAC. Target 3:1 or above.
-4. Divide CAC by monthly gross profit per customer to get payback. Target under 18 months.
+1. Add the sales and marketing costs for the cohort.
+2. Divide by new customers to calculate acquisition cost.
+3. Compare estimated lifetime gross profit with CAC.
+4. Divide CAC by average monthly gross profit per customer to estimate payback.
 5. If either ratio is unhealthy, fix unit economics before increasing spend.
 
 ---
 
 ## Real-World Examples
 
-<Callout type="example" title="HubSpot: justifying 48% revenue spent on sales and marketing">
-HubSpot's 2024 annual report showed $2.63 billion in revenue and $1.27 billion in sales and marketing spend, roughly 48% of revenue. Most companies would panic at that ratio. HubSpot's board approved it because the math holds: Net Revenue Retention (NRR, the percentage of last year's revenue still active this year, counting expansions) sat at approximately 102%, meaning existing customers slightly increased their spend year over year. Gross margins were above 84%. With those inputs, payback sits in the 20 to 24 month range and implied LTV:CAC comfortably clears 3:1. The heavy spend line is sustainable because every dollar invested returns more than three dollars in lifetime gross profit.
-</Callout>
+<Callout type="example" title="When two platforms claim the same sale">
+A customer clicks a search ad and later a social ad before making one $100 purchase. Each platform reports $100 in attributed revenue, but the order ledger shows only one purchase.
 
-<Callout type="example" title="E-commerce attribution gap: the 2.3x platform overstatement">
-A 2025 analysis of over 200 e-commerce brands found that ad platforms overstate true ROAS by an average of 2.3 times. One specific finding: Meta was counting shipping fees as revenue in Shop ads, inflating reported ROAS by 17 to 19%. A brand that thought it was running a 4:1 ROAS campaign was actually running closer to 2:1 once clean data was applied. The lesson: brands that set up independent tracking and cross-checked platform data against their own revenue records cut wasted ad spend by an average of 27%.
+With $50 of total ad spend, adding the two platforms’ claims gives 4x ROAS. Counting the order once gives 2x.
 </Callout>
 
 ---
@@ -171,11 +153,11 @@ Imagine a B2B SaaS company with these inputs:
 
 **Step 2, LTV:** ($200 x 75%) / 2% = $150 / 0.02 = **$7,500**
 
-**Step 3, LTV:CAC:** $7,500 / $2,000 = **3.75:1** (healthy, above the 3:1 benchmark)
+**Step 3, LTV:CAC** divides $7,500 by $2,000 to give 3.75 to 1.
 
-**Step 4, Payback:** $2,000 / ($200 x 75%) = $2,000 / $150 = **13.3 months** (healthy, below 18 months)
+**Step 4, Payback** divides $2,000 by $150 of monthly gross profit to give 13.3 months.
 
-Verdict: this company is in good shape. It has room to scale spend carefully.
+Check whether the company can finance that waiting period before committing to more spending.
 
 ---
 

@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Marketing Economics: Elasticity, Substitutes, and Game Theory",
   level: "Intermediate",
-  summary: "Why some products raise prices freely while others can't, and why price wars are a trap nobody wins.",
+  summary: "How to measure demand sensitivity, compare substitutes and model the effect of competing discounts.",
 };
 
 # Marketing Economics: Elasticity, Substitutes, and Game Theory
@@ -12,9 +12,17 @@ Behavioral economics explains why people buy irrationally. Classical economics e
 
 Price elasticity of demand measures how much quantity sold changes when price changes. The formula is simple: % change in quantity demanded divided by % change in price.
 
-If a 10% price increase causes a 20% drop in units sold, elasticity is -2.0, demand is **elastic**. If that same 10% increase only drops units by 2%, elasticity is -0.2, demand is **inelastic**. Anything below -1 in magnitude is elastic (price-sensitive), anything above -1 is inelastic (price-tolerant).
+[OpenStax’s guide to price elasticity](https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply) classifies demand by the magnitude of that ratio. Above 1 is **elastic**, below 1 is **inelastic**, and exactly 1 is **unit elastic**.
 
-**Worked example:** A snack brand sells 10,000 units a month at $5. They raise the price to $5.50 (a 10% increase) and volume drops to 9,000 units (a 10% decrease). Elasticity = -10% / 10% = -1.0, unit elastic, revenue stays flat at $49,500 either way. FasterCapital documents a real version of this: a boot brand that cut price and increase volume enough to lift total revenue from $150,000 to $162,000, an 8% gain, because their product sat in the elastic range where lower price more than paid for itself in volume.
+For example, a ratio of −2 means demand is elastic, while −0.2 means it's inelastic.
+
+**Worked example**
+
+A snack brand sells 10,000 units at $5, bringing in $50,000. At $5.50 it sells 9,000 units for $49,500, a drop of $500 or 1%.
+
+Price rose 10% and quantity fell 10% relative to their starting values. The changes multiply, so the new revenue is 1.10 × 0.90 = 0.99 times the original.
+
+For elasticity across two points, use the midpoint of each pair as the denominator. Dividing the quantity change (−1,000 / 9,500) by the price change ($0.50 / $5.25) gives about −1.11, slightly elastic demand over this interval if other factors stayed constant.
 
 <Callout type="tip">
 Elasticity is not a personality trait of the product, it is a snapshot of the market at that price point. The same product can be elastic at $50 and inelastic at $15.
@@ -22,13 +30,13 @@ Elasticity is not a personality trait of the product, it is a snapshot of the ma
 
 ## Why Some Products Get to Ignore This
 
-Apple's iPhone is the textbook inelastic case. Prices climb every year and unit demand barely moves, because loyal buyers see no acceptable substitute and the switching cost (losing iMessage, AirDrop, the ecosystem) is high.
+Consider a phone buyer with years of purchases and synced devices in one ecosystem. Switching could be costly enough that a modest price rise makes little difference to the decision.
 
-Compare that to a commodity phone charger sold on Amazon. Raise the price 10% and buyers switch to an identical one from another seller in one click. Three things drive a product toward the inelastic, pricing-power end of the spectrum:
+Compare that to a buyer who sees five identical phone chargers side by side. Four factors can make demand less sensitive to price.
 
 - **Few or weak substitutes**, nothing else does the job as well.
 - **High switching costs**, contracts, learning curves, data lock-in.
-- **Brand loyalty or necessity**, insulin buyers do not comparison-shop mid-emergency.
+- **Brand loyalty or necessity**, such as a specific replacement part the customer needs today.
 - **Small share of budget**, nobody haggles over a $3 coffee the way they haggle over a $30,000 car.
 
 The lesson lands here: pricing power is not something you declare, it is something you earn by reducing your buyer's substitute options. That is the bridge to the next idea.
@@ -50,18 +58,20 @@ Once you have two or more sellers watching each other's prices, you are no longe
 The math is blunt. If both firms hold price, both keep healthy margins. If one cuts and the other holds, the cutter wins share. But once both cut, both lose margin and neither gains relative share, the exact trap that makes price wars self-defeating.
 
 <Callout type="example">
-China's EV price war is the live 2024-2025 case study. BYD's 2025 net profit fell 19% year over year to roughly 32.6 billion yuan, and gross margin slid from about 22% in 2024 toward 20%, with some models down to 14-16% margin, even while BYD's unit sales grew nearly 28% and it overtook Tesla in EV volume. Tesla's own 2025 automotive revenue fell 11%, its first annual revenue decline ever, with profit dropping to its lowest level in years. Industry-wide, China's auto sector profit margin hit 4.4% in the first eleven months of 2025, about $2,000 per vehicle, the second-lowest on record. Everyone sold more. Almost everyone earned less.
+Suppose two electric-car sellers each earn $1 million if neither discounts. If only one discounts, that seller earns $1.2 million and the other earns $600,000.
+
+If both discount, each earns $800,000. Under these assumptions each has an individual incentive to cut prices, yet both end up $200,000 below where they started.
 </Callout>
 
-An older but equally documented case: the Dutch grocery price war that began in 2003 cost the industry an estimated €900 million in lost value in a single year and over 30,000 jobs, and even the retailer who started it gained share while losing profit. No side declared victory.
+The result depends on those assumptions. Before applying the example to your own business, test how the outcome changes with different costs and volumes.
 
 ### When to Compete on Price vs. Differentiate
 
-Game theory also tells you when NOT to fight. Two signals matter most:
+Model your own prices independently. Check two things before launching a discount.
 
-- **Commit visibly if you truly have a durable cost advantage.** A public, hard-to-reverse move (long-term supplier contracts, automated fulfillment) signals to rivals that matching your price will hurt them more than you.
+- **Cost advantage.** Can your unit economics support the lower price even if the expected volume increase never arrives?
 - **Differentiate instead of matching if your advantage is fragile.** If your only edge is temporary funding, a price war just burns your runway faster than theirs.
-- **Watch for tacit signaling.** Publishing prices early, matching-price guarantees, or announcing capacity expansions are moves rivals read as "don't start something you can't finish."
+- **Value beyond price.** Would improving delivery or support remove the main reason customers switch?
 
 The way out of the prisoner's dilemma is rarely to fight harder, it is to change the game: differentiate the product so buyers stop comparing on price at all.
 
@@ -69,8 +79,8 @@ The way out of the prisoner's dilemma is rarely to fight harder, it is to change
 
 - Elasticity tells you whether a price increase grows or shrinks revenue, run the % change math before changing price, don't guess.
 - Substitutes set your real price ceiling, differentiation works by making your product feel substitute-free.
-- Price wars are a prisoner's dilemma, individually rational cuts produce collectively worse outcomes for every player, as BYD, Tesla, and the whole Chinese auto sector are living through right now.
-- Compete on price only when you have a durable, signalable cost advantage, otherwise differentiate and exit the game entirely.
+- A price war can resemble a prisoner's dilemma when competing discounts erode profits for both sellers.
+- Compare the cost of a discount with the value of improving the product.
 
 <ResourceList resources={[
   { title: "Price Elasticity: How It Affects Market Demand (FasterCapital)", url: "https://fastercapital.com/content/Price-Elasticity--How-it-Affects-Market-Demand.html", type: "article", free: true },
