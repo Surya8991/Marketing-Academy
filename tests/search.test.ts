@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { GET } from "@/app/search/index.json/route";
+import { getAllPosts } from "@/lib/blog";
 import { buildCommandIndex } from "@/lib/commandIndex";
 import { createSearch } from "@/lib/useSearchIndex";
 import { CATEGORIES, uniqueLessonCount } from "@/lib/curriculum";
@@ -17,6 +18,7 @@ describe("Academy search and command palette", () => {
     const rows = await GET().json();
     assert.equal(rows.length, entries.length);
     assert.equal(new Set(entries.map(item => item.href)).size, entries.length);
+    assert.deepEqual(search("", "article").map(a => a.href), getAllPosts().map(p => "/blog/" + p.slug));
     assert.equal(search("", "lesson").length, uniqueLessonCount());
     assert.equal(search("", "track").length, TRACKS.length);
     assert.equal(search("", "glossary").length, GLOSSARY_TERMS.length);
@@ -27,7 +29,7 @@ describe("Academy search and command palette", () => {
   });
 
   it("finds each content type by title in both interfaces and reserves navigation for the palette", () => {
-    for (const type of ["lesson", "track", "glossary", "tool", "project"]) {
+    for (const type of ["lesson", "track", "glossary", "tool", "project", "article"]) {
       const sample = entries.find(e => e.type === type)!;
       assert.ok(search(sample.title).slice(0, 8).some(item => item.href === sample.href));
       assert.ok(search(sample.title, "palette").slice(0, 8).some(item => item.href === sample.href));

@@ -1,12 +1,31 @@
 import { CATEGORIES } from "@/lib/curriculum";
+import { getAllPosts } from "@/lib/blog";
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
 const BASE = SITE_URL;
 
+function xmlText(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
 export async function GET() {
+  const articles = getAllPosts().map(post => {
+    const url = BASE + "/blog/" + post.slug;
+    return `
+    <item>
+      <title>${xmlText(post.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <description>${xmlText(post.description)}</description>
+      <category>Blog</category>
+      <pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate>
+    </item>`;
+  }).join("\n");
+
   const allLessons = CATEGORIES.flatMap((cat) =>
-    cat.lessons.map((lesson) => ({ cat, lesson }))
+    cat.lessons.filter(lesson => !lesson.sourceCategory).map((lesson) => ({ cat, lesson }))
   );
 
   const results = await Promise.allSettled(
@@ -39,13 +58,14 @@ export async function GET() {
     <title>Marketing Academy</title>
     <link>${BASE}</link>
     <atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Free marketing lessons: SEO, paid ads, growth, social, email, analytics, AI tools and more.</description>
+    <description>Free marketing articles and lessons on SEO, paid ads, growth, social, email, analytics, AI tools and more.</description>
     <language>en-us</language>
     <image>
       <url>${BASE}/favicon.ico</url>
       <title>Marketing Academy</title>
       <link>${BASE}</link>
     </image>
+${articles}
 ${items}
   </channel>
 </rss>`;

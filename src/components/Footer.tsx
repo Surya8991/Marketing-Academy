@@ -14,6 +14,7 @@ const LEARN_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
+  { href: "/blog",                 label: "Blog" },
   { href: "/glossary",             label: "Glossary" },
   { href: "/interview-questions",  label: "Interview Questions" },
   { href: "/cheat-sheets",         label: "Cheat Sheets" },

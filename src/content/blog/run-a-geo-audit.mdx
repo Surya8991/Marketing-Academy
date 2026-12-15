@@ -1,0 +1,95 @@
+export const postMeta = {
+  "title": "How to Run a GEO Audit",
+  "description": "Audit one public page for AI search. Check what the tool can read, trace a claim to its source and rewrite an answer a customer could actually use.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "author": "Surya Lokesh",
+  "tags": ["ai-search", "seo"]
+};
+
+“Can eight people book this room for two hours, and what will it cost?”
+
+Picture a meeting room page with beautiful photos, an enthusiastic description and a prominent **Book now** button. The capacity is in a floor plan, the rate is in a booking widget and the minimum booking time is buried in the terms.
+
+You could spend an afternoon improving that page's score. You could also start by answering the question.
+
+A generative engine optimization (GEO) audit checks whether a search system can find, interpret and support an answer using your page. Start with one public URL and finish with an edit you can verify.
+
+## 1. Write the answer you expect to find
+
+Use a question that would change a customer's decision. In our fictional venue, the events team confirms that Room B seats eight, costs ₹900 an hour including tax and has a two-hour minimum.
+
+Write the answer in a private working note before you open any tool. For this scenario, the expected total is ₹1,800 and the customer still needs to check availability.
+
+For a real page, identify the person responsible for the rate and the current public price list. If they disagree, sort that out before publishing a cleaner version of the wrong price.
+
+## 2. Check what a search system can access
+
+Open the page in a signed-out browser. Find the price, capacity and minimum duration without logging in, then check whether you can select the text or only see it in an image.
+
+If you manage the site, use URL Inspection in Google Search Console to check the indexed URL and test the live page. Watch for an unexpected canonical URL, the version Google treats as the main copy.
+
+[Google's guidance for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) explains that a page needs to be indexed and eligible to show a snippet. Also check the site's inclusion settings for generative AI features in Search Console.
+
+If Google can't access the page, start with the [technical SEO lesson](/learn/seo/technical-seo). Once that's clear, move on to the words a reader can find.
+
+## 3. Run the page through the GEO Auditor
+
+Open the [Marketing Academy GEO Auditor](/tools/geo-audit), sign in, enter the full public URL and choose **Audit**. The tool allows up to ten attempts per minute per account.
+
+The auditor sends the URL and extracted page text to Groq for analysis. Use only public material and leave out private previews, customer-specific links and URLs containing access tokens.
+
+The tool reads the HTML it receives, removes scripts, styles and tags, then takes up to 8,000 characters of the cleaned text. It doesn't click buttons, read a floor plan or execute the booking widget.
+
+That distinction matters if the report says a rate is missing. Check the original page source for the price and compare it with what you see after the page loads.
+
+If the booking widget supplies the only copy, the auditor may never see it. A short, visible summary beside the booking button can help a reader decide whether to open the widget in the first place.
+
+## 4. Translate the six scores into questions
+
+Save the date, the page URL and the report's strongest claim about a gap. Then try to disprove that claim by finding the relevant passage yourself.
+
+| Auditor label | What to examine on the room page |
+| --- | --- |
+| Entity Coverage | Does the page identify Room B and its venue or branch by name? |
+| Citability | Can a reader trace the rate to a current price list or named operator? |
+| Structured Data | Are capacity, rates and booking rules organized into readable groups? |
+| Direct Answers | Can you find the full two-hour cost in one place? |
+| Brand Signals | Is it clear which company operates the room and sets the terms? |
+| Content Depth | Does the page explain the minimum duration and how to check availability? |
+
+**Watch the Structured Data label.** The auditor looks for patterns in text, such as lists or questions and answers. Its score can't validate JSON-LD, a format for embedding machine-readable information in a page's scripts.
+
+Check any supported markup separately with Google's [Rich Results Test](https://search.google.com/test/rich-results). Google's [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) require marked-up details to reflect what readers can see.
+
+The [schema markup lesson](/learn/seo/schema-structured-data) explains how to make that comparison. If the visible price changes, check the markup and booking system during the same review.
+
+## 5. Rewrite the passage that affects the decision
+
+Suppose the report suggests adding a long FAQ and a clearer price. Even if both appear under **Quick fixes**, only one helps our customer calculate the booking cost immediately.
+
+Here's the original fictional copy.
+
+> Our flexible meeting space offers competitive hourly rates for groups of all sizes. Contact our friendly team for more details.
+
+Here's a version the venue could publish after checking the terms.
+
+> Room B seats up to eight people. A two-hour booking costs ₹1,800 including tax.
+>
+> The rate is ₹900 per hour with a two-hour minimum. Check the booking calendar for available times.
+
+Place that passage beside the booking action and link the rate to the venue's current price list. If weekend prices differ, put the applicable days in the same sentence as the amount.
+
+Now cover the rest of the page. Can someone tell what they will pay, whether the group fits and what remains uncertain?
+
+## 6. Retest the claim and record the result
+
+Run the audit again on the published URL. Compare the passages the tool can now read and check whether its summary still misses the two-hour minimum.
+
+Keep the grade in perspective. The [GEO research paper accepted at KDD 2024](https://arxiv.org/abs/2311.09735) reported visibility gains of up to 40% in its benchmark experiments, with results varying by subject.
+
+That percentage describes the researchers' experiments. It gives you no conversion between a change in this auditor's score and your odds of appearing in a live search answer.
+
+For a final check, ask a colleague to plan a two-hour meeting using the revised page. If they can state the correct total but assume the room is available, you've found tomorrow's edit.
+
+To follow what happens in live answers, use the [AI search visibility lesson](/learn/seo/ai-search-visibility-metrics) or work through the [AI Search Optimization Track](/tracks/ai-search-optimization). Keep the original question handy so you can see whether the answer a customer receives actually improves.

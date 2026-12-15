@@ -1,5 +1,6 @@
 import { CATEGORIES, uniqueLessonCount } from "@/lib/curriculum";
 import { TRACKS } from "@/lib/tracks";
+import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -26,11 +27,17 @@ export function GET() {
     (t) => `- [${t.title}](${BASE}/tracks/${t.slug})`
   ).join("\n");
 
+  const recent = getAllPosts().slice(0, 5).map(post => "- [" + post.title + "](" + BASE + "/blog/" + post.slug + ")").join("\n");
+
   const body = `# Marketing Academy
 
 > Free, humanized marketing education: ${lessonCount}+ lessons across ${CATEGORIES.length} disciplines (SEO, paid ads, growth, social, email, analytics, copywriting, CRO, brand, product marketing, AI marketing, and more). Every lesson is grounded in real, cited research with named stats and dates. No account or sign-up required.
 
 Marketing Academy teaches marketing from first principles to advanced practice. Content is beginner→advanced sequenced per discipline, with quizzes, hands-on practice projects, learning tracks, an interview-prep library, a tools directory, and a glossary.
+
+## Blog
+- [All marketing articles](${BASE}/blog)
+${recent}
 
 ## Disciplines
 ${categoryLines}
@@ -46,7 +53,7 @@ ${trackLines}
 - [Cheat sheets](${BASE}/cheat-sheets): printable per-discipline quick references
 - [Interview questions](${BASE}/interview-questions): real marketing interview Q&A
 - [Practice projects](${BASE}/projects): hands-on projects modeled on real companies
-- [GEO Auditor](${BASE}/tools/geo-audit): score any page for AI citability
+- [GEO Auditor](${BASE}/tools/geo-audit): sign in to review a public page for AI search readiness
 
 ## About
 - [About Marketing Academy](${BASE}/about)

@@ -40,6 +40,10 @@ const TYPE_BADGE: Record<CommandEntry["type"], { label: string; style: React.CSS
       border: "1px solid rgba(234, 88, 12, 0.3)",
     },
   },
+  article: {
+    label: "Article",
+    style: { background: "var(--lav)", color: "var(--accent)", border: "1px solid var(--border)" },
+  },
   project: {
     label: "Project",
     style: {
@@ -211,7 +215,7 @@ export default function CommandPalette() {
             aria-activedescendant={results[activeIndex] ? `cmd-option-${activeIndex}` : undefined}
             aria-autocomplete="list"
             aria-label="Search the academy"
-            placeholder="Search lessons, tracks, projects, tools, glossary…"
+            placeholder="Search lessons, articles, tracks, projects, tools…"
             className="min-w-0"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

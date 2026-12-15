@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   description:
     // uniqueLessonCount() (642), not flatLessons().length (655), per Rule 43.
-    `Search ${uniqueLessonCount()} marketing lessons, learning tracks, practice projects, tools and glossary terms. Filter lessons by category and level.`,
+    `Search ${uniqueLessonCount()} marketing lessons, articles, learning tracks, practice projects, tools and glossary terms. Filter lessons by category and level.`,
 };
 
 export default function SearchPage() {

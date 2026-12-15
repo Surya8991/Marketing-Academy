@@ -17,7 +17,7 @@ for (const block of log.split("@").slice(1)) {
   const [date, ...files] = block.trim().split("\n");
   const lessons = files
     .map((f) => f.trim().match(/^src\/content\/([^/]+\/[^/]+)\.mdx$/)?.[1])
-    .filter(Boolean);
+    .filter(id => id && !id.startsWith("blog/"));
   const sweep = lessons.length > SWEEP_LIMIT;
   for (const id of lessons) {
     // git log runs newest first: the last date seen is the first commit.
