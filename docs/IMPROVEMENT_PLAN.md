@@ -24,7 +24,7 @@ Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested fea
 
 **Tier 2, SEO and growth**
 
-Global search, bylines, publication dates and sharing cards are on the release branch. The blog (#6d) and a full lesson index (#6e) remain separate projects.
+Global search, bylines, publication dates and sharing cards are on the release branch. The blog (#6d) is implemented locally. A full lesson index (#6e) remains separate.
 
 **Tier 3, performance and navigation**
 
@@ -50,7 +50,7 @@ The release branch includes the related-lesson cleanup (#29), smaller project pr
 - [x] **6. Structured data gaps**, ✅ DONE (2026-09-17). Added `BreadcrumbList` JSON-LD to `compare/[slug]`, `cheat-sheets/[category]`, `digital-marketing-cheat-sheet`, and `projects/[category]/[slug]` (+ a `LearningResource` schema on project pages). Verified in browser. *(Glossary-list `ItemList`/`DefinedTermSet`, minor, deferred; individual terms already carry `DefinedTerm`.)*
 - [x] **6b. Title double-suffix bug (~30 pages)**, ✅ DONE (2026-09-17). Stripped `| Marketing Academy` from the **document** title on 30 pages (left `openGraph.title` branded, since the template doesn't apply there). Verified in browser: `/about` → "About | Marketing Academy" (was doubled). `tsc`/lint clean. *(See Perspective 9.)*
 - [x] **6c.** Glossary descriptions use word boundaries. Interior glossary, interview, cheat-sheet, comparison and hub pages have specific share images. (2026-12-14, release branch)
-- [ ] **6d. Blog / articles hub**, ✅ APPROVED by owner (2026-09-17), design below; build queued as a future task. A content-education site has no fresh-article surface, the most linkable, AI-citable, keyword-targetable content shape. See **"Blog design"** section below.
+- [x] **6d. Blog and articles hub** — Phase 1 implemented locally on 2026-12-14 with five researched articles, tag archives, search, homepage and feed integration. Release pending. See [the roadmap](ACADEMY_ROADMAP.md).
 - [ ] **6e. Interlinking depth.** The learning index previews three lessons per category. The shared search index covers all lesson entries. The owner is handling in-body links separately under #22.
 - [ ] **7. In-place core navigation.** The proposed same-tab change for previous, next and recently viewed lessons conflicts with the new-tab convention in AGENTS Rule 60. Keep the current behavior pending a product decision.
 - [x] **8. Accessibility fixes**, ✅ DONE (2026-09-17). `error.tsx` red box → theme-aware rgba; search input `type=search` + `aria-label`; notes textarea `aria-label`; `Callout` label text → `--foreground` (was failing-AA `-500` on tint, icon stays brand-coloured). Newsletter `aria-live` moot (component deleted). Verified in browser. `tsc`/lint clean.
@@ -189,8 +189,8 @@ Added 2026-09-17 per owner request. Some overlaps with SEO/AEO above; collected 
 | 2 | Title year drift: `digital-marketing-cheat-sheet` says 2025 throughout (title + H1 + benchmark tables). Deferred to #2, needs a real **data refresh** (updating the 2025 benchmark numbers), not a find-replace, so the page stays internally consistent | `digital-marketing-cheat-sheet/page.tsx` |
 |, | Lesson `generateMetadata` fails silent → `{}` (no title/desc) if MDX import throws | `[lesson]/page.tsx:66` |
 
-### Blog / content hub  `⚠️ DECISION`
-- **No `/blog`, `/news`, `/changelog`, `/guides` route.** For organic + AEO growth, article-shaped content is the highest-leverage surface (fresh, dated, linkable, `Article`/`FAQ` schema, AI-citable). Options: (a) a lightweight `/blog` MDX section reusing the lesson pipeline; (b) a `/changelog` or "What's New" page (also a freshness signal); (c) topical "guide" hub pages that cluster related lessons. Needs an owner decision on scope.
+### Blog and articles hub
+- The owner chose the MDX blog. [Phase 1](ACADEMY_ROADMAP.md) is implemented locally and pending release.
 
 ### Page layouts & sections
 - **Lesson page** is rich (ToC, quiz, projects, notes, resources, related, breadcrumbs). Missing for SEO/AEO/E-E-A-T: a visible **author/byline with a real Person**, an accurate **"Last updated" date** (currently hardcoded "UPDATED JUN 2026"), and a short **TL;DR / key-takeaway answer block at the top** (great for AI extraction; `lessonMeta.summary` already exists, just not rendered as a lead answer).
@@ -210,35 +210,25 @@ Added 2026-09-17 per owner request. Some overlaps with SEO/AEO above; collected 
 
 ---
 
-## Blog design (#6d: approved 2026-09-17, build queued)
+## Blog design (#6d, implemented locally 2026-12-14)
 
 A lightweight MDX articles hub that reuses the existing lesson/MDX pipeline (no new CMS). Goal: a fresh, dated, keyword-targeted, AI-citable content surface that feeds organic + AEO growth (the gap in Perspective 6/8/9).
 
 **Routes**
 - `/blog`, index: reverse-chronological article cards (title, date, reading time, tag, excerpt). Paginated at ~12/page.
-- `/blog/[slug]`, article reader: reuses the lesson prose system (`Callout`/`Mermaid`/`ResourceList`), plus a visible **author byline + published/updated dates** (this is where #9's E-E-A-T author/date signals land first, on new content, rather than retrofitting 642 lessons).
-- `/blog/tag/[tag]`, optional tag archives (topical clustering).
+- `/blog/[slug]`, article reader: reuses the lesson prose system (`Callout`/`Mermaid`/`ResourceList`), plus a visible **author byline + published/updated dates** using the same author identity as the lesson pages.
+- `/blog/tag/[tag]`, topic archives.
 
 **Content model** (`src/content/blog/*.mdx`, mirroring lessons)
-```ts
-export const postMeta = {
-  title: "…",
-  description: "…",            // single quotes for inner quotes (Rule 1)
-  publishedAt: "2026-09-20",   // REAL per-post date, drives sitemap lastmod + Article dates
-  updatedAt: "2026-09-20",
-  author: "…",                 // named Person → Article.author (E-E-A-T)
-  tags: ["seo", "ai-search"],
-  hero?: "…",
-};
-```
+See [the launch article](../src/content/blog/30-day-marketing-roadmap.mdx) for the exact JSON header. The index validates metadata without executing MDX.
 
 **Wiring**
 - `src/lib/blog.ts`: read `postMeta` + reading time (mirror the lesson loader); `getAllPosts()` / `getPostBySlug()`.
-- **SEO**: `Article` JSON-LD with a real `datePublished`/`dateModified` + `author` Person; `BreadcrumbList`; self-canonical; add posts to `sitemap.ts` with their real `publishedAt` lastmod; add a `/blog` section to `llms.txt`.
+- **SEO**: `Article` JSON-LD with a real `datePublished`/`dateModified` + `author` Person; `BreadcrumbList`; self-canonical; add posts to `sitemap.ts` with their `updatedAt` lastmod; add a `/blog` section to `llms.txt`.
 - **Feed**: extend the existing `/feed.xml` to include blog posts.
 - **Interlinking**: each post links out to 2–3 related lessons (feeds the pillar→cluster model in #6e / #22); the homepage gets a "Latest from the blog" strip.
 
-**Guardrails**: same content-quality rules as lessons (Rule 11 real research, Rule 1 MDX quoting). Start with 3–5 seed posts on high-intent 2026 topics (e.g. AI Overviews, GEO, zero-click search) drawn from `BACKLOG.md`. This also becomes the natural home for the #9 author/date signals on fresh content instead of a mass 642-lesson retrofit.
+**Guardrails** — research the original sources under Rule 11. Use an exported JSON object for metadata, keep the visible H1 in the reader and link at least two relevant academy lessons.
 
 ## Profile, Settings & Accounts: design (owner-requested 2026-09-17)
 

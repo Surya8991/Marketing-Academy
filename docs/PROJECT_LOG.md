@@ -1,7 +1,9 @@
 # Marketing Academy, Master Project Log
 
 > **ACCOUNT-SWITCH PROOF. Read every section before touching any code.**
-> Last audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
+> Last audited: 2026-12-15 (Session 99, review branch). [Phase 1](ACADEMY_ROADMAP.md) adds five blog articles and seven topic archives. The 642 unique lessons, 655 lesson routes and 807 projects are unchanged. The npm 10 lockfile dry run, TypeScript, ESLint, 106 tests and a 995-page production build passed. [Release status](../CODEX_HANDOVER.md).
+>
+> Previously audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
 >
 > Previously audited: 2026-12-14 (Session 96, local changes). Completed the [146-lesson source review](LESSON_AUDIT.md) and revised 130 associated quizzes. Also corrected AMP for Email and its quiz. All 274 inline links in these 147 lessons rendered. TypeScript, ESLint and 102 tests passed. The build generated 980 pages. Checked all 655 lesson routes and 1,155 project step links.
 >
@@ -624,6 +626,13 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 
 ## Complete File Inventory
 
+Session 99 additions on `codex/blog-articles-hub`
+
+- `src/lib/blog.ts` reads the five launch articles under `src/content/blog/`. The lesson date generator and SEO checks exclude the blog directory. See `tests/blog.test.ts` and `tests/search.test.ts`.
+- `src/app/blog/` contains the index, reader and tag archives. `ArticleIndex` and `PostList` handle topic selection, search and pagination. `RoadmapCover` illustrates the 30-day calendar. `ArticleMeta` formats dates, reading times and topics.
+- `LatestArticles` shows the latest three on the homepage. Nav and Footer link to the hub under Resources. The search page and command palette include articles. The sitemap, RSS and llms.txt expose the new content.
+- Local Chrome checks covered mobile and desktop reading, theme changes, topic filters, empty searches, canonical links, structured data, unknown routes and all 647 RSS items. All seven topic archives and the articles’ internal destinations returned HTTP 200. A separate test with 25 synthetic posts verified pagination and search reset. Publication dates are provisional. See [the four-phase roadmap](ACADEMY_ROADMAP.md).
+
 Session 97 release checks
 
 - The npm 10 lockfile dry run passed. Drizzle reported no missing migrations. Migration 0003 ran twice against local SQLite. The quota accepted ten requests, rejected the eleventh and reset on expiry. The synthetic fixture was rolled back. No production migration, email, live account or paid provider call was made.
@@ -836,6 +845,8 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Key Accomplishments |
 |---|---|---|
+| 99 | 2026-12-14 | Built the blog, five researched articles and seven topic archives locally. Saved the roadmap and updated discovery, documentation and tests. Release pending. |
+| 98 | 2026-12-14 | Applied production migration 0003, merged PR #41 and verified the Vercel release with ten live checks. See [the handover](../CODEX_HANDOVER.md). |
 | 97 | 2026-12-14 | Prepared the review branch, refreshed lesson dates from Git, verified the database quota on disk, guarded the unconfigured GEO route and moved both sharing images to Node.js. Updated the handover, checklist, audits, improvement plan, README and Rule 27. Production migration and live integrations remain outstanding. |
 | 96 | 2026-12-14 | Reviewed and revised 146 lessons in 15 categories. Added inline evidence, corrected claims and updated 130 quiz sets. Separately revised AMP for Email, its metadata and quiz after a code example fooled the initial URL check. Confirmed rendered body links or case-study sources in 642 canonical lessons. Fixed the projects intro and disabled guest Auth.js requests on unconfigured deployments. Updated the handover, audits, SEO fix plan, README and Rules 11 and 78. Local only. |
 | 95 | 2026-12-14 | Screened the remaining 637 lessons in three batches. Updated 39 lesson bodies, revised quizzes and resources, aligned 25 levels and fixed 46 project references. Solo Founder shows four milestones, with 100 XP for completing the final capstone. Trimmed project and tool data sent to browsers, separated the interview practice plan from the question bank and added page-specific share cards. Made light the default and kept saved theme choices. Updated the handover, README, AGENTS rules 22, 29, 71 and 86, improvement plan and lesson audit. |

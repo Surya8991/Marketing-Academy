@@ -13,6 +13,7 @@ import { fitTitle, clip } from "@/lib/site";
 const CONTENT = path.join(process.cwd(), "src", "content");
 const mdxIds = fs
   .readdirSync(CONTENT)
+  .filter(c => c !== "blog")
   .flatMap((c) => fs.readdirSync(path.join(CONTENT, c)).filter((f) => f.endsWith(".mdx")).map((f) => `${c}/${f.slice(0, -4)}`));
 
 describe("glossary", () => {

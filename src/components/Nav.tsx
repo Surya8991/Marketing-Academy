@@ -56,6 +56,7 @@ const RESOURCE_SECTIONS = [
     tabLabel: "Reference",
     tabIcon: BookMarked,
     items: [
+      { href: "/blog",                label: "Blog",              icon: FileText,   desc: "Articles and practical guides" },
       { href: "/glossary",            label: "Glossary",          icon: BookMarked, desc: "Marketing terms A-Z" },
       { href: "/interview-questions", label: "Interview Prep",    icon: Mic2,       desc: "Ace your marketing interview" },
       { href: "/resources",           label: "Curated Resources", icon: Library,    desc: "Newsletters, books, communities" },

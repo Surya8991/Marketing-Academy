@@ -11,6 +11,7 @@ import SearchQuerySync from "@/components/SearchQuerySync";
 const TYPES = {
   all: "All results",
   lesson: "Lessons",
+  article: "Articles",
   track: "Tracks",
   project: "Projects",
   glossary: "Glossary",
@@ -70,7 +71,7 @@ export default function SearchClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <h1 className="text-3xl font-semibold text-[var(--foreground)] mb-2">Search the academy</h1>
       <p className="text-[var(--muted-foreground)] mb-8">
-        Find lessons, tracks, practice projects, glossary terms and tools.
+        Find lessons, articles, tracks, practice projects, glossary terms and tools.
       </p>
 
       <SearchQuerySync onQuery={setQuery} />

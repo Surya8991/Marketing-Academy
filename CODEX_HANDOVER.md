@@ -1,6 +1,6 @@
 # Marketing Academy — Codex Handover
 
-> Handover snapshot updated 2026-12-14 (Session 98, production release).
+> Handover snapshot updated 2026-12-15 (Session 99, Phase 1 review branch).
 > Canonical, always-current references live elsewhere; this file points at them and
 > captures the loose ends and open work as of today. When in doubt, trust the source
 > files and `docs/PROJECT_LOG.md`, not this snapshot.
@@ -18,13 +18,14 @@ progress sync, a `/profile` hub and an admin dashboard. Public lessons work with
 
 | Thing | Count | Source of truth |
 |---|---|---|
-| Lessons (unique MDX) | **642** | `src/content/**/*.mdx` / `flatLessons()` = 655 refs, 642 unique (13 cross-listed, Rules 31 and 43) |
+| Lessons (unique MDX) | **642** | `flatLessons()` returns 655 references, including 13 cross-listings (Rules 31 and 43) |
+| Blog articles (review branch) | **5** | `src/content/blog/` and 7 topic archives |
 | Disciplines (categories) | **21** | `CATEGORIES.length` in `src/lib/curriculum.ts` |
 | Tracks | **26** | `TRACKS.length` in `src/lib/tracks.ts` |
 | Practice projects | **807** | 803 from 18 category modules plus four track milestones in `src/lib/track-projects.ts` |
 | Tools directory | **160 records, 157 distinct names** | `TOOLS.length` in `src/lib/tools-directory.ts` |
 | Glossary terms | **158** | `GLOSSARY_TERMS.length` in `src/lib/glossary.ts` |
-| Tests | **102** | `npm test` |
+| Tests | **106** | `npm test` |
 
 To re-derive any count (Rule 74 — doc copies drift independently, never trust one):
 ```bash
@@ -33,7 +34,17 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 
 ---
 
-## 2. Release status · 2026-12-14
+## 2. Release status · 2026-12-15
+
+**Session 99 · blog ready for draft review**
+
+- The [four-phase roadmap](docs/ACADEMY_ROADMAP.md) is saved. Phase 1 is on `codex/blog-articles-hub`. The five articles are separate from the 642 canonical lessons. The launch date in the drafts is 2026-12-14. Confirm the actual publication date before release.
+- The index, article readers and topic archives integrate with the homepage, Resources menu, footer, global search, command palette, sitemap, RSS and `llms.txt`. See [authoring guidance](README.md#adding-a-blog-article).
+- Local checks passed for TypeScript, ESLint, 106 tests and a production build with 995 pages. Chrome checks covered the five readers, mobile layouts, dark mode, search, 404s, structured data and feeds. RSS lists 642 canonical lessons and five articles.
+- The npm 10 lockfile dry run passed. This branch needs no new environment variables or database migration. Check the draft PR for CI and preview status. Production release requires separate approval.
+- Profiles and certificate sharing, the guest digest and the owner-led lesson interlinking work remain separate.
+
+**Session 98 · production release**
 
 - [PR #41](https://github.com/Surya8991/Marketing-Academy/pull/41) merged into `main` on 14 December 2026 at 18:05 IST as [`c280e7f`](https://github.com/Surya8991/Marketing-Academy/commit/c280e7f0e34c1c469525279ae69490a65b2753ff). The merge tree matched the reviewed branch head `250843c`. All five PR checks passed.
 - Before merge, production Turso matched migrations 0000–0002 by timestamp and SQL checksum. Applied `0003_geo_audit_limits.sql`. A fresh connection verified all four records and the new table’s columns, primary key and cascading reference to `users.id`. No synthetic production users or paid requests were needed.
@@ -59,8 +70,6 @@ Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verif
 open against code this session where noted.
 
 **Owner-decision / product calls (do NOT auto-execute):**
-- **#6d Blog / articles hub** — approved, not built. No `src/content/blog/` exists.
-  The design lives in `docs/IMPROVEMENT_PLAN.md` under “Blog design”. Keep launch work separate from lesson maintenance.
 - **Monetization / audience capture** — none exists (newsletter was removed). Open owner
   question (#20 / Perspective 6).
 
@@ -123,7 +132,7 @@ Confirm the target environment and existing settings before any further changes.
 
 ## 6. How to work in this repo (read before touching code)
 
-**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **86 numbered
+**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **87 numbered
 rules**, every one from a real shipped bug. Read the relevant guide in
 `node_modules/next/dist/docs/` before writing framework code. Highlights that bite hardest:
 
@@ -169,7 +178,9 @@ rules**, every one from a real shipped bug. Read the relevant guide in
 
 ## 8. Canonical docs (trust these over this snapshot)
 
-- `AGENTS.md` — the 86 rules (the single most important file).
+- [Academy roadmap](docs/ACADEMY_ROADMAP.md) — phases, dependencies and acceptance criteria.
+
+- `AGENTS.md` — the 87 rules (the single most important file).
 - `PRE_PUSH_CHECKLIST.md` — the full release gate.
 - `docs/PROJECT_LOG.md` — session-by-session history; the top "Last audited" block is the
   freshest ground truth.
@@ -198,7 +209,7 @@ PWA covers it), or deeper gamification (near the useful ceiling) without a speci
 > recommendation consolidation (#29), and `/api/geo-audit` auth + rate limit (#21).
 
 ### Tier 1 — Growth / reach (highest leverage)
-- **Ship the blog** (`IMPROVEMENT_PLAN.md #6d`, approved, not built). Plan a separate PR with 3–5 launch posts researched under Rule 11. Existing lessons already have bylines and dates. See `docs/IMPROVEMENT_PLAN.md` for the blog content model and routes.
+- **Review and release the blog** in its own PR. The five researched articles and hub are on the Phase 1 branch.
 - **Custom domain + Google Search Console.** Domain decided: **`academy.suryalokesh.me`**
   (subdomain of an owned domain, DNS at Hostinger, app stays on Vercel). Steps in
   `docs/DOMAIN_SETUP.md`. Set `NEXT_PUBLIC_SITE_URL=https://academy.suryalokesh.me` and
@@ -246,4 +257,4 @@ Options that respect the "no form-gating / no paywall" promise:
 ABM, CTV ads…). Every new lesson ships with its projects + a concept scenario in the same
 commit (Rule 38) and must clear the Rule 11 real-research bar.
 
-The owner kept this round focused on lessons and existing pages. Blog launch and deployment to the selected domain remain separate work.
+Blog release and custom-domain deployment remain separate operations.

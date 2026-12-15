@@ -10,6 +10,7 @@ import ProofStrip from "@/components/home/ProofStrip";
 import WorldGrid from "@/components/home/WorldGrid";
 import LearningPaths from "@/components/home/LearningPaths";
 import CaseStudiesSection from "@/components/home/CaseStudiesSection";
+import LatestArticles from "@/components/home/LatestArticles";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import { ArrowRight, Cpu } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
@@ -174,6 +175,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <LatestArticles />
 
       {/* All topics */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-[var(--border)]">

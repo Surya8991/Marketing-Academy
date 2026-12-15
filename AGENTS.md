@@ -1024,3 +1024,7 @@ Two different Analyst Relations lessons share one slug. Use the category plus sl
 ### Rule 86 — Track capstones and project data
 
 Only a final track milestone marked `capstone: true` in `src/lib/track-projects.ts` earns 100 XP through `projectXPAction`. Other projects, including large lesson projects, earn 40 XP. A track step must name its source `lessonSlug` and rendered `lessonAnchor`. Keep track projects out of the generated lesson index. Join them in `project-catalog.ts` on the server and send only the preview fields needed by the client. Check the project catalog, step URLs and awards with `npm test`.
+
+### Rule 87 — Keep blog articles separate from the curriculum
+
+Files under `src/content/blog/` are articles. Exclude that directory when scanning lesson MDX, including in `scripts/lesson-dates.mjs` and `tests/seo-data.test.ts`. Keep articles out of lesson counts, quizzes and XP. Use the [article header format](README.md#adding-a-blog-article) with strict JSON inside the `postMeta` export. The server loader in `src/lib/blog.ts` parses the metadata without evaluating MDX. Client components may import its types only. Future-dated posts need a rebuild on or after the publication date in UTC. Check `tests/blog.test.ts` and the production build when changing the loader or adding articles.
