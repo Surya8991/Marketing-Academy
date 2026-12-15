@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-15 for Session 103 on the independent [SEO and icons branch](SEO_TASKS.md). The local build passed 104 tests and Chrome's installability checks. Publication is pending.
+
 > **ACCOUNT-SWITCH PROOF. Read every section before touching any code.**
 > Last audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
 >
@@ -562,8 +564,8 @@ Session 95 · ThemeToggle reads the same root attribute as Mermaid. The root lay
 ### Public files
 | File | What |
 |---|---|
-| `public/manifest.json` | PWA Web App Manifest (name, icons, display: standalone, theme_color: #6366f1) |
-| `public/sw.js` | Service worker: network-first for /api/, cache-first for everything else |
+| `public/manifest.json` | Standalone display, light launch background, theme color `#4f46e5`, two general PNGs and one maskable PNG |
+| `public/sw.js` | The worker skips API requests, checks the cache first for static assets and tries the network first for pages. |
 
 ---
 
@@ -671,11 +673,13 @@ D:\Coding\marketing-academy\
 │
 ├── public/
 │   ├── manifest.json           ✅ PWA manifest
+│   ├── icon-192.png, icon-512.png, icon-maskable-512.png
 │   ├── sw.js                   ✅ service worker
-│   └── *.svg                   ✅ Next.js default icons
+│   └── icon.svg                ✅ Academy mark
 │
 └── src/
     ├── app/
+    │   ├── apple-icon.png, icon.png, icon.svg
     │   ├── globals.css             ✅ Tailwind v4 + CSS vars + prose system
     │   ├── layout.tsx              ✅ Root + Nav + Footer + PWA manifest link + SW registration
     │   ├── page.tsx                ✅ Homepage
@@ -833,6 +837,14 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 ---
 
 ## Session History
+
+### Independent releases awaiting publication
+
+| Session | Date | Local verification |
+|---|---|---|
+| 103 | 2026-12-15 | Updated the install manifest and icons. Added `tests/app-icons.test.ts`. Verified the maskable artwork, active service worker and light theme in a fresh Chrome profile. |
+
+### Project history
 
 | Session | Date | Key Accomplishments |
 |---|---|---|

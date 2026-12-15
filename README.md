@@ -75,6 +75,7 @@ public/        Static assets, PWA manifest, service worker
 - `src/app/search/index.json/route.ts` builds the public `/search/index.json` from `src/lib/commandIndex.ts`. `src/lib/useSearchIndex.ts` shares it on demand between the palette and search page. `src/components/SearchQuerySync.tsx` reads deep-link queries for search and tools.
 - `src/components/LessonResources.tsx` connects each MDX list to its canonical lesson. `src/components/RelatedLessons.tsx` selects one row of suggestions.
 - `src/server/geo-audit-access.ts` enforces 10 attempts per account per minute across instances for `/api/geo-audit`.
+- [App icons and install checks](docs/SEO_TASKS.md) cover the Apple touch icon, favicons and the three PNGs declared in `public/manifest.json`.
 
 ## Deploy
 

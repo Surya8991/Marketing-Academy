@@ -1,22 +1,28 @@
 {
   "name": "Marketing Academy",
   "short_name": "Mkt Academy",
-  "description": "308 free marketing lessons across 15 disciplines - SEO, paid ads, growth, AI, email, analytics and more.",
+  "description": "Learn marketing for free with short lessons, quizzes and hands-on projects in SEO, paid ads, analytics and more.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#6366f1",
+  "background_color": "#fafaf8",
+  "theme_color": "#4f46e5",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ],
