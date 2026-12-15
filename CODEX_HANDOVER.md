@@ -78,6 +78,13 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 - PROJECT_OVERVIEW.md and PRE_PUSH_CHECKLIST.md have been corrected. Derive test counts from the suite.
 - Check branch ancestry and patch equivalence before any cleanup. The local and remote-tracking development branches differ. No branches were deleted.
 
+**Shipping state & plan (2026-12-15) — the stacked branch is NOT push-ready as one unit**
+- Local `main` was fast-forwarded to `codex/guest-weekly-digest` (`d0baba3`) = the three stacked features (blog `a3a5bcd` → profiles `5fa41b2` → digest `d0baba3`). It now **diverges from `origin/main`**, which carries the Google Search Console verification file ([PR #43](https://github.com/Surya8991/Marketing-Academy/pull/43): `public/google305c91125e5a8d37.html`) that local `main` lacks. So local `main` is **not pushable**: a push is non-fast-forward, and force-pushing `main` is blocked by the pre-push hook and would delete the live GSC file.
+- **Ship the three features as SEPARATE PRs off `origin/main`, never one combined push to `main`.** They are independent (content / privacy-DB / email-DB) and reviewing or reverting them as one is far harder. Order: **blog first** (`a3a5bcd`, no migration, lowest risk, highest leverage), then **profiles**, then **digest**. For each DB feature, apply its migration to the real Turso target **before** that deploy, and keep it off by default (`GUEST_DIGEST_ENABLED`).
+- **Verify the migration numbers don't collide:** Session 100 names `0004_shared_profiles.sql`; Session 101 says "migrations 0004 and 0005." If both claim `0004`, renumber before shipping or `db:migrate` runs the wrong file. Cutting each feature onto its own branch off `origin/main` also forces you to re-check its migration sequence against prod.
+- Keep `public/google305c91125e5a8d37.html` on `main` permanently (Google re-checks it) — do not drop it in any rebase.
+- **Env still pending:** set `NEXT_PUBLIC_SITE_URL=https://academy.suryalokesh.com` in Vercel and redeploy. Until then every page on the live custom domain self-canonicalizes to `marketing-academy-roan.vercel.app` (Rule 83), which hurts SEO. Then submit `/sitemap.xml` to the verified GSC property.
+
 ## 4. Decisions, released changes and outstanding work
 
 Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verified still
