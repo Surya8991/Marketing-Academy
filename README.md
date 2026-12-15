@@ -27,6 +27,7 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 - **Progress** — completion tracking, bookmarks, XP, daily streaks, achievements, and printable track certificates (saved in your browser)
 - **Search** — Cmd/Ctrl+K command palette and fuzzy search across lessons, tracks, projects, glossary terms, and tools
 - **Reference** — a marketing glossary, a tools directory, printable cheat sheets, and interview Q&A
+- **Optional profile sharing** — signed-in learners can preview a display name, selected practice projects and skills, publish a link or make it private. Project completions and skills are self-reported. The existing printable certificates stay separate.
 - **Accounts** — lessons, projects and quizzes work as a guest. Sign in to sync progress and run the GEO Auditor.
 - Dark mode, installable as a mobile app (PWA), RSS feed, and per-lesson social share
 
@@ -69,6 +70,7 @@ public/        Static assets, PWA manifest, service worker
 ## Key files and routes
 
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.
+- `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 - `src/components/SyncProvider.tsx` supplies guest session state without network requests when neither sign-in provider is configured. The layout checks `src/lib/env.ts` on the server. Sign-in links require email configuration.
 - `src/lib/project-catalog.ts` joins lesson projects with track milestones on the server. `src/app/projects/catalog.json/route.ts` builds the public `/projects/catalog.json` that `src/lib/useProjectCatalog.ts` fetches for filtering, pagination and portfolio entries.
 - `scripts/lesson-headings.mjs` collects the rendered heading IDs shared by the project audit and tests.

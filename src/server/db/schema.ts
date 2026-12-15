@@ -74,6 +74,16 @@ export const geoAuditLimits = sqliteTable("geoAuditLimits", {
   resetAt: integer("resetAt").notNull(), // Unix seconds from the database clock
 });
 
+// No row until explicit publication. Retaining the handle when private prevents
+// someone else taking over the learner's existing shared links.
+export const sharedProfiles = sqliteTable("sharedProfiles", {
+  userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  username: text("username").notNull().unique(),
+  selection: text("selection").notNull(),
+  published: integer("published", { mode: "boolean" }).notNull().default(false),
+  revision: text("revision").notNull(),
+});
+
 // --- App table ---
 export const progress = sqliteTable("progress", {
   userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),

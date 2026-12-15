@@ -137,6 +137,8 @@ Strong base: skip link, focus traps, reduced-motion, ARIA combobox, icon+text in
 | 8 | `Callout` label colors `text-amber-500`/`green-500` fail AA on tint | `Callout.tsx:7-11` |
 |, | Content emojis not `aria-hidden` (low severity) | `OnboardingModal.tsx:170` |
 
+15 December 2026. [Opt-in profiles](SHARING_REVIEW.md) are implemented locally. Only the display name, chosen handle, selected self-reported projects and skills are public. Verified certificates are deferred. Migration 0004 and deployment are pending.
+
 ## Perspective 5: Privacy / Security (end user)
 
 Strong: full security headers/CSP, hardened auth session allow-list, `rel="noopener"` everywhere, no PII in URLs, DOMPurify-locked Mermaid, PII-free explicit analytics.

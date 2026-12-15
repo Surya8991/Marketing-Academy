@@ -29,11 +29,15 @@ export default function OnboardingModal() {
 
   // Suppress on lesson pages — a learner who arrived via a direct link
   // (e.g. from Google) is already engaged; the modal is just in the way.
-  const isLessonPage = /^\/learn\/[^/]+\/[^/]+/.test(pathname);
+  const skipOnboarding = /^\/learn\/[^/]+\/[^/]+/.test(pathname)
+    || pathname.startsWith("/u/") || pathname === "/profile/sharing";
 
   useEffect(() => {
     setMounted(true);
-    if (isLessonPage) return;
+    if (skipOnboarding) {
+      setVisible(false);
+      return;
+    }
     try {
       if (!localStorage.getItem(STORAGE_KEY)) {
         setVisible(true);
@@ -41,7 +45,7 @@ export default function OnboardingModal() {
     } catch {
       /* localStorage blocked, skip onboarding rather than crash the page */
     }
-  }, [isLessonPage]);
+  }, [skipOnboarding]);
 
   // Traps Tab focus inside the modal and restores focus to the trigger on close.
   useFocusTrap(dialogRef, visible);
