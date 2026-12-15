@@ -7,23 +7,13 @@ const LEARN_LINKS = [
   { href: "/projects",      label: "Practice Projects" },
   { href: "/tracks",        label: "Learning Tracks" },
   { href: "/quizzes",       label: "Quizzes" },
-  { href: "/skill-map",     label: "Skill Map" },
-  { href: "/certificates",  label: "Certificates" },
-  { href: "/portfolio",     label: "My Portfolio" },
-  { href: "/profile",       label: "My Profile" },
 ];
 
 const RESOURCE_LINKS = [
   { href: "/blog",                 label: "Blog" },
   { href: "/glossary",             label: "Glossary" },
-  { href: "/interview-questions",  label: "Interview Questions" },
   { href: "/cheat-sheets",         label: "Cheat Sheets" },
   { href: "/tools",                label: "Tools Directory" },
-  { href: "/compare",              label: "Compare Tools" },
-  { href: "/tools/geo-audit",      label: "GEO Auditor" },
-  { href: "/interview-prep",       label: "Interview Prep" },
-  { href: "/resources",            label: "Resources" },
-  { href: "/search",               label: "Search" },
   { href: "/about",                label: "About" },
 ];
 
@@ -106,6 +96,15 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              {/* Plain <a>: /sitemap.xml is a route handler, not a page, so skip Link prefetch */}
+              <li>
+                <a
+                  href="/sitemap.xml"
+                  className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+                >
+                  Sitemap
+                </a>
+              </li>
             </ul>
           </div>
 
