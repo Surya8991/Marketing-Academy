@@ -1,6 +1,6 @@
 # Marketing Academy — Codex Handover
 
-> Handover snapshot updated 2026-12-15 (Session 99, Phase 1 review branch).
+> Handover snapshot updated 2026-12-15 (Session 100, local profile sharing).
 > Canonical, always-current references live elsewhere; this file points at them and
 > captures the loose ends and open work as of today. When in doubt, trust the source
 > files and `docs/PROJECT_LOG.md`, not this snapshot.
@@ -25,7 +25,7 @@ progress sync, a `/profile` hub and an admin dashboard. Public lessons work with
 | Practice projects | **807** | 803 from 18 category modules plus four track milestones in `src/lib/track-projects.ts` |
 | Tools directory | **160 records, 157 distinct names** | `TOOLS.length` in `src/lib/tools-directory.ts` |
 | Glossary terms | **158** | `GLOSSARY_TERMS.length` in `src/lib/glossary.ts` |
-| Tests | **106** | `npm test` |
+| Tests | **107** | `npm test` |
 
 To re-derive any count (Rule 74 — doc copies drift independently, never trust one):
 ```bash
@@ -36,13 +36,19 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 
 ## 2. Release status · 2026-12-15
 
+**Session 100 · local profile sharing**
+
+- The owner requested local work only. Wait for a fresh push instruction. The branch `codex/opt-in-profiles` builds on local blog commit `a3a5bcd`. The blog branch remains available for independent review. Neither feature has been pushed.
+- The owner approved a private default, preview and explicit sharing of a display name, selected projects and skills. Signed-in learners use `/profile/sharing`. Public links use `/u/[username]`. Verified certificates are deferred. The weekly digest still needs a product decision. Lesson interlinking stays with the owner.
+- Apply migration `0004_shared_profiles.sql` to the target database before deploying the profiles branch. Only synthetic local SQLite databases have been used for this migration. See the [sharing review](docs/SHARING_REVIEW.md).
+- TypeScript, ESLint, 107 tests and the production build passed. Isolated Chrome sessions exercised preview, publication, a second account, a signed-out mobile visitor, updating and revoking a link, and offline access. No real account, email or social post was used.
+
 **Session 99 · blog ready for draft review**
 
 - The [four-phase roadmap](docs/ACADEMY_ROADMAP.md) is saved. Phase 1 is on `codex/blog-articles-hub`. The five articles are separate from the 642 canonical lessons. The launch date in the drafts is 2026-12-14. Confirm the actual publication date before release.
 - The index, article readers and topic archives integrate with the homepage, Resources menu, footer, global search, command palette, sitemap, RSS and `llms.txt`. See [authoring guidance](README.md#adding-a-blog-article).
 - Local checks passed for TypeScript, ESLint, 106 tests and a production build with 995 pages. Chrome checks covered the five readers, mobile layouts, dark mode, search, 404s, structured data and feeds. RSS lists 642 canonical lessons and five articles.
-- The npm 10 lockfile dry run passed. This branch needs no new environment variables or database migration. Check the draft PR for CI and preview status. Production release requires separate approval.
-- Profiles and certificate sharing, the guest digest and the owner-led lesson interlinking work remain separate.
+- The npm 10 lockfile dry run passed. The blog alone needs no new environment variables or database migration. The push was stopped at the owner's request before the branch reached GitHub. No draft PR or preview exists yet.
 
 **Session 98 · production release**
 
@@ -132,7 +138,7 @@ Confirm the target environment and existing settings before any further changes.
 
 ## 6. How to work in this repo (read before touching code)
 
-**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **87 numbered
+**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **88 numbered
 rules**, every one from a real shipped bug. Read the relevant guide in
 `node_modules/next/dist/docs/` before writing framework code. Highlights that bite hardest:
 
@@ -180,7 +186,7 @@ rules**, every one from a real shipped bug. Read the relevant guide in
 
 - [Academy roadmap](docs/ACADEMY_ROADMAP.md) — phases, dependencies and acceptance criteria.
 
-- `AGENTS.md` — the 87 rules (the single most important file).
+- `AGENTS.md` — the 88 rules (the single most important file).
 - `PRE_PUSH_CHECKLIST.md` — the full release gate.
 - `docs/PROJECT_LOG.md` — session-by-session history; the top "Last audited" block is the
   freshest ground truth.
@@ -224,9 +230,7 @@ Options that respect the "no form-gating / no paywall" promise:
   capture surface that fits the free ethos. Reuses the existing `src/lib/email/` layer and
   the `weekly-digest` template; needs a guest-subscriber store (new table) + double opt-in
   + the existing unsubscribe-token flow.
-- **Shareable public profile / shareable certificates** ("I completed the SEO track").
-  Turns learners into distribution. ⚠️ Adds real privacy scope (what's public vs. private)
-  — design the data boundary before building; flag to owner first.
+- **Shareable public profile** is implemented locally within the scope approved in Session 100. The research below is historical context. Verified certificates and passed assessments are excluded from this release.
   - **Decisive design finding (local swarm-sim rehearsal, 2026-12-14; artifacts under the
     gitignored `swarm-sim/`, not committed).** A persona simulation of the 7 learner types
     reacting to blog + public profiles found the whole outcome hinges on **one lever: the

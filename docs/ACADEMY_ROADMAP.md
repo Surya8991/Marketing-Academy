@@ -1,6 +1,6 @@
 # Marketing Academy roadmap
 
-Saved 14 December 2026. Each phase has its own review and release. Phase 1 is on `codex/blog-articles-hub` for review before publication. Phases 2–4 remain planned. [Handover](../CODEX_HANDOVER.md) · [Implementation tracker](IMPROVEMENT_PLAN.md)
+Saved 14 December 2026. Each phase has its own review and release. Phase 1 is local on `codex/blog-articles-hub`. Phase 2 profile sharing builds on that commit on `codex/opt-in-profiles`. Phases 3–4 remain planned. [Handover](../CODEX_HANDOVER.md) · [Implementation tracker](IMPROVEMENT_PLAN.md)
 
 ## 1. Blog and articles hub
 
@@ -25,10 +25,10 @@ Acceptance requires working search, filters and empty states, valid tags, correc
 
 Let learners share selected work on their own terms. Estimated effort of 3–4 days, subject to the verification design.
 
-- Agree on the public fields, privacy controls and evidence model with the owner before implementation. The persona rehearsal in the handover is simulated feedback.
+- On 15 December 2026 the owner approved private-by-default profiles with a preview, a chosen display name, selected projects and skills. [Sharing review and test plan](SHARING_REVIEW.md).
 - Keep profiles private by default. Require authenticated ownership, preview and explicit publication for `/u/[username]`. Offer deliberate LinkedIn, WhatsApp and copy-link sharing without automatic prompts.
-- Show selected projects, passed assessments and skills. Exclude email addresses, notes and private learning history from responses, metadata and previews.
-- Establish trustworthy server-side completion records before issuing verified links at `/verify/[certificate-id]`. Synced browser progress alone does not establish that evidence.
+- Label skills and project completion as self-reported. Exclude email addresses, notes, assessments and private learning history from responses, metadata and previews.
+- Verified certificates are deferred. Establish trustworthy server-side completion records before issuing verified links at `/verify/[certificate-id]`. Synced browser progress alone does not establish that evidence.
 - Test isolation between accounts, unpublished pages, revocation, suspended and deleted accounts, cache invalidation and social previews.
 
 ## 3. Guest weekly digest

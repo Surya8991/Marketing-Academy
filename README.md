@@ -19,6 +19,8 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 
 ## Features
 
+- **Optional profile sharing** — signed-in learners can preview a display name, selected practice projects and skills, publish a link or make it private. Project completions and skills are self-reported. The existing printable certificates stay separate.
+
 - **Marketing blog** — five launch articles, a searchable archive, topic pages, RSS and links to relevant lessons.
 - **Theme** — Light mode is the default. The site remembers your choice when you switch themes.
 - **Lessons** — table of contents, reading progress, a quiz you pass to mark complete, and related-lesson suggestions
@@ -74,6 +76,8 @@ public/        Static assets, PWA manifest, service worker
 ```
 
 ## Key files and routes
+
+- `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.

@@ -1,7 +1,9 @@
 # Marketing Academy, Master Project Log
 
 > **ACCOUNT-SWITCH PROOF. Read every section before touching any code.**
-> Last audited: 2026-12-15 (Session 99, review branch). [Phase 1](ACADEMY_ROADMAP.md) adds five blog articles and seven topic archives. The 642 unique lessons, 655 lesson routes and 807 projects are unchanged. The npm 10 lockfile dry run, TypeScript, ESLint, 106 tests and a 995-page production build passed. [Release status](../CODEX_HANDOVER.md).
+> Last audited: 2026-12-15 (Session 100, local branch). [Optional profile sharing](SHARING_REVIEW.md) adds two dynamic routes. TypeScript, ESLint, 107 tests and a 995-page production build passed. Chrome checks used two synthetic accounts and a guest. No push or production migration.
+>
+> Previously audited: 2026-12-15 (Session 99, review branch). [Phase 1](ACADEMY_ROADMAP.md) adds five blog articles and seven topic archives. The 642 unique lessons, 655 lesson routes and 807 projects are unchanged. The npm 10 lockfile dry run, TypeScript, ESLint, 106 tests and a 995-page production build passed. [Release status](../CODEX_HANDOVER.md).
 >
 > Previously audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
 >
@@ -626,6 +628,11 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 
 ## Complete File Inventory
 
+Session 100 additions on `codex/opt-in-profiles`
+
+- `src/app/profile/sharing/` contains the owner page, SharingEditor and its server action. ProfileClient links signed-in learners to it. `src/app/u/[username]/page.tsx` and the preview use SharedProfileCard. OnboardingModal skips both routes.
+- `src/lib/sharing.ts` defines the preview model. `src/server/sharing.ts` validates published selections against the project catalog and the owner's synced completions. `src/server/db/schema.ts` and migration 0004 add sharedProfiles. `tests/sharing.test.ts` exercises two synthetic accounts. `public/sw.js` skips owner and public profile routes.
+
 Session 99 additions on `codex/blog-articles-hub`
 
 - `src/lib/blog.ts` reads the five launch articles under `src/content/blog/`. The lesson date generator and SEO checks exclude the blog directory. See `tests/blog.test.ts` and `tests/search.test.ts`.
@@ -845,6 +852,7 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Key Accomplishments |
 |---|---|---|
+| 100 | 2026-12-15 | Built and tested opt-in profiles locally. Verified certificates deferred. See [sharing review](SHARING_REVIEW.md). |
 | 99 | 2026-12-14 | Built the blog, five researched articles and seven topic archives locally. Saved the roadmap and updated discovery, documentation and tests. Release pending. |
 | 98 | 2026-12-14 | Applied production migration 0003, merged PR #41 and verified the Vercel release with ten live checks. See [the handover](../CODEX_HANDOVER.md). |
 | 97 | 2026-12-14 | Prepared the review branch, refreshed lesson dates from Git, verified the database quota on disk, guarded the unconfigured GEO route and moved both sharing images to Node.js. Updated the handover, checklist, audits, improvement plan, README and Rule 27. Production migration and live integrations remain outstanding. |

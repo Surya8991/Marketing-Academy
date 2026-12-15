@@ -1028,3 +1028,7 @@ Only a final track milestone marked `capstone: true` in `src/lib/track-projects.
 ### Rule 87 — Keep blog articles separate from the curriculum
 
 Files under `src/content/blog/` are articles. Exclude that directory when scanning lesson MDX, including in `scripts/lesson-dates.mjs` and `tests/seo-data.test.ts`. Keep articles out of lesson counts, quizzes and XP. Use the [article header format](README.md#adding-a-blog-article) with strict JSON inside the `postMeta` export. The server loader in `src/lib/blog.ts` parses the metadata without evaluating MDX. Client components may import its types only. Future-dated posts need a rebuild on or after the publication date in UTC. Check `tests/blog.test.ts` and the production build when changing the loader or adding articles.
+
+### Rule 88 - Keep shared profiles revocable
+
+Public profile reads use only the published selection in sharedProfiles and require a current, unsuspended owner. Check the session inside the mutation and never infer consent from progress sync. Keep the profile editor and /u/ routes out of the service worker cache. Its offline fallback can otherwise return a previously public response after the owner makes the link private. Exercise revocation and account isolation with tests/sharing.test.ts and a signed-out browser. Synced projects are self-reported and cannot establish verified certificates.
