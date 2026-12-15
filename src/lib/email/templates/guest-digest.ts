@@ -57,7 +57,7 @@ const lessons = flatLessons().filter(l => !l.sourceCategory);
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 // The same Monday always maps to the same editorial pack, including on retries.
-export function issueFor(monday: string, posts = getAllPosts()) {
+export function issueFor(monday: string, posts: { slug: string; title: string }[] = getAllPosts()) {
   const available = editions.flatMap(e => {
     const post = posts.find(p => p.slug === e.slug);
     return post ? [{ ...e, post }] : [];

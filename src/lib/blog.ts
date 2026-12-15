@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { AUTHOR } from "./author";
@@ -28,6 +28,7 @@ export function parsePost(slug: string, text: string): BlogPost {
 }
 
 export function getAllPosts(): BlogPost[] {
+  if (!existsSync(dir)) return [];
   const today = new Date().toISOString().slice(0, 10);
   return readdirSync(dir)
     .filter(file => file.endsWith(".mdx"))

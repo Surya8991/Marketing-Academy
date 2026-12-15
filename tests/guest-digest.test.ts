@@ -27,6 +27,14 @@ test("guest consent, weekly claims and unsubscribe isolation", async t => {
   const { requestDigest, confirmDigest, runGuestBatch } = await import("@/server/guest-digest");
   const { verifyUnsubscribeToken } = await import("@/lib/email/unsubscribe-token");
   const { issueFor, guestEmail } = await import("@/lib/email/templates/guest-digest");
+  const { getAllPosts } = await import("@/lib/blog");
+  const published = getAllPosts();
+  // Exercise the same rotation on the standalone branch before the blog lands.
+  const posts = published.length ? published : [
+    "30-day-marketing-roadmap", "marketing-portfolio-without-experience",
+    "measure-ai-search-visibility", "run-a-geo-audit", "zero-click-content-strategy",
+  ].map(slug => ({ slug, title: slug }));
+  const getIssue = (date: string) => issueFor(date, posts);
   const { POST } = await import("@/app/api/cron/guest-digest/route");
   t.after(() => client.close());
   for (let i = 0; i < 2; i++) await migrate(database, { migrationsFolder: "src/server/db/migrations" });
@@ -41,7 +49,7 @@ test("guest consent, weekly claims and unsubscribe isolation", async t => {
     assert.equal(issueFor("2026-12-21", []), null);
     const titles = new Set();
     for (let i = 0; i < 5; i++) {
-      const pack = issueFor(new Date(monday + i * 7 * day).toISOString().slice(0, 10))!;
+      const pack = getIssue(new Date(monday + i * 7 * day).toISOString().slice(0, 10))!;
       titles.add(pack.title);
       const letter = guestEmail(pack, "https://example.invalid/stop");
       assert.equal(new Set(pack.reading.map(l => l.url)).size, 3);
@@ -76,7 +84,7 @@ test("guest consent, weekly claims and unsubscribe isolation", async t => {
     await requestDigest("expired@example.invalid", database, send, monday - day);
     await requestDigest("waiting@example.invalid", database, send, monday - 1);
     mail.length = 0;
-    const run = () => runGuestBatch(database, send, new Date(monday));
+    const run = () => runGuestBatch(database, send, new Date(monday), getIssue);
     await Promise.all([run(), run()]);
     assert.equal(mail.length, 1);
     assert.equal(mail[0].to, address);
@@ -91,13 +99,13 @@ test("guest consent, weekly claims and unsubscribe isolation", async t => {
     assert.equal((await run()).sent, 0);
     const [newRow] = await database.select().from(guests).where(eq(guests.email, address));
     assert.notEqual(newRow.id, parsed.userId);
-    assert.equal((await runGuestBatch(database, send, new Date(monday + 7 * day))).sent, 1);
+    assert.equal((await runGuestBatch(database, send, new Date(monday + 7 * day), getIssue)).sent, 1);
   });
   await t.test("batches are bounded and failed attempts are not duplicated", async () => {
     await database.insert(guests).values(Array.from({length: 11}, (_, n) => ({
       email: "check" + n + "@example.invalid", requestedAt: monday - 3 * day, confirmedAt: monday - day,
     })));
-    const run = () => runGuestBatch(database, async () => false, new Date(monday));
+    const run = () => runGuestBatch(database, async () => false, new Date(monday), getIssue);
     assert.deepEqual(await run(), { sent: 0, failed: 10, more: true });
     assert.deepEqual(await run(), { sent: 0, failed: 1, more: false });
     assert.deepEqual(await run(), { sent: 0, failed: 0, more: false });

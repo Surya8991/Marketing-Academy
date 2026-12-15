@@ -1,13 +1,25 @@
 "use client";
 
 import { useActionState } from "react";
+import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
 import { subscribe } from "./actions";
 
 export default function Signup() {
+  const path = usePathname();
+  // Offer email only on the hub and article pages, never on topic archives.
+  if (!/^\/blog(?:\/[^/]+)?$/.test(path)) return null;
+  return (
+    <div className={path === "/blog" ? "mx-auto max-w-6xl px-5 pb-16 sm:px-8" : "mx-auto max-w-3xl px-5 pb-16 sm:px-8"}>
+      <SignupForm key={path} />
+    </div>
+  );
+}
+
+function SignupForm() {
   const [state, submit, pending] = useActionState(subscribe, "");
   return (
-    <section aria-labelledby="digest-heading" className="mt-12 rounded-2xl bg-[var(--lav)] p-6 sm:p-9">
+    <section aria-labelledby="digest-heading" className="rounded-2xl bg-[var(--lav)] p-6 sm:p-9">
       <div className="flex items-center gap-2 text-xs font-data">
         <Mail size={17} aria-hidden="true" /> Weekly digest
       </div>

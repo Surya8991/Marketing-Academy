@@ -34,11 +34,11 @@ export async function confirmDigest(token: string, database = db, now = Date.now
   return changed.length === 1;
 }
 
-export async function runGuestBatch(database = db, send = sendMail, now = new Date()) {
+export async function runGuestBatch(database = db, send = sendMail, now = new Date(), resolveIssue = issueFor) {
   const start = Date.parse(now.toISOString().slice(0, 10)) - ((now.getUTCDay() + 6) % 7) * DAY;
   const monday = new Date(start).toISOString().slice(0, 10);
   await database.delete(guests).where(and(isNull(guests.confirmedAt), lte(guests.requestedAt, now.getTime() - DAY)));
-  const issue = issueFor(monday);
+  const issue = resolveIssue(monday);
   if (!issue) return { sent: 0, failed: 0, more: false, skipped: "No published guide" };
 
   // Freeze the audience at Monday 09:00 UTC. A new subscription after a

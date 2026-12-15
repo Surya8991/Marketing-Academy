@@ -26,10 +26,6 @@ Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested fea
 
 Global search, bylines, publication dates and sharing cards are on the release branch. The blog (#6d) is implemented locally. A full lesson index (#6e) remains separate.
 
-15 December 2026. [Opt-in profiles](SHARING_REVIEW.md) are implemented locally. Only the display name, chosen handle, selected self-reported projects and skills are public. Verified certificates are deferred. Migration 0004 and deployment are pending.
-
-15 December 2026. [Guest digest](GUEST_DIGEST.md) implemented locally following owner approval. The optional form, double opt-in, SMTP delivery, weekly retry behavior and signed unsubscribe were tested with synthetic data. Migration 0005, live sender verification, activation and deployment are pending.
-
 **Tier 3, performance and navigation**
 
 The release branch includes the related-lesson cleanup (#29), smaller project previews (#12), loading states (#13), links between related hubs (#14) and 100 XP for track capstones (#16). GEO access (#21) passed local SQLite checks. Production migration and live sign-in remain pending.
@@ -117,6 +113,8 @@ Mature: progress, XP/streak, achievements, spaced review, projects, tracks, sync
 | 14 | Two interview hubs + two cheat-sheet routes, no self-canonical/disambiguation |, |
 |, | Lesson `generateMetadata` fails silently to `{}`; title falls back to slug, no description if `lessonMeta` incomplete | `[lesson]/page.tsx:42,66` |
 
+15 December 2026. [Guest digest](GUEST_DIGEST.md) implemented locally following owner approval. The optional form, double opt-in, SMTP delivery, weekly retry behavior and signed unsubscribe were tested with synthetic data. Migration 0005, live sender verification, activation and deployment are pending.
+
 ## Perspective 3: Performance / Core Web Vitals
 
 | # | Finding | Ref |
@@ -140,6 +138,8 @@ Strong base: skip link, focus traps, reduced-motion, ARIA combobox, icon+text in
 | 8 | Newsletter success/error messages have no `aria-live` | `NewsletterSignup.tsx:68` |
 | 8 | `Callout` label colors `text-amber-500`/`green-500` fail AA on tint | `Callout.tsx:7-11` |
 |, | Content emojis not `aria-hidden` (low severity) | `OnboardingModal.tsx:170` |
+
+15 December 2026. [Opt-in profiles](SHARING_REVIEW.md) are implemented locally. Only the display name, chosen handle, selected self-reported projects and skills are public. Verified certificates are deferred. Migration 0004 and deployment are pending.
 
 ## Perspective 5: Privacy / Security (end user)
 

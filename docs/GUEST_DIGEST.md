@@ -20,7 +20,7 @@ The job processes up to ten addresses per request and 100 batches per workflow r
 
 ## Before enabling a deployment
 
-1. Verify the intended database. Apply all pending migrations through `0005_guest_digest.sql`. This branch also contains the earlier profile migration.
+1. Ship the blog and profiles first. The standalone digest branch includes only the new migration `0005_guest_digest.sql`. When updating it from main, reconcile the journal and snapshot with `0004` as described in the [handover](../CODEX_HANDOVER.md). Check the migration order and target database before applying pending migrations through `0005`.
 2. Configure `EMAIL_SERVER`, `EMAIL_FROM`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` and `CRON_SECRET`. Use the same cron secret in GitHub Actions. Check that the workflow's `APP_URL` points to the intended site.
 3. Verify outbound delivery with a controlled test recipient and the correct origin before authorizing public signup. Set `GUEST_DIGEST_ENABLED=true` for the intended build and runtime. Rebuild the static blog pages after changing it.
 4. Check signup, explicit confirmation, duplicate suppression, the HTTP 401 for an unauthorized job, and unsubscribe from both mail formats. Keep guest data separate from learner progress.

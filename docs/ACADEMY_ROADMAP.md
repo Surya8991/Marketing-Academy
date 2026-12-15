@@ -1,6 +1,6 @@
 # Marketing Academy roadmap
 
-Saved 14 December 2026. Each phase has its own review and release. The local branches build on one another in order from `codex/blog-articles-hub` to `codex/opt-in-profiles` to `codex/guest-weekly-digest`. Lesson interlinking remains owner-led. [Handover](../CODEX_HANDOVER.md) · [Implementation tracker](IMPROVEMENT_PLAN.md)
+Updated 15 December 2026. The three release branches start at `origin/main` (`e831edc`). Review `codex/ship-blog` first, then `codex/ship-profiles`, then `codex/ship-digest`. See the [handover](../CODEX_HANDOVER.md) for prerequisites. The original stacked branches are preserved. Lesson interlinking remains owner-led.
 
 ## 1. Blog and articles hub
 
@@ -25,7 +25,7 @@ Acceptance requires working search, filters and empty states, valid tags, correc
 
 Let learners share selected work on their own terms. Estimated effort of 3–4 days, subject to the verification design.
 
-- On 15 December 2026 the owner approved private-by-default profiles with a preview, a chosen display name, selected projects and skills. [Sharing review and test plan](SHARING_REVIEW.md).
+- On 15 December 2026 the owner approved private-by-default profiles with a preview, a chosen display name, selected projects and skills. The profiles branch includes `docs/SHARING_REVIEW.md`.
 - Keep profiles private by default. Require authenticated ownership, preview and explicit publication for `/u/[username]`. Offer deliberate LinkedIn, WhatsApp and copy-link sharing without automatic prompts.
 - Label skills and project completion as self-reported. Exclude email addresses, notes, assessments and private learning history from responses, metadata and previews.
 - Verified certificates are deferred. Establish trustworthy server-side completion records before issuing verified links at `/verify/[certificate-id]`. Synced browser progress alone does not establish that evidence.
@@ -33,7 +33,7 @@ Let learners share selected work on their own terms. Estimated effort of 3–4 d
 
 ## 3. Guest weekly digest
 
-The owner approved optional signup on the blog and article pages on 15 December 2026. Implemented locally with synthetic addresses and a loopback mail server. The feature stays disabled by default. [Delivery and consent notes](GUEST_DIGEST.md).
+The owner approved optional signup on the blog and article pages on 15 December 2026. Implemented locally with synthetic addresses and a loopback mail server. The feature stays disabled by default. The digest branch includes `docs/GUEST_DIGEST.md`.
 
 - Use a dedicated guest subscriber store, double opt-in, expiring confirmation links, rate limiting, deduplication and one-click unsubscribe.
 - Reuse the mail transport and scheduled workflow. Separate the guest issue from the existing signed-in progress digest. Prevent repeated sends on retries and respect unsubscribes.

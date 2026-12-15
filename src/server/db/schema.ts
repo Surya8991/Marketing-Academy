@@ -84,6 +84,15 @@ export const sharedProfiles = sqliteTable("sharedProfiles", {
   revision: text("revision").notNull(),
 });
 
+// --- App table ---
+export const progress = sqliteTable("progress", {
+  userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  // JSON-stringified Record<string, unknown> — same shape src/lib/progress-snapshot.ts's
+  // collectAllKeys() produces. One row per user, full-replace on every sync push.
+  data: text("data").notNull(),
+  updatedAt: integer("updatedAt", { mode: "timestamp_ms" }).notNull(),
+});
+
 // Independent of accounts. Delete on unsubscribe, rotate the ID on new consent.
 export const guestSubscribers = sqliteTable("guestSubscribers", {
   id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
@@ -92,13 +101,4 @@ export const guestSubscribers = sqliteTable("guestSubscribers", {
   confirmationHash: text("confirmationHash").unique(),
   confirmedAt: integer("confirmedAt"),
   lastIssue: text("lastIssue"),
-});
-
-// --- App table ---
-export const progress = sqliteTable("progress", {
-  userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
-  // JSON-stringified Record<string, unknown> — same shape src/lib/progress-snapshot.ts's
-  // collectAllKeys() produces. One row per user, full-replace on every sync push.
-  data: text("data").notNull(),
-  updatedAt: integer("updatedAt", { mode: "timestamp_ms" }).notNull(),
 });

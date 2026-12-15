@@ -4,8 +4,6 @@ import PageMasthead from "@/components/PageMasthead";
 import { getTags, type BlogPost } from "@/lib/blog";
 import { tagLabel } from "./ArticleMeta";
 import PostList from "./PostList";
-import Signup from "@/app/digest/Signup";
-import { guestDigestEnabled } from "@/lib/env";
 
 export default function ArticleIndex({ posts, tag }: { posts: BlogPost[]; tag?: string }) {
   const selection = tag ? posts.filter(p => p.tags.includes(tag)) : posts;
@@ -35,7 +33,6 @@ export default function ArticleIndex({ posts, tag }: { posts: BlogPost[]; tag?: 
             ))}
           </nav>
         </PostList>
-        {!tag && guestDigestEnabled() && <Signup />}
       </div>
     </>
   );
