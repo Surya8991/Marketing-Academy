@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#0a0a0b",
+          backgroundColor: "#0a0908",
           padding: "60px 72px",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
           style={{
             height: 4,
             width: 72,
-            background: "#a5b4fc",
+            background: "#D43D1A",
             borderRadius: 2,
             marginBottom: 40,
           }}
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               fontSize: 20,
-              color: "#a5b4fc",
+              color: "#ff6b4a",
               marginBottom: 20,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
             <div
               style={{
                 fontSize: 18,
-                color: "#a5b4fc",
+                color: "#ff6b4a",
                 background: "#18181b",
                 padding: "8px 20px",
                 borderRadius: 24,

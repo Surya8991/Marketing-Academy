@@ -2,10 +2,11 @@ import { CATEGORIES, type Level } from "@/lib/curriculum";
 import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { TOOLS } from "@/lib/tools-directory";
 import { TRACKS } from "@/lib/tracks";
+import { getAllPosts } from "@/lib/blog";
 import { projectCatalog } from "@/lib/project-catalog";
 
 export type CommandEntry = {
-  type: "lesson" | "glossary" | "tool" | "nav" | "track" | "project";
+  type: "lesson" | "glossary" | "tool" | "article" | "nav" | "track" | "project";
   title: string;
   subtitle?: string;
   href: string;
@@ -16,6 +17,7 @@ export type CommandEntry = {
 
 const NAV_ENTRIES: CommandEntry[] = [
   { type: "nav", title: "Home", href: "/" },
+  { type: "nav", title: "Marketing Blog", href: "/blog" },
   { type: "nav", title: "Learn All", href: "/learn" },
   { type: "nav", title: "Tracks", href: "/tracks" },
   { type: "nav", title: "Glossary", href: "/glossary" },
@@ -53,6 +55,12 @@ export function buildCommandIndex(): CommandEntry[] {
     }
   }
 
+  for (const post of getAllPosts()) {
+    entries.push({
+      type: "article", title: post.title, href: "/blog/" + post.slug,
+      subtitle: post.tags.map(tag => tag.replaceAll("-", " ")).join(" · ") + " · " + post.description,
+    });
+  }
   for (const track of TRACKS) {
     entries.push({
       type: "track",

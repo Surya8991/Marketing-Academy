@@ -23,11 +23,13 @@ export type EmailLayoutInput = {
   preheader: string;
   heading: string;
   bodyHtml: string;
+  bodyText?: string;
   /** Rendered as a button when both are set. */
   ctaLabel?: string;
   ctaUrl?: string;
   /** Required for opt-in (engagement/milestone) emails per CAN-SPAM/GDPR; omitted for transactional/security mail. */
   unsubscribeUrl?: string;
+  confirmation?: boolean;
 };
 
 const BASE_URL = SITE_URL;
@@ -46,7 +48,9 @@ export function renderEmailLayout(input: EmailLayoutInput): { html: string; text
 
   const footer = input.unsubscribeUrl
     ? `<p style="margin:0;">You're receiving this because you opted into Marketing Academy email updates. <a href="${input.unsubscribeUrl}" style="color:${COLORS.mutedForeground};">Unsubscribe</a>.</p>`
-    : `<p style="margin:0;">This is a transactional message about your Marketing Academy account.</p>`;
+    : input.confirmation
+      ? '<p style="margin:0;">No account is created. Ignore this email if you did not request it.</p>'
+      : '<p style="margin:0;">This is a transactional message about your Marketing Academy account.</p>';
 
   const html = `<!DOCTYPE html>
 <html>
@@ -76,9 +80,12 @@ export function renderEmailLayout(input: EmailLayoutInput): { html: string; text
 </body>
 </html>`;
 
-  const text = `${input.heading}\n\n${stripTags(input.bodyHtml)}${
+  const footerText = input.unsubscribeUrl
+    ? "You opted into Marketing Academy email updates.\nUnsubscribe: " + input.unsubscribeUrl
+    : stripTags(footer);
+  const text = `${input.heading}\n\n${input.bodyText ?? stripTags(input.bodyHtml)}${
     input.ctaLabel && input.ctaUrl ? `\n\n${input.ctaLabel}: ${input.ctaUrl}` : ""
-  }\n\n---\n${stripTags(footer)}\n${BASE_URL}`;
+  }\n\n---\n${footerText}\n${BASE_URL}`;
 
   return { html, text };
 }

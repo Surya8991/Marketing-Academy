@@ -17,7 +17,7 @@ export default function RootOGImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 60%, #0d0d1f 100%)",
+          background: "linear-gradient(135deg, #1a0d08 0%, #130c09 60%, #0a0908 100%)",
           padding: "60px",
         }}
       >
@@ -30,7 +30,7 @@ export default function RootOGImage() {
             transform: "translateX(-50%)",
             width: "800px",
             height: "400px",
-            background: "radial-gradient(ellipse, rgba(99,102,241,0.35) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(212,61,26,0.4) 0%, transparent 70%)",
           }}
         />
 
@@ -42,14 +42,27 @@ export default function RootOGImage() {
             marginBottom: "32px",
           }}
         >
-          <svg width="52" height="52" viewBox="0 0 52 52">
-            <path d="M4 40L19 25L29 32L48 10M33 10H48V25" stroke="#818cf8" strokeWidth="5" fill="none" />
-          </svg>
+          <div
+            style={{
+              width: "56px",
+              height: "56px",
+              borderRadius: "14px",
+              background: "#D43D1A",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "30px",
+              fontWeight: 700,
+              color: "#ffffff",
+            }}
+          >
+            MA
+          </div>
           <span
             style={{
               fontSize: "28px",
               fontWeight: 700,
-              color: "#e5e7eb",
+              color: "#f6f4f1",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
             }}
@@ -108,7 +121,7 @@ export default function RootOGImage() {
                 border: "1px solid rgba(255,255,255,0.12)",
               }}
             >
-              <span style={{ fontSize: "36px", fontWeight: 800, color: "#818cf8" }}>{s.n}</span>
+              <span style={{ fontSize: "36px", fontWeight: 800, color: "#ff6b4a" }}>{s.n}</span>
               <span style={{ fontSize: "16px", color: "#9ca3af", marginTop: "4px" }}>{s.label}</span>
             </div>
           ))}

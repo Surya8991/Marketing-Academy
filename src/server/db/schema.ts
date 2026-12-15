@@ -74,6 +74,16 @@ export const geoAuditLimits = sqliteTable("geoAuditLimits", {
   resetAt: integer("resetAt").notNull(), // Unix seconds from the database clock
 });
 
+// No row until explicit publication. Retaining the handle when private prevents
+// someone else taking over the learner's existing shared links.
+export const sharedProfiles = sqliteTable("sharedProfiles", {
+  userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  username: text("username").notNull().unique(),
+  selection: text("selection").notNull(),
+  published: integer("published", { mode: "boolean" }).notNull().default(false),
+  revision: text("revision").notNull(),
+});
+
 // --- App table ---
 export const progress = sqliteTable("progress", {
   userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
@@ -81,4 +91,14 @@ export const progress = sqliteTable("progress", {
   // collectAllKeys() produces. One row per user, full-replace on every sync push.
   data: text("data").notNull(),
   updatedAt: integer("updatedAt", { mode: "timestamp_ms" }).notNull(),
+});
+
+// Independent of accounts. Delete on unsubscribe, rotate the ID on new consent.
+export const guestSubscribers = sqliteTable("guestSubscribers", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  email: text("email").notNull().unique(),
+  requestedAt: integer("requestedAt").notNull(),
+  confirmationHash: text("confirmationHash").unique(),
+  confirmedAt: integer("confirmedAt"),
+  lastIssue: text("lastIssue"),
 });

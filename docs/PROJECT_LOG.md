@@ -1,7 +1,17 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-15 for Session 104. Local `main` combines the four [release branches](../CODEX_HANDOVER.md). Remote publication is pending.
+
 > **ACCOUNT-SWITCH PROOF. Read every section before touching any code.**
-> Last audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
+> Last audited: 2026-12-15 (Session 102). Prepared separate local releases for blog, profiles and guest digest from `origin/main` at `e831edc`. The earlier counts below describe the original cumulative builds. See [shipping order and dependencies](../CODEX_HANDOVER.md). No push or deployment.
+>
+> Previously audited: 2026-12-15 (Session 101, local branch). Optional guest digest adds a confirmation page and scheduled route. TypeScript, ESLint, 116 tests and a 997-page production build passed. Local SMTP and Chrome verified the consent and delivery flow. No external mail, push or production migration.
+>
+> Previously audited: 2026-12-15 (Session 100, local branch). Optional profile sharing adds two dynamic routes. TypeScript, ESLint, 107 tests and a 995-page production build passed. Chrome checks used two synthetic accounts and a guest. No push or production migration.
+>
+> Previously audited: 2026-12-15 (Session 99, review branch). [Phase 1](ACADEMY_ROADMAP.md) adds five blog articles and seven topic archives. The 642 unique lessons, 655 lesson routes and 807 projects are unchanged. The npm 10 lockfile dry run, TypeScript, ESLint, 106 tests and a 995-page production build passed. [Release status](../CODEX_HANDOVER.md).
+>
+> Previously audited: 2026-12-14 (Session 97, release branch). 642 unique lessons, 655 lesson routes, 807 projects. Regenerated the lesson dates after the content commits. TypeScript, ESLint and 102 tests passed. The production build generated 982 pages. All 655 lesson headers and resource sections passed, as did 1,155 project step links. See [the handover](../CODEX_HANDOVER.md) for rollout requirements.
 >
 > Previously audited: 2026-12-14 (Session 96, local changes). Completed the [146-lesson source review](LESSON_AUDIT.md) and revised 130 associated quizzes. Also corrected AMP for Email and its quiz. All 274 inline links in these 147 lessons rendered. TypeScript, ESLint and 102 tests passed. The build generated 980 pages. Checked all 655 lesson routes and 1,155 project step links.
 >
@@ -562,8 +572,8 @@ Session 95 · ThemeToggle reads the same root attribute as Mermaid. The root lay
 ### Public files
 | File | What |
 |---|---|
-| `public/manifest.json` | PWA Web App Manifest (name, icons, display: standalone, theme_color: #6366f1) |
-| `public/sw.js` | Service worker: network-first for /api/, cache-first for everything else |
+| `public/manifest.json` | Standalone display, light launch background, theme color `#4f46e5`, two general PNGs and one maskable PNG |
+| `public/sw.js` | The worker skips API requests, checks the cache first for static assets and tries the network first for pages. |
 
 ---
 
@@ -624,6 +634,29 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 
 ## Complete File Inventory
 
+Session 102 release branches
+
+- The blog and guest digest use the same metadata reader in `src/lib/blog.ts`. An absent article directory yields an empty catalog. The digest integrates through the blog layout so it adds no article routes of its own. Include the blog before scheduling delivery.
+- The profiles and digest migrations are isolated for review. Reconcile their journal and snapshots in order before deployment. See section 3 of the handover.
+
+Session 101 additions on `codex/guest-weekly-digest`
+
+- `src/app/digest/` contains Signup, server actions and the confirmation page. The index and readers display Signup only when enabled. OnboardingModal skips the confirmation page.
+- `src/server/guest-digest.ts`, `src/server/db/schema.ts` and migration 0005 handle pending addresses, confirmed subscriptions and per-issue claims. The scheduled route at `src/app/api/cron/guest-digest/route.ts` uses the engagement email workflow. The signed unsubscribe handler supports the guest category.
+- `src/lib/email/templates/guest-digest.ts` contains five editions. The shared layout and transport support explicit text links and mail client unsubscribe headers. `src/lib/email/weekly-progress.ts` skips unusable snapshots and counts complete weeks. Tests live in `tests/email-layout.test.ts` and `tests/guest-digest.test.ts`.
+
+Session 100 additions on `codex/opt-in-profiles`
+
+- `src/app/profile/sharing/` contains the owner page, SharingEditor and its server action. ProfileClient links signed-in learners to it. `src/app/u/[username]/page.tsx` and the preview use SharedProfileCard. OnboardingModal skips both routes.
+- `src/lib/sharing.ts` defines the preview model. `src/server/sharing.ts` validates published selections against the project catalog and the owner's synced completions. `src/server/db/schema.ts` and migration 0004 add sharedProfiles. `tests/sharing.test.ts` exercises two synthetic accounts. `public/sw.js` skips owner and public profile routes.
+
+Session 99 additions on `codex/blog-articles-hub`
+
+- `src/lib/blog.ts` reads the five launch articles under `src/content/blog/`. The lesson date generator and SEO checks exclude the blog directory. See `tests/blog.test.ts` and `tests/search.test.ts`.
+- `src/app/blog/` contains the index, reader and tag archives. `ArticleIndex` and `PostList` handle topic selection, search and pagination. `RoadmapCover` illustrates the 30-day calendar. `ArticleMeta` formats dates, reading times and topics.
+- `LatestArticles` shows the latest three on the homepage. Nav and Footer link to the hub under Resources. The search page and command palette include articles. The sitemap, RSS and llms.txt expose the new content.
+- Local Chrome checks covered mobile and desktop reading, theme changes, topic filters, empty searches, canonical links, structured data, unknown routes and all 647 RSS items. All seven topic archives and the articles’ internal destinations returned HTTP 200. A separate test with 25 synthetic posts verified pagination and search reset. Publication dates are provisional. See [the four-phase roadmap](ACADEMY_ROADMAP.md).
+
 Session 97 release checks
 
 - The npm 10 lockfile dry run passed. Drizzle reported no missing migrations. Migration 0003 ran twice against local SQLite. The quota accepted ten requests, rejected the eleventh and reset on expiry. The synthetic fixture was rolled back. No production migration, email, live account or paid provider call was made.
@@ -671,11 +704,13 @@ D:\Coding\marketing-academy\
 │
 ├── public/
 │   ├── manifest.json           ✅ PWA manifest
+│   ├── icon-192.png, icon-512.png, icon-maskable-512.png
 │   ├── sw.js                   ✅ service worker
-│   └── *.svg                   ✅ Next.js default icons
+│   └── icon.svg                ✅ Academy mark
 │
 └── src/
     ├── app/
+    │   ├── apple-icon.png, icon.png, icon.svg
     │   ├── globals.css             ✅ Tailwind v4 + CSS vars + prose system
     │   ├── layout.tsx              ✅ Root + Nav + Footer + PWA manifest link + SW registration
     │   ├── page.tsx                ✅ Homepage
@@ -834,8 +869,22 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 ## Session History
 
+### Local work awaiting publication
+
+| Session | Date | Local verification |
+|---|---|---|
+| 104 | 2026-12-15 | Merged blog, profiles, guest digest and icons into local main. TypeScript, ESLint, 118 tests, the 999-page build, SQLite migration replay and Chrome installability checks passed. |
+| 103 | 2026-12-15 | Updated the install manifest and icons. Added `tests/app-icons.test.ts`. Verified the maskable artwork, active service worker and light theme in a fresh Chrome profile. |
+
+### Project history
+
 | Session | Date | Key Accomplishments |
 |---|---|---|
+| 102 | 2026-12-15 | Split local work into three release branches based on PR #43. Preserved Google verification and corrected domain status. No deployment. |
+| 101 | 2026-12-15 | Added optional guest signup and guest digest. Fixed missing unsubscribe URLs in plain text and protected signed-in weekly mail from malformed snapshots. Local only. |
+| 100 | 2026-12-15 | Built and tested opt-in profiles locally. Verified certificates deferred. See `SHARING_REVIEW.md` on the profiles branch. |
+| 99 | 2026-12-14 | Built the blog, five researched articles and seven topic archives locally. Saved the roadmap and updated discovery, documentation and tests. Release pending. |
+| 98 | 2026-12-14 | Applied production migration 0003, merged PR #41 and verified the Vercel release with ten live checks. See [the handover](../CODEX_HANDOVER.md). |
 | 97 | 2026-12-14 | Prepared the review branch, refreshed lesson dates from Git, verified the database quota on disk, guarded the unconfigured GEO route and moved both sharing images to Node.js. Updated the handover, checklist, audits, improvement plan, README and Rule 27. Production migration and live integrations remain outstanding. |
 | 96 | 2026-12-14 | Reviewed and revised 146 lessons in 15 categories. Added inline evidence, corrected claims and updated 130 quiz sets. Separately revised AMP for Email, its metadata and quiz after a code example fooled the initial URL check. Confirmed rendered body links or case-study sources in 642 canonical lessons. Fixed the projects intro and disabled guest Auth.js requests on unconfigured deployments. Updated the handover, audits, SEO fix plan, README and Rules 11 and 78. Local only. |
 | 95 | 2026-12-14 | Screened the remaining 637 lessons in three batches. Updated 39 lesson bodies, revised quizzes and resources, aligned 25 levels and fixed 46 project references. Solo Founder shows four milestones, with 100 XP for completing the final capstone. Trimmed project and tool data sent to browsers, separated the interview practice plan from the question bank and added page-specific share cards. Made light the default and kept saved theme choices. Updated the handover, README, AGENTS rules 22, 29, 71 and 86, improvement plan and lesson audit. |

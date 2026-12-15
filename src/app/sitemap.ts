@@ -4,13 +4,14 @@ import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { TRACKS } from "@/lib/tracks";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
 import { projectCatalog } from "@/lib/project-catalog";
+import { getAllPosts, getTags } from "@/lib/blog";
 import { LESSON_DATES } from "@/lib/lesson-dates";
 import fs from "fs";
 import path from "path";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
-// Only lessons carry a real lastmod (from git history, see scripts/lesson-dates.mjs).
+// Lessons use Git history and articles use their editorial revision date.
 // Other pages omit it: a build-date lastmod that changes every deploy teaches
 // crawlers to ignore the field.
 
@@ -103,8 +104,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
   }));
 
+  const posts = getAllPosts();
   return [
     ...staticRoutes,
+    { url: BASE + "/blog" },
+    ...getTags(posts).map(tag => ({ url: BASE + "/blog/tag/" + tag })),
+    ...posts.map(post => ({ url: BASE + "/blog/" + post.slug, lastModified: post.updatedAt })),
     ...categoryRoutes,
     ...trackRoutes,
     ...cheatSheetRoutes,

@@ -19,14 +19,17 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 
 ## Features
 
+- **Marketing blog** — five launch articles, a searchable archive, topic pages, RSS and links to relevant lessons.
 - **Theme** — Light mode is the default. The site remembers your choice when you switch themes.
 - **Lessons** — table of contents, reading progress, a quiz you pass to mark complete, and related-lesson suggestions
 - **26 learning tracks** — curated paths like Marketing Foundations (for complete beginners), Your First Marketing Job, Solo Founder, B2B Marketer, AI-First Marketer, and Technical SEO
 - **807 practice projects** — 803 lesson projects and four Solo Founder milestones. Complete the final capstone for 100 XP. Other projects award 40 XP.
+- **Optional guest digest** — readers can sign up on the blog and article pages, confirm by email and unsubscribe from any issue. The weekly guide and challenge are independent of account progress.
 - **Interactive labs** — live workbench for testing conversion rates (CAC/ROAS sensitivity), headline NLP scoring, and behavioral dilemma choice architecture
 - **Progress** — completion tracking, bookmarks, XP, daily streaks, achievements, and printable track certificates (saved in your browser)
-- **Search** — Cmd/Ctrl+K command palette and fuzzy search across lessons, tracks, projects, glossary terms, and tools
+- **Search** — Cmd/Ctrl+K command palette and fuzzy search across lessons, articles, tracks, projects, glossary terms, and tools
 - **Reference** — a marketing glossary, a tools directory, printable cheat sheets, and interview Q&A
+- **Optional profile sharing** — signed-in learners can preview a display name, selected practice projects and skills, publish a link or make it private. Project completions and skills are self-reported. The existing printable certificates stay separate.
 - **Accounts** — lessons, projects and quizzes work as a guest. Sign in to sync progress and run the GEO Auditor.
 - Dark mode, installable as a mobile app (PWA), RSS feed, and per-lesson social share
 
@@ -55,12 +58,18 @@ npm run build        # production build
 
 Lessons use `export const lessonMeta` (title, level, summary) and can use global components — `<Callout>`, `<Mermaid>`, `<ResourceList>`, `<Quiz>`, `<DiagramBlock>` — without importing them.
 
+## Adding a blog article
+
+Add `src/content/blog/<slug>.mdx` with the same `export const postMeta = { ... };` header as the [roadmap article](src/content/blog/30-day-marketing-roadmap.mdx). Use a JSON object with double-quoted keys and no trailing comma. Include the title, description, author from `src/lib/author.ts`, publication and update dates in YYYY-MM-DD format and lowercase hyphenated tags. Future-dated articles appear after a rebuild on or after their UTC publication date.
+
+Start with prose, use H2 and H3 headings, cite original sources inline and link to two or three canonical lessons. The reader supplies the title. Blog posts stay outside lesson counts and quizzes. See [the four-phase roadmap](docs/ACADEMY_ROADMAP.md).
+
 ## Project structure
 
 ```
 src/
   app/         Routes (App Router)
-  content/     Lesson MDX files, grouped by category
+  content/     Lesson MDX by category and article MDX in blog/
   components/  UI components
   lib/         Curriculum, tracks, glossary, tools, quizzes, progress
 public/        Static assets, PWA manifest, service worker
@@ -68,15 +77,25 @@ public/        Static assets, PWA manifest, service worker
 
 ## Key files and routes
 
+- `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.
+- `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 - `src/components/SyncProvider.tsx` supplies guest session state without network requests when neither sign-in provider is configured. The layout checks `src/lib/env.ts` on the server. Sign-in links require email configuration.
 - `src/lib/project-catalog.ts` joins lesson projects with track milestones on the server. `src/app/projects/catalog.json/route.ts` builds the public `/projects/catalog.json` that `src/lib/useProjectCatalog.ts` fetches for filtering, pagination and portfolio entries.
 - `scripts/lesson-headings.mjs` collects the rendered heading IDs shared by the project audit and tests.
 - `src/app/search/index.json/route.ts` builds the public `/search/index.json` from `src/lib/commandIndex.ts`. `src/lib/useSearchIndex.ts` shares it on demand between the palette and search page. `src/components/SearchQuerySync.tsx` reads deep-link queries for search and tools.
+- `src/app/digest/` contains the blog signup and `/digest/confirm` flow. `src/server/guest-digest.ts` manages consent and delivery. The guest edition comes from `src/lib/email/templates/guest-digest.ts`. GitHub Actions calls `POST /api/cron/guest-digest`. Signed opt-outs use `/api/email/unsubscribe`.
 - `src/components/LessonResources.tsx` connects each MDX list to its canonical lesson. `src/components/RelatedLessons.tsx` selects one row of suggestions.
 - `src/server/geo-audit-access.ts` enforces 10 attempts per account per minute across instances for `/api/geo-audit`.
+- [App icons and install checks](docs/SEO_TASKS.md) cover the Apple touch icon, favicons and the three PNGs declared in `public/manifest.json`.
 
 ## Deploy
+
+The [guest digest](docs/GUEST_DIGEST.md) needs migration `0005_guest_digest.sql` and the existing mail, site origin, auth and cron settings. Keep it disabled until the target database and mail delivery are verified.
+
+| Optional variable | Default | Effect |
+| --- | --- | --- |
+| `GUEST_DIGEST_ENABLED` | `false` | Set to `true` at build and runtime to show signup and allow guest delivery. Rebuild to update static blog pages. |
 
 Pushes to `main` auto-deploy to Vercel. The core site needs no environment variables. Optional accounts and cross-device sync add a few — see `.env.example`. To serve the site from a custom domain, set `NEXT_PUBLIC_SITE_URL`: canonicals, the sitemap, structured data and email links all read it from `src/lib/site.ts`.
 

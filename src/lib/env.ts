@@ -25,6 +25,7 @@ const envSchema = z.object({
   // this instead of a user session (there is no user attached to a cron
   // invocation), see that header check in each route for the exact pattern.
   CRON_SECRET: z.string().optional(),
+  GUEST_DIGEST_ENABLED: z.string().optional(),
 });
 
 // Drop empty-string env values before validating — an env var present but
@@ -56,4 +57,9 @@ export function authConfigured(): boolean {
  */
 export function emailAuthConfigured(): boolean {
   return Boolean(env.AUTH_SECRET && env.EMAIL_SERVER && env.EMAIL_FROM);
+}
+
+/** A deploy must opt in explicitly after migration and mail verification. */
+export function guestDigestEnabled(): boolean {
+  return env.GUEST_DIGEST_ENABLED === "true" && emailAuthConfigured() && !!env.CRON_SECRET;
 }

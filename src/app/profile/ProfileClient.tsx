@@ -146,6 +146,11 @@ export default function ProfileClient({
             >
               Edit profile
             </Link>
+            {signedIn && (
+              <Link href="/profile/sharing" prefetch={false} className="text-sm py-2 text-[var(--accent)] hover:underline">
+                Profile sharing
+              </Link>
+            )}
             <AutosaveIndicator />
           </div>
         </div>
