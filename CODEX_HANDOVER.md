@@ -1,6 +1,6 @@
 # Marketing Academy — Codex Handover
 
-> Handover snapshot updated 2026-12-14 (Session 98, production release).
+> Handover snapshot updated 2026-12-15 (Session 102, separate local release branches).
 > Canonical, always-current references live elsewhere; this file points at them and
 > captures the loose ends and open work as of today. When in doubt, trust the source
 > files and `docs/PROJECT_LOG.md`, not this snapshot.
@@ -14,17 +14,18 @@ deployed to Vercel, production is `main` (every push to `main` auto-deploys — 
 no staging). Optional accounts (Google + Gmail-SMTP magic link) back cross-device
 progress sync, a `/profile` hub and an admin dashboard. Public lessons work without credentials. Sign-in, sync, paid audit requests and email need their deployment settings.
 
-**Real counts (verified from source 2026-12-14 — use these, not any doc that disagrees):**
+**Reference counts from the original combined local build** (Session 101). The isolated branches have different feature and test counts.
 
 | Thing | Count | Source of truth |
 |---|---|---|
-| Lessons (unique MDX) | **642** | `src/content/**/*.mdx` / `flatLessons()` = 655 refs, 642 unique (13 cross-listed, Rules 31 and 43) |
+| Lessons (unique MDX) | **642** | `flatLessons()` returns 655 references, including 13 cross-listings (Rules 31 and 43) |
+| Blog articles (blog branch) | **5** | `src/content/blog/` and 7 topic archives |
 | Disciplines (categories) | **21** | `CATEGORIES.length` in `src/lib/curriculum.ts` |
 | Tracks | **26** | `TRACKS.length` in `src/lib/tracks.ts` |
 | Practice projects | **807** | 803 from 18 category modules plus four track milestones in `src/lib/track-projects.ts` |
 | Tools directory | **160 records, 157 distinct names** | `TOOLS.length` in `src/lib/tools-directory.ts` |
 | Glossary terms | **158** | `GLOSSARY_TERMS.length` in `src/lib/glossary.ts` |
-| Tests | **102** | `npm test` |
+| Tests | **116** | `npm test` |
 
 To re-derive any count (Rule 74 — doc copies drift independently, never trust one):
 ```bash
@@ -33,7 +34,43 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 
 ---
 
-## 2. Release status · 2026-12-14
+## 2. Release status · 2026-12-15
+
+**Session 102 · local release preparation**
+
+The owner authorized local commits only. **Do not push, open a PR, merge, deploy or change production data until the owner requests that action.** Each release branch starts from [origin/main at e831edc](https://github.com/Surya8991/Marketing-Academy/commit/e831edc4869006af81d9a161ac714cd0a863ed3c). The branches are separate review units. Release them in the order below.
+
+| Order | New local branch | Original work | Before merging |
+| --- | --- | --- | --- |
+| 1 | `codex/ship-blog` | `a3a5bcd` | Check the five article dates and byline. No database changes. |
+| 2 | `codex/ship-profiles` | `5fa41b2` | Refresh from main after the blog merges. Check private preview and revocation. Apply `0004_shared_profiles.sql` to the intended target before deployment. |
+| 3 | `codex/ship-digest` | `d0baba3` | Refresh from main after profiles merge. Reconcile the migration history as described in section 3. Apply `0005_guest_digest.sql` before deployment. Leave signup and delivery disabled pending approval and sender checks. |
+
+The feature summaries below document the original stacked development sessions. Their test counts and files describe those snapshots. Release notes, project history and agent rules are shared. Each branch carries its own feature code. The blog and digest both include the article metadata reader. The digest needs the blog to display signup and supply articles. Verified certificates remain deferred and the owner retains lesson interlinking.
+
+**Session 101 · guest weekly digest**
+
+- The owner approved local commits only. **Wait for the owner to request a push.** The three local branches build on one another. The blog is `a3a5bcd`, profiles are `5fa41b2`, and the digest is on `codex/guest-weekly-digest`. Production remains separate.
+- The blog index and article pages offer optional signup with double opt-in. The guest list is independent of accounts and weekly progress mail. See `docs/GUEST_DIGEST.md` on the digest branch. The five editorial packs rotate weekly. Review them before week six.
+- The feature is off by default. Keep the two migrations in their respective releases. Check the mail sender and site URL before enabling `GUEST_DIGEST_ENABLED=true` and rebuilding. The scheduled guest job uses GitHub Actions on Monday at 09:15 UTC.
+- Local checks covered TypeScript, ESLint, 116 tests, a production build, an isolated SQLite database, Chrome and loopback SMTP. Replayed requests, duplicate jobs, missing confirmation and old unsubscribe links were checked. No live email delivery, remote database, GitHub workflow or Vercel preview was used.
+- The existing account digest now skips unusable progress and counts the seven complete calendar dates before the run. All engagement templates preserve unsubscribe links in plain text.
+
+**Session 100 · local profile sharing**
+
+- The owner requested local work only. Wait for a fresh push instruction. The branch `codex/opt-in-profiles` builds on local blog commit `a3a5bcd`. The blog branch remains available for independent review. Neither feature has been pushed.
+- The owner approved a private default, preview and explicit sharing of a display name, selected projects and skills. Signed-in learners use `/profile/sharing`. Public links use `/u/[username]`. Verified certificates are deferred. Lesson interlinking stays with the owner.
+- Apply migration `0004_shared_profiles.sql` to the target database before deploying the profiles branch. Only synthetic local SQLite databases have been used for this migration. See `docs/SHARING_REVIEW.md` on the profiles branch.
+- TypeScript, ESLint, 107 tests and the production build passed. Isolated Chrome sessions exercised preview, publication, a second account, a signed-out mobile visitor, updating and revoking a link, and offline access. No real account, email or social post was used.
+
+**Session 99 · blog ready for draft review**
+
+- The [four-phase roadmap](docs/ACADEMY_ROADMAP.md) is saved. Phase 1 is on `codex/blog-articles-hub`. The five articles are separate from the 642 canonical lessons. The launch date in the drafts is 2026-12-14. Confirm the actual publication date before release.
+- The index, article readers and topic archives integrate with the homepage, Resources menu, footer, global search, command palette, sitemap, RSS and `llms.txt`. The blog branch includes article authoring instructions in its README.
+- Local checks passed for TypeScript, ESLint, 106 tests and a production build with 995 pages. Chrome checks covered the five readers, mobile layouts, dark mode, search, 404s, structured data and feeds. RSS lists 642 canonical lessons and five articles.
+- The npm 10 lockfile dry run passed. The blog alone needs no new environment variables or database migration. The push was stopped at the owner's request before the branch reached GitHub. No draft PR or preview exists yet.
+
+**Session 98 · production release**
 
 - [PR #41](https://github.com/Surya8991/Marketing-Academy/pull/41) merged into `main` on 14 December 2026 at 18:05 IST as [`c280e7f`](https://github.com/Surya8991/Marketing-Academy/commit/c280e7f0e34c1c469525279ae69490a65b2753ff). The merge tree matched the reviewed branch head `250843c`. All five PR checks passed.
 - Before merge, production Turso matched migrations 0000–0002 by timestamp and SQL checksum. Applied `0003_geo_audit_limits.sql`. A fresh connection verified all four records and the new table’s columns, primary key and cascading reference to `users.id`. No synthetic production users or paid requests were needed.
@@ -53,16 +90,27 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 - PROJECT_OVERVIEW.md and PRE_PUSH_CHECKLIST.md have been corrected. Derive test counts from the suite.
 - Check branch ancestry and patch equivalence before any cleanup. The local and remote-tracking development branches differ. No branches were deleted.
 
+### Shipping plan · 15 December 2026
+
+- The old local `main` and `codex/guest-weekly-digest` both point to `7008df1`. The original feature commits are preserved. Local `main` is four commits ahead of and two behind the fetched `origin/main`. Do not push or force-push that local branch.
+- Always fetch and compare with the latest `origin/main` before preparing each PR. Refresh the next release branch only after the preceding PR has merged. Run the full [pre-push checklist](PRE_PUSH_CHECKLIST.md) on the refreshed tree. Check CI and the Vercel preview for each PR separately.
+- The remote base includes [PR #43](https://github.com/Surya8991/Marketing-Academy/pull/43). Preserve `public/google305c91125e5a8d37.html` byte for byte on all branches. The [live verification file](https://academy.suryalokesh.com/google305c91125e5a8d37.html) returned the expected content.
+- The fetched base ends at migration 0003. Profiles use 0004 and the digest uses 0005. These numbers are distinct. The standalone digest branch skips 0004 because it excludes profiles. **Never run the isolated digest migration chain on production.** After the profiles merge, preserve the complete 0000–0004 history and append 0005. Check the journal order and ensure the 0005 snapshot follows 0004 and contains both tables. The original combined migration metadata at `d0baba3` is a reference only if the earlier migrations are unchanged. Verify on scratch SQLite before any authorized target migration.
+- Check the actual target database before applying each migration. The local journal alone does not prove remote migration state. Use a separately migrated preview database for preview verification. The guest form requires the blog and `GUEST_DIGEST_ENABLED=true` at build and runtime. Keep it off until explicitly approved.
+
+### Domain status
+
+On 15 December 2026 the [homepage](https://academy.suryalokesh.com/) and [sample lesson](https://academy.suryalokesh.com/learn/seo/keyword-research) served self-referencing .com canonicals. All 1,713 [sitemap](https://academy.suryalokesh.com/sitemap.xml) URLs used this host. Both [robots.txt](https://academy.suryalokesh.com/robots.txt) and [llms.txt](https://academy.suryalokesh.com/llms.txt) referenced it. No canonical fix or redeploy is indicated by these checks. The private Search Console property and sitemap submission status remain unverified.
+
+---
+
 ## 4. Decisions, released changes and outstanding work
 
 Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verified still
 open against code this session where noted.
 
 **Owner-decision / product calls (do NOT auto-execute):**
-- **#6d Blog / articles hub** — approved, not built. No `src/content/blog/` exists.
-  The design lives in `docs/IMPROVEMENT_PLAN.md` under “Blog design”. Keep launch work separate from lesson maintenance.
-- **Monetization / audience capture** — none exists (newsletter was removed). Open owner
-  question (#20 / Perspective 6).
+- **Monetization** remains an open owner decision. Optional guest signup was approved for local implementation in Session 101.
 
 **Session 96 in production**
 
@@ -107,7 +155,7 @@ bar.
 
 ## 5. Remaining integration checks
 
-Confirm the target environment and existing settings before any further changes. The production database migration is complete.
+Confirm the target environment and existing settings before any further changes. Only migration 0003 was verified in production during Session 98. Check for subsequent migrations before rollout.
 
 - **Email** — verify Gmail SMTP credentials in `EMAIL_SERVER`, the sender in `EMAIL_FROM` and the deployment’s `AUTH_SECRET` before testing magic links or transactional mail.
 - **Superadmin dashboard** — needs `SUPERADMIN_EMAILS` on the deployment to reach
@@ -117,14 +165,13 @@ Confirm the target environment and existing settings before any further changes.
   `crons` key, Rule 81). Needs `CRON_SECRET` set identically as a **Vercel env var AND a
   GitHub Actions repo secret**.
 - **GEO Auditor** — production already has migration 0003. A signed-in paid audit still needs end-to-end verification. The quota was exercised on local SQLite with a rolled-back test. It allowed ten attempts, denied the eleventh and reset after expiry. Keep `GROQ_API_KEY` server-only.
-- **Custom domain** — The owner selected `academy.suryalokesh.me` on an existing domain. Follow [domain setup](docs/DOMAIN_SETUP.md) for Vercel, Hostinger DNS, `NEXT_PUBLIC_SITE_URL` and Search Console. Live configuration has not been verified.
+- **Custom domain** — `academy.suryalokesh.com` is live. See section 3 and [domain notes](docs/DOMAIN_SETUP.md) before changing the origin.
 
 ---
 
 ## 6. How to work in this repo (read before touching code)
 
-**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **86 numbered
-rules**, every one from a real shipped bug. Read the relevant guide in
+**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **repository-specific rules**, every one from a real shipped bug. Read the relevant guide in
 `node_modules/next/dist/docs/` before writing framework code. Highlights that bite hardest:
 
 - **Push policy:** commit/push/merge **only when explicitly asked, every time**. No
@@ -169,7 +216,9 @@ rules**, every one from a real shipped bug. Read the relevant guide in
 
 ## 8. Canonical docs (trust these over this snapshot)
 
-- `AGENTS.md` — the 86 rules (the single most important file).
+- [Academy roadmap](docs/ACADEMY_ROADMAP.md) — phases, dependencies and acceptance criteria.
+
+- `AGENTS.md` — the coding and release rules for the checked-out branch.
 - `PRE_PUSH_CHECKLIST.md` — the full release gate.
 - `docs/PROJECT_LOG.md` — session-by-session history; the top "Last audited" block is the
   freshest ground truth.
@@ -198,24 +247,13 @@ PWA covers it), or deeper gamification (near the useful ceiling) without a speci
 > recommendation consolidation (#29), and `/api/geo-audit` auth + rate limit (#21).
 
 ### Tier 1 — Growth / reach (highest leverage)
-- **Ship the blog** (`IMPROVEMENT_PLAN.md #6d`, approved, not built). Plan a separate PR with 3–5 launch posts researched under Rule 11. Existing lessons already have bylines and dates. See `docs/IMPROVEMENT_PLAN.md` for the blog content model and routes.
-- **Custom domain + Google Search Console.** Domain decided: **`academy.suryalokesh.me`**
-  (subdomain of an owned domain, DNS at Hostinger, app stays on Vercel). Steps in
-  `docs/DOMAIN_SETUP.md`. Set `NEXT_PUBLIC_SITE_URL=https://academy.suryalokesh.me` and
-  redeploy (Rule 83 — one env var moves every canonical/OG/sitemap URL). Then add the
-  domain to GSC and submit `/sitemap.xml`. Use Search Console to monitor indexing.
+- **Review and release the blog** in its own PR. The five researched articles and hub are on the Phase 1 branch.
+- **Google Search Console** — check property verification and sitemap submission for `academy.suryalokesh.com`. The public verification file is live. See section 3.
 - **In-body interlinking (#22)** — owner's own task; compounds crawl depth + dwell time.
 
-### Tier 2 — Audience capture (real gap; needs a product decision)
-There is **no lead capture or growth loop** today (`IMPROVEMENT_PLAN.md` Perspective 6).
-Options that respect the "no form-gating / no paywall" promise:
-- **Guest "weekly digest" email opt-in** — email-only, no account required. The one
-  capture surface that fits the free ethos. Reuses the existing `src/lib/email/` layer and
-  the `weekly-digest` template; needs a guest-subscriber store (new table) + double opt-in
-  + the existing unsubscribe-token flow.
-- **Shareable public profile / shareable certificates** ("I completed the SEO track").
-  Turns learners into distribution. ⚠️ Adds real privacy scope (what's public vs. private)
-  — design the data boundary before building; flag to owner first.
+### Tier 2 — Optional subscriptions and sharing
+- **Guest weekly digest** is implemented locally with its own subscriber table, confirmation flow, template and signed unsubscribe links. Reading stays open. See Session 101 above.
+- **Shareable public profile** is implemented locally within the scope approved in Session 100. The research below is historical context. Verified certificates and passed assessments are excluded from this release.
   - **Decisive design finding (local swarm-sim rehearsal, 2026-12-14; artifacts under the
     gitignored `swarm-sim/`, not committed).** A persona simulation of the 7 learner types
     reacting to blog + public profiles found the whole outcome hinges on **one lever: the
@@ -246,4 +284,4 @@ Options that respect the "no form-gating / no paywall" promise:
 ABM, CTV ads…). Every new lesson ships with its projects + a concept scenario in the same
 commit (Rule 38) and must clear the Rule 11 real-research bar.
 
-The owner kept this round focused on lessons and existing pages. Blog launch and deployment to the selected domain remain separate work.
+Blog release and custom-domain deployment remain separate operations.

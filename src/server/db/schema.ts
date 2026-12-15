@@ -82,3 +82,13 @@ export const progress = sqliteTable("progress", {
   data: text("data").notNull(),
   updatedAt: integer("updatedAt", { mode: "timestamp_ms" }).notNull(),
 });
+
+// Independent of accounts. Delete on unsubscribe, rotate the ID on new consent.
+export const guestSubscribers = sqliteTable("guestSubscribers", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  email: text("email").notNull().unique(),
+  requestedAt: integer("requestedAt").notNull(),
+  confirmationHash: text("confirmationHash").unique(),
+  confirmedAt: integer("confirmedAt"),
+  lastIssue: text("lastIssue"),
+});

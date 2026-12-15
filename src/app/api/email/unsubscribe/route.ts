@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/server/db/client";
-import { users } from "@/server/db/schema";
+import { guestSubscribers, users } from "@/server/db/schema";
 import { verifyUnsubscribeToken } from "@/lib/email/unsubscribe-token";
 import { rateLimit } from "@/lib/rate-limit";
 import { SITE_URL } from "@/lib/site";
@@ -41,8 +41,18 @@ export async function GET(req: NextRequest) {
   const verified = verifyUnsubscribeToken(token);
   if (!verified) return page("Invalid link", "This unsubscribe link is invalid or has expired.");
 
+  if (verified.category === "guestDigest") {
+    await db.delete(guestSubscribers).where(eq(guestSubscribers.id, verified.userId));
+    return page("Unsubscribed", "You will no longer receive the guest marketing digest. Your account preferences are unchanged.");
+  }
   const column = CATEGORY_COLUMN[verified.category];
   await db.update(users).set({ [column]: false }).where(eq(users.id, verified.userId));
 
   return page("Unsubscribed", `You won't receive any more ${CATEGORY_LABELS[verified.category]} emails. You can re-enable this any time in Settings.`);
+}
+
+// Email clients use the List-Unsubscribe-Post header. The signed link already
+// contains the only authority needed to opt out, even when signup is disabled.
+export async function POST(req: NextRequest) {
+  return GET(req);
 }

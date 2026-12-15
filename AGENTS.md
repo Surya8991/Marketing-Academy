@@ -1024,3 +1024,19 @@ Two different Analyst Relations lessons share one slug. Use the category plus sl
 ### Rule 86 — Track capstones and project data
 
 Only a final track milestone marked `capstone: true` in `src/lib/track-projects.ts` earns 100 XP through `projectXPAction`. Other projects, including large lesson projects, earn 40 XP. A track step must name its source `lessonSlug` and rendered `lessonAnchor`. Keep track projects out of the generated lesson index. Join them in `project-catalog.ts` on the server and send only the preview fields needed by the client. Check the project catalog, step URLs and awards with `npm test`.
+
+### Rule 87 — Keep blog articles separate from the curriculum
+
+Files under `src/content/blog/` are articles. Exclude that directory when scanning lesson MDX, including in `scripts/lesson-dates.mjs` and `tests/seo-data.test.ts`. Keep articles out of lesson counts, quizzes and XP. Use the article header format in the blog branch README with strict JSON inside the `postMeta` export. The server loader in `src/lib/blog.ts` parses the metadata without evaluating MDX. Client components may import its types only. Future-dated posts need a rebuild on or after the publication date in UTC. Check `tests/blog.test.ts` and the production build when changing the loader or adding articles.
+
+### Rule 88 - Keep shared profiles revocable
+
+Public profile reads use only the published selection in sharedProfiles and require a current, unsuspended owner. Check the session inside the mutation and never infer consent from progress sync. Keep the profile editor and /u/ routes out of the service worker cache. Its offline fallback can otherwise return a previously public response after the owner makes the link private. Exercise revocation and account isolation with tests/sharing.test.ts and a signed-out browser. Synced projects are self-reported and cannot establish verified certificates.
+
+### Rule 89 — Protect consent and isolate failures in weekly mail
+
+Guest subscriptions and account progress emails have separate consent. Confirm guest enrollment with a single-use token on an explicit form submission. Only a signed guest unsubscribe may delete a guest row. Claim each issue before SMTP and keep the guest job behind the cron secret and feature flag. Never log recipient addresses or links. The shared text fallback strips HTML attributes, so include the unsubscribe URL explicitly in plain text. Validate each synced progress record before calculating weekly totals. A missing XP map once stopped the entire job in a local reproduction. Run `tests/email-layout.test.ts` and `tests/guest-digest.test.ts` with synthetic data.
+
+### Rule 90 — Refresh generated route types when switching feature branches
+
+Run `npx next typegen` before the usual TypeScript check when branch changes add or remove routes. A stale `.next/types/validator.ts` can import pages from the previous branch and fail type checking even though the current routes are valid. Keep the verification file from PR #43 under `public/` across all releases.

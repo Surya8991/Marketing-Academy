@@ -20,8 +20,13 @@ const GOALS = [
 ];
 
 export default function OnboardingModal() {
-  const router = useRouter();
   const pathname = usePathname();
+  if (pathname === "/digest/confirm") return null;
+  return <OnboardingContent pathname={pathname} />;
+}
+
+function OnboardingContent({ pathname }: { pathname: string }) {
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [name, setName] = useState("");

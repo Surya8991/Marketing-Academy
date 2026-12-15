@@ -113,6 +113,8 @@ Mature: progress, XP/streak, achievements, spaced review, projects, tracks, sync
 | 14 | Two interview hubs + two cheat-sheet routes, no self-canonical/disambiguation |, |
 |, | Lesson `generateMetadata` fails silently to `{}`; title falls back to slug, no description if `lessonMeta` incomplete | `[lesson]/page.tsx:42,66` |
 
+15 December 2026. [Guest digest](GUEST_DIGEST.md) implemented locally following owner approval. The optional form, double opt-in, SMTP delivery, weekly retry behavior and signed unsubscribe were tested with synthetic data. Migration 0005, live sender verification, activation and deployment are pending.
+
 ## Perspective 3: Performance / Core Web Vitals
 
 | # | Finding | Ref |
