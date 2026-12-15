@@ -26,6 +26,7 @@ export type SendMailInput = {
   subject: string;
   html: string;
   text: string;
+  unsubscribeUrl?: string;
 };
 
 /** Returns true on success, false on any failure, email is always a
@@ -40,6 +41,10 @@ export async function sendMail(input: SendMailInput): Promise<boolean> {
       subject: input.subject,
       html: input.html,
       text: input.text,
+      ...(input.unsubscribeUrl ? { headers: {
+        "List-Unsubscribe": "<" + input.unsubscribeUrl + ">",
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      } } : {}),
     });
     return true;
   } catch {

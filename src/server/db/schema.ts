@@ -84,6 +84,16 @@ export const sharedProfiles = sqliteTable("sharedProfiles", {
   revision: text("revision").notNull(),
 });
 
+// Independent of accounts. Delete on unsubscribe, rotate the ID on new consent.
+export const guestSubscribers = sqliteTable("guestSubscribers", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  email: text("email").notNull().unique(),
+  requestedAt: integer("requestedAt").notNull(),
+  confirmationHash: text("confirmationHash").unique(),
+  confirmedAt: integer("confirmedAt"),
+  lastIssue: text("lastIssue"),
+});
+
 // --- App table ---
 export const progress = sqliteTable("progress", {
   userId: text("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),

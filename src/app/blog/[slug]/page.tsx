@@ -8,6 +8,8 @@ import { AUTHOR } from "@/lib/author";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { clip, fitTitle, shareImage, SITE_URL } from "@/lib/site";
 import ArticleMeta, { tagLabel } from "../ArticleMeta";
+import Signup from "@/app/digest/Signup";
+import { guestDigestEnabled } from "@/lib/env";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -93,6 +95,7 @@ export default async function ArticlePage({ params }: Props) {
             <article className="prose prose-slate max-w-none [overflow-wrap:break-word] [&_table]:[overflow-wrap:normal]">
               <Content />
             </article>
+            {guestDigestEnabled() && <Signup />}
             <section className="mt-12 py-7 border-t border-[var(--border)]">
               <h2 className="text-2xl font-serif mb-3">Keep reading</h2>
               {related.map(p => (

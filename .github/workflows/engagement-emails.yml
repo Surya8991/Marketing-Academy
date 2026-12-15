@@ -1,12 +1,12 @@
 name: Engagement emails
 
-# Drives the three /api/cron/* engagement-email routes (IMPROVEMENT_PLAN #28)
+# Drives the /api/cron/* engagement-email routes (IMPROVEMENT_PLAN #28)
 # from GitHub Actions instead of Vercel Cron: Vercel's Hobby plan caps cron
 # jobs at 2 (run once/day at Vercel's chosen time), and this project runs
 # three on distinct schedules. GitHub Actions cron is free, unlimited, and
 # honours the exact cron expressions.
 #
-# Each scheduled run POSTs to one route with the shared secret. The route
+# Each scheduled run calls one route with the shared secret. The route
 # itself checks `Authorization: Bearer $CRON_SECRET` via isCronAuthorized()
 # (src/lib/cron-auth.ts), so CRON_SECRET must be set in BOTH places with the
 # SAME value: as a Vercel env var (the server compares against it) AND as a
@@ -21,6 +21,7 @@ on:
     - cron: "0 18 * * *"   # daily 18:00 UTC, streak reminder ("ends tonight")
     - cron: "0 14 * * *"   # daily 14:00 UTC, resume learning (3 days inactive)
     - cron: "0 9 * * 1"    # Mondays 09:00 UTC, weekly digest
+    - cron: "15 9 * * 1"   # Mondays 09:15 UTC, optional guest digest
   workflow_dispatch:
     inputs:
       route:
@@ -32,6 +33,7 @@ on:
           - streak-reminder
           - resume-learning
           - weekly-digest
+          - guest-digest
 
 # The production origin. Overridable via an APP_URL repo variable if the
 # deployment URL ever changes; falls back to the current Vercel URL.
@@ -49,6 +51,7 @@ jobs:
             "0 18 * * *") route="streak-reminder" ;;
             "0 14 * * *") route="resume-learning" ;;
             "0 9 * * 1")  route="weekly-digest" ;;
+            "15 9 * * 1") route="guest-digest" ;;
             *)            route="${{ github.event.inputs.route }}" ;;
           esac
           if [ -z "$route" ]; then
@@ -58,6 +61,7 @@ jobs:
           echo "Firing route: $route"
 
       - name: Call the cron endpoint
+        if: steps.pick.outputs.route != 'guest-digest'
         run: |
           status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" \
             -X GET \
@@ -71,3 +75,26 @@ jobs:
           fi
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      - name: Send guest digest in bounded batches
+        if: steps.pick.outputs.route == 'guest-digest'
+        timeout-minutes: 30
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          failed=0
+          for batch in {1..100}; do
+            result=$(curl --silent --show-error --fail --max-time 90 --request POST \
+              -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/guest-digest")
+            echo "$result" | jq '{sent, failed, more, skipped}'
+            count=$(jq -er '.failed | numbers' <<< "$result")
+            failed=$((failed + count))
+            if jq -e '.more == false' <<< "$result" >/dev/null; then
+              if [ "$failed" -gt 0 ]; then
+                echo "::error::$failed guest messages could not be sent"
+                exit 1
+              fi
+              exit 0
+            fi
+          done
+          echo "::error::Guest batch limit reached. Rerun for the remaining subscribers."
+          exit 1

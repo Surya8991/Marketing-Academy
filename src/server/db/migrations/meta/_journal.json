@@ -36,6 +36,13 @@
       "when": 1797311974219,
       "tag": "0004_shared_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797315302307,
+      "tag": "0005_guest_digest",
+      "breakpoints": true
     }
   ]
 }

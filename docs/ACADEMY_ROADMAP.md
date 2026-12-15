@@ -1,6 +1,6 @@
 # Marketing Academy roadmap
 
-Saved 14 December 2026. Each phase has its own review and release. Phase 1 is local on `codex/blog-articles-hub`. Phase 2 profile sharing builds on that commit on `codex/opt-in-profiles`. Phases 3–4 remain planned. [Handover](../CODEX_HANDOVER.md) · [Implementation tracker](IMPROVEMENT_PLAN.md)
+Saved 14 December 2026. Each phase has its own review and release. The local branches build on one another in order from `codex/blog-articles-hub` to `codex/opt-in-profiles` to `codex/guest-weekly-digest`. Lesson interlinking remains owner-led. [Handover](../CODEX_HANDOVER.md) · [Implementation tracker](IMPROVEMENT_PLAN.md)
 
 ## 1. Blog and articles hub
 
@@ -33,7 +33,7 @@ Let learners share selected work on their own terms. Estimated effort of 3–4 d
 
 ## 3. Guest weekly digest
 
-Offer optional email-only subscriptions while keeping reading free. Estimated effort of 2–3 days after agreement on audience capture and verification of mail delivery.
+The owner approved optional signup on the blog and article pages on 15 December 2026. Implemented locally with synthetic addresses and a loopback mail server. The feature stays disabled by default. [Delivery and consent notes](GUEST_DIGEST.md).
 
 - Use a dedicated guest subscriber store, double opt-in, expiring confirmation links, rate limiting, deduplication and one-click unsubscribe.
 - Reuse the mail transport and scheduled workflow. Separate the guest issue from the existing signed-in progress digest. Prevent repeated sends on retries and respect unsubscribes.

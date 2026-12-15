@@ -1032,3 +1032,7 @@ Files under `src/content/blog/` are articles. Exclude that directory when scanni
 ### Rule 88 - Keep shared profiles revocable
 
 Public profile reads use only the published selection in sharedProfiles and require a current, unsuspended owner. Check the session inside the mutation and never infer consent from progress sync. Keep the profile editor and /u/ routes out of the service worker cache. Its offline fallback can otherwise return a previously public response after the owner makes the link private. Exercise revocation and account isolation with tests/sharing.test.ts and a signed-out browser. Synced projects are self-reported and cannot establish verified certificates.
+
+### Rule 89 — Protect consent and isolate failures in weekly mail
+
+Guest subscriptions and account progress emails have separate consent. Confirm guest enrollment with a single-use token on an explicit form submission. Only a signed guest unsubscribe may delete a guest row. Claim each issue before SMTP and keep the guest job behind the cron secret and feature flag. Never log recipient addresses or links. The shared text fallback strips HTML attributes, so include the unsubscribe URL explicitly in plain text. Validate each synced progress record before calculating weekly totals. A missing XP map once stopped the entire job in a local reproduction. Run `tests/email-layout.test.ts` and `tests/guest-digest.test.ts` with synthetic data.

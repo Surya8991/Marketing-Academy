@@ -30,7 +30,7 @@ export default function OnboardingModal() {
   // Suppress on lesson pages — a learner who arrived via a direct link
   // (e.g. from Google) is already engaged; the modal is just in the way.
   const skipOnboarding = /^\/learn\/[^/]+\/[^/]+/.test(pathname)
-    || pathname.startsWith("/u/") || pathname === "/profile/sharing";
+    || pathname.startsWith("/u/") || pathname === "/profile/sharing" || pathname === "/digest/confirm";
 
   useEffect(() => {
     setMounted(true);

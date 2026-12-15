@@ -13,7 +13,7 @@ import { env } from "@/lib/env";
  * someone unsubscribing another user from a single opt-in marketing
  * category, never account access.
  */
-export type EmailCategory = "streakReminder" | "resumeLearning" | "weeklyDigest";
+export type EmailCategory = "streakReminder" | "resumeLearning" | "weeklyDigest" | "guestDigest";
 
 function key(): string {
   if (!env.AUTH_SECRET) throw new Error("AUTH_SECRET is not set, unsubscribe tokens are unavailable.");
@@ -31,8 +31,8 @@ export function buildUnsubscribeToken(userId: string, category: EmailCategory): 
 }
 
 export function verifyUnsubscribeToken(token: string): { userId: string; category: EmailCategory } | null {
+  if (!env.AUTH_SECRET || !/^[A-Za-z0-9_-]{1,512}\.[a-f0-9]{64}$/.test(token)) return null;
   const [payloadB64, sig] = token.split(".");
-  if (!payloadB64 || !sig) return null;
   let payload: string;
   try {
     payload = Buffer.from(payloadB64, "base64url").toString("utf8");
@@ -46,6 +46,6 @@ export function verifyUnsubscribeToken(token: string): { userId: string; categor
 
   const [userId, category] = payload.split(":");
   if (!userId || !category) return null;
-  if (!["streakReminder", "resumeLearning", "weeklyDigest"].includes(category)) return null;
+  if (!["streakReminder", "resumeLearning", "weeklyDigest", "guestDigest"].includes(category)) return null;
   return { userId, category: category as EmailCategory };
 }

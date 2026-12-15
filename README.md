@@ -19,6 +19,8 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 
 ## Features
 
+- **Optional guest digest** — readers can sign up on the blog and article pages, confirm by email and unsubscribe from any issue. The weekly guide and challenge are independent of account progress.
+
 - **Optional profile sharing** — signed-in learners can preview a display name, selected practice projects and skills, publish a link or make it private. Project completions and skills are self-reported. The existing printable certificates stay separate.
 
 - **Marketing blog** — five launch articles, a searchable archive, topic pages, RSS and links to relevant lessons.
@@ -77,6 +79,8 @@ public/        Static assets, PWA manifest, service worker
 
 ## Key files and routes
 
+- `src/app/digest/` contains the blog signup and `/digest/confirm` flow. `src/server/guest-digest.ts` manages consent and delivery. The guest edition comes from `src/lib/email/templates/guest-digest.ts`. GitHub Actions calls `POST /api/cron/guest-digest`. Signed opt-outs use `/api/email/unsubscribe`.
+
 - `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
@@ -89,6 +93,12 @@ public/        Static assets, PWA manifest, service worker
 - `src/server/geo-audit-access.ts` enforces 10 attempts per account per minute across instances for `/api/geo-audit`.
 
 ## Deploy
+
+The [guest digest](docs/GUEST_DIGEST.md) needs migration `0005_guest_digest.sql` and the existing mail, site origin, auth and cron settings. Keep it disabled until the target database and mail delivery are verified.
+
+| Optional variable | Default | Effect |
+| --- | --- | --- |
+| `GUEST_DIGEST_ENABLED` | `false` | Set to `true` at build and runtime to show signup and allow guest delivery. Rebuild to update static blog pages. |
 
 Pushes to `main` auto-deploy to Vercel. The core site needs no environment variables. Optional accounts and cross-device sync add a few — see `.env.example`. To serve the site from a custom domain, set `NEXT_PUBLIC_SITE_URL`: canonicals, the sitemap, structured data and email links all read it from `src/lib/site.ts`.
 

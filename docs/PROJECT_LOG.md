@@ -1,7 +1,9 @@
 # Marketing Academy, Master Project Log
 
 > **ACCOUNT-SWITCH PROOF. Read every section before touching any code.**
-> Last audited: 2026-12-15 (Session 100, local branch). [Optional profile sharing](SHARING_REVIEW.md) adds two dynamic routes. TypeScript, ESLint, 107 tests and a 995-page production build passed. Chrome checks used two synthetic accounts and a guest. No push or production migration.
+> Last audited: 2026-12-15 (Session 101, local branch). [Optional guest digest](GUEST_DIGEST.md) adds a confirmation page and scheduled route. TypeScript, ESLint, 116 tests and a 997-page production build passed. Local SMTP and Chrome verified the consent and delivery flow. No external mail, push or production migration.
+>
+> Previously audited: 2026-12-15 (Session 100, local branch). [Optional profile sharing](SHARING_REVIEW.md) adds two dynamic routes. TypeScript, ESLint, 107 tests and a 995-page production build passed. Chrome checks used two synthetic accounts and a guest. No push or production migration.
 >
 > Previously audited: 2026-12-15 (Session 99, review branch). [Phase 1](ACADEMY_ROADMAP.md) adds five blog articles and seven topic archives. The 642 unique lessons, 655 lesson routes and 807 projects are unchanged. The npm 10 lockfile dry run, TypeScript, ESLint, 106 tests and a 995-page production build passed. [Release status](../CODEX_HANDOVER.md).
 >
@@ -628,6 +630,12 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 
 ## Complete File Inventory
 
+Session 101 additions on `codex/guest-weekly-digest`
+
+- `src/app/digest/` contains Signup, server actions and the confirmation page. The index and readers display Signup only when enabled. OnboardingModal skips the confirmation page.
+- `src/server/guest-digest.ts`, `src/server/db/schema.ts` and migration 0005 handle pending addresses, confirmed subscriptions and per-issue claims. The scheduled route at `src/app/api/cron/guest-digest/route.ts` uses the engagement email workflow. The signed unsubscribe handler supports the guest category.
+- `src/lib/email/templates/guest-digest.ts` contains five editions. The shared layout and transport support explicit text links and mail client unsubscribe headers. `src/lib/email/weekly-progress.ts` skips unusable snapshots and counts complete weeks. Tests live in `tests/email-layout.test.ts` and `tests/guest-digest.test.ts`.
+
 Session 100 additions on `codex/opt-in-profiles`
 
 - `src/app/profile/sharing/` contains the owner page, SharingEditor and its server action. ProfileClient links signed-in learners to it. `src/app/u/[username]/page.tsx` and the preview use SharedProfileCard. OnboardingModal skips both routes.
@@ -852,6 +860,7 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Key Accomplishments |
 |---|---|---|
+| 101 | 2026-12-15 | Added optional guest signup and guest digest. Fixed missing unsubscribe URLs in plain text and protected signed-in weekly mail from malformed snapshots. Local only. |
 | 100 | 2026-12-15 | Built and tested opt-in profiles locally. Verified certificates deferred. See [sharing review](SHARING_REVIEW.md). |
 | 99 | 2026-12-14 | Built the blog, five researched articles and seven topic archives locally. Saved the roadmap and updated discovery, documentation and tests. Release pending. |
 | 98 | 2026-12-14 | Applied production migration 0003, merged PR #41 and verified the Vercel release with ten live checks. See [the handover](../CODEX_HANDOVER.md). |

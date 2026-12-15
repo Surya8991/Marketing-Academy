@@ -28,6 +28,8 @@ Global search, bylines, publication dates and sharing cards are on the release b
 
 15 December 2026. [Opt-in profiles](SHARING_REVIEW.md) are implemented locally. Only the display name, chosen handle, selected self-reported projects and skills are public. Verified certificates are deferred. Migration 0004 and deployment are pending.
 
+15 December 2026. [Guest digest](GUEST_DIGEST.md) implemented locally following owner approval. The optional form, double opt-in, SMTP delivery, weekly retry behavior and signed unsubscribe were tested with synthetic data. Migration 0005, live sender verification, activation and deployment are pending.
+
 **Tier 3, performance and navigation**
 
 The release branch includes the related-lesson cleanup (#29), smaller project previews (#12), loading states (#13), links between related hubs (#14) and 100 XP for track capstones (#16). GEO access (#21) passed local SQLite checks. Production migration and live sign-in remain pending.

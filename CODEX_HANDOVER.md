@@ -1,6 +1,6 @@
 # Marketing Academy — Codex Handover
 
-> Handover snapshot updated 2026-12-15 (Session 100, local profile sharing).
+> Handover snapshot updated 2026-12-15 (Session 101, local guest digest).
 > Canonical, always-current references live elsewhere; this file points at them and
 > captures the loose ends and open work as of today. When in doubt, trust the source
 > files and `docs/PROJECT_LOG.md`, not this snapshot.
@@ -25,7 +25,7 @@ progress sync, a `/profile` hub and an admin dashboard. Public lessons work with
 | Practice projects | **807** | 803 from 18 category modules plus four track milestones in `src/lib/track-projects.ts` |
 | Tools directory | **160 records, 157 distinct names** | `TOOLS.length` in `src/lib/tools-directory.ts` |
 | Glossary terms | **158** | `GLOSSARY_TERMS.length` in `src/lib/glossary.ts` |
-| Tests | **107** | `npm test` |
+| Tests | **116** | `npm test` |
 
 To re-derive any count (Rule 74 — doc copies drift independently, never trust one):
 ```bash
@@ -36,10 +36,18 @@ node --import tsx -e "import {TOOLS} from './src/lib/tools-directory.ts'; consol
 
 ## 2. Release status · 2026-12-15
 
+**Session 101 · guest weekly digest**
+
+- The owner approved local commits only. **Wait for the owner to request a push.** The three local branches build on one another. The blog is `a3a5bcd`, profiles are `5fa41b2`, and the digest is on `codex/guest-weekly-digest`. Production remains separate.
+- The blog index and article pages offer optional signup with double opt-in. The guest list is independent of accounts and weekly progress mail. See the [digest setup and consent notes](docs/GUEST_DIGEST.md). The five editorial packs rotate weekly. Review them before week six.
+- The feature is off by default. Apply migrations 0004 and 0005 to the intended target before deploying the combined work. Check the mail sender and site URL before enabling `GUEST_DIGEST_ENABLED=true` and rebuilding. The scheduled guest job uses GitHub Actions on Monday at 09:15 UTC.
+- Local checks covered TypeScript, ESLint, 116 tests, a production build, an isolated SQLite database, Chrome and loopback SMTP. Replayed requests, duplicate jobs, missing confirmation and old unsubscribe links were checked. No live email delivery, remote database, GitHub workflow or Vercel preview was used.
+- The existing account digest now skips unusable progress and counts the seven complete calendar dates before the run. All engagement templates preserve unsubscribe links in plain text.
+
 **Session 100 · local profile sharing**
 
 - The owner requested local work only. Wait for a fresh push instruction. The branch `codex/opt-in-profiles` builds on local blog commit `a3a5bcd`. The blog branch remains available for independent review. Neither feature has been pushed.
-- The owner approved a private default, preview and explicit sharing of a display name, selected projects and skills. Signed-in learners use `/profile/sharing`. Public links use `/u/[username]`. Verified certificates are deferred. The weekly digest still needs a product decision. Lesson interlinking stays with the owner.
+- The owner approved a private default, preview and explicit sharing of a display name, selected projects and skills. Signed-in learners use `/profile/sharing`. Public links use `/u/[username]`. Verified certificates are deferred. Lesson interlinking stays with the owner.
 - Apply migration `0004_shared_profiles.sql` to the target database before deploying the profiles branch. Only synthetic local SQLite databases have been used for this migration. See the [sharing review](docs/SHARING_REVIEW.md).
 - TypeScript, ESLint, 107 tests and the production build passed. Isolated Chrome sessions exercised preview, publication, a second account, a signed-out mobile visitor, updating and revoking a link, and offline access. No real account, email or social post was used.
 
@@ -76,8 +84,7 @@ Source: `docs/IMPROVEMENT_PLAN.md` (Session 88 audit) + `docs/BACKLOG.md`. Verif
 open against code this session where noted.
 
 **Owner-decision / product calls (do NOT auto-execute):**
-- **Monetization / audience capture** — none exists (newsletter was removed). Open owner
-  question (#20 / Perspective 6).
+- **Monetization** remains an open owner decision. Optional guest signup was approved for local implementation in Session 101.
 
 **Session 96 in production**
 
@@ -138,7 +145,7 @@ Confirm the target environment and existing settings before any further changes.
 
 ## 6. How to work in this repo (read before touching code)
 
-**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **88 numbered
+**This is NOT stock Next.js.** `AGENTS.md` at the repo root is the law — **89 numbered
 rules**, every one from a real shipped bug. Read the relevant guide in
 `node_modules/next/dist/docs/` before writing framework code. Highlights that bite hardest:
 
@@ -186,7 +193,7 @@ rules**, every one from a real shipped bug. Read the relevant guide in
 
 - [Academy roadmap](docs/ACADEMY_ROADMAP.md) — phases, dependencies and acceptance criteria.
 
-- `AGENTS.md` — the 88 rules (the single most important file).
+- `AGENTS.md` — the 89 rules (the single most important file).
 - `PRE_PUSH_CHECKLIST.md` — the full release gate.
 - `docs/PROJECT_LOG.md` — session-by-session history; the top "Last audited" block is the
   freshest ground truth.
@@ -223,13 +230,8 @@ PWA covers it), or deeper gamification (near the useful ceiling) without a speci
   domain to GSC and submit `/sitemap.xml`. Use Search Console to monitor indexing.
 - **In-body interlinking (#22)** — owner's own task; compounds crawl depth + dwell time.
 
-### Tier 2 — Audience capture (real gap; needs a product decision)
-There is **no lead capture or growth loop** today (`IMPROVEMENT_PLAN.md` Perspective 6).
-Options that respect the "no form-gating / no paywall" promise:
-- **Guest "weekly digest" email opt-in** — email-only, no account required. The one
-  capture surface that fits the free ethos. Reuses the existing `src/lib/email/` layer and
-  the `weekly-digest` template; needs a guest-subscriber store (new table) + double opt-in
-  + the existing unsubscribe-token flow.
+### Tier 2 — Optional subscriptions and sharing
+- **Guest weekly digest** is implemented locally with its own subscriber table, confirmation flow, template and signed unsubscribe links. Reading stays open. See Session 101 above.
 - **Shareable public profile** is implemented locally within the scope approved in Session 100. The research below is historical context. Verified certificates and passed assessments are excluded from this release.
   - **Decisive design finding (local swarm-sim rehearsal, 2026-12-14; artifacts under the
     gitignored `swarm-sim/`, not committed).** A persona simulation of the 7 learner types
