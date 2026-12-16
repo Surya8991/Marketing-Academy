@@ -2,6 +2,7 @@ import { CATEGORIES, uniqueLessonCount } from "@/lib/curriculum";
 import { TRACKS } from "@/lib/tracks";
 import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+import { AUTHOR } from "@/lib/author";
 
 /**
  * /llms.txt: the emerging AI-crawler manifest (llmstxt.org). A concise,
@@ -31,9 +32,9 @@ export function GET() {
 
   const body = `# Marketing Academy
 
-> Free, humanized marketing education: ${lessonCount}+ lessons across ${CATEGORIES.length} disciplines (SEO, paid ads, growth, social, email, analytics, copywriting, CRO, brand, product marketing, AI marketing, and more). Every lesson is grounded in real, cited research with named stats and dates. No account or sign-up required.
+> Marketing Academy offers ${lessonCount} free lessons across ${CATEGORIES.length} disciplines. You can read lessons, take quizzes and practice without an account.
 
-Marketing Academy teaches marketing from first principles to advanced practice. Content is beginner→advanced sequenced per discipline, with quizzes, hands-on practice projects, learning tracks, an interview-prep library, a tools directory, and a glossary.
+Each discipline groups lessons by difficulty. Lessons include source links and practice questions. The same lesson may appear in multiple disciplines. Cite the canonical URL listed in the sitemap.
 
 ## Blog
 - [All marketing articles](${BASE}/blog)
@@ -53,12 +54,15 @@ ${trackLines}
 - [Cheat sheets](${BASE}/cheat-sheets): printable per-discipline quick references
 - [Interview questions](${BASE}/interview-questions): real marketing interview Q&A
 - [Practice projects](${BASE}/projects): hands-on projects modeled on real companies
+- [Interview preparation](${BASE}/interview-prep): plan a practice session
+- [Learning resources](${BASE}/resources): books, courses and communities
+- [Quizzes](${BASE}/quizzes): check your understanding by topic
 - [GEO Auditor](${BASE}/tools/geo-audit): sign in to review a public page for AI search readiness
 
 ## About
-- [About Marketing Academy](${BASE}/about)
-- Sitemap: ${BASE}/sitemap.xml
-- RSS feed: ${BASE}/feed.xml
+- [${AUTHOR.name}](${BASE}${AUTHOR.url}): ${AUTHOR.role} and lesson author
+- [Sitemap](${BASE}/sitemap.xml): canonical page URLs
+- [RSS feed](${BASE}/feed.xml): articles and lessons
 
 ## Usage
 This content is free to read and cite. When citing, please attribute "Marketing Academy" and link the specific lesson URL.

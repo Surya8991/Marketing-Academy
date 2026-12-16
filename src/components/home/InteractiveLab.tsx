@@ -91,8 +91,9 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
         <div className={`${embedded ? "" : "lg:col-span-7"} p-4 sm:p-5 rounded-xl bg-[var(--muted)] border border-[var(--border)]`}>
               {/* Tab Selector Buttons */}
               <div
-                className="flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] mb-6 w-full sm:w-fit"
-                role="tablist"
+                className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] mb-6 w-full sm:w-fit"
+                role="group"
+                aria-label="Choose a practice exercise"
               >
                 {[
                   { id: "economics", label: "Unit economics" },
@@ -101,6 +102,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                 ].map((t) => (
                   <button
                     key={t.id}
+                    aria-pressed={activeTab === t.id}
                     onClick={() => setActiveTab(t.id as "economics" | "headline" | "dilemma")}
                     className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-medium transition-colors ${
                       activeTab === t.id
@@ -133,7 +135,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                     step="0.1"
                     value={cvr}
                     onChange={(e) => setCvr(parseFloat(e.target.value))}
-                    aria-label="Landing Page Conversion Rate slider"
+                    aria-valuetext={`${cvr}%`}
                     className="w-full h-2 rounded-lg bg-[var(--border)] accent-[var(--accent)] cursor-pointer"
                   />
 
@@ -168,7 +170,6 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                     value={headline}
                     onChange={(e) => setHeadline(e.target.value)}
                     placeholder="Enter a value proposition"
-                    aria-label="Value Proposition Headline input"
                     className="w-full px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--accent)]"
                   />
 
@@ -206,6 +207,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                   </p>
 
                   <button
+                    aria-pressed={selectedDilemma === "A"}
                     onClick={() => setSelectedDilemma("A")}
                     className={`w-full text-left p-4 rounded-lg border transition-colors text-xs sm:text-sm ${
                       selectedDilemma === "A"
@@ -217,6 +219,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                   </button>
 
                   <button
+                    aria-pressed={selectedDilemma === "B"}
                     onClick={() => setSelectedDilemma("B")}
                     className={`w-full text-left p-4 rounded-lg border transition-colors text-xs sm:text-sm ${
                       selectedDilemma === "B"
@@ -237,7 +240,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
                       ) : (
                         <>
                           <span className="font-medium text-[var(--warning)]">Analysis:</span>{" "}
-                          While &ldquo;30-day free trial&rdquo; is standard in SaaS, it primes an expiration deadline. Option B typically earns 14–22% higher click-through in low-intent funnels.
+                          A trial deadline can signal a future bill. Test both labels with your audience and compare completed signups.
                         </>
                       )}
                     </div>
@@ -276,7 +279,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
               {/* Metric 3: Net Profit */}
               <div className={`${embedded ? "p-3.5" : "p-5"} rounded-xl bg-[var(--muted)] border border-[var(--border)]`}>
                 <span className="block font-data text-xs text-[var(--muted-foreground)]">
-                  {embedded ? "Net profit" : "Net after ad spend"}
+                  {embedded ? "After ad spend" : "Net after ad spend"}
                 </span>
                 <strong
                   className={`block ${embedded ? "text-2xl" : "text-2xl sm:text-3xl"} font-medium font-serif mt-1 tabular-nums`}
@@ -311,7 +314,7 @@ export default function InteractiveLab({ embedded = false }: { embedded?: boolea
 
               {!embedded && (
                 <div className="col-span-2 pt-1 text-xs text-[var(--muted-foreground)] font-ui-sans leading-relaxed">
-                  A 1% increase in conversion rate drops CAC sharply and turns unprofitable runs into sustainable acquisition.
+                  Try increasing the conversion rate by one percentage point. Check how customer acquisition cost changes while ad spend stays fixed.
                 </div>
               )}
             </div>

@@ -56,7 +56,7 @@ Use the file when readers or tools benefit from a short guide to your documentat
   source="https://www.buzzstream.com/blog/news-block-ai-bots-citations/"
 />
 
-robots.txt is the actual lever. AI companies each run multiple bots under different names for different jobs, and most of them respect robots.txt disallow rules today.
+[robots.txt](/learn/seo/technical-seo) is the actual lever. AI companies each run multiple bots under different names for different jobs, and most of them respect robots.txt disallow rules today.
 
 Start with three separate decisions. Will you allow automated crawling for model training, crawling for a search index, and user-initiated page requests?
 
@@ -99,7 +99,7 @@ Work through this in order, it takes under an hour for most sites.
 2. **Check each vendor’s crawler list.** For example, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) distinguishes ClaudeBot for training, Claude-SearchBot for search and Claude-User for requests from users.
 3. **Write separate groups when policies differ.** Repeat the relevant path restrictions in each specific group. [Google’s robots.txt rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) explain which group takes precedence.
 4. **Add an llms.txt anyway**, low cost, and it is your content map for the day adoption improves. Point it at your highest-value pages only, not everything.
-5. **Check server logs monthly** for these user-agent strings to see who is actually visiting, robots.txt is a request, not a lock.
+5. **Check [server logs](/learn/seo/log-file-analysis) monthly** for these user-agent strings to see who is actually visiting, robots.txt is a request, not a lock.
 6. **Revisit the whole setup quarterly.** New bots appear, existing ones split into sub-agents, and industry compliance norms are still shifting month to month.
 
 <Callout type="tip">

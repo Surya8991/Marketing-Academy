@@ -35,7 +35,13 @@ test("every canonical lesson offers each regional language by direct pick or exp
     for (const lang of ["hi", "ta", "te"] as const) {
       assert.equal(searches.filter(s => s.lang === lang).length, data.videos[lang].length ? 0 : 1, id + " " + lang);
     }
-    const links = [...Object.values(data.videos).flat(), ...data.articles, ...data.docs, ...data.tools, ...searches];
+    const videos = Object.values(data.videos).flat();
+    for (const video of videos) {
+      const url = new URL(video.url);
+      const videoId = url.hostname === "youtu.be" ? url.pathname.slice(1) : url.searchParams.get("v");
+      assert.match(videoId ?? "", /^[A-Za-z0-9_-]{11}$/, id + " " + video.url);
+    }
+    const links = [...videos, ...data.articles, ...data.docs, ...data.tools, ...searches];
     assert.equal(new Set(links.map(r => r.url)).size, links.length, id);
     for (const link of searches) assert.ok(new URL(link.url).searchParams.get("query"), id);
   }

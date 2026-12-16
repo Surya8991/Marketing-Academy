@@ -57,6 +57,7 @@ export default function GlossaryClient() {
         />
         <input
           type="search"
+          aria-label="Search terms"
           placeholder="Search terms..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}

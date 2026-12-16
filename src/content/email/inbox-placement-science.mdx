@@ -45,7 +45,7 @@ Review results after each change. A forgotten invoicing service could lose deliv
 [Gmail’s sender guidelines](https://support.google.com/a/answer/81126) introduced bulk requirements in February 2024. Think of a sender reaching roughly 5,000 messages in 24 hours to personal Gmail accounts across one primary domain.
 
 - Set up **both SPF and DKIM** and publish DMARC. For direct mail, the From domain must align with a passing SPF or DKIM domain.
-- For marketing and subscribed messages, implement one-click unsubscribe using the `List-Unsubscribe` and `List-Unsubscribe-Post` headers. Include a visible unsubscribe link in the message too.
+- For marketing and subscribed messages, implement one-click unsubscribe using the `List-Unsubscribe` and `List-Unsubscribe-Post` headers. Include a visible [unsubscribe link](/learn/legal-compliance/email-unsubscribe-mechanics-law) in the message too.
 - Check [Gmail’s daily spam rate](https://support.google.com/a/answer/14229414). Aim below 0.1% and avoid reaching 0.3% or higher.
 
 [Postmaster Tools data](https://support.google.com/a/answer/14668346) typically updates within 24 hours and can take longer. Low-volume days may have no data, so a blank chart cannot establish a zero complaint rate.

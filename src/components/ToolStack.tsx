@@ -113,9 +113,9 @@ export default function ToolStack({ stack }: { stack: ToolStackType }) {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h4 className="text-sm font-semibold text-[var(--foreground)] m-0">
+        <h3 className="text-sm font-semibold text-[var(--foreground)] m-0">
           Free path <span className="font-normal text-[var(--muted-foreground)]">(everything below is enough to finish)</span>
-        </h4>
+        </h3>
         <div className="flex flex-col gap-2">
           {stack.free.map((tool) => (
             <ToolRow key={tool.toolName} tool={tool} />
@@ -125,9 +125,9 @@ export default function ToolStack({ stack }: { stack: ToolStackType }) {
 
       {stack.paid.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h4 className="text-sm font-semibold text-[var(--foreground)] m-0">
+          <h3 className="text-sm font-semibold text-[var(--foreground)] m-0">
             Paid upgrades <span className="font-normal text-[var(--muted-foreground)]">(optional, faster/deeper)</span>
-          </h4>
+          </h3>
           {stack.paidUpgradeNote && (
             <p className="text-xs text-[var(--muted-foreground)] m-0">{stack.paidUpgradeNote}</p>
           )}

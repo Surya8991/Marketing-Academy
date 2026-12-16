@@ -121,7 +121,7 @@ export default function ProjectStep({ step, lessonUrl }: Props) {
             done
               ? {
                   background: "rgba(22,163,74,0.15)",
-                  color: "rgb(22 163 74)",
+                  color: "var(--success)",
                   border: "1px solid rgba(22,163,74,0.3)",
                 }
               : {
@@ -137,7 +137,7 @@ export default function ProjectStep({ step, lessonUrl }: Props) {
       </div>
 
       {/* Question, the prominent sub-heading a learner is answering with this step */}
-      <h4 className="text-lg font-semibold leading-snug text-[var(--foreground)]">{step.question}</h4>
+      <h3 className="text-lg font-semibold leading-snug text-[var(--foreground)]">{step.question}</h3>
 
       {/* Tool + where inside it */}
       <div className="flex items-center gap-2 text-sm flex-wrap">

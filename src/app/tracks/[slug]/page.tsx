@@ -6,6 +6,7 @@ import TrackLessonList from "@/components/TrackLessonList";
 import { TRACK_BIG_PROJECTS } from "@/lib/track-projects";
 import { projectXPAction, XP_VALUES } from "@/lib/engagement";
 import TrackShareButton from "@/components/TrackShareButton";
+import { completionCredential, JsonLd } from "@/components/JsonLd";
 import { fitTitle, clip, shareImage, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -50,14 +51,13 @@ export default async function TrackDetailPage({ params }: Props) {
     url: `${BASE}/tracks/${slug}`,
     provider: { "@type": "Organization", name: "Marketing Academy", url: BASE },
     educationalLevel: "Beginner to Advanced",
-    numberOfCredits: track.lessons.length,
+    educationalCredentialAwarded: completionCredential(track),
     isAccessibleForFree: true,
     inLanguage: "en",
     audience: { "@type": "Audience", audienceType: track.audience },
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      instructor: { "@type": "Organization", name: "Marketing Academy" },
     },
   };
 
@@ -73,8 +73,8 @@ export default async function TrackDetailPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <JsonLd data={courseLd} />
+      <JsonLd data={breadcrumbLd} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Hero */}
         <div className="mb-10">
@@ -93,6 +93,11 @@ export default async function TrackDetailPage({ params }: Props) {
           <h1 className="text-3xl sm:text-4xl font-semibold mb-3">{track.title}</h1>
           <p className="text-[var(--muted-foreground)] text-base leading-relaxed max-w-xl">
             {track.description}
+          </p>
+          <p className="mt-3 text-sm text-[var(--muted-foreground)]">
+            Complete all lessons and pass the{" "}
+            <Link href={`/tracks/${track.slug}/quiz`} className="underline">track quiz</Link> to earn a{" "}
+            <Link href={`/certificates/${track.slug}`} className="underline">certificate of completion</Link>.
           </p>
           {slug === "first-marketing-job" && (
             <Link href="/interview-questions" className="inline-block mt-3 text-sm font-semibold text-[var(--accent)] hover:underline">

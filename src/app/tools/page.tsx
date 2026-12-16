@@ -1,4 +1,5 @@
-import { shareImage } from "@/lib/site";
+import { shareImage, SITE_URL } from "@/lib/site";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { TOOLS, TOOL_CATEGORIES, PRICING_TIERS } from "@/lib/tools-directory";
 import ToolsClient from "./ToolsClient";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   description:
     `Browse ${TOOLS.length} marketing tools for SEO, paid ads, email, analytics, AI, social media and more. Filter by category and pricing to find the right tool for your stack.`,
   openGraph: {
+    url: SITE_URL + "/tools",
     title: "Marketing Tools Directory 2026 | Marketing Academy",
     description:
       `Browse ${TOOLS.length} marketing tools for SEO, paid ads, email, analytics, AI, social media and more. Filter by category and pricing to find the right tool for your stack.`,
@@ -39,6 +41,20 @@ export default function ToolsPage() {
 
   return (
     <>
+      <HubBreadcrumb name="Marketing Tools Directory" path="/tools" />
+      <ItemList name="Marketing Tools Directory" items={TOOLS.map(({ name, url, category, pricing }) => ({
+        "@type": "SoftwareApplication",
+        name,
+        url,
+        applicationCategory: category,
+        offers: {
+          "@type": "Offer",
+          name: pricing,
+          url,
+          // The directory records tiers, not subscription amounts or hosting costs.
+          price: pricing === "Free" || pricing === "Freemium" ? 0 : undefined,
+        },
+      }))} />
       <PageMasthead
         left="Marketing Academy · Toolkit"
         right={`${totalTools} tools · ${totalCategories} categories`}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TRACKS } from "@/lib/tracks";
+import { completionCredential, ItemList } from "@/components/JsonLd";
 
 export const metadata = {
   title: "Certificates",
@@ -18,6 +19,7 @@ export default function CertificatesIndexPage() {
         color: "var(--foreground)",
       }}
     >
+      <ItemList name="Learning track certificates" items={TRACKS.map(completionCredential)} />
       <h1
         style={{
           fontSize: "2rem",
@@ -34,7 +36,8 @@ export default function CertificatesIndexPage() {
           fontSize: "1rem",
         }}
       >
-        Select a learning track to view and print your certificate of completion.
+        Complete every lesson and pass the track quiz to earn a certificate of completion.
+        Select a track to check your progress or print your certificate.
       </p>
 
       <div

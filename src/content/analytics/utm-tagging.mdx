@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # UTM Tagging
 
-Every marketing report you read starts with someone deciding what to call a link. If that someone is sloppy, your dashboard becomes fiction. UTM parameters are the five small tags you add to a URL so analytics tools can tell where a click came from. This lesson is the difference between trusted attribution (knowing which campaign drove revenue) and a quarterly review full of "Unassigned" traffic.
+Every marketing report you read starts with someone deciding what to call a link. If that someone is sloppy, your dashboard becomes fiction. UTM parameters are the five small tags you add to a URL so analytics tools can tell where a click came from. This lesson is the difference between trusted [attribution](/learn/analytics/attribution) (knowing which campaign drove revenue) and a quarterly review full of "Unassigned" traffic.
 
 ## Quick Summary
 
@@ -173,6 +173,8 @@ Here are the other mistakes that quietly destroy attribution:
 - **Confusing source and medium.** Source is specific (`mailchimp`). Medium is categorical (`email`). Swapping them corrupts every channel-level report.
 - **Using special characters.** Characters like `&`, `=`, and `#` have special meaning in URLs and will break your tracking. Stick to letters, numbers, and hyphens.
 - **Skipping `utm_content`.** Many teams skip it because it is optional. But it is the only way to compare two versions of an ad or two placements in the same email. Without it, A/B test data disappears.
+
+If different teams label the same campaign differently, agree on [rules for naming and maintaining marketing data](/learn/analytics/marketing-data-governance).
 
 ---
 

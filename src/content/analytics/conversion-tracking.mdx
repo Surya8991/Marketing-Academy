@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Conversion Tracking
 
-Every dashboard in your stack is downstream of one decision: what counts as a conversion. Get the event definitions wrong and every cost-per-acquisition number, every attribution report, and every smart-bidding signal is wrong with them. This lesson is for marketers who already have GA4 or a pixel installed and need to make the data trustworthy.
+Every dashboard in your stack is downstream of one decision: what counts as a conversion. Get the event definitions wrong and every cost-per-acquisition number, every [attribution](/learn/analytics/attribution) report, and every smart-bidding signal is wrong with them. This lesson is for marketers who already have GA4 or a pixel installed and need to make the data trustworthy.
 
 ## What It Actually Is
 
@@ -28,7 +28,7 @@ Conversion tracking is the practice of capturing the specific user actions that 
 
 The measurement environment has gotten meaningfully harder. According to industry analysis, advertisers with significant iOS traffic now lose between 30 and 60 percent of iOS conversions to browser-side tracking alone, and the worst-hit accounts see 50 to 70 percent total data loss across stacked tracking layers ([Cometly](https://www.cometly.com/post/conversion-tracking-ios-update)). Safari's Intelligent Tracking Prevention caps first-party cookies at seven days, and iOS 17 extended link tracking protection across Mail, Messages, and Private Browsing, stripping known click identifiers from URLs ([Collective Measures](https://www.collectivemeasures.com/insights/are-you-ready-for-ios17)).
 
-The fix the major platforms now recommend is server-side tracking. Sending events from your server to GA4 or Meta bypasses ad blockers and ITP, and Google's own guidance is to make the server container the single source of truth rather than firing the same event from both browser and server ([Tracklution](https://www.tracklution.com/learn/server-side-tracking/ga4-guide/)). A reasonable accuracy target for a modern stack is 85 percent or higher matched conversions.
+The fix the major platforms now recommend is [server-side tracking](/learn/analytics/server-side-tracking). Sending events from your server to GA4 or Meta bypasses ad blockers and ITP, and Google's own guidance is to make the server container the single source of truth rather than firing the same event from both browser and server ([Tracklution](https://www.tracklution.com/learn/server-side-tracking/ga4-guide/)). A reasonable accuracy target for a modern stack is 85 percent or higher matched conversions.
 
 ## How It Works / The Playbook
 
@@ -61,7 +61,7 @@ Pearmill's analysis of Meta accounts running for two years after the iOS 14.5 pr
 - Firing the same purchase event from the browser pixel and the server container without a shared event_id, inflating revenue by up to 2x.
 - Forgetting to pass a currency parameter on purchase events. GA4 silently drops the revenue from monetization reports.
 - Treating form submissions as conversions before lead qualification. You end up optimizing for bots and tire-kickers.
-- Letting consent mode block events without configuring Consent Mode v2 modeling, which loses you the modeled conversions Google would otherwise return.
+- Letting [consent mode](/learn/analytics/consent-mode) block events without configuring Consent Mode v2 modeling, which loses you the modeled conversions Google would otherwise return.
 
 ## Key Takeaways
 

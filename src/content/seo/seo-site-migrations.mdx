@@ -20,7 +20,7 @@ A migration is the one SEO project where 'it looks fine to me' means nothing. Go
 
 Every other SEO task is additive. You add a page, a link, a fix, and rankings respond gradually.
 
-A migration is subtractive first. The moment you flip the switch, every old URL, every backlink target, every indexed page in Google's memory points at something that may no longer exist.
+A migration is subtractive first. The moment you flip the switch, every old URL, every [backlink](/learn/seo/link-building) target, every indexed page in Google's memory points at something that may no longer exist.
 
 Google does not instantly transfer trust from old URL to new URL. It has to re-crawl each one, confirm a 301 redirect is in place, and slowly reassign the ranking signals, a process that can take weeks even when everything is done right.
 
@@ -65,11 +65,11 @@ Think of a migration as three phases, not one launch day. Skipping the 'during' 
 
 **Pre-migration** is where the real work happens. Crawl the entire existing site and export every indexed URL, then build a 1:1 redirect map, no many-to-one redirects to a homepage, ever.
 
-Capture a baseline: current rankings, organic traffic, top backlinks, and Core Web Vitals scores. Without this, you cannot prove what changed after launch.
+Capture a baseline: current rankings, organic traffic, top backlinks, and [Core Web Vitals](/learn/seo/core-web-vitals) scores. Without this, you cannot prove what changed after launch.
 
 Test every 301 redirect in a staging environment before launch day, not after. A redirect that works in staging but silently fails to deploy to production is the single most common cause of a migration hangover.
 
-**During launch** is a narrow, high-attention window. Confirm redirects are live in production immediately, check for any leftover `noindex` meta tag or `Disallow` rule inherited from staging, and submit a fresh XML sitemap the moment the new site is live.
+**During launch** is a narrow, high-attention window. Confirm redirects are live in production immediately, check for any leftover `noindex` meta tag or `Disallow` rule inherited from staging, and submit a fresh [XML sitemap](/learn/seo/technical-seo) the moment the new site is live.
 
 If the domain changed, use Google Search Console's Change of Address tool and add the new property alongside the old one, don't delete the old property, Google still needs to see the redirects from it.
 

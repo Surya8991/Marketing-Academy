@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 ## The Core Idea: Baking vs. Prompting
 
-Fine-tuning and prompt engineering solve the same problem, getting AI to match your brand voice, but in completely different ways. **Prompting is instructional**: you write detailed system messages every time you use the model, telling it rules like "sound enthusiastic but avoid exclamation marks" or "prefer short sentences over long ones." Fine-tuning is **architectural**: you take a pre-trained model and train it on examples of your brand voice until the model learns to generate that style on its own.
+Fine-tuning and [prompt engineering](/learn/ai-marketing/prompt-engineering-marketers) solve the same problem, getting AI to match your brand voice, but in completely different ways. **Prompting is instructional**: you write detailed system messages every time you use the model, telling it rules like "sound enthusiastic but avoid exclamation marks" or "prefer short sentences over long ones." Fine-tuning is **architectural**: you take a pre-trained model and train it on examples of your brand voice until the model learns to generate that style on its own.
 
 Think of it this way: prompting is like handing a new employee a style guide every morning. Fine-tuning is like training them so deeply that they write in your voice without needing the guide.
 
@@ -48,7 +48,7 @@ Each pair teaches the model: "When you see this kind of prompt, respond with thi
 
 ## Model Options in 2026
 
-**OpenAI fine-tuning API** (GPT-4o mini, GPT-4 Turbo) is the mainstream choice for brand voice work. You upload training data, OpenAI fine-tunes in their infrastructure, and you get a custom model endpoint. Cost is ~$0.003/token for inference on a fine-tuned model, higher than base GPT-4o but lower than running long system prompts repeatedly. Advantage: simple API, fast training (hours), best-in-class generation quality.
+**OpenAI fine-tuning API** (GPT-4o mini, GPT-4 Turbo) is the mainstream choice for brand voice work. You upload [training data](/learn/legal-compliance/ai-training-data-copyright-marketing), OpenAI fine-tunes in their infrastructure, and you get a custom model endpoint. Cost is ~$0.003/token for inference on a fine-tuned model, higher than base GPT-4o but lower than running long system prompts repeatedly. Advantage: simple API, fast training (hours), best-in-class generation quality.
 
 **Mistral** offers open fine-tuning through their API. Cheaper than OpenAI and fully controllable if you self-host.
 
@@ -100,7 +100,7 @@ If your brand voice is simple (e.g., "sound friendly and professional"), a detai
 
 **Hallucination:** The model invents details or claims not in your training data (made-up product features, false statistics). Fine-tuning can amplify this if your training data is thin. Mitigation: always include fact-checking in your workflow, never trust fine-tuned output on factual claims without verification.
 
-**Niche terminology collapse:** If your brand uses rare phrases or domain-specific words, the model might not have learned them from 100 examples. Solution: include more examples with those terms, or use a retrieval-augmented generation (RAG) layer to inject brand terminology at inference time.
+**Niche terminology collapse:** If your brand uses rare phrases or domain-specific words, the model might not have learned them from 100 examples. Solution: include more examples with those terms, or use a [retrieval-augmented generation](/learn/ai-marketing/rag-for-marketers) (RAG) layer to inject brand terminology at inference time.
 
 ## The Outcome
 

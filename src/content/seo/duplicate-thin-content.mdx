@@ -11,7 +11,7 @@ export const lessonMeta = {
 
 ## Two Related Problems, One Root Cause
 
-Duplicate content is the same or near-identical content living at multiple URLs, which confuses search engines about which version deserves to rank. Thin content is a page that does not provide enough real value to satisfy what a searcher actually needed. They are different problems, but they share a root cause: too many low-value or redundant URLs diluting the site's overall perceived quality.
+Duplicate content is the same or near-identical content living at multiple URLs, which confuses [search engines](/learn/seo/how-search-works) about which version deserves to rank. Thin content is a page that does not provide enough real value to satisfy what a searcher actually needed. They are different problems, but they share a root cause: too many low-value or redundant URLs diluting the site's overall perceived quality.
 
 Search engines have limited patience for scanning near-identical or low-value pages, and every one they index counts against the whole domain, not just that page. This is one of the fastest ways a site earns a broad, sitewide quality penalty rather than a page-specific one, which is exactly why this deserves more attention than "just canonicalize it and move on."
 
@@ -81,7 +81,7 @@ flowchart TD
 `} />
 
 1. **Run a site-wide crawl** with Screaming Frog's near-duplicate content detection, or Copyscape for content duplicated externally.
-2. **Cross-reference against GA4 and Search Console** for pages with both low traffic and low engagement, a strong thin-content signal even without exact duplication.
+2. **Cross-reference against GA4 and [Search Console](/learn/tools/gsc-bing-webmaster)** for pages with both low traffic and low engagement, a strong thin-content signal even without exact duplication.
 3. **Watch for "Crawled, currently not indexed"** in Search Console's Coverage report, a rising count here is often Google's own quality system quietly flagging pages it considers not worth indexing.
 4. **Decide canonical, noindex, or consolidate** per group of affected pages, using the framework above rather than defaulting to the same fix everywhere.
 5. **Re-crawl after changes** to confirm canonicals resolve correctly and noindex tags are actually being respected, not silently ignored due to a conflicting Disallow rule.

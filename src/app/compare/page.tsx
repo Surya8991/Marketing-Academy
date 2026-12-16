@@ -1,4 +1,5 @@
-import { pageShare } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TOOLS } from "@/lib/tools-directory";
@@ -7,8 +8,7 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Tool Comparisons",
-  alternates: { canonical: "/compare" },
-  ...pageShare("Compare top marketing tools side-by-side. Get structured, data-driven comparisons for SEO, paid advertising, email marketing, analytics, social media, and testing tools.", "Compare Marketing Tools"),
+  ...pageShare("/compare", "Compare top marketing tools side-by-side. Get structured, data-driven comparisons for SEO, paid advertising, email marketing, analytics, social media, and testing tools.", "Compare Marketing Tools"),
 };
 
 const hoverCSS = `
@@ -65,6 +65,10 @@ const POPULAR_COMPARISONS = [
 export default function ComparePage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <HubBreadcrumb name="Compare Marketing Tools" path="/compare" />
+      <ItemList name="Popular comparisons" items={POPULAR_COMPARISONS.map(({ title, slug }) => ({
+        "@type": "WebPage", name: title, url: SITE_URL + "/compare/" + slug,
+      }))} />
       <style dangerouslySetInnerHTML={{ __html: hoverCSS }} />
 
       {/* Hero Header */}

@@ -132,7 +132,7 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title?: string
   return (
     <div className="pt-6 border-t flex flex-col gap-3" style={{ borderColor: "var(--border)" }}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      {title && <h4 className="font-display font-semibold text-lg text-[var(--foreground)] m-0">{title}</h4>}
+      {title && <h2 className="font-display font-semibold text-lg text-[var(--foreground)] m-0">{title}</h2>}
       {children}
     </div>
   );
@@ -274,7 +274,7 @@ export default function ProjectCard(props: Props) {
             className="inline-flex items-center gap-1.5 self-start text-sm font-semibold mt-1"
             style={{ color: "var(--accent)" }}
           >
-            Open project
+            Open project<span className="sr-only"> {project.title} (opens in a new tab)</span>
             <ArrowUpRight size={16} />
           </a>
         )}

@@ -24,7 +24,7 @@ Suppose an ad campaign brings in 200 orders, but your billing system later recor
 2. **Turn on the native GA4 to BigQuery export.** Property settings, BigQuery Links, choose daily plus streaming. You get an `events_YYYYMMDD` table per day.
 3. **Land ad platform data with a connector.** Use Fivetran, Airbyte, Supermetrics, or Windsor for Meta, Google Ads, LinkedIn, TikTok. Avoid hand-rolled scripts unless you have engineers on call.
 4. **Model in dbt.** Build `stg_` (raw), `int_` (cleaned), and `mart_` (business-ready) layers. The marketing mart is where `sessions`, `conversions`, and `cac_by_channel` live.
-5. **Reverse ETL the results back into tools.** Use Hightouch or Census to push warehouse audiences into Meta, Klaviyo, HubSpot, or Salesforce. This is "warehouse-native marketing": the warehouse is the source of truth, ad tools are just outputs.
+5. **[Reverse ETL](/learn/analytics/reverse-etl) the results back into tools.** Use Hightouch or Census to push warehouse audiences into Meta, Klaviyo, HubSpot, or Salesforce. This is "warehouse-native marketing": the warehouse is the source of truth, ad tools are just outputs.
 6. **Govern cost early.** BigQuery charges per TB scanned, Snowflake per warehouse second. Partition tables by date, cluster by `user_pseudo_id`, and never `SELECT *` on raw events.
 
 <Callout type="example">

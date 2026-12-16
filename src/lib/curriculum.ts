@@ -19,6 +19,7 @@ export type Category = {
   title: string;
   tagline: string;
   description: string;
+  metaDescription?: string;
   emoji: string;
   color: string;
   lessons: LessonRef[];
@@ -78,6 +79,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "seo",
+    metaDescription: "Learn SEO from keyword research to technical audits. Explore search intent, link building, structured data, Core Web Vitals and AI Overviews.",
     title: "SEO",
     tagline: "Earn traffic from search, for free, forever.",
     description:
@@ -127,6 +129,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "paid-ads",
+    metaDescription: "Learn how to plan paid campaigns, set bids, test ad creative and measure which ads lead to sales across major advertising platforms.",
     title: "Paid Ads",
     tagline: "Buy attention, profitably.",
     description:
@@ -385,6 +388,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "tools",
+    metaDescription: "Compare marketing tools for SEO, ads, email, analytics, social media and content. See what each free plan covers and when an upgrade makes sense.",
     title: "Marketing Tools",
     tagline: "The best free & paid tools for every marketing job.",
     description:
@@ -435,6 +439,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "psychology",
+    metaDescription: "Explore how social proof, loss aversion and other cognitive biases shape buying decisions, with examples from marketing campaigns.",
     title: "Human Psychology",
     tagline: "Marketing is applied psychology: learn the hidden levers.",
     description:
@@ -475,6 +480,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "copywriting",
+    metaDescription: "Practice writing headlines, landing pages, emails and ads. Learn how AIDA and PAS help you structure a pitch and guide readers toward a decision.",
     title: "Copywriting",
     tagline: "Words that sell, without sounding like they're trying.",
     description:
@@ -514,6 +520,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "cro",
+    metaDescription: "Learn conversion rate optimization by finding friction on landing pages, studying user behavior and planning A/B tests with the right sample size.",
     title: "Conversion Rate Optimization",
     tagline: "Turn more of the visitors you already have into customers.",
     description:
@@ -553,6 +560,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "brand-strategy",
+    metaDescription: "Learn how to define a brand voice, choose a name, build a visual identity and track whether customers recognize your brand.",
     title: "Brand Strategy",
     tagline: "The discipline underneath every great brand.",
     description:
@@ -592,6 +600,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "product-marketing",
+    metaDescription: "Turn customer interviews into product positioning, messaging and launch plans. Explore pricing, sales enablement and win-loss analysis.",
     title: "Product Marketing",
     tagline: "The function between product, marketing, and sales.",
     description:
@@ -631,6 +640,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "ai-marketing",
+    metaDescription: "Explore practical uses for language models, image generators and AI agents in marketing, from planning campaigns to reviewing creative work.",
     title: "AI in Marketing",
     tagline: "Use AI to do more, and think faster.",
     description:
@@ -678,6 +688,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "mental-models",
+    metaDescription: "Use first principles, systems thinking and probability to compare marketing tactics, weigh tradeoffs and anticipate what happens next.",
     title: "Mental Models",
     tagline: "How great marketers think, not just what they do.",
     description:
@@ -718,6 +729,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "pr-communications",
+    metaDescription: "Learn how to write press releases, pitch journalists, respond to a crisis and measure what media coverage achieves for your brand.",
     title: "PR & Communications",
     tagline: "Earn trust and coverage through someone else's voice.",
     description:
@@ -757,6 +769,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "events-experiential",
+    metaDescription: "Plan trade shows, sponsorships and virtual events. Learn how to budget, engage attendees and follow up with leads after the event.",
     title: "Events & Experiential Marketing",
     tagline: "Attention earned in the room still compounds.",
     description:
@@ -796,6 +809,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "affiliate-marketing",
+    metaDescription: "Build an affiliate program, choose commission structures, recruit partners and track referrals. Learn how to spot fraud and assess performance.",
     title: "Affiliate & Partner Marketing",
     tagline: "Pay only for the results a partner actually delivers.",
     description:
@@ -835,6 +849,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "marketing-leadership",
+    metaDescription: "Learn to hire and manage a marketing team, explain results to executives and plan your next step as a manager, CMO or independent marketer.",
     title: "Marketing Leadership & Career",
     tagline: "Running the function, and growing inside it.",
     description:
@@ -874,6 +889,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "legal-compliance",
+    metaDescription: "Explore advertising claims, privacy, accessibility, influencer disclosures and intellectual property. Learn when to involve your legal team.",
     title: "Legal & Compliance for Marketers",
     tagline: "Know enough to ask the right questions before you launch.",
     description:

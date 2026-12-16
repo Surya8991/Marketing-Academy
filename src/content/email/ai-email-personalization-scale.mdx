@@ -61,7 +61,7 @@ Beyond the subject line, AI personalizes three high-leverage content zones insid
 
 **Offer personalization** targets based on predicted LTV segment. High-LTV subscribers get early access or exclusive bundles. At-risk subscribers get reactivation incentives. New subscribers get proof-of-value content rather than discounts that train price sensitivity.
 
-**Copywriting tone** adapts to lifecycle stage. Onboarding emails for new subscribers use educational, confident language. Win-back emails for churned subscribers use direct, low-pressure acknowledgment that they've been away.
+**Copywriting tone** adapts to lifecycle stage. Onboarding emails for new subscribers use educational, confident language. [Win-back](/learn/email/winback) emails for churned subscribers use direct, low-pressure acknowledgment that they've been away.
 
 ## Guardrails You Cannot Skip
 
@@ -71,7 +71,7 @@ AI-generated email at scale introduces failure modes that manual email doesn't h
 
 **Brand voice consistency** degrades when the model drifts. Maintain a brand voice reference block in every prompt and run spot-checks on generated variants before the send. Persado and Movable Ink handle this with brand-voice training layers; if you're using a general-purpose LLM, you need to build this constraint into your prompt engineering.
 
-**Spam filter sensitivity** to unique content at scale is a newer concern. Spam filters look for patterns, when every email in a send looks slightly different, it can trigger anomaly-based filtering at some ISPs. The fix is to keep structural email elements (layout, footer, header) consistent and personalize only within defined content blocks, not the entire email.
+**Spam filter sensitivity** to unique content at scale is a newer concern. [Spam filters](/learn/email/deliverability) look for patterns, when every email in a send looks slightly different, it can trigger anomaly-based filtering at some ISPs. The fix is to keep structural email elements (layout, footer, header) consistent and personalize only within defined content blocks, not the entire email.
 
 ## Three-Tier Implementation Roadmap
 
@@ -79,7 +79,7 @@ Don't try to ship full AI-generated body copy on day one. Build up in tiers:
 
 **Tier 1, Send-time optimization.** Compare the tool’s recommended time with your usual schedule. This test changes timing while keeping the copy fixed.
 
-**Tier 2, Subject line AI.** One string, directly measurable, easy to revert. Integrate your subscriber data profile with a subject line generation prompt. Run AI-generated subjects against your existing best-performing subject as a control. Ship when AI wins consistently.
+**Tier 2, [Subject line](/learn/email/subject-lines) AI.** One string, directly measurable, easy to revert. Integrate your subscriber data profile with a subject line generation prompt. Run AI-generated subjects against your existing best-performing subject as a control. Ship when AI wins consistently.
 
 **Tier 3, Dynamic content.** Verify product details, stock and pricing before the send. Test the fallback message for missing data.
 

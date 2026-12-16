@@ -61,7 +61,7 @@ export default function HeadlineTester() {
   if (score >= 80) {
     grade = { label: "High-Converting Hook", color: "text-[var(--success)] bg-emerald-500/10 border-emerald-500/30" };
   } else if (score >= 60) {
-    grade = { label: "Solid Foundation", color: "text-blue-500 bg-blue-500/10 border-blue-500/30" };
+    grade = { label: "Solid Foundation", color: "text-[var(--foreground)] bg-blue-500/10 border-blue-500/30" };
   }
 
   return (
@@ -72,9 +72,9 @@ export default function HeadlineTester() {
           <div className="text-xs font-medium text-[var(--accent)] flex items-center gap-1.5">
             <Zap size={13} /> Interactive Copywriting Sandbox
           </div>
-          <h4 className="text-lg font-semibold font-display">
+          <h2 className="text-lg font-semibold font-display">
             Headline &amp; Hook Evaluator
-          </h4>
+          </h2>
         </div>
         <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold self-start sm:self-auto ${grade.color}`}>
           <span>{score}/100</span>

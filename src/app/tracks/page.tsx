@@ -1,4 +1,5 @@
-import { pageShare } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import { TRACKS } from "@/lib/tracks";
 import { CATEGORIES } from "@/lib/curriculum";
 import TracksPageClient from "@/components/TracksPageClient";
@@ -13,13 +14,20 @@ const masteryTrackCount = TRACKS.filter((t) => t.kind === "mastery").length;
 
 export const metadata: Metadata = {
   title: "Learning Tracks",
-  alternates: { canonical: "/tracks" },
-  ...pageShare(`${TRACKS.length} curated learning paths: ${roleTrackCount} role-based tracks built for your job title, plus ${masteryTrackCount} skill mastery tracks that go deep on one discipline. Pick the path that matches how you learn.`, "Learning Tracks"),
+  ...pageShare("/tracks", `${TRACKS.length} curated learning paths: ${roleTrackCount} role-based tracks built for your job title, plus ${masteryTrackCount} skill mastery tracks that go deep on one discipline. Pick the path that matches how you learn.`, "Learning Tracks"),
 };
 
 export default function TracksPage() {
   return (
     <>
+      <HubBreadcrumb name="Learning Tracks" path="/tracks" />
+      <ItemList name="Learning Tracks" items={TRACKS.map(({ slug, title, description }) => ({
+        "@type": "Course",
+        name: title,
+        description,
+        url: SITE_URL + "/tracks/" + slug,
+        provider: { "@type": "Organization", name: "Marketing Academy", url: SITE_URL },
+      }))} />
       <PageMasthead
         left="Marketing Academy · Curated Paths"
         right={`${TRACKS.length} tracks · ${CATEGORIES.length} disciplines pooled`}

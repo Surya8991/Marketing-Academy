@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tools/geo-audit`, priority: 0.6, changeFrequency: "monthly" },
   ];
 
-  // Every practice project has its own statically-generated, indexable page.
+  // Detail pages use on-demand ISR, so they aren't all in the build output.
   const projectRoutes: MetadataRoute.Sitemap = projectCatalog.map((p) => ({
     url: `${BASE}/projects/${p.category}/${p.id}`,
     priority: 0.6,
@@ -112,6 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map(post => ({ url: BASE + "/blog/" + post.slug, lastModified: post.updatedAt })),
     ...categoryRoutes,
     ...trackRoutes,
+    ...TRACKS.map(track => ({ url: BASE + "/tracks/" + track.slug + "/quiz" })),
     ...cheatSheetRoutes,
     ...glossaryTermRoutes,
     ...interviewCategoryRoutes,

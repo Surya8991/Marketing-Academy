@@ -51,6 +51,7 @@ export default function TracksPageClient({ tracks }: { tracks: Track[] }) {
           </svg>
           <input
             type="text"
+            aria-label="Search tracks by name, topic, or audience"
             placeholder="Search tracks by name, topic, or audience..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

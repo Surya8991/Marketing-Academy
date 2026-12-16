@@ -54,10 +54,10 @@ Security headers are extra instructions your server sends alongside the page, te
 Moving from HTTP to HTTPS sounds simple and is one of the most common sources of self-inflicted traffic loss when done carelessly.
 
 1. **Install a valid TLS certificate site-wide.** Let's Encrypt provides free certificates and automatic renewal, there is no longer a cost excuse for running an unencrypted site.
-2. **301 redirect every HTTP URL to its HTTPS equivalent.** Do this at the server level, not with a JavaScript redirect, so search engines see the redirect immediately.
+2. **[301 redirect](/learn/seo/seo-site-migrations) every HTTP URL to its HTTPS equivalent.** Do this at the server level, not with a JavaScript redirect, so search engines see the redirect immediately.
 3. **Update your canonical tags to point to HTTPS URLs.** A canonical tag still pointing at an HTTP version tells Google to consolidate signals onto a URL that no longer exists as the "real" one.
 4. **Update your XML sitemap to list only HTTPS URLs.** A sitemap full of stale HTTP entries signals a rushed, incomplete migration.
-5. **Crawl the entire site for internal links still pointing to HTTP versions.** Even after the redirect works, an HTTP internal link forces an extra redirect hop on every click, which slows down navigation and dilutes link equity.
+5. **Crawl the entire site for [internal links](/learn/seo/internal-linking) still pointing to HTTP versions.** Even after the redirect works, an HTTP internal link forces an extra redirect hop on every click, which slows down navigation and dilutes link equity.
 
 <Callout type="warning">
 **Mixed content is the most common HTTPS migration bug.** If even one image, script, or stylesheet on an HTTPS page loads over plain HTTP, browsers show a broken or missing padlock, sometimes with an explicit warning. Run Chrome DevTools' Console tab on your key templates after any migration, mixed content warnings show up immediately and are usually a five-minute fix per asset.
@@ -128,13 +128,7 @@ Because HSTS preload with `includeSubDomains` applies to the entire domain tree,
     note: "Mozilla's free security and header configuration scanner, with specific fix guidance per header.",
     free: true,
   },
-  {
-    title: "HSTS: The Complete Guide, web.dev",
-    url: "https://web.dev/articles/hsts",
-    type: "article",
-    note: "Google's own explainer on HSTS, including the risks of preload and includeSubDomains misconfiguration.",
-    free: true,
-  },
+  { title: "MDN, Strict-Transport-Security header", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security", type: "article", free: true },
   {
     title: "Content Security Policy Reference, MDN Web Docs",
     url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",

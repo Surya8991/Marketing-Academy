@@ -37,7 +37,7 @@ export default function RoasCalculator() {
   } else if (roasNum >= 1.5) {
     statusBadge = {
       label: "Healthy Margin / Sustainable",
-      color: "text-blue-500 bg-blue-500/10 border-blue-500/30",
+      color: "text-[var(--foreground)] bg-blue-500/10 border-blue-500/30",
       icon: TrendingUp,
     };
   } else if (roasNum >= 1.0) {
@@ -58,9 +58,9 @@ export default function RoasCalculator() {
           <div className="text-xs font-medium text-[var(--accent)]">
             Interactive Sandbox
           </div>
-          <h4 className="text-lg font-semibold font-display">
+          <h2 className="text-lg font-semibold font-display">
             Unit Economics &amp; ROAS Simulator
-          </h4>
+          </h2>
         </div>
         <div
           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-medium self-start sm:self-auto ${statusBadge.color}`}
@@ -82,6 +82,8 @@ export default function RoasCalculator() {
           </div>
           <input
             type="range"
+            aria-label="Monthly Ad Spend"
+            aria-valuetext={`$${adSpend}`}
             min="500"
             max="50000"
             step="500"
@@ -99,6 +101,8 @@ export default function RoasCalculator() {
           </div>
           <input
             type="range"
+            aria-label="Cost Per Click (CPC)"
+            aria-valuetext={`$${cpc.toFixed(2)}`}
             min="0.2"
             max="15.0"
             step="0.1"
@@ -116,6 +120,8 @@ export default function RoasCalculator() {
           </div>
           <input
             type="range"
+            aria-label="Landing Page Conversion (CVR)"
+            aria-valuetext={`${cvr.toFixed(1)}%`}
             min="0.5"
             max="10.0"
             step="0.1"
@@ -133,6 +139,8 @@ export default function RoasCalculator() {
           </div>
           <input
             type="range"
+            aria-label="Average Order Value (AOV)"
+            aria-valuetext={`$${aov}`}
             min="20"
             max="1000"
             step="10"

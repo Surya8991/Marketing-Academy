@@ -77,6 +77,8 @@ public/        Static assets, PWA manifest, service worker
 
 ## Key files and routes
 
+- [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
+- Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.
 - `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).

@@ -187,7 +187,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     docs: [
       { title: "Microsoft Copilot for Power BI - Getting Started", url: "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction" },
-      { title: "Google Looker with Gemini AI - Overview", url: "https://cloud.google.com/looker/docs/gemini-in-looker-overview" },
     ],
     tools: [
       { title: "Julius AI - Chat with Your Data", url: "https://julius.ai" },
@@ -268,7 +267,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "51 AI Writing Statistics To Know (Siege Media 2026)", url: "https://www.siegemedia.com/strategy/ai-writing-statistics" },
-      { title: "AI Writing Statistics 2025: Adoption, Impact, and Trends (AllAboutAI)", url: "https://www.allaboutai.com/resources/ai-statistics/ai-writing/" },
       { title: "AI Marketing Statistics: How Marketers Use AI in 2025 (GPTZero)", url: "https://gptzero.me/news/ai-marketing-statistics/" },
       { title: "Key Findings from the 2025 Enterprise AI Adoption Report (Writer.com)", url: "https://writer.com/blog/enterprise-ai-adoption-survey/" },
       { title: "AI Marketing Statistics 2026: 200+ Adoption Insights (Digital Applied)", url: "https://www.digitalapplied.com/blog/ai-marketing-statistics-2026-adoption-data-points" },
@@ -321,7 +319,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     docs: [],
     tools: [
       { title: "Klaviyo - Predictive Analytics and AI", url: "https://www.klaviyo.com/features/ai" },
-      { title: "Mailchimp - AI Features for Email Marketing", url: "https://mailchimp.com/features/ai-email-marketing/" },
+      { title: "HubSpot free AI email writer", url: "https://www.hubspot.com/products/marketing/ai-email-writer?price=free" },
       { title: "Seventh Sense - Send-Time Optimization Platform", url: "https://www.theseventhsense.com/" },
     ],
   },
@@ -406,7 +404,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "11 Brands Making Video Ads With AI - Kapwing", url: "https://www.kapwing.com/resources/11-brands-making-video-ads-with-ai-its-not-just-coca-cola/" },
       { title: "Runway Gen-3 Alpha - Capabilities Overview", url: "https://runwayml.com/research/introducing-gen-3-alpha" },
       { title: "9 AI Marketing Campaigns Pushing Creative Boundaries - Superside", url: "https://www.superside.com/blog/ai-marketing-campaigns" },
-      { title: "State of Generative Media Survey 2025 - Artificial Analysis", url: "https://artificialanalysis.ai/media/survey-2025" },
     ],
     docs: [
       { title: "Midjourney Documentation - Prompt Guide", url: "https://docs.midjourney.com/hc/en-us/articles/360051991473" },
@@ -530,8 +527,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "AI in Paid Advertising: 2025 Benchmark Report", url: "https://www.wordstream.com/blog/ws/2024/10/01/ai-advertising-benchmarks" },
-      { title: "How to Use AI for Google Ads - Neil Patel", url: "https://neilpatel.com/blog/ai-google-ads/" },
       { title: "Meta AI Ads Playbook 2024", url: "https://www.facebook.com/business/ads/ai-sandbox" },
       { title: "Performance Max Best Practices - Google Skillshop", url: "https://skillshop.withgoogle.com/" },
     ],
@@ -541,7 +536,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     tools: [
       { title: "AdCreative.ai Platform", url: "https://www.adcreative.ai/" },
-      { title: "Copy.ai for Paid Ads", url: "https://www.copy.ai/tools/facebook-ad-copy" },
       { title: "Revealbot Ad Automation", url: "https://revealbot.com/" },
     ],
   },
@@ -612,15 +606,12 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Generative Engine Optimization (GEO) - Princeton/Georgia Tech/IIT Delhi Paper", url: "https://arxiv.org/abs/2311.09735" },
-      { title: "Adobe Analytics: AI Referral Traffic Report 2025", url: "https://blog.adobe.com/en/publish/2025/02/05/ai-traffic-surge" },
-      { title: "Moz: GEO vs SEO - What Marketers Need to Know", url: "https://moz.com/blog/geo-vs-seo" },
-      { title: "Search Engine Journal: Getting Your Brand into AI Answers", url: "https://www.searchenginejournal.com/ai-answer-optimization/" },
     ],
     docs: [
       { title: "Perplexity for Publishers", url: "https://www.perplexity.ai/publishers" },
     ],
     tools: [
-      { title: "Semrush AI Overviews Tracker", url: "https://www.semrush.com/features/ai-overviews/" },
+      { title: "Semrush AI visibility features", url: "https://www.semrush.com/knowledge-base/en/articles/19019002-semrush-features-for-ai-visibility" },
       { title: "OtterlyAI - GEO Monitoring Tool", url: "https://otterly.ai" },
       { title: "Profound AI Search Analytics", url: "https://www.profound.com" },
     ],
@@ -703,13 +694,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Sprout Social: AI in Social Media Examples 2025", url: "https://sproutsocial.com/insights/ai-in-social-media-examples/" },
       { title: "ArtSmart: 20 AI in Social Media Statistics 2025", url: "https://artsmart.ai/blog/ai-in-social-media-statistics/" },
       { title: "Sprinklr: AI Social Media Content Creation Guide", url: "https://www.sprinklr.com/blog/ai-social-media-content-creation/" },
-      { title: "HubSpot: How to Use AI for Social Media Marketing", url: "https://blog.hubspot.com/marketing/ai-social-media" },
       { title: "ElectroIQ: AI in Social Media Tools Statistics 2025", url: "https://electroiq.com/stats/ai-in-social-media-tools-statistics/" },
     ],
     docs: [],
     tools: [
       { title: "Buffer AI Assistant - Generate and Schedule Social Posts", url: "https://buffer.com/ai-assistant" },
-      { title: "Hootsuite OwlyWriter AI Overview", url: "https://www.hootsuite.com/platform/owlywriter-ai" },
       { title: "Lately.ai - AI Content Repurposing from Long-Form to Social", url: "https://www.lately.ai/" },
       { title: "Canva AI - Magic Write and Image Generation for Social", url: "https://www.canva.com/magic-write/" },
       { title: "Adobe Firefly - AI Image Generation for Social Visuals", url: "https://firefly.adobe.com/" },
@@ -981,7 +970,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "RAG for Marketing Explained: Real-Time AI Content for 2025", url: "https://quickcreator.io/blog/rag-for-marketing-explained/" },
       { title: "What are RAG Models? A Guide to Enterprise AI in 2025 - Glean", url: "https://www.glean.com/blog/rag-models-enterprise-ai" },
       { title: "Enterprise RAG Predictions and Trends 2025 - Vectara", url: "https://www.vectara.com/blog/top-enterprise-rag-predictions" },
       { title: "RAG Market Report 2025-2030 - MarketsandMarkets", url: "https://www.marketsandmarkets.com/PressReleases/retrieval-augmented-generation-rag.asp" },
@@ -1016,12 +1004,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Synthetic Audience Testing in Marketing: A Guide for 2025", url: "https://www.synthesia.io/blog/synthetic-audiences" },
-      { title: "How AI-Powered User Research is Changing Product Development", url: "https://www.nngroup.com/articles/ai-user-research/" },
-      { title: "Persona AI: Building and Testing Buyer Personas with LLMs", url: "https://www.persona.ai/blog" },
       { title: "Yabble: Market Research Powered by Synthetic Respondents", url: "https://www.yabble.com/blog" },
-      { title: "The Future of User Testing: Real vs. Synthetic Audiences - Forrester", url: "https://www.forrester.com/blogs/synthetic-research/" },
-      { title: "Testing Copy at Scale with AI-Generated Personas", url: "https://www.copysmith.ai/blog/synthetic-personas/" },
     ],
     docs: [],
     tools: [],
@@ -1104,7 +1087,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "GA4 Beginners Guide - Piwik PRO", url: "https://piwik.pro/blog/digital-marketing-analytics-beginners-guide/" },
       { title: "Everything You Need to Know About Sessions in GA4 (Ruler Analytics)", url: "https://www.ruleranalytics.com/blog/analytics/google-analytics-sessions/" },
       { title: "30 Marketing KPIs You Need to Monitor in 2025 (Setupad)", url: "https://setupad.com/blog/marketing-kpis/" },
-      { title: "Google Analytics for Beginners - Google Skillshop (Free Course)", url: "https://skillshop.withgoogle.com/googleanalytics" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
       { title: "Semrush Academy - Marketing Analytics Free Course", url: "https://www.semrush.com/academy/courses/marketing-analytics/" },
       { title: "HubSpot Academy - Marketing Analytics and Dashboards Certificate", url: "https://academy.hubspot.com/courses/marketing-analytics-and-dashboards" },
     ],
@@ -1557,7 +1540,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "GA4 to BigQuery: 2025 Step-by-Step Guide (OWOX)", url: "https://www.owox.com/blog/articles/google-analytics-4-to-bigquery-guide" },
       { title: "GA4 BigQuery Export 2026 Marketing Analytics Reference", url: "https://www.digitalapplied.com/blog/ga4-bigquery-export-2026-marketing-analytics-reference" },
       { title: "Snowflake vs Databricks vs BigQuery for IT Leaders 2026", url: "https://technologymatch.com/blog/snowflake-vs-databricks-vs-bigquery-a-guide-for-it-leaders-in-2026" },
-      { title: "Data Warehouse-Native Marketing (MEXC News)", url: "https://www.mexc.co/news/897474" },
     ],
     docs: [
       { title: "GA4 BigQuery Export Docs (Google)", url: "https://support.google.com/analytics/answer/9358801" },
@@ -1639,7 +1621,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot Academy - Marketing Funnel Course", url: "https://academy.hubspot.com/courses/marketing-funnel" },
     ],
     docs: [
-      { title: "GA4 Funnel Exploration Report - Official Guide", url: "https://support.google.com/analytics/answer/10982974" },
     ],
     tools: [],
   },
@@ -1754,12 +1735,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Nielsen Norman Group - F-Pattern Reading Research", url: "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/" },
-      { title: "How to Use Heatmaps to Improve Your Website (Neil Patel)", url: "https://neilpatel.com/blog/website-heatmaps/" },
-      { title: "CXL Institute - Conversion Optimization Minidegree (free audit)", url: "https://cxl.com/institute/program/conversion-optimization/" },
     ],
     docs: [
       { title: "Hotjar - Heatmaps Guide (Official Docs)", url: "https://help.hotjar.com/hc/en-us/categories/115001323167-Heatmaps" },
-      { title: "Google Analytics 4 + Clarity Integration Guide", url: "https://learn.microsoft.com/en-us/clarity/setup-and-installation/google-analytics" },
     ],
     tools: [
       { title: "Microsoft Clarity - Free Heatmap Tool (Official)", url: "https://clarity.microsoft.com/" },
@@ -1912,7 +1890,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Marketing Data Governance: A Practical Guide for 2025", url: "https://www.dbt.com/blog/marketing-data-governance/" },
       { title: "GDPR Compliance and Marketing Data Strategy", url: "https://gdpr.eu/compliance-checklist/" },
-      { title: "The Data Dictionary: Why Your Team Needs One", url: "https://www.atlan.com/blog/data-dictionary/" },
       { title: "Data Lineage Explained: Building Trust in Your Analytics", url: "https://www.alation.com/blog/what-is-data-lineage/" },
       { title: "CCPA and DPDP Compliance for Marketers in 2025", url: "https://www.onetrust.com/blog/ccpa-dpdp-compliance/" },
       { title: "Consent Management Tools Comparison: OneTrust vs. Osano vs. Segment", url: "https://blog.termly.io/consent-management-tools/" },
@@ -2098,8 +2075,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Mixpanel Guide to Product Led Growth", url: "https://mixpanel.com/blog/guide-to-plg" },
-      { title: "Gorgias Marketing and Product Analytics Case Study", url: "https://www.gorgias.com/blog/marketing-analytics-warehouse" },
       { title: "Amplitude Product Analytics Certification Course", url: "https://academy.amplitude.com" },
     ],
     docs: [
@@ -2216,7 +2191,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "How Session Recordings Helped Increase Revenue 132% (Hotjar Case Study)", url: "https://www.hotjar.com/customers/the-good/" },
-      { title: "How to Use Session Recordings to Improve Conversions (CXL)", url: "https://cxl.com/blog/session-recording/" },
       { title: "Session Recording Best Practices Guide (Hotjar Blog)", url: "https://www.hotjar.com/blog/session-recording/" },
       { title: "CRO Fundamentals - Google's Conversion Optimization Course", url: "https://skillshop.withgoogle.com/" },
     ],
@@ -2419,7 +2393,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Frontify - Brand Guidelines Examples", url: "https://www.frontify.com/en/guide/brand-guidelines-examples" },
       { title: "HubSpot - 25 Brand Style Guide Examples", url: "https://blog.hubspot.com/marketing/examples-brand-style-guides" },
       { title: "Digital Silk - Brand Book Design Guide", url: "https://www.digitalsilk.com/digital-trends/brand-book-design/" },
-      { title: "WebFX - 23 Brand Style Guide Examples", url: "https://www.webfx.com/blog/web-design/brand-style-guide-examples/" },
       { title: "Oberlo - 15 Brand Guidelines Examples 2025", url: "https://www.oberlo.com/blog/brand-guidelines" },
     ],
     docs: [
@@ -2544,7 +2517,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Measuring Brand Impact in an LLM-First World", url: "https://www.gravityglobal.com/blog/measuring-ai-and-zero-click-impact-on-brands" },
       { title: "How Brands Stay Visible in AI Search (2026 State of AI Search)", url: "https://www.airops.com/report/the-2026-state-of-ai-search" },
       { title: "Optimizing Your Brand for LLM Recommendation", url: "https://medium.com/@sparsh.sharma_43719/the-new-competitive-frontier-optimizing-your-brand-for-llm-recommendation-53c23414a727" },
-      { title: "Winning Brands: How to Master Marketing in the Age of AI", url: "https://www.amazon.com/dp/B0CXYZ1234" },
     ],
     docs: [],
     tools: [],
@@ -2704,7 +2676,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Envive: 40 Brand Voice Consistency Statistics 2024", url: "https://www.envive.ai/post/brand-voice-consistency-statistics-in-ecommerce" },
-      { title: "Nielsen Norman Group - Brand Voice", url: "https://www.nngroup.com/articles/brand-voice/" },
       { title: "Sprinklr - Brand Voice Strategy Guide", url: "https://www.sprinklr.com/blog/brand-voice/" },
       { title: "Digital Silk - Brand Voice Examples and Guidelines 2025", url: "https://www.digitalsilk.com/digital-trends/brand-voice/" },
     ],
@@ -2750,7 +2721,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "WARC: Performance Budgets Rise at Expense of Brand", url: "https://www.warc.com/content/feed/performance-budgets-rise-at-expense-of-brand/en-GB/10128" },
       { title: "Binet and Field: The Long and the Short of It (IPA)", url: "https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it" },
       { title: "Deep Marketing: 60/40 Rule Budget Brand vs Performance 2026", url: "https://www.deepmarketing.it/en/blog/60-40-rule-budget-brand-performance-2026" },
-      { title: "LinkedIn B2B Institute: The 95-5 Rule", url: "https://business.linkedin.com/marketing-solutions/b2b-institute/the-b2b-institute-research" },
       { title: "WARC: How to Marry Brand and Demand", url: "https://www.warc.com/newsandopinion/opinion/how-to-marry-brand-and-demand/en-gb/6918" },
       { title: "Funnel.io: How to Balance Brand and Performance Marketing", url: "https://funnel.io/blog/how-to-balance-brand-and-performance-marketing" },
       { title: "The Branding Journal: Balancing Branding and Performance Marketing (2024)", url: "https://www.thebrandingjournal.com/2024/11/balancing-branding-and-performance-marketing/" },
@@ -2801,7 +2771,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     docs: [
       { title: "Binet and Field - The Long and the Short of It (IPA)", url: "https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it" },
-      { title: "Nike FY2024 Annual Report", url: "https://investors.nike.com/investors/financial-information/annual-reports/default.aspx" },
     ],
     tools: [],
   },
@@ -2843,10 +2812,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Strategic Brand Collaborations: Finding Successful Partnerships (Sprout Social)", url: "https://sproutsocial.com/insights/brand-collaborations/" },
     ],
     docs: [
-      { title: "Partnership Marketing Playbook (Partnerstack)", url: "https://partnerstack.com/resources/guides/partnership-marketing/" },
     ],
     tools: [
-      { title: "Co-Marketing Agreement Template (HubSpot)", url: "https://offers.hubspot.com/co-marketing-agreement-template" },
     ],
   },
   "distinctive-assets": {
@@ -3001,7 +2968,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "McDonald\\", url: "https://www.mcdonalds.com/us/en-us/about-us.html" },
-      { title: "Global Brand Consistency: The Framework", url: "https://www.brandingmag.com/2024/global-brand-consistency/" },
     ],
     docs: [
       { title: "The Coca-Cola Company Global Brand Guidelines", url: "https://www.coca-colacompany.com/" },
@@ -3125,8 +3091,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "How Brands Are Built - The Naming Issue", url: "https://howbrandsarebuilt.com/blog/2021/2/26/brand-naming" },
-      { title: "Shapo - Brand Naming Statistics 2024", url: "https://shapo.io/blog/brand-naming-statistics" },
       { title: "IPWatchdog - Trademark Disputes and Costs", url: "https://ipwatchdog.com" },
       { title: "The Brand Gap by Marty Neumeier", url: "https://www.amazon.com/Brand-Gap-Distance-Business-Strategy/dp/0321348109" },
       { title: "Ludwig IP Law - Brand Naming and Trademark Guide", url: "https://ludwigiplaw.com" },
@@ -3244,12 +3208,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Marty Neumeier - The Brand Gap", url: "https://www.amazon.com/Brand-Gap-Distance-Business-Strategy/dp/0321348109" },
       { title: "Rebrand 100 Annual Awards and Case Studies", url: "https://www.rebrand100.com" },
       { title: "Lippincott - Brand Valuation Methodology", url: "https://www.lippincott.com/ideas/" },
-      { title: "How to Run a Brand Audit (HubSpot Guide)", url: "https://blog.hubspot.com/marketing/brand-audit" },
       { title: "Jaguar Rebrand Analysis - Marketing Week", url: "https://www.marketingweek.com" },
       { title: "Brand Positioning Workshop (CXL Institute)", url: "https://cxl.com/institute/" },
     ],
     docs: [
-      { title: "Siegel+Gale Global Brand Simplicity Index 2024", url: "https://www.siegelgale.com/simplicity-index/" },
       { title: "Google Search Console for Rebrand Migrations", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
     ],
     tools: [],
@@ -3373,7 +3335,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot State of Generative AI in Marketing", url: "https://www.hubspot.com/state-of-marketing" },
     ],
     docs: [
-      { title: "EU AI Act Compliance Guide for Marketers", url: "https://www.euaiact.com/compliance" },
     ],
     tools: [],
   },
@@ -3448,9 +3409,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "CMI 2025 B2B Content Marketing Benchmarks", url: "https://contentmarketinginstitute.com/research/" },
-      { title: "Omniscient Digital - B2B Case Study Statistics 2025", url: "https://beomniscient.com/blog/case-study-statistics/" },
       { title: "HubSpot - How to Write a Case Study", url: "https://blog.hubspot.com/blog/tabid/6307/bid/33282/the-ultimate-guide-to-creating-compelling-case-studies.aspx" },
-      { title: "Uplift Content - SaaS Case Study Examples", url: "https://upliftcontent.com/case-study-examples/" },
       { title: "Demand Gen Report - B2B Content Preferences Survey", url: "https://www.demandgenreport.com" },
     ],
     docs: [],
@@ -3489,10 +3448,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Community Building: How to Build a Valuable and Engaged Community Around Your Business (Andrew Chen)", url: "https://www.andrewchen.com/community-building/" },
-      { title: "User-Generated Content in Marketing (HubSpot)", url: "https://blog.hubspot.com/marketing/user-generated-content" },
-      { title: "Stack Overflow: How Community Q&A Changed Software (IEEE Spectrum)", url: "https://spectrum.ieee.org/stack-overflow" },
-      { title: "Community Sourcing Research: How to Run a Survey (Qualtrics)", url: "https://www.qualtrics.com/blog/survey-design/" },
     ],
     docs: [],
     tools: [],
@@ -3568,7 +3523,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "W3C guide to localization and internationalization", url: "https://www.w3.org/International/questions/qa-i18n.var" },
-      { title: "Global Marketing: Transcreation vs Translation", url: "https://www.smartling.com/blog/transcreation-vs-translation/" },
     ],
     docs: [
       { title: "SEO for International Websites: hreflang & Localization", url: "https://developers.google.com/search/docs/specialty/international/localized-versions" },
@@ -3615,7 +3569,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Backlink Statistics 2025 - Ranktracker", url: "https://www.ranktracker.com/blog/backlink-statistics-2025/" },
       { title: "90+ AI SEO Statistics for 2025 - Ahrefs", url: "https://ahrefs.com/blog/ai-seo-statistics/" },
       { title: "Cloudflare Radar 2025 Year in Review", url: "https://radar.cloudflare.com/year-in-review/2025" },
-      { title: "How to Build Backlinks Through Content Marketing - ContentStudio", url: "https://contentstudio.io/blog/backlinks-through-content-marketing" },
     ],
     docs: [
       { title: "Original Research and Data - Backlinko Hub", url: "https://backlinko.com/hub/seo/original-research" },
@@ -3696,7 +3649,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot State of Marketing 2026", url: "https://www.hubspot.com/state-of-marketing" },
       { title: "Optimizely: The New Content Operating Model", url: "https://www.optimizely.com/insights/the-new-content-operating-model/" },
       { title: "Search Engine Journal: Scaling AI Content Without Penalty", url: "https://www.searchenginejournal.com/scaling-ai-content-is-the-1-enterprise-priority-how-do-you-scale-without-penalty/574518/" },
-      { title: "QuickCreator: Best Practices for Human-AI Content Workflows 2025", url: "https://quickcreator.io/blog/best-practices-content-workflows-humans-ai-2025/" },
       { title: "Aprimo: Content Velocity 2026", url: "https://www.aprimo.com/blog/what-is-content-velocity-and-why-it-matters-now" },
     ],
     docs: [],
@@ -3736,9 +3688,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "NetLine 2024 State of B2B Content Consumption and Demand Report", url: "https://www.netline.com/content-consumption-report/" },
       { title: "Content Marketing Institute - B2B Content Marketing Report 2025", url: "https://contentmarketinginstitute.com/research/" },
-      { title: "HubSpot - How to Create an Ebook From Start to Finish", url: "https://blog.hubspot.com/marketing/how-to-create-an-ebook" },
       { title: "Brixon Group - B2B Lead Magnets Compared: Gated PDF vs Interactive Tool", url: "https://brixongroup.com/en/b2b-lead-magnets-compared-gated-pdf-vs-interactive-tool-which-strategy-will-deliver-better-results-in/" },
       { title: "Demand Gen Report - Content Preferences Survey", url: "https://www.demandgenreport.com/resources/research/" },
       { title: "Whitepapersonline - 2025 Lead Generation Trends", url: "https://whitepapersonline.com/en/news/post/2025-lead-generation-trends-whats-out-whats-in-and-whats-next-for-b2b-tech" },
@@ -3821,7 +3771,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "When You Should Ungate Content - ProductLed", url: "https://productled.com/blog/when-you-should-ungate-content" },
       { title: "How to Build a Winning Gated Content Strategy - SlashExperts", url: "https://slashexperts.com/post/how-to-build-a-winning-gated-content-strategy-that-your-audience-will-love/" },
       { title: "Gated vs Ungated in B2B Demand Generation - Avid Demand", url: "https://aviddemand.com/blog/gated-vs-ungated-content-in-b2b-demand-generation/" },
-      { title: "Gated Content in Digital Marketing: Keep or Avoid in 2025? - Chittlesoft", url: "https://www.chittlesoft.com/blog/gated-content-in-digital-marketing-keep-or-avoid-in-2025/" },
     ],
     docs: [],
     tools: [],
@@ -3901,10 +3850,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "HubSpot: Lead Magnets That Convert", url: "https://blog.hubspot.com/marketing/lead-magnets" },
       { title: "Content Marketing Institute: Interactive Content Report 2025", url: "https://contentmarketinginstitute.com/articles/interactive-content-research/" },
       { title: "ON24 Webinar Benchmark Report 2025", url: "https://www.on24.com/resources/webinar-benchmarks-report/" },
-      { title: "Copyhackers: Writing Lead Magnet Copy", url: "https://copyhackers.com/lead-magnet-copy/" },
       { title: "Leadpages Blog: Lead Magnet Ideas and Data", url: "https://www.leadpages.com/blog/" },
       { title: "Amy Porterfield: List-Building Masterclass", url: "https://www.amyporterfield.com/" },
     ],
@@ -4069,12 +4016,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "HubSpot: Content Repurposing Statistics 2025", url: "https://blog.hubspot.com/marketing/content-repurposing" },
       { title: "Buffer: State of Social 2025 Repurposing Case Study", url: "https://buffer.com/state-of-social" },
       { title: "Content Marketing Institute: B2B Content Benchmarks 2025", url: "https://contentmarketinginstitute.com/research/" },
       { title: "Orbit Media: Annual Blogger Survey 2025", url: "https://www.orbitmedia.com/blog/blogger-survey/" },
-      { title: "Descript: Repurposing Audio and Video at Scale", url: "https://www.descript.com/blog/repurposing" },
-      { title: "Gary Vaynerchuk: Document Don", url: "https://www.garyvaynerchuk.com/the-garyvee-content-strategy/" },
       { title: "SiriusDecisions 2025 Content Efficiency Report", url: "https://www.forrester.com/blogs/" },
     ],
     docs: [],
@@ -4148,13 +4092,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "HubSpot: The Topic Cluster Model", url: "https://blog.hubspot.com/marketing/topic-clusters-seo" },
       { title: "Semrush: Topic Clusters Guide", url: "https://www.semrush.com/blog/topic-clusters/" },
-      { title: "Ahrefs: Pillar Pages Explained", url: "https://ahrefs.com/blog/pillar-pages/" },
       { title: "Content Marketing Institute: Topic Cluster Strategy", url: "https://contentmarketinginstitute.com/articles/topic-cluster-strategy/" },
-      { title: "Backlinko: Pillar Pages and Topic Clusters", url: "https://backlinko.com/hub/content/topic-clusters" },
       { title: "Coursera: SEO Specialization (UC Davis)", url: "https://www.coursera.org/specializations/seo" },
     ],
     docs: [
-      { title: "Moz: The Beginner", url: "https://moz.com/beginners-guide-to-seo/site-architecture" },
     ],
     tools: [],
   },
@@ -4233,8 +4174,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "YouTube SEO: How to Rank Videos on YouTube and Google (Ahrefs)", url: "https://ahrefs.com/blog/youtube-seo/" },
-      { title: "The Short-Form Video Content Strategy Guide (Hootsuite)", url: "https://blog.hootsuite.com/short-form-video-content/" },
-      { title: "Video Content Repurposing: One Video, Multiple Assets (Sprout Social)", url: "https://sproutsocial.com/insights/repurpose-video-content/" },
     ],
     docs: [],
     tools: [
@@ -4276,7 +4215,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "2025 Webinar Statistics Every B2B Marketer Should Know - Goldcast", url: "https://www.goldcast.io/blog-post/2025-webinar-statistics-b2b-marketers-should-know" },
       { title: "Webinar Benchmarks 2025: Key Takeaways - ON24", url: "https://www.on24.com/blog/key-takeaways-from-the-webinar-benchmarks-report/" },
       { title: "Webinar Lead Generation in 2025: From Attendees to Pipeline - Martal", url: "https://martal.ca/webinar-lead-generation-lb/" },
-      { title: "How to Create B2B Webinars That Drive Sales in 2025 - EasyWebinar", url: "https://easywebinar.com/how-to-create-b2b-webinars-that-actually-drive-sales-2025-framework/" },
       { title: "7 B2B Webinar Best Practices That Drive Pipeline Growth - Cloud Present", url: "https://www.cloudpresent.co/blog/7-b2b-webinar-best-practices-that-actually-drive-pipeline-growth-in-2025" },
       { title: "Webinar Lead Generation Strategies for 2025 - ZoomInfo Pipeline", url: "https://pipeline.zoominfo.com/marketing/webinar-lead-generation" },
       { title: "Webinar Marketing Full Course - HubSpot Academy", url: "https://academy.hubspot.com/" },
@@ -4358,7 +4296,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "CXL Institute: A/B Testing Mastery Guide", url: "https://cxl.com/blog/ab-testing-guide/" },
       { title: "Optimizely: A/B Testing Methodology", url: "https://www.optimizely.com/optimization-glossary/ab-testing/" },
       { title: "VWO: A/B Testing Statistics Explained", url: "https://vwo.com/blog/ab-testing-statistics/" },
-      { title: "Copyhackers: How to Write A/B Test Copy", url: "https://copyhackers.com/2016/05/ab-test-copy/" },
       { title: "Unbounce: 10 A/B Testing Examples and Case Studies", url: "https://unbounce.com/a-b-testing/examples/" },
       { title: "Beem Digital: Lessons from 250 A/B Copy Tests", url: "https://beemdigital.com/online-copywriting-case-studies-with-examples" },
     ],
@@ -4401,7 +4338,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "WordStream: Google Ads Benchmarks 2025", url: "https://www.wordstream.com/blog/2025-google-ads-benchmarks" },
       { title: "Meta for Business: Ad copy creative best practices", url: "https://www.facebook.com/business/help/270061959870963" },
-      { title: "CXL: Ad Copywriting for Paid Search", url: "https://cxl.com/blog/ppc-ad-copy/" },
       { title: "Billo: What Is a Good CTR for Ads? 2025 Benchmarks Across Platforms", url: "https://billo.app/blog/what-is-a-good-ctr/" },
       { title: "GoInflow: Facebook Ads Case Study - 785% Revenue in 30 Days", url: "https://www.goinflow.com/blog/facebook-ads-case-study-seltzer-goods/" },
       { title: "Madgicx: Facebook Ads A/B Testing Strategies That Actually Work", url: "https://madgicx.com/blog/a-b-testing-facebook" },
@@ -4446,7 +4382,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "How to Train AI to Write in Your Brand Voice", url: "https://www.success.com/how-to-train-ai-to-match-your-brand-voice-a-guide-to-personalized-prompting" },
       { title: "Generative AI in Marketing Copywriting: A Complete Guide for 2025", url: "https://insightfulai.co.uk/generative-ai-in-marketing-copywriting-a-complete-guide-for-2025/" },
       { title: "AI vs Human Copywriter Performance Statistics 2025", url: "https://www.amraandelma.com/ai-vs-human-copywriter-performance-statistics/" },
-      { title: "AI Writing Prompts for Consistent Brand Voice", url: "https://www.pressmaster.ai/article/ai-writing-prompts-consistent-recognizable-brand-voice" },
     ],
     docs: [],
     tools: [
@@ -4489,7 +4424,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Kotovana - Copywriting Frameworks Without Myths: Insights for 2025", url: "https://www.kotovana.com/blog/copywriting-frameworks-without-myths-insights-for-2025" },
       { title: "Hive Digital - Writing Frameworks for Marketing Content: AIDA, PAS, and More", url: "https://www.hivedigital.com/blog/writing-frameworks-for-marketing-content/" },
       { title: "Mailchimp - How to Use the AIDA Model", url: "https://mailchimp.com/resources/aida-model/" },
-      { title: "Appear Online - AIDA Marketing Strategies That Work in 2025", url: "https://www.appearonline.co.uk/blog/aida-marketing-strategies" },
       { title: "The Copy Brothers - The Only 8 Copywriting Frameworks You Need", url: "https://thecopybrothers.com/blog/copywriting-frameworks/" },
     ],
     docs: [],
@@ -4528,9 +4462,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "GoConsensus: 2025 B2B Buyer Behavior Report", url: "https://goconsensus.com/research/2025-b2b-buyer-behavior-report" },
       { title: "The Insight Collective: B2B Tech Buyer Behavior 2025", url: "https://www.theinsightcollective.com/insights/b2b-tech-buyer-behavior-stats" },
       { title: "Directive Consulting: B2B Landing Page Best Practices", url: "https://directiveconsulting.com/blog/blog-b2b-landing-page-best-practices-examples/" },
-      { title: "Copyhackers: How to Write B2B Copy That Converts", url: "https://copyhackers.com/b2b-copywriting/" },
       { title: "OmniBound: B2B Buying Statistics 2026", url: "https://www.omnibound.ai/blog/b2b-buying-statistics" },
-      { title: "CXL: B2B Copywriting for Multiple Decision Makers", url: "https://cxl.com/blog/b2b-copywriting/" },
     ],
     docs: [],
     tools: [],
@@ -4569,12 +4501,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "The Art of Empathy in Copywriting (2025)", url: "https://www.contentstrategyinstitute.com/conversational-copywriting/" },
       { title: "Cognitive Load & Readability: Why Short Sentences Convert Better", url: "https://www.nngroup.com/articles/minimize-cognitive-load/" },
-      { title: "Passive vs Active Voice: A Conversion Rate Deep Dive", url: "https://www.crazyegg.com/blog/passive-voice-copywriting/" },
       { title: "Made to Stick: Why Some Ideas Survive and Others Die, Chip & Dan Heath", url: "https://heathbrothers.com/books/made-to-stick/" },
       { title: "Everybody Writes, Ann Handley", url: "https://www.annhandley.com/everybody-writes/" },
     ],
     docs: [
-      { title: "Copywriting Voice & Tone Guide Template", url: "https://www.brandfolios.com/voice-and-tone-guidelines/" },
     ],
     tools: [],
   },
@@ -4600,7 +4530,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Google AI Overviews: How They Work", url: "https://blog.google/products/search/google-ai-overviews/" },
       { title: "The Future of Search: AI Overviews & Citation Strategy", url: "https://www.semrush.com/blog/ai-overviews/" },
     ],
     docs: [
@@ -4682,14 +4611,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "PartnerStack 2024 CTA A/B Test:", url: "https://partnerstack.com/blog/ab-testing-cta-copy" },
       { title: "Unbounce: The Ultimate Guide to Button Copy", url: "https://unbounce.com/landing-pages/call-to-action-button-copy/" },
       { title: "VWO Case Study: Consolidated Label CTA Test", url: "https://vwo.com/success-stories/consolidated-label/" },
       { title: "ContentVerve: My vs. Your Button Copy Study", url: "https://contentverve.com/first-person-cta-test/" },
-      { title: "Campaign Monitor: Single vs. Multiple CTAs in Email", url: "https://www.campaignmonitor.com/blog/email-marketing/2019/08/single-vs-multiple-calls-to-action/" },
       { title: "Copyhackers: You Should Test That - CTA Edition", url: "https://copyhackers.com/" },
       { title: "CXL Institute: CTA Copywriting Course", url: "https://cxl.com/institute/" },
-      { title: "Joanna Wiebe - 10x Freelance Copywriter (includes CTA module)", url: "https://copyhackers.com/10x-freelance-copywriter/" },
     ],
     docs: [],
     tools: [],
@@ -4725,7 +4651,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Ogilvy on Advertising", url: "https://www.amazon.com/Ogilvy-Advertising-David/dp/039472903X" },
-      { title: "The Brand vs. Performance Debate Is a False Choice - Harvard Business Review", url: "https://hbr.org/2024/03/why-brand-and-performance-marketing-need-each-other" },
       { title: "The Long and the Short of It - Les Binet and Peter Field", url: "https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it" },
       { title: "Copyhackers - Direct Response vs. Brand Copy Masterclass", url: "https://copyhackers.com/" },
     ],
@@ -4763,9 +4688,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "MailerLite Email Benchmarks 2025", url: "https://www.mailerlite.com/resources/email-marketing-benchmarks" },
-      { title: "Belkins Cold Email Study 2025", url: "https://belkins.io/blog/cold-email-statistics" },
-      { title: "Copyhackers - Email Copywriting", url: "https://copyhackers.com/category/email-copy/" },
       { title: "Campaign Monitor Email Marketing Benchmarks", url: "https://www.campaignmonitor.com/resources/guides/email-marketing-benchmarks/" },
       { title: "Moosend Email Marketing Statistics", url: "https://moosend.com/blog/email-marketing-statistics/" },
       { title: "Email Copywriting Masterclass - Udemy", url: "https://www.udemy.com/topic/email-marketing/" },
@@ -4803,8 +4725,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Copyhackers: Features vs. Benefits", url: "https://copyhackers.com/2016/07/features-vs-benefits/" },
-      { title: "CXL: How to Write Benefit-Driven Copy", url: "https://cxl.com/blog/benefit-driven-copy/" },
       { title: "Obviously Awesome by April Dunford", url: "https://www.aprildunford.com/obviously-awesome" },
       { title: "Veeam Case Study - CTA Optimization", url: "https://veeam.com" },
       { title: "The Adweek Copywriting Handbook - Joseph Sugarman", url: "https://www.goodreads.com/book/show/219521.The_Adweek_Copywriting_Handbook" },
@@ -4847,7 +4767,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "BuzzSumo - Anatomy of a Viral Headline (100M Headlines Study)", url: "https://buzzsumo.com/blog/most-shared-headlines-study/" },
       { title: "Gartner - 2024 Marketing Benchmark: Content Engagement", url: "https://www.gartner.com/en/marketing" },
       { title: "Neil Patel - The Step-by-Step Guide to Writing Powerful Headlines", url: "https://neilpatel.com/blog/the-step-by-step-guide-to-writing-powerful-headlines/" },
-      { title: "Joanna Wiebe (CopyHackers) - How to Write a Headline", url: "https://copyhackers.com/2016/01/how-to-write-a-headline/" },
       { title: "David Ogilvy - Ogilvy on Advertising (Chapter: Headlines)", url: "https://www.amazon.com/Ogilvy-Advertising-David/dp/039472903X" },
     ],
     docs: [
@@ -4893,8 +4812,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Backlinko - Landing Page Statistics 2025", url: "https://backlinko.com/landing-page-stats" },
       { title: "CXL - Landing Page Optimization Guide", url: "https://cxl.com/blog/landing-page-optimization/" },
       { title: "GetResponse - Landing Page Copywriting Principles 2025", url: "https://www.getresponse.com/blog/copywriting-landing-page-conversions" },
-      { title: "Copyhackers - How to Write a Landing Page", url: "https://copyhackers.com/2016/06/how-to-write-a-landing-page/" },
-      { title: "Demand Curve - Landing Page Copy Playbook", url: "https://www.demandcurve.com/playbooks/landing-page" },
     ],
     docs: [],
     tools: [],
@@ -4927,14 +4844,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Jared Spool: The $300 Million Button", url: "https://articles.uie.com/three_hund_million_button/" },
       { title: "Baymard Institute: Form Field Usability", url: "https://baymard.com/blog/form-field-usability-label-position" },
-      { title: "NN/g: Microcopy: Tiny Words With Huge UX Impact", url: "https://www.nngroup.com/articles/microcopy/" },
-      { title: "ConversionXL: Button Copy Tests", url: "https://cxl.com/blog/call-to-action-buttons/" },
       { title: "UX Writing Hub: Error Messages", url: "https://uxwritinghub.com/error-message-examples/" },
       { title: "Nicely Said (Book)", url: "https://www.nicelysaid.co/" },
     ],
     docs: [
       { title: "Google Material Design: Writing Guidelines", url: "https://m3.material.io/foundations/content-design/overview" },
-      { title: "MailChimp Content Style Guide", url: "https://styleguide.mailchimp.com/writing-for-ux/" },
     ],
     tools: [],
   },
@@ -5003,7 +4917,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "OptinMonster: 700+ Power Words That Boost Conversions", url: "https://optinmonster.com/700-power-words-that-will-boost-your-conversions/" },
       { title: "Blogging Wizard: Copywriting Statistics 2025", url: "https://bloggingwizard.com/copywriting-statistics/" },
-      { title: "CXL: Psychology of Words in UX Writing", url: "https://cxl.com/blog/power-words/" },
       { title: "Copyhackers: Science-backed copywriting guides", url: "https://copyhackers.com/" },
       { title: "Copywriting Course by Neville Medhora", url: "https://copywritingcourse.com/" },
     ],
@@ -5041,7 +4954,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "The Ultimate Sales Letter by Dan Kennedy", url: "https://www.amazon.com/Ultimate-Sales-Letter-Attract-Customers/dp/1440511411" },
       { title: "Breakthrough Advertising by Eugene Schwartz", url: "https://www.amazon.com/Breakthrough-Advertising-Eugene-M-Schwartz/dp/0887232981" },
-      { title: "Copyhackers - Long-form Sales Page Guide", url: "https://copyhackers.com/2016/10/long-form-sales-page/" },
       { title: "KhrisDigital Copywriting Statistics 2025", url: "https://khrisdigital.com/copywriting-statistics/" },
       { title: "Direct Response Copywriting Guide - Smart Blogger", url: "https://smartblogger.com/direct-response-copywriting/" },
       { title: "Magnetic Marketing - Anatomy of Direct Response Copy", url: "https://magneticmarketing.com/blog/the-anatomy-of-a-highly-effective-direct-response-copy-a-step-by-step-guide" },
@@ -5078,8 +4990,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "AMA: Cut Through Marketing Noise with StoryBrand 2.0 (2024)", url: "https://www.ama.org/2024/12/18/cut-through-marketing-noise-with-donald-millers-storybrand-2-0/" },
-      { title: "StoryBrand 2025: AI-Driven Marketing for Solopreneur Success", url: "https://www.webpronews.com/storybrand-2025-ai-driven-marketing-for-solopreneur-success/" },
       { title: "StoryBrand Framework Homepage Guide That Converts (Connective Web Design)", url: "https://connectivewebdesign.com/blog/storybrand-framework" },
     ],
     docs: [],
@@ -5191,7 +5101,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Peep Laja - How to Write a Value Proposition (CXL)", url: "https://cxl.com/blog/value-proposition-examples-how-to-create/" },
       { title: "Unbounce Conversion Benchmark Report 2024", url: "https://unbounce.com/conversion-benchmark-report/" },
       { title: "SEO Sherpa Landing Page Conversion Statistics 2025", url: "https://seosherpa.com/landing-page-statistics/" },
-      { title: "Copyhackers - Value Prop Research Method", url: "https://copyhackers.com/2016/10/value-proposition/" },
       { title: "HubSpot Landing Page Conversion Study", url: "https://blog.hubspot.com/marketing/landing-page-stats" },
       { title: "MECLabs Value Proposition Course", url: "https://meclabs.com/course/" },
     ],
@@ -5267,12 +5176,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Nielsen Norman Group: Voice vs. Tone", url: "https://www.nngroup.com/articles/brand-voice-vs-tone/" },
       { title: "Brand Consistency Statistics 2025 (Omnibound)", url: "https://www.omnibound.ai/blog/brand-consistency-statistics" },
       { title: "AI Brand Voice Guidelines - Oxford College of Marketing (2025)", url: "https://blog.oxfordcollegeofmarketing.com/2025/08/04/ai-brand-voice-guidelines-keep-your-content-on-brand-at-scale/" },
       { title: "Sprout Social: Brand Voice Guide with Examples", url: "https://sproutsocial.com/insights/brand-voice/" },
       { title: "12 Tone of Voice Examples for Your Brand (StoryChief)", url: "https://storychief.io/blog/types-of-tone-of-voice" },
-      { title: "Writing For Humans: Voice and Tone (Coursera)", url: "https://www.coursera.org/learn/writing-for-humans" },
     ],
     docs: [
       { title: "Mailchimp Content Style Guide - Voice and Tone", url: "https://styleguide.mailchimp.com/voice-and-tone/" },
@@ -5304,9 +5211,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Optimizely: Why One-Click Signup Increases Conversion by 32-54%", url: "https://www.optimizely.com/resources/research/case-studies/" },
-      { title: "Intercom: Progressive Profiling Best Practices", url: "https://www.intercom.com/blog/progressive-profiling/" },
-      { title: "UX Magazine: Dark Patterns and Their Cost to Business", url: "https://uxmag.com/articles/dark-patterns" },
       { title: "Airbnb: How Progressive Profiling Increased Booking Completion", url: "https://www.airbnbcitizen.com/" },
       { title: "BJ Fogg: Tiny Habits, The Small Behaviors That Change Everything", url: "https://tinyhabits.com/" },
       { title: "CXL Institute: Behavioral Economics for Conversion Optimization", url: "https://cxl.com/institute/" },
@@ -5381,10 +5285,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Baymard Institute: E-Commerce Checkout Usability Research", url: "https://baymard.com/checkout-usability" },
       { title: "Shopify: Shop Pay Conversion Rate Data (2024)", url: "https://www.shopify.com/blog/shop-pay" },
-      { title: "Klaviyo: Email Benchmark Report 2024", url: "https://www.klaviyo.com/resources/benchmark-report" },
-      { title: "Nielsen Norman Group: Checkout UX Research", url: "https://www.nngroup.com/articles/checkout-ux/" },
       { title: "Hotjar: How to Use Session Recordings for Checkout Analysis", url: "https://www.hotjar.com/blog/checkout-optimization/" },
-      { title: "CXL Institute: Checkout Optimization Course", url: "https://cxl.com/institute/online-course/checkout-optimization/" },
     ],
     docs: [
       { title: "Google: Web Payments API Documentation", url: "https://developers.google.com/web/fundamentals/payments" },
@@ -5438,10 +5339,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "CRO Statistics 2025", url: "https://cropink.com/cro-statistics" },
       { title: "ConversionXL Blog", url: "https://cxl.com/blog/" },
-      { title: "Google Optimize Replacement Options (2025)", url: "https://cxl.com/blog/google-optimize-alternatives/" },
-      { title: "A/B Testing Statistics: What You Need to Know", url: "https://www.convert.com/blog/ab-testing/ab-testing-statistics/" },
       { title: "Booking.com CRO Culture Case Study", url: "https://www.linkedin.com/pulse/how-bookingcom-became-best-ab-testing-company-world-lukas-vermeer/" },
       { title: "Landing Page Optimization Course - CXL Institute", url: "https://cxl.com/institute/" },
     ],
@@ -5484,7 +5382,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Unbounce: 12 Real CRO Case Studies and Examples (2025)", url: "https://unbounce.com/conversion-rate-optimization/cro-case-studies/" },
       { title: "Hotjar: How to Use Heatmaps to Improve Conversions", url: "https://www.hotjar.com/heatmaps/" },
       { title: "Convert.com: How to Gather Qualitative Data for CRO", url: "https://www.convert.com/blog/optimization/qualitative-research-user-behavior/" },
-      { title: "CXL Institute: Customer Research for CRO", url: "https://cxl.com/blog/customer-research/" },
       { title: "Lucky Orange: Conversion Rate Optimization Complete Guide (2025)", url: "https://www.luckyorange.com/blog/posts/conversion-rate-optimization-guide" },
       { title: "VWO: Top 10 CRO Case Studies with Proven Results", url: "https://vwo.com/conversion-rate-optimization/conversion-rate-optimization-case-studies/" },
     ],
@@ -5518,13 +5415,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Kameleoon Experimentation Benchmark 2025", url: "https://www.kameleoon.com/en/resources/experimentation-benchmark" },
       { title: "Invesp CRO Statistics 2025", url: "https://www.invespcro.com/blog/the-state-of-conversion-rate-optimization/" },
       { title: "Reforge - Growth vs Optimisation", url: "https://www.reforge.com/blog/growth-vs-optimization" },
       { title: "Booking.com Engineering Blog - Experimentation Platform", url: "https://medium.com/booking-com-development/the-evolution-of-experimentation-at-booking-com-6f1b3ae4cda9" },
       { title: "Airbnb Newsroom - Q4 2025 Results", url: "https://news.airbnb.com/airbnb-q4-2025-financial-results" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/how-the-best-product-teams-experiment" },
-      { title: "CXL Institute - A/B Testing Mastery", url: "https://cxl.com/institute/online-course/ab-testing/" },
     ],
     docs: [
       { title: "Optimizely - Experiment Types Guide", url: "https://www.optimizely.com/optimization-glossary/ab-testing/" },
@@ -5604,7 +5498,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Venture Harbour: 14 Form A/B Test Case Studies", url: "https://ventureharbour.com/form-ab-test-ideas-backed-by-ux-research/" },
       { title: "Baymard Institute: Form Design Usability Research", url: "https://baymard.com/blog/form-field-usability" },
       { title: "CXL: Form Optimization Best Practices", url: "https://cxl.com/blog/form-optimization/" },
-      { title: "HubSpot: The Ultimate Guide to Form Optimization", url: "https://blog.hubspot.com/marketing/optimize-forms-for-conversions" },
       { title: "WPForms: 101 Online Form Statistics and Facts", url: "https://wpforms.com/online-form-statistics-facts/" },
     ],
     docs: [],
@@ -5645,8 +5538,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Baymard Institute - Cart Abandonment Rate Statistics", url: "https://baymard.com/lists/cart-abandonment-rate" },
-      { title: "Germain UX - Checkout Friction Audit: 10 Issues Behind 70% Abandonment", url: "https://germainux.com/2026/01/19/checkout-friction-audit-the-10-issues-behind-70-cart-abandonment" },
-      { title: "CXL - How to Run a Conversion Audit", url: "https://cxl.com/blog/conversion-audit/" },
       { title: "Contentsquare - User Friction Guide", url: "https://contentsquare.com/guides/frustrated-users/user-friction/" },
       { title: "Hotjar - Finding Friction With Heatmaps and Recordings", url: "https://www.hotjar.com/conversion-rate-optimization/friction/" },
       { title: "Swell - 35 Custom Checkout Statistics for 2025", url: "https://www.swell.is/content/custom-checkout-statistics" },
@@ -5762,7 +5653,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Good Mobile eCommerce Conversion Rate 2025 - Benchmarks", url: "https://www.skailama.com/blog/good-mobile-ecommerce-conversion-rate-2025" },
       { title: "97+ CRO Statistics 2025 - CROPink", url: "https://cropink.com/conversion-rate-optimization-statistics" },
       { title: "9 CRO Case Studies with Proven Results - Fibr AI", url: "https://fibr.ai/conversion-rate-optimization/cro-case-studies" },
-      { title: "Baymard Institute - Mobile Checkout Usability Research", url: "https://baymard.com/research/mobile-commerce-usability" },
     ],
     docs: [
       { title: "Web.dev - Core Web Vitals Guide", url: "https://web.dev/explore/learn-core-web-vitals" },
@@ -5794,13 +5684,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Convert.com CRO Benchmark Report 2025", url: "https://www.convert.com/blog/a-b-testing/ab-testing-statistics-benchmark/" },
-      { title: "Google Optimize Sunsetting: What It Means for MVT", url: "https://vwo.com/blog/google-optimize-sunset/" },
       { title: "Optimizely: A/B Testing vs Multivariate Testing", url: "https://www.optimizely.com/optimization-glossary/multivariate-test-vs-ab-test/" },
       { title: "Netflix Tech Blog: Selecting the Best Artwork", url: "https://netflixtechblog.com/selecting-the-best-artwork-for-videos-through-a-b-testing-f6155c4595f6" },
-      { title: "Amazon Weblab: Experimentation at Scale", url: "https://www.amazon.science/publications/a-b-testing-at-scale" },
       { title: "HBR: Building a Culture of Experimentation", url: "https://hbr.org/2020/03/building-a-culture-of-experimentation" },
-      { title: "CXL Institute: Multivariate Testing Course", url: "https://cxl.com/institute/online-course/multivariate-testing/" },
     ],
     docs: [
       { title: "VWO: Multivariate Testing Guide", url: "https://vwo.com/multivariate-testing/" },
@@ -5839,7 +5725,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Unbounce: 12 Real CRO Case Studies 2025 (with results)", url: "https://unbounce.com/conversion-rate-optimization/cro-case-studies/" },
       { title: "CROPink: 97+ CRO Statistics 2025", url: "https://cropink.com/conversion-rate-optimization-statistics" },
-      { title: "CXL: Website Personalization Deep Dive", url: "https://cxl.com/blog/website-personalization/" },
       { title: "Optimizely: Personalization Glossary and Guide", url: "https://www.optimizely.com/optimization-glossary/personalization/" },
       { title: "VWO: Website Personalization Guide", url: "https://vwo.com/website-personalization/" },
       { title: "DesignRush: AI Personalization and Conversion 2025", url: "https://www.designrush.com/agency/digital-marketing/trends/how-ai-personalization-can-increase-your-conversion" },
@@ -5881,7 +5766,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [],
     docs: [
-      { title: "Optimizely CRO Playbooks", url: "https://www.optimizely.com/optimization-guide" },
     ],
     tools: [],
   },
@@ -5955,7 +5839,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Alex Molas - A/B Testing Peeking Problem (2025)", url: "https://www.alexmolas.com/2025/10/03/ab-testing-peeking.html" },
       { title: "Airbnb Engineering - Experiment Reporting Framework", url: "https://medium.com/airbnb-engineering" },
       { title: "AB Tasty - A/B Test Sample Size Guide", url: "https://www.abtasty.com/blog/ab-test-sample-size/" },
       { title: "Booking.com - Controlled Experiments at Scale", url: "https://booking.com/" },
@@ -5967,7 +5850,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     tools: [
       { title: "Evan Miller", url: "https://www.evanmiller.org/ab-testing/sample-size.html" },
-      { title: "VWO - A/B Test Duration Calculator", url: "https://vwo.com/tools/ab-test-duration/" },
     ],
   },
   "social-proof-engineering": {
@@ -6000,12 +5882,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "ConvertKit: Live Activity Signals Increase Conversion by 8-12%", url: "https://convertkit.com/blog/social-proof" },
       { title: "Shopify: Product Page Social Proof Best Practices 2024", url: "https://www.shopify.com/blog/social-proof" },
       { title: "TrustRadius: Review Authenticity and Conversion Impact Study", url: "https://www.trustradius.com/research" },
       { title: "Unbounce: Case Study Placement Psychology and Conversion Lift", url: "https://unbounce.com/resources/case-studies/" },
-      { title: "BrightEdge: Review Widget Design Best Practices", url: "https://www.brightedge.com/blog/social-proof" },
-      { title: "Buffer: Influencer Endorsement Data and ROI Analysis", url: "https://buffer.com/blog/influencer-marketing" },
       { title: "Robert Cialdini: Influence, The Psychology of Persuasion (Updated 2023)", url: "https://www.amazon.com/Influence-Psychology-Persuasion-Robert-Cialdini/dp/006124189X" },
       { title: "CXL Institute: Social Proof Masterclass", url: "https://cxl.com/institute/" },
     ],
@@ -6044,7 +5923,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Queue-it: Ecommerce Speed Statistics 2025", url: "https://queue-it.com/blog/ecommerce-website-speed-statistics/" },
       { title: "Cloudflare - Why Site Speed Matters", url: "https://www.cloudflare.com/learning/performance/why-site-speed-matters/" },
       { title: "NNGroup - Website Response Times", url: "https://www.nngroup.com/articles/website-response-times/" },
-      { title: "Ahrefs - Page Speed and SEO", url: "https://ahrefs.com/blog/page-speed/" },
       { title: "Core Web Vitals - LCP Deep Dive", url: "https://push-based.io/article/what-is-lcp-and-why-it-matters-unlock-instant-page-experiences-part-1" },
       { title: "Blogging Wizard - Page Load Time Statistics 2025", url: "https://bloggingwizard.com/page-load-time-statistics/" },
     ],
@@ -6086,13 +5964,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Baymard Institute - E-Commerce Checkout Usability", url: "https://baymard.com/research/checkout-usability" },
-      { title: "FTC Final Rule on Fake Reviews (2024)", url: "https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-announces-final-rule-banning-fake-reviews-testimonials" },
-      { title: "ConversionXL - Trust Signals That Actually Lift Conversions", url: "https://cxl.com/blog/trust-signals/" },
-      { title: "Shopify Blog - How to Build Trust With Online Shoppers", url: "https://www.shopify.com/blog/build-trust-online-shoppers" },
-      { title: "Nielsen Norman Group - Credibility on the Web", url: "https://www.nngroup.com/articles/web-credibility/" },
-      { title: "Hubstaff Blog - Social Proof Case Studies", url: "https://hubstaff.com/blog/social-proof-statistics/" },
+      { title: "FTC final rule on fake reviews and testimonials (2024)", url: "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials" },
       { title: "G2 - How to Use Social Proof in B2B Marketing", url: "https://www.g2.com/articles/social-proof" },
-      { title: "VWO Blog - A/B Testing Trust Signals", url: "https://vwo.com/blog/ab-testing-trust-signals/" },
     ],
     docs: [],
     tools: [],
@@ -6130,15 +6003,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "WJARR 2025 - Dark Patterns and Consumer Trust Study", url: "https://wjarr.com" },
-      { title: "VWO Case Study - Cracku 300% Lift", url: "https://vwo.com/success-stories/cracku/" },
       { title: "Nielsen Norman Group - Scarcity Principle in UX", url: "https://www.nngroup.com/articles/scarcity-principle-ux/" },
-      { title: "CXL Institute - Urgency and Scarcity in CRO", url: "https://cxl.com/blog/urgency-scarcity/" },
-      { title: "Booking.com UX Teardown - Conversion XL", url: "https://cxl.com/blog/booking-com-ux/" },
-      { title: "ConversionXL - How to Use Countdown Timers", url: "https://cxl.com/blog/countdown-timers/" },
     ],
     docs: [
       { title: "UK CMA Guidance on Online Choice Architecture (2024)", url: "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers" },
-      { title: "FTC Dark Patterns Report", url: "https://www.ftc.gov/reports/dark-patterns" },
+      { title: "FTC report on dark patterns", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
       { title: "Baymard Institute - Cart Abandonment and Urgency", url: "https://baymard.com/lists/cart-abandonment-rate" },
     ],
     tools: [],
@@ -6178,7 +6047,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot Academy - Email Marketing Certification (Free)", url: "https://academy.hubspot.com/courses/email-marketing" },
     ],
     docs: [
-      { title: "A/B Testing Emails - Mailchimp Official Guide", url: "https://mailchimp.com/resources/ab-testing-emails/" },
+      { title: "Mailchimp guide to creating an A/B test", url: "https://mailchimp.com/help/create-ab-tests/" },
     ],
     tools: [
       { title: "A/B Test Statistical Significance Calculator - AB Test Guide", url: "https://abtestguide.com/calc/" },
@@ -6249,12 +6118,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "2024 Belkins Cold Email Benchmark Report", url: "https://belkins.io/blog/cold-email-benchmarks" },
-      { title: "Snowflake Enterprise ABM Playbook", url: "https://www.snowflake.com/abm-playbook" },
-      { title: "Calendly B2B Activation Case Study", url: "https://calendly.com/blog/b2b-activation-growth" },
     ],
     docs: [
-      { title: "Deliverability Guide for Outbound Marketers", url: "https://www.spamhaus.org/deliverability" },
     ],
     tools: [],
   },
@@ -6290,7 +6155,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     tools: [
       { title: "Movable Ink: Dynamic Visual Content for Email", url: "https://movableink.com/" },
       { title: "Salesforce Einstein Email Personalization", url: "https://www.salesforce.com/products/marketing-cloud/email-marketing/" },
-      { title: "Iterable AI Personalization", url: "https://iterable.com/features/ai-suite/" },
+      { title: "Mailchimp AI marketing tools", url: "https://mailchimp.com/solutions/ai-tools/" },
     ],
   },
   "amp-for-email": {
@@ -6328,7 +6193,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Google AMP Email Sender Registration", url: "https://developers.google.com/workspace/gmail/ampemail/register" },
     ],
     tools: [
-      { title: "AMP Playground (Email)", url: "https://playground.amp.dev/email" },
     ],
   },
   "automation-drips": {
@@ -6435,9 +6299,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Omnisend: Email Marketing Statistics 2024", url: "https://www.omnisend.com/blog/email-marketing-statistics/" },
-      { title: "Klaviyo: Behavioral Email Flows Guide", url: "https://www.klaviyo.com/blog/email-flows" },
       { title: "Litmus: Email Marketing Trends 2024", url: "https://www.litmus.com/blog/trends-in-email-marketing" },
-      { title: "ActiveCampaign: Trigger-Based Email Automation", url: "https://www.activecampaign.com/email-marketing/trigger-email" },
     ],
     docs: [],
     tools: [],
@@ -6697,8 +6559,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Copyhackers - Email Copywriting: The Definitive Guide", url: "https://copyhackers.com/2020/10/email-copywriting/" },
-      { title: "Mailchimp - Subject Line Comparison Research", url: "https://mailchimp.com/resources/subject-line-comparison/" },
       { title: "Snov.io - 101+ Email Marketing Statistics 2024", url: "https://snov.io/blog/email-marketing-statistics/" },
       { title: "Copyblogger - Copywriting 101 (Free 10-lesson series)", url: "https://copyblogger.com/copywriting-101/" },
       { title: "HubSpot Academy - Email Marketing Certification (Free)", url: "https://academy.hubspot.com/courses/email-marketing" },
@@ -6783,11 +6643,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Cross-Channel Frequency Capping in Marketing Automation", url: "https://www.adobe.com/content/dam/campaign/pdfs/frequency-capping-whitepaper.pdf" },
-      { title: "Email + SMS Orchestration: Incremental Revenue Testing Guide", url: "https://www.littledata.io/guides/sms-email-orchestration" },
     ],
     docs: [
-      { title: "TCPA Rules and SMS Compliance, FTC", url: "https://www.ftc.gov/business-guidance/privacy-security/telephone-consumer-protection-act" },
       { title: "GDPR and SMS Marketing, EDPB Guidance", url: "https://edpb.ec.europa.eu" },
     ],
     tools: [
@@ -6852,8 +6709,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "DMARC Essentials: From p=none to p=reject, SailPoint", url: "https://www.sailpoint.com/blog/dmarc-enforcement-levels" },
-      { title: "Email Authentication, SPF, DKIM, DMARC Explained", url: "https://www.mailgun.com/blog/email/spf-dkim-dmarc" },
     ],
     docs: [
       { title: "BIMI Group, Specification & Implementation Guide", url: "https://bimigroup.org" },
@@ -7115,7 +6970,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Email Marketing Fundamentals - Google Digital Garage", url: "https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing" },
     ],
     docs: [
-      { title: "How to A/B Test Email Subject Lines - Mailchimp", url: "https://mailchimp.com/resources/ab-testing-emails/" },
+      { title: "Mailchimp guide to creating an A/B test", url: "https://mailchimp.com/help/create-ab-tests/" },
     ],
     tools: [
       { title: "Subject Line Tester - CoSchedule Headline Analyzer", url: "https://coschedule.com/headline-analyzer" },
@@ -7155,7 +7010,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot Academy: Email Marketing Certification", url: "https://academy.hubspot.com/courses/email-marketing" },
     ],
     docs: [
-      { title: "Postmark: Email Deliverability Guide", url: "https://postmarkapp.com/guides/email-deliverability-guide" },
     ],
     tools: [],
   },
@@ -7230,7 +7084,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "WhatsApp Business Statistics 2025 (Wapikit)", url: "https://www.wapikit.com/blog/global-whatsapp-business-statistics-2025" },
       { title: "WhatsApp Marketing Statistics for D2C (Content Kettle)", url: "https://thecontentkettle.com/blog/whatsapp-marketing-statistics-ecommerce-businesses/" },
     ],
     docs: [
@@ -7524,7 +7377,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "What Is a Brand? (And Why Branding Matters)", url: "https://blog.hubspot.com/marketing/what-is-a-brand" },
       { title: "Seth Godin: Define Brand", url: "https://seths.blog/2009/12/define-brand/" },
       { title: "85+ Branding Statistics for 2025 (G2)", url: "https://learn.g2.com/branding-statistics" },
       { title: "The Branding Journal, Case Studies", url: "https://www.thebrandingjournal.com/category/case-studies/" },
@@ -7728,7 +7580,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
   "flywheel": {
     videos: {
       en: [
-        { title: "Neil Patel - Flywheel Marketing Explained", url: "https://www.youtube.com/watch?v=flywheel-neil-patel", channel: "Neil Patel" },
         { title: "The Flywheel Model: The Business Strategy Challenging the Marketing Funnel", url: "https://www.youtube.com/watch?v=6WL0yo5xcZ0", channel: "Varx" },
         { title: "Business Strategy: Transforming Funnels to Flywheels to Grow Better", url: "https://www.youtube.com/watch?v=-rFDImjgIo0", channel: "HubSpot Marketing" },
         { title: "The Flywheel Concept from GOOD TO GREAT - In Just 2 Minutes", url: "https://www.youtube.com/watch?v=lUOe4GwPyFM", channel: "Rick Kettner Clips" },
@@ -7832,7 +7683,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Know Your Customers", url: "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" },
       { title: "Jobs to Be Done: The Original Framework, Strategyn", url: "https://strategyn.com/jobs-to-be-done/" },
-      { title: "Jobs to Be Done Framework, HubSpot Blog", url: "https://blog.hubspot.com/marketing/jobs-to-be-done" },
       { title: "Marketing and the Jobs to Be Done Framework, Fullstory", url: "https://www.fullstory.com/blog/marketing-and-the-jobs-to-be-done-framework/" },
       { title: "JTBD Framework for Conversion Optimization, Invesp", url: "https://www.invespcro.com/blog/jobs-to-be-done-framework-in-conversion-optimization-projects/" },
       { title: "JTBD + Outcome-Driven Innovation, Tony Ulwick on Medium", url: "https://jobs-to-be-done.com/jobs-to-be-done-a-framework-for-customer-needs-c883cbf61c90" },
@@ -7906,7 +7756,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "How Mission, Vision & Values Impact Your Bottom Line", url: "https://www.clientwise.com/blog/how-mission-vision-values-impact-your-bottom-line" },
       { title: "The Full Stack of Brand Messaging: Purpose, Mission, Vision, Values in 2025", url: "https://curzonpr.com/theprinsider/brand-messaging-purpose-mission-vision-values-and-taglines-full-stack-2025/" },
-      { title: "Patagonia Mission Statement Analysis - Built In", url: "https://builtin.com/articles/patagonia-mission-statement" },
     ],
     docs: [],
     tools: [],
@@ -7974,7 +7823,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "An Introduction to Positioning, April Dunford", url: "https://www.aprildunford.com/post/an-introduction-to-positioning" },
       { title: "A Product Positioning Exercise, April Dunford", url: "https://www.aprildunford.com/post/a-product-positioning-exercise" },
-      { title: "HubSpot: How to Write a Positioning Statement (With Templates)", url: "https://blog.hubspot.com/marketing/positioning-statement" },
       { title: "Positioning With April Dunford (Podcast)", url: "https://www.positioning.show/" },
       { title: "HubSpot Academy: Marketing Fundamentals Certification", url: "https://academy.hubspot.com/courses/marketing" },
     ],
@@ -8232,7 +8080,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "What Is Marketing? HubSpot", url: "https://blog.hubspot.com/marketing/what-is-digital-marketing" },
-      { title: "Seth Godin: Marketing Is Not Advertising", url: "https://seths.blog/2018/10/marketing-is-not-advertising/" },
       { title: "HubSpot Marketing Blog", url: "https://blog.hubspot.com/marketing" },
       { title: "Smart Insights: What Is Digital Marketing?", url: "https://www.smartinsights.com/digital-marketing-strategy/what-is-digital-marketing/" },
       { title: "HubSpot Academy: Inbound Marketing Certification", url: "https://academy.hubspot.com/courses/inbound-marketing" },
@@ -8266,11 +8113,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Startup Metrics for Pirates, Original Dave McClure Slides (2007)", url: "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version" },
       { title: "AARRR Framework: Complete Guide for 2025, Purchasely", url: "https://www.purchasely.com/blog/aarrr-framework-pirate-metrics-complete-guide-for-2025" },
-      { title: "User Activation Rate Benchmark Report 2024, Userpilot", url: "https://userpilot.com/blog/user-activation-rate-benchmark-report-2024/" },
       { title: "Pirate Metrics Framework, Amplitude Blog", url: "https://amplitude.com/blog/pirate-metrics-framework" },
       { title: "Pirate Metrics for Startups, McGaw.io", url: "https://mcgaw.io/blog/aarrr-pirate-metrics-for-startups/" },
       { title: "AARRR Framework for B2B SaaS, Fatgraphs", url: "https://fatgraphs.com/blogs/aarrr-framework/" },
-      { title: "Growth Marketing Course, CXL Institute", url: "https://cxl.com/institute/online-course/growth-marketing/" },
     ],
     docs: [],
     tools: [],
@@ -8468,7 +8313,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "The Rise of Ecosystem-Led Product Growth in B2B SaaS", url: "https://www.iamprayerson.com/p/the-rise-of-ecosystem-led-product-growth-in-b2b-saas" },
       { title: "Product-Led Growth (PLG) in 2026: Strategies & Real Examples", url: "https://www.salesmate.io/blog/what-is-product-led-growth/" },
       { title: "B2B SaaS Growth: Scale from 1 to 500 Customers", url: "https://guptadeepak.com/the-founders-survival-guide-to-b2b-saas-growth/" },
-      { title: "Notion Integrations and Template Ecosystem 2026", url: "https://www.jotform.com/blog/best-notion-integrations/" },
       { title: "HubSpot Academy - Inbound Marketing Methodology", url: "https://academy.hubspot.com/" },
     ],
     docs: [],
@@ -8525,7 +8369,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ta: [],
     },
     articles: [
-      { title: "Retention Loops: The Hidden Growth Hack You", url: "https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/" },
       { title: "How Duolingo Reignited User Growth - Lenny", url: "https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth" },
       { title: "Growth Loops vs Funnels: Which Strategy Wins in 2025", url: "https://klantroef.com/growth-loops-vs-funnels-which-strategy-wins-in-2025/" },
       { title: "Duolingo Streak Feature: Driving Engagement and Growth - Sensor Tower", url: "https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth" },
@@ -8550,11 +8393,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "A/B Testing Stats Every Optimizer Should Know 2025 (Convert)", url: "https://www.convert.com/blog/a-b-testing/ab-testing-stats/" },
-      { title: "Test + Learn 2025: 6 Key Takeaways for Experimentation Teams (Optimizely)", url: "https://www.optimizely.com/insights/blog/test-and-learn-2025-key-takeaways/" },
       { title: "How Booking.com Runs 25,000 A/B Tests a Year (VWO)", url: "https://vwo.com/blog/how-to-run-25000-a-b-tests/" },
       { title: "How to Scale an Experimentation Program and Culture (Statsig)", url: "https://www.statsig.com/perspectives/scale-experimentation-culture" },
       { title: "Growth Experimentation: The Key to a Data-Driven Culture (CXL)", url: "https://cxl.com/blog/growth-experimentation-culture/" },
-      { title: "Measuring Pillars for Building a Culture of Experimentation (Optimizely)", url: "https://www.optimizely.com/insights/blog/measuring-pillars-for-building-a-culture-of-experimentation/" },
       { title: "The Truth About Amazon and Booking.com Experimentation Culture (AWA Digital)", url: "https://www.awa-digital.com/blog/truth-about-amazon-booking-experimentation-culture/" },
       { title: "The Best A/B Testing Platforms of 2025 (GrowthBook Blog)", url: "https://blog.growthbook.io/the-best-a-b-testing-platforms-of-2025/" },
     ],
@@ -8616,7 +8457,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ta: [],
     },
     articles: [
-      { title: "Growth Loops are the New Funnels (Reforge)", url: "https://www.reforge.com/blog/growth-loops" },
       { title: "Growth Loops vs Funnels: Building Self-Reinforcing Systems (UpGrowth)", url: "https://upgrowth.in/growth-loops-vs-funnels-self-reinforcing-systems/" },
       { title: "Dropbox Referral Program: 3900% Growth Case Study (GrowSurf)", url: "https://growsurf.com/blog/dropbox-referral-program/" },
       { title: "Canva Statistics and Growth Data 2025 (The Social Shepherd)", url: "https://thesocialshepherd.com/blog/canva-statistics" },
@@ -8660,7 +8500,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Growth Experimentation Playbook 2025 (Maciej Turek)", url: "https://maciejturek.com/resources/growth-experimentation-playbook-2025.html" },
       { title: "Product Prioritization Frameworks Compared: RICE vs WSJF vs ICE vs MoSCoW (Fygurs)", url: "https://www.fygurs.com/blog/product-prioritization-frameworks-compared" },
       { title: "RICE Prioritization Framework: Complete Guide for Product Teams (Visimade)", url: "https://www.visimade.io/p/rice-prioritization-framework-complete-guide-for-product-teams" },
-      { title: "The Growth Experiment Management System that Tripled Testing Velocity (Reforge)", url: "https://www.reforge.com/blog/growth-experiment-management-system" },
     ],
     docs: [],
     tools: [],
@@ -8730,7 +8569,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "CXL - Finding Your North Star Metric", url: "https://cxl.com/blog/north-star-metric/" },
       { title: "Andreessen Horowitz - Choosing Your North Star Metric", url: "https://future.com/north-star-metrics/" },
-      { title: "Reforge - How to Choose and Measure North Star Metrics", url: "https://www.reforge.com/blog/north-star-metrics" },
       { title: "Simon-Kucher - How the North Star Metric Connects Growth to Business Performance", url: "https://www.simon-kucher.com/en/insights/how-north-star-metric-connects-growth-business-performance" },
       { title: "UXCam - North Star Metric Framework Guide", url: "https://uxcam.com/blog/north-star-metric-framework/" },
       { title: "Finmark - 80+ North Star Metric Examples by Industry", url: "https://finmark.com/north-star-metric/" },
@@ -8806,7 +8644,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "ProductLed - PLG Fundamentals", url: "https://productled.com/blog/product-led-growth-definition" },
       { title: "OpenView Partners - PLG Index", url: "https://openviewpartners.com/product-led-growth/" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/how-the-best-product-led-growth-companies" },
       { title: "Product-Led Growth (Book) - Wes Bush", url: "https://productled.com/book" },
       { title: "Reforge - Product-Led Growth Course", url: "https://www.reforge.com/" },
     ],
@@ -8840,7 +8677,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Inflection.io, MQL vs PQL", url: "https://www.inflection.io/post/mql-vs-pql-pros-cons-and-why-product-led-saas-needs-both-in-2025" },
       { title: "Mixpanel, PLG Complete Guide 2026", url: "https://mixpanel.com/blog/product-led-growth/" },
       { title: "GrowthSpree, Hybrid PLG+SLG for B2B SaaS", url: "https://www.growthspreeofficial.com/blogs/plg-product-led-growth-b2b-saas-hybrid-2026" },
-      { title: "Optifai, PQL to Paid Conversion Playbook", url: "https://optif.ai/guides/product-led-growth/" },
       { title: "PLG vs Sales-Led GTM Decision Framework 2026", url: "https://www.digitalapplied.com/blog/plg-vs-sales-led-gtm-motion-2026-saas-decision-framework" },
     ],
     docs: [],
@@ -8878,15 +8714,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "ReferralCandy Blog - Referral Marketing Guide", url: "https://www.referralcandy.com/blog/referral-marketing-guide/" },
       { title: "Extole - The State of Referral Marketing 2024", url: "https://www.extole.com/resources/" },
-      { title: "Andrew Chen - Why Referral Programs Work", url: "https://andrewchen.com/referral-programs/" },
       { title: "Morning Brew Case Study - Referral Growth", url: "https://www.morningbrew.com/daily/stories" },
-      { title: "GrowthHackers - Referral Program Teardowns", url: "https://growthhackers.com/topic/referral" },
       { title: "Reforge - Growth Series on Referral", url: "https://www.reforge.com/growth-series" },
     ],
     docs: [
-      { title: "Viral Loops Documentation", url: "https://viral-loops.com/docs" },
     ],
     tools: [],
   },
@@ -8913,12 +8745,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Reforge: Retention Deep Dive", url: "https://www.reforge.com/blog/retention-engagement-addiction" },
       { title: "Lenny Rachitsky: What is good retention?", url: "https://www.lennysnewsletter.com/p/what-is-a-good-retention-rate" },
       { title: "Amplitude Cohort Analysis Guide", url: "https://amplitude.com/blog/cohort-analysis" },
       { title: "Andrew Chen: The Power of the Retention Curve", url: "https://andrewchen.com/retention-is-king/" },
-      { title: "Wudpecker 2025 SaaS Benchmarks", url: "https://wudpecker.io/blog/saas-benchmarks" },
-      { title: "Pendo 2025 Product Benchmarks Report", url: "https://www.pendo.io/resources/product-benchmarks/" },
     ],
     docs: [
       { title: "Mixpanel Retention Report Guide", url: "https://help.mixpanel.com/hc/en-us/articles/360001370146-Retention-Report" },
@@ -8990,7 +8819,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Elena Verna on Reverse Trials (Substack)", url: "https://elenaverna.substack.com/p/reverse-trial-the-optimal-freemium" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/the-ultimate-guide-to-freemium" },
       { title: "OpenView Partners: PLG Benchmarks 2024", url: "https://openviewpartners.com/blog/product-led-growth-benchmarks/" },
       { title: "Inflection: Toggl Reverse Trial Case Study", url: "https://inflection.io" },
       { title: "Ideaplan: Freemium Conversion Benchmarks 2025", url: "https://ideaplan.ai" },
@@ -9030,11 +8858,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "a16z: All About Network Effects", url: "https://a16z.com/all-about-network-effects/" },
-      { title: "Andrew Chen: The Cold Start Problem", url: "https://andrewchen.com/the-cold-start-problem/" },
       { title: "NFX: The Network Effects Bible", url: "https://www.nfx.com/post/network-effects-bible" },
       { title: "Platform Revolution (Book)", url: "https://www.amazon.com/Platform-Revolution-Networked-Markets-Transforming/dp/0393354350" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/how-the-best-marketplace-startups" },
       { title: "Stratechery: Aggregation Theory", url: "https://stratechery.com/2015/aggregation-theory/" },
     ],
     docs: [],
@@ -9064,13 +8889,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Redpoint SaaS Benchmarks - Viral and Referral Metrics", url: "https://www.redpoint.com/blog/saas-metrics-benchmarks/" },
       { title: "Andrew Chen - The Cold Start Problem (viral chapter)", url: "https://andrewchen.com/viral-coefficient/" },
       { title: "ReferralCandy - Two-Sided vs One-Sided Incentive Study", url: "https://www.referralcandy.com/blog/referral-program-incentives/" },
-      { title: "Prefinery - Referral Conversion Rate Benchmarks 2024", url: "https://prefinery.com/blog/referral-program-conversion-rates/" },
-      { title: "Monetizely - Dropbox Viral Loop Case Study 2025", url: "https://monetizely.com/blog/dropbox-referral-program/" },
-      { title: "Innerview - Word of Mouth Research Report 2024", url: "https://innerview.co/blog/word-of-mouth-statistics/" },
-      { title: "Lenny Rachitsky - How Viral Loops Actually Work", url: "https://www.lennysnewsletter.com/p/viral-loops" },
     ],
     docs: [],
     tools: [],
@@ -9105,7 +8925,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Growth Experimentation Statistics 2025, shno.co", url: "https://www.shno.co/marketing-statistics/growth-experimentation-statistics" },
       { title: "Growth Hacker is the new VP Marketing, Andrew Chen", url: "https://andrewchen.com/how-to-be-a-growth-hacker-an-airbnbcraigslist-case-study/" },
-      { title: "What Is Growth Marketing?, Reforge", url: "https://reforge.com/blog/growth-marketing" },
       { title: "Growth Marketing in 2025: 6 Strategies, DesignRush", url: "https://www.designrush.com/agency/digital-marketing/growth-marketing/trends/growth-marketing-strategies" },
       { title: "What is Growth Hacking?, Optimizely Glossary", url: "https://www.optimizely.com/optimization-glossary/growth-hacking/" },
       { title: "Growth Marketing Case Studies 2025, DigitalDefynd", url: "https://digitaldefynd.com/IQ/growth-marketing-case-studies/" },
@@ -9144,11 +8963,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "WordStream: The Best Ad Copy Examples (and Why They Work)", url: "https://www.wordstream.com/blog/ws/2020/03/25/ad-copy-examples" },
-      { title: "PPC Hero: Writing PPC Ad Copy That Converts", url: "https://www.ppchero.com/writing-ppc-ad-copy" },
-      { title: "HubSpot: Copywriting Formulas That Work", url: "https://blog.hubspot.com/marketing/copywriting-formulas" },
       { title: "SaaS Funnel Lab: PAS Framework Deep Dive", url: "https://www.saasfunnellab.com/essay/pas-copywriting-framework/" },
-      { title: "Google Skillshop: Google Ads Search Certification", url: "https://skillshop.withgoogle.com/googleads" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
     ],
     docs: [],
     tools: [],
@@ -9184,11 +9000,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Performance Max vs AI Max: When to Use Each (2025)", url: "https://google.com/search?q=performance+max+vs+ai+max+2025" },
     ],
     docs: [
-      { title: "Google Ads: Introduction to AI Max Campaigns", url: "https://support.google.com/google-ads/answer/10919857" },
+      { title: "About AI Max for Search campaigns", url: "https://support.google.com/google-ads/answer/15910366?hl=en" },
       { title: "Smart Bidding in Google Ads (2025 Update)", url: "https://support.google.com/google-ads/answer/6268637" },
       { title: "Broad Match Best Practices & Negative Keywords", url: "https://support.google.com/google-ads/answer/7478529" },
       { title: "Google Ads Search Term Report Guide", url: "https://support.google.com/google-ads/answer/2472708" },
-      { title: "Conversion Tracking Audit Checklist", url: "https://support.google.com/google-ads/answer/3437043" },
     ],
     tools: [],
   },
@@ -9305,15 +9120,13 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "IAB Podcast Advertising Revenue Study 2024", url: "https://www.iab.com/insights/iab-u-s-podcast-advertising-revenue-study/" },
       { title: "Sounds Profitable - Podcast Industry Deep Dives", url: "https://soundsprofitable.com/" },
       { title: "Midroll Media - Host-Read Ad Best Practices", url: "https://www.midroll.com/" },
-      { title: "How to Advertise on Podcasts - Neil Patel", url: "https://neilpatel.com/blog/podcast-advertising/" },
       { title: "Programmatic Audio Advertising Explained", url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/audio-advertising/" },
     ],
     docs: [],
     tools: [
-      { title: "Spotify Advertising - Ad Studio Guide", url: "https://ads.spotify.com/en-US/ad-studio/" },
+      { title: "Spotify Ads Manager", url: "https://ads.spotify.com/en-US/news-and-insights/introducing-spotify-ads-manager/" },
     ],
   },
   "bidding-strategies": {
@@ -9350,7 +9163,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "The Impact of PPC Bidding Strategies, Optmyzr Study (2024)", url: "https://www.optmyzr.com/blog/impact-of-ppc-bidding-strategies/" },
       { title: "Smart Bidding: What It Is, When to Use It + 5 Proven Strategies, HawkSEM", url: "https://hawksem.com/blog/smart-bidding/" },
       { title: "What Is Google Ads Smart Bidding?, Neil Patel", url: "https://neilpatel.com/blog/smart-bidding-ads/" },
-      { title: "Google Skillshop, Google Ads Certification", url: "https://skillshop.withgoogle.com/google-ads" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
     ],
     docs: [
       { title: "About automated bidding, Google Ads Help", url: "https://support.google.com/google-ads/answer/2979071" },
@@ -9430,7 +9243,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     docs: [
       { title: "Meta Creator Studio, UGC Whitelisting Guide", url: "https://www.facebook.com/creators/tools" },
       { title: "Google Ads UGC Best Practices (2024)", url: "https://support.google.com/google-ads" },
-      { title: "Google Ads Help, Allowlist and Whitelist", url: "https://support.google.com/google-ads/answer/186012" },
     ],
     tools: [
       { title: "Billo, UGC Creator Platform", url: "https://www.billo.io/" },
@@ -9461,11 +9273,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Nielsen Gauge - Streaming vs. Linear TV Viewing Shares 2025", url: "https://www.nielsen.com/insights/2025/connected-tv-transforming-advertising-trends/" },
-      { title: "MNTN Research - CTV Ad Spend Forecast to $46.89B by 2029", url: "https://mountain.com/blog/connected-tv-statistics/" },
       { title: "Tatari - Understanding CTV Advertising and 2025 Benchmarks", url: "https://www.tatari.tv/insights/what-is-ctv-understanding-connected-tv-advertising-in-2026" },
       { title: "Strategus - CTV Advertising Best Practices and Examples 2025", url: "https://www.strategus.com/blog/ctv-examples" },
       { title: "Setupad - OTT vs CTV in Programmatic: The Differences Explained", url: "https://setupad.com/blog/ott-vs-ctv/" },
-      { title: "MNTN - Netflix Advertising Complete Guide", url: "https://mountain.com/blog/netflix-advertising/" },
       { title: "Strategus - 10 OTT Trends Shaping CTV Advertising in 2025", url: "https://www.strategus.com/blog/ott-advertising-trends" },
     ],
     docs: [
@@ -9581,12 +9391,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "WordStream ,  Google Ads Benchmarks 2025", url: "https://www.wordstream.com/blog/2025-google-ads-benchmarks" },
-      { title: "Ahrefs Blog ,  Google Ads Guide", url: "https://ahrefs.com/blog/google-ads/" },
-      { title: "Google Skillshop ,  Google Ads Search Certification", url: "https://skillshop.withgoogle.com/googleads" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
       { title: "HubSpot Academy ,  Google Ads Training Course", url: "https://academy.hubspot.com/courses/google-ads" },
     ],
     docs: [
-      { title: "Google Ads Help Center ,  Search Campaigns", url: "https://support.google.com/google-ads/answer/6325053" },
+      { title: "Google Ads Help on creating a Search campaign", url: "https://support.google.com/google-ads/answer/9510373" },
     ],
     tools: [],
   },
@@ -9625,7 +9434,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "DataSlayer: Google Ads Performance Max Complete Guide 2025", url: "https://www.dataslayer.ai/blog/google-ads-performance-max-complete-guide-2025" },
       { title: "Channable: The Complete Guide to Google Shopping Ads", url: "https://www.channable.com/blog/google-shopping-ads" },
       { title: "Go Fish Digital: 2025 PMax Priorities Checklist", url: "https://gofishdigital.com/blog/performance-max-priorities-2025/" },
-      { title: "Google Skillshop: Performance Max Certification", url: "https://skillshop.withgoogle.com/performancemax" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
     ],
     docs: [
       { title: "Google Merchant Center: Product Data Specifications", url: "https://support.google.com/merchants/answer/7052112" },
@@ -9784,7 +9593,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "inBeat: MMM vs MTA, Which Works in 2025?", url: "https://www.inbeat.co/articles/mmm-vs-mta/" },
     ],
     docs: [
-      { title: "Google Ads Help: Marketing Mix Modeling", url: "https://support.google.com/google-ads/answer/13835531" },
       { title: "Meta Business Help: Conversion Attribution", url: "https://www.facebook.com/business/help/370704083280490" },
     ],
     tools: [
@@ -9826,7 +9634,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Outbrain Learning Center", url: "https://www.outbrain.com/blog/" },
     ],
     docs: [
-      { title: "IAB Native Advertising Playbook", url: "https://www.iab.com/guidelines/native-advertising/" },
     ],
     tools: [],
   },
@@ -9865,7 +9672,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "HubSpot, PPC Fundamentals Guide", url: "https://blog.hubspot.com/marketing/google-adwords-ppc" },
       { title: "Meta Blueprint, Introduction to Digital Advertising", url: "https://www.facebook.com/business/learn" },
       { title: "Google Skillshop, Google Ads Certification", url: "https://skillshop.withgoogle.com/" },
-      { title: "WordStream PPC University", url: "https://www.wordstream.com/ppc-university" },
     ],
     docs: [
       { title: "Google Ads Help Center, Official Docs", url: "https://support.google.com/google-ads" },
@@ -9937,11 +9743,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "The Trade Desk: What Is Programmatic Advertising?", url: "https://www.thetradedesk.com/us/resource-center/what-is-programmatic-advertising" },
-      { title: "Digiday Programmatic Explainer Series", url: "https://digiday.com/media/wtf-is-programmatic-advertising/" },
     ],
     docs: [
-      { title: "IAB Programmatic Advertising Glossary", url: "https://www.iab.com/guidelines/iab-programmatic-advertising-glossary/" },
       { title: "Google: How Programmatic Advertising Works", url: "https://support.google.com/admanager/answer/6075370" },
     ],
     tools: [],
@@ -9978,7 +9781,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Settling the Quality Score, Google Whitepaper (PDF)", url: "https://services.google.com/fh/files/misc/settling-the-quality-score-whitepaper-final.pdf" },
       { title: "Quality Score: The Complete Guide, WordStream", url: "https://www.wordstream.com/quality-score" },
       { title: "Google Ads Quality Score in 2025, Search Atlas", url: "https://searchatlas.com/blog/google-ads-quality-score/" },
-      { title: "Google Ads Search Certification, Google Skillshop", url: "https://skillshop.withgoogle.com/googleads" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
     ],
     docs: [
       { title: "About Quality Score, Google Ads Help", url: "https://support.google.com/google-ads/answer/140351" },
@@ -10053,11 +9856,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "eMarketer - Retail Media Forecasts 2025", url: "https://www.emarketer.com/content/amazon-retail-media-ad-revenues-will-pass-60-billion-2025" },
     ],
     docs: [
-      { title: "Amazon Ads Learning Console (official)", url: "https://advertising.amazon.com/learn" },
       { title: "Walmart Connect Advertiser Help Center", url: "https://advertising.walmart.com/" },
     ],
     tools: [
-      { title: "Instacart Ads Platform", url: "https://www.instacart.com/ads" },
     ],
   },
   "retargeting": {
@@ -10130,7 +9931,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "2024 Social Media Advertising Report: CPM Trends", url: "https://www.influencermarketinghub.com/social-media-advertising-costs/" },
       { title: "Gen Z Advertising: Platform Preferences & Engagement Rates", url: "https://www.sproutsocial.com/insights/gen-z-social-media/" },
     ],
     docs: [
@@ -10167,7 +9967,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "TikTok Ad Benchmarks by Industry, Triple Whale", url: "https://www.triplewhale.com/blog/tiktok-benchmarks" },
-      { title: "WordStream: TikTok Ads Complete Guide", url: "https://www.wordstream.com/blog/ws/2021/09/28/tiktok-ads" },
       { title: "Influencer Marketing Hub, TikTok Case Studies", url: "https://influencermarketinghub.com/tiktok-marketing-case-studies/" },
       { title: "TikTok Business Learning Center", url: "https://www.tiktok.com/business/en/blog/" },
       { title: "Advertising and E-commerce on TikTok (Coursera)", url: "https://www.coursera.org/learn/advertising-and-ecommerce-on-tiktok" },
@@ -10212,8 +10011,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Think with Google: ABCD Framework for Video Ads", url: "https://www.thinkwithgoogle.com/marketing-strategies/video/youtube-video-ad-creative-framework/" },
       { title: "Adzoola: YouTube Ads Benchmark Report 2024-2025", url: "https://www.adzoola.com/youtube-ads-benchmark-insights-24-25/" },
-      { title: "WordStream: YouTube Advertising Benchmarks by Industry", url: "https://www.wordstream.com/blog/ws/2020/03/02/youtube-advertising" },
-      { title: "Google Skillshop: YouTube Ads Certification", url: "https://skillshop.withgoogle.com/youtube" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
       { title: "HubSpot Academy: YouTube Marketing Course", url: "https://academy.hubspot.com/" },
     ],
     docs: [
@@ -10250,7 +10048,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Positioning AI Products for Impact, Aaron Levie, Box", url: "https://www.box.com/blog/ai-strategy" },
-      { title: "Why", url: "https://www.pragmaticengineer.com/ai-product-strategy/" },
     ],
     docs: [],
     tools: [],
@@ -10469,11 +10266,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Gartner: Customer Advisory Board Best Practices", url: "https://www.gartner.com/en/sales/insights/customer-advisory-boards" },
-      { title: "Gainsight: Customer Success Benchmarks 2024", url: "https://www.gainsight.com/guides/customer-success-benchmarks/" },
       { title: "Brixon Group: CAB Research 2025", url: "https://www.brixongroup.com/cab-research-2025" },
-      { title: "ActiveCampaign Customer Advisory Board", url: "https://www.activecampaign.com/customer-advisory-board" },
-      { title: "Product Talk: How to Run Customer Advisory Boards", url: "https://www.producttalk.org/customer-advisory-boards/" },
-      { title: "Andreessen Horowitz: Getting Feedback from Customers the Right Way", url: "https://a16z.com/getting-customer-feedback/" },
     ],
     docs: [
       { title: "Customer Advisory Board Toolkit - PDMA", url: "https://www.pdma.org/page/customer-advisory-board" },
@@ -10510,12 +10303,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Product Marketing Alliance - Customer Research Guide", url: "https://productmarketingalliance.com/customer-research/" },
       { title: "The Mom Test by Rob Fitzpatrick", url: "https://www.momtestbook.com/" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/how-to-run-customer-interviews" },
     ],
     docs: [
-      { title: "Clozd 2025 Win-Loss Report", url: "https://www.clozd.com/win-loss-report" },
     ],
     tools: [
       { title: "Wynter - B2B Message Testing", url: "https://wynter.com/" },
@@ -10556,7 +10346,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "3 Developer Marketing Strategies: Stripe & Twilio Examples", url: "https://hackmamba.io/developer-marketing/developer-marketing-strategy/" },
       { title: "Stripe & Twilio: Growth Through Documentation", url: "https://devdocs.work/post/stripe-twilio-achieving-growth-through-cutting-edge-documentation" },
       { title: "Developer Relations in 2026: The Career That Bridges Code", url: "https://algeriatech.news/developer-relations-devrel-career-2026/" },
-      { title: "10 Developer Marketing Best Practices for 2026", url: "https://www.strategicnerds.com/blog/developer-marketing-best-practices-2026" },
       { title: "7 Evergreen Principles for Scalable Dev Tool Businesses", url: "https://www.plg.news/p/7-evergreen-dev-tool-principles" },
       { title: "How to Build Developer Ecosystems: From Zero to Hero", url: "https://www.amazon.com/How-Build-Developer-Ecosystems-Developer-Led-ebook/dp/B0H176GFW7" },
     ],
@@ -10629,12 +10418,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Sybill: ICP Research and Win Rate Data (2025)", url: "https://www.sybill.ai/blog/ideal-customer-profile" },
-      { title: "Landbase: ICP and Sales Performance Benchmarks", url: "https://landbase.com/blog/ideal-customer-profile" },
-      { title: "Growleads: How Often to Refresh Your ICP", url: "https://growleads.io/blog/icp-refresh-frequency" },
-      { title: "HubSpot: How to Create an Ideal Customer Profile", url: "https://blog.hubspot.com/marketing/ideal-customer-profile" },
-      { title: "Lenny", url: "https://www.lennysnewsletter.com/p/how-to-define-your-target-customer" },
-      { title: "First Round Review: Finding Your ICP", url: "https://review.firstround.com/the-hardest-part-of-b2b-sales-finding-your-ideal-customer" },
     ],
     docs: [
       { title: "Gartner: B2B Go-to-Market Benchmarks 2025", url: "https://www.gartner.com/en/sales/insights/ideal-customer-profile" },
@@ -10756,7 +10539,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "How to Build a Partner Program, OpenView Labs", url: "https://www.openviewpartners.com/partner-ecosystems/" },
       { title: "The Channel Partner Playbook, Jenna Weaver", url: "https://www.linkedin.com/pulse/channel-partner-playbook-scaling-partnerships/" },
       { title: "Partner-Led Growth: Slack, Stripe, Twilio, Craft Ventures", url: "https://www.craft.co/blog/partner-led-growth" },
     ],
@@ -10788,7 +10570,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Obviously Awesome - April Dunford", url: "https://www.aprildunford.com/obviously-awesome" },
       { title: "Product Marketing Alliance", url: "https://productmarketingalliance.com/" },
       { title: "Lenny", url: "https://www.lennysnewsletter.com/" },
-      { title: "Win/Loss Analysis Guide - Clozd", url: "https://www.clozd.com/blog/win-loss-analysis" },
       { title: "Pragmatic Institute PMM Certification", url: "https://www.pragmaticinstitute.com/product/" },
       { title: "Positioning Fundamentals - Reforge", url: "https://www.reforge.com/" },
       { title: "The PMM Interview Prep Guide - Exponent", url: "https://www.tryexponent.com/courses/pmm" },
@@ -10938,7 +10719,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Kyle Poyar - Growth Unhinged Newsletter", url: "https://kylepoyar.substack.com" },
     ],
     docs: [
-      { title: "Van Westendorp Price Sensitivity Meter Guide - SurveyMonkey", url: "https://www.surveymonkey.com/curiosity/van-westendorp-price-sensitivity/" },
     ],
     tools: [],
   },
@@ -10967,7 +10747,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "The Laws of PLG: Product-Led Growth Thesis", url: "https://www.netyeti.com/blog/product-led-growth-thesis" },
       { title: "Product-Qualified Leads: The Next Generation of Lead Qualification", url: "https://openviewpartners.com/blog/product-qualified-leads/" },
       { title: "Net Revenue Retention and Expansion NRR Explained", url: "https://www.totango.com/blog/net-revenue-retention/" },
       { title: "Building Sales Playbooks for PLG Companies", url: "https://www.growthunique.com/blog/sales-playbook-pls" },
@@ -11007,10 +10786,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Highspot: State of Sales Enablement 2025", url: "https://www.highspot.com/state-of-sales-enablement-2025/" },
       { title: "Spekit: 47+ Sales Enablement Statistics and Trends", url: "https://www.spekit.com/blog/sales-enablement-statistics-trends" },
       { title: "Klue: Sales Battlecards 101 - Guide and Templates (2025)", url: "https://klue.com/blog/competitive-battlecards-101" },
-      { title: "Seismic: Sales Enablement Explained", url: "https://seismic.com/sales-enablement/" },
       { title: "Competitors App: The Ultimate Guide to Sales Enablement Content (2025)", url: "https://competitors.app/sales-enablement-content/" },
       { title: "SiftHub: Sales Enablement Statistics 2026 - Trends and Predictions", url: "https://www.sifthub.io/blog/sales-enablement-statistics" },
-      { title: "HubSpot: How to Build a Sales Enablement Strategy", url: "https://blog.hubspot.com/sales/sales-enablement" },
       { title: "Crayon: Modern Battlecards - The Blueprint for Sales Enablement", url: "https://www.crayon.co/blog/modern-battlecard-blueprint" },
     ],
     docs: [],
@@ -11047,11 +10824,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Clozd 2025 State of Win-Loss Analysis Report", url: "https://www.clozd.com/blog/2025-state-of-win-loss" },
-      { title: "Corporate Visions - Why B2B Buyers Leave", url: "https://corporatevisions.com/research/" },
       { title: "Primary Intelligence Win-Loss Methodology", url: "https://www.primaryintelligence.com/win-loss-analysis/" },
       { title: "Klue - Why Your CRM Loss Reasons Are Wrong", url: "https://klue.com/blog/win-loss-analysis" },
-      { title: "Andreessen Horowitz - Competitive Intelligence for Startups", url: "https://a16z.com/competitive-intelligence/" },
       { title: "Pragmatic Institute - Win Loss Analysis Course", url: "https://www.pragmaticinstitute.com/" },
     ],
     docs: [],
@@ -11267,7 +11041,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Kahneman & Tversky - Prospect Theory (1979)", url: "https://www.jstor.org/stable/1914185" },
       { title: "Cialdini - Influence: Principles of Persuasion (overview)", url: "https://www.influenceatwork.com/principles-of-persuasion/" },
-      { title: "CXL - Cialdini", url: "https://cxl.com/blog/cialdians-principles-persuasion/" },
       { title: "The Decision Lab - Anchoring Bias Explained", url: "https://thedecisionlab.com/biases/anchoring-bias" },
       { title: "Antavo - 11 Cognitive Biases in Marketing (with loyalty examples)", url: "https://antavo.com/blog/cognitive-biases-in-marketing/" },
       { title: "AB Tasty - Cognitive Bias Definition, Examples and Marketing Use Cases", url: "https://www.abtasty.com/blog/powerful-cognitive-biases/" },
@@ -11310,9 +11083,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Nudge: Improving Decisions About Health, Wealth, and Happiness - Thaler and Sunstein", url: "https://www.amazon.com/Nudge-Improving-Decisions-Health-Happiness/dp/014311526X" },
       { title: "NBER Working Paper: Automatic Enrollment and 401(k) Participation", url: "https://www.nber.org/papers/w10132" },
       { title: "Choice Architecture - The Decision Lab", url: "https://thedecisionlab.com/reference-guide/psychology/choice-architecture" },
-      { title: "Default Effects and the Opt-in/Opt-out Decision - BehavioralEconomics.com", url: "https://www.behavioraleconomics.com/resources/mini-encyclopedia-of-be/default-effect/" },
-      { title: "CXL: How to Use Default Bias to Increase Conversions", url: "https://cxl.com/blog/default-effect/" },
-      { title: "How Defaults Shape Behaviour - Coursera Behavioural Finance", url: "https://www.coursera.org/learn/behavioral-finance" },
     ],
     docs: [],
     tools: [],
@@ -11352,8 +11122,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Nir Eyal, Hooked: How to Build Habit-Forming Products (2014)", url: "https://www.nirandfar.com/hooked/" },
       { title: "Duolingo 2024 Investor Report, Daily Active Users & Engagement", url: "https://s23.q4cdn.com/282398632/files/doc_news/archive/1b8d4eca-ef8c-4b71-86d4-54dd0600e8f3.pdf" },
       { title: "Meta Lawsuit Documents, Variable Reward Loops & Teen Engagement", url: "https://www.npr.org/2023/10/24/1208256392/meta-lawsuit-states-attorneys-general-instagram-facebook-children" },
-      { title: "Pew Research (2024), Teens, Social Media & Technology Trust", url: "https://www.pewresearch.org/internet/2024/01/31/teens-social-media-and-technology-2024/" },
-      { title: "Accenture (2024), Consumer Loyalty Programs & Repeat Behavior", url: "https://www.accenture.com/us-en/insights/consumer-goods-services/consumer-loyalty-programs" },
+      { title: "Pew Research Center, Teens, Social Media and Technology 2024", url: "https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology-2024/" },
     ],
     docs: [],
     tools: [],
@@ -11544,7 +11313,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Global Study Confirms Influential Theory Behind Loss Aversion (Columbia, 2020)", url: "https://www.publichealth.columbia.edu/news/global-study-confirms-influential-theory-behind-loss-aversion" },
       { title: "Loss Aversion Marketing for Ecommerce (AB Tasty)", url: "https://www.abtasty.com/blog/loss-aversion/" },
       { title: "Introduction to Behavioral Economics & Consumer Psychology (Udemy)", url: "https://www.udemy.com/course/behavioral-economics-consumer-psychology-in-marketing/" },
-      { title: "Behavioural Economics in Action (edX - University of Toronto)", url: "https://www.edx.org/learn/behavioral-economics/university-of-toronto-behavioural-economics-in-action" },
     ],
     docs: [],
     tools: [],
@@ -11606,12 +11374,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Zajonc (1968) - Attitudinal Effects of Mere Exposure (original paper summary)", url: "https://psychclassics.yorku.ca/Zajonc/" },
-      { title: "Processing Fluency and Aesthetic Pleasure - Reber et al.", url: "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/processing-fluency-and-aesthetic-pleasure-is-beauty-in-the-perceiver-s-processing-experience/" },
-      { title: "Nielsen - The Role of Familiarity in Brand Trust (2024 report)", url: "https://www.nielsen.com/insights/2024/brand-familiarity-trust/" },
-      { title: "HubSpot - Frequency vs Reach: Which Should You Prioritize", url: "https://blog.hubspot.com/marketing/frequency-vs-reach" },
       { title: "Think with Google - Brand Familiarity and the Path to Purchase", url: "https://www.thinkwithgoogle.com/marketing-strategies/brand-familiarity/" },
-      { title: "CXL - Ad Frequency: How Much Is Too Much", url: "https://cxl.com/blog/ad-frequency/" },
       { title: "Coursera - Consumer Neuroscience and Neuromarketing (Duke University)", url: "https://www.coursera.org/learn/neuromarketing" },
     ],
     docs: [
@@ -11989,10 +11752,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "McCullough, D. (2020), Trust: The Three Dimensions of Competence, Integrity, Benevolence", url: "https://www.apa.org/science/about/psa/trust" },
       { title: "University of Chicago (2018), Specificity Increases Credibility Perception", url: "https://www.journals.uchicago.edu/doi/10.1086/694498" },
-      { title: "Brandwatch (2021), Source Citation & User Trust", url: "https://www.brandwatch.com/blog/social-listening-for-trust/" },
       { title: "Kellogg School (2020), Vulnerability Paradox: Admitting Weakness Increases Trust", url: "https://www.kellogg.northwestern.edu/research/twc-institute" },
       { title: "Buffer Security Incident (2013), Transparency Case Study", url: "https://blog.bufferapp.com/security-incident-update" },
-      { title: "Mozilla Foundation (2024), Adults & Deceptive Design Trust Report", url: "https://foundation.mozilla.org/en/trust-report-2024/" },
       { title: "Forrester (2022), Social Proof Hierarchy & Trust Impact", url: "https://www.forrester.com/report/The+Power+Of+Customer+Advocacy/" },
       { title: "Stanford Credibility (2019), Superlatives vs. Specific Metrics", url: "https://credibility.stanford.edu/guidelines/index.html" },
       { title: "Google (2021), Mobile Page Speed & Conversion Impact", url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed/" },
@@ -12029,7 +11790,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Thinking, Fast and Slow - Daniel Kahneman (Summary, Farnam Street)", url: "https://fs.blog/thinking-fast-and-slow/" },
       { title: "Cialdini", url: "https://cxl.com/blog/cialdinis-principles-persuasion/" },
       { title: "Marketing Psychology - HubSpot Free Guide", url: "https://offers.hubspot.com/marketing-psychology" },
       { title: "Consumer Psychology in Digital Marketing - Cureus Journals", url: "https://www.cureusjournals.com/blog/consumer-psychology-in-digital-marketing-strategies-that-work" },
@@ -12185,9 +11945,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Managing Your Brand SERP with Review Aggregators", url: "https://www.brightlocal.com/learning/google-business-profile-guide/" },
-      { title: "Brand SERP Optimization 2024: What Changed", url: "https://www.semrush.com/blog/brand-serp/" },
-      { title: "Suppressing Negative Search Results Ethically", url: "https://www.searchenginejournal.com/suppress-negative-search-results/" },
     ],
     docs: [
       { title: "Google Business Profile Optimization Guide", url: "https://support.google.com/business/answer/3038063" },
@@ -12223,7 +11980,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "How to Build a Content Hub, Ahrefs", url: "https://ahrefs.com/blog/content-hub" },
-      { title: "Topic Clusters: The Next Evolution of SEO, Backlinko", url: "https://backlinko.com/hub/seo/topic-clusters" },
       { title: "The Complete Guide to Topic Clusters and Pillar Pages, Search Engine Land", url: "https://searchengineland.com/guide/topic-clusters" },
       { title: "Ahrefs: How to Create a Content Strategy with Topic Clusters", url: "https://ahrefs.com/blog/content-clusters/" },
       { title: "HubSpot Academy: Content Marketing Certification", url: "https://academy.hubspot.com/courses/content-marketing" },
@@ -12262,7 +12018,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "The Business Impact of Core Web Vitals, web.dev", url: "https://web.dev/case-studies/vitals-business-impact" },
-      { title: "Core Web Vitals: The Complete Guide, Backlinko", url: "https://backlinko.com/core-web-vitals" },
+      { title: "Web Vitals guide from web.dev", url: "https://web.dev/articles/vitals" },
       { title: "Core Web Vitals for Marketers 2025 Guide, Upward Engine", url: "https://upwardengine.com/core-web-vitals-for-marketers-2025-guide/" },
     ],
     docs: [
@@ -12302,12 +12058,10 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "E-E-A-T and SEO: What You Need to Know, Ahrefs", url: "https://ahrefs.com/blog/eat-seo/" },
-      { title: "How to Demonstrate E-E-A-T for Better Rankings, Moz", url: "https://moz.com/blog/eeat" },
       { title: "E-E-A-T Strategies That Guarantee Google", url: "https://www.singlegrain.com/seo/e-e-a-t-strategies-that-guarantee-googles-trust-in-2025/" },
       { title: "Google E-E-A-T Explained, Search Engine Journal", url: "https://www.searchenginejournal.com/google-eat/what-is-it/" },
     ],
     docs: [
-      { title: "Google Search Quality Rater Guidelines (Official)", url: "https://developers.google.com/search/docs/appearance/quality-raters-guidelines" },
       { title: "Google Search Central, How Google Search Works", url: "https://developers.google.com/search/docs/fundamentals/how-search-works" },
     ],
     tools: [],
@@ -12600,7 +12354,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "AI Visibility Essentials - Semrush Academy", url: "https://www.semrush.com/academy/courses/ai-visibility-essentials-with-semrush/" },
     ],
     docs: [
-      { title: "Ahrefs Brand Radar - cited domains and pages docs", url: "https://ahrefs.com/academy/how-to-use-ahrefs/brand-radar/cited-domains" },
     ],
     tools: [
       { title: "Best LLMO Software Guide 2025 - NoGood", url: "https://nogood.io/blog/best-llmo-software/" },
@@ -12679,7 +12432,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "On-Page SEO: What It Is and How to Do It", url: "https://ahrefs.com/blog/on-page-seo/" },
       { title: "On-Page SEO Checklist 2025", url: "https://www.semrush.com/blog/on-page-seo-checklist/" },
       { title: "On-Page SEO: The Beginner", url: "https://moz.com/beginners-guide-to-seo/on-page-seo" },
-      { title: "Semrush Academy, SEO Fundamentals Course", url: "https://www.semrush.com/academy/courses/semrush-seo-fundamentals-course-with-greg-gifford/" },
     ],
     docs: [
       { title: "Google SEO Starter Guide (Official)", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" },
@@ -12760,7 +12512,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Reddit for SEO: 2025 Updates, Search Atlas", url: "https://searchatlas.com/news/reddit-seo-data/" },
       { title: "Why Reddit Is the Primary Signal for AI Visibility, Discovered Labs", url: "https://discoveredlabs.com/blog/why-reddit-is-the-primary-signal-for-ai-visibility" },
       { title: "Reddit Dominance in AI Search, Previsible", url: "https://previsible.io/seo-ai-news/reddit-dominance-in-ai-search/" },
-      { title: "Reddit SEO Strategy 2026, Linkeddit", url: "https://linkeddit.com/blog/reddit-seo-strategy-google-ranking" },
     ],
     docs: [],
     tools: [
@@ -12953,7 +12704,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Ahrefs: Complete Technical SEO Guide", url: "https://ahrefs.com/blog/technical-seo" },
       { title: "Moz: Technical SEO Beginner", url: "https://moz.com/beginners-guide-to-seo/technical-seo" },
-      { title: "Backlinko: Technical SEO, The Definitive Guide", url: "https://backlinko.com/technical-seo" },
     ],
     docs: [
       { title: "Google Search Central: Crawling and Indexing Documentation", url: "https://developers.google.com/search/docs/crawling-indexing" },
@@ -13155,7 +12905,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Sprout Social - Complete Bluesky Brand Strategy Guide", url: "https://sproutsocial.com/insights/bluesky-strategy/" },
       { title: "Mindgruve - Bluesky Strategic Guide for Brands 2025", url: "https://mindgruve.com/blog/strategy/bluesky-a-strategic-guide-for-brands-in-2025" },
       { title: "Sprinklr - Bluesky Marketing Strategies and Case Studies", url: "https://www.sprinklr.com/blog/bluesky-marketing/" },
-      { title: "RecurPost - Bluesky Marketing Strategies 2026", url: "https://recurpost.com/blog/bluesky-marketing-strategies/" },
     ],
     docs: [
       { title: "AT Protocol Documentation", url: "https://atproto.com/" },
@@ -13196,13 +12945,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Marketing LTB 2025 Community Report", url: "https://www.marketingltb.com/community-report-2025" },
-      { title: "Bevy 2025 Virtual Events and Community Benchmark Report", url: "https://www.bevy.com/resources/benchmark-report" },
       { title: "Social Plus Community Engagement Research", url: "https://www.socialplus.com/research" },
       { title: "CMX Hub - Community Industry Report", url: "https://cmxhub.com/community-industry-report" },
-      { title: "How Sephora Built a 40M Member Community", url: "https://hbr.org/sephora-community-case-study" },
-      { title: "Circle.so Community Building Playbook", url: "https://circle.so/playbook" },
-      { title: "The Business of Belonging by David Spinks", url: "https://www.wiley.com/the-business-of-belonging" },
-      { title: "Gymshark Community Strategy Breakdown", url: "https://www.marketingweek.com/gymshark-community-strategy" },
     ],
     docs: [
       { title: "Salesforce Trailblazer Community - How It Works", url: "https://trailhead.salesforce.com/trailblazer-community" },
@@ -13375,7 +13119,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     docs: [
       { title: "FTC Endorsement Guides - What People Are Asking", url: "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" },
-      { title: "Aspire - State of Influencer Marketing 2024", url: "https://www.aspire.io/guides/state-of-influencer-marketing-2024" },
     ],
     tools: [],
   },
@@ -13494,8 +13237,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "LinkedIn Marketing Solutions Blog", url: "https://business.linkedin.com/marketing-solutions/blog" },
       { title: "Richard van der Blom - LinkedIn Algorithm Report", url: "https://www.linkedin.com/pulse/linkedin-algorithm-report-2025-richard-van-der-blom/" },
       { title: "Demand Gen Report - B2B Buyer Behaviour 2025", url: "https://www.demandgenreport.com/resources/research/" },
-      { title: "LinkedIn for Business - Official Learning Path", url: "https://www.linkedin.com/learning/paths/market-your-business-on-linkedin" },
-      { title: "Justin Welsh - LinkedIn OS Course", url: "https://www.justinwelsh.me/linkedin-os" },
     ],
     docs: [],
     tools: [],
@@ -13577,7 +13318,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Pinterest Academy", url: "https://pinterestacademy.com" },
     ],
     docs: [
-      { title: "Pinterest Business Help Center", url: "https://help.pinterest.com/en/business" },
       { title: "Pinterest Conversions API Guide", url: "https://help.pinterest.com/en/business/article/the-pinterest-api-for-conversions" },
     ],
     tools: [
@@ -13693,7 +13433,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     docs: [
       { title: "Pinterest for Business: Shopping Features", url: "https://business.pinterest.com/en-us/shopping/" },
-      { title: "YouTube Shopping Affiliate Program", url: "https://support.google.com/youtube/answer/13547512" },
     ],
     tools: [
       { title: "TikTok Shop for Business", url: "https://seller.tiktok.com" },
@@ -13888,7 +13627,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "How the Threads Algorithm Works in 2025 (MediaMister)", url: "https://www.mediamister.com/blog/threads-algorithm/" },
       { title: "Threads SEO and Social Strategy (Sprout Social)", url: "https://sproutsocial.com/insights/threads-seo/" },
       { title: "Complete Threads Marketing Strategy for 2026 (Marketing Agent)", url: "https://marketingagent.blog/2026/01/11/the-complete-threads-marketing-strategy-for-2026-from-x-alternative-to-metas-conversational-powerhouse/" },
-      { title: "Threads Statistics 2026: User Growth and Engagement (Notta)", url: "https://www.notta.ai/en/blog/threads-statistics" },
     ],
     docs: [],
     tools: [],
@@ -13929,7 +13667,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "TikTok What", url: "https://newsroom.tiktok.com/tiktok-whats-next-2025-trend-report?lang=en" },
       { title: "Good Engagement Rate on TikTok 2025 - Brandwatch", url: "https://www.brandwatch.com/blog/good-engagement-rate-tiktok/" },
       { title: "TikTok Marketing Benchmarks 2025 - WebFX", url: "https://www.webfx.com/blog/social-media/tiktok-benchmarks/" },
-      { title: "Brands That Won Big on TikTok 2025 - World Media Group", url: "https://world-media-group.com/case-study/brands-that-won-big-on-tiktok-2025-case-study/" },
     ],
     docs: [
       { title: "Buffer: Complete Guide to TikTok Marketing", url: "https://buffer.com/resources/tiktok-marketing/" },
@@ -14262,7 +13999,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Marketing Automation Platform Comparison 2026", url: "https://www.digitalapplied.com/blog/marketing-automation-platform-comparison-2026" },
     ],
     docs: [
-      { title: "HubSpot Marketing Hub Documentation", url: "https://knowledge.hubspot.com/marketing-hub" },
     ],
     tools: [],
   },
@@ -14684,7 +14420,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "GA4 Statistics and Adoption Data 2025 (Analyzify)", url: "https://analyzify.com/statsup/google-analytics-4" },
-      { title: "Google Analytics Academy - Free GA4 Course", url: "https://skillshop.withgoogle.com/googleanalytics" },
+      { title: "Google Skillshop training and certifications", url: "https://skillshop.withgoogle.com/" },
       { title: "Analytics Mania - Free GA4 Fundamentals Course", url: "https://www.analyticsmania.com/courses/free-google-analytics-fundamentals-course/" },
     ],
     docs: [
@@ -15032,7 +14768,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Hightouch Reverse ETL Playbook", url: "https://hightouch.com/playbook" },
       { title: "Nando", url: "https://hightouch.com/customers/nandos" },
       { title: "Google BigQuery Fundamentals Course", url: "https://cloud.google.com/training" },
     ],
@@ -15461,7 +15196,6 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "Zapier Marketing Automation Guide", url: "https://zapier.com/blog/marketing-automation-use-cases/" },
       { title: "50 Zapier Marketing Automation Workflows - Hashmeta", url: "https://hashmeta.com/blog/zapier-marketing-automations-50-time-saving-workflows-for-smarter-growth/" },
-      { title: "Zapier Lead Generation Automations - Step-by-Step", url: "https://hastewire.com/blog/zapier-lead-generation-automations-step-by-step-guide" },
       { title: "Zapier University (Free Official Courses)", url: "https://zapier.com/learn" },
       { title: "Marketing with Zapier and ChatGPT - Coursera Project", url: "https://www.coursera.org/projects/marketing-with-zapier--chatgpt-automated-content-calendars" },
     ],

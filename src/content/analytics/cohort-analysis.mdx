@@ -20,7 +20,7 @@ Cohort analysis is the antidote: it groups users by when they joined (or what th
 
 ## What It Actually Is
 
-A cohort (from the Latin word for a group of soldiers) is just a label for people who share a defining event at roughly the same time. In marketing and product analytics, the most common defining event is "signed up" or "made their first purchase."
+A cohort (from the Latin word for a group of soldiers) is just a label for people who share a defining event at roughly the same time. In marketing and [product analytics](/learn/analytics/product-vs-marketing-analytics), the most common defining event is "signed up" or "made their first purchase."
 
 You then measure one specific behavior across time periods after that event. The output is a triangle-shaped table. Each row is a cohort. Each column is a time period after they joined. Each cell shows what percentage of that cohort is still active.
 
@@ -129,7 +129,7 @@ GA4 includes a built-in cohort exploration tool under the Explore tab. Here is t
 5. Choose your **granularity**: daily (consumer apps), weekly (most products), or monthly (SaaS or e-commerce).
 6. Choose your **calculation method**: Standard (how many users were active in each specific period), Rolling (active in the current period AND all prior periods), or Cumulative (unique total from start through current period).
 
-Important GA4 limitation: it tracks by device ID, not user ID. Someone who uses your site on both a phone and a laptop counts as two users. For more accurate data, connect GA4 to BigQuery or use a dedicated analytics tool like Amplitude or Mixpanel.
+Important GA4 limitation: it tracks by device ID, not user ID. Someone who uses your site on both a phone and a laptop counts as two users. For more accurate data, connect GA4 to [BigQuery](/learn/analytics/data-warehouses) or use a dedicated analytics tool like Amplitude or Mixpanel.
 
 ## Common Mistakes
 
@@ -161,7 +161,7 @@ Important GA4 limitation: it tracks by device ID, not user ID. Someone who uses 
 Beyond the basic "what percentage came back," here are the metrics that convert cohort data into business decisions:
 
 - **Day 1 / Day 7 / Day 30 retention**: Industry shorthand for early activation quality. Poor day-1 retention usually means your onboarding fails, not your product.
-- **Cumulative revenue per user (ARPU by cohort)**: Which acquisition channel delivers users who spend more over 6 months? This reveals true CAC payback.
+- **Cumulative revenue per user (ARPU by cohort)**: Which acquisition channel delivers users who spend more over 6 months? This reveals true [CAC payback](/learn/analytics/ltv-cac).
 - **First-to-second purchase rate**: For e-commerce, getting a customer to buy twice is the most predictive indicator of lifetime loyalty. Industry average is around 30-40% within 90 days.
 - **Expansion rate**: For SaaS, the percentage of users in a cohort who upgraded to a higher tier over time. This is the engine behind NRR above 100%.
 - **6-month survival curve**: The cohort percentage still active after 6 months. This is the clearest single metric for product-market fit.

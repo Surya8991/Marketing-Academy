@@ -8,7 +8,7 @@ export const lessonMeta = {
 
 ## What It Is
 
-ETL stands for Extract, Transform, Load. Traditional ETL moves data from your business tools (CRM, ad platforms, website) into a central data warehouse like Snowflake, BigQuery, or Databricks. Reverse ETL flips that direction: it takes processed data sitting in your warehouse and pushes it back out to the tools your marketing, sales, and customer success teams actually use every day.
+ETL stands for Extract, Transform, Load. Traditional ETL moves data from your business tools (CRM, ad platforms, website) into a central [data warehouse](/learn/analytics/data-warehouses) like Snowflake, BigQuery, or Databricks. Reverse ETL flips that direction: it takes processed data sitting in your warehouse and pushes it back out to the tools your marketing, sales, and customer success teams actually use every day.
 
 Think of your warehouse as a brain. It holds every customer event, purchase, lifetime value score, and churn prediction your data team has built. Without Reverse ETL, that intelligence stays locked inside dashboards that only analysts can read. With Reverse ETL, that same intelligence flows directly into Salesforce, HubSpot, Facebook Ads, or Braze, where your team can act on it.
 
@@ -55,7 +55,7 @@ The key technical concept is **incremental sync**. A good Reverse ETL tool track
 ## Common Mistakes
 
 <Callout type="warning">
-The most common mistake is treating Reverse ETL as a data pipeline problem instead of a data quality problem. Teams spend weeks setting up the sync, then discover the warehouse data itself is wrong, duplicate customer IDs, missing email addresses, or inconsistent segment definitions. Fix your data models first, then pipe them out. Also: do not sync raw, untransformed tables. Only sync models your team has validated and documented. Garbage in, garbage out, but now it is garbage inside your CRM too.
+The most common mistake is treating Reverse ETL as a data pipeline problem instead of a [data quality](/learn/analytics/marketing-data-governance) problem. Teams spend weeks setting up the sync, then discover the warehouse data itself is wrong, duplicate customer IDs, missing email addresses, or inconsistent segment definitions. Fix your data models first, then pipe them out. Also: do not sync raw, untransformed tables. Only sync models your team has validated and documented. Garbage in, garbage out, but now it is garbage inside your CRM too.
 </Callout>
 
 A second common mistake is syncing too frequently without checking API limits. Facebook Ads, Salesforce, and HubSpot all have rate limits. If your Reverse ETL job fires every 5 minutes on a 2-million-row table, you will hit those limits fast. Start with hourly or daily syncs, then increase cadence only where real-time data actually changes campaign outcomes.

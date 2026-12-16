@@ -48,7 +48,7 @@ You can try the message in your own inbox before applying. Follow [Gmail's testi
 For a public rollout, follow [Google's registration guide](https://developers.google.com/workspace/gmail/ampemail/register), updated September 3, 2026.
 
 1. Prepare a complete campaign with the AMP part and a working fallback. Remove sample text and placeholders.
-2. Check sender authentication against [Gmail's dynamic email requirements](https://developers.google.com/workspace/gmail/ampemail/security-requirements). SPF checks the sending server's authorization and DKIM verifies a digital signature. Both must pass, and the signing domain must align with the From domain.
+2. Check sender authentication against [Gmail's dynamic email requirements](https://developers.google.com/workspace/gmail/ampemail/security-requirements). [SPF](/learn/email/inbox-placement-science) checks the sending server's authorization and DKIM verifies a digital signature. Both must pass, and the signing domain must align with the From domain.
 3. Send the full message to Google's review address listed in the guide using your production setup or one with equivalent sender and authentication headers.
 4. Submit the registration form linked in the guide. Google aims to respond to most requests within five business days, so allow extra time for review.
 
@@ -135,6 +135,8 @@ In a hypothetical test, 60 of 1,000 recipients answer in the standard group and 
 Check the uncertainty around that difference before assuming it will hold in another campaign. Look for submission errors and changes in unsubscribes, too.
 
 Estimate what those additional responses are worth compared with the cost of maintaining two ways to answer. If the result is unclear, keep the simpler survey while you plan a larger test.
+
+Before testing the inbox version, check [which form fields you can remove](/learn/cro/form-optimization) from both versions.
 
 <ResourceList resources={[
   { title: "AMP for Email Official Docs", url: "https://amp.dev/documentation/guides-and-tutorials/learn/email-spec/amp-email-format/", type: "docs", free: true, note: "Official AMP email spec and component reference" },

@@ -14,7 +14,7 @@ This lesson covers where AI creates real leverage in experimentation and where o
 
 Traditional hypothesis generation: a PM reads a heatmap, notices users are abandoning checkout, proposes 'add a progress bar,' runs the experiment, watches it fail.
 
-AI-assisted hypothesis generation: paste the heatmap, user session recordings, and a support ticket log into Claude, and ask, 'What are the top 5 friction points in this flow?' Claude identifies that users are re-entering payment info, that success messages aren't visible, that the page loads 3.2 seconds slower on mobile.
+AI-assisted hypothesis generation: paste the heatmap, user [session recordings](/learn/analytics/session-recording), and a support ticket log into Claude, and ask, 'What are the top 5 friction points in this flow?' Claude identifies that users are re-entering payment info, that success messages aren't visible, that the page loads 3.2 seconds slower on mobile.
 
 The hypothesis generation loop compounds: AI finds friction points humans miss (rage clicks on a field label, repeated form resets), surfaces them as high-confidence hypotheses, and the experiment targets a real problem. LLMs excel here because they process qualitative data at scale, reading 100 session recordings manually takes 10 hours; Claude reads them in 30 seconds and surfaces the top 3 patterns.
 
@@ -35,7 +35,7 @@ Similarly, when a feature ships and early data rolls in, LLMs can be prompted to
   source="https://www.statsig.com/customers/whatnot"
 />
 
-Running an experiment too short and claiming victory is a classic A/B testing mistake. Running it too long wastes engineering cycles.
+Running an experiment too short and claiming victory is a classic [A/B testing](/learn/growth/ab-testing) mistake. Running it too long wastes engineering cycles.
 
 Tools like Optimizely offer AI-powered sample size calculators that factor in expected baseline conversion rate, minimum detectable effect size, and false discovery controls. They answer the question, 'How many users and days do we need to detect a 10% improvement with 95% confidence?' instantly.
 

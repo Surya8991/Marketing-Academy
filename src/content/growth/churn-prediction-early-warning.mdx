@@ -23,7 +23,7 @@ By the time an account cancels, the decision was made weeks earlier. This lesson
 Churn prediction flips the direction. Instead of asking 'how did January's cohort perform,' it asks 'which of my active accounts today show the fingerprint of a customer who churned last quarter?' That fingerprint is built from usage-decline patterns, support-ticket sentiment, and feature-adoption stalling, three signal families that show up before cancellation, not after.
 
 <Callout type="info">
-A useful mental model: cohort analysis is the autopsy, predictive churn signals are the vital-signs monitor. You need both, but only one lets you intervene while the patient is still in the room.
+A useful mental model: [cohort analysis](/learn/analytics/cohort-analysis) is the autopsy, predictive churn signals are the vital-signs monitor. You need both, but only one lets you intervene while the patient is still in the room.
 </Callout>
 
 ## The Three Signal Families
@@ -72,7 +72,7 @@ A signal without a workflow is just a dashboard nobody acts on. The teams that a
 
 Automated, continuous usage monitoring detects at-risk accounts about 45 days earlier than manual quarterly reviews, and that earlier detection produces a 3.5x improvement in intervention success rate, per [2026 usage-automation research](https://ustechautomations.com/resources/blog/saas-usage-analytics-automation-detect-churn-early). The lead time itself is the lever: a save motion started 45 days out has room for a real conversation (a check-in call, a training session, a feature-adoption nudge), while a save motion started at the cancellation-request stage is mostly discount negotiation.
 
-Build the save playbook around the specific signal that triggered it. A usage-decline trigger should route to a lifecycle email nudging the account back into the product. A support-sentiment trigger should route to a human CSM call, not an automated sequence. A feature-adoption stall should route to a targeted onboarding walkthrough of the specific unused feature most correlated with retention.
+Build the save playbook around the specific signal that triggered it. A usage-decline trigger should route to a lifecycle email nudging the account back into the product. A support-sentiment trigger should route to a human CSM call, not an automated sequence. A feature-adoption stall should route to a targeted [onboarding](/learn/growth/onboarding) walkthrough of the specific unused feature most correlated with retention.
 
 <Callout type="tip">
 Roughly 46% of SaaS businesses now run some form of churn prediction model, and the better implementations reach around 88% prediction accuracy, translating into a 10-15% churn reduction within 12-18 months. The gap between adopters and non-adopters is now a real competitive advantage, not a nice-to-have.

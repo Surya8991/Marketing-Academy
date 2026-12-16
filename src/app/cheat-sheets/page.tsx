@@ -1,4 +1,5 @@
-import { pageShare } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/curriculum";
@@ -6,8 +7,7 @@ import { CategoryIcon } from "@/lib/ui-icons";
 
 export const metadata: Metadata = {
   title: "Marketing Cheat Sheets",
-  alternates: { canonical: "/cheat-sheets" },
-  ...pageShare("Printable quick reference cards for every marketing category. Get the key concepts, frameworks, and tactics for SEO, paid ads, email, analytics, and more, one page per topic.", "Marketing Cheat Sheets"),
+  ...pageShare("/cheat-sheets", "Printable quick reference cards for every marketing category. Get the key concepts, frameworks, and tactics for SEO, paid ads, email, analytics, and more, one page per topic.", "Marketing Cheat Sheets"),
 };
 
 const hoverCSS = `
@@ -20,9 +20,18 @@ const hoverCSS = `
 }
 `;
 
+const featured = { title: "Digital Marketing Formulas and Benchmarks", path: "/digital-marketing-cheat-sheet" };
+
 export default function CheatSheetsPage() {
   return (
     <>
+    <HubBreadcrumb name="Marketing Cheat Sheets" path="/cheat-sheets" />
+    <ItemList name="Marketing Cheat Sheets" items={[
+      { "@type": "LearningResource", name: featured.title, url: SITE_URL + featured.path },
+      ...CATEGORIES.map(({ title, slug }) => ({
+        "@type": "LearningResource", name: title, url: SITE_URL + "/cheat-sheets/" + slug,
+      })),
+    ]} />
     <style dangerouslySetInnerHTML={{ __html: hoverCSS }} />
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1.5rem" }}>
       {/* Hero */}
@@ -53,7 +62,7 @@ export default function CheatSheetsPage() {
       </div>
 
       {/* Featured: All-in-one cheat sheet */}
-      <Link href="/digital-marketing-cheat-sheet" style={{ textDecoration: "none", display: "block", marginBottom: "2.5rem" }}>
+      <Link href={featured.path} style={{ textDecoration: "none", display: "block", marginBottom: "2.5rem" }}>
         <div
           className="cheat-sheet-link-card"
           style={{
@@ -73,7 +82,7 @@ export default function CheatSheetsPage() {
               All-in-one quick reference
             </div>
             <div style={{ fontSize: "1.3rem", fontWeight: 600, lineHeight: 1.2, marginBottom: "0.5rem" }}>
-              Digital Marketing Formulas and Benchmarks
+              {featured.title}
             </div>
             <p style={{ margin: 0, opacity: 0.85, fontSize: "0.9rem", lineHeight: 1.5, maxWidth: "480px" }}>
               Print a single reference for common formulas and 2025 benchmarks, or choose a topic below.
@@ -89,7 +98,7 @@ export default function CheatSheetsPage() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
           gap: "1.5rem",
         }}
       >

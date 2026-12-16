@@ -402,7 +402,7 @@ A lesson can appear in more than one category's UI without duplicating the MDX f
 **Wiring (all handled in `src/app/learn/[category]/[lesson]/page.tsx`):**
 - Look up the `LessonRef` from the current category, then compute `sourceCat = lessonRef?.sourceCategory ?? category`.
 - Use `sourceCat` for: MDX dynamic import, reading-time source file read, `QUIZZES[\`${sourceCat}/${slug}\`]` lookup, `alternates.canonical` URL, and the `category` prop passed to `<MarkComplete>`, `<Quiz>`, and `<BookmarkButton>` so localStorage keys (`ma_complete_*`, `ma_bookmarks`, `ma_quiz_pass_*`) sync across both URLs.
-- `articleLd.url` and breadcrumbs stay on the current-page `category` (both URLs are valid entry points; canonical handles SEO consolidation).
+- Keep the visible breadcrumb on the current category. Use the canonical source category for `articleLd.url`, the nested course, structured breadcrumbs, the quiz URL and social metadata.
 
 **Sitemap:** `src/app/sitemap.ts` skips entries where `sourceCategory` is set so only the canonical URL is emitted.
 
@@ -1040,3 +1040,7 @@ Guest subscriptions and account progress emails have separate consent. Confirm g
 ### Rule 90 — Refresh generated route types when switching feature branches
 
 Run `npx next typegen` before the usual TypeScript check when branch changes add or remove routes. A stale `.next/types/validator.ts` can import pages from the previous branch and fail type checking even though the current routes are valid. Keep the verification file from PR #43 under `public/` across all releases.
+
+### Rule 91 — Validate nested courses and public share image access
+
+Use `categoryCourse` in both the category page and the lesson’s `Article.isPartOf`. Google’s Rich Results Test rejected the nested course without a description even when the linked category passed. Validate all scripts from a built lesson together. Keep the narrow `/api/og$` and `/api/og?` exceptions in `robots.ts` so the general API exclusion does not block article images.

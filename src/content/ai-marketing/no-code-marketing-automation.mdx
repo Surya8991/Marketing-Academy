@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 ## The Step That Turns Automation Into Judgment
 
-You already know the platforms: n8n, Zapier, and Make.com connect your marketing tools so a lead in a form can end up in your CRM, on Slack, and in an email sequence without anyone touching a spreadsheet. If you need a side-by-side on pricing and setup, that's covered elsewhere in this course.
+You already know the platforms: n8n, Zapier, and [Make.com](/learn/tools/n8n-make-marketing-automation) connect your marketing tools so a lead in a form can end up in your CRM, on Slack, and in an email sequence without anyone touching a spreadsheet. If you need a side-by-side on pricing and setup, that's covered elsewhere in this course.
 
 This lesson is about the one step that changes what these workflows can do at all: an **LLM node**, a step where the workflow sends data to Claude, GPT, or Gemini mid-run and uses the response to decide what happens next. Without it, automation can only follow hardcoded rules. With it, automation can make a judgment call.
 
@@ -36,7 +36,7 @@ The prompt inside the node needs to do three things well. **State the exact task
 That last point is the difference between a workflow that works and one that breaks randomly. As of late 2025 and into 2026, OpenAI, Anthropic, and Google all support native structured output modes that constrain the model to return valid JSON matching a schema you define, guaranteeing the field names and types your next node expects. Ask for `{"category": "billing" | "technical" | "general", "urgency": 1-3}` and you get exactly that, not a paragraph you have to regex apart.
 </Callout>
 
-**Write the prompt like you're training a new hire on their first day**, specific enough that two different runs of the same input produce the same classification. Vague prompts produce vague, inconsistent output, exactly the failure mode that makes teams distrust automation.
+**Write the prompt like you're training a new hire on their first day**, specific enough that two different runs of the same input produce the same classification. Vague [prompts](/learn/ai-marketing/prompt-engineering-marketers) produce vague, inconsistent output, exactly the failure mode that makes teams distrust automation.
 
 ---
 
@@ -99,7 +99,6 @@ The workflow platform is still doing the boring, reliable work it always did, tr
   { title: "Best Tools for Structured Output and JSON Mode (2026)", url: "https://www.promptquorum.com/prompt-engineering/best-tools-structured-output-json", type: "article", free: true, note: "Covers native structured-output support across OpenAI, Anthropic, and Google models" },
   { title: "LLM Structured Outputs: Schema Validation for Real Pipelines (2026)", url: "https://collinwilkins.com/articles/structured-output", type: "article", free: true },
   { title: "n8n, AI Nodes and LangChain Integration (Official Docs)", url: "https://docs.n8n.io/advanced-ai/langchain/overview/", type: "docs", free: true },
-  { title: "Zapier AI Actions, Official Docs", url: "https://zapier.com/blog/zapier-ai-actions/", type: "docs", free: true },
   { title: "n8n, Fair-Code Workflow Automation", url: "https://n8n.io/", type: "tool", free: true, note: "Free self-hosted; paid cloud plans from $24/month" },
   { title: "Zapier, No-Code Automation for 7,000+ Apps", url: "https://zapier.com/", type: "tool", free: true, note: "Free tier available; paid from $19.99/month" },
   { title: "Make.com, Visual Automation Platform", url: "https://www.make.com/", type: "tool", free: true, note: "Free tier available; paid from $10.59/month" },

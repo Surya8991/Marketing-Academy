@@ -69,7 +69,7 @@ export function TableOfContentsDesktop({
       <p className="text-xs text-[var(--muted-foreground)] font-semibold mb-3">
         On this page
       </p>
-      <nav className="flex flex-col gap-0.5">
+      <nav aria-label="On this page" className="flex flex-col gap-0.5 max-h-[calc(100dvh-9rem)] overflow-y-auto">
         {headings.map((h) => (
           <a
             key={h.id}
@@ -125,7 +125,7 @@ export function TableOfContentsMobile({
           />
         </summary>
         {/* Stage 7.8: cap mobile ToC height so it doesn't consume the whole viewport on long lessons */}
-        <nav className="px-4 pb-3 space-y-1 border-t border-[var(--border)] pt-3 max-h-[50vh] overflow-y-auto">
+        <nav aria-label="On this page" className="px-4 pb-3 space-y-1 border-t border-[var(--border)] pt-3 max-h-[50vh] overflow-y-auto">
           {headings.map((h) => (
             <a
               key={h.id}

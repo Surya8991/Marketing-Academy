@@ -9,8 +9,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "All Marketing Lessons",
-  alternates: { canonical: "/learn" },
-  ...pageShare(`Browse all ${uniqueLessonCount()}+ marketing lessons across ${CATEGORIES.length} topics: SEO, paid ads, growth, email, analytics, AI marketing, copywriting, CRO, and more. Free, structured Beginner to Advanced.`, "All Marketing Lessons"),
+  ...pageShare("/learn", `Browse all ${uniqueLessonCount()}+ marketing lessons across ${CATEGORIES.length} topics: SEO, paid ads, growth, email, analytics, AI marketing, copywriting, CRO, and more. Free, structured Beginner to Advanced.`, "All Marketing Lessons"),
 };
 
 const PREVIEW_COUNT = 3;

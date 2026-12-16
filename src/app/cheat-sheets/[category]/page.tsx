@@ -18,8 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {};
   return {
     title: fitTitle(`${cat.title} Cheat Sheet`),
-    ...pageShare(`Printable quick reference for all ${cat.lessons.length} ${cat.title} lessons. Key concepts, frameworks, and tactics on one page.`, cat.title, "Cheat sheet"),
-    alternates: { canonical: `/cheat-sheets/${category}` },
+    ...pageShare(`/cheat-sheets/${category}`, `Printable quick reference for all ${cat.lessons.length} ${cat.title} lessons. Key concepts, frameworks, and tactics on one page.`, `${cat.title} Cheat Sheet`, "Cheat sheet"),
   };
 }
 
@@ -137,7 +136,7 @@ export default async function CategoryCheatSheetPage({ params }: Props) {
           className="print-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: "1.25rem",
             marginBottom: "3rem",
           }}

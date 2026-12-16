@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { TRACKS } from "@/lib/tracks";
 
 // The certificate page is a "use client" component (per-user data, blank until
@@ -14,6 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function CertificateSlugLayout({ children }: { children: React.ReactNode }) {
+export default async function CertificateSlugLayout({ children, params }: {
+  children: React.ReactNode;
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (!TRACKS.some(track => track.slug === slug)) notFound();
   return children;
 }

@@ -180,7 +180,7 @@ export default function MarkComplete({
           done
             ? {
                 background: "rgba(22,163,74,0.15)",
-                color: "rgb(22 163 74)",
+                color: "var(--success)",
                 border: "1px solid rgba(22,163,74,0.3)",
               }
             : locked
@@ -216,7 +216,7 @@ export default function MarkComplete({
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold w-fit"
           style={{
             background: "rgba(22,163,74,0.12)",
-            color: "rgb(22 163 74)",
+            color: "var(--success)",
             border: "1px solid rgba(22,163,74,0.25)",
           }}
         >

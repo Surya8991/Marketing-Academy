@@ -193,7 +193,7 @@ function Auditor({ access }: { access: "loading" | "suspended" | "guest" | "unav
                   className="min-w-0 flex-1 bg-transparent outline-none text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
                 />
                 {auditedUrl && (
-                  <a href={auditedUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+                  <a href={auditedUrl} aria-label="Open audited page in a new tab" target="_blank" rel="noopener noreferrer" className="shrink-0 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
                     <ExternalLink size={16} strokeWidth={1.5} />
                   </a>
                 )}
@@ -209,6 +209,13 @@ function Auditor({ access }: { access: "loading" | "suspended" | "guest" | "unav
             </div>
           )}
 
+          {(access === "guest" || access === "unavailable" || expired) && (
+            <p className="mt-4 text-sm">
+              <Link href="/blog/run-a-geo-audit" className="text-[var(--accent)] underline underline-offset-4">
+                Read a worked GEO audit without an account
+              </Link>
+            </p>
+          )}
           {access === "active" && !expired && (
             <p className="mt-3 text-sm text-[var(--muted-foreground)]">
               Up to 10 attempts per minute per account. Only submit public URLs. The Google Gemini API receives the URL and page text for analysis.

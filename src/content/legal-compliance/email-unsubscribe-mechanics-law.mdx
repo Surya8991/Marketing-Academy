@@ -10,7 +10,7 @@ This is the lesson on the plumbing, not the principle.
 
 ## CAN-SPAM: the US floor, not the ceiling
 
-CAN-SPAM sets the baseline for any commercial email sent to US recipients, and its rules are more specific than most teams assume.
+[CAN-SPAM](/learn/legal-compliance/can-spam-email-compliance) sets the baseline for any commercial email sent to US recipients, and its rules are more specific than most teams assume.
 
 - The opt-out mechanism must work for at least **30 days after** the email was sent.
 - You have **10 business days** to actually stop emailing someone after they opt out, not 10 days to acknowledge the request.
@@ -52,7 +52,7 @@ These aren't exotic edge cases, they show up in real enforcement actions.
 - **Requiring login to unsubscribe.** If someone has to remember a password to opt out of marketing email, that's an extra step CAN-SPAM and GDPR both prohibit.
 - **"Update preferences" instead of a true opt-out.** A preference center that only lets users downgrade frequency, with no "stop all marketing" option, doesn't satisfy the legal requirement.
 - **Processing delay past 10 business days.** Some ESPs batch-process unsubscribes weekly; if that batch cycle exceeds 10 business days, you're non-compliant even if the intent was there.
-- **Misleading subject lines that discourage opting out**, telling users an email "contains important account information" when it's actually promotional.
+- **Misleading [subject lines](/learn/email/subject-lines) that discourage opting out**, telling users an email "contains important account information" when it's actually promotional.
 
 <Callout type="example">
 In 2024, [Verkada agreed to pay $2.95 million](https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-takes-action-against-security-camera-firm-verkada-over-charges-it-failed-secure-videos-other) to settle allegations that included continuing to send marketing email after opt-outs. Test whether every sending system respects the same suppression list.
@@ -71,7 +71,6 @@ Unsubscribe compliance is one of the cheapest fixes in marketing law, mostly con
 
 <ResourceList resources={[
   { title: "FTC: CAN-SPAM Act Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true },
-  { title: "FTC Blog: Businesses Can't Unsubscribe from CAN-SPAM Compliance", url: "https://www.ftc.gov/business-guidance/blog/2023/08/when-sending-commercial-email-businesses-cant-unsubscribe-can-spam-compliance", type: "article", free: true },
   { title: "Google/Yahoo Bulk Sender Requirements (One-Click Unsubscribe)", url: "https://support.google.com/a/answer/81126", type: "docs", free: true },
   { title: "CASL Requirements for Commercial Electronic Messages", url: "https://crtc.gc.ca/eng/com500/guide.htm", type: "docs", free: true },
   { title: "Katten: What the FTC's Click-to-Cancel Rule Means for Retailers", url: "https://katten.com/unsubscribe-what-the-ftcs-click-to-cancel-rule-means-for-retailers-and-consumers", type: "article", free: true },

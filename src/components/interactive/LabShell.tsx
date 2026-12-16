@@ -38,7 +38,7 @@ export default function LabShell({ title, steps, step, setStep, tiles, nodes, le
           <div className="font-data text-xs font-medium text-[var(--accent)]">
             Interactive lab
           </div>
-          <div className="font-semibold">{title}</div>
+          <h2 className="font-semibold">{title}</h2>
         </div>
         <div className="font-data text-xs text-[var(--muted-foreground)]">
           {steps.length} steps · illustrative numbers
