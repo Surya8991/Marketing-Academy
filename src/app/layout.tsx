@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#D43D1A",
 };
 
 // Inline script runs before React hydration (no-flash theme detection).

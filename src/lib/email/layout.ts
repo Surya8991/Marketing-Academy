@@ -15,7 +15,7 @@ const COLORS = {
   foreground: "#0a0a0a",
   mutedForeground: "#525866",
   border: "#e5e7eb",
-  accent: "#6366f1",
+  accent: "#D43D1A",
   accentForeground: "#ffffff",
 };
 

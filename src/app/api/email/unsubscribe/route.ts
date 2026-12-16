@@ -22,7 +22,7 @@ function page(title: string, body: string): NextResponse {
   return new NextResponse(
     `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title>
       <style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:80px auto;padding:0 20px;text-align:center;color:#0a0a0a;}
-      a{color:#6366f1;}</style></head>
+      a{color:#D43D1A;}</style></head>
       <body><h1 style="font-size:1.5rem;">${title}</h1><p>${body}</p>
       <p><a href="${SITE_URL}">&larr; Back to Marketing Academy</a></p></body></html>`,
     { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
