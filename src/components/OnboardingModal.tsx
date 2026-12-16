@@ -45,7 +45,18 @@ function OnboardingContent({ pathname }: { pathname: string }) {
     }
     try {
       if (!localStorage.getItem(STORAGE_KEY)) {
-        setVisible(true);
+        // Give the learner time to look around first rather than interrupting
+        // on arrival; the goal modal appears after a 90s dwell (between 1 and
+        // 2 minutes). If they've since dismissed/onboarded in another tab, the
+        // re-check below keeps it from popping up anyway.
+        const timer = setTimeout(() => {
+          try {
+            if (!localStorage.getItem(STORAGE_KEY)) setVisible(true);
+          } catch {
+            /* localStorage blocked, skip onboarding rather than crash the page */
+          }
+        }, 90_000);
+        return () => clearTimeout(timer);
       }
     } catch {
       /* localStorage blocked, skip onboarding rather than crash the page */

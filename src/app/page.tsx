@@ -12,15 +12,8 @@ import LearningPaths from "@/components/home/LearningPaths";
 import CaseStudiesSection from "@/components/home/CaseStudiesSection";
 import LatestArticles from "@/components/home/LatestArticles";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
-import { ArrowRight, Cpu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
-
-const FEATURED = [
-  { category: "ai-marketing", slug: "ai-marketing-101", reason: "2026 guide" },
-  { category: "fundamentals", slug: "what-is-marketing", reason: "Start here" },
-  { category: "seo", slug: "keyword-research", reason: "Quick win" },
-  { category: "fundamentals", slug: "brand-vs-performance", reason: "Advanced" },
-];
 
 const BASE = SITE_URL;
 
@@ -56,34 +49,11 @@ const websiteLd = {
 
 export default function HomePage() {
   const totalLessons = uniqueLessonCount();
-  const aiLessonCount = CATEGORIES.find((c) => c.slug === "ai-marketing")?.lessons.length ?? 0;
-
-  const featuredLessons = FEATURED.flatMap((f) => {
-    const cat = CATEGORIES.find((c) => c.slug === f.category);
-    const lesson = cat?.lessons.find((l) => l.slug === f.slug);
-    if (!cat || !lesson) return [];
-    return [{ ...f, cat, lesson }];
-  });
-
-  const itemListLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Featured Marketing Lessons",
-    url: BASE,
-    numberOfItems: featuredLessons.length,
-    itemListElement: featuredLessons.map((f, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `${BASE}/learn/${f.category}/${f.slug}`,
-      name: f.lesson.title,
-    })),
-  };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
 
       {/* 1. Lab-First Hero (Variation D) */}
       <HeroModern totalLessons={totalLessons} totalCategories={CATEGORIES.length} />
@@ -91,93 +61,26 @@ export default function HomePage() {
       {/* 2. Proof strip */}
       <ProofStrip />
 
-      {/* 3. Role-Based Track Switcher */}
-      <LearningPaths />
-
-      {/* 4. Topic areas */}
-      <WorldGrid />
-
-      {/* 5. Real-World Case Studies */}
-      <CaseStudiesSection />
-
-      {/* Dynamic Learning State & Daily Habit Loop */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      {/* 3. Returning-learner state & daily habit loop — surfaced early so
+          anyone who has visited before picks up where they left off. Each
+          child renders nothing for a first-time visitor. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 empty:pt-0">
         <RecentlyViewed />
         <RecommendedNext />
         <ReviewDueBadge />
         <DailyChallenge />
       </div>
 
-      {/* AI Marketing Spotlight */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
-        <Link
-          href="/learn/ai-marketing"
-          className="group flex flex-col sm:flex-row items-start sm:items-center gap-4 p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)] transition-colors"
-        >
-          <div className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)]">
-            <Cpu size={18} strokeWidth={1.5} />
-          </div>
-          <div className="flex-1 min-w-0 font-ui-sans">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-data text-xs text-[var(--accent)] tabular-nums">{aiLessonCount} lessons</span>
-            </div>
-            <h3 className="font-display font-medium text-lg sm:text-xl group-hover:text-[var(--accent)] transition-colors">
-              Using AI in your marketing? Start here
-            </h3>
-            <p className="text-sm text-[var(--muted-foreground)] mt-1 line-clamp-1">
-              How to use AI agents, get cited in AI search answers (GEO), and automate outreach with Clay and n8n.
-            </p>
-          </div>
-          <div className="shrink-0 flex items-center gap-1.5 text-sm text-[var(--accent)] font-medium font-ui-sans">
-            <span>See the lessons</span>
-            <ArrowRight size={16} strokeWidth={1.5} />
-          </div>
-        </Link>
-      </section>
+      {/* 4. Role-Based Track Switcher */}
+      <LearningPaths />
 
-      {/* Featured / Start Here */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="flex items-end justify-between mb-8 pb-4 border-b border-[var(--border)]">
-          <div>
-            <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[var(--foreground)]">Good places to start</h2>
-          </div>
-          <Link
-            href="/learn"
-            className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors font-data"
-          >
-            <span>View all</span>
-            <ArrowRight size={14} strokeWidth={1.5} />
-          </Link>
-        </div>
+      {/* 5. Topic areas (includes the AI world — no separate AI banner) */}
+      <WorldGrid />
 
-        {/* Phones: swipeable row with the next card peeking; sm+: grid */}
-        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
-          {featuredLessons.map((f) => (
-            <Link
-              key={f.slug}
-              href={`/learn/${f.category}/${f.slug}`}
-              className="group flex flex-col shrink-0 w-[80%] snap-start sm:w-auto p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)] transition-colors"
-            >
-              <div className="flex items-center mb-3">
-                <span className="font-data text-xs text-[var(--accent)]">
-                  {f.reason}
-                </span>
-              </div>
-              <h3 className="font-display font-medium text-lg mb-2 group-hover:text-[var(--accent)] transition-colors">
-                {f.lesson.title}
-              </h3>
-              <p className="text-xs text-[var(--muted-foreground)] line-clamp-2 flex-1 font-ui-sans leading-relaxed">
-                {f.lesson.summary}
-              </p>
-              <div className="flex items-center gap-1.5 mt-5 text-xs text-[var(--accent)] font-medium font-ui-sans">
-                <span>Read lesson</span>
-                <ArrowRight size={14} strokeWidth={1.5} />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* 6. Real-World Case Studies */}
+      <CaseStudiesSection />
 
+      {/* 7. Latest from the blog */}
       <LatestArticles />
 
       {/* All topics */}
