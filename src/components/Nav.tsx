@@ -8,9 +8,10 @@ import {
   GraduationCap, LayoutGrid, Brain, Map,
   BookMarked, FileText, Mic2, Wrench,
   SlidersHorizontal, Trophy, Settings, Library, Zap, ClipboardCheck, Briefcase,
-  Compass, Radio, TrendingUp, Megaphone, RotateCcw, LogIn, LogOut, User, ShieldCheck,
+  ArrowRight, RotateCcw, LogIn, LogOut, User, ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BRAND_ICON } from "@/lib/site";
 import { CATEGORY_INDEX } from "@/lib/category-index";
 import { CategoryIcon } from "@/lib/ui-icons";
 import { TOPIC_GROUPS } from "@/lib/topic-groups";
@@ -18,19 +19,12 @@ import ThemeToggle from "@/components/ThemeToggle";
 import StreakBadge from "@/components/StreakBadge";
 import { COMMAND_PALETTE_EVENT } from "@/lib/events";
 
-/**
- * Nav reorganized: 5 top-level items -> 4 (Topics, Learn, Resources, About).
- * "Progress" folded into "Learn" as a labeled section. Small screens have
- * a direct search link in the menu. "Resources" split into Reference
- * vs. Tools sections so GEO Auditor / Compare Tools (interactive utilities)
- * read distinctly from Glossary / Interview Prep (study material).
- */
 const LEARN_SECTIONS = [
   {
-    tabLabel: "Learn",
-    tabIcon: BookOpen,
+    tabLabel: "Learn and practice",
     items: [
-      { href: "/projects",     label: "Practice Projects", icon: ClipboardCheck, desc: "Hands-on work for real companies" },
+      { href: "/learn",        label: "All Lessons",       icon: BookOpen,       desc: "Browse the full curriculum" },
+      { href: "/projects",     label: "Practice Projects", icon: ClipboardCheck, desc: "Practice with company scenarios" },
       { href: "/tracks",       label: "Learning Tracks",   icon: Map,            desc: "Structured paths by goal" },
       { href: "/quizzes",      label: "Quizzes",           icon: Brain,          desc: "Test your knowledge" },
       { href: "/cheat-sheets", label: "Cheat Sheets",      icon: FileText,       desc: "Quick-reference study aids" },
@@ -39,7 +33,6 @@ const LEARN_SECTIONS = [
   },
   {
     tabLabel: "Your Progress",
-    tabIcon: Trophy,
     items: [
       { href: "/portfolio",    label: "My Portfolio", icon: Briefcase,  desc: "Completed projects as evidence" },
       { href: "/skill-map",    label: "Skill Map",    icon: LayoutGrid, desc: "See your progress by category" },
@@ -52,31 +45,23 @@ const LEARN_SECTIONS = [
 const RESOURCE_SECTIONS = [
   {
     tabLabel: "Reference",
-    tabIcon: BookMarked,
     items: [
       { href: "/blog",                label: "Blog",              icon: FileText,   desc: "Articles and practical guides" },
       { href: "/glossary",            label: "Glossary",          icon: BookMarked, desc: "Marketing terms A-Z" },
-      { href: "/interview-questions", label: "Interview Prep",    icon: Mic2,       desc: "Ace your marketing interview" },
+      { href: "/interview-questions", label: "Interview Questions",    icon: Mic2,       desc: "Practice with sample answers" },
+      { href: "/interview-prep",      label: "Interview Prep",    icon: Briefcase,    desc: "Prepare for marketing roles" },
       { href: "/resources",           label: "Curated Resources", icon: Library,    desc: "Newsletters, books, communities" },
     ],
   },
   {
     tabLabel: "Tools",
-    tabIcon: Wrench,
     items: [
-      { href: "/tools",           label: "Tools Directory", icon: Wrench,            desc: "Best marketing tools" },
+      { href: "/tools",           label: "Tools Directory", icon: Wrench,            desc: "Find tools by category" },
       { href: "/compare",         label: "Compare Tools",   icon: SlidersHorizontal, desc: "Side-by-side tool comparison" },
       { href: "/tools/geo-audit", label: "GEO Auditor",     icon: Zap,               desc: "Score any URL for AI citability" },
     ],
   },
 ];
-
-const GROUP_ICONS: Record<string, typeof Compass> = {
-  "Foundations & Strategy": Compass,
-  "Channels": Radio,
-  "Growth & Data": TrendingUp,
-  "Outreach & Events": Megaphone,
-};
 
 type DropId = "topics" | "learn" | "resources" | "account" | null;
 
@@ -84,7 +69,8 @@ function isActiveHref(pathname: string, href: string) {
   if (href === "/cheat-sheets") {
     return pathname.startsWith("/cheat-sheets") || pathname.startsWith("/digital-marketing-cheat-sheet");
   }
-  return pathname.startsWith(href);
+  if (href === "/learn" || href === "/tools") return pathname === href;
+  return pathname === href || pathname.startsWith(href + "/");
 }
 
 /**
@@ -99,9 +85,6 @@ function isActiveHref(pathname: string, href: string) {
 export default function Nav({ authConfigured = false }: { authConfigured?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<DropId>(null);
-  const [activeGroup, setActiveGroup] = useState<string>(TOPIC_GROUPS[0].label);
-  const [activeLearnTab, setActiveLearnTab] = useState<string>(LEARN_SECTIONS[0].tabLabel);
-  const [activeResourceTab, setActiveResourceTab] = useState<string>(RESOURCE_SECTIONS[0].tabLabel);
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const router = useRouter();
@@ -157,7 +140,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
     setOpenDrop((prev) => (prev === id ? null : id));
   }
 
-  const onLearn = pathname.startsWith("/learn");
+  const onLearn = pathname.startsWith("/learn/");
 
   const signedIn = status === "authenticated" && Boolean(session?.user);
   const sessionUser = session?.user as { isAdmin?: boolean; isSuperAdmin?: boolean } | undefined;
@@ -177,12 +160,13 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
     );
 
   const learnActive = LEARN_SECTIONS.some((s) => s.items.some((i) => isActiveHref(pathname, i.href)));
-  const resourceActive = RESOURCE_SECTIONS.some((s) => s.items.some((i) => isActiveHref(pathname, i.href)));
+  const resourceActive = pathname === "/sitemap" || RESOURCE_SECTIONS.some((s) => s.items.some((i) => isActiveHref(pathname, i.href)));
 
   const dropBtn = (id: DropId, label: string, active: boolean) => (
     <button
       onClick={() => toggle(id)}
       aria-expanded={openDrop === id}
+      aria-controls={openDrop === id ? "nav-" + id : undefined}
       className={cn(
         "flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
         active || openDrop === id
@@ -198,104 +182,94 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
     </button>
   );
 
-  // Two-pane flyout (sidebar of section tabs + that section's items), same pattern as
-  // the Topics mega menu below. Anchored to the full header via the caller, never to
-  // the trigger button, so it can't overflow the viewport (Rule 75).
-  const megaMenu = (
-    sections: typeof LEARN_SECTIONS,
-    activeTab: string,
-    setActiveTab: (label: string) => void
-  ) => {
-    const active = sections.find((s) => s.tabLabel === activeTab) ?? sections[0];
-    return (
-      <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(560px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto hidden lg:flex">
-        {/* Sidebar: section tabs */}
-        <div className="w-48 shrink-0 border-r border-[var(--border)] bg-[var(--muted)]/30 p-2">
-          {sections.map((section) => {
-            const TabIcon = section.tabIcon;
-            const isActive = section.tabLabel === activeTab;
-            return (
-              <button
-                key={section.tabLabel}
-                onMouseEnter={() => setActiveTab(section.tabLabel)}
-                aria-pressed={isActive}
-                onClick={() => setActiveTab(section.tabLabel)}
-                className={cn(
-                  "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm font-medium text-left transition-colors",
-                  isActive
-                    ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--card)]/60 hover:text-[var(--foreground)]"
-                )}
-              >
-                <TabIcon size={14} className={cn("shrink-0", isActive ? "text-[var(--accent)]" : "")} />
-                <span className="truncate flex-1">{section.tabLabel}</span>
-                <ChevronDown size={12} className="shrink-0 -rotate-90 opacity-50" />
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Content: active tab's items */}
-        <div className="flex-1 min-w-0 p-2">
-          {active.items.map((item) => {
-            const Icon = item.icon;
-            const itemActive = isActiveHref(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors",
-                  itemActive
-                    ? "bg-[var(--accent)]/10 text-[var(--foreground)]"
-                    : "hover:bg-[var(--muted)] text-[var(--foreground)]"
-                )}
-              >
-                <Icon size={16} className="shrink-0 mt-0.5 text-[var(--accent)]" />
-                <div>
-                  <div className="text-sm font-medium">{item.label}</div>
-                  <div className="text-xs text-[var(--muted-foreground)]">{item.desc}</div>
-                </div>
+  // The header is the positioning context. Each disclosure follows its trigger in tab order.
+  const panel = "absolute top-full mt-2 left-1/2 -translate-x-1/2 rounded-2xl border border-border bg-card shadow-xl max-h-[calc(100dvh-5rem)] overflow-auto";
+  const menuLinks = (id: "learn" | "resources", sections: typeof LEARN_SECTIONS) => (
+    <div id={"nav-" + id} className={cn(panel, "w-[min(46rem,calc(100vw-4rem))]")}>
+      <div className="grid grid-cols-2 divide-x divide-border">
+        {sections.map(section => (
+          <div key={section.tabLabel} className="p-4">
+            <p className="px-3 pt-1 pb-3 text-sm font-semibold text-muted-foreground">{section.tabLabel}</p>
+            {section.items.map(({ href, icon: Icon, label, desc }) => (
+              <Link key={href} href={href} prefetch={false}
+                aria-current={pathname === href ? "page" : undefined}
+                className={cn("flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-muted", isActiveHref(pathname, href) && "bg-muted")}>
+                <Icon size={17} aria-hidden className="shrink-0 mt-0.5 text-accent" />
+                <span className="text-sm font-medium">{label}
+                  <span className="block text-xs mt-0.5 font-normal text-muted-foreground">{desc}</span>
+                </span>
               </Link>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
-    );
-  };
+      <div className="flex items-center justify-between bg-muted px-7 py-4 text-sm">
+        <Link href="/search" className="flex items-center gap-2 hover:underline"><Search size={15} aria-hidden />Search the academy</Link>
+        <Link href="/sitemap" prefetch={false} className="flex items-center gap-2 text-accent font-medium hover:underline">Browse the sitemap <ArrowRight size={15} aria-hidden /></Link>
+      </div>
+    </div>
+  );
 
   return (
-    <header ref={navRef} className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <header ref={navRef}
+      onClick={event => {
+        if ((event.target as Element).closest("a")) {
+          setMobileOpen(false);
+          setOpenDrop(null);
+        }
+      }} className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
       <div
         className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-semibold text-lg shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" width={28} height={28} alt="" className="rounded-md" />
+          <img src={BRAND_ICON} width={28} height={28} alt="" className="rounded-md" />
           <span className="hidden sm:inline">Marketing Academy</span>
           <span className="sm:hidden font-semibold">Academy</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5 relative">
-
-          {/* Topics dropdown trigger (panel itself is anchored to the full header below,
-              not to this button, so it never overflows the viewport when Topics sits
-              near the left edge of a wide screen) */}
-          <div className="relative">
-            {dropBtn("topics", "Topics", onLearn)}
-          </div>
-
-          {/* Learn dropdown trigger (panel anchored to the full header below) */}
-          <div className="relative">
-            {dropBtn("learn", "Learn", learnActive)}
-          </div>
-
-          {/* Resources dropdown trigger (panel anchored to the full header below) */}
-          <div className="relative">
-            {dropBtn("resources", "Resources", resourceActive)}
-          </div>
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5"
+          onBlur={event => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && openDrop !== "account") setOpenDrop(null);
+          }}>
+          {dropBtn("topics", "Topics", onLearn)}
+          {openDrop === "topics" && (
+            <div id="nav-topics" className={cn(panel, "w-[calc(100%-4rem)]")}>
+              <div className="grid grid-cols-4 gap-4 p-5">
+                {TOPIC_GROUPS.map(group => (
+                  <div key={group.label}>
+                    <p className="px-2 pb-3 font-semibold text-sm text-muted-foreground">{group.label}</p>
+                    {group.slugs.map(slug => {
+                      const cat = CATEGORY_INDEX.find(c => c.slug === slug);
+                      if (!cat) return null;
+                      const href = "/learn/" + slug;
+                      return (
+                        <Link href={href} key={slug} prefetch={false}
+                          aria-current={pathname === href ? "page" : undefined}
+                          className={cn("flex items-start gap-2.5 px-2 py-2.5 text-sm font-medium rounded-lg hover:bg-muted",
+                            isActiveHref(pathname, href) && "bg-muted")}>
+                          <CategoryIcon slug={slug} size={16} className="shrink-0 mt-0.5 text-accent" />
+                          {cat.title}
+                          <span className="ml-auto text-xs leading-5 tabular-nums text-muted-foreground">{cat.lessonCount}<span className="sr-only"> lessons</span></span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between bg-muted px-7 py-4 text-sm">
+                <Link href="/learn" className="flex items-center gap-2 text-accent font-medium hover:underline">
+                  Browse all {CATEGORY_INDEX.length} topics <ArrowRight size={15} aria-hidden />
+                </Link>
+                <Link href="/skill-map" className="flex items-center gap-2 hover:underline"><Map size={15} aria-hidden />My progress map</Link>
+              </div>
+            </div>
+          )}
+          {dropBtn("learn", "Learn", learnActive)}
+          {openDrop === "learn" && menuLinks("learn", LEARN_SECTIONS)}
+          {dropBtn("resources", "Resources", resourceActive)}
+          {openDrop === "resources" && menuLinks("resources", RESOURCE_SECTIONS)}
 
           {/* About */}
           <Link
@@ -311,110 +285,17 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
           </Link>
         </nav>
 
-        {/* Topics mega menu panel — a two-pane flyout (sidebar of discipline tabs on
-            the left, that group's topics on the right), anchored to the full header
-            (not the small Topics button) so its left edge always lines up with the
-            page's left padding and it never overflows the viewport on wide screens. */}
-        {openDrop === "topics" && (
-          <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(780px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto hidden lg:flex">
-            {/* Sidebar: discipline tabs */}
-            <div className="w-52 shrink-0 border-r border-[var(--border)] bg-[var(--muted)]/30 p-2">
-              <p className="px-2.5 pt-1.5 pb-2 text-xs text-[var(--muted-foreground)] font-semibold">
-                Browse
-              </p>
-              {TOPIC_GROUPS.map((group) => {
-                const GroupIcon = GROUP_ICONS[group.label] ?? Compass;
-                const active = group.label === activeGroup;
-                return (
-                  <button
-                    key={group.label}
-                    onMouseEnter={() => setActiveGroup(group.label)}
-                    aria-pressed={active}
-                    onClick={() => setActiveGroup(group.label)}
-                    className={cn(
-                      "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium text-left transition-colors",
-                      active
-                        ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
-                        : "text-[var(--muted-foreground)] hover:bg-[var(--card)]/60 hover:text-[var(--foreground)]"
-                    )}
-                  >
-                    <GroupIcon size={14} className={cn("shrink-0", active ? "text-[var(--accent)]" : "")} />
-                    <span className="flex-1 leading-tight">{group.label}</span>
-                    <ChevronDown size={12} className="shrink-0 -rotate-90 opacity-50" />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Content: active group's topics */}
-            <div className="flex-1 min-w-0 p-3.5">
-              <p className="px-1 pb-2 text-xs text-[var(--muted-foreground)] font-semibold">
-                {activeGroup}
-              </p>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
-                {TOPIC_GROUPS.find((g) => g.label === activeGroup)?.slugs.map((slug) => {
-                  const cat = CATEGORY_INDEX.find((c) => c.slug === slug);
-                  if (!cat) return null;
-                  const active = pathname.startsWith(`/learn/${slug}`);
-                  return (
-                    <Link
-                      key={slug}
-                      href={`/learn/${slug}`}
-                      className={cn(
-                        "flex items-start gap-2 px-2 py-2 rounded-lg transition-colors",
-                        active
-                          ? "bg-[var(--accent)]/10 text-[var(--foreground)]"
-                          : "hover:bg-[var(--muted)] text-[var(--foreground)]"
-                      )}
-                    >
-                      <CategoryIcon slug={cat.slug} size={18} className="shrink-0 mt-0.5 text-[var(--muted-foreground)]" />
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium leading-snug">{cat.title}</div>
-                        <div className="text-xs text-[var(--muted-foreground)]">
-                          {cat.lessonCount} lessons
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className="mt-2 pt-3 border-t border-[var(--border)] flex items-center justify-between">
-                <Link
-                  href="/learn"
-                  className="flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:opacity-80 transition-opacity"
-                >
-                  Browse all topics
-                  <ChevronDown size={13} className="-rotate-90" />
-                </Link>
-                <Link
-                  href="/skill-map"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--muted)] transition-colors"
-                >
-                  <Map size={13} />
-                  My progress map
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Learn mega menu panel — same two-pane pattern as Topics, anchored to the
-            full header so it never overflows the viewport (Rule 75). */}
-        {openDrop === "learn" && megaMenu(LEARN_SECTIONS, activeLearnTab, setActiveLearnTab)}
-
-        {/* Resources mega menu panel — same two-pane pattern as Topics. */}
-        {openDrop === "resources" && megaMenu(RESOURCE_SECTIONS, activeResourceTab, setActiveResourceTab)}
-
         {/* Actions */}
         <div className="flex items-center gap-1">
-          <StreakBadge />
+          <div className="hidden min-[390px]:block lg:hidden xl:block"><StreakBadge /></div>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent(COMMAND_PALETTE_EVENT))}
             className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors border border-[var(--border)]"
             aria-label="Open command palette"
             title="Command palette (Ctrl+K)"
           >
-            <Search size={13} />
+            <Search size={14} />
+            <span className="hidden xl:inline">Search</span>
             <kbd className="font-sans">⌘K</kbd>
           </button>
           <ThemeToggle />
@@ -523,6 +404,10 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
             Search the academy
           </Link>
 
+          <Link href="/sitemap" prefetch={false} className={mobileLinkCls(pathname === "/sitemap")}>
+            <Map size={16} aria-hidden /> Sitemap
+          </Link>
+
           {/* Topics, Learn, Resources are collapsed accordions so the menu opens
               short (all 21 topics behind one tap instead of a long inline dump). */}
           <details className={mobileAccordionCls}>
@@ -536,7 +421,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
                   <p className="text-xs font-medium text-[var(--muted-foreground)] mb-1.5 px-1 font-semibold">
                     {group.label}
                   </p>
-                  <div className="grid grid-cols-2 gap-1">
+                  <div className="grid min-[480px]:grid-cols-2 gap-1">
                     {group.slugs.map((slug) => {
                       const cat = CATEGORY_INDEX.find((c) => c.slug === slug);
                       if (!cat) return null;
@@ -552,8 +437,8 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
                               : "text-[var(--foreground)] hover:bg-[var(--muted)]"
                           )}
                         >
-                          <CategoryIcon slug={cat.slug} size={16} className="text-[var(--muted-foreground)]" />
-                          <span className="font-medium text-xs truncate">{cat.title}</span>
+                          <CategoryIcon slug={cat.slug} size={16} className="shrink-0 text-muted-foreground" />
+                          <span className="font-medium text-sm">{cat.title}</span>
                         </Link>
                       );
                     })}

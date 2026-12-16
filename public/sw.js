@@ -1,9 +1,4 @@
-const CACHE_NAME = "ma-v3";
-const STATIC_EXTENSIONS = [".js", ".css", ".woff", ".woff2", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico"];
-
-function isStaticAsset(url) {
-  return STATIC_EXTENSIONS.some((ext) => url.pathname.endsWith(ext));
-}
+const CACHE_NAME = "ma-v4";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -15,7 +10,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
-      Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n)))
+      Promise.all(names.filter((n) => /^ma-v\d+$/.test(n) && n !== CACHE_NAME).map((n) => caches.delete(n)))
     )
   );
   self.clients.claim();
@@ -28,7 +23,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.pathname.startsWith("/api/")
     || url.pathname.startsWith("/u/") || url.pathname.startsWith("/profile")) return;
 
-  if (isStaticAsset(url)) {
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/_next/static/")) {
     // Cache-first for hashed static assets (safe - URLs change when content changes)
     event.respondWith(
       caches.match(event.request).then(
@@ -44,7 +40,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML pages - always get fresh content, fall back to cache offline
+  // HTML and stable public URLs such as /icon.svg can change in place. Keep an offline fallback.
   event.respondWith(
     fetch(event.request)
       .then((res) => {

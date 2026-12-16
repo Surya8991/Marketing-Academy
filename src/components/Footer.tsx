@@ -1,157 +1,96 @@
 import Link from "next/link";
-import { ExternalLink, Rss } from "lucide-react";
-import { CATEGORIES } from "@/lib/curriculum";
+import { ArrowRight, ExternalLink, Rss } from "lucide-react";
+import { CATEGORY_INDEX } from "@/lib/category-index";
+import { BRAND_ICON } from "@/lib/site";
 
-const LEARN_LINKS = [
-  { href: "/learn",         label: "Browse All Lessons" },
-  { href: "/projects",      label: "Practice Projects" },
-  { href: "/tracks",        label: "Learning Tracks" },
-  { href: "/quizzes",       label: "Quizzes" },
+const sections = [
+  {
+    title: "Learn",
+    links: [
+      ["/learn", "All lessons"],
+      ["/tracks", "Learning tracks"],
+      ["/projects", "Practice projects"],
+      ["/quizzes", "Quizzes"],
+      ["/cheat-sheets", "Cheat sheets"],
+    ],
+  },
+  {
+    title: "Explore topics",
+    links: ["fundamentals", "seo", "ai-marketing", "analytics", "growth"].map(slug => {
+      const category = CATEGORY_INDEX.find(c => c.slug === slug)!;
+      return ["/learn/" + slug, category.title];
+    }),
+  },
+  {
+    title: "Resources",
+    links: [
+      ["/blog", "Blog"],
+      ["/glossary", "Glossary"],
+      ["/resources", "Curated resources"],
+      ["/interview-prep", "Interview prep"],
+      ["/interview-questions", "Interview questions"],
+    ],
+  },
+  {
+    title: "Tools and guides",
+    links: [
+      ["/tools", "Tools directory"],
+      ["/compare", "Compare tools"],
+      ["/tools/geo-audit", "GEO auditor"],
+      ["/digital-marketing-cheat-sheet", "Marketing cheat sheet"],
+      ["/search", "Search the academy"],
+    ],
+  },
 ];
-
-const RESOURCE_LINKS = [
-  { href: "/blog",                 label: "Blog" },
-  { href: "/glossary",             label: "Glossary" },
-  { href: "/resources",            label: "Curated Resources" },
-  { href: "/cheat-sheets",         label: "Cheat Sheets" },
-  { href: "/tools",                label: "Tools Directory" },
-  { href: "/about",                label: "About" },
-];
-
-// Stage 5.4: was "Layruss98266", a dead URL. Correct owner is Surya8991.
-const GITHUB_URL = "https://github.com/Surya8991/Marketing-Academy";
 
 export default function Footer() {
-  const topTopics = CATEGORIES.slice(0, 6);
-
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--card)] mt-20">
+    <footer className="border-t border-border bg-card mt-20 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Top grid */}
-        <div className="py-10 grid gap-8 grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-
-          {/* Brand */}
-          <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 font-semibold text-lg mb-3">
+        <div className="py-10 grid gap-9 lg:grid-cols-[1fr_3fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2 font-semibold text-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.svg" width={28} height={28} alt="" className="rounded-md" />
+              <img src={BRAND_ICON} width={28} height={28} alt="" className="rounded-md" />
               Marketing Academy
             </Link>
-            <p className="text-sm text-[var(--muted-foreground)] leading-relaxed mb-5">
-              Free, plain-English marketing education. From first principles to AI-era tactics, with real examples and curated resources for every level.
+            <p className="text-muted-foreground leading-relaxed mt-3 mb-4 max-w-sm">
+              Learn marketing for free. Start with the fundamentals, then put each skill to work on a project.
             </p>
-            <div className="flex items-center gap-3">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="flex items-center gap-1.5 p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors text-xs"
-              >
-                <ExternalLink size={16} strokeWidth={1.5} />
-                GitHub
-              </a>
-              <a
-                href="/feed.xml"
-                aria-label="RSS Feed"
-                className="p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors"
-              >
-                <Rss size={16} strokeWidth={1.5} />
-              </a>
-            </div>
+            <Link href="/learn/fundamentals/what-is-marketing" className="inline-flex items-center gap-2 font-medium text-accent hover:underline">
+              Start your first lesson <ArrowRight size={16} aria-hidden />
+            </Link>
           </div>
-
-          {/* Learn */}
-          <div>
-            <p className="text-xs font-medium text-[var(--foreground)] mb-4">
-              Learn
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {LEARN_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-                  >
-                    {link.label}
+          <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-7">
+            {sections.map(({ title, links }) => (
+              <div key={title}>
+                <p className="font-semibold mb-3">{title}</p>
+                <ul>
+                  {links.map(([href, label]) => (
+                    <li key={href}>
+                      <Link href={href} prefetch={false} className="inline-block text-muted-foreground py-1.5 hover:underline hover:text-foreground">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+                {title === "Explore topics" && (
+                  <Link href="/sitemap#topics" prefetch={false} className="inline-flex gap-1.5 items-center text-accent py-1.5 font-medium hover:underline">
+                    All {CATEGORY_INDEX.length} topics <ArrowRight size={14} aria-hidden />
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <p className="text-xs font-medium text-[var(--foreground)] mb-4">
-              Resources
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {RESOURCE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              {/* Plain <a>: /sitemap.xml is a route handler, not a page, so skip Link prefetch */}
-              <li>
-                <a
-                  href="/sitemap.xml"
-                  className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-                >
-                  Sitemap
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Topics, top 6 + browse-all (full 21-category browse already lives in the Nav mega menu) */}
-          <div>
-            <p className="text-xs font-medium text-[var(--foreground)] mb-4">
-              Topics
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {topTopics.map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    href={`/learn/${cat.slug}`}
-                    className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-                  >
-                    {cat.title}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-1">
-                <Link
-                  href="/learn"
-                  className="text-[var(--accent)] hover:opacity-80 font-medium transition-opacity text-xs"
-                >
-                  Browse all {CATEGORIES.length} topics &rarr;
-                </Link>
-              </li>
-            </ul>
-          </div>
+                )}
+              </div>
+            ))}
+          </nav>
         </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-[var(--border)] py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
-          <p>
-            &copy; {new Date().getFullYear()} Marketing Academy: Free and open source.
-          </p>
-          <div className="flex items-center gap-4">
-            <span>Built for marketers who learn by doing.</span>
-            <Link href="/about" className="hover:text-[var(--foreground)] transition-colors">About</Link>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--foreground)] transition-colors"
-            >
-              GitHub
+        {/* Leave the fixed Back to top button clear of the final links and copyright. */}
+        <div className="border-t border-border pt-6 pb-20 md:pb-6 md:pr-16 flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-5 text-muted-foreground">
+          <p className="text-xs">&copy; {new Date().getFullYear()} Marketing Academy. Free and open source.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link href="/about" className="hover:underline">About</Link>
+            <Link href="/sitemap" prefetch={false} className="font-medium text-foreground hover:underline">Sitemap</Link>
+            <a href="/sitemap.xml" className="hover:underline">XML sitemap</a>
+            <a href="/feed.xml" className="flex items-center gap-1.5 hover:underline"><Rss size={14} aria-hidden />RSS</a>
+            <a href="https://github.com/Surya8991/Marketing-Academy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline">
+              GitHub <ExternalLink size={14} aria-hidden />
             </a>
           </div>
         </div>
