@@ -34,12 +34,25 @@ Kahneman did not invent the dual-process idea, psychologists Keith Stanovich and
 
 The catch: System 2 is lazy. It only switches on when System 1 hits something it cannot solve, a surprise price, a confusing checkout, a claim that feels off. Most of the time, System 2 just rubber-stamps whatever System 1 already wanted.
 
-<Mermaid chart={`graph TD
-  A[Stimulus: ad, page, price] --> B{System 1: gut reaction}
-  B -->|Feels right| C[Buy / click / scroll]
-  B -->|Friction or surprise| D[System 2 wakes up]
-  D -->|Justifies the gut| C
-  D -->|Rejects| E[Abandon]`} />
+<VerticalFlow
+  title="Fast and deliberate decisions"
+  icon="Brain"
+  nodes={{
+    "A": "Stimulus: ad, page, price",
+    "B": "System 1: gut reaction",
+    "C": "Buy / click / scroll",
+    "D": "System 2 wakes up",
+    "E": "Abandon"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Feels right"],
+    ["B","D","Friction or surprise"],
+    ["D","C","Justifies the gut"],
+    ["D","E","Rejects"]
+  ]}
+/>
 
 ## Why Marketers Care (2024/2025 examples)
 

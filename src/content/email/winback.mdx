@@ -58,16 +58,34 @@ Dr. Squatch, a DTC men's grooming brand, ran a segmented win-back flow through K
 
 Win-back campaigns follow a five-step framework: detect inactivity, segment the dormant audience, run an escalating sequence, sunset non-responders, then measure.
 
-<Mermaid chart={`flowchart TD
-    A[Subscriber triggers dormancy rule\n90 to 180 days no open or click] --> B[Segment by recency\nRecently lapsed vs deep sleepers]
-    B --> C[Email 1: Value reminder\nDay 0: what they have been missing]
-    C --> D[Email 2: Soft incentive\nDay 7: discount or exclusive content]
-    D --> E[Email 3: Preference center\nDay 14: offer fewer emails option]
-    E --> F[Email 4: Sunset email\nDay 21: click to stay or be removed]
-    F --> G{Engaged at any point?}
-    G -- Yes --> H[Return to active segment\nReset engagement clock]
-    G -- No --> I[Move to suppression list\nStop all marketing sends]
-    I --> J[Hard remove after 30 days\nProtects sender reputation]`} />
+<VerticalFlow
+  title="The win-back sequence"
+  icon="Mail"
+  nodes={{
+    "A": "Subscriber triggers dormancy rule\n90 to 180 days no open or click",
+    "B": "Segment by recency\nRecently lapsed vs deep sleepers",
+    "C": "Email 1: Value reminder\nDay 0: what they have been missing",
+    "D": "Email 2: Soft incentive\nDay 7: discount or exclusive content",
+    "E": "Email 3: Preference center\nDay 14: offer fewer emails option",
+    "F": "Email 4: Sunset email\nDay 21: click to stay or be removed",
+    "G": "Engaged at any point?",
+    "H": "Return to active segment\nReset engagement clock",
+    "I": "Move to suppression list\nStop all marketing sends",
+    "J": "Hard remove after 30 days\nProtects sender reputation"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"],
+    ["I","J"]
+  ]}
+/>
 
 **Step 1, Define dormancy precisely.** Build your trigger using multiple behavioral signals, not just opens. Apple Mail Privacy Protection inflates [open rates](/learn/email/email-analytics) for roughly half of iOS users, making opens an unreliable solo signal. Use "no click AND no purchase AND no site visit in X days" for a cleaner definition.
 

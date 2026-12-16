@@ -26,14 +26,29 @@ Nobody hands you a map for a marketing career. You pick a channel, get good at i
 
 None of these is objectively better. They are different bets on what makes you valuable five years from now.
 
-<Mermaid chart={`graph TD
-    A[Early career\nbroad exposure] --> B{What energizes you?}
-    B -->|Owning one channel deeply| C[Specialist track]
-    B -->|Connecting strategy across channels| D[Generalist track]
-    C --> E{Enjoy managing people?}
-    D --> E
-    E -->|Yes| F[Leadership track]
-    E -->|No| G[Stay deep as senior IC]`} />
+<VerticalFlow
+  title="Paths through a marketing career"
+  icon="Users"
+  nodes={{
+    "A": "Early career\nbroad exposure",
+    "B": "What energizes you?",
+    "C": "Specialist track",
+    "D": "Generalist track",
+    "E": "Enjoy managing people?",
+    "F": "Leadership track",
+    "G": "Stay deep as senior IC"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Owning one channel deeply"],
+    ["B","D","Connecting strategy across channels"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"]
+  ]}
+/>
 
 ## How to Decide, Not Guess
 

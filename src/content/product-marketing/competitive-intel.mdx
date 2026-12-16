@@ -120,17 +120,30 @@ Weekly: update active battlecards. Monthly: publish a competitive digest. Quarte
 
 ## Competitive Landscape Mapping
 
-<Mermaid chart={`
-graph TD
-    A[Signal Collection] --> B[Processing and Tagging]
-    B --> C[Analysis]
-    C --> D[Sales Battlecards]
-    C --> E[Product Digest]
-    C --> F[Executive Summary]
-    D --> G[Deal Activation]
-    G --> H[Win/Loss Tracking]
-    H --> A
-`} />
+<VerticalFlow
+  title="Turning competitor signals into action"
+  icon="Target"
+  nodes={{
+    "A": "Signal Collection",
+    "B": "Processing and Tagging",
+    "C": "Analysis",
+    "D": "Sales Battlecards",
+    "E": "Product Digest",
+    "F": "Executive Summary",
+    "G": "Deal Activation",
+    "H": "Win/Loss Tracking"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["G","H"],
+    ["H","A"]
+  ]}
+/>
 
 The feedback loop from win/loss tracking back to collection is what makes CI compounding. Each deal outcome reveals which signals were predictive and which were noise, sharpening future collection priorities.
 

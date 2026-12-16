@@ -43,15 +43,31 @@ That is why the ROI numbers hold up even as digital spend keeps climbing. Experi
 
 Not every event serves the same goal, and treating them interchangeably is the fastest way to waste a budget.
 
-<Mermaid chart={`graph TD
-    A[Marketing goal] --> B[Owned events\nconferences, user summits]
-    A --> C[Sponsored / trade show\npresence at industry events]
-    A --> D[Field / regional events\nlocal meetups, dinners]
-    A --> E[Experiential activations\npop-ups, brand installations]
-    B --> F[Deep relationships\nexisting customers]
-    C --> G[Broad pipeline\nnew market awareness]
-    D --> H[Account-based\ntargeted regional accounts]
-    E --> I[Brand memory\nemotional connection]`} />
+<VerticalFlow
+  title="Choosing an event format"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Marketing goal",
+    "B": "Owned events\nconferences, user summits",
+    "C": "Sponsored / trade show\npresence at industry events",
+    "D": "Field / regional events\nlocal meetups, dinners",
+    "E": "Experiential activations\npop-ups, brand installations",
+    "F": "Deep relationships\nexisting customers",
+    "G": "Broad pipeline\nnew market awareness",
+    "H": "Account-based\ntargeted regional accounts",
+    "I": "Brand memory\nemotional connection"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"]
+  ]}
+/>
 
 **Owned events**, your own conference or user summit, give you full control of the room, the agenda, and the guest list. They are expensive to run but unmatched for deepening relationships with customers you already have.
 

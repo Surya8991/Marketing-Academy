@@ -77,17 +77,35 @@ Run the two funnels as two separate testing tracks with a shared cadence, so nei
 4. **Test in-app changes on cohorts, not aggregate rates.** Segment trial-to-paid by channel and by day-zero behavior. Strong installs with weak trial starts points at message mismatch, not onboarding UX.
 5. **Re-check retention whenever you touch the paywall or access model.** A conversion lift paired with a retention drop is not a win, run both metrics in the same readout.
 
-<Mermaid chart={`flowchart TD
-    A[Store impression] --> B[Page view\ntap-through]
-    B --> C[Install]
-    C --> D[Onboarding\nfirst session]
-    D --> E{Trial started\nsame day?}
-    E -- Yes --> F[Trial period]
-    E -- No --> G[Mostly lost,\nfix onboarding first]
-    F --> H{Converts\nto paid?}
-    H -- Yes --> I[Paying user]
-    H -- No --> J[Diagnose:\npaywall or upstream leak?]
-    J --> D`} />
+<VerticalFlow
+  title="From store impression to in-app action"
+  icon="Smartphone"
+  nodes={{
+    "A": "Store impression",
+    "B": "Page view\ntap-through",
+    "C": "Install",
+    "D": "Onboarding\nfirst session",
+    "E": "Trial started\nsame day?",
+    "F": "Trial period",
+    "G": "Mostly lost,\nfix onboarding first",
+    "H": "Converts\nto paid?",
+    "I": "Paying user",
+    "J": "Diagnose:\npaywall or upstream leak?"
+  }}
+  decisions={["E","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["F","H"],
+    ["H","I","Yes"],
+    ["H","J","No"],
+    ["J","D"]
+  ]}
+/>
 
 ---
 

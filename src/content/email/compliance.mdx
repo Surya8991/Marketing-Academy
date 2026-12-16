@@ -32,28 +32,52 @@ On September 4, 2024, the [FTC published its case against Verkada](https://www.f
 
 Use the diagram to identify the checks to investigate. Several branches can apply to one campaign.
 
-<Mermaid chart={`flowchart TD
-    A[Proposed email] --> B{Which rules apply?}
-    B --> C[US CAN-SPAM]
-    B --> D[Canadian CASL]
-    B --> E[European privacy and channel rules]
-
-    C --> C1[Check commercial purpose]
-    C1 --> C2[Honest From name and subject line]
-    C2 --> C3[Physical postal address in every email]
-    C3 --> C4[Working unsubscribe link]
-    C4 --> C5[Honor opt-out within 10 business days]
-
-    D --> D1[Opt-in model: express or implied consent required]
-    D1 --> D2[Express: unchecked checkbox or signed form]
-    D2 --> D3[Check dates for any implied consent]
-    D3 --> D4[Identify sender clearly in every message]
-    D4 --> D5[Honor opt-out within 10 business days]
-
-    E --> E1[Check local electronic marketing rules]
-    E1 --> E2[Identify lawful basis]
-    E2 --> E3[Record evidence]
-    E3 --> E4[Honor objections and withdrawals]`} />
+<VerticalFlow
+  title="Reviewing a proposed email"
+  icon="Mail"
+  nodes={{
+    "A": "Proposed email",
+    "B": "Which rules apply?",
+    "C": "US CAN-SPAM",
+    "D": "Canadian CASL",
+    "E": "European privacy and channel rules",
+    "C1": "Check commercial purpose",
+    "C2": "Honest From name and subject line",
+    "C3": "Physical postal address in every email",
+    "C4": "Working unsubscribe link",
+    "C5": "Honor opt-out within 10 business days",
+    "D1": "Opt-in model: express or implied consent required",
+    "D2": "Express: unchecked checkbox or signed form",
+    "D3": "Check dates for any implied consent",
+    "D4": "Identify sender clearly in every message",
+    "D5": "Honor opt-out within 10 business days",
+    "E1": "Check local electronic marketing rules",
+    "E2": "Identify lawful basis",
+    "E3": "Record evidence",
+    "E4": "Honor objections and withdrawals"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","C1"],
+    ["C1","C2"],
+    ["C2","C3"],
+    ["C3","C4"],
+    ["C4","C5"],
+    ["D","D1"],
+    ["D1","D2"],
+    ["D2","D3"],
+    ["D3","D4"],
+    ["D4","D5"],
+    ["E","E1"],
+    ["E1","E2"],
+    ["E2","E3"],
+    ["E3","E4"]
+  ]}
+/>
 
 **CAN-SPAM -- the six requirements per email:**
 

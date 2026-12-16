@@ -39,15 +39,30 @@ Suppose someone clicks your coffee maker link and adds both the machine and a ba
 
 Amazon is the biggest example of a broader category: affiliate programs run by the marketplace itself rather than by an individual brand. Walmart, Target, and Etsy all run their own versions.
 
-<Mermaid chart={`graph TD
-    A[Shopper clicks affiliate link] --> B[Marketplace program\nAmazon, Walmart, Target, Etsy]
-    A --> C[Brand-run program\nsingle company, single catalog]
-    B --> D[Products from many brands]
-    B --> E[Check category exclusions]
-    C --> F[Products from one brand]
-    C --> G[Check eligible offers]
-    D --> H[Compare earnings per click]
-    F --> H`} />
+<VerticalFlow
+  title="Tracing an affiliate purchase"
+  icon="ShoppingCart"
+  nodes={{
+    "A": "Shopper clicks affiliate link",
+    "B": "Marketplace program\nAmazon, Walmart, Target, Etsy",
+    "C": "Brand-run program\nsingle company, single catalog",
+    "D": "Products from many brands",
+    "E": "Check category exclusions",
+    "F": "Products from one brand",
+    "G": "Check eligible offers",
+    "H": "Compare earnings per click"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["C","G"],
+    ["D","H"],
+    ["F","H"]
+  ]}
+/>
 
 The differences that actually matter:
 

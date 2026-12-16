@@ -77,15 +77,28 @@ PR is not one job, it is four related ones, and most communications teams staff 
 
 **Internal comms** keeps employees informed and aligned, because a workforce that finds out about layoffs from Twitter before their own inbox becomes its own PR crisis.
 
-<Mermaid chart={`graph TD
-    A[Organization] --> B[Media Relations\npitch journalists]
-    A --> C[Crisis Comms\nmanage the failure]
-    A --> D[Thought Leadership\nbuild authority]
-    A --> E[Internal Comms\nalign employees]
-    B --> F[Public Trust]
-    C --> F
-    D --> F
-    E --> F`} />
+<VerticalFlow
+  title="How public relations connects audiences"
+  icon="Megaphone"
+  nodes={{
+    "A": "Organization",
+    "B": "Media Relations\npitch journalists",
+    "C": "Crisis Comms\nmanage the failure",
+    "D": "Thought Leadership\nbuild authority",
+    "E": "Internal Comms\nalign employees",
+    "F": "Public Trust"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"]
+  ]}
+/>
 
 Each discipline feeds the same asset: public trust. Lose it in one area and the other three get harder overnight.
 

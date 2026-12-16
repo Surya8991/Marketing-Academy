@@ -113,11 +113,22 @@ Close the loop or you are guessing:
 - Survey reps on content usefulness every quarter
 - Review ramp time for each new-hire cohort after onboarding updates
 
-<Mermaid chart={`flowchart TD
-    A["Discover: Call Reviews, Rep Interviews, Lost Deal Analysis"] --> B["Create: Battlecards, Decks, Objection Guides, Onboarding"]
-    B --> C["Deliver: Live Training, LMS, Content Platform, Role-Play"]
-    C --> D["Measure: Usage Rate, Win Rate, Ramp Time, Rep Feedback"]
-    D --> A`} />
+<VerticalFlow
+  title="Building sales enablement materials"
+  icon="Target"
+  nodes={{
+    "A": "Discover: Call Reviews, Rep Interviews, Lost Deal Analysis",
+    "B": "Create: Battlecards, Decks, Objection Guides, Onboarding",
+    "C": "Deliver: Live Training, LMS, Content Platform, Role-Play",
+    "D": "Measure: Usage Rate, Win Rate, Ramp Time, Rep Feedback"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","A"]
+  ]}
+/>
 
 ## Key Deliverables Explained
 

@@ -49,18 +49,34 @@ Reach for schema markup when:
 
 ## How It Works
 
-<Mermaid chart={`
-flowchart LR
-  A[Page Content] --> B[Write JSON-LD Schema]
-  B --> C[Validate: Rich Results Test]
-  C --> D{Errors Found?}
-  D -- Yes --> B
-  D -- No --> E[Google Crawls Page]
-  E --> F[Rich Result Eligibility]
-  F --> G{Rich result shown?}
-  G -- Yes --> H[Measure clicks and sales]
-  G -- No --> I[Review guidelines and indexing]
-`} />
+<LessonFlow
+  title="From page content to rich results"
+  icon="CodeXml"
+  blocks={[
+    {
+      symbols: ["FileText", "CodeXml", "BadgeCheck"],
+      steps: [
+        "Start with the page content",
+        "Write JSON-LD schema",
+        "Validate with the Rich Results Test",
+      ],
+    },
+    {
+      heading: "Did the test find errors?",
+      routes: [
+        ["Yes", "Revise the JSON-LD and validate again"],
+        ["No", "Google crawls the page and checks rich result eligibility"],
+      ],
+    },
+    {
+      heading: "Did a rich result appear?",
+      routes: [
+        ["Yes", "Measure clicks and sales"],
+        ["No", "Review the guidelines and check indexing"],
+      ],
+    },
+  ]}
+/>
 
 Google supports JSON-LD, Microdata and RDFa. Its preferred format, JSON-LD, sits inside a `<script>` element in the page’s `<head>` or `<body>` and leaves the visible layout intact.
 
@@ -166,28 +182,15 @@ Schema App reports a change on its own pages. Its experience gives you a hypothe
 
 Track rich result impressions separately from citations. For example, a price can appear in a product listing even when an AI answer links to a different store.
 
-<Mermaid chart={`
-mindmap
-  root((Schema Markup))
-    Traditional SEO
-      Rich Results
-      Click-through rate
-      Sales
-    AI Search Checks
-      Indexing
-      Snippet eligibility
-      Observed citations
-    Content Types
-      Products
-      Recipes
-      Articles
-      Local Business
-      Events
-    Implementation
-      JSON-LD
-      Validate First
-      Monitor Rich Results
-`} />
+<MindMap
+  title="Schema Markup"
+  branches={[
+    ["Search","Traditional SEO",["Rich Results","Click-through rate","Sales"]],
+    ["Sparkles","AI Search Checks",["Indexing","Snippet eligibility","Observed citations"]],
+    ["FileText","Content Types",["Products","Recipes","Articles","Local Business","Events"]],
+    ["CodeXml","Implementation",["JSON-LD","Validate First","Monitor Rich Results"]]
+  ]}
+/>
 
 ## The One-Line Takeaway
 

@@ -103,22 +103,44 @@ Keep the layout, navigation, and footer identical. The goal is to change the arg
 
 Never declare a personalization a winner without a controlled test. Run the personalized variant against the control (the original generic page) as an A/B test within the segment. Require a minimum of 95% statistical confidence before calling a result. Use a [sample size](/learn/cro/sample-size-math) calculator before you start so you know exactly how many visitors you need to reach that threshold.
 
-<Mermaid chart={`flowchart TD
-    A[Visitor arrives on page] --> B{Signal detected?}
-    B -- UTM param --> C[Segment: traffic source]
-    B -- Cookie --> D[Segment: returning visitor]
-    B -- CRM data --> E[Segment: funnel stage]
-    B -- No signal --> F[Serve default page]
-    C --> G[Swap headline + proof + CTA for source segment]
-    D --> H[Swap headline + offer for returning visitor]
-    E --> I[Swap headline + CTA for funnel stage]
-    G --> J[A/B test variant vs default within segment]
-    H --> J
-    I --> J
-    J --> K{95% confidence reached?}
-    K -- Yes, variant wins --> L[Roll out to 100% of segment]
-    K -- Yes, control wins --> M[Discard variant, test new hypothesis]
-    K -- No result yet --> N[Continue collecting data]`} />
+<VerticalFlow
+  title="Personalizing a page visit"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Visitor arrives on page",
+    "B": "Signal detected?",
+    "C": "Segment: traffic source",
+    "D": "Segment: returning visitor",
+    "E": "Segment: funnel stage",
+    "F": "Serve default page",
+    "G": "Swap headline + proof + CTA for source segment",
+    "H": "Swap headline + offer for returning visitor",
+    "I": "Swap headline + CTA for funnel stage",
+    "J": "A/B test variant vs default within segment",
+    "K": "95% confidence reached?",
+    "L": "Roll out to 100% of segment",
+    "M": "Discard variant, test new hypothesis",
+    "N": "Continue collecting data"
+  }}
+  decisions={["B","K"]}
+  edges={[
+    ["A","B"],
+    ["B","C","UTM param"],
+    ["B","D","Cookie"],
+    ["B","E","CRM data"],
+    ["B","F","No signal"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"],
+    ["G","J"],
+    ["H","J"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L","Yes, variant wins"],
+    ["K","M","Yes, control wins"],
+    ["K","N","No result yet"]
+  ]}
+/>
 
 ## Real Company Examples
 

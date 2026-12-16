@@ -56,13 +56,25 @@ That window gives serious journalists enough runway to test a product, schedule 
 
 Here is roughly how the sequence plays out from first briefing to public coverage:
 
-<Mermaid chart={`graph TD;
-  A[Pre-brief\nTier 1 journalists] --> B[Send embargoed\nmaterials, 7-10 days out];
-  B --> C[Journalists research,\nwrite, prep assets];
-  C --> D[Embargo lift time\narrives];
-  D --> E[Tier 1 and 2 stories\npublish simultaneously];
-  E --> F[Tier 3 press release\ngoes out same moment];
-`} />
+<VerticalFlow
+  title="Coordinating launch coverage"
+  icon="Megaphone"
+  nodes={{
+    "A": "Pre-brief\nTier 1 journalists",
+    "B": "Send embargoed\nmaterials, 7-10 days out",
+    "C": "Journalists research,\nwrite, prep assets",
+    "D": "Embargo lift time\narrives",
+    "E": "Tier 1 and 2 stories\npublish simultaneously",
+    "F": "Tier 3 press release\ngoes out same moment"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ## When embargoes break, and how to recover
 

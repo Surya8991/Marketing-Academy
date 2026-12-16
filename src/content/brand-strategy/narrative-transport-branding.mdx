@@ -28,11 +28,28 @@ Second, the story must evoke strong mental imagery. Describing specific details,
 
 Third, the plot must flow logically. Any inconsistency in the story world will break the immersion, prompting the audience to return to their critical state.
 
-<Mermaid chart={`graph TD
-    A[Consumer Encounters Brand Ad] --> B{Is it a Story?}
-    B -- No: Analytical Ad --> C[Analytical Processing] --> D[High Counterarguing & Skepticism]
-    B -- Yes: Narrative Ad --> E[Experiential Processing] --> F[Narrative Transport & Empathy]
-    F --> G[Bypassed Skepticism & Brand Trust]`} />
+<VerticalFlow
+  title="How a brand story draws people in"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Consumer Encounters Brand Ad",
+    "B": "Is it a Story?",
+    "C": "Analytical Processing",
+    "D": "High Counterarguing & Skepticism",
+    "E": "Experiential Processing",
+    "F": "Narrative Transport & Empathy",
+    "G": "Bypassed Skepticism & Brand Trust"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No: Analytical Ad"],
+    ["C","D"],
+    ["B","E","Yes: Narrative Ad"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ## Where Narrative Transport Backfires
 Narrative transport is fragile. A few common mistakes snap the audience straight back into critical, ad-skeptical mode.

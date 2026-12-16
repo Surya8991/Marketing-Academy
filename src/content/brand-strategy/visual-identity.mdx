@@ -109,17 +109,33 @@ Icons and illustrations should feel like they came from the same hand. Specify:
 
 The sequence matters as much as the components. Jumping to logo design before strategy is the most common and costly mistake.
 
-<Mermaid chart={`graph TD
-  A[Brand Positioning and Strategy] --> B[Audience and Competitor Audit]
-  B --> C[Moodboarding and Direction]
-  C --> D[Logo Development]
-  D --> E[Color System]
-  E --> F[Typography Selection]
-  F --> G[Imagery and Icon Style]
-  G --> H[Brand Guidelines Document]
-  H --> I[Design Tokens and Asset Library]
-  I --> J[Rollout and Onboarding]
-`} />
+<VerticalFlow
+  title="Translating strategy into visual identity"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Brand Positioning and Strategy",
+    "B": "Audience and Competitor Audit",
+    "C": "Moodboarding and Direction",
+    "D": "Logo Development",
+    "E": "Color System",
+    "F": "Typography Selection",
+    "G": "Imagery and Icon Style",
+    "H": "Brand Guidelines Document",
+    "I": "Design Tokens and Asset Library",
+    "J": "Rollout and Onboarding"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+/>
 
 Each stage feeds the next. The color system should reinforce the positioning, not just look nice. The typography should complement the logo, not fight it. When you skip steps, you end up rebuilding.
 

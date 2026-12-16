@@ -72,18 +72,40 @@ Start with the information needed to deliver the offer. Test whether one qualify
 
 Offer a follow-up lesson or example to people who have agreed to receive it. A request for one resource does not establish permission for every future campaign.
 
-<Mermaid chart={`flowchart LR
-    A[Visitor lands on page] --> B{Sees lead magnet offer}
-    B -->|Interested| C[Fills opt-in form]
-    B -->|Not interested| D[Leaves site]
-    C --> E[Immediate delivery via email]
-    E --> F[Welcome sequence 5-7 emails]
-    F --> G{Engagement}
-    G -->|Opens + clicks| H[Soft offer introduced]
-    G -->|No engagement| I[Re-engagement email]
-    H --> J[Becomes paying customer]
-    I -->|Re-engages| H
-    I -->|No response| K[Unsubscribed / suppressed]`} />
+<LessonFlow
+  title="From a lead magnet to a paying customer"
+  icon="Mail"
+  blocks={[
+    {
+      heading: "A visitor lands on the page and sees the offer",
+      routes: [
+        ["Not interested", "The visitor leaves"],
+        ["Interested", "The visitor fills in the opt-in form"],
+      ],
+    },
+    {
+      symbols: ["Mail", "Send"],
+      steps: [
+        "Deliver the resource by email immediately",
+        "Send a welcome sequence of 5–7 emails",
+      ],
+    },
+    {
+      heading: "How does the subscriber respond?",
+      routes: [
+        ["Opens and clicks", "Introduce a soft offer that can lead to a sale"],
+        ["No engagement", "Send a re-engagement email"],
+      ],
+    },
+    {
+      heading: "After the re-engagement email",
+      routes: [
+        ["Re-engages", "Introduce the same soft offer that can lead to a sale"],
+        ["No response", "Unsubscribe or suppress the contact"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

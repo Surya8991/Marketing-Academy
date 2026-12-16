@@ -86,11 +86,19 @@ That means for every $1 you spend acquiring a customer, you get $2.40 back over 
 
 ## What the Numbers Mean
 
-<Mermaid chart={`graph LR
-  A["Below 1 to 1"] --> B["Check acquisition costs"]
-  C["Above 1 to 1"] --> D["Check overhead and payback"]
-  E["High average ratio"] --> F["Estimate the next customer’s cost"]
-`} />
+<LessonFlow
+  title="What an LTV to CAC ratio tells you to check"
+  icon="CircleDollarSign"
+  blocks={[
+    {
+      routes: [
+        ["Below 1 to 1", "Check acquisition costs"],
+        ["Above 1 to 1", "Check overhead and payback"],
+        ["High average ratio", "Estimate the next customer’s cost"],
+      ],
+    },
+  ]}
+/>
 
 Here is how to read your ratio:
 
@@ -145,20 +153,45 @@ The ratio above uses revenue. At a 60% gross margin, lifetime gross profit would
 
 ## The LTV:CAC Improvement Playbook
 
-<Mermaid chart={`flowchart TD
-  A["Calculate LTV:CAC"] --> B{"Below our target?"}
-  B -->|Yes| C["Diagnose the problem"]
-  B -->|No| D["Optimize for efficiency"]
-  C --> E["Is LTV too low?"]
-  C --> F["Is CAC too high?"]
-  E --> G["Improve retention"]
-  E --> H["Increase order value"]
-  E --> I["Add upsells / cross-sells"]
-  F --> J["Cut low-ROI ad channels"]
-  F --> K["Invest in SEO and referrals"]
-  F --> L["Improve sales conversion rate"]
-  G & H & I & J & K & L --> M["Recalculate ratio monthly"]
-`} />
+<VerticalFlow
+  title="Improving the LTV to CAC ratio"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Calculate LTV:CAC",
+    "B": "Below our target?",
+    "C": "Diagnose the problem",
+    "D": "Optimize for efficiency",
+    "E": "Is LTV too low?",
+    "F": "Is CAC too high?",
+    "G": "Improve retention",
+    "H": "Increase order value",
+    "I": "Add upsells / cross-sells",
+    "J": "Cut low-ROI ad channels",
+    "K": "Invest in SEO and referrals",
+    "L": "Improve sales conversion rate",
+    "M": "Recalculate ratio monthly"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["C","E"],
+    ["C","F"],
+    ["E","G"],
+    ["E","H"],
+    ["E","I"],
+    ["F","J"],
+    ["F","K"],
+    ["F","L"],
+    ["G","M"],
+    ["H","M"],
+    ["I","M"],
+    ["J","M"],
+    ["K","M"],
+    ["L","M"]
+  ]}
+/>
 
 ### Ways to Increase LTV
 

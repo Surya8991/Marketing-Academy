@@ -37,17 +37,36 @@ This is the most counterintuitive thing beginners discover: a well-written, high
 Ad Rank is recalculated fresh for every single search. There is no fixed position you can "own." Your position changes based on who else is bidding at that moment, what device the user is on, and what time of day it is.
 </Callout>
 
-<Mermaid chart={`
-flowchart LR
-  A[User types query] --> B[Google runs auction]
-  B --> C[Calculate Ad Rank]
-  C --> D[Bid amount]
-  C --> E[Quality Score]
-  C --> F[Extension impact]
-  D & E & F --> G[Winner shown in results]
-  G --> H[User clicks]
-  H --> I[Advertiser pays CPC]
-`} />
+<LessonFlow
+  title="What happens in a search ad auction?"
+  icon="MousePointerClick"
+  blocks={[
+    {
+      symbols: ["Search", "CircleDollarSign", "ChartColumn"],
+      steps: [
+        "A user enters a query",
+        "Google runs an auction",
+        "Google calculates Ad Rank",
+      ],
+    },
+    {
+      heading: "Inputs in this example",
+      items: [
+        "Bid amount",
+        "Quality Score",
+        "Extension impact",
+      ],
+    },
+    {
+      symbols: ["PanelsTopLeft", "MousePointerClick", "CircleDollarSign"],
+      steps: [
+        "The winning ad appears",
+        "The user clicks",
+        "The advertiser pays per click",
+      ],
+    },
+  ]}
+/>
 
 ## Account Structure: The Foundation
 
@@ -73,17 +92,31 @@ Your Google Ads account is organized in three layers. Getting this right is more
 
 The rule: every keyword in an ad group should closely relate to the ad copy, and the ad copy should match the landing page. This chain is what drives up Quality Score and drives down cost.
 
-<Mermaid chart={`
-flowchart TD
-  A[Campaign: Budget + Location] --> B[Ad Group 1: Running Shoes]
-  A --> C[Ad Group 2: Trail Shoes]
-  B --> D[Keywords: buy running shoes, best running shoes]
-  B --> E[Ads: Running Shoes headline]
-  E --> F[Landing Page: /running-shoes]
-  C --> G[Keywords: trail running shoes, off-road shoes]
-  C --> H[Ads: Trail Shoes headline]
-  H --> I[Landing Page: /trail-shoes]
-`} />
+<VerticalFlow
+  title="Google Search campaign structure"
+  icon="Megaphone"
+  nodes={{
+    "A": "Campaign: Budget + Location",
+    "B": "Ad Group 1: Running Shoes",
+    "C": "Ad Group 2: Trail Shoes",
+    "D": "Keywords: buy running shoes, best running shoes",
+    "E": "Ads: Running Shoes headline",
+    "F": "Landing Page: /running-shoes",
+    "G": "Keywords: trail running shoes, off-road shoes",
+    "H": "Ads: Trail Shoes headline",
+    "I": "Landing Page: /trail-shoes"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["B","E"],
+    ["E","F"],
+    ["C","G"],
+    ["C","H"],
+    ["H","I"]
+  ]}
+/>
 
 ## Keyword Match Types
 

@@ -93,17 +93,24 @@ After launch, PMMs build battlecards, talk tracks, demo guides, and one-pagers. 
 
 Product marketing sits at the center of three teams:
 
-<Mermaid chart={`graph TD
-  PMM[Product Marketing]
-  P[Product Team]
-  S[Sales Team]
-  CS[Customer Success]
-  PMM -->|Roadmap input, positioning| P
-  PMM -->|Messaging, battlecards, enablement| S
-  PMM -->|Onboarding, retention messaging| CS
-  P -->|Feature details, release notes| PMM
-  S -->|Win/loss signals, objections| PMM
-  CS -->|Churn reasons, upsell signals| PMM`} />
+<VerticalFlow
+  title="Where product marketing fits"
+  icon="Target"
+  nodes={{
+    "PMM": "Product Marketing",
+    "P": "Product Team",
+    "S": "Sales Team",
+    "CS": "Customer Success"
+  }}
+  edges={[
+    ["PMM","P","Roadmap input, positioning"],
+    ["PMM","S","Messaging, battlecards, enablement"],
+    ["PMM","CS","Onboarding, retention messaging"],
+    ["P","PMM","Feature details, release notes"],
+    ["S","PMM","Win/loss signals, objections"],
+    ["CS","PMM","Churn reasons, upsell signals"]
+  ]}
+/>
 
 This is not a reporting structure. It is a collaboration model. PMMs do not manage product managers or sales reps. They influence them through research, clarity, and credibility.
 

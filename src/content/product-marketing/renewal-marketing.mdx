@@ -37,11 +37,24 @@ That distinction changes everything about the message. An expansion pitch can le
 
 Skip that evidence and you leave the decision to inertia, or worse, to whoever else is asking for budget that quarter. [Gross retention benchmarks for B2B SaaS sit around 85-90%](https://www.planhat.com/customer-success/renewals), which means even healthy vendors lose 1 in 10 customers a year, often not because the product failed but because nobody made the value undeniable before the renewal conversation started.
 
-<Mermaid chart={`graph TD
-    A[Expansion messaging\nforward-looking case] --> B[Sell a bigger future\nnew capability, new outcome]
-    C[Renewal messaging\nbackward-looking case] --> D[Prove a delivered past\nrealized ROI, hard numbers]
-    B --> E[Fails if the vision\nfeels speculative]
-    D --> F[Fails if the evidence\nfeels absent or generic]`} />
+<VerticalFlow
+  title="Moving from expansion to renewal"
+  icon="Target"
+  nodes={{
+    "A": "Expansion messaging\nforward-looking case",
+    "B": "Sell a bigger future\nnew capability, new outcome",
+    "C": "Renewal messaging\nbackward-looking case",
+    "D": "Prove a delivered past\nrealized ROI, hard numbers",
+    "E": "Fails if the vision\nfeels speculative",
+    "F": "Fails if the evidence\nfeels absent or generic"
+  }}
+  edges={[
+    ["A","B"],
+    ["C","D"],
+    ["B","E"],
+    ["D","F"]
+  ]}
+/>
 
 The renewal question is never "would this be worth it." It's "was this worth it, and can you show me."
 

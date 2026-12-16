@@ -67,13 +67,24 @@ Each of these is a separate ranking slot you can claim before anyone else does. 
 
 Most ORM engagements follow the same sequence, whether it is an agency or an in-house comms team running it.
 
-<Mermaid chart={`graph TD;
-  A[Audit current SERP\nfor brand name] --> B[Identify damaging or\noutdated results];
-  B --> C[Build owned and earned\ncontent to outrank them];
-  C --> D[Distribute via PR,\nguest posts, social];
-  D --> E[Monitor rankings\nand sentiment monthly];
-  E --> B;
-`} />
+<VerticalFlow
+  title="Managing branded search results"
+  icon="Megaphone"
+  nodes={{
+    "A": "Audit current SERP for brand name",
+    "B": "Identify damaging or outdated results",
+    "C": "Build owned and earned content to outrank them",
+    "D": "Distribute via PR, guest posts, social",
+    "E": "Monitor rankings and sentiment monthly"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B"]
+  ]}
+/>
 
 The loop back from monitoring to identification matters. New reviews, news mentions, and AI-generated summaries appear constantly, so ORM is never a one-time project.
 

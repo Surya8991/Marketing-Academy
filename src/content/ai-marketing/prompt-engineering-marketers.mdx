@@ -48,12 +48,25 @@ Structured prompting does not just improve quality. A McKinsey analysis found th
 
 Every effective marketing prompt has four components. Think of them as the four walls of a brief.
 
-<Mermaid chart={`graph TD
-  R["Role\n(Who the AI is)"] --> P["Complete Prompt"]
-  C["Context\n(Background and brand)"] --> P
-  T["Task\n(What to produce)"] --> P
-  F["Format\n(Output structure)"] --> P
-  P --> O["On-brand, usable output"]`} />
+<VerticalFlow
+  title="Building a marketing prompt"
+  icon="Zap"
+  nodes={{
+    "R": "Role\n(Who the AI is)",
+    "P": "Complete Prompt",
+    "C": "Context\n(Background and brand)",
+    "T": "Task\n(What to produce)",
+    "F": "Format\n(Output structure)",
+    "O": "On-brand, usable output"
+  }}
+  edges={[
+    ["R","P"],
+    ["C","P"],
+    ["T","P"],
+    ["F","P"],
+    ["P","O"]
+  ]}
+/>
 
 **Role** tells the AI what expert to embody. "You are a direct-response copywriter specializing in SaaS email campaigns" gets different output than "write an email."
 

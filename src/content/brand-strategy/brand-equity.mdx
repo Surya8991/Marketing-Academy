@@ -58,18 +58,36 @@ The royalty-relief method is used by Kantar BrandZ, Interbrand, and Brand Financ
 5. **Apply the brand strength index (BSI).** Adjust the royalty rate up or down based on the BSI score. A score above 75 pushes the rate to the sector ceiling. A score below 40 compresses it below the floor.
 6. **Discount to present value.** Apply a brand-specific discount rate reflecting competitive risk, channel concentration, and geographic diversity. Higher risk, higher discount rate, lower valuation.
 
-<Mermaid chart={`flowchart TD
-    A[Forecast Branded Revenue] --> B[Set Sector Royalty Rate Range]
-    B --> C[Calculate Raw Royalty Savings]
-    C --> D[Consumer Brand Strength Survey]
-    D --> E[BSI Score: Familiarity + Consideration + Preference + Loyalty + Advocacy]
-    E --> F{BSI Above 75?}
-    F -- Yes --> G[Apply Top-of-Range Royalty Rate]
-    F -- No --> H[Apply Mid or Below-Range Rate]
-    G --> I[Discount to Present Value]
-    H --> I
-    I --> J[Final Brand Equity Valuation]
-    J --> D`} />
+<VerticalFlow
+  title="Estimating brand value"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Forecast Branded Revenue",
+    "B": "Set Sector Royalty Rate Range",
+    "C": "Calculate Raw Royalty Savings",
+    "D": "Consumer Brand Strength Survey",
+    "E": "BSI Score: Familiarity + Consideration + Preference + Loyalty + Advocacy",
+    "F": "BSI Above 75?",
+    "G": "Apply Top-of-Range Royalty Rate",
+    "H": "Apply Mid or Below-Range Rate",
+    "I": "Discount to Present Value",
+    "J": "Final Brand Equity Valuation"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"],
+    ["J","D"]
+  ]}
+/>
 
 The arrow from J back to D is intentional. Brand equity is not a one-time calculation. A shift in consumer sentiment in the next survey cycle changes the BSI, which changes the royalty rate, which changes the valuation output.
 

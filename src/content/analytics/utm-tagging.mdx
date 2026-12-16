@@ -24,7 +24,7 @@ A UTM parameter is a piece of text you attach to a URL. When someone clicks the 
 
 Here is what a tagged URL looks like:
 
-`https://example.com/pricing?utm_source=linkedin&utm_medium=social&utm_campaign=q2-launch&utm_content=carousel-v2&utm_term=marketing-ops`
+<ExampleLink label="Tagged URL" value={"https://example.com/pricing?utm_source=linkedin&utm_medium=social&utm_campaign=q2-launch&utm_content=carousel-v2&utm_term=marketing-ops"} />
 
 Everything after the `?` is the tracking data. The five parameters, in order of importance:
 
@@ -46,14 +46,27 @@ UTM stands for "Urchin Tracking Module." Urchin was the analytics company Google
 
 Here is what happens from the moment someone clicks a UTM-tagged link to when it appears in your report:
 
-<Mermaid chart={`flowchart TD
-    A[Marketer builds tagged URL] --> B[User clicks link]
-    B --> C[Browser loads page]
-    C --> D[GA4 reads UTM values]
-    D --> E[GA4 stores source / medium / campaign]
-    E --> F[Data appears in Acquisition report]
-    F --> G[Marketer sees which campaign drove traffic]
-`} />
+<VerticalFlow
+  title="From a tagged link to a report"
+  icon="Link2"
+  nodes={{
+    "A": "Marketer builds tagged URL",
+    "B": "User clicks link",
+    "C": "Browser loads page",
+    "D": "GA4 reads UTM values",
+    "E": "GA4 stores source / medium / campaign",
+    "F": "Data appears in Acquisition report",
+    "G": "Marketer sees which campaign drove traffic"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ---
 
@@ -74,9 +87,11 @@ Use this workflow before any campaign link goes live:
 <Callout type="example">
 **A worked example:** You are promoting a webinar via a LinkedIn ad, an email newsletter, and a blog post.
 
-- LinkedIn ad link: `?utm_source=linkedin&utm_medium=paid-social&utm_campaign=webinar-june-2025&utm_content=image-ad-v1`
-- Email newsletter link: `?utm_source=newsletter&utm_medium=email&utm_campaign=webinar-june-2025&utm_content=cta-button`
-- Blog post link: `?utm_source=blog&utm_medium=organic&utm_campaign=webinar-june-2025&utm_content=inline-link`
+<ExampleLink label="LinkedIn ad" value={"?utm_source=linkedin&utm_medium=paid-social&utm_campaign=webinar-june-2025&utm_content=image-ad-v1"} />
+
+<ExampleLink label="Email newsletter" value={"?utm_source=newsletter&utm_medium=email&utm_campaign=webinar-june-2025&utm_content=cta-button"} />
+
+<ExampleLink label="Blog post" value={"?utm_source=blog&utm_medium=organic&utm_campaign=webinar-june-2025&utm_content=inline-link"} />
 
 Now in GA4 you can see exactly which channel drove the most signups, and which creative version performed better within each channel.
 </Callout>
@@ -137,25 +152,16 @@ LinkedIn and Meta have their own versions of these tokens. Check each platform's
 
 ## The UTM Funnel: What Each Parameter Answers
 
-<Mermaid chart={`mindmap
-  root((UTM Parameters))
-    utm_source
-      Where exactly? facebook
-      Where exactly? google
-      Where exactly? mailchimp
-    utm_medium
-      What channel type? email
-      What channel type? cpc
-      What channel type? social
-    utm_campaign
-      Which initiative? q2-launch
-      Which initiative? black-friday-2025
-    utm_content
-      Which creative? carousel-v1
-      Which creative? header-cta
-    utm_term
-      Which keyword? marketing-software
-`} />
+<MindMap
+  title="UTM Parameters"
+  branches={[
+    ["Globe","utm_source",["Where exactly? facebook","Where exactly? google","Where exactly? mailchimp"]],
+    ["Share2","utm_medium",["What channel type? email","What channel type? cpc","What channel type? social"]],
+    ["Megaphone","utm_campaign",["Which initiative? q2-launch","Which initiative? black-friday-2025"]],
+    ["PanelsTopLeft","utm_content",["Which creative? carousel-v1","Which creative? header-cta"]],
+    ["Search","utm_term",["Which keyword? marketing-software"]]
+  ]}
+/>
 
 ---
 

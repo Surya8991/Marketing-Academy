@@ -63,22 +63,37 @@ A location page template should have a fixed structure with variable, genuinely 
 - **Local reviews embedded**: reviews mentioning that specific location, not a global review carousel pulled from every location.
 - **Local FAQs**: questions customers at that specific location actually ask, sourced from call logs or support tickets, not generic industry FAQs repeated everywhere.
 
-<Mermaid chart={`
-flowchart TD
-  A[Location Page Template] --> B[Fixed structure\nH1 hours contact map]
-  A --> C[Variable content slots]
-  C --> D[Local team bio]
-  C --> E[Location-specific services]
-  C --> F[Neighborhood context]
-  C --> G[Local reviews]
-  C --> H[Local FAQs]
-  B --> I[Consistent brand experience]
-  D --> J[Unique ranking signal]
-  E --> J
-  F --> J
-  G --> J
-  H --> J
-`} />
+<VerticalFlow
+  title="Anatomy of a location page"
+  icon="MapPin"
+  nodes={{
+    "A": "Location Page Template",
+    "B": "Fixed structure\nH1 hours contact map",
+    "C": "Variable content slots",
+    "D": "Local team bio",
+    "E": "Location-specific services",
+    "F": "Neighborhood context",
+    "G": "Local reviews",
+    "H": "Local FAQs",
+    "I": "Consistent brand experience",
+    "J": "Unique ranking signal"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["C","G"],
+    ["C","H"],
+    ["B","I"],
+    ["D","J"],
+    ["E","J"],
+    ["F","J"],
+    ["G","J"],
+    ["H","J"]
+  ]}
+/>
 
 Aim for at least 150-200 words of content per location page that literally cannot be copy-pasted onto any other page in your network. If a competitor or an SEO auditor could swap two of your location pages and not notice, Google's algorithms will notice.
 

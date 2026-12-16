@@ -130,16 +130,34 @@ A short line of text immediately below or beside the [CTA button](/learn/cro/but
 
 This is the smallest section on the page. It is also one of the highest-leverage improvements any landing page can make.
 
-<Mermaid chart={`flowchart TD
-  A[Headline: State the Outcome] --> B[Subheadline: Add Context and Audience]
-  B --> C[Hero Image or Video: Show the Result]
-  C --> D[Benefits List: Outcomes Not Features]
-  D --> E[Social Proof: Testimonials, Logos, Stats]
-  E --> F[CTA Button: One Clear Action]
-  F --> G[Objection Handler: Remove Last Doubt]
-  G --> H{Visitor Decision}
-  H -- Converts --> I[Lead or Sale]
-  H -- Leaves --> J[Retarget with Paid Ads or Email]`} />
+<VerticalFlow
+  title="Anatomy of a landing page"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Headline: State the Outcome",
+    "B": "Subheadline: Add Context and Audience",
+    "C": "Hero Image or Video: Show the Result",
+    "D": "Benefits List: Outcomes Not Features",
+    "E": "Social Proof: Testimonials, Logos, Stats",
+    "F": "CTA Button: One Clear Action",
+    "G": "Objection Handler: Remove Last Doubt",
+    "H": "Visitor Decision",
+    "I": "Lead or Sale",
+    "J": "Retarget with Paid Ads or Email"
+  }}
+  decisions={["H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I","Converts"],
+    ["H","J","Leaves"]
+  ]}
+/>
 
 ## Real Company Examples
 

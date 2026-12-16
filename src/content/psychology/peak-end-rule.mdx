@@ -18,7 +18,23 @@ Kahneman and Redelmeier replicated the finding in a clinical setting in their 19
 
 There are two selves at work: the *experiencing self* that lives through every moment, and the *remembering self* that decides whether you will come back. Marketing speaks almost exclusively to the remembering self.
 
-<Mermaid chart={`graph LR; A[Start] --> B[Middle: mostly forgotten] --> C[Peak emotion] --> D[Middle: mostly forgotten] --> E[End] --> F[Memory = avg of Peak + End]`} />
+<LessonFlow
+  title="What people remember about an experience"
+  icon="Heart"
+  blocks={[
+    {
+      symbols: ["Goal", "Clock", "Heart", "Clock", "BadgeCheck"],
+      steps: [
+        "Start",
+        ["Middle", "Mostly forgotten"],
+        "Peak emotion",
+        ["Middle", "Mostly forgotten"],
+        "End",
+      ],
+      result: "In this model, memory is the average of the peak and the ending.",
+    },
+  ]}
+/>
 
 A 90-minute flight with one terrible 5-minute delay at deplaning will be remembered as a bad flight. A 14-hour flight with a warm goodbye and a small unexpected gift at the gate will be remembered fondly. Duration barely figures in.
 

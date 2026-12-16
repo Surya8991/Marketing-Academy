@@ -48,20 +48,39 @@ Knowing this tells you what to put in your emails. Email 2 should address the to
 
 ## The Standard 3-Email Cart Abandonment Flow
 
-<Mermaid chart={`flowchart TD
-    A[Shopper adds item to cart] --> B{Completes checkout?}
-    B -- Yes --> C[Purchase confirmed: exit flow]
-    B -- No --> D[Cart Abandonment Trigger fires]
-    D --> E[Email 1: 30-60 min after: Reminder + product image]
-    E --> F{Purchased?}
-    F -- Yes --> C
-    F -- No --> G[Email 2: 24 hrs later: Reviews + objection handling]
-    G --> H{Purchased?}
-    H -- Yes --> C
-    H -- No --> I[Email 3: 72 hrs later: Urgency or one-time incentive]
-    I --> J{Purchased?}
-    J -- Yes --> C
-    J -- No --> K[Move to re-engagement or sunset flow]`} />
+<VerticalFlow
+  title="The abandoned cart sequence"
+  icon="ShoppingCart"
+  nodes={{
+    "A": "Shopper adds item to cart",
+    "B": "Completes checkout?",
+    "C": "Purchase confirmed: exit flow",
+    "D": "Cart Abandonment Trigger fires",
+    "E": "Email 1: 30-60 min after: Reminder + product image",
+    "F": "Purchased?",
+    "G": "Email 2: 24 hrs later: Reviews + objection handling",
+    "H": "Purchased?",
+    "I": "Email 3: 72 hrs later: Urgency or one-time incentive",
+    "J": "Purchased?",
+    "K": "Move to re-engagement or sunset flow"
+  }}
+  decisions={["B","F","H","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E"],
+    ["E","F"],
+    ["F","C","Yes"],
+    ["F","G","No"],
+    ["G","H"],
+    ["H","C","Yes"],
+    ["H","I","No"],
+    ["I","J"],
+    ["J","C","Yes"],
+    ["J","K","No"]
+  ]}
+/>
 
 ### Email 1: The Reminder (30-60 minutes after abandonment)
 
@@ -110,16 +129,35 @@ Only 3-5% of ecommerce visitors ever add anything to a cart. Browse abandonment 
 
 **Email 3 (3-5 days later):** Light urgency. Mention limited stock or a related promotion. A small incentive (free shipping) is acceptable here.
 
-<Mermaid chart={`flowchart LR
-    V[Visitor views product page] --> AC{Add to cart?}
-    AC -- Yes --> CF[Cart Flow starts]
-    AC -- No --> BT[Browse Abandonment Trigger]
-    BT --> BE1[Email 1: 1-4 hrs: Product spotlight]
-    BE1 --> BE2[Email 2: 24-48 hrs: Social proof]
-    BE2 --> BE3[Email 3: 3-5 days: Soft urgency]
-    BE3 --> OUT{Purchased?}
-    OUT -- Yes --> WIN[Conversion]
-    OUT -- No --> RE[Re-engagement flow]`} />
+<LessonFlow
+  title="Cart or browse abandonment?"
+  icon="ShoppingCart"
+  blocks={[
+    {
+      heading: "Does the product page visitor add an item to the cart?",
+      routes: [
+        ["Yes", "Start the cart flow"],
+        ["No", "Trigger the browse abandonment sequence"],
+      ],
+    },
+    {
+      heading: "Browse abandonment sequence",
+      symbols: ["ShoppingCart", "Users", "Clock"],
+      steps: [
+        ["Email 1 · 1–4 hours", "Spotlight the product"],
+        ["Email 2 · 24–48 hours", "Show social proof"],
+        ["Email 3 · 3–5 days", "Add gentle urgency"],
+      ],
+    },
+    {
+      heading: "Did the visitor buy?",
+      routes: [
+        ["Yes", "Record a conversion"],
+        ["No", "Move to the re-engagement flow"],
+      ],
+    },
+  ]}
+/>
 
 ## A Real Worked Example
 

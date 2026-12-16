@@ -126,21 +126,41 @@ Build the routing logic before you buy the tool. If you do not know where the in
 
 Every review should produce a decision: a feature prioritization change, a message adjustment, a paid-media pivot, a prepared response statement. A slide deck that summarizes what people said is not a review outcome.
 
-<Mermaid chart={`graph TD
-  A[Social Mentions] --> B[Query Matching]
-  B --> C[Source Ingestion]
-  C --> D[Sentiment + Topic Enrichment]
-  D --> E{Signal Type}
-  E -->|Product feedback| F[PM / Jira]
-  E -->|Brand sentiment shift| G[Brand Team / Slack]
-  E -->|Volume anomaly| H[Comms On-Call]
-  E -->|Competitor mention| I[Sales Intelligence]
-  F --> J[Weekly Review]
-  G --> J
-  H --> K[Crisis Response Playbook]
-  I --> L[Competitive Briefing]
-  J --> M[Decision: Feature / Message / Pivot]
-`} />
+<VerticalFlow
+  title="From social mentions to action"
+  icon="Share2"
+  nodes={{
+    "A": "Social Mentions",
+    "B": "Query Matching",
+    "C": "Source Ingestion",
+    "D": "Sentiment + Topic Enrichment",
+    "E": "Signal Type",
+    "F": "PM / Jira",
+    "G": "Brand Team / Slack",
+    "H": "Comms On-Call",
+    "I": "Sales Intelligence",
+    "J": "Weekly Review",
+    "K": "Crisis Response Playbook",
+    "L": "Competitive Briefing",
+    "M": "Decision: Feature / Message / Pivot"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Product feedback"],
+    ["E","G","Brand sentiment shift"],
+    ["E","H","Volume anomaly"],
+    ["E","I","Competitor mention"],
+    ["F","J"],
+    ["G","J"],
+    ["H","K"],
+    ["I","L"],
+    ["J","M"]
+  ]}
+/>
 
 ### Tooling Options
 

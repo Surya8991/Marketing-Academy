@@ -97,21 +97,38 @@ Marketing Layer (short-to-medium term)
 
 The relationship is not hierarchical in a simple sense. Marketing informs brand over time (customer feedback, market response), and brand constrains and directs marketing (what you say, how you say it, where you appear).
 
-<Mermaid chart={`graph TD
-  A[Brand Strategy] --> B[Positioning]
-  A --> C[Voice and Tone]
-  A --> D[Visual Identity]
-  B --> E[Marketing Strategy]
-  C --> E
-  D --> E
-  E --> F[Paid Acquisition]
-  E --> G[Content and SEO]
-  E --> H[Email and CRM]
-  F --> I[Customer Experience]
-  G --> I
-  H --> I
-  I --> J[Brand Perception Updated]
-  J --> A`} />
+<VerticalFlow
+  title="How brand strategy guides marketing"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Brand Strategy",
+    "B": "Positioning",
+    "C": "Voice and Tone",
+    "D": "Visual Identity",
+    "E": "Marketing Strategy",
+    "F": "Paid Acquisition",
+    "G": "Content and SEO",
+    "H": "Email and CRM",
+    "I": "Customer Experience",
+    "J": "Brand Perception Updated"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["E","G"],
+    ["E","H"],
+    ["F","I"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"],
+    ["J","A"]
+  ]}
+/>
 
 The feedback loop is critical. Every customer interaction either strengthens or weakens brand equity. Marketing that contradicts brand promises is the most common way companies accidentally erode the brand they spent years building.
 

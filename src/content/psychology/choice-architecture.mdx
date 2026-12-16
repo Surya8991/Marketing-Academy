@@ -30,7 +30,19 @@ The foundational evidence came from Eric Johnson and Daniel Goldstein's 2003 *Sc
 
 Defaults are sticky for four compounding reasons: the cognitive effort of changing them (friction), the implied recommendation from whoever set them (authority), [loss aversion](/learn/psychology/loss-aversion) against giving up a perceived endowment, and many users simply not realising a choice exists.
 
-<Mermaid chart={`graph LR; A[User lands] --> B{Default set?}; B -->|Yes| C[Path of least resistance]; B -->|No| D[Active decision]; D --> E[Choice fatigue]; E --> F[Abandonment]; C --> G[Conversion];`} />
+<LessonFlow
+  title="When a visitor encounters a default"
+  icon="MousePointerClick"
+  blocks={[
+    {
+      heading: "Is a default set when the visitor lands?",
+      routes: [
+        ["Yes", "Path of least resistance", "Conversion"],
+        ["No", "Active decision", "Choice fatigue and abandonment"],
+      ],
+    },
+  ]}
+/>
 
 The marketer's job is to make the desired option the default, then sand down friction on the way to it and add a little friction to leaving it.
 

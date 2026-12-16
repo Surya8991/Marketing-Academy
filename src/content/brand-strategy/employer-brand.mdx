@@ -42,17 +42,24 @@ The business problem this solves: without a deliberate employer brand, you compe
 
 Building an employer brand is a four-stage cycle. It is not a one-time campaign, it requires continuous refinement as your company evolves.
 
-<Mermaid chart={`flowchart TD
-  A["1. DISCOVER\nAudit current reputation\nGlassdoor, exit interviews,\nemployee surveys"]
-  B["2. DEFINE\nWrite your EVP\nHonest benefits, trade-offs,\nculture promises"]
-  C["3. ACTIVATE\nDistribute across channels\nCareers page, LinkedIn,\njob ads, employee advocacy"]
-  D["4. MEASURE\nTrack KPIs\nCost per hire, offer acceptance,\neNPS, time to fill"]
-  E["REFINE\nUpdate EVP as\nculture evolves"]
-  A --> B
-  B --> C
-  C --> D
-  D --> E
-  E --> B`} />
+<VerticalFlow
+  title="Developing an employer brand"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "1. DISCOVER\nAudit current reputation\nGlassdoor, exit interviews,\nemployee surveys",
+    "B": "2. DEFINE\nWrite your EVP\nHonest benefits, trade-offs,\nculture promises",
+    "C": "3. ACTIVATE\nDistribute across channels\nCareers page, LinkedIn,\njob ads, employee advocacy",
+    "D": "4. MEASURE\nTrack KPIs\nCost per hire, offer acceptance,\neNPS, time to fill",
+    "E": "REFINE\nUpdate EVP as\nculture evolves"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B"]
+  ]}
+/>
 
 ### Stage 1: Discover
 

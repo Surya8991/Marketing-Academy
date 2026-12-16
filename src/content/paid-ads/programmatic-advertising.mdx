@@ -63,13 +63,27 @@ It is less useful for hyper-local or niche B2B campaigns where your audience is 
 
 The entire RTB (Real-Time Bidding) process runs in under 100 milliseconds, faster than a human blink. Here is the sequence:
 
-<Mermaid chart={`flowchart TD
-    A[User loads a webpage] --> B[Publisher SSP sends bid request]
-    B --> C[Ad Exchange broadcasts to DSPs]
-    C --> D[DSPs evaluate user data and bid]
-    D --> E[Highest bidder wins the auction]
-    E --> F[Winning ad loads on the page]
-    F --> G[Impression tracked and reported]`} />
+<VerticalFlow
+  title="How programmatic bidding works"
+  icon="Megaphone"
+  nodes={{
+    "A": "User loads a webpage",
+    "B": "Publisher SSP sends bid request",
+    "C": "Ad Exchange broadcasts to DSPs",
+    "D": "DSPs evaluate user data and bid",
+    "E": "Highest bidder wins the auction",
+    "F": "Winning ad loads on the page",
+    "G": "Impression tracked and reported"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 **Step-by-step breakdown:**
 

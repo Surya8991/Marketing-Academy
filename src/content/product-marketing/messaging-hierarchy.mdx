@@ -75,24 +75,40 @@ Before Atlassian acquired Loom for $975M in 2023, Loom's messaging hierarchy was
 
 ## How to Build Yours
 
-<Mermaid chart={`
-graph TD
-  A["Brand Promise<br/>(1 sentence)"] --> B["Pillar 1"]
-  A --> C["Pillar 2"]
-  A --> D["Pillar 3"]
-  B --> E["Proof Point 1a"]
-  B --> F["Proof Point 1b"]
-  C --> G["Proof Point 2a"]
-  C --> H["Proof Point 2b"]
-  D --> I["Proof Point 3a"]
-  D --> J["Proof Point 3b"]
-  E --> K["Channel Copy:<br/>Ads / Email / Sales / Web"]
-  F --> K
-  G --> K
-  H --> K
-  I --> K
-  J --> K
-`} />
+<VerticalFlow
+  title="From brand promise to proof"
+  icon="Target"
+  nodes={{
+    "A": "Brand Promise\n(1 sentence)",
+    "B": "Pillar 1",
+    "C": "Pillar 2",
+    "D": "Pillar 3",
+    "E": "Proof Point 1a",
+    "F": "Proof Point 1b",
+    "G": "Proof Point 2a",
+    "H": "Proof Point 2b",
+    "I": "Proof Point 3a",
+    "J": "Proof Point 3b",
+    "K": "Channel Copy:\nAds / Email / Sales / Web"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["C","H"],
+    ["D","I"],
+    ["D","J"],
+    ["E","K"],
+    ["F","K"],
+    ["G","K"],
+    ["H","K"],
+    ["I","K"],
+    ["J","K"]
+  ]}
+/>
 
 ### Step 1, Start with the Brand Promise
 

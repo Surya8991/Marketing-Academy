@@ -42,12 +42,25 @@ The two disciplines should reinforce each other. A strong bylined op-ed in a tra
 
 The goal is simple to state and hard to execute: when a reporter covering your industry needs a quote, your executive's name should come to mind before anyone thinks to search for one.
 
-<Mermaid chart={`graph TD
-    A[Build reporter relationships\nbeat by beat] --> B[Monitor journalist requests\nQwoted, Connectively, X]
-    B --> C[Respond fast with a real quote\nnot a press release]
-    C --> D[Pitch bylined op-eds\nto trade press]
-    D --> E[Executive becomes a recurring source]
-    E --> F[Reporters call directly\nno platform needed]`} />
+<VerticalFlow
+  title="Building relationships with reporters"
+  icon="Megaphone"
+  nodes={{
+    "A": "Build reporter relationships\nbeat by beat",
+    "B": "Monitor journalist requests\nQwoted, Connectively, X",
+    "C": "Respond fast with a real quote\nnot a press release",
+    "D": "Pitch bylined op-eds\nto trade press",
+    "E": "Executive becomes a recurring source",
+    "F": "Reporters call directly\nno platform needed"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Structured platforms are the entry point if you have no existing reporter relationships. HARO's successor (now under Featured.com after a 2025 relaunch) and Qwoted both let [journalists](/learn/pr-communications/media-relations) post requests for expert commentary, and PR teams pitch executives as sources. Qwoted's requests skew toward higher-authority outlets, so a well-matched pitch there can land a first placement fast.
 

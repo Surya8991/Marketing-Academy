@@ -42,12 +42,25 @@ A press release is not an ad. It is a document written so a busy reporter can li
 
 **Boilerplate:** a fixed one-paragraph "About [Company]" description, reused verbatim across every release, and a media contact line at the very end.
 
-<Mermaid chart={`graph TD
-    A[Headline\nstates the news] --> B[Dateline\ncity, date]
-    B --> C[Lead paragraph\n5 Ws in 2-3 sentences]
-    C --> D[Body\ncontext, data, quotes]
-    D --> E[Boilerplate\nAbout the company]
-    E --> F[Media contact]`} />
+<VerticalFlow
+  title="The structure of a press release"
+  icon="FileText"
+  nodes={{
+    "A": "Headline\nstates the news",
+    "B": "Dateline\ncity, date",
+    "C": "Lead paragraph\n5 Ws in 2-3 sentences",
+    "D": "Body\ncontext, data, quotes",
+    "E": "Boilerplate\nAbout the company",
+    "F": "Media contact"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Skip a section and the release reads as unfinished to an editor who scans hundreds of these a week.
 

@@ -73,15 +73,23 @@ When someone hears "Airbnb" and feels a flicker of trust or belonging before you
 
 ## How the Three Layers Connect
 
-<Mermaid chart={`
-flowchart TD
-  A[Brand Strategy\nWhat we stand for] --> B[Brand Identity\nVisuals, voice, tone]
-  B --> C[Logo\nRecognition anchor]
-  A --> D[Brand Equity\nTrust + memory\nin the audience's mind]
-  C --> D
-  B --> D
-  style D fill:#f0f4ff,stroke:#4f6ef7
-`} />
+<VerticalFlow
+  title="How brand, identity and logo connect"
+  icon="Workflow"
+  nodes={{
+    "A": "Brand Strategy\nWhat we stand for",
+    "B": "Brand Identity\nVisuals, voice, tone",
+    "C": "Logo\nRecognition anchor",
+    "D": "Brand Equity\nTrust + memory\nin the audience's mind"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["A","D"],
+    ["C","D"],
+    ["B","D"]
+  ]}
+/>
 
 The hierarchy flows one direction: [brand strategy](/learn/brand-strategy/brand-strategy-101) defines what you want people to feel and believe. Brand identity translates that strategy into consistent visual and verbal language. The logo serves as a shorthand anchor for all of it.
 
@@ -120,16 +128,24 @@ Understanding the difference between brand, identity, and logo changes how you p
 
 ## The Brand Building Process
 
-<Mermaid chart={`
-flowchart LR
-  A[Define audience\nand their beliefs] --> B[Set brand\npositioning]
-  B --> C[Write brand\nstrategy doc]
-  C --> D[Build identity\nsystem]
-  D --> E[Design logo\nas anchor]
-  E --> F[Deploy across\ntouchpoints]
-  F --> G[Measure brand\nequity over time]
-  G --> B
-`} />
+<LessonFlow
+  title="How a brand evolves"
+  icon="RefreshCw"
+  blocks={[
+    {
+      steps: [
+        "Define your audience and their beliefs",
+        "Set the brand positioning",
+        "Write the brand strategy",
+        "Build the identity system",
+        "Design the logo as its visual anchor",
+        "Apply the identity across touchpoints",
+        "Measure brand equity over time",
+      ],
+      loopTo: 2,
+    },
+  ]}
+/>
 
 ## Common Mistakes to Avoid
 

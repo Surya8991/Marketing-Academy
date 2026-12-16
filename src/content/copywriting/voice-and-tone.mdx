@@ -104,16 +104,32 @@ Voice stays constant. Tone adapts. Here is how tone typically shifts:
 
 A guide nobody reads is worthless. Distribute it during onboarding, pin it in your writing team's shared docs, and run a quarterly content audit: pull 20 random pieces of copy, rate each on how well they reflect the voice pillars (1-5 scale), and track the average over time.
 
-<Mermaid chart={`graph TD
-  A[Gather 10 Best Copy Examples] --> B[Read Aloud: List Adjectives]
-  B --> C[Cluster Into 3-4 Voice Pillars]
-  C --> D[Write 'We Are X Not Y' Statements]
-  D --> E[Add Do and Don't Sample Sentences]
-  E --> F[Build Channel Tone Map]
-  F --> G[Create Voice Guide Document]
-  G --> H[Distribute and Train Team]
-  H --> I[Quarterly Content Audit]
-  I --> B`} />
+<VerticalFlow
+  title="Defining a consistent voice"
+  icon="FileText"
+  nodes={{
+    "A": "Gather 10 Best Copy Examples",
+    "B": "Read Aloud: List Adjectives",
+    "C": "Cluster Into 3-4 Voice Pillars",
+    "D": "Write 'We Are X Not Y' Statements",
+    "E": "Add Do and Don't Sample Sentences",
+    "F": "Build Channel Tone Map",
+    "G": "Create Voice Guide Document",
+    "H": "Distribute and Train Team",
+    "I": "Quarterly Content Audit"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","B"]
+  ]}
+/>
 
 ## Real Company Examples
 

@@ -26,18 +26,34 @@ Discord alone grew its active community server count by **48% over two years** (
 
 ## The Community Building Flow
 
-<Mermaid chart={`graph TD
-    A[Define Community Purpose] --> B[Choose Platform]
-    B --> C[Seed Founding Members]
-    C --> D[Set Community Guidelines]
-    D --> E[Launch with an Event or AMA]
-    E --> F[Publish Content Calendar]
-    F --> G[Identify Power Members]
-    G --> H[Give Power Members Roles]
-    H --> I[Track Health Metrics]
-    I --> J[Iterate and Expand]
-    J --> F
-`} />
+<VerticalFlow
+  title="Building a community"
+  icon="Users"
+  nodes={{
+    "A": "Define Community Purpose",
+    "B": "Choose Platform",
+    "C": "Seed Founding Members",
+    "D": "Set Community Guidelines",
+    "E": "Launch with an Event or AMA",
+    "F": "Publish Content Calendar",
+    "G": "Identify Power Members",
+    "H": "Give Power Members Roles",
+    "I": "Track Health Metrics",
+    "J": "Iterate and Expand"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","F"]
+  ]}
+/>
 
 ---
 

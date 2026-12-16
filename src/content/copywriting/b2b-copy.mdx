@@ -108,14 +108,27 @@ Example process block:
 
 B2B CTAs should lower perceived commitment, not raise it. "Buy now" fails. "Start free trial" works better. "See a 15-minute demo" works best for high-ticket products because it asks for time, not money, and implies the buyer is still in control.
 
-<Mermaid chart={`flowchart TD
-  A[Interview customers\nFind exact language for the pain] --> B[Open with Pain\nHeadline names the problem in their words]
-  B --> C[Proof Block\nCase study matching the exact pain named]
-  C --> D[Proof Block 2\nStat or third-party validation]
-  D --> E[Process Section\n3 to 5 steps showing how you deliver]
-  E --> F[Low-Risk CTA\nDemo, trial, or consultation]
-  F --> G[Repeat the loop\nEach section: mini Pain-Proof-Process]
-`} />
+<VerticalFlow
+  title="Writing for a B2B buyer"
+  icon="FileText"
+  nodes={{
+    "A": "Interview customers\nFind exact language for the pain",
+    "B": "Open with Pain\nHeadline names the problem in their words",
+    "C": "Proof Block\nCase study matching the exact pain named",
+    "D": "Proof Block 2\nStat or third-party validation",
+    "E": "Process Section\n3 to 5 steps showing how you deliver",
+    "F": "Low-Risk CTA\nDemo, trial, or consultation",
+    "G": "Repeat the loop\nEach section: mini Pain-Proof-Process"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Apply this loop at both the page level and the section level. A long-form solution page can run three or four mini Pain-Proof-Process loops, each addressing a different stakeholder: the economic buyer, the technical buyer, the end user, and the security or compliance reviewer.
 

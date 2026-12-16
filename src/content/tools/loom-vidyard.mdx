@@ -50,18 +50,36 @@ The data backs this up. According to Vidyard's 2024 benchmark report, video emai
 
 ## Loom vs. Vidyard: Which One Should You Use?
 
-<Mermaid chart={`graph TD
-    A[Start Here] --> B{Team Size?}
-    B -->|Under 50 people| C[Loom]
-    B -->|50+ or enterprise| D[Vidyard]
-    C --> E{Need CRM tracking?}
-    E -->|No| F[Loom Free or Starter]
-    E -->|Yes| G[Loom Business or Vidyard]
-    D --> H[Vidyard Plus or Pro]
-    F --> I[Best for: internal comms, quick prospecting]
-    G --> J[Best for: sales sequences with follow-up triggers]
-    H --> K[Best for: enterprise sales with analytics and integrations]
-`} />
+<VerticalFlow
+  title="Choosing a video messaging tool"
+  icon="Wrench"
+  nodes={{
+    "A": "Start Here",
+    "B": "Team Size?",
+    "C": "Loom",
+    "D": "Vidyard",
+    "E": "Need CRM tracking?",
+    "F": "Loom Free or Starter",
+    "G": "Loom Business or Vidyard",
+    "H": "Vidyard Plus or Pro",
+    "I": "Best for: internal comms, quick prospecting",
+    "J": "Best for: sales sequences with follow-up triggers",
+    "K": "Best for: enterprise sales with analytics and integrations"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Under 50 people"],
+    ["B","D","50+ or enterprise"],
+    ["C","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["D","H"],
+    ["F","I"],
+    ["G","J"],
+    ["H","K"]
+  ]}
+/>
 
 ### Loom
 
@@ -103,19 +121,21 @@ Chili Piper's SMB (small and medium business) sales team had 45 reps. They switc
   source="https://www.vidyard.com/case-studies/terminus-abm-platform-video-for-sales-advice/"
 />
 
-<Mermaid chart={`sequenceDiagram
-    participant You
-    participant Tool as Loom or Vidyard
-    participant Prospect
-    You->>You: Research prospect, open their website
-    You->>Tool: Click record, start with name in 5 seconds
-    You->>Tool: Screen share their site, talk for under 90 seconds
-    You->>Tool: Stop, grab shareable link
-    You->>Prospect: Send link in email with custom thumbnail
-    Prospect->>Tool: Watches video
-    Tool->>You: Notification when prospect watches 80%+
-    You->>Prospect: Follow up within the hour
-`} />
+<LessonSequence
+  title="Recording and following up on a sales video"
+  icon="Send"
+  participants={{"You":"You","Tool":"Loom or Vidyard","Prospect":"Prospect"}}
+  events={[
+    ["You","You","Research prospect, open their website"],
+    ["You","Tool","Click record, start with name in 5 seconds"],
+    ["You","Tool","Screen share their site, talk for under 90 seconds"],
+    ["You","Tool","Stop, grab shareable link"],
+    ["You","Prospect","Send link in email with custom thumbnail"],
+    ["Prospect","Tool","Watches video"],
+    ["Tool","You","Notification when prospect watches 80%+"],
+    ["You","Prospect","Follow up within the hour"]
+  ]}
+/>
 
 **Step 1: Do 60 seconds of research before you record.** Open the prospect's website or LinkedIn. You will reference something specific from it in the video. This is the difference between a video that feels personal and one that feels like a mail merge.
 

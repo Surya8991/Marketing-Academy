@@ -34,15 +34,31 @@ Welcome emails are an exception to average benchmarks. They generate 4x as many 
 
 Every marketing email has the same four layers. Each layer has one job.
 
-<Mermaid chart={`flowchart TD
-    A[Subject Line\nEarn the open] --> B[Preview Text\nExtend the hook]
-    B --> C[Opening Line\nConfirm relevance]
-    C --> D[Body Copy\nOne idea only]
-    D --> E[CTA Button\nOne action]
-    E --> F{Every sentence\nsupports CTA?}
-    F -->|Yes| G[Send]
-    F -->|No| H[Cut or rewrite]
-    H --> D`} />
+<VerticalFlow
+  title="The layers of an email"
+  icon="Mail"
+  nodes={{
+    "A": "Subject Line\nEarn the open",
+    "B": "Preview Text\nExtend the hook",
+    "C": "Opening Line\nConfirm relevance",
+    "D": "Body Copy\nOne idea only",
+    "E": "CTA Button\nOne action",
+    "F": "Every sentence\nsupports CTA?",
+    "G": "Send",
+    "H": "Cut or rewrite"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","D"]
+  ]}
+/>
 
 ### Layer 1, The Subject Line
 
@@ -157,13 +173,20 @@ Segmented campaigns drive 760% more revenue than non-segmented ones (Campaign Mo
 2. **Active customers** (purchased or engaged recently): focus on loyalty, upsells, and referrals
 3. **Lapsed users** (no opens or purchases in 90+ days): focus on re-engagement with a direct, human message
 
-<Mermaid chart={`flowchart LR
-    A[Full Email List] --> B[New Subscribers\n0-30 days]
-    A --> C[Active Customers\nEngaged recently]
-    A --> D[Lapsed Users\n90+ days inactive]
-    B --> E[Welcome series\nBuild trust]
-    C --> F[Loyalty offers\nUpsell nudges]
-    D --> G[Re-engagement\nHuman tone]`} />
+<LessonFlow
+  title="Which message fits each subscriber?"
+  icon="Mail"
+  blocks={[
+    {
+      heading: "Split the full email list by relationship",
+      routes: [
+        [["New subscribers", "First 0–30 days"], ["Welcome series", "Build trust"]],
+        [["Active customers", "Recently engaged"], ["Loyalty offers", "Suggest an upgrade"]],
+        [["Lapsed users", "Inactive for 90+ days"], ["Re-engagement", "Use a human tone"]],
+      ],
+    },
+  ]}
+/>
 
 ## Common Mistakes
 

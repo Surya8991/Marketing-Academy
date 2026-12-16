@@ -53,19 +53,36 @@ The practical implication: DR copy generates short-term revenue. Brand copy lowe
 
 Before writing a single word, answer this question: where is this person in their decision journey?
 
-<Mermaid chart={`
-flowchart TD
-    A[Audience Awareness Level] --> B{Aware of problem?}
-    B -- No --> C[Brand Copy Mode\nEducate, intrigue, create category desire]
-    B -- Yes --> D{Aware of your solution?}
-    D -- No --> E[Brand + DR Hybrid\nIntroduce brand, soft CTA]
-    D -- Yes --> F{Ready to buy now?}
-    F -- No --> G[Nurture Brand Copy\nEmail series, retargeting stories]
-    F -- Yes --> H[Full DR Mode\nOffer, urgency, CTA, remove friction]
-    H --> I[Track: Click, Purchase, Signup]
-    C --> J[Track: Reach, Recall, Search lift]
-    G --> K[Track: Open rate, engagement, time-to-conversion]
-`} />
+<VerticalFlow
+  title="Choosing direct or brand copy"
+  icon="FileText"
+  nodes={{
+    "A": "Audience Awareness Level",
+    "B": "Aware of problem?",
+    "C": "Brand Copy Mode\nEducate, intrigue, create category desire",
+    "D": "Aware of your solution?",
+    "E": "Brand + DR Hybrid\nIntroduce brand, soft CTA",
+    "F": "Ready to buy now?",
+    "G": "Nurture Brand Copy\nEmail series, retargeting stories",
+    "H": "Full DR Mode\nOffer, urgency, CTA, remove friction",
+    "I": "Track: Click, Purchase, Signup",
+    "J": "Track: Reach, Recall, Search lift",
+    "K": "Track: Open rate, engagement, time-to-conversion"
+  }}
+  decisions={["B","D","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E","No"],
+    ["D","F","Yes"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["H","I"],
+    ["C","J"],
+    ["G","K"]
+  ]}
+/>
 
 ### Step 2, Match Copy Architecture to Mode
 

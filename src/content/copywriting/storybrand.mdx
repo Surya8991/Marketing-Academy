@@ -111,15 +111,30 @@ Describe what success looks like on an ordinary day. A member who can fit a clas
 
 Explain the cost of leaving the problem unresolved. If you're selling scheduling software, a concrete consequence might be an appointment going unfilled because nobody saw the cancellation.
 
-<Mermaid chart={`flowchart TD
-  A["1. Character\n(One desire your customer has)"] --> B["2. Problem\nExternal / Internal / Philosophical"]
-  B --> C["3. Guide\n(Your brand: empathy + authority)"]
-  C --> D["4. Plan\n(3 clear steps to work with you)"]
-  D --> E["5. Call to Action\nDirect CTA + Transitional CTA"]
-  E --> F["6. Success\n(Specific transformation after buying)"]
-  E --> G["7. Failure\n(Cost of doing nothing)"]
-  F --> H["Test the message against your goal"]
-  G --> H`} />
+<VerticalFlow
+  title="The StoryBrand sequence"
+  icon="FileText"
+  nodes={{
+    "A": "1. Character\n(One desire your customer has)",
+    "B": "2. Problem\nExternal / Internal / Philosophical",
+    "C": "3. Guide\n(Your brand: empathy + authority)",
+    "D": "4. Plan\n(3 clear steps to work with you)",
+    "E": "5. Call to Action\nDirect CTA + Transitional CTA",
+    "F": "6. Success\n(Specific transformation after buying)",
+    "G": "7. Failure\n(Cost of doing nothing)",
+    "H": "Test the message against your goal"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["E","G"],
+    ["F","H"],
+    ["G","H"]
+  ]}
+/>
 
 ### Filling Out the BrandScript
 

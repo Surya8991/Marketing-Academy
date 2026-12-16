@@ -73,17 +73,33 @@ Use a test account to opt out on one device. Check every covered destination, in
 
 ## How It Fits Together
 
-<Mermaid chart={`graph TD
-    A[Raw Touchpoints\nEmail, Login, Device, Offline] --> B{Exact Identifier\nPresent?}
-    B -->|Yes| C[Deterministic Match\nEmail, Phone, Login ID]
-    B -->|No| D[Probabilistic Match\nIP, Fingerprint, Behavior]
-    C --> E[High-Confidence Profile]
-    D --> F{Confidence Score\nAbove Threshold?}
-    F -->|Yes| E
-    F -->|No| G[Discard, Keep Separate]
-    E --> H[Single Customer View]
-    H --> I[Verify Opt-Outs Across\nCovered Devices and Services]
-`} />
+<VerticalFlow
+  title="Combining touchpoints into one profile"
+  icon="Users"
+  nodes={{
+    "A": "Raw Touchpoints\nEmail, Login, Device, Offline",
+    "B": "Exact Identifier\nPresent?",
+    "C": "Deterministic Match\nEmail, Phone, Login ID",
+    "D": "Probabilistic Match\nIP, Fingerprint, Behavior",
+    "E": "High-Confidence Profile",
+    "F": "Confidence Score\nAbove Threshold?",
+    "G": "Discard, Keep Separate",
+    "H": "Single Customer View",
+    "I": "Verify Opt-Outs Across\nCovered Devices and Services"
+  }}
+  decisions={["B","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["C","E"],
+    ["D","F"],
+    ["F","E","Yes"],
+    ["F","G","No"],
+    ["E","H"],
+    ["H","I"]
+  ]}
+/>
 
 ## Key Takeaways
 

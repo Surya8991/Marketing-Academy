@@ -165,7 +165,9 @@ export default function MarkComplete({
       // collapsed element with no box and silently does nothing.
       const acc = document.getElementById("quiz-accordion") as HTMLDetailsElement | null;
       if (acc) acc.open = true;
-      document.getElementById("quiz-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const target = document.getElementById("quiz-section");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
     } else {
       handleComplete();
     }

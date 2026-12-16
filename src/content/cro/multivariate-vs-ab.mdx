@@ -107,21 +107,40 @@ If your site receives fewer than 50,000 monthly visitors, default to A/B testing
 
 ## Decision Flowchart
 
-<Mermaid chart={`
-flowchart TD
-    A[Start: You want to test something] --> B{Do you have a new concept or big change?}
-    B -- Yes --> C[A/B Test: Test full page variants]
-    B -- No --> D{Is the page already converting well?}
-    D -- No --> E[A/B Test: Fix the big problem first]
-    D -- Yes --> F{Do you have 100k+ monthly visitors?}
-    F -- No --> G[A/B Test: Not enough traffic for MVT]
-    F -- Yes --> H{Are you testing 3 or more independent elements?}
-    H -- No --> I[A/B Test: Too few elements for MVT to pay off]
-    H -- Yes --> J[Check combination cap: variants per element multiplied together]
-    J --> K{Total combinations under 16?}
-    K -- No --> L[Reduce elements or variants, then re-check]
-    K -- Yes --> M[Multivariate Test: You meet all criteria]
-`} />
+<VerticalFlow
+  title="Choosing an experiment design"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Start: You want to test something",
+    "B": "Do you have a new concept or big change?",
+    "C": "A/B Test: Test full page variants",
+    "D": "Is the page already converting well?",
+    "E": "A/B Test: Fix the big problem first",
+    "F": "Do you have 100k+ monthly visitors?",
+    "G": "A/B Test: Not enough traffic for MVT",
+    "H": "Are you testing 3 or more independent elements?",
+    "I": "A/B Test: Too few elements for MVT to pay off",
+    "J": "Check combination cap: variants per element multiplied together",
+    "K": "Total combinations under 16?",
+    "L": "Reduce elements or variants, then re-check",
+    "M": "Multivariate Test: You meet all criteria"
+  }}
+  decisions={["B","D","F","H","K"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E","No"],
+    ["D","F","Yes"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["H","I","No"],
+    ["H","J","Yes"],
+    ["J","K"],
+    ["K","L","No"],
+    ["K","M","Yes"]
+  ]}
+/>
 
 ---
 

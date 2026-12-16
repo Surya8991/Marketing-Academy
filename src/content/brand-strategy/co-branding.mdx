@@ -51,14 +51,27 @@ The reach math is simple but compelling:
 
 ## How It Works: The Four-Stage Playbook
 
-<Mermaid chart={`graph TD
-  A[Stage 1: Partner Identification] --> B[Stage 2: Deal Structuring]
-  B --> C[Stage 3: Campaign or Product Execution]
-  C --> D[Stage 4: Measurement and Review]
-  D --> E{Renew?}
-  E -->|Yes| B
-  E -->|No| F[Exit and Document Learnings]
-`} />
+<VerticalFlow
+  title="Building a brand partnership"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Stage 1: Partner Identification",
+    "B": "Stage 2: Deal Structuring",
+    "C": "Stage 3: Campaign or Product Execution",
+    "D": "Stage 4: Measurement and Review",
+    "E": "Renew?",
+    "F": "Exit and Document Learnings"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B","Yes"],
+    ["E","F","No"]
+  ]}
+/>
 
 ### Stage 1, Partner Identification
 

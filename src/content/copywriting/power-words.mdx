@@ -143,29 +143,51 @@ These words activate social identity. People buy what their tribe buys. Belongin
 
 Use this diagram to choose the right category before you write a single word.
 
-<Mermaid chart={`graph TD
-  A[What is the reader feeling right now?] --> B[Skeptical or cautious]
-  A --> C[Interested but procrastinating]
-  A --> D[Passive or low intent]
-  A --> E[Aware of a desire gap]
-  A --> F[Afraid of effort or risk]
-  A --> G[Looking for social proof]
-  B --> B1[Trust and Credibility words]
-  C --> C1[Urgency and Scarcity words]
-  D --> D1[Curiosity and Intrigue words]
-  E --> E1[Desire and Aspiration words]
-  F --> F1[Safety and Ease words]
-  G --> G1[Belonging and Community words]
-  B1 --> H[Write variant: test one word change at a time]
-  C1 --> H
-  D1 --> H
-  E1 --> H
-  F1 --> H
-  G1 --> H
-  H --> I[A/B test with minimum 100 conversions per variant]
-  I --> J[Log winner in swipe file with context and lift]
-  J --> A
-`} />
+<VerticalFlow
+  title="Choosing words for the reader’s mood"
+  icon="FileText"
+  nodes={{
+    "A": "What is the reader feeling right now?",
+    "B": "Skeptical or cautious",
+    "C": "Interested but procrastinating",
+    "D": "Passive or low intent",
+    "E": "Aware of a desire gap",
+    "F": "Afraid of effort or risk",
+    "G": "Looking for social proof",
+    "B1": "Trust and Credibility words",
+    "C1": "Urgency and Scarcity words",
+    "D1": "Curiosity and Intrigue words",
+    "E1": "Desire and Aspiration words",
+    "F1": "Safety and Ease words",
+    "G1": "Belonging and Community words",
+    "H": "Write variant: test one word change at a time",
+    "I": "A/B test with minimum 100 conversions per variant",
+    "J": "Log winner in swipe file with context and lift"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["A","F"],
+    ["A","G"],
+    ["B","B1"],
+    ["C","C1"],
+    ["D","D1"],
+    ["E","E1"],
+    ["F","F1"],
+    ["G","G1"],
+    ["B1","H"],
+    ["C1","H"],
+    ["D1","H"],
+    ["E1","H"],
+    ["F1","H"],
+    ["G1","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","A"]
+  ]}
+/>
 
 ---
 

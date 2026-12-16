@@ -37,14 +37,19 @@ Do these well and attendance becomes a controllable number, not a coin flip.
 
 The webinar itself is not the conversion event, what happens in the 48 hours after is. Sales needs to know who asked a buying-signal question, who stayed for the full session, and who dropped at minute six, that's three different follow-up conversations, not one generic "thanks for attending" email.
 
-<Mermaid chart={`graph LR
-A[Registered] --> B[Attended live]
-A --> C[No-show]
-B --> D[High engagement: Q or poll response]
-B --> E[Passive attendee]
-D --> F[Sales follow-up within 24h]
-E --> G[Nurture: on-demand link + related content]
-C --> G`} />
+<LessonFlow
+  title="Who gets a sales follow-up after a webinar?"
+  icon="CalendarDays"
+  blocks={[
+    {
+      routes: [
+        [["Attended live", "Asked a question or answered a poll"], "Sales follow-up within 24 hours"],
+        [["Attended live", "Watched passively"], "Send the on-demand link and related content"],
+        ["Registered but missed it", "Send the on-demand link and related content"],
+      ],
+    },
+  ]}
+/>
 
 Score engagement, not just attendance. Someone who asked a pointed question about pricing or implementation is a different lead than someone who had the tab open in the background. Route the first group to sales fast, keep the second in nurture with the recording and a related asset.
 

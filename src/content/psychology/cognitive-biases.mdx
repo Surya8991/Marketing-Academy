@@ -30,17 +30,33 @@ A cognitive bias is not a character flaw. It is a mental shortcut your brain evo
 
 Kahneman's framing in *Thinking, Fast and Slow* (2011) is the clearest mental model. The brain runs two systems. System 1 is fast, automatic, and pattern-matching. System 2 is slow, deliberate, and lazy. Marketing rarely persuades System 2. It nudges System 1.
 
-<Mermaid chart={`graph TD
-  A[Customer sees stimulus] --> B{System 1 fires}
-  B -->|Price anchor seen| C[Reference point set]
-  B -->|Scarcity cue seen| D[Perceived value rises]
-  B -->|Social proof seen| E[Crowd validation]
-  B -->|Loss framing seen| F[Fear of missing out]
-  C --> G[Decision made fast]
-  D --> G
-  E --> G
-  F --> G
-  G -.->|Rarely happens| H[System 2 review]`} />
+<VerticalFlow
+  title="How biases shape a choice"
+  icon="Brain"
+  nodes={{
+    "A": "Customer sees stimulus",
+    "B": "System 1 fires",
+    "C": "Reference point set",
+    "D": "Perceived value rises",
+    "E": "Crowd validation",
+    "F": "Fear of missing out",
+    "G": "Decision made fast",
+    "H": "System 2 review"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Price anchor seen"],
+    ["B","D","Scarcity cue seen"],
+    ["B","E","Social proof seen"],
+    ["B","F","Loss framing seen"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H","Rarely happens","dotted"]
+  ]}
+/>
 
 ## The 7 Biases Marketers Use Most
 
@@ -119,14 +135,24 @@ When someone gives you something, you feel an obligation to give something back.
 
 **How marketers use it:** Free samples, free trials, free content, free tools. HubSpot built a $1.7 billion business (2023 annual revenue) largely by giving away free marketing tools like Website Grader and free CRM seats, then converting users who felt the relationship was worth paying for.
 
-<Mermaid chart={`graph LR
-  A[Anchoring] --> Z[Purchase Decision]
-  B[Loss Aversion] --> Z
-  C[Social Proof] --> Z
-  D[Scarcity / FOMO] --> Z
-  E[Decoy Effect] --> Z
-  F[Mere Exposure] --> Z
-  G[Reciprocity] --> Z`} />
+<LessonFlow
+  title="Seven influences on a purchase decision"
+  icon="Brain"
+  blocks={[
+    {
+      items: [
+        "Anchoring",
+        "Loss aversion",
+        "Social proof",
+        "Scarcity or FOMO",
+        "Decoy effect",
+        "Mere exposure",
+        "Reciprocity",
+      ],
+      result: "Each bias can shape the purchase decision.",
+    },
+  ]}
+/>
 
 ## Real Brand Case Studies
 

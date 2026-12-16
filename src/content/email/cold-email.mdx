@@ -71,18 +71,37 @@ A successful cold email campaign has four stages: infrastructure setup, list bui
 
 **Sequences** are follow-up emails sent 2-4 days apart. Most replies come from follow-up emails, not the first touch.
 
-<Mermaid chart={`flowchart TD
-    A[Buy a separate sending domain] --> B[Warm up inbox over 4-6 weeks]
-    B --> C[Build verified ICP list]
-    C --> D[Write personalized first-line + short copy]
-    D --> E[Send Email 1: opening pitch]
-    E --> F{Reply?}
-    F -->|Yes| G[Hand off to sales]
-    F -->|No| H[Send Follow-up 2 after 3 days]
-    H --> I{Reply?}
-    I -->|Yes| G
-    I -->|No| J[Send Follow-up 3: breakup email]
-    J --> K[Remove non-responders from sequence]`} />
+<VerticalFlow
+  title="Setting up cold outreach"
+  icon="Mail"
+  nodes={{
+    "A": "Buy a separate sending domain",
+    "B": "Warm up inbox over 4-6 weeks",
+    "C": "Build verified ICP list",
+    "D": "Write personalized first-line + short copy",
+    "E": "Send Email 1: opening pitch",
+    "F": "Reply?",
+    "G": "Hand off to sales",
+    "H": "Send Follow-up 2 after 3 days",
+    "I": "Reply?",
+    "J": "Send Follow-up 3: breakup email",
+    "K": "Remove non-responders from sequence"
+  }}
+  decisions={["F","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","I"],
+    ["I","G","Yes"],
+    ["I","J","No"],
+    ["J","K"]
+  ]}
+/>
 
 ## Common Mistakes
 

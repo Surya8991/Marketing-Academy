@@ -65,17 +65,34 @@ When people start telling friends about your product without being asked, withou
 
 Finding PMF is not a one-time decision. It is a repeating loop.
 
-<Mermaid chart={`
-flowchart LR
-  A[Hypothesis:\nSegment + Pain] --> B[Build MVP]
-  B --> C[Ship to Target Users]
-  C --> D{Retention\nSignal?}
-  D -- No --> E[Iterate:\nPivot Segment\nor Product]
-  E --> B
-  D -- Yes --> F[Sean Ellis Test:\n40%+ Very Disappointed?]
-  F -- Below 40% --> E
-  F -- 40%+ --> G[Check retention and cost\nbefore scaling]
-`} />
+<LessonFlow
+  title="When to revisit product–market fit"
+  icon="Split"
+  blocks={[
+    {
+      symbols: ["Lightbulb", "Wrench", "Send"],
+      steps: [
+        ["Form a hypothesis", "Segment and pain point"],
+        "Build an MVP",
+        "Ship to target users",
+      ],
+    },
+    {
+      heading: "Do users keep coming back?",
+      routes: [
+        ["No", "Change the segment or product, then rebuild the MVP"],
+        ["Yes", "Run the Sean Ellis test"],
+      ],
+    },
+    {
+      heading: "What share would be very disappointed to lose the product?",
+      routes: [
+        ["Below 40%", "Change the segment or product, then rebuild the MVP"],
+        ["40% or more", "Check retention and cost before scaling"],
+      ],
+    },
+  ]}
+/>
 
 You start with a hypothesis about a customer segment (a specific group of people) and their most painful unsolved problem. You build the smallest version of a solution that can test that hypothesis, not a polished product, but something real enough to reveal whether the pain you are solving actually matters. Then you put it in front of real customers and watch their behavior, not just their words.
 
@@ -89,16 +106,28 @@ Once you have a cluster of retained, enthusiastic customers, the next step is to
 
 Dan Olsen's Lean Product Process gives a structured path to finding PMF. Think of it as a hierarchy where each layer depends on the one below it.
 
-<Mermaid chart={`
-flowchart TD
-  A[1. Target Customer:\nWho has this problem?] --> B[2. Underserved Need:\nWhat pain is unsolved?]
-  B --> C[3. Value Proposition:\nHow do you solve it better?]
-  C --> D[4. Feature Set:\nWhat is the MVP version?]
-  D --> E[5. UX + Prototype:\nCan users understand it?]
-  E --> F[6. Test + Measure:\nDo users retain?]
-  F -->|No| A
-  F -->|Yes| G[PMF Confirmed]
-`} />
+<VerticalFlow
+  title="Building product–market fit"
+  icon="Workflow"
+  nodes={{
+    "A": "1. Target Customer:\nWho has this problem?",
+    "B": "2. Underserved Need:\nWhat pain is unsolved?",
+    "C": "3. Value Proposition:\nHow do you solve it better?",
+    "D": "4. Feature Set:\nWhat is the MVP version?",
+    "E": "5. UX + Prototype:\nCan users understand it?",
+    "F": "6. Test + Measure:\nDo users retain?",
+    "G": "PMF Confirmed"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A","No"],
+    ["F","G","Yes"]
+  ]}
+/>
 
 Most teams skip straight to step 4 (building features) without clearly answering steps 1 through 3. That is why so many products fail, not because they built badly, but because they built for the wrong person or the wrong pain.
 

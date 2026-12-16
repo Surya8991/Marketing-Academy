@@ -62,22 +62,41 @@ These models score each customer on likelihood to take a specific action. Think 
 
 Example output: "Lead propensity score: 87/100."
 
-<Mermaid chart={`flowchart TD
-    A[Historical Data] --> B[Clean and Prepare Data]
-    B --> C{Choose Model Type}
-    C --> D[Classification\ne.g. will they churn?]
-    C --> E[Regression\ne.g. what will they spend?]
-    C --> F[Clustering\ne.g. which segment?]
-    C --> G[Propensity\ne.g. likelihood score]
-    D --> H[Model Training]
-    E --> H
-    F --> H
-    G --> H
-    H --> I[Validate Against Real Outcomes]
-    I --> J[Deploy in Marketing Tool]
-    J --> K[Trigger Personalized Action]
-    K --> L[Measure and Retrain]
-    L --> B`}
+<VerticalFlow
+  title="From historical data to predictions"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Historical Data",
+    "B": "Clean and Prepare Data",
+    "C": "Choose Model Type",
+    "D": "Classification\ne.g. will they churn?",
+    "E": "Regression\ne.g. what will they spend?",
+    "F": "Clustering\ne.g. which segment?",
+    "G": "Propensity\ne.g. likelihood score",
+    "H": "Model Training",
+    "I": "Validate Against Real Outcomes",
+    "J": "Deploy in Marketing Tool",
+    "K": "Trigger Personalized Action",
+    "L": "Measure and Retrain"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"],
+    ["L","B"]
+  ]}
 />
 
 ## The Four Marketing Use Cases That Actually Drive ROI
@@ -182,13 +201,21 @@ Even a basic spreadsheet model counts. Take your last 500 customers who churned.
 
 When you have more data and need more accuracy, look at tools like Salesforce Einstein, HubSpot's AI features, or standalone platforms like Pecan AI or Segments Twilio.
 
-<Mermaid chart={`flowchart LR
-    A[Start Here] --> B[GA4 Free\nPredictive Metrics]
-    B --> C[Google Ads\nPredictive Audiences]
-    C --> D[HubSpot\nLead Scoring]
-    D --> E[Churn Score\nin CRM]
-    E --> F[Dedicated Platform\ne.g. Pecan or Einstein]
-    F --> G[Custom ML Model\nwith Data Team]`}
+<LessonFlow
+  title="From predictive metrics to a custom model"
+  icon="ChartNoAxesCombined"
+  blocks={[
+    {
+      steps: [
+        ["GA4 free tier", "Predictive metrics"],
+        ["Google Ads", "Predictive audiences"],
+        ["HubSpot", "Lead scoring"],
+        ["CRM", "Churn score"],
+        ["Dedicated platform", "Pecan or Einstein"],
+        ["Data team", "Custom machine learning model"],
+      ],
+    },
+  ]}
 />
 
 ## The Data You Need (and How Clean It Has to Be)

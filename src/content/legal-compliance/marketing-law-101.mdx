@@ -34,17 +34,31 @@ Think of these as five lenses. Any campaign you run gets viewed through all five
 
 **Consumer protection** covers the specific promises made to buyers, refund terms, subscription cancellation, pricing disclosures, and how contests or sweepstakes are run.
 
-<Mermaid chart={`graph TD
-    A[Campaign launch] --> B[Advertising truthfulness\nis every claim true and provable?]
-    A --> C[Data privacy\nwhat data, what consent?]
-    A --> D[Intellectual property\nwho owns the assets?]
-    A --> E[Contracts\nwho promised what to whom?]
-    A --> F[Consumer protection\nare terms and pricing clear?]
-    B --> G[Ship or flag for legal review]
-    C --> G
-    D --> G
-    E --> G
-    F --> G`} />
+<VerticalFlow
+  title="Reviewing a campaign before launch"
+  icon="ListChecks"
+  nodes={{
+    "A": "Campaign launch",
+    "B": "Advertising truthfulness\nis every claim true and provable?",
+    "C": "Data privacy\nwhat data, what consent?",
+    "D": "Intellectual property\nwho owns the assets?",
+    "E": "Contracts\nwho promised what to whom?",
+    "F": "Consumer protection\nare terms and pricing clear?",
+    "G": "Ship or flag for legal review"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["A","F"],
+    ["B","G"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"]
+  ]}
+/>
 
 ## Why "We Didn't Know" Doesn't Work
 

@@ -60,15 +60,32 @@ A task that takes 3 hours a week and roughly 2 hours to automate scores 78. A ta
 
 This single number cuts through the 'but this feels important' bias that makes teams automate the wrong thing first.
 
-<Mermaid chart={`graph TD
-    A[Logged task from\nyour week-long audit] --> B{Does it repeat the\nsame way every time?}
-    B -->|No, needs judgment| C[Do NOT automate\nkeep it human]
-    B -->|Yes| D{Has it run the same way\nfor 3+ months}
-    D -->|No, still changing| E[Wait, let it stabilize\nfirst]
-    D -->|Yes, stable| F[Calculate score:\nhours/week x 52\ndiv setup hours]
-    F --> G{Score high\nrelative to other tasks?}
-    G -->|Yes| H[Automate now\ntop 3 priority]
-    G -->|No| I[Backlog for later]`} />
+<VerticalFlow
+  title="Selecting an automation tool"
+  icon="Zap"
+  nodes={{
+    "A": "Logged task from your week-long audit",
+    "B": "Does it repeat the same way every time?",
+    "C": "Do NOT automate keep it human",
+    "D": "Has it run the same way for 3+ months",
+    "E": "Wait, let it stabilize first",
+    "F": "Calculate score: hours/week x 52 div setup hours",
+    "G": "Score high relative to other tasks?",
+    "H": "Automate now top 3 priority",
+    "I": "Backlog for later"
+  }}
+  decisions={["B","D","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No, needs judgment"],
+    ["B","D","Yes"],
+    ["D","E","No, still changing"],
+    ["D","F","Yes, stable"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"]
+  ]}
+/>
 
 Run every task on your list through this flow once. The tasks that reach the "automate now" box are your actual to-do list, not whatever feels urgent today.
 

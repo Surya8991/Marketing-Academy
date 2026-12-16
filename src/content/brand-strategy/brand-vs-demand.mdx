@@ -101,30 +101,35 @@ Brand and demand need different measurement tools. Using demand metrics to evalu
 
 ## How the Two Paths Compound
 
-<Mermaid chart={`graph TD
-  Budget["Marketing Budget"]
-  Brand["Brand Spend 60%"]
-  Demand["Demand Spend 40%"]
-  Awareness["Broad Awareness"]
-  Salience["Mental Availability"]
-  Intent["Captured Intent"]
-  Conversion["Short-Term Conversions"]
-  Preference["Category Preference"]
-  LowerCAC["Lower CAC Over Time"]
-  LongROI["Long-Term Market Share and ROI"]
-
-  Budget --> Brand
-  Budget --> Demand
-  Brand --> Awareness
-  Brand --> Salience
-  Demand --> Intent
-  Demand --> Conversion
-  Awareness --> Preference
-  Salience --> Preference
-  Conversion --> LongROI
-  Preference --> LowerCAC
-  LowerCAC --> LongROI
-`} />
+<VerticalFlow
+  title="Balancing brand and demand investment"
+  icon="CircleDollarSign"
+  nodes={{
+    "Budget": "Marketing Budget",
+    "Brand": "Brand Spend 60%",
+    "Demand": "Demand Spend 40%",
+    "Awareness": "Broad Awareness",
+    "Salience": "Mental Availability",
+    "Intent": "Captured Intent",
+    "Conversion": "Short-Term Conversions",
+    "Preference": "Category Preference",
+    "LowerCAC": "Lower CAC Over Time",
+    "LongROI": "Long-Term Market Share and ROI"
+  }}
+  edges={[
+    ["Budget","Brand"],
+    ["Budget","Demand"],
+    ["Brand","Awareness"],
+    ["Brand","Salience"],
+    ["Demand","Intent"],
+    ["Demand","Conversion"],
+    ["Awareness","Preference"],
+    ["Salience","Preference"],
+    ["Conversion","LongROI"],
+    ["Preference","LowerCAC"],
+    ["LowerCAC","LongROI"]
+  ]}
+/>
 
 The critical path most teams miss is the feedback loop at the bottom: brand investment reduces customer acquisition cost over time, which makes every demand generation dollar more efficient. Teams that only measure demand efficiency never see this leverage.
 

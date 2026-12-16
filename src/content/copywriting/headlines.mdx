@@ -91,18 +91,33 @@ Notice the pattern in every "weak" column: no number, no named mechanism, no spe
 
 ## The Headline Writing Workflow
 
-<Mermaid chart={`
-flowchart TD
-    A[Identify Core Benefit or Fear] --> B[Choose Headline Formula]
-    B --> C[Draft 10 Variations]
-    C --> D[Apply 40-60 Character Rule]
-    D --> E[Select Top 2 Variants]
-    E --> F[Run A/B Test]
-    F --> G{Winner Found?}
-    G -- Yes --> H[Publish Winning Headline]
-    G -- No --> I[Iterate and Retest]
-    I --> C
-`} />
+<VerticalFlow
+  title="Drafting and testing headlines"
+  icon="FileText"
+  nodes={{
+    "A": "Identify Core Benefit or Fear",
+    "B": "Choose Headline Formula",
+    "C": "Draft 10 Variations",
+    "D": "Apply 40-60 Character Rule",
+    "E": "Select Top 2 Variants",
+    "F": "Run A/B Test",
+    "G": "Winner Found?",
+    "H": "Publish Winning Headline",
+    "I": "Iterate and Retest"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"],
+    ["I","C"]
+  ]}
+/>
 
 ---
 

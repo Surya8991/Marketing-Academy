@@ -170,18 +170,40 @@ Netflix is a clean example of all 7 Ps working together. **Product:** thousands 
 
 The 7 Ps are not independent checkboxes. They form a system. Change one and the others shift.
 
-<Mermaid chart={`
-flowchart TD
-  A[Marketing Mix] --> B[Product\nWhat you sell]
-  A --> C[Price\nWhat you charge]
-  A --> D[Place\nWhere they buy]
-  A --> E[Promotion\nHow they find you]
-  A --> F[People\nWho delivers it]
-  A --> G[Process\nHow it is delivered]
-  A --> H[Physical Evidence\nProof of quality]
-  B & C & D & E & F & G & H --> I[Customer Experience]
-  I --> J[Revenue and Loyalty]
-`} caption="All 7 Ps feed into the customer experience, which drives revenue and long-term loyalty." />
+<VerticalFlow
+  title="How the 7 Ps shape the customer experience"
+  icon="Network"
+  nodes={{
+    "A": "Marketing Mix",
+    "B": "Product\nWhat you sell",
+    "C": "Price\nWhat you charge",
+    "D": "Place\nWhere they buy",
+    "E": "Promotion\nHow they find you",
+    "F": "People\nWho delivers it",
+    "G": "Process\nHow it is delivered",
+    "H": "Physical Evidence\nProof of quality",
+    "I": "Customer Experience",
+    "J": "Revenue and Loyalty"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["A","F"],
+    ["A","G"],
+    ["A","H"],
+    ["B","I"],
+    ["C","I"],
+    ["D","I"],
+    ["E","I"],
+    ["F","I"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+  caption="All 7 Ps feed into the customer experience, which drives revenue and long-term loyalty."
+/>
 
 Here is how a change in one P ripples through the rest:
 
@@ -193,22 +215,43 @@ Here is how a change in one P ripples through the rest:
 
 The most practical use of the 7 Ps is diagnosis. When sales are underperforming, run through each P before assuming the answer is "more ads."
 
-<Mermaid chart={`
-flowchart TD
-  Start([Sales are flat or falling]) --> P1{Is the product\nsolving a real problem?}
-  P1 -- No --> Fix1[Fix: Product]
-  P1 -- Yes --> P2{Is the price right\nfor the target buyer?}
-  P2 -- No --> Fix2[Fix: Price]
-  P2 -- Yes --> P3{Is it available where\ncustomers actually shop?}
-  P3 -- No --> Fix3[Fix: Place]
-  P3 -- Yes --> P4{Do enough people\nknow it exists?}
-  P4 -- No --> Fix4[Fix: Promotion]
-  P4 -- Yes --> P5{Is the team\ndelivering well?}
-  P5 -- No --> Fix5[Fix: People]
-  P5 -- Yes --> P6{Is the process\nsmooth enough?}
-  P6 -- No --> Fix6[Fix: Process]
-  P6 -- Yes --> Fix7[Fix: Physical Evidence]
-`} caption="Run through each P in order before increasing ad spend. Most problems live in the first three." />
+<VerticalFlow
+  title="Diagnosing falling sales with the 7 Ps"
+  icon="ListChecks"
+  nodes={{
+    "Start": "Sales are flat or falling",
+    "P1": "Is the product solving a real problem?",
+    "Fix1": "Fix: Product",
+    "P2": "Is the price right for the target buyer?",
+    "Fix2": "Fix: Price",
+    "P3": "Is it available where customers actually shop?",
+    "Fix3": "Fix: Place",
+    "P4": "Do enough people know it exists?",
+    "Fix4": "Fix: Promotion",
+    "P5": "Is the team delivering well?",
+    "Fix5": "Fix: People",
+    "P6": "Is the process smooth enough?",
+    "Fix6": "Fix: Process",
+    "Fix7": "Fix: Physical Evidence"
+  }}
+  decisions={["P1","P2","P3","P4","P5","P6"]}
+  edges={[
+    ["Start","P1"],
+    ["P1","Fix1","No"],
+    ["P1","P2","Yes"],
+    ["P2","Fix2","No"],
+    ["P2","P3","Yes"],
+    ["P3","Fix3","No"],
+    ["P3","P4","Yes"],
+    ["P4","Fix4","No"],
+    ["P4","P5","Yes"],
+    ["P5","Fix5","No"],
+    ["P5","P6","Yes"],
+    ["P6","Fix6","No"],
+    ["P6","Fix7","Yes"]
+  ]}
+  caption="Run through each P in order before increasing ad spend. Most problems live in the first three."
+/>
 
 <Callout type="tip">
 **Start the audit with Place.** In digital marketing, distribution problems are the most common and least discussed cause of underperformance. A great product at a fair price, well-promoted, but listed in an app store category nobody browses, or sold through a retail partner who de-prioritizes it on shelf, will still fail. Map your customer's actual [purchase journey](/learn/fundamentals/customer-journey) before touching anything else.

@@ -28,16 +28,31 @@ For example, asking a user to create a password during checkout interrupts their
 
 Let us map how this psychological tension affects the user's conversion path.
 
-<Mermaid chart={`graph TD
-    A[User Interest Peak] --> B[Cart View: Item Selected]
-    B -->|Sticker Shock: Hidden Fees| C[Psychological Friction Spike]
-    C -->|Forced Account Screen| D[Cognitive Load Barrier]
-    D -->|Lengthy 24-Field Form| E[Decision Fatigue]
-    E -->|Trust Verification & Autofill| F[Reassurance and Ease]
-    F --> G[Conversion Complete]
-    C -->|Abandonment| H[Cart Abandoned]
-    D -->|Abandonment| H
-    E -->|Abandonment| H`} />
+<VerticalFlow
+  title="Where users encounter friction"
+  icon="Brain"
+  nodes={{
+    "A": "User Interest Peak",
+    "B": "Cart View: Item Selected",
+    "C": "Psychological Friction Spike",
+    "D": "Cognitive Load Barrier",
+    "E": "Decision Fatigue",
+    "F": "Reassurance and Ease",
+    "G": "Conversion Complete",
+    "H": "Cart Abandoned"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C","Sticker Shock: Hidden Fees"],
+    ["C","D","Forced Account Screen"],
+    ["D","E","Lengthy 24-Field Form"],
+    ["E","F","Trust Verification & Autofill"],
+    ["F","G"],
+    ["C","H","Abandonment"],
+    ["D","H","Abandonment"],
+    ["E","H","Abandonment"]
+  ]}
+/>
 
 Understanding this mental model helps you identify where users lose momentum. Let us examine the specific drivers of this resistance.
 

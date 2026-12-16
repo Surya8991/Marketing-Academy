@@ -47,12 +47,24 @@ The business case is simple: traffic without conversion is just expensive. You c
 
 The three masters described their process differently, but the underlying structure is identical. Here is the unified Canon framework.
 
-<Mermaid chart={`flowchart TD
-  A["Stage 1: Research: Know the reader and product cold"] --> B["Stage 2: Hook: Headline earns the next sentence"]
-  B --> C["Stage 3: Build: Stack proof, facts, benefits in logical order"]
-  C --> D["Stage 4: Close: Remove risk, give one clear action"]
-  D --> E["Stage 5: Test: Measure, iterate, keep what wins"]
-  E --> B`} />
+<VerticalFlow
+  title="From research to finished copy"
+  icon="FileText"
+  nodes={{
+    "A": "Stage 1: Research: Know the reader and product cold",
+    "B": "Stage 2: Hook: Headline earns the next sentence",
+    "C": "Stage 3: Build: Stack proof, facts, benefits in logical order",
+    "D": "Stage 4: Close: Remove risk, give one clear action",
+    "E": "Stage 5: Test: Measure, iterate, keep what wins"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B"]
+  ]}
+/>
 
 ### Stage 1: Research
 

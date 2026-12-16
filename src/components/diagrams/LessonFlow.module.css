@@ -1,0 +1,159 @@
+.flow svg { flex: none; }
+.block + .block { margin-top: 1.25rem; border-top: var(--rule); padding-top: 1.25rem; }
+.heading { font-weight: 650; font-size: 1.0625rem; margin-bottom: 0.875rem; }
+.detail { display: block; font-size: 0.9375rem; color: var(--secondary); margin-top: 0.125rem; }
+.loop, .result {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--mint);
+  font-weight: 550;
+  font-size: 0.9375rem;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+.loop { background: var(--lav); }
+.steps { display: grid; gap: 2.25rem; }
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.875rem;
+  align-items: center;
+  position: relative;
+}
+.marker {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  background: var(--blue);
+}
+.marker svg { width: 1.25rem; height: 1.25rem; }
+.steps li:nth-child(3n + 2) .marker { background: var(--lav); }
+.steps li:nth-child(3n) .marker { background: var(--amber); }
+.steps li:last-child .marker { background: var(--mint); }
+.next {
+  position: absolute;
+  color: var(--secondary);
+  left: 1.125rem;
+  top: calc(100% + 1.125rem);
+  translate: -50% -50%;
+  width: 1.25rem;
+  rotate: 90deg;
+}
+/* The rail begins at the actual return target, which can be mid-sequence. */
+.steps[data-cycle="true"] { padding-right: 2rem; }
+.steps li[data-return]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -2rem -2.25rem auto;
+  width: 1.25rem;
+  border-right: 2px solid var(--accent);
+}
+.steps li[data-return="end"]::after {
+  top: 50%;
+  border-top: 2px solid var(--accent);
+  border-top-right-radius: 0.75rem;
+}
+.steps li[data-return="end"]::before {
+  content: "";
+  position: absolute;
+  right: -0.75rem;
+  top: calc(50% + 1px);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--accent);
+  border-width: 2px 0 0 2px;
+  translate: 100% -50%;
+  rotate: -45deg;
+}
+.steps li[data-return]:last-child::after {
+  bottom: 50%;
+  border-bottom: 2px solid var(--accent);
+  border-bottom-right-radius: 0.75rem;
+}
+.routes li, .routes li > div, .groups li, .items li, .counts li {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+}
+.routes li { gap: 0.5rem; }
+.routes li + li { margin-top: 0.875rem; padding-top: 0.875rem; border-top: var(--rule); }
+.routes li > div:first-child { font-weight: 600; }
+.routes li > div:not(:first-child), .items li { grid-template-columns: 1.5rem minmax(0, 1fr); }
+.across { width: 1.5rem; color: var(--accent); }
+.routes li[data-columns="3"] .across { rotate: 90deg; width: 1.25rem; }
+.routes li[data-columns="3"] > div:first-child { padding-left: 2.25rem; }
+
+.groups, .items { display: grid; gap: 1rem; }
+.groups > div > strong {
+  display: block;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
+  background: var(--blue);
+}
+.groups > div:nth-child(even) > strong { background: var(--lav); }
+.groups li {
+  grid-template-columns: 1.125rem 1fr;
+  align-items: start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+.groups svg, .items svg { color: var(--secondary); }
+.groups svg { margin-top: 0.125rem; }
+.items li { align-items: start; }
+.counts li { grid-template-columns: 1fr auto; gap: 0.375rem; font-variant-numeric: tabular-nums; }
+.counts li + li { margin-top: 1rem; }
+.counts svg { color: var(--secondary); }
+.counts li:nth-child(3) svg { color: var(--accent); }
+.counts strong, .counts li span:last-child { text-align: right; }
+
+@container (min-width: 32rem) {
+  .groups, .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .counts li { grid-template-columns: 6rem 5rem 1fr 4rem; gap: 1rem; }
+  .routes li { grid-template-columns: 0.9fr 1.25fr; gap: 1rem; }
+  .routes li[data-columns="3"] { grid-template-columns: 1fr 1.25fr 1.25fr; align-items: start; }
+  .routes li[data-columns="3"] > div { align-items: start; }
+  .routes li[data-columns="3"] .across { margin-top: 0.25rem; rotate: none; width: 1.5rem; }
+  .routes li[data-columns="3"] > div:first-child { padding-left: 0; }
+  .steps[data-inline="false"] li > span:has(.detail) {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1rem;
+  }
+}
+
+@container (min-width: 38rem) {
+  .items:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps[data-inline="true"] {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .steps[data-inline="true"] li {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .steps[data-inline="true"] .next {
+    top: 1.625rem;
+    left: calc(100% + 0.5rem);
+    width: 2.25rem;
+    rotate: none;
+  }
+  .steps[data-inline="true"] .marker { height: 3.25rem; width: 3.25rem; }
+  .steps[data-inline="true"] .marker svg { width: 1.625rem; height: 1.625rem; }
+  .steps[data-inline="true"][data-cycle="true"] { padding: 0; }
+  .steps[data-inline="true"] li[data-return]::before,
+  .steps[data-inline="true"] li[data-return]::after { display: none; }
+  .steps[data-inline="true"] + .loop { justify-content: center; }
+}

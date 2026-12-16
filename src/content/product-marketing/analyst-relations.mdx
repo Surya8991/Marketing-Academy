@@ -18,17 +18,35 @@ AR is not PR. PR targets journalists and the general public. AR targets a small 
 
 The core AR workflow looks like this:
 
-<Mermaid chart={`graph TD
-    A[Map Relevant Analysts] --> B[Book Briefings]
-    B --> C[Send Regular Updates]
-    C --> D[Respond to Inquiries]
-    D --> E[Submit for Evaluations]
-    E --> F{Placement Decision}
-    F --> G[Magic Quadrant / Wave]
-    F --> H[Tier 2: G2, Peer Reviews]
-    G --> I[Sales Uses in Deals]
-    H --> I
-    I --> J[Win Rate Improves]`} />
+<VerticalFlow
+  title="Working with analysts"
+  icon="Target"
+  nodes={{
+    "A": "Map Relevant Analysts",
+    "B": "Book Briefings",
+    "C": "Send Regular Updates",
+    "D": "Respond to Inquiries",
+    "E": "Submit for Evaluations",
+    "F": "Placement Decision",
+    "G": "Magic Quadrant / Wave",
+    "H": "Tier 2: G2, Peer Reviews",
+    "I": "Sales Uses in Deals",
+    "J": "Win Rate Improves"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["F","H"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+/>
 
 Analyst firms tier their coverage. Gartner and Forrester sit at the top, followed by IDC, 451 Research, and niche boutiques. Peer review platforms like G2 and TrustRadius operate separately but complement formal analyst coverage in mid-market deals.
 

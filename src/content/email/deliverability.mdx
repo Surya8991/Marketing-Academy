@@ -104,17 +104,34 @@ Receivers that send these reports can help you spot an old billing tool that sti
 
 ### The Full Authentication Flow
 
-<Mermaid chart={`flowchart TD
-    A[Receiving server] --> B{SPF passes and aligns?}
-    A --> C{DKIM passes and aligns?}
-    B --> D{At least one aligned pass?}
-    C --> D
-    D -->|Yes| E[DMARC passes]
-    D -->|No| F[DMARC fails]
-    F --> G[Review requested policy]
-    G --> H[Receiver applies local rules]
-    E --> H
-    H --> I[Delivery decision]`} />
+<VerticalFlow
+  title="How receiving servers verify email"
+  icon="Mail"
+  nodes={{
+    "A": "Receiving server",
+    "B": "SPF passes and aligns?",
+    "C": "DKIM passes and aligns?",
+    "D": "At least one aligned pass?",
+    "E": "DMARC passes",
+    "F": "DMARC fails",
+    "G": "Review requested policy",
+    "H": "Receiver applies local rules",
+    "I": "Delivery decision"
+  }}
+  decisions={["B","C","D"]}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","G"],
+    ["G","H"],
+    ["E","H"],
+    ["H","I"]
+  ]}
+/>
 
 ## Beyond Authentication: The Other Deliverability Pillars
 
@@ -154,12 +171,26 @@ Review how you acquired each address and whether the person still wants these me
 
 For a new sending domain or IP address, start with a smaller group of people who recently requested your emails. Increase volume gradually while monitoring delivery errors and complaints.
 
-<Mermaid chart={`flowchart LR
-    A[Small subscriber group] --> B[Review errors and complaints]
-    B --> C{Signs of trouble?}
-    C -->|Yes| D[Pause increases and investigate]
-    C -->|No| E[Increase gradually]
-    E --> B`} />
+<LessonFlow
+  title="Increase send volume gradually"
+  icon="Gauge"
+  blocks={[
+    {
+      symbols: ["Users", "Activity"],
+      steps: [
+        "Start with a small subscriber group",
+        "Review errors and complaints",
+      ],
+    },
+    {
+      heading: "Any signs of trouble?",
+      routes: [
+        ["Yes", "Pause increases and investigate"],
+        ["No", "Increase gradually, then review errors and complaints again"],
+      ],
+    },
+  ]}
+/>
 
 ## Step-by-Step Implementation
 

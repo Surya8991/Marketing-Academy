@@ -55,17 +55,33 @@ None of these numbers are visible in a single blended chart. You only see them i
 
 ## The Three Types of Cohort Analysis
 
-<Mermaid chart={`graph TD
-  A[Cohort Analysis] --> B[Acquisition Cohorts]
-  A --> C[Behavioral Cohorts]
-  A --> D[Predictive Cohorts]
-  B --> B1[Grouped by signup date]
-  B --> B2[Track retention over time]
-  C --> C1[Grouped by action taken]
-  C --> C2[Compare feature adopters vs non-adopters]
-  D --> D1[Grouped by predicted behavior]
-  D --> D2[Intervene before churn happens]
-`} />
+<VerticalFlow
+  title="Three ways to group cohorts"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Cohort Analysis",
+    "B": "Acquisition Cohorts",
+    "C": "Behavioral Cohorts",
+    "D": "Predictive Cohorts",
+    "B1": "Grouped by signup date",
+    "B2": "Track retention over time",
+    "C1": "Grouped by action taken",
+    "C2": "Compare feature adopters vs non-adopters",
+    "D1": "Grouped by predicted behavior",
+    "D2": "Intervene before churn happens"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","B1"],
+    ["B","B2"],
+    ["C","C1"],
+    ["C","C2"],
+    ["D","D1"],
+    ["D","D2"]
+  ]}
+/>
 
 **Acquisition cohorts** are the most common. Group users by when they joined, then track what percentage return each week or month. This tells you whether retention is improving across your user base over time.
 
@@ -89,14 +105,23 @@ None of these numbers are visible in a single blended chart. You only see them i
 
 ## How to Run a Cohort Analysis: Step by Step
 
-<Mermaid chart={`flowchart LR
-  A[Pick north-star action] --> B[Choose cohort window]
-  B --> C[Build triangle table]
-  C --> D[Read the curve shape]
-  D --> E[Segment by channel]
-  E --> F[Compare cohorts vertically]
-  F --> G[Act on the insight]
-`} />
+<LessonFlow
+  title="Read a cohort table"
+  icon="ChartColumn"
+  blocks={[
+    {
+      steps: [
+        "Pick the north star action",
+        "Choose the cohort window",
+        "Build a triangular table",
+        "Read the shape of the curve",
+        "Segment by channel",
+        "Compare cohorts vertically",
+        "Act on the insight",
+      ],
+    },
+  ]}
+/>
 
 **Step 1: Pick one north-star action.** This is the behavior you want users to repeat. For a media app it might be "watched 3 or more videos." For SaaS, "logged in and completed a core task." Do NOT use vanity events like "opened the app." Use the action that actually predicts whether someone will pay you next quarter.
 

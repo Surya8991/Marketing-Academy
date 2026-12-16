@@ -69,19 +69,36 @@ Never trust platform-run lift studies as your only source of truth. Meta and Goo
 
 ## The Three Test Designs
 
-<Mermaid chart={`flowchart TD
-    A[Choose Test Design] --> B{User-level tracking available?}
-    B -- Yes --> C[User-Level Holdout]
-    B -- No --> D{Geo split possible?}
-    D -- Yes --> E[Geo Holdout]
-    D -- No --> F[Time-Based Switchback]
-    C --> G[Meta / YouTube / Display]
-    E --> H[TV / OOH / Podcast]
-    F --> I[Last resort only]
-    G --> J[Measure iROAS]
-    H --> J
-    I --> J
-`} />
+<VerticalFlow
+  title="Choosing an incrementality test"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Choose Test Design",
+    "B": "User-level tracking available?",
+    "C": "User-Level Holdout",
+    "D": "Geo split possible?",
+    "E": "Geo Holdout",
+    "F": "Time-Based Switchback",
+    "G": "Meta / YouTube / Display",
+    "H": "TV / OOH / Podcast",
+    "I": "Last resort only",
+    "J": "Measure iROAS"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["C","G"],
+    ["E","H"],
+    ["F","I"],
+    ["G","J"],
+    ["H","J"],
+    ["I","J"]
+  ]}
+/>
 
 ### 1. User-Level Holdout (Ghost Ads)
 
@@ -127,17 +144,30 @@ You alternate the channel on and off across the same geography over time, for ex
 
 ## The Step-by-Step Testing Playbook
 
-<Mermaid chart={`flowchart LR
-    A[Pre-register hypothesis] --> B[Power the test]
-    B --> C[Set up holdout group]
-    C --> D[Run for full purchase cycle]
-    D --> E[Lock test: no changes]
-    E --> F[Analyze iROAS]
-    F --> G{Result?}
-    G -- Positive lift --> H[Scale channel]
-    G -- No lift --> I[Reallocate budget]
-    G -- Underpowered --> J[Rerun with bigger sample]
-`} />
+<LessonFlow
+  title="Measure incremental return"
+  icon="ChartColumn"
+  blocks={[
+    {
+      steps: [
+        "Pre-register the hypothesis",
+        "Power the test",
+        "Set up a holdout group",
+        "Run for the full purchase cycle",
+        "Keep the test locked with no changes",
+        "Analyze incremental ROAS",
+      ],
+    },
+    {
+      heading: "What did the test show?",
+      routes: [
+        ["Positive lift", "Scale the channel"],
+        ["No lift", "Reallocate budget"],
+        ["Underpowered", "Rerun with a bigger sample"],
+      ],
+    },
+  ]}
+/>
 
 **Step 1, Pre-register your hypothesis.** Before you launch, write down: expected lift percentage, minimum detectable effect (MDE), planned test duration, and the exact success/failure criteria. No changing the goalposts mid-test. This is not optional, it is what separates a real experiment from a fishing expedition.
 

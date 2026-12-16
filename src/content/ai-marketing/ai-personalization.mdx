@@ -104,13 +104,26 @@ This requires a personalization engine that sits between your data layer and you
 
 Use multi-armed bandit testing rather than traditional A/B testing. A standard A/B test splits traffic 50/50 and waits weeks for a winner. A multi-armed bandit continuously shifts traffic toward whichever variant is winning, at the individual or segment level, so you are capturing revenue during the test, not just after it.
 
-<Mermaid chart={`flowchart TD
-  A[Collect Behavioral Signals\nclicks, purchases, views, searches] --> B[Build Individual User Profiles\nCDP aggregates cross-channel data]
-  B --> C[AI Models Find Patterns\ncollaborative + content-based filtering]
-  C --> D[Generate Personalized Content\nproducts, messages, creatives, timing]
-  D --> E[Deliver Across Channels\nweb, email, ads, push, SMS]
-  E --> F[Measure and Optimize\nmulti-armed bandit testing]
-  F --> A`} />
+<VerticalFlow
+  title="From behavioral signals to personalization"
+  icon="Zap"
+  nodes={{
+    "A": "Collect Behavioral Signals\nclicks, purchases, views, searches",
+    "B": "Build Individual User Profiles\nCDP aggregates cross-channel data",
+    "C": "AI Models Find Patterns\ncollaborative + content-based filtering",
+    "D": "Generate Personalized Content\nproducts, messages, creatives, timing",
+    "E": "Deliver Across Channels\nweb, email, ads, push, SMS",
+    "F": "Measure and Optimize\nmulti-armed bandit testing"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 <Callout type="info">
 **Which platform to start with**

@@ -59,15 +59,31 @@ The speed-to-conversion relationship is not subtle. Here is what the 2024-2025 d
 
 Speed optimization for CRO follows four phases: measure, diagnose, fix, and verify. Skipping the measurement phase is the most common reason optimizations fail to show up in revenue.
 
-<Mermaid chart={`flowchart TD
-  A[Phase 1: Measure\nRun PageSpeed Insights on product pages\ncheckout pages and landing pages separately] --> B[Phase 2: Diagnose\nIdentify the top 3 bottlenecks:\nLCP image? Render-blocking JS? Slow server?]
-  B --> C[Phase 3: Fix in order of impact\nImages first, then JS defer, then CDN, then server]
-  C --> D[Re-measure\nAim for LCP under 2.5s\nINP under 200ms]
-  D --> E[Phase 4: Verify with A/B test\nSplit traffic: old speed vs new speed\nRun for statistical significance]
-  E --> F{Conversion lift confirmed?}
-  F -- Yes --> G[Ship to production\nSet quarterly speed audit schedule]
-  F -- No --> H[Diagnose again\nCheck if fix was isolated to right pages]
-  H --> B`} />
+<VerticalFlow
+  title="Improving speed and measuring conversion"
+  icon="Gauge"
+  nodes={{
+    "A": "Phase 1: Measure\nRun PageSpeed Insights on product pages\ncheckout pages and landing pages separately",
+    "B": "Phase 2: Diagnose\nIdentify the top 3 bottlenecks:\nLCP image? Render-blocking JS? Slow server?",
+    "C": "Phase 3: Fix in order of impact\nImages first, then JS defer, then CDN, then server",
+    "D": "Re-measure\nAim for LCP under 2.5s\nINP under 200ms",
+    "E": "Phase 4: Verify with A/B test\nSplit traffic: old speed vs new speed\nRun for statistical significance",
+    "F": "Conversion lift confirmed?",
+    "G": "Ship to production\nSet quarterly speed audit schedule",
+    "H": "Diagnose again\nCheck if fix was isolated to right pages"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","B"]
+  ]}
+/>
 
 ### The Fix Priority Order
 

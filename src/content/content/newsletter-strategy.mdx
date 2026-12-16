@@ -49,14 +49,30 @@ Ask three questions before committing:
 
 ### Step 2: Choose the platform that fits your monetization model
 
-<Mermaid chart={`graph TD
-    A[Start: What is your primary revenue model?] --> B{Choose path}
-    B --> C[Paid subscriptions]
-    B --> D[Aggressive subscriber growth + ads]
-    B --> E[Newsletter as part of creator business]
-    C --> F[Substack\n- Built-in discovery via Notes\n- 10% revenue cut\n- Weakest automation]
-    D --> G[Beehiiv\n- Flat SaaS pricing, no revenue cut\n- Built-in ad network + Boosts\n- Strongest growth toolkit]
-    E --> H[Kit: formerly ConvertKit\n- Best automation and tagging\n- Ideal for digital products + funnels]`} />
+<VerticalFlow
+  title="Choosing a newsletter platform"
+  icon="Mail"
+  nodes={{
+    "A": "Start: What is your primary revenue model?",
+    "B": "Choose path",
+    "C": "Paid subscriptions",
+    "D": "Aggressive subscriber growth + ads",
+    "E": "Newsletter as part of creator business",
+    "F": "Substack\n- Built-in discovery via Notes\n- 10% revenue cut\n- Weakest automation",
+    "G": "Beehiiv\n- Flat SaaS pricing, no revenue cut\n- Built-in ad network + Boosts\n- Strongest growth toolkit",
+    "H": "Kit: formerly ConvertKit\n- Best automation and tagging\n- Ideal for digital products + funnels"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"]
+  ]}
+/>
 
 Each platform has a different ceiling:
 

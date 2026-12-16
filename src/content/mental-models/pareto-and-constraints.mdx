@@ -55,13 +55,23 @@ The math is unforgiving. If your top-performing channel returns 5x and your bott
 
 TOC adds the funnel-level version. If your bottleneck is "sales-accepted leads → SQLs" (say, 15% conversion), adding more top-of-funnel spend to lift MQLs makes the bottleneck worse. Every extra MQL sits in the queue longer and converts at the same or lower rate. The correct action is fixing the bottleneck, not feeding it.
 
-<Mermaid chart={`graph LR
-    A[Traffic<br/>100000] --> B[Signups<br/>3000]
-    B --> C[Activated<br/>600]
-    C --> D[Paid<br/>150]
-    D --> E[Retained<br/>110]
-    style C fill:#f88,stroke:#900
-`} />
+<LessonFlow
+  title="Where the funnel narrows"
+  icon="Filter"
+  blocks={[
+    {
+      heading: "Each bar shows the share that reached this stage from the previous one.",
+      counts: [
+        ["Traffic",100000],
+        ["Signups",3000],
+        ["Activated",600],
+        ["Paid",150],
+        ["Retained",110],
+      ],
+      result: "600 of 3,000 signups activate. That’s 1 in 5.",
+    },
+  ]}
+/>
 
 That diagram is a real funnel with one obvious constraint: signup-to-activated drops from 3000 to 600. Doubling traffic doubles signups and gets you 200 more paid customers total. Fixing activation from 20% to 40% at current traffic gets you 300 more paid customers, with zero extra spend.
 
@@ -71,13 +81,27 @@ That diagram is a real funnel with one obvious constraint: signup-to-activated d
 
 **Pass 2: Constraint audit (once a quarter).** Map the funnel or process end-to-end. Compute conversion rate at every stage. The stage with the biggest gap versus benchmark is the constraint.
 
-<Mermaid chart={`graph TD
-    A[List every input in the system\nchannels, content, campaigns, tools] --> B[Rank by output contribution]
-    B --> C[Isolate the top 20%\nthese are your Pareto winners]
-    C --> D[Map the funnel end-to-end]
-    D --> E[Find the single lowest-conversion stage vs. benchmark]
-    E --> F[This is your constraint]
-    F --> G[Concentrate resources here\nnot on the winners, on the constraint]`} />
+<VerticalFlow
+  title="Finding the limiting factor"
+  icon="Brain"
+  nodes={{
+    "A": "List every input in the system\nchannels, content, campaigns, tools",
+    "B": "Rank by output contribution",
+    "C": "Isolate the top 20%\nthese are your Pareto winners",
+    "D": "Map the funnel end-to-end",
+    "E": "Find the single lowest-conversion stage vs. benchmark",
+    "F": "This is your constraint",
+    "G": "Concentrate resources here\nnot on the winners, on the constraint"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 **The counterintuitive step:** you concentrate resources on the constraint, not the winners. The winners are already winning. The constraint is where new resources move the total number.
 

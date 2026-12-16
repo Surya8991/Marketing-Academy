@@ -59,12 +59,25 @@ Good Bayesian marketers sit in the middle: they update, but proportionally.
 
 ## The Playbook: Three Explicit Steps
 
-<Mermaid chart={`graph TD
-    A[New evidence arrives\ntest result, market signal, customer data] --> B[Step 1: Name your prior\nwhat did you believe before, and how strongly?]
-    B --> C[Step 2: Weigh the evidence\nsample size, methodology, alternative explanations]
-    C --> D[Step 3: Update proportionally\nstrong evidence x weak prior = big move]
-    D --> E[Step 3 continued\nweak evidence x strong prior = small move]
-    E --> F[Write down the new belief\nand the confidence level]`} />
+<VerticalFlow
+  title="Updating a belief with new evidence"
+  icon="Brain"
+  nodes={{
+    "A": "New evidence arrives\ntest result, market signal, customer data",
+    "B": "Step 1: Name your prior\nwhat did you believe before, and how strongly?",
+    "C": "Step 2: Weigh the evidence\nsample size, methodology, alternative explanations",
+    "D": "Step 3: Update proportionally\nstrong evidence x weak prior = big move",
+    "E": "Step 3 continued\nweak evidence x strong prior = small move",
+    "F": "Write down the new belief\nand the confidence level"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Step 1: Name your prior.** Before the evidence lands, what did you believe, and how strongly? Put a percentage on it. "I was 70% confident the current homepage headline is the best of our options."
 

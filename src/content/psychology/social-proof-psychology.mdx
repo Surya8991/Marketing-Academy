@@ -42,14 +42,30 @@ Social proof is a **heuristic** (a fast decision shortcut the brain uses when in
 - **Similarity to the crowd** making the choice
 - **Visible volume** of people choosing
 
-<Mermaid chart={`graph TD
-  A[User faces a choice] --> B{Am I uncertain?}
-  B -->|No| C[Decide on own criteria]
-  B -->|Yes| D[Scan for crowd signals]
-  D --> E{Are people like me choosing X?}
-  E -->|Yes + high volume| F[Choose X with confidence]
-  E -->|No or low volume| G[Keep searching or leave]
-  F --> H[Purchase / Sign up / Share]`} />
+<VerticalFlow
+  title="When social proof influences a choice"
+  icon="Users"
+  nodes={{
+    "A": "User faces a choice",
+    "B": "Am I uncertain?",
+    "C": "Decide on own criteria",
+    "D": "Scan for crowd signals",
+    "E": "Are people like me choosing X?",
+    "F": "Choose X with confidence",
+    "G": "Keep searching or leave",
+    "H": "Purchase / Sign up / Share"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F","Yes + high volume"],
+    ["E","G","No or low volume"],
+    ["F","H"]
+  ]}
+/>
 
 The vivid real-world proof: a 2014 Harvard Business School study by Michael Luca found that a one-star jump in Yelp rating drove a **5-9% revenue increase** for independent restaurants. Nothing about the food changed, only the visible verdict of strangers.
 
@@ -129,12 +145,22 @@ Real-time purchase notification tools (such as Provesrc and Fomo), which show "S
 
 ## How to Apply Social Proof (Step by Step)
 
-<Mermaid chart={`flowchart LR
-  A[Collect proof] --> B[Match to buyer]
-  B --> C[Place it near decision points]
-  C --> D[Make it specific]
-  D --> E[Keep it fresh]
-  E --> F[Test and measure lift]`} />
+<LessonFlow
+  title="Put social proof to work"
+  icon="Users"
+  blocks={[
+    {
+      steps: [
+        "Collect proof",
+        "Match it to the buyer",
+        "Place it near decision points",
+        "Make it specific",
+        "Keep it fresh",
+        "Test and measure lift",
+      ],
+    },
+  ]}
+/>
 
 ### 1. Show volume, not just stars
 

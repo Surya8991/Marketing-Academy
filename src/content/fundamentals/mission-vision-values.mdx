@@ -64,15 +64,31 @@ Third, it builds customer trust. Consumers increasingly buy from brands whose st
 
 Writing mission, vision, and values is a process, not a brainstorm. It requires honest input from leadership, frontline staff, and sometimes customers. Here is a practical framework:
 
-<Mermaid chart={`flowchart TD
-    A[Audit: What do we actually do today?] --> B[Mission: Write one sentence: who we serve and why]
-    B --> C[Vision: Write the 5-year future state we are building toward]
-    C --> D[Values: List 3 to 5 behaviors that are non-negotiable]
-    D --> E[Pressure Test: Does our last 10 decisions match these words?]
-    E --> F{Consistent?}
-    F -- Yes --> G[Publish and use in hiring, campaigns, product]
-    F -- No --> H[Revise the words or change the behavior]
-    H --> E`} />
+<VerticalFlow
+  title="Defining mission, vision and values"
+  icon="Workflow"
+  nodes={{
+    "A": "Audit: What do we actually do today?",
+    "B": "Mission: Write one sentence: who we serve and why",
+    "C": "Vision: Write the 5-year future state we are building toward",
+    "D": "Values: List 3 to 5 behaviors that are non-negotiable",
+    "E": "Pressure Test: Does our last 10 decisions match these words?",
+    "F": "Consistent?",
+    "G": "Publish and use in hiring, campaigns, product",
+    "H": "Revise the words or change the behavior"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","E"]
+  ]}
+/>
 
 The pressure test in step five is the most important part. If your last ten big decisions do not reflect your stated mission, one of two things needs to change: the words or the behavior. Most companies change neither, which is why most mission statements are ignored.
 

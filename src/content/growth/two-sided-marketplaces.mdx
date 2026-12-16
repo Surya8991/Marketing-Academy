@@ -45,11 +45,21 @@ For a growth marketer, understanding marketplace dynamics matters even if you ne
 
 ### The Four Stages
 
-<Mermaid chart={`graph TD
-  A["Stage 1: Choose Your Beachhead<br/>Pick a narrow niche where supply and demand overlap"] --> B["Stage 2: Seed One Side<br/>Manually recruit or subsidize the supply side first"]
-  B --> C["Stage 3: Drive Demand<br/>Attract buyers/users with paid or organic growth"]
-  C --> D["Stage 4: Let Network Effects Compound<br/>Quality improves, CAC drops, switching costs rise"]
-`} />
+<VerticalFlow
+  title="Growing both sides of a marketplace"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Stage 1: Choose Your Beachhead\nPick a narrow niche where supply and demand overlap",
+    "B": "Stage 2: Seed One Side\nManually recruit or subsidize the supply side first",
+    "C": "Stage 3: Drive Demand\nAttract buyers/users with paid or organic growth",
+    "D": "Stage 4: Let Network Effects Compound\nQuality improves, CAC drops, switching costs rise"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"]
+  ]}
+/>
 
 ### Which Side Should You Seed First?
 

@@ -28,13 +28,27 @@ However, product data might reveal that none of those leads ever invite a team m
 
 Let us map how these two data streams combine in a modern data pipeline.
 
-<Mermaid chart={`graph TD
-    A[Marketing Touch: Google Ads & GA4] --> C[Data Warehouse: BigQuery]
-    B[Product Touch: Signup & Usage Events] --> D[Product Analytics: Amplitude & Mixpanel]
-    D --> C
-    C --> E[Reverse ETL: Hightouch]
-    E --> F[CRM: Salesforce & HubSpot]
-    F --> G[Sales Team: Outreach to PQLs]`} />
+<VerticalFlow
+  title="Connecting acquisition to product usage"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Marketing Touch: Google Ads & GA4",
+    "C": "Data Warehouse: BigQuery",
+    "B": "Product Touch: Signup & Usage Events",
+    "D": "Product Analytics: Amplitude & Mixpanel",
+    "E": "Reverse ETL: Hightouch",
+    "F": "CRM: Salesforce & HubSpot",
+    "G": "Sales Team: Outreach to PQLs"
+  }}
+  edges={[
+    ["A","C"],
+    ["B","D"],
+    ["D","C"],
+    ["C","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 This pipeline allows you to trace a user from their first ad impression to their actual product usage. Let us look at how to define and score these leads.
 

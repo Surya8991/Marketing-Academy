@@ -55,25 +55,30 @@ All product marketers report into a single Head of PMM, who reports to the CMO o
 
 **How the reporting chain looks:**
 
-<Mermaid chart={`graph TD
-  CMO["CMO"]
-  HPMM["Head of PMM"]
-  PMM1["PMM, Core Product"]
-  PMM2["PMM, Platform"]
-  PMM3["PMM, Growth"]
-  CPO["CPO"]
-  PM1["Product Team A"]
-  PM2["Product Team B"]
-
-  CMO --> HPMM
-  HPMM --> PMM1
-  HPMM --> PMM2
-  HPMM --> PMM3
-  CPO --> PM1
-  CPO --> PM2
-  PMM1 -.->|partners with| PM1
-  PMM2 -.->|partners with| PM2
-`} />
+<VerticalFlow
+  title="Centralized product marketing"
+  icon="Network"
+  nodes={{
+    "CMO": "CMO",
+    "HPMM": "Head of PMM",
+    "PMM1": "PMM, Core Product",
+    "PMM2": "PMM, Platform",
+    "PMM3": "PMM, Growth",
+    "CPO": "CPO",
+    "PM1": "Product Team A",
+    "PM2": "Product Team B"
+  }}
+  edges={[
+    ["CMO","HPMM"],
+    ["HPMM","PMM1"],
+    ["HPMM","PMM2"],
+    ["HPMM","PMM3"],
+    ["CPO","PM1"],
+    ["CPO","PM2"],
+    ["PMM1","PM1","partners with","dotted"],
+    ["PMM2","PM2","partners with","dotted"]
+  ]}
+/>
 
 **Strengths:**
 - Consistent brand voice and positioning across all product lines
@@ -152,25 +157,31 @@ A small central team owns positioning standards, [competitive intelligence](/lea
 
 Use this flowchart to identify the right starting point for your team:
 
-<Mermaid chart={`graph TD
-  Q1{"How many distinct\nproduct lines?"}
-  Q2{"Brand consistency\nor launch speed\nmore critical?"}
-  Q3{"Do you have\n3+ PMMs?"}
-  Q4{"Do you have a\ndotted-line manager\nfor PMMs?"}
-  C["Centralized\nModel"]
-  E["Embedded\nModel"]
-  H["Hybrid\nModel"]
-  ER["Embedded + Guild\n(no mgmt layer)"]
-
-  Q1 -->|"1 to 2 lines"| C
-  Q1 -->|"3 or more lines"| Q2
-  Q2 -->|"Brand consistency"| Q3
-  Q2 -->|"Launch speed"| Q4
-  Q3 -->|"Yes"| H
-  Q3 -->|"No"| C
-  Q4 -->|"Yes"| H
-  Q4 -->|"No"| ER
-`} />
+<VerticalFlow
+  title="Choosing a product marketing team model"
+  icon="Users"
+  nodes={{
+    "Q1": "How many distinct product lines?",
+    "Q2": "Brand consistency or launch speed more critical?",
+    "Q3": "Do you have 3+ PMMs?",
+    "Q4": "Do you have a dotted-line manager for PMMs?",
+    "C": "Centralized Model",
+    "E": "Embedded Model",
+    "H": "Hybrid Model",
+    "ER": "Embedded + Guild (no mgmt layer)"
+  }}
+  decisions={["Q1","Q2","Q3","Q4"]}
+  edges={[
+    ["Q1","C","1 to 2 lines"],
+    ["Q1","Q2","3 or more lines"],
+    ["Q2","Q3","Brand consistency"],
+    ["Q2","Q4","Launch speed"],
+    ["Q3","H","Yes"],
+    ["Q3","C","No"],
+    ["Q4","H","Yes"],
+    ["Q4","ER","No"]
+  ]}
+/>
 
 Start with the number of product lines. One or two: centralize. Three or more: ask whether brand or speed is the bigger risk. If brand consistency wins and you have three-plus PMMs, go hybrid. If launch speed wins but you lack the management layer for hybrid, go embedded with a formal PMM guild to preserve standards.
 

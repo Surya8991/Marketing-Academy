@@ -43,21 +43,27 @@ HubSpot was founded in 2006 by Brian Halligan and Dharmesh Shah at MIT. They coi
 
 HubSpot is organized into five products. You can use one, some, or all of them depending on what your business needs. They all share the same underlying CRM (the contact database), which is what makes the data flow seamlessly.
 
-<Mermaid chart={`graph TD
-  CRM["Free CRM (Contact Database)"]
-  MH["Marketing Hub"]
-  SH["Sales Hub"]
-  SVH["Service Hub"]
-  CMS["Content Hub"]
-  OH["Operations Hub"]
-  CRM --> MH
-  CRM --> SH
-  CRM --> SVH
-  CRM --> CMS
-  CRM --> OH
-  MH -->|"Leads"| SH
-  SH -->|"Customers"| SVH
-`} />
+<VerticalFlow
+  title="How HubSpot hubs connect"
+  icon="Wrench"
+  nodes={{
+    "CRM": "Free CRM (Contact Database)",
+    "MH": "Marketing Hub",
+    "SH": "Sales Hub",
+    "SVH": "Service Hub",
+    "CMS": "Content Hub",
+    "OH": "Operations Hub"
+  }}
+  edges={[
+    ["CRM","MH"],
+    ["CRM","SH"],
+    ["CRM","SVH"],
+    ["CRM","CMS"],
+    ["CRM","OH"],
+    ["MH","SH","Leads"],
+    ["SH","SVH","Customers"]
+  ]}
+/>
 
 ### 1. Marketing Hub
 
@@ -174,24 +180,23 @@ The free tier is enough to run a small business's entire marketing and sales ope
 
 ## How the Data Flows: A Real-World Walk-Through
 
-<Mermaid chart={`sequenceDiagram
-  participant V as Visitor
-  participant W as Website
-  participant CRM as HubSpot CRM
-  participant W2 as Workflow
-  participant S as Sales Rep
-
-  V->>W: Reads blog post
-  W->>CRM: Logs page view
-  V->>W: Fills out form
-  W->>CRM: Creates contact record
-  CRM->>W2: Triggers automation
-  W2->>V: Sends welcome email (Day 0)
-  W2->>V: Sends follow-up email (Day 3)
-  W2->>S: Creates task to call (Day 7)
-  S->>CRM: Logs call + outcome
-  CRM->>S: Updates deal stage
-`} />
+<LessonSequence
+  title="From website visit to sales call"
+  icon="Workflow"
+  participants={{"V":"Visitor","W":"Website","CRM":"HubSpot CRM","W2":"Workflow","S":"Sales Rep"}}
+  events={[
+    ["V","W","Reads blog post"],
+    ["W","CRM","Logs page view"],
+    ["V","W","Fills out form"],
+    ["W","CRM","Creates contact record"],
+    ["CRM","W2","Triggers automation"],
+    ["W2","V","Sends welcome email (Day 0)"],
+    ["W2","V","Sends follow-up email (Day 3)"],
+    ["W2","S","Creates task to call (Day 7)"],
+    ["S","CRM","Logs call + outcome"],
+    ["CRM","S","Updates deal stage"]
+  ]}
+/>
 
 This is what makes HubSpot powerful: the handoff from marketing to sales to service is tracked automatically. No contact falls through the cracks because someone forgot to update a spreadsheet.
 

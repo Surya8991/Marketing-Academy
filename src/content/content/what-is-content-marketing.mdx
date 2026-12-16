@@ -79,18 +79,36 @@ For every hour spent writing, spend at least one hour distributing. This is the 
 
 The 2025 data from [Digital Applied](https://www.digitalapplied.com/blog/content-marketing-statistics-2026-data-points) shows 63% of businesses now use paid channels to accelerate [content distribution](/learn/content/content-distribution). The best programs treat organic and paid as complementary, not competing.
 
-<Mermaid chart={`graph TD
-  A[Define One Audience] --> B[Identify 3 Jobs-to-Be-Done]
-  B --> C[Pick ONE Primary Channel]
-  C --> D[Set 18-Month Cadence]
-  D --> E[Publish Useful Content]
-  E --> F[Distribute: Email + Social + Outreach]
-  F --> G[Measure: Traffic, Leads, Revenue]
-  G --> H{Working?}
-  H -- Yes --> I[Double Down on What Works]
-  H -- No --> J[Diagnose: Audience? Channel? Quality?]
-  I --> E
-  J --> B`} />
+<VerticalFlow
+  title="From audience to content plan"
+  icon="FileText"
+  nodes={{
+    "A": "Define One Audience",
+    "B": "Identify 3 Jobs-to-Be-Done",
+    "C": "Pick ONE Primary Channel",
+    "D": "Set 18-Month Cadence",
+    "E": "Publish Useful Content",
+    "F": "Distribute: Email + Social + Outreach",
+    "G": "Measure: Traffic, Leads, Revenue",
+    "H": "Working?",
+    "I": "Double Down on What Works",
+    "J": "Diagnose: Audience? Channel? Quality?"
+  }}
+  decisions={["H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I","Yes"],
+    ["H","J","No"],
+    ["I","E"],
+    ["J","B"]
+  ]}
+/>
 
 ## Real Company Examples
 

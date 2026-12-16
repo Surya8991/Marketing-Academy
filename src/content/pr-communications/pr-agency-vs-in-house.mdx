@@ -62,14 +62,29 @@ A hybrid model puts an internal lead in charge of strategy and brand voice while
 
 The in-house person becomes the translator: they know the product, the founders, and the roadmap. The agency becomes the amplifier: they know the journalists, the timing, and the pitch angles.
 
-<Mermaid chart={`graph TD
-  A[Company stage] --> B{Steady, high-volume PR needs?}
-  B -->|Yes| C[In-house team]
-  B -->|No, or urgent/spiky| D[PR agency]
-  C --> E[Add agency for big moments]
-  D --> F[Add in-house lead as volume grows]
-  E --> G[Hybrid model]
-  F --> G`} />
+<VerticalFlow
+  title="Choosing agency or in-house support"
+  icon="Megaphone"
+  nodes={{
+    "A": "Company stage",
+    "B": "Steady, high-volume PR needs?",
+    "C": "In-house team",
+    "D": "PR agency",
+    "E": "Add agency for big moments",
+    "F": "Add in-house lead as volume grows",
+    "G": "Hybrid model"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No, or urgent/spiky"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","G"]
+  ]}
+/>
 
 Neither path is permanent. Revisit the decision every 12 months as your company changes shape.
 

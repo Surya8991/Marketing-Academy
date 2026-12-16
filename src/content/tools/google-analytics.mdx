@@ -45,13 +45,27 @@ GA4 works by placing a small piece of JavaScript code on your website. That code
 
 Here is the basic flow:
 
-<Mermaid chart={`flowchart TD
-    A[Visitor arrives on site] --> B[GA4 code runs in browser]
-    B --> C[Events collected: page view, scroll, click]
-    C --> D[Data sent to Google servers]
-    D --> E[GA4 dashboard updated]
-    E --> F[You read the reports]
-    F --> G[Make better marketing decisions]`} />
+<VerticalFlow
+  title="How GA4 processes a visit"
+  icon="Wrench"
+  nodes={{
+    "A": "Visitor arrives on site",
+    "B": "GA4 code runs in browser",
+    "C": "Events collected: page view, scroll, click",
+    "D": "Data sent to Google servers",
+    "E": "GA4 dashboard updated",
+    "F": "You read the reports",
+    "G": "Make better marketing decisions"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ### Events: The Core Concept
 
@@ -211,13 +225,18 @@ You define a multi-step process (visit site > view product > add to cart > purch
 
 This shows you the most common paths users take through your site. What do people do after they land on your homepage? Most go to the About page, then leave. Some go to Products, then contact you. That second path is the one to optimize.
 
-<Mermaid chart={`flowchart LR
-    A[Homepage] --> B[About Page]
-    A --> C[Products Page]
-    B --> D[Exit]
-    C --> E[Contact / Checkout]
-    E --> F[Conversion]
-    style F fill:#22c55e,color:#fff`} />
+<LessonFlow
+  title="Two paths from the homepage"
+  icon="Waypoints"
+  blocks={[
+    {
+      routes: [
+        ["About page", "Exit"],
+        ["Products page", "Contact or checkout, then conversion"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

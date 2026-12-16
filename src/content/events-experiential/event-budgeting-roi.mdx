@@ -78,11 +78,22 @@ The fix is a pipeline-value formula instead of a lead-count report:
 
 This single number lets you compare an event against paid ads, outbound, or any other channel on the same basis: dollars of qualified pipeline generated, not raw contact count.
 
-<Mermaid chart={`graph LR
-    A[Total event cost\nspace + travel + staff + swag] --> B[Leads captured]
-    B --> C[Qualified leads\nhot + warm tiers only]
-    C --> D[Pipeline value\nleads x close rate x deal size]
-    D --> E[ROI = pipeline value / total event cost]`} />
+<LessonFlow
+  title="From event costs to pipeline value"
+  icon="ChartNoAxesCombined"
+  blocks={[
+    {
+      symbols: ["CircleDollarSign", "Users", "Filter", "ChartNoAxesCombined", "Percent"],
+      steps: [
+        ["Total event cost", "Space, travel, staff and swag"],
+        "Leads captured",
+        ["Qualified leads", "Count hot and warm tiers only"],
+        ["Pipeline value", "Leads captured × close rate × average deal size"],
+        ["Pipeline-based ROI in this example", "Pipeline value ÷ total event cost"],
+      ],
+    },
+  ]}
+/>
 
 Attribution windows matter here. [B2B SaaS companies should expect 60-70% of event-generated pipeline to convert within 6 months](https://www.getmonetizely.com/articles/measuring-event-marketing-roi-and-lead-quality-a-guide-for-saas-executives), with the remainder closing over a longer horizon, so judging an event's ROI one month out will always understate its value.
 

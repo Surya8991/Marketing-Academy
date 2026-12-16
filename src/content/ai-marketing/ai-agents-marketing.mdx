@@ -47,15 +47,31 @@ Agents do not second-guess themselves. If your CRM data is dirty, your product c
 
 A marketing AI agent runs through a continuous loop: perceive, plan, act, observe, repeat. Here is what that looks like in practice for a campaign research agent.
 
-<Mermaid chart={`flowchart TD
-  A[Goal: Research competitor ad strategy] --> B[Agent searches web and ad libraries]
-  B --> C[Agent reads and extracts key insights]
-  C --> D[Agent identifies gaps and opportunities]
-  D --> E{Goal complete?}
-  E -- No, need more data --> B
-  E -- Yes --> F[Draft report with recommendations]
-  F --> G[Human reviews and approves]
-  G --> H[Agent executes next campaign step]`} />
+<VerticalFlow
+  title="How a marketing agent carries out a task"
+  icon="Zap"
+  nodes={{
+    "A": "Goal: Research competitor ad strategy",
+    "B": "Agent searches web and ad libraries",
+    "C": "Agent reads and extracts key insights",
+    "D": "Agent identifies gaps and opportunities",
+    "E": "Goal complete?",
+    "F": "Draft report with recommendations",
+    "G": "Human reviews and approves",
+    "H": "Agent executes next campaign step"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B","No, need more data"],
+    ["E","F","Yes"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ### The four components every marketing agent needs
 

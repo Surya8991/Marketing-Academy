@@ -26,10 +26,21 @@ Most marketing teams learn this framework as a media-planning exercise. PR peopl
 
 **Paid media** is the fastest lever you have. You buy exact placement, exact audience, exact timing. It scales predictably, but audiences increasingly filter it out on sight, between 70 and 80% of social users report ignoring sponsored results in favor of organic content.
 
-<Mermaid chart={`graph TD
-    A[Earned Media\npress, reviews, word of mouth] -->|highest trust, hardest to control| D[Campaign Outcome]
-    B[Owned Media\nwebsite, blog, email, social] -->|full control, needs an audience| D
-    C[Paid Media\nads, sponsorships, boosts] -->|instant reach, lowest trust| D`} />
+<VerticalFlow
+  title="How earned, owned and paid media connect"
+  icon="Megaphone"
+  nodes={{
+    "A": "Earned Media\npress, reviews, word of mouth",
+    "D": "Campaign Outcome",
+    "B": "Owned Media\nwebsite, blog, email, social",
+    "C": "Paid Media\nads, sponsorships, boosts"
+  }}
+  edges={[
+    ["A","D","highest trust, hardest to control"],
+    ["B","D","full control, needs an audience"],
+    ["C","D","instant reach, lowest trust"]
+  ]}
+/>
 
 The PR job specifically lives in the earned column. But no PR pro who ignores owned and paid is doing their job well, because the three work as a system, not three separate budgets.
 

@@ -120,23 +120,48 @@ When a regulator asks you to prove consent, you will need to show: the email add
 
 This single distinction changes everything about how you build and manage your list.
 
-<Mermaid chart={`flowchart TD
-    A[New Contact] --> B{Where do they live?}
-    B --> C[United States]
-    B --> D[EU or UK]
-    B --> E[Canada]
-    C --> C1[CAN-SPAM applies]
-    C1 --> C2[Can email without prior consent]
-    C2 --> C3[Must include unsubscribe]
-    C3 --> C4[Honor opt-out in 10 days]
-    D --> D1[GDPR applies]
-    D1 --> D2[Need consent BEFORE first email]
-    D2 --> D3[Log consent timestamp and wording]
-    D3 --> D4[Honor erasure in 30 days]
-    E --> E1[CASL applies]
-    E1 --> E2[Need express or implied consent]
-    E2 --> E3[Implied expires in 2 years]
-    E3 --> E4[Honor opt-out in 10 days]`} />
+<VerticalFlow
+  title="Choosing a consent path"
+  icon="Mail"
+  nodes={{
+    "A": "New Contact",
+    "B": "Where do they live?",
+    "C": "United States",
+    "D": "EU or UK",
+    "E": "Canada",
+    "C1": "CAN-SPAM applies",
+    "C2": "Can email without prior consent",
+    "C3": "Must include unsubscribe",
+    "C4": "Honor opt-out in 10 days",
+    "D1": "GDPR applies",
+    "D2": "Need consent BEFORE first email",
+    "D3": "Log consent timestamp and wording",
+    "D4": "Honor erasure in 30 days",
+    "E1": "CASL applies",
+    "E2": "Need express or implied consent",
+    "E3": "Implied expires in 2 years",
+    "E4": "Honor opt-out in 10 days"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","C1"],
+    ["C1","C2"],
+    ["C2","C3"],
+    ["C3","C4"],
+    ["D","D1"],
+    ["D1","D2"],
+    ["D2","D3"],
+    ["D3","D4"],
+    ["E","E1"],
+    ["E1","E2"],
+    ["E2","E3"],
+    ["E3","E4"]
+  ]}
+/>
 
 **The practical implication:** your list-building strategy must be different for different audiences. A lead magnet that collects emails without a clear opt-in is legal in the US but illegal for EU recipients.
 
@@ -164,19 +189,18 @@ Spam complaint rates and legal unsubscribe compliance are related but not identi
 
 ## GDPR vs. CAN-SPAM Side by Side
 
-<Mermaid chart={`flowchart LR
-    A[Sending a marketing email] --> B[CAN-SPAM checklist]
-    A --> C[GDPR checklist]
-    B --> B1[Honest From name]
-    B --> B2[Non-deceptive subject]
-    B --> B3[Physical postal address]
-    B --> B4[Clear unsubscribe link]
-    B --> B5[Honor opt-out in 10 days]
-    C --> C1[Consent obtained first]
-    C --> C2[Consent logged with timestamp]
-    C --> C3[Easy withdrawal of consent]
-    C --> C4[Data Processing Agreement with ESP]
-    C --> C5[Honor erasure request in 30 days]`} />
+<LessonFlow
+  title="Before sending a marketing email"
+  icon="ListChecks"
+  blocks={[
+    {
+      groups: [
+        ["CAN-SPAM checklist", ["Honest From name", "Non-deceptive subject", "Physical postal address", "Clear unsubscribe link", "Honor opt-out in 10 days"]],
+        ["GDPR checklist", ["Consent obtained first", "Consent logged with timestamp", "Easy withdrawal of consent", "Data Processing Agreement with ESP", "Honor erasure request in 30 days"]],
+      ],
+    },
+  ]}
+/>
 
 ---
 

@@ -56,15 +56,31 @@ Three questions decide which path fits, in this order.
 
 **3. How core is it to differentiation?** Ask: if a competitor bought the exact same off-the-shelf tool for this, would we lose our edge? If yes, that's the one workflow worth building. Everything else, buy.
 
-<Mermaid chart={`graph TD
-    A[New AI marketing use case] --> B{Is it commodity work?\nsame for every team}
-    B -->|Yes| C[Buy: all-in-one platform\nor point solution]
-    B -->|No, it's core to our edge| D{Do we have technical\nresource to maintain it?}
-    D -->|No| C
-    D -->|Yes| E[Build: custom on LLM API\nRAG, internal knowledge base]
-    C --> F{Is this one function\nweaker than the rest?}
-    F -->|Yes| G[Add a point solution\nfor that function only]
-    F -->|No| H[Stay on the all-in-one]`} />
+<VerticalFlow
+  title="Assessing a new AI use case"
+  icon="Zap"
+  nodes={{
+    "A": "New AI marketing use case",
+    "B": "Is it commodity work?\nsame for every team",
+    "C": "Buy: all-in-one platform\nor point solution",
+    "D": "Do we have technical\nresource to maintain it?",
+    "E": "Build: custom on LLM API\nRAG, internal knowledge base",
+    "F": "Is this one function\nweaker than the rest?",
+    "G": "Add a point solution\nfor that function only",
+    "H": "Stay on the all-in-one"
+  }}
+  decisions={["B","D","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No, it's core to our edge"],
+    ["D","C","No"],
+    ["D","E","Yes"],
+    ["C","F"],
+    ["F","G","Yes"],
+    ["F","H","No"]
+  ]}
+/>
 
 Run every new AI tool request through these three questions before signing anything. Most requests resolve in under five minutes once you frame it this way.
 

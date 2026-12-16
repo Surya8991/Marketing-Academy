@@ -37,14 +37,30 @@ A **key event** flags a business outcome in Analytics. You can also create an ad
 
 Learn these five terms in order. They build on each other like floors of a building.
 
-<Mermaid chart={`graph TD
-  A[Visitor opens pricing page] --> B[Record page_view]
-  B --> C{Trial button clicked?}
-  C -- Yes --> D[Record custom trial_click]
-  C -- No --> E[No trial start observed]
-  D --> F{Account created?}
-  F -- Yes --> G[Record sign_up as a key event]
-  F -- No --> H[Check where registration stopped]`} />
+<VerticalFlow
+  title="From a page visit to a metric"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Visitor opens pricing page",
+    "B": "Record page_view",
+    "C": "Trial button clicked?",
+    "D": "Record custom trial_click",
+    "E": "No trial start observed",
+    "F": "Account created?",
+    "G": "Record sign_up as a key event",
+    "H": "Check where registration stopped"
+  }}
+  decisions={["C","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","F"],
+    ["F","G","Yes"],
+    ["F","H","No"]
+  ]}
+/>
 
 ### 1. Event
 
@@ -106,23 +122,16 @@ Suppose you spent $600 to acquire 12 new paying customers. Your [customer acquis
 
 Before you track anything, set a goal. Without a goal, data is just noise. Use the S.M.A.R.T. framework:
 
-<Mermaid chart={`mindmap
-  root((SMART Goal))
-    Specific
-      What exactly will improve?
-      Which page or channel?
-    Measurable
-      Which metric?
-      What is the baseline?
-    Achievable
-      Is the target realistic?
-      What is industry average?
-    Relevant
-      Does it tie to revenue?
-      Does leadership care?
-    Time-bound
-      By what date?
-      Weekly or monthly check-in?`} />
+<MindMap
+  title="SMART Goal"
+  branches={[
+    ["Target","Specific",["What exactly will improve?","Which page or channel?"]],
+    ["ChartColumn","Measurable",["Which metric?","What is the baseline?"]],
+    ["Gauge","Achievable",["Is the target realistic?","What is industry average?"]],
+    ["Goal","Relevant",["Does it tie to revenue?","Does leadership care?"]],
+    ["CalendarDays","Time-bound",["By what date?","Weekly or monthly check-in?"]]
+  ]}
+/>
 
 **Bad goal:** "We want more traffic."
 

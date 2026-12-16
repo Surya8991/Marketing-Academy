@@ -108,30 +108,61 @@ Segmentation reveals insights that aggregate data hides. You might find that you
 
 **Step 3: Close the loop.** Track whether actions taken in response to win-loss findings move the metrics. If you updated your competitive battlecard for Competitor B based on three loss interviews, measure whether win rates in Competitor B matchups change over the next two quarters.
 
-<Mermaid chart={`flowchart TD
-    A[Deal Closes] --> B{Outcome}
-    B --> |Win| C[Flag for Interview]
-    B --> |Loss| C
-    B --> |No Decision| C
-    C --> D{Within 90 Days?}
-    D --> |No| E[Skip: Memory Degraded]
-    D --> |Yes| F[Send Pre-Interview Brief]
-    F --> G[30-Min Buyer Interview]
-    G --> H[Record + Transcribe]
-    H --> I[Tag Themes]
-    I --> J{Enough Interviews?}
-    J --> |Less than 10| K[Continue Collecting]
-    J --> |10 or More| L[Synthesize Findings]
-    L --> M[Segment by Deal Type / Vertical / Rep]
-    M --> N[Quantify Theme Frequency]
-    N --> O[Stakeholder Briefs]
-    O --> P[Product Roadmap]
-    O --> Q[Sales Enablement]
-    O --> R[Competitive Positioning]
-    O --> S[Leadership Win-Rate Review]
-    P & Q & R & S --> T[Track Impact Over Next 2 Quarters]
-    T --> U[Refine Program]
-`} />
+<VerticalFlow
+  title="Learning from closed deals"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Deal Closes",
+    "B": "Outcome",
+    "C": "Flag for Interview",
+    "D": "Within 90 Days?",
+    "E": "Skip: Memory Degraded",
+    "F": "Send Pre-Interview Brief",
+    "G": "30-Min Buyer Interview",
+    "H": "Record + Transcribe",
+    "I": "Tag Themes",
+    "J": "Enough Interviews?",
+    "K": "Continue Collecting",
+    "L": "Synthesize Findings",
+    "M": "Segment by Deal Type / Vertical / Rep",
+    "N": "Quantify Theme Frequency",
+    "O": "Stakeholder Briefs",
+    "P": "Product Roadmap",
+    "Q": "Sales Enablement",
+    "R": "Competitive Positioning",
+    "S": "Leadership Win-Rate Review",
+    "T": "Track Impact Over Next 2 Quarters",
+    "U": "Refine Program"
+  }}
+  decisions={["B","D","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Win"],
+    ["B","C","Loss"],
+    ["B","C","No Decision"],
+    ["C","D"],
+    ["D","E","No"],
+    ["D","F","Yes"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K","Less than 10"],
+    ["J","L","10 or More"],
+    ["L","M"],
+    ["M","N"],
+    ["N","O"],
+    ["O","P"],
+    ["O","Q"],
+    ["O","R"],
+    ["O","S"],
+    ["P","T"],
+    ["Q","T"],
+    ["R","T"],
+    ["S","T"],
+    ["T","U"]
+  ]}
+/>
 
 <Callout type="info">
 The 90-day contact window is a hard constraint, not a guideline. Anova Consulting's research on buyer recall shows that after three months, buyers reframe their decision rationale to align with the outcome, they convince themselves the choice was obvious. You stop getting the actual decision story and start getting a post-hoc narrative.

@@ -71,14 +71,27 @@ NRR is usually filed under "customer success" or "sales," but marketing owns sev
 
 **[Churn-prevention](/learn/growth/churn-prediction-early-warning) content, not just win-back emails.** By the time a customer requests cancellation, marketing already lost. The content that matters runs earlier: onboarding sequences that drive activation, in-product tips tied to feature-adoption stage, and case studies that make expansion feel like the obvious next step rather than an upsell pitch.
 
-<Mermaid chart={`graph TD
-    A[Starting MRR\nbeginning of period] --> B[+ Expansion\nupgrades, seats, cross-sell]
-    A --> C[- Contraction\ndowngrades]
-    A --> D[- Churn\nfull cancellations]
-    B --> E[Net Revenue\nend of period]
-    C --> E
-    D --> E
-    E --> F[NRR %\nEnd Net Revenue / Starting MRR]`} />
+<VerticalFlow
+  title="How revenue retention changes"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Starting MRR\nbeginning of period",
+    "B": "+ Expansion\nupgrades, seats, cross-sell",
+    "C": "- Contraction\ndowngrades",
+    "D": "- Churn\nfull cancellations",
+    "E": "Net Revenue\nend of period",
+    "F": "NRR %\nEnd Net Revenue / Starting MRR"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 None of this replaces customer success. It means marketing has a dashboard-visible role in a metric it used to treat as someone else's problem.
 

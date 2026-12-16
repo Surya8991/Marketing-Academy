@@ -44,17 +44,35 @@ For YMYL topics (health, finance, legal, safety), the bar is higher still. Googl
 
 The winning framework treats AI as a draft engine and a research assistant, not a publishing machine. Every step below maps to a specific E-E-A-T signal.
 
-<Mermaid chart={`graph TD
-  A[Topic Idea] --> B{Can you add first-hand experience the model cannot?}
-  B -- No --> C[Pick a different topic or find a subject-matter expert]
-  B -- Yes --> D[Run 2-3 research queries, pull real stats and dates]
-  D --> E[Use AI to draft structure and outline]
-  E --> F[Layer in original proof: screenshots, data, named examples]
-  F --> G[Add real author byline with bio, photo, credentials]
-  G --> H[E-E-A-T audit: Experience? Expertise? Trust signals?]
-  H -- Fails audit --> F
-  H -- Passes --> I[Publish with internal links and topic cluster context]
-  I --> J[Monitor: engagement, CTR, ranking movement over 30 days]`} />
+<VerticalFlow
+  title="Reviewing AI-assisted content"
+  icon="FileText"
+  nodes={{
+    "A": "Topic Idea",
+    "B": "Can you add first-hand experience the model cannot?",
+    "C": "Pick a different topic or find a subject-matter expert",
+    "D": "Run 2-3 research queries, pull real stats and dates",
+    "E": "Use AI to draft structure and outline",
+    "F": "Layer in original proof: screenshots, data, named examples",
+    "G": "Add real author byline with bio, photo, credentials",
+    "H": "E-E-A-T audit: Experience? Expertise? Trust signals?",
+    "I": "Publish with internal links and topic cluster context",
+    "J": "Monitor: engagement, CTR, ranking movement over 30 days"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","F","Fails audit"],
+    ["H","I","Passes"],
+    ["I","J"]
+  ]}
+/>
 
 ### Step-by-step breakdown
 

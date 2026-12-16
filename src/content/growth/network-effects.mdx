@@ -41,17 +41,32 @@ Airbnb's early team discovered that 300 listings with at least 100 reviewed list
 
 Network effects do not activate immediately. They build through three recognizable stages, each requiring different tactics.
 
-<Mermaid chart={`flowchart TD
-  A["Stage 1: Cold Start\n(Low users, low value)"] -->|Solve chicken-and-egg| B["Stage 2: Critical Mass\n(Self-sustaining tipping point)"]
-  B -->|Network becomes self-reinforcing| C["Stage 3: Compounding Dominance\n(Widening moat)"]
-  A --> D["Tactic: Subsidize one side"]
-  A --> E["Tactic: Geographic concentration"]
-  A --> F["Tactic: Seed with anchor users"]
-  D --> B
-  E --> B
-  F --> B
-  C --> G["Switching costs rise automatically"]
-  C --> H["Competitors need 2x value to win users"]`} />
+<VerticalFlow
+  title="Building network effects"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Stage 1: Cold Start\n(Low users, low value)",
+    "B": "Stage 2: Critical Mass\n(Self-sustaining tipping point)",
+    "C": "Stage 3: Compounding Dominance\n(Widening moat)",
+    "D": "Tactic: Subsidize one side",
+    "E": "Tactic: Geographic concentration",
+    "F": "Tactic: Seed with anchor users",
+    "G": "Switching costs rise automatically",
+    "H": "Competitors need 2x value to win users"
+  }}
+  edges={[
+    ["A","B","Solve chicken-and-egg"],
+    ["B","C","Network becomes self-reinforcing"],
+    ["A","D"],
+    ["A","E"],
+    ["A","F"],
+    ["D","B"],
+    ["E","B"],
+    ["F","B"],
+    ["C","G"],
+    ["C","H"]
+  ]}
+/>
 
 ### Stage 1: Cold Start
 

@@ -47,14 +47,26 @@ The business impact cascades across every function. Sales cycles shorten because
 
 The flywheel has five stages. Each revolution is faster than the last because audience, trust, and distribution compound together.
 
-<Mermaid chart={`graph TD
-  A[Create Consistent Content] --> B[Build an Audience]
-  B --> C[Establish Category Authority]
-  C --> D[Generate Warm Inbound Leads]
-  D --> E[Convert to Customers and Advocates]
-  E --> F[Advocates Share and Refer]
-  F --> A
-`} />
+<VerticalFlow
+  title="How founder visibility compounds"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Create Consistent Content",
+    "B": "Build an Audience",
+    "C": "Establish Category Authority",
+    "D": "Generate Warm Inbound Leads",
+    "E": "Convert to Customers and Advocates",
+    "F": "Advocates Share and Refer"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 Most founders quit between stages A and B, before any compounding has had time to take effect. The typical timeline to flywheel momentum is 4-6 months of consistent posting at 3-5 times per week.
 

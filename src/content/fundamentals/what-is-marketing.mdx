@@ -42,16 +42,28 @@ Think of marketing as four connected decisions, not one activity. Marketers call
 
 Most people think marketing is only the fourth P (promotion). Real marketing starts at P1. If your product is wrong, no amount of promotion fixes it.
 
-<Mermaid chart={`
-flowchart TD
-  A[Understand Customer] --> B[Define the Problem]
-  B --> C[Shape the Offer: Product + Price]
-  C --> D[Choose the Channel: Place]
-  D --> E[Craft the Message: Promotion]
-  E --> F[Reach the Audience]
-  F --> G[Observe Behavior]
-  G --> A
-`} />
+<VerticalFlow
+  title="The marketing feedback loop"
+  icon="RefreshCw"
+  nodes={{
+    "A": "Understand Customer",
+    "B": "Define the Problem",
+    "C": "Shape the Offer: Product + Price",
+    "D": "Choose the Channel: Place",
+    "E": "Craft the Message: Promotion",
+    "F": "Reach the Audience",
+    "G": "Observe Behavior"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 ## How Marketing Actually Works: A Loop, Not a Funnel
 
@@ -80,27 +92,15 @@ In 2012, Dollar Shave Club spent almost nothing on traditional advertising. They
 
 It got 12,000 new subscribers in 48 hours and 25 million views over time. That is marketing in its purest form: a clear understanding of a customer problem, a product that solves it, and a message that explains why in the customer's own language. Unilever acquired Dollar Shave Club in 2016 for $1 billion.
 
-<Mermaid chart={`
-mindmap
-  root((Marketing))
-    Research
-      Customer interviews
-      Market sizing
-      Competitor analysis
-    Strategy
-      Target audience
-      Positioning
-      Value proposition
-    Execution
-      Content
-      Ads
-      Email
-      SEO
-    Measurement
-      Conversion rates
-      ROI by channel
-      Customer feedback
-`} />
+<MindMap
+  title="Marketing"
+  branches={[
+    ["Search","Research",["Customer interviews","Market sizing","Competitor analysis"]],
+    ["Target","Strategy",["Target audience","Positioning","Value proposition"]],
+    ["Megaphone","Execution",["Content","Ads","Email","SEO"]],
+    ["ChartColumn","Measurement",["Conversion rates","ROI by channel","Customer feedback"]]
+  ]}
+/>
 
 ## Why Most People Get Marketing Wrong
 

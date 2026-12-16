@@ -67,24 +67,45 @@ Once you know your input type, the execution follows a repeatable structure:
 - **Build the distribution kit alongside the report.** This includes a methodology page, embeddable charts with your logo, a press-ready one-page PDF summary, and three to five pre-written paragraphs that journalists can adapt. Do not make them work to cite you.
 - **Pitch the citation, not the report.** Contact journalists and SEO writers with a single striking statistic, not a link to a 40-page deck. The statistic is the hook. The report is the landing page.
 
-<Mermaid chart={`graph TD
-  A[Identify your data exhaust] --> B{Which input type?}
-  B --> C[Product telemetry]
-  B --> D[Original survey]
-  B --> E[Manual dataset]
-  B --> F[Operator expertise]
-  C --> G[Name a branded index]
-  D --> G
-  E --> G
-  F --> G
-  G --> H[Commit to cadence: quarterly or annual]
-  H --> I[Publish report + methodology page]
-  I --> J[Build distribution kit: charts, PDF, pre-written quotes]
-  J --> K[Pitch single statistic to journalists]
-  K --> L[Earn citations and backlinks]
-  L --> M[Repeat for edition 2, 3, 4...]
-  M --> N[Branded institution: the industry standard]
-`} />
+<VerticalFlow
+  title="The original data publishing loop"
+  icon="FileText"
+  nodes={{
+    "A": "Identify your data exhaust",
+    "B": "Which input type?",
+    "C": "Product telemetry",
+    "D": "Original survey",
+    "E": "Manual dataset",
+    "F": "Operator expertise",
+    "G": "Name a branded index",
+    "H": "Commit to cadence: quarterly or annual",
+    "I": "Publish report + methodology page",
+    "J": "Build distribution kit: charts, PDF, pre-written quotes",
+    "K": "Pitch single statistic to journalists",
+    "L": "Earn citations and backlinks",
+    "M": "Repeat for edition 2, 3, 4...",
+    "N": "Branded institution: the industry standard"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"],
+    ["L","M"],
+    ["M","N"]
+  ]}
+/>
 
 ### What Makes the Analysis Moat-Grade
 

@@ -75,13 +75,26 @@ By providing diverse creative inputs, you allow the algorithm to locate differen
 
 Integrating Google and Meta campaigns creates a powerful multi-channel engine. Meta generates the interest, while Google captures the search when the buyer is ready.
 
-<Mermaid chart={`graph TD
-    A[Meta Advantage+ Ad] --> B[Generate Brand Interest]
-    B --> C[Google Search for Brand]
-    C --> D[Google PMax Ad]
-    D --> E[Product Purchase]
-    E --> F[CAPI Sends Signal]
-    F --> A`} />
+<VerticalFlow
+  title="Automated campaigns in the funnel"
+  icon="Megaphone"
+  nodes={{
+    "A": "Meta Advantage+ Ad",
+    "B": "Generate Brand Interest",
+    "C": "Google Search for Brand",
+    "D": "Google PMax Ad",
+    "E": "Product Purchase",
+    "F": "CAPI Sends Signal"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 This feedback loop ensures both platforms work together to optimize your customer acquisition cost.
 

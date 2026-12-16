@@ -64,15 +64,22 @@ Both ideas might bring in customers. The first gives you a clearer test of wheth
 
 Work through three layers in order. Pick a measure at the end to see whether your choices paid off.
 
-<Mermaid chart={`flowchart TD
-  A["GOAL: Business Objective\n(e.g. grow revenue 30%)"]
-  B["STRATEGY: The Approach\n(e.g. target mid-market SaaS buyers)"]
-  C["TACTICS: The Actions\n(e.g. LinkedIn ads, case studies, webinars)"]
-  D["METRICS: Measure Results\n(e.g. leads, conversion rate, CAC)"]
-  A --> B
-  B --> C
-  C --> D
-  D --> A`} />
+<VerticalFlow
+  title="From business goals to tactics"
+  icon="Workflow"
+  nodes={{
+    "A": "GOAL: Business Objective\n(e.g. grow revenue 30%)",
+    "B": "STRATEGY: The Approach\n(e.g. target mid-market SaaS buyers)",
+    "C": "TACTICS: The Actions\n(e.g. LinkedIn ads, case studies, webinars)",
+    "D": "METRICS: Measure Results\n(e.g. leads, conversion rate, CAC)"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","A"]
+  ]}
+/>
 
 ## Turn a request into a plan
 

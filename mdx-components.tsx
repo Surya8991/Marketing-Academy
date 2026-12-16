@@ -3,8 +3,15 @@ import type { ComponentPropsWithoutRef } from "react";
 import Mermaid from "@/components/Mermaid";
 import Callout from "@/components/Callout";
 import ResourceList from "@/components/ResourceList";
-import Quiz from "@/components/Quiz";
+import PracticeCheck from "@/components/PracticeCheck";
+import { ExampleLink } from "@/components/LessonExamples";
 import DiagramBlock from "@/components/DiagramBlock";
+import { LessonFlow } from "@/components/diagrams/LessonFlow";
+import { VerticalFlow } from "@/components/diagrams/VerticalFlow";
+import { LessonSequence } from "@/components/diagrams/LessonSequence";
+import { PriorityDiagram, MigrationDiagram } from "@/components/diagrams/DataDiagrams";
+import { SearchResultsDiagram, SearchIntentDiagram, TechnicalSeoDiagram, MindMap } from "@/components/diagrams/SearchDiagrams";
+import { HabitLoopDiagram, PreferenceDiagram, TrackingDiagram } from "@/components/diagrams/JourneyDiagrams";
 import InAction from "@/components/InAction";
 import RoasCalculator from "@/components/interactive/RoasCalculator";
 import HeadlineTester from "@/components/interactive/HeadlineTester";
@@ -19,8 +26,23 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Mermaid,
     Callout,
     ResourceList,
-    Quiz,
+    // Only the lesson route may mount the graded quiz.
+    Quiz: PracticeCheck,
+    PracticeCheck,
+    ExampleLink,
     DiagramBlock,
+    LessonFlow,
+    VerticalFlow,
+    MindMap,
+    LessonSequence,
+    PriorityDiagram,
+    MigrationDiagram,
+    SearchResultsDiagram,
+    SearchIntentDiagram,
+    TechnicalSeoDiagram,
+    HabitLoopDiagram,
+    PreferenceDiagram,
+    TrackingDiagram,
     InAction,
     RoasCalculator,
     HeadlineTester,

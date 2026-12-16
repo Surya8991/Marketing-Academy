@@ -71,17 +71,33 @@ There is also an important fact about iOS users as a customer base: according to
 
 The single biggest lever in Apple Search Ads is how you organize your campaigns. Most advertisers who waste money are using one campaign for everything. The right approach is four distinct campaign types, each targeting a different stage of user intent.
 
-<Mermaid chart={`graph TD
-    A[Apple Ads Account] --> B[Brand Campaign]
-    A --> C[Competitor Campaign]
-    A --> D[Generic Campaign]
-    A --> E[Discovery Campaign]
-    B --> B1[Your app name + variants]
-    C --> C1[Rival app names]
-    D --> D1[What your app does]
-    E --> E1[Search Match ON: mine new keywords]
-    E1 --> F[Winners move to Exact Match]
-`} />
+<VerticalFlow
+  title="Apple Ads account structure"
+  icon="Megaphone"
+  nodes={{
+    "A": "Apple Ads Account",
+    "B": "Brand Campaign",
+    "C": "Competitor Campaign",
+    "D": "Generic Campaign",
+    "E": "Discovery Campaign",
+    "B1": "Your app name + variants",
+    "C1": "Rival app names",
+    "D1": "What your app does",
+    "E1": "Search Match ON: mine new keywords",
+    "F": "Winners move to Exact Match"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","B1"],
+    ["C","C1"],
+    ["D","D1"],
+    ["E","E1"],
+    ["E1","F"]
+  ]}
+/>
 
 **1. Brand Campaign**
 Bid on your own app name and common misspellings. This seems unnecessary if you already rank #1 organically, but competitors are bidding on your name. The cost to defend your brand term is often $0.15-0.30 CPT, the highest-ROI spend in your entire account.

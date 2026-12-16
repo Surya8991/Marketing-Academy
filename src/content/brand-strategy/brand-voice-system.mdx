@@ -37,13 +37,24 @@ Sources: [Envive eCommerce Brand Voice Consistency Report](https://www.envive.ai
 
 ## How It Works: The 5-Stage Brand Voice System
 
-<Mermaid chart={`graph TD
-  A[Stage 1: Audit: What do we actually sound like?] --> B[Stage 2: Define: What should we sound like?]
-  B --> C[Stage 3: Document: Where writers can find and use it]
-  C --> D[Stage 4: Train: Calibrate the team]
-  D --> E[Stage 5: Maintain: Quarterly drift check]
-  E --> A
-`} />
+<VerticalFlow
+  title="Developing a brand voice"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Stage 1: Audit: What do we actually sound like?",
+    "B": "Stage 2: Define: What should we sound like?",
+    "C": "Stage 3: Document: Where writers can find and use it",
+    "D": "Stage 4: Train: Calibrate the team",
+    "E": "Stage 5: Maintain: Quarterly drift check"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 ### Stage 1: Audit
 

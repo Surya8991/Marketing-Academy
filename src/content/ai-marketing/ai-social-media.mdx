@@ -41,14 +41,28 @@ The numbers from 2025 research are clear:
 
 Every high-performing AI-assisted workflow follows the same five stages. Skipping any stage is where teams run into trouble.
 
-<Mermaid chart={`graph TD
-  A[1. Audience and Trend Research] --> B[2. Content Ideation with AI]
-  B --> C[3. AI Draft Creation]
-  C --> D[4. Human Brand Review and Edit]
-  D --> E[5. Schedule and Publish]
-  E --> F[Performance Analytics]
-  F --> G[Feed Insights Back to Stage 1]
-  G --> A`} />
+<VerticalFlow
+  title="Planning social content with AI"
+  icon="Zap"
+  nodes={{
+    "A": "1. Audience and Trend Research",
+    "B": "2. Content Ideation with AI",
+    "C": "3. AI Draft Creation",
+    "D": "4. Human Brand Review and Edit",
+    "E": "5. Schedule and Publish",
+    "F": "Performance Analytics",
+    "G": "Feed Insights Back to Stage 1"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 ### Stage 1: Audience and Trend Research
 

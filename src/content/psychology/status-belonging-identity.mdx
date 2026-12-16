@@ -20,12 +20,24 @@ The second is Thorstein Veblen's **Theory of the Leisure Class (1899)**, which n
 
 The loop looks like this:
 
-<Mermaid chart={`graph TD
-  A[Consumer self-concept] --> B[Brand chosen as identity signal]
-  B --> C[Tribe recognizes signal]
-  C --> D[Belonging + status reinforced]
-  D --> E[Brand loyalty + advocacy]
-  E --> A`} />
+<VerticalFlow
+  title="How identity shapes buying"
+  icon="Brain"
+  nodes={{
+    "A": "Consumer self-concept",
+    "B": "Brand chosen as identity signal",
+    "C": "Tribe recognizes signal",
+    "D": "Belonging + status reinforced",
+    "E": "Brand loyalty + advocacy"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 Three forces compound:
 

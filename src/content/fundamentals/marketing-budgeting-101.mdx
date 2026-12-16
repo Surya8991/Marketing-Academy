@@ -109,14 +109,27 @@ You don't need a finance degree to build a defensible first budget. Use three ti
 
 **Tier 3, Experiments (10 to 15% of budget).** Pure bets: a channel you haven't tried, an unusual format, an influencer test. Cap the downside, size each experiment so a total loss doesn't hurt, and give it a fixed time window before you judge it.
 
-<Mermaid chart={`flowchart TD
-  A["Total Marketing Budget\n(% of revenue by stage/industry)"] --> B["Split: ~60% Brand\n~40% Performance"]
-  B --> C["Tier 1: Foundation\n50-60% - proven channels"]
-  B --> D["Tier 2: Growth\n25-35% - promising channels"]
-  B --> E["Tier 3: Experiments\n10-15% - new bets"]
-  C --> F["Review quarterly:\nshift spend toward\nwhat's working"]
-  D --> F
-  E --> F`} />
+<VerticalFlow
+  title="Allocating a marketing budget"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Total Marketing Budget\n(% of revenue by stage/industry)",
+    "B": "Split: ~60% Brand\n~40% Performance",
+    "C": "Tier 1: Foundation\n50-60% - proven channels",
+    "D": "Tier 2: Growth\n25-35% - promising channels",
+    "E": "Tier 3: Experiments\n10-15% - new bets",
+    "F": "Review quarterly:\nshift spend toward\nwhat's working"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"]
+  ]}
+/>
 
 This framework does two things a flat percentage split can't. It forces you to name which channels are actually proven (not just familiar), and it builds a home for new bets without letting them crowd out what already works.
 

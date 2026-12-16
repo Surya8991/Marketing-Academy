@@ -40,21 +40,40 @@ Three behavioral principles drive reverse trial effectiveness:
 
 ## The Reverse Trial Funnel
 
-<Mermaid chart={`graph TD
-    A[New User Signs Up] --> B[Full Premium Access: Day 1]
-    B --> C[Onboarding: Activate Core Premium Features]
-    C --> D[Active Usage Window: 14 to 30 Days]
-    D --> E{Did User Hit Value Moment?}
-    E -- Yes --> F[Upgrade Prompt with Loss Framing]
-    E -- No --> G[Downgrade to Free Tier]
-    F --> H{Decision}
-    H -- Converts --> I[Paid Customer]
-    H -- Declines --> G
-    G --> J[Nurture Sequence: Reactivation Emails]
-    J --> K{Re-engages?}
-    K -- Yes --> F
-    K -- No --> L[Long-tail Freemium User]
-`} />
+<VerticalFlow
+  title="The reverse trial funnel"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "New User Signs Up",
+    "B": "Full Premium Access: Day 1",
+    "C": "Onboarding: Activate Core Premium Features",
+    "D": "Active Usage Window: 14 to 30 Days",
+    "E": "Did User Hit Value Moment?",
+    "F": "Upgrade Prompt with Loss Framing",
+    "G": "Downgrade to Free Tier",
+    "H": "Decision",
+    "I": "Paid Customer",
+    "J": "Nurture Sequence: Reactivation Emails",
+    "K": "Re-engages?",
+    "L": "Long-tail Freemium User"
+  }}
+  decisions={["E","H","K"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["F","H"],
+    ["H","I","Converts"],
+    ["H","G","Declines"],
+    ["G","J"],
+    ["J","K"],
+    ["K","F","Yes"],
+    ["K","L","No"]
+  ]}
+/>
 
 The funnel has two distinct conversion windows: the primary window before downgrade, and a secondary window through reactivation emails targeting users who experienced premium but did not convert.
 

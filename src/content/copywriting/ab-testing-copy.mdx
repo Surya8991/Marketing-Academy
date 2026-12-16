@@ -81,16 +81,33 @@ Define your required sample size before the test starts using a calculator (Opti
 
 Implement the winner. Then record: what you tested, your hypothesis, the result, and what you think it means. A test you do not document is a lesson you will repeat. The copy intelligence log you build over 12 months of testing is more valuable than any single conversion lift.
 
-<Mermaid chart={`flowchart TD
-    A[Identify high-traffic copy element] --> B[Write hypothesis: change X to Y to lift Z because reason]
-    B --> C[Create single variant: one change only]
-    C --> D[Calculate required sample size before launch]
-    D --> E[Run test for min 7 days and 95% confidence]
-    E --> F{Did variant beat control?}
-    F -- Yes --> G[Deploy winner, document result and insight]
-    F -- No --> H[Document loss and what hypothesis was wrong]
-    G --> I[Move to next test in priority queue]
-    H --> I`} />
+<VerticalFlow
+  title="Testing a copy change"
+  icon="FileText"
+  nodes={{
+    "A": "Identify high-traffic copy element",
+    "B": "Write hypothesis: change X to Y to lift Z because reason",
+    "C": "Create single variant: one change only",
+    "D": "Calculate required sample size before launch",
+    "E": "Run test for min 7 days and 95% confidence",
+    "F": "Did variant beat control?",
+    "G": "Deploy winner, document result and insight",
+    "H": "Document loss and what hypothesis was wrong",
+    "I": "Move to next test in priority queue"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["G","I"],
+    ["H","I"]
+  ]}
+/>
 
 ## Real Company Examples
 

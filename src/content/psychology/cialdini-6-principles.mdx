@@ -18,7 +18,24 @@ He distilled what he saw into six "weapons of influence": **reciprocity, commitm
 
 Each principle is a mental shortcut, a "click-whirr" response, in Cialdini's phrase, that the brain uses to make fast decisions without burning calories on deliberation.
 
-<Mermaid chart={`graph LR; A[Stimulus] --> B{Shortcut triggered?}; B -->|Reciprocity| C[I owe them]; B -->|Commitment| D[I already said yes]; B -->|Social Proof| E[Everyone else does it]; B -->|Authority| F[Expert said so]; B -->|Liking| G[I like them]; B -->|Scarcity| H[Running out!]; C --> Z[Compliance]; D --> Z; E --> Z; F --> Z; G --> Z; H --> Z`} />
+<LessonFlow
+  title="Six shortcuts that can influence a yes"
+  icon="Brain"
+  blocks={[
+    {
+      heading: "Which shortcut does the stimulus trigger?",
+      routes: [
+        ["Reciprocity", "I owe them"],
+        ["Commitment", "I already said yes"],
+        ["Social proof", "Everyone else does it"],
+        ["Authority", "An expert said so"],
+        ["Liking", "I like them"],
+        ["Scarcity", "It’s running out!"],
+      ],
+      result: "Each shortcut can make someone more likely to agree.",
+    },
+  ]}
+/>
 
 A clean example: in a classic study Cialdini cites, waiters who left a single mint with the check increased tips by about 3%. Two mints raised tips by 14%. A mint plus a personal "for you nice people, an extra mint" lifted tips by 23%. Same cost, different reciprocity signal.
 

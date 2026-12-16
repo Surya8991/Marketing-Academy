@@ -45,18 +45,36 @@ Use several signals to decide who needs a review. Exclude anyone who already opt
 
 A sunset policy is not "delete inactive people." It is a fair, documented process: warn them, give them one real chance to say yes, then act on silence.
 
-<Mermaid chart={`flowchart TD
-    A[Subscriber crosses inactivity window] --> B[Move to sunset segment]
-    B --> C[Email 1: We miss you + best content or offer]
-    C --> D{Confirmed interest?}
-    D -- Yes --> E[Return to active list, reset the clock]
-    D -- No, after 3-5 days --> F[Email 2: Direct question - still want these?]
-    F --> G{Confirmed interest?}
-    G -- Yes --> E
-    G -- No, after 3-5 days --> H[Email 3: Final notice - one-click to stay]
-    H --> I{Confirmed interest?}
-    I -- Yes --> E
-    I -- No --> J[Suppress from marketing emails]`} />
+<VerticalFlow
+  title="When to suppress an inactive subscriber"
+  icon="Mail"
+  nodes={{
+    "A": "Subscriber crosses inactivity window",
+    "B": "Move to sunset segment",
+    "C": "Email 1: We miss you + best content or offer",
+    "D": "Confirmed interest?",
+    "E": "Return to active list, reset the clock",
+    "F": "Email 2: Direct question - still want these?",
+    "G": "Confirmed interest?",
+    "H": "Email 3: Final notice - one-click to stay",
+    "I": "Confirmed interest?",
+    "J": "Suppress from marketing emails"
+  }}
+  decisions={["D","G","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No, after 3-5 days"],
+    ["F","G"],
+    ["G","E","Yes"],
+    ["G","H","No, after 3-5 days"],
+    ["H","I"],
+    ["I","E","Yes"],
+    ["I","J","No"]
+  ]}
+/>
 
 For eligible recipients, try this three-message example over 10–14 days. Honor opt-outs immediately and treat only a genuine positive response as renewed interest.
 1. **Value first.** Remind them what they signed up for, lead with your best content or a modest offer. No mention of removal yet.

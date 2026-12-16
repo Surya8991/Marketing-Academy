@@ -104,23 +104,42 @@ The MDE helped you plan the test. Set a separate business threshold for shipping
 
 ## Decision Flowchart
 
-<Mermaid chart={`
-flowchart TD
-    A[Define hypothesis] --> B[Measure baseline conversion rate]
-    B --> C[Choose target effect and power]
-    C --> D[Calculate required sample per group]
-    D --> E{Enough eligible traffic?}
-    E -- No --> G[Reconsider effect size or duration]
-    G --> C
-    E -- Yes --> F[Set stopping rule and launch]
-    F --> I[Monitor data quality]
-    I --> J{Planned analysis point reached?}
-    J -- No --> I
-    J -- Yes --> K[Check sample and outcome window]
-    K --> L{Evidence supports a worthwhile gain?}
-    L -- Yes --> M[Check guardrails before rollout]
-    L -- No --> N[Document uncertainty and keep control]
-`} />
+<VerticalFlow
+  title="Planning a test sample"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Define hypothesis",
+    "B": "Measure baseline conversion rate",
+    "C": "Choose target effect and power",
+    "D": "Calculate required sample per group",
+    "E": "Enough eligible traffic?",
+    "G": "Reconsider effect size or duration",
+    "F": "Set stopping rule and launch",
+    "I": "Monitor data quality",
+    "J": "Planned analysis point reached?",
+    "K": "Check sample and outcome window",
+    "L": "Evidence supports a worthwhile gain?",
+    "M": "Check guardrails before rollout",
+    "N": "Document uncertainty and keep control"
+  }}
+  decisions={["E","J","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","G","No"],
+    ["G","C"],
+    ["E","F","Yes"],
+    ["F","I"],
+    ["I","J"],
+    ["J","I","No"],
+    ["J","K","Yes"],
+    ["K","L"],
+    ["L","M","Yes"],
+    ["L","N","No"]
+  ]}
+/>
 
 ---
 

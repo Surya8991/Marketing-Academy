@@ -45,10 +45,21 @@ Use a four-beat arc instead:
 
 That last beat matters more than most writers realize. Time-to-Value, how quickly the result showed up, has become as persuasive to buyers as the size of the result itself, because a fast win feels lower-risk to commit to.
 
-<Mermaid chart={`graph LR
-    A[Before\nspecific painful state] --> B[Struggle\nwhat they tried first]
-    B --> C[Turn\nwhat changed and why]
-    C --> D[After\nmeasurable outcome + time-to-value]`} />
+<LessonFlow
+  title="Four parts of a customer story"
+  icon="BookOpen"
+  blocks={[
+    {
+      symbols: ["UserRound", "Wrench", "Lightbulb", "ChartNoAxesCombined"],
+      steps: [
+        ["Before", "A specific painful situation"],
+        ["Struggle", "What they tried first"],
+        ["Turn", "What changed and why"],
+        ["After", "A measurable outcome and time to value"],
+      ],
+    },
+  ]}
+/>
 
 Write the headline from the "after" beat, never the company name. "From 0.6% to 2.8% enquiry rate in 4 months" earns a click; "How We Helped Acme Redesign Their Site" does not.
 

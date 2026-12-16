@@ -28,15 +28,31 @@ The other underappreciated benefit is the **guest [flywheel](/learn/fundamentals
 
 ## The Four Jobs a Podcast Can Do
 
-<Mermaid chart={`graph TD
-  A[Business Podcast] --> B[Thought Leadership]
-  A --> C[Pipeline Generation]
-  A --> D[Content Repurposing]
-  A --> E[Partnership Development]
-  B --> B1["Metric: Share of voice, inbound mentions"]
-  C --> C1["Metric: Pipeline influenced, deal velocity"]
-  D --> D1["Metric: Content pieces per episode, SEO lift"]
-  E --> E1["Metric: Guest-to-partner conversion rate"]`} />
+<VerticalFlow
+  title="Four jobs a podcast can do"
+  icon="AudioLines"
+  nodes={{
+    "A": "Business Podcast",
+    "B": "Thought Leadership",
+    "C": "Pipeline Generation",
+    "D": "Content Repurposing",
+    "E": "Partnership Development",
+    "B1": "Metric: Share of voice, inbound mentions",
+    "C1": "Metric: Pipeline influenced, deal velocity",
+    "D1": "Metric: Content pieces per episode, SEO lift",
+    "E1": "Metric: Guest-to-partner conversion rate"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","B1"],
+    ["C","C1"],
+    ["D","D1"],
+    ["E","E1"]
+  ]}
+/>
 
 Most companies try to do all four at once and measure none of them. Pick one primary job before you record episode one.
 

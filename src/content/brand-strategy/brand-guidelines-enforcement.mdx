@@ -47,11 +47,24 @@ Not every piece of content carries the same brand risk. A social reply does not 
 
 Modern brand governance platforms route content through tiered approval based on risk level, not a flat rule for everyone. A useful structure looks like this:
 
-<Mermaid chart={`flowchart TD
-  A["Content Request"] --> B{"Risk Tier"}
-  B -->|"Low: social reply, internal doc"| C["Self-serve, template locked"]
-  B -->|"Medium: blog, email, local ad"| D["Peer review, 24hr SLA"]
-  B -->|"High: national campaign, PR, rebrand"| E["Brand team + legal approval"]`} />
+<VerticalFlow
+  title="Reviewing content against brand guidelines"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Content Request",
+    "B": "Risk Tier",
+    "C": "Self-serve, template locked",
+    "D": "Peer review, 24hr SLA",
+    "E": "Brand team + legal approval"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Low: social reply, internal doc"],
+    ["B","D","Medium: blog, email, local ad"],
+    ["B","E","High: national campaign, PR, rebrand"]
+  ]}
+/>
 
 Role-based permissions do the enforcement inside the template itself. A field rep can update a headshot, contact details, and local address on a real estate listing template without touching the logo, colors, fonts, or layout, because those elements are locked at the platform level. That is governance by design, not by trust: nobody has to remember a rule, because the tool will not let them break it.
 

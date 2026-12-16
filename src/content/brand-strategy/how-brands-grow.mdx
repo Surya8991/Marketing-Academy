@@ -118,15 +118,30 @@ The goal is to make these assets so consistent and so widely exposed that any si
 
 ## The Brand Growth Loop
 
-<Mermaid chart={`graph TD
-  A[Reach Light Buyers at Scale] --> B[Repeated Exposure to Brand Cues]
-  B --> C[Memory Structures Form]
-  C --> D[Mental Availability Increases]
-  D --> E[Brand Recalled in More Buying Situations]
-  E --> F[Purchase by Light Buyers]
-  F --> G[Penetration Grows]
-  G --> H[Larger Base = More Budget for Reach]
-  H --> A`} />
+<VerticalFlow
+  title="How brands reach more buyers"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Reach Light Buyers at Scale",
+    "B": "Repeated Exposure to Brand Cues",
+    "C": "Memory Structures Form",
+    "D": "Mental Availability Increases",
+    "E": "Brand Recalled in More Buying Situations",
+    "F": "Purchase by Light Buyers",
+    "G": "Penetration Grows",
+    "H": "Larger Base = More Budget for Reach"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","A"]
+  ]}
+/>
 
 ---
 

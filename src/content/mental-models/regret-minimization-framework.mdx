@@ -49,15 +49,30 @@ Before invoking the age-80 question, run the decision through two filters first.
 3. **Identity check.** Does the outcome change what your brand, product line, or team fundamentally is, not just its metrics? Killing a legacy product line, entering a channel with no internal precedent, or committing to a multi-year repositioning all pass this test.
 4. **The projection itself.** Only now ask: standing at the point where this could no longer be undone, which choice will the team wish it had made?
 
-<Mermaid chart={`graph TD
-    A[Bold decision on the table] --> B{Reversible in weeks?}
-    B -->|Yes| C[Run an experiment, skip the framework]
-    B -->|No| D{Data already answers it?}
-    D -->|Yes| C
-    D -->|No| E{Identity-defining?}
-    E -->|No| C
-    E -->|Yes| F[Apply age-80 regret test]
-    F --> G[Act on the choice you would regret not trying]`} />
+<VerticalFlow
+  title="Weighing a decision against future regret"
+  icon="Brain"
+  nodes={{
+    "A": "Bold decision on the table",
+    "B": "Reversible in weeks?",
+    "C": "Run an experiment, skip the framework",
+    "D": "Data already answers it?",
+    "E": "Identity-defining?",
+    "F": "Apply age-80 regret test",
+    "G": "Act on the choice you would regret not trying"
+  }}
+  decisions={["B","D","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","C","Yes"],
+    ["D","E","No"],
+    ["E","C","No"],
+    ["E","F","Yes"],
+    ["F","G"]
+  ]}
+/>
 
 This sequencing matters more than the framework itself. Most marketing decisions are reversible, so most of them should never reach step four.
 

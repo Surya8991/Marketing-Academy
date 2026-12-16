@@ -56,17 +56,32 @@ Industry-wide, retail media spend increased 21% year-over-year in Q1 2025, with 
 
 The diagram below shows the money and data flow inside a retail media network:
 
-<Mermaid chart={`
-flowchart TD
-    A[Brand pays for ad] --> B[Retailer shows ad on search/page]
-    B --> C[Shopper sees ad while browsing]
-    C --> D{Shopper clicks and buys?}
-    D -->|Yes| E[Retailer records sale]
-    D -->|No| F[Impression counted, no charge]
-    E --> G[Brand pays CPC or CPM]
-    E --> H[Sales data sent to brand dashboard]
-    H --> I[Brand optimizes bids and keywords]
-`} />
+<VerticalFlow
+  title="How retail media reaches shoppers"
+  icon="Megaphone"
+  nodes={{
+    "A": "Brand pays for ad",
+    "B": "Retailer shows ad on search/page",
+    "C": "Shopper sees ad while browsing",
+    "D": "Shopper clicks and buys?",
+    "E": "Retailer records sale",
+    "F": "Impression counted, no charge",
+    "G": "Brand pays CPC or CPM",
+    "H": "Sales data sent to brand dashboard",
+    "I": "Brand optimizes bids and keywords"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["E","G"],
+    ["E","H"],
+    ["H","I"]
+  ]}
+/>
 
 ### The Three Core Ad Formats
 
@@ -96,30 +111,15 @@ All major RMNs use the same basic building blocks with slightly different names:
 
 Not all retail media networks are equal. Here is a quick map of where each one fits:
 
-<Mermaid chart={`
-mindmap
-  root((Retail Media))
-    Amazon Ads
-      50%+ of global spend
-      Best for most categories
-      Sponsored Products
-      Amazon DSP offsite
-    Walmart Connect
-      38% YoY growth Q1 2025
-      Reaches non-Amazon shoppers
-      Strong in grocery and general merch
-      Vizio CTV integration
-    Instacart Ads
-      95% of US households
-      Grocery-only focus
-      Featured Products
-      CPG brands dominant
-    Emerging RMNs
-      Target Roundel
-      Kroger Precision Marketing
-      Best Buy Ads
-      Ulta Beauty
-`} />
+<MindMap
+  title="Retail Media"
+  branches={[
+    ["ShoppingCart","Amazon Ads",["50%+ of global spend","Best for most categories","Sponsored Products","Amazon DSP offsite"]],
+    ["PanelsTopLeft","Walmart Connect",["38% YoY growth Q1 2025","Reaches non-Amazon shoppers","Strong in grocery and general merch","Vizio CTV integration"]],
+    ["ShoppingCart","Instacart Ads",["95% of US households","Grocery-only focus","Featured Products","CPG brands dominant"]],
+    ["Network","Emerging RMNs",["Target Roundel","Kroger Precision Marketing","Best Buy Ads","Ulta Beauty"]]
+  ]}
+/>
 
 ### Which Platform to Start On
 

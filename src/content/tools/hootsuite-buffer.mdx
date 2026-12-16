@@ -110,16 +110,23 @@ Buffer launched in 2010 with a different philosophy: keep it clean, affordable, 
 
 ## Head-to-Head Comparison
 
-<Mermaid chart={`
-graph LR
-  A[Your Content] --> B[Buffer or Hootsuite]
-  B --> C[Instagram]
-  B --> D[LinkedIn]
-  B --> E[Facebook]
-  B --> F[X / Twitter]
-  B --> G[TikTok]
-  B --> H[Pinterest]
-`} />
+<LessonFlow
+  title="Publish from one scheduling tool"
+  icon="Share2"
+  blocks={[
+    {
+      heading: "Your content goes through Buffer or Hootsuite to these channels",
+      items: [
+        "Instagram",
+        "LinkedIn",
+        "Facebook",
+        "X / Twitter",
+        "TikTok",
+        "Pinterest",
+      ],
+    },
+  ]}
+/>
 
 | Feature | Buffer | Hootsuite |
 |---|---|---|
@@ -138,16 +145,28 @@ graph LR
 
 Here is the typical workflow inside either tool:
 
-<Mermaid chart={`
-flowchart TD
-  A[Connect social accounts] --> B[Write posts in dashboard]
-  B --> C[Add images or video]
-  C --> D[Pick date and time]
-  D --> E[Add to queue or schedule]
-  E --> F[Tool auto-publishes]
-  F --> G[Check analytics after]
-  G --> B
-`} />
+<VerticalFlow
+  title="Managing social posts across accounts"
+  icon="Wrench"
+  nodes={{
+    "A": "Connect social accounts",
+    "B": "Write posts in dashboard",
+    "C": "Add images or video",
+    "D": "Pick date and time",
+    "E": "Add to queue or schedule",
+    "F": "Tool auto-publishes",
+    "G": "Check analytics after"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","B"]
+  ]}
+/>
 
 ### Step 1, Connect your accounts
 

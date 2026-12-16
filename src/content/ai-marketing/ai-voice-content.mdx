@@ -64,14 +64,29 @@ ElevenLabs raised $500 million in a Series D round in February 2026, led by Sequ
 
 The workflow for AI voice content runs through five stages.
 
-<Mermaid chart={`flowchart TD
-  A[Write your script] --> B[Choose voice from library or clone a voice]
-  B --> C[Generate audio file]
-  C --> D{Review output}
-  D -- Fix needed --> E[Edit problem segment and regenerate]
-  E --> D
-  D -- Approved --> F[Export MP3 or WAV]
-  F --> G[Podcast / Video / Ad / Tutorial / Dubbed version]`} />
+<VerticalFlow
+  title="Producing voice content from a script"
+  icon="AudioLines"
+  nodes={{
+    "A": "Write your script",
+    "B": "Choose voice from library or clone a voice",
+    "C": "Generate audio file",
+    "D": "Review output",
+    "E": "Edit problem segment and regenerate",
+    "F": "Export MP3 or WAV",
+    "G": "Podcast / Video / Ad / Tutorial / Dubbed version"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Fix needed"],
+    ["E","D"],
+    ["D","F","Approved"],
+    ["F","G"]
+  ]}
+/>
 
 **Stage 1, Script preparation**
 

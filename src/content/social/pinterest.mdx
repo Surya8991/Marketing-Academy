@@ -86,18 +86,35 @@ A home decor brand creates a standard pin linking to a product page (for traffic
 
 The mechanism that makes Pinterest valuable is compounding. Here is how it works:
 
-<Mermaid chart={`graph TD
-    A[Publish keyword-optimized pin] --> B[Pin indexed by Pinterest search]
-    B --> C[User discovers pin via search or home feed]
-    C --> D[User saves pin to their board]
-    D --> E[Pin surfaces to saver's followers]
-    E --> F[More saves and impressions]
-    F --> G[Pinterest algorithm boosts pin rank]
-    G --> B
-    C --> H[User clicks through to website]
-    H --> I[Conversion or email capture]
-    I --> J[Retarget via Pinterest Ads]
-    J --> C`} />
+<VerticalFlow
+  title="The Pinterest discovery loop"
+  icon="Share2"
+  nodes={{
+    "A": "Publish keyword-optimized pin",
+    "B": "Pin indexed by Pinterest search",
+    "C": "User discovers pin via search or home feed",
+    "D": "User saves pin to their board",
+    "E": "Pin surfaces to saver's followers",
+    "F": "More saves and impressions",
+    "G": "Pinterest algorithm boosts pin rank",
+    "H": "User clicks through to website",
+    "I": "Conversion or email capture",
+    "J": "Retarget via Pinterest Ads"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","B"],
+    ["C","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","C"]
+  ]}
+/>
 
 Each save extends the pin's reach to a new audience without any additional spend. This is the compounding effect that does not exist on Instagram or TikTok.
 

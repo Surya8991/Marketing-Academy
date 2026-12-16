@@ -62,15 +62,25 @@ Five touchpoints. Five different channels. Which one gets credit?
 
 Each answer leads to a different budget decision. Only one answer is close to the truth.
 
-<Mermaid chart={`
-graph TD
-  A[YouTube Ad: Day 1] --> B[Blog Post: Day 4]
-  B --> C[Instagram Follow: Day 4]
-  C --> D[Facebook Retargeting: Day 11]
-  D --> E[Email Click: Day 12]
-  E --> F[Purchase]
-  style F fill:#22c55e,color:#fff
-`} />
+<VerticalFlow
+  title="One journey across multiple channels"
+  icon="ChartColumn"
+  nodes={{
+    "A": "YouTube Ad: Day 1",
+    "B": "Blog Post: Day 4",
+    "C": "Instagram Follow: Day 4",
+    "D": "Facebook Retargeting: Day 11",
+    "E": "Email Click: Day 12",
+    "F": "Purchase"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ---
 
@@ -153,21 +163,14 @@ A direct-to-consumer skincare brand ran a test comparing first-touch vs. last-cl
 
 ## Attribution Model Comparison at a Glance
 
-<Mermaid chart={`
-mindmap
-  root((Attribution Models))
-    Single-Touch
-      Last-Click
-      First-Click
-    Rule-Based Multi-Touch
-      Linear
-      Time-Decay
-      U-Shaped
-      W-Shaped
-    Algorithmic
-      Data-Driven
-      Shapley Value
-`} />
+<MindMap
+  title="Attribution Models"
+  branches={[
+    ["MousePointerClick","Single-Touch",["Last-Click","First-Click"]],
+    ["Workflow","Rule-Based Multi-Touch",["Linear","Time-Decay","U-Shaped","W-Shaped"]],
+    ["Brain","Algorithmic",["Data-Driven","Shapley Value"]]
+  ]}
+/>
 
 ---
 

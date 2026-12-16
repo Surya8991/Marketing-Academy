@@ -30,15 +30,31 @@ Most revenue-share programs land between 5% and 30% of the sale, with recurring 
 
 **Hybrid models** combine a smaller upfront flat fee with an ongoing revenue share. A SaaS company might pay $30 at signup plus 10% recurring, giving affiliates fast cash flow and a reason to care about retention.
 
-<Mermaid chart={`graph TD
-    A[Pick commission model] --> B[Flat fee\nsimple, per action]
-    A --> C[Revenue share\nscales with order value]
-    A --> D[Tiered\nrewards volume]
-    A --> E[Hybrid\nupfront plus recurring]
-    B --> F[Best for lead gen, finance]
-    C --> G[Best for ecommerce, one-time purchase]
-    D --> H[Best for mature programs, top performers]
-    E --> I[Best for SaaS, subscription products]`} />
+<VerticalFlow
+  title="Selecting a commission model"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Pick commission model",
+    "B": "Flat fee\nsimple, per action",
+    "C": "Revenue share\nscales with order value",
+    "D": "Tiered\nrewards volume",
+    "E": "Hybrid\nupfront plus recurring",
+    "F": "Best for lead gen, finance",
+    "G": "Best for ecommerce, one-time purchase",
+    "H": "Best for mature programs, top performers",
+    "I": "Best for SaaS, subscription products"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"]
+  ]}
+/>
 
 ## Industry Rate Benchmarks
 

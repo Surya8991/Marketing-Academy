@@ -1,0 +1,55 @@
+.practice {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--card);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.practice > p {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+.practice fieldset { min-width: 0; margin-top: 1rem; }
+.practice legend { font-size: 1.0625rem; font-weight: 650; line-height: 1.4; padding-bottom: 0.5rem; }
+.practice fieldset + fieldset legend { border-top: 1px solid var(--border); padding-top: 1.25rem; width: 100%; }
+.practice label {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+.practice label:hover { background: var(--muted); }
+.practice label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+.practice input { align-self: start; margin-top: 0.2rem; width: 1rem; height: 1rem; accent-color: var(--accent); }
+.practice button {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 0.625rem;
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.practice button:disabled { background: var(--muted); color: var(--muted-foreground); cursor: default; }
+.feedback {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.625rem;
+  background: var(--amber);
+  border-radius: 0.625rem;
+  padding: 0.875rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+}
+.feedback svg { margin-top: 0.125rem; }
+.feedback[data-correct="true"] { background: var(--mint); }
+.feedback p { margin-top: 0.25rem; }

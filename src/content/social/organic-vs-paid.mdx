@@ -50,16 +50,34 @@ Content oversaturation is as much to blame as algorithm changes. Billions of pos
 
 A functional social strategy in 2026 treats organic and paid as two distinct channels with different KPIs, different budgets, and different timelines.
 
-<Mermaid chart={`graph TD
-    A[New piece of content] --> B{Post organically first}
-    B --> C[Monitor for 24-48 hours]
-    C --> D{Strong early engagement?}
-    D -->|Yes: saves, shares, comments| E[Amplify with paid budget]
-    D -->|No: low engagement| F[Learn and iterate: do not boost]
-    E --> G[Target cold audience via Ads Manager]
-    G --> H[Retarget engagers with conversion offer]
-    F --> I[Analyze what underperformed]
-    I --> J[Test new angle or format]`} />
+<VerticalFlow
+  title="Deciding when to promote a post"
+  icon="Share2"
+  nodes={{
+    "A": "New piece of content",
+    "B": "Post organically first",
+    "C": "Monitor for 24-48 hours",
+    "D": "Strong early engagement?",
+    "E": "Amplify with paid budget",
+    "F": "Learn and iterate: do not boost",
+    "G": "Target cold audience via Ads Manager",
+    "H": "Retarget engagers with conversion offer",
+    "I": "Analyze what underperformed",
+    "J": "Test new angle or format"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes: saves, shares, comments"],
+    ["D","F","No: low engagement"],
+    ["E","G"],
+    ["G","H"],
+    ["F","I"],
+    ["I","J"]
+  ]}
+/>
 
 ### Step 1: Use organic as a creative testing lab
 

@@ -75,15 +75,30 @@ Google triangulates signals from three sources:
 
 When enough signals agree, Google merges them into a stable entity record with a unique MID. You now "exist" in the graph.
 
-<Mermaid chart={`flowchart TD
-  A[Entity Home: /about page] -->|JSON-LD + sameAs| B[Wikidata Q-number]
-  A -->|Organization schema| C[Google Knowledge Graph MID]
-  B --> C
-  D[Press + Podcast Mentions] -->|Unlinked co-citations| C
-  E[Content Clusters] -->|mainEntityOfPage links| A
-  F[Founder Person Entities] -->|founder property| A
-  C --> G[Knowledge Panel]
-  C --> H[AI Overview Citations]`} />
+<VerticalFlow
+  title="Building an entity record"
+  icon="Search"
+  nodes={{
+    "A": "Entity Home: /about page",
+    "B": "Wikidata Q-number",
+    "C": "Google Knowledge Graph MID",
+    "D": "Press + Podcast Mentions",
+    "E": "Content Clusters",
+    "F": "Founder Person Entities",
+    "G": "Knowledge Panel",
+    "H": "AI Overview Citations"
+  }}
+  edges={[
+    ["A","B","JSON-LD + sameAs"],
+    ["A","C","Organization schema"],
+    ["B","C"],
+    ["D","C","Unlinked co-citations"],
+    ["E","A","mainEntityOfPage links"],
+    ["F","A","founder property"],
+    ["C","G"],
+    ["C","H"]
+  ]}
+/>
 
 ## Step-by-Step: How to Build Your Entity
 

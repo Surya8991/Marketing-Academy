@@ -46,14 +46,27 @@ If 80% or more of your reporting is operational (content shipped, pages publishe
 
 The fix is a scorecard with a fixed, small number of metrics, tracked the same way every quarter. Six to eight named metrics, no more.
 
-<Mermaid chart={`graph TD
-    A[PMM Scorecard] --> B[Tier 1: Board metrics\nrevenue attribution, pipeline by ICP]
-    A --> C[Tier 2: Commercial influence\nwin rate, enablement adoption, sales confidence]
-    A --> D[Tier 3: Operational health\nlaunch velocity, asset usage, message-market fit]
-    B --> E[Monthly one-page dashboard]
-    C --> E
-    D --> E
-    E --> F[Reviewed with leadership]`} />
+<VerticalFlow
+  title="Reading a product marketing scorecard"
+  icon="ChartColumn"
+  nodes={{
+    "A": "PMM Scorecard",
+    "B": "Tier 1: Board metrics\nrevenue attribution, pipeline by ICP",
+    "C": "Tier 2: Commercial influence\nwin rate, enablement adoption, sales confidence",
+    "D": "Tier 3: Operational health\nlaunch velocity, asset usage, message-market fit",
+    "E": "Monthly one-page dashboard",
+    "F": "Reviewed with leadership"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Tier 1, board-level metrics.** These are the numbers a CFO or CEO actually reads: revenue or pipeline attributed to PMM-influenced deals, pipeline contribution broken out by ICP segment, and competitive displacement rate. [Teams with regularly updated battlecards win 23% more competitive deals](https://www.arcade.software/post/product-marketing-metrics-2026) than teams running on stale material, a clean example of a board-level number with a clear PMM cause.
 

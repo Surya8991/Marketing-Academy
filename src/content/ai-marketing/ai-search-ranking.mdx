@@ -82,16 +82,27 @@ This matters for optimization strategy. Each platform has slightly different cit
 **Platform diversification is no longer optional.** In January 2025, a brand could capture most AI referral traffic by optimizing for ChatGPT alone. By June 2025, that same strategy would miss 37% of AI-referred visitors who arrived via Claude, Gemini, or Perplexity.
 </Callout>
 
-<Mermaid chart={`graph TD
-    A[Quality Content Published] --> B[Structured with Stats + Citations]
-    B --> C[AI Model Indexes During Training or RAG]
-    C --> D[AI Cites Your Content in Response]
-    D --> E[User Clicks Through to Your Site]
-    E --> F[14.2% Conversion Rate]
-    F --> G[Revenue or Lead Captured]
-    style F fill:#22c55e,color:#fff
-    style G fill:#16a34a,color:#fff
-`} />
+<VerticalFlow
+  title="How content reaches AI search results"
+  icon="Zap"
+  nodes={{
+    "A": "Quality Content Published",
+    "B": "Structured with Stats + Citations",
+    "C": "AI Model Indexes During Training or RAG",
+    "D": "AI Cites Your Content in Response",
+    "E": "User Clicks Through to Your Site",
+    "F": "14.2% Conversion Rate",
+    "G": "Revenue or Lead Captured"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ---
 

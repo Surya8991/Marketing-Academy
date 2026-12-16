@@ -48,16 +48,32 @@ The numbers from 2024-2025 make the risk concrete and unavoidable, and 2026's ea
 
 A defensible AI ethics and brand safety system runs through five stages. Skipping any one stage creates a gap that will eventually produce an incident.
 
-<Mermaid chart={`flowchart TD
-  A[1. Risk Assessment] --> B[2. Governance Policy]
-  B --> C[3. Human Review Gate]
-  C --> D{Passes Review?}
-  D -- Yes --> E[4. Disclose AI Use]
-  D -- No --> F[Revise or Reject]
-  F --> C
-  E --> G[Publish]
-  G --> H[5. Monthly Audit]
-  H --> A`} />
+<VerticalFlow
+  title="Checking AI output for brand risk"
+  icon="Zap"
+  nodes={{
+    "A": "1. Risk Assessment",
+    "B": "2. Governance Policy",
+    "C": "3. Human Review Gate",
+    "D": "Passes Review?",
+    "E": "4. Disclose AI Use",
+    "F": "Revise or Reject",
+    "G": "Publish",
+    "H": "5. Monthly Audit"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","C"],
+    ["E","G"],
+    ["G","H"],
+    ["H","A"]
+  ]}
+/>
 
 ### Stage 1: Risk Assessment
 

@@ -40,14 +40,28 @@ However, humans must retain ownership of the final output. This is the only way 
 
 Let us look at how this workflow is structured visually.
 
-<Mermaid chart={`graph TD
-    A[AI Prompt & Draft Generation] --> B[Automated API Guardrails]
-    B --> C[Subject Matter Expert Review]
-    C --> D[Brand Editor Tone Polish]
-    D --> E[Legal & Compliance Gate]
-    E --> F[Published Content]
-    F --> G[Performance & Feedback Loop]
-    G --> A`} />
+<VerticalFlow
+  title="Reviewing an AI-generated draft"
+  icon="FileText"
+  nodes={{
+    "A": "AI Prompt & Draft Generation",
+    "B": "Automated API Guardrails",
+    "C": "Subject Matter Expert Review",
+    "D": "Brand Editor Tone Polish",
+    "E": "Legal & Compliance Gate",
+    "F": "Published Content",
+    "G": "Performance & Feedback Loop"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 Each step in this chain acts as a filter to improve quality. Let us break down how to implement this system in detail.
 

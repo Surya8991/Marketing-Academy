@@ -41,14 +41,29 @@ Measure the effect by comparing conversions in eligible accounts randomly assign
 
 The process has four distinct steps. First, a data team builds a model (a SQL query or dbt model) inside the warehouse that defines a segment or computes a score. Second, the Reverse ETL tool reads that model on a schedule or in real time. Third, it maps warehouse columns to fields in the destination tool. Fourth, it syncs only the records that changed (called incremental sync) so you are not re-sending millions of rows every hour.
 
-<Mermaid chart={`flowchart TD
-  A[Data Sources\nCRM, Ads, Website, App] --> B[Data Warehouse\nSnowflake / BigQuery / Databricks]
-  B --> C[Transform\ndbt models, SQL, ML scores]
-  C --> D[Reverse ETL Tool\nHightouch / Fivetran Activations / RudderStack]
-  D --> E1[CRM\nSalesforce / HubSpot]
-  D --> E2[Ad Platforms\nFacebook / Google Ads]
-  D --> E3[Email / Push\nBraze / Klaviyo]
-  D --> E4[Customer Support\nIntercom / Zendesk]`} />
+<VerticalFlow
+  title="Moving warehouse data into tools"
+  icon="Database"
+  nodes={{
+    "A": "Data Sources\nCRM, Ads, Website, App",
+    "B": "Data Warehouse\nSnowflake / BigQuery / Databricks",
+    "C": "Transform\ndbt models, SQL, ML scores",
+    "D": "Reverse ETL Tool\nHightouch / Fivetran Activations / RudderStack",
+    "E1": "CRM\nSalesforce / HubSpot",
+    "E2": "Ad Platforms\nFacebook / Google Ads",
+    "E3": "Email / Push\nBraze / Klaviyo",
+    "E4": "Customer Support\nIntercom / Zendesk"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E1"],
+    ["D","E2"],
+    ["D","E3"],
+    ["D","E4"]
+  ]}
+/>
 
 The key technical concept is **incremental sync**. A good Reverse ETL tool tracks which rows changed since the last run and only syncs those. Without this, every sync would push your entire customer table to Salesforce, slow, expensive, and likely to hit API rate limits.
 

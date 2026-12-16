@@ -47,12 +47,24 @@ Gainsight did not just build customer-success software. It invented and owned th
 
 ## How It Works: The Five-Phase Playbook
 
-<Mermaid chart={`graph TD
-  A[Phase 1: Identify the Unnamed Problem] --> B[Phase 2: Name the Category]
-  B --> C[Phase 3: Craft Your Point of View]
-  C --> D[Phase 4: Mobilize the Ecosystem]
-  D --> E[Phase 5: Own Lightning-Strike Moments]
-  E --> A`} />
+<VerticalFlow
+  title="Defining a new category"
+  icon="Target"
+  nodes={{
+    "A": "Phase 1: Identify the Unnamed Problem",
+    "B": "Phase 2: Name the Category",
+    "C": "Phase 3: Craft Your Point of View",
+    "D": "Phase 4: Mobilize the Ecosystem",
+    "E": "Phase 5: Own Lightning-Strike Moments"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 ### Phase 1, Identify the Unnamed Problem
 

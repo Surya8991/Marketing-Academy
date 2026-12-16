@@ -108,22 +108,42 @@ Single-shot prompting produces mediocre output for anything longer than 150 word
 2. Say: "Match the tone, sentence length, and structure of these examples. Here is the new brief: [brief]."
 3. This approach outperforms any "tone slider" or style instruction alone.
 
-<Mermaid chart={`graph TD
-    A[Marketing Copy Task] --> B{Content Type?}
-    B --> C[Blog Post]
-    B --> D[Ad Copy]
-    B --> E[Email]
-    C --> F[3-Pass: Outline > Section Drafts > Edit]
-    D --> G[Bulk: Generate 15-20 > Rank > Test Top 5]
-    E --> H[In-Context: Paste 3 Past Sends > New Brief]
-    F --> I[Use Claude for voice and long-form]
-    G --> J[Use ChatGPT for structured bulk output]
-    H --> K[ChatGPT or Claude both work well]
-    I --> L[Human Review: Fact-check, brand voice, edit]
-    J --> L
-    K --> L
-    L --> M[Publish-Ready Draft]
-`} />
+<VerticalFlow
+  title="Reviewing AI-assisted copy"
+  icon="Zap"
+  nodes={{
+    "A": "Marketing Copy Task",
+    "B": "Content Type?",
+    "C": "Blog Post",
+    "D": "Ad Copy",
+    "E": "Email",
+    "F": "3-Pass: Outline > Section Drafts > Edit",
+    "G": "Bulk: Generate 15-20 > Rank > Test Top 5",
+    "H": "In-Context: Paste 3 Past Sends > New Brief",
+    "I": "Use Claude for voice and long-form",
+    "J": "Use ChatGPT for structured bulk output",
+    "K": "ChatGPT or Claude both work well",
+    "L": "Human Review: Fact-check, brand voice, edit",
+    "M": "Publish-Ready Draft"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","I"],
+    ["G","J"],
+    ["H","K"],
+    ["I","L"],
+    ["J","L"],
+    ["K","L"],
+    ["L","M"]
+  ]}
+/>
 
 ### Step 4: Build a Banned-Words List
 

@@ -19,7 +19,7 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 
 ## Features
 
-- **Marketing blog** — five launch articles, a searchable archive, topic pages, RSS and links to relevant lessons.
+- **Marketing blog** — five launch articles with optional [Kokoro narration](docs/BLOG_AUDIO_RESEARCH.md), a searchable archive, topic pages, RSS and links to relevant lessons.
 - **Theme** — Light mode is the default. The site remembers your choice when you switch themes.
 - **Lessons** — table of contents, reading progress, a quiz you pass to mark complete, and related-lesson suggestions
 - **26 learning tracks** — curated paths like Marketing Foundations (for complete beginners), Your First Marketing Job, Solo Founder, B2B Marketer, AI-First Marketer, and Technical SEO
@@ -38,7 +38,7 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 - **Next.js** (App Router) + **TypeScript**
 - **Tailwind CSS v4** with CSS-variable theming
 - **MDX** for lesson content
-- **Fuse.js** search, **Mermaid** diagrams
+- **Fuse.js** search, responsive SVG lesson illustrations and **Mermaid** diagrams
 - Deployed on **Vercel** (auto-deploys on push to `main`)
 
 ## Development
@@ -79,9 +79,13 @@ public/        Static assets, PWA manifest, service worker
 
 - [Sitemap](src/app/sitemap/page.tsx) at `/sitemap` provides a searchable directory with expandable lesson, project and glossary groups. It shares [one inventory](src/app/sitemap/directory.ts) with [`/sitemap.xml`](src/app/sitemap.ts). Update that inventory when adding public routes. The comparison hub and both sitemaps read `src/lib/comparisons.ts`.
 
+- The [SVG authoring guide](docs/LESSON_SVG_PLAN.md) and [checklist](docs/LESSON_SVG_CHECKLIST.md) cover all 517 migrated diagrams. In lesson MDX use `LessonFlow` for ordered blocks, `VerticalFlow` for connected nodes, `MindMap` for grouped concepts and `LessonSequence` for exchanges. The [diagram components](src/components/diagrams/) share an [icon registry](src/components/diagrams/diagram-icons.ts). The [graph layout](src/lib/vertical-flow.ts) tracks branches, joins and loops. Tests check [blocks](tests/lesson-flow.test.ts), [graphs](tests/vertical-flow.test.ts), [icons and participants](tests/lesson-diagrams.test.ts).
+- The [lesson reader](docs/LESSON_READER_REVIEW.md) provides [ungraded practice](src/components/PracticeCheck.tsx), one graded quiz per lesson and article-based reading progress. The [lesson MDX overrides](src/components/LessonResources.tsx) apply [responsive tables and code controls](src/components/LessonExamples.tsx). Use `ExampleLink` for copyable URLs and `PracticeCheck` for inline questions. [Reader tests](tests/lesson-reader.test.ts) protect quiz ownership and saved fragments.
+
 - [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
 - Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
+- `scripts/narrate-blog.py` generates narration locally. `src/lib/article-audio.ts` checks each post against `src/lib/blog-audio.json` before `src/app/blog/ArticleAudio.tsx` offers its MP3. Regenerate edited posts using the [local audio workflow](docs/BLOG_AUDIO_RESEARCH.md#local-workflow).
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.
 - `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 - `src/components/SyncProvider.tsx` supplies guest session state without network requests when neither sign-in provider is configured. The layout checks `src/lib/env.ts` on the server. Sign-in links require email configuration.

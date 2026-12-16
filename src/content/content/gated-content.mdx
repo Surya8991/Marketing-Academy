@@ -36,24 +36,46 @@ Classic gated formats: benchmark reports, ROI calculators, proprietary research,
 | Consideration | Benchmark data | Public findings with optional spreadsheet |
 | Decision | Personalized quote | Request only the inputs needed |
 
-<Mermaid chart={`graph TD
-    A[New Visitor] --> B{What stage are they in?}
-    B --> C[Awareness / TOFU]
-    B --> D[Consideration / MOFU]
-    B --> E[Decision / BOFU]
-    C --> F[Ungate: Blog, Video, Podcast]
-    D --> G{Is this proprietary data?}
-    G --> H[Yes: Gate it]
-    G --> I[No: Ungate it]
-    E --> J[Gate: Report, Calculator, Webinar]
-    F --> K[Earn traffic and trust]
-    H --> L[Collect email only]
-    I --> K
-    J --> M[Collect name, email, company, role]
-    K --> N[Nurture toward MOFU]
-    L --> N
-    M --> O[Sales follow-up]
-`} />
+<VerticalFlow
+  title="When to gate content"
+  icon="FileText"
+  nodes={{
+    "A": "New Visitor",
+    "B": "What stage are they in?",
+    "C": "Awareness / TOFU",
+    "D": "Consideration / MOFU",
+    "E": "Decision / BOFU",
+    "F": "Ungate: Blog, Video, Podcast",
+    "G": "Is this proprietary data?",
+    "H": "Yes: Gate it",
+    "I": "No: Ungate it",
+    "J": "Gate: Report, Calculator, Webinar",
+    "K": "Earn traffic and trust",
+    "L": "Collect email only",
+    "M": "Collect name, email, company, role",
+    "N": "Nurture toward MOFU",
+    "O": "Sales follow-up"
+  }}
+  decisions={["B","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["G","H"],
+    ["G","I"],
+    ["E","J"],
+    ["F","K"],
+    ["H","L"],
+    ["I","K"],
+    ["J","M"],
+    ["K","N"],
+    ["L","N"],
+    ["M","O"]
+  ]}
+/>
 
 ## How It Works / The Playbook
 

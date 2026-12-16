@@ -42,10 +42,19 @@ Three pricing models exist, and each fits a different situation.
 
 Retainers usually price 10-15% below the equivalent hourly rate, but that discount buys the consultant something hourly billing never does: predictable, recurring revenue that turns choppy freelance income into something closer to a real one.
 
-<Mermaid chart={`graph LR
-    A[Hourly\nunclear scope] --> D[Best for one-off discovery]
-    B[Project\nclear deliverable] --> E[Best for defined scope]
-    C[Retainer\nongoing access] --> F[Best for stable income + priority client]`} />
+<LessonFlow
+  title="Choose a consulting fee model"
+  icon="Clock"
+  blocks={[
+    {
+      routes: [
+        [["Hourly", "Unclear scope"], "One-off discovery"],
+        [["Project", "Clear deliverable"], "Work with a defined scope"],
+        [["Retainer", "Ongoing access"], "Stable income and a priority client"],
+      ],
+    },
+  ]}
+/>
 
 The practical move: start new relationships hourly or project-based to build trust, then propose a retainer once the client sees consistent value. Pushing straight to a retainer on a first engagement rarely lands.
 

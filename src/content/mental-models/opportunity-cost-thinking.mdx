@@ -35,13 +35,27 @@ The reason it stays hidden: the alternatives never actually run, so they never s
 
 The trick is a written comparison, done before commitment. Three questions, every time you approve a meaningful spend.
 
-<Mermaid chart={`graph TD
-    A[Decision on the table\n"approve $50K for X"] --> B[Q1: What are the 2-3 other things\nthat $50K could do?]
-    B --> C[Q2: What would each of those\nlikely return?]
-    C --> D[Q3: Is the chosen option\nclearly the best?]
-    D -->|Yes| E[Approve with conviction]
-    D -->|No| F[Reallocate]
-    D -->|Not sure| G[Run a smaller test\nbefore committing full spend]`} />
+<VerticalFlow
+  title="Finding the opportunity cost"
+  icon="Brain"
+  nodes={{
+    "A": "Decision on the table \"approve $50K for X\"",
+    "B": "Q1: What are the 2-3 other things that $50K could do?",
+    "C": "Q2: What would each of those likely return?",
+    "D": "Q3: Is the chosen option clearly the best?",
+    "E": "Approve with conviction",
+    "F": "Reallocate",
+    "G": "Run a smaller test before committing full spend"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["D","G","Not sure"]
+  ]}
+/>
 
 **Q1: List the alternatives.** Write down at least two other real uses for the same budget. Not "we could not spend it" but concrete alternatives: two months of a contractor, three ads on a different channel, one new hire's ramp cost.
 

@@ -52,13 +52,28 @@ In a traditional freemium model, users must pay to unlock a feature they have ne
 
 In a reverse trial, users integrate the premium features into their daily workflows during the trial period. When the trial expires, the removal of those features creates immediate friction.
 
-<Mermaid chart={`graph TD
-    A[Signup: Full Premium Access] --> B[Integrate Premium Features]
-    B --> C[End of Trial Period]
-    C --> D{Upgrade to Paid?}
-    D -- Yes --> E[Retain Premium Plan]
-    D -- No --> F[Graceful Downgrade to Free]
-    F --> G[Future Upgrades via Triggers]`} />
+<VerticalFlow
+  title="From premium access to a plan decision"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Signup: Full Premium Access",
+    "B": "Integrate Premium Features",
+    "C": "End of Trial Period",
+    "D": "Upgrade to Paid?",
+    "E": "Retain Premium Plan",
+    "F": "Graceful Downgrade to Free",
+    "G": "Future Upgrades via Triggers"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","G"]
+  ]}
+/>
 
 Users are highly motivated to pay to restore their existing workflows. This psychology makes the reverse trial a powerful driver of paid conversion.
 

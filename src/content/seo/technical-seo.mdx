@@ -127,23 +127,42 @@ The fix: use server-side rendering (SSR) or static site generation (SSG) for any
 
 ## How Googlebot Actually Moves Through Your Site
 
-<Mermaid chart={`
-flowchart TD
-  A[Googlebot arrives] --> B{robots.txt allows?}
-  B -- No --> Z[Page skipped]
-  B -- Yes --> C[Page crawled]
-  C --> D{JavaScript page?}
-  D -- Yes --> E[Second-wave JS render]
-  D -- No --> F[HTML parsed immediately]
-  E --> F
-  F --> G{noindex tag?}
-  G -- Yes --> Y[Crawled but not indexed]
-  G -- No --> H{Canonical present?}
-  H -- Points elsewhere --> I[Signals sent to canonical URL]
-  H -- Self or absent --> J[Page added to index]
-  I --> J
-  J --> K[Page eligible to rank]
-`} />
+<VerticalFlow
+  title="How Googlebot moves through a site"
+  icon="Search"
+  nodes={{
+    "A": "Googlebot arrives",
+    "B": "robots.txt allows?",
+    "Z": "Page skipped",
+    "C": "Page crawled",
+    "D": "JavaScript page?",
+    "E": "Second-wave JS render",
+    "F": "HTML parsed immediately",
+    "G": "noindex tag?",
+    "Y": "Crawled but not indexed",
+    "H": "Canonical present?",
+    "I": "Signals sent to canonical URL",
+    "J": "Page added to index",
+    "K": "Page eligible to rank"
+  }}
+  decisions={["B","D","G","H"]}
+  edges={[
+    ["A","B"],
+    ["B","Z","No"],
+    ["B","C","Yes"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["E","F"],
+    ["F","G"],
+    ["G","Y","Yes"],
+    ["G","H","No"],
+    ["H","I","Points elsewhere"],
+    ["H","J","Self or absent"],
+    ["I","J"],
+    ["J","K"]
+  ]}
+/>
 
 ## Core Web Vitals: Speed as a Ranking Factor
 
@@ -220,33 +239,7 @@ Work through these in order, the earlier items have more leverage:
 9. Add schema markup to key page types (articles, products, FAQs)
 10. Test JavaScript rendering with Google's URL Inspection tool
 
-<Mermaid chart={`
-mindmap
-  root((Technical SEO))
-    Crawlability
-      Internal links
-      Server errors
-      Crawl budget
-    Indexability
-      noindex tags
-      robots.txt
-      Canonical tags
-    Performance
-      Core Web Vitals
-      LCP under 2.5s
-      INP under 200ms
-    JavaScript
-      Server-side render
-      Static generation
-      JS audits
-    Structured Data
-      Schema markup
-      Rich results
-      JSON-LD format
-    Security
-      HTTPS
-      Secure headers
-`} />
+<TechnicalSeoDiagram />
 
 ## The One-Line Takeaway
 

@@ -43,12 +43,26 @@ Practical sustainable swag options worth budgeting for:
 - **Organic hemp bags**, using roughly 50% less water than conventional cotton per kilogram grown.
 - **Insulated steel tumblers**, replacing single-use cups across the life of the item, not just at the event.
 
-<Mermaid chart={`graph TD
-    A[Swag budget] --> B{Will they use it\nsix months from now?}
-    B -->|No| C[Skip it\nlow cost-per-impression]
-    B -->|Yes| D{Sustainable material\navailable at similar cost?}
-    D -->|Yes| E[Order it\nhigh reuse + brand favorability]
-    D -->|No| F[Order fewer, higher-quality units\ninstead of bulk cheap items]`} />
+<VerticalFlow
+  title="Allocating a merchandise budget"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Swag budget",
+    "B": "Will they use it six months from now?",
+    "C": "Skip it low cost-per-impression",
+    "D": "Sustainable material available at similar cost?",
+    "E": "Order it high reuse + brand favorability",
+    "F": "Order fewer, higher-quality units instead of bulk cheap items"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E","Yes"],
+    ["D","F","No"]
+  ]}
+/>
 
 91% of teams say they feel more valued receiving merchandise from a recognized retail-quality brand rather than generic promo-grade goods, [per Custom Ink's research](https://www.customink.com/blog/best-promotional-items/), which is another way of saying quality reads as respect, not just as durability.
 

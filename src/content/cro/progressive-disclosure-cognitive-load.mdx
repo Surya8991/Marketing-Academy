@@ -36,12 +36,25 @@ Progressive disclosure means showing the minimum needed for the current step, th
 
 **Tiered pricing reveal.** Leading with three plans instead of nine feature rows respects the same limit Miller described. Advanced tiers, add-ons, and enterprise details sit behind a "compare all features" link for the smaller group of visitors who actually need them.
 
-<Mermaid chart={`graph TD
-    A[Visitor arrives\nwith one goal] --> B[Show only what\nthat goal needs now]
-    B --> C{Wants more detail?}
-    C -->|No| D[Completes step\nlow cognitive load]
-    C -->|Yes| E[Reveals next layer\non demand]
-    E --> D`} />
+<VerticalFlow
+  title="Revealing information as needed"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Visitor arrives with one goal",
+    "B": "Show only what that goal needs now",
+    "C": "Wants more detail?",
+    "D": "Completes step low cognitive load",
+    "E": "Reveals next layer on demand"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No"],
+    ["C","E","Yes"],
+    ["E","D"]
+  ]}
+/>
 
 Each pattern does the same job: it delays a decision until the visitor has already committed to the ones before it. Momentum, not memory, carries them to the end.
 

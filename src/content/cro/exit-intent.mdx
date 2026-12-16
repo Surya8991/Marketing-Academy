@@ -45,21 +45,41 @@ Even a 2% recovery rate on abandoning traffic adds meaningful revenue at scale. 
 
 The exit intent process is a five-stage loop. Getting all five stages right is what separates a 2% from a 17% conversion rate.
 
-<Mermaid chart={`flowchart TD
-    A[Visitor browses page] --> B{Exit signal fires}
-    B -->|Mouse heads to browser chrome| C[Popup or overlay triggers]
-    B -->|Mobile: rapid back-swipe| C
-    B -->|No exit signal| D[Normal session continues]
-    C --> E{Offer relevant to page context?}
-    E -->|Yes| F[Visitor sees targeted message]
-    E -->|No, generic offer| G[Visitor dismisses, leaves]
-    F --> H{Visitor acts?}
-    H -->|Enters email or claims offer| I[Lead captured or sale recovered]
-    H -->|Closes popup| J[Visitor leaves: retargeting pixel fires]
-    I --> K[Follow-up email sequence]
-    K --> L[Nurture series drives purchase]
-    J --> M[Retargeting ad shown later]
-`} />
+<VerticalFlow
+  title="Responding to exit intent"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Visitor browses page",
+    "B": "Exit signal fires",
+    "C": "Popup or overlay triggers",
+    "D": "Normal session continues",
+    "E": "Offer relevant to page context?",
+    "F": "Visitor sees targeted message",
+    "G": "Visitor dismisses, leaves",
+    "H": "Visitor acts?",
+    "I": "Lead captured or sale recovered",
+    "J": "Visitor leaves: retargeting pixel fires",
+    "K": "Follow-up email sequence",
+    "L": "Nurture series drives purchase",
+    "M": "Retargeting ad shown later"
+  }}
+  decisions={["B","E","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Mouse heads to browser chrome"],
+    ["B","C","Mobile: rapid back-swipe"],
+    ["B","D","No exit signal"],
+    ["C","E"],
+    ["E","F","Yes"],
+    ["E","G","No, generic offer"],
+    ["F","H"],
+    ["H","I","Enters email or claims offer"],
+    ["H","J","Closes popup"],
+    ["I","K"],
+    ["K","L"],
+    ["J","M"]
+  ]}
+/>
 
 **Stage 1: Detection**
 

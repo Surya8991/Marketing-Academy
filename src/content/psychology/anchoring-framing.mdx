@@ -32,7 +32,18 @@ Framing came a few years later. Tversky and Kahneman's 1981 paper on the 'Asian 
 
 Anchoring works because the brain is lazy with comparisons. When you see $999 next to $499, you do not independently evaluate whether $499 is fair, you evaluate whether it is a good deal relative to $999. The anchor short-circuits absolute judgment.
 
-<Mermaid chart={`graph LR; A[See first number $999] --> B[Brain sets reference point]; B --> C[See second number $499]; C --> D[Judge as 50% off, feels generous]; A2[See $499 alone] --> D2[Judge against budget, feels expensive]`} />
+<LessonFlow
+  title="How an anchor changes the same $499 price"
+  icon="CircleDollarSign"
+  blocks={[
+    {
+      routes: [
+        ["See $999 first", "Use $999 as the reference point", "$499 feels generous at about 50% off"],
+        ["See only $499", "Compare it with your budget", "$499 may feel expensive"],
+      ],
+    },
+  ]}
+/>
 
 Framing works on the same machinery but with words. '95% fat free' and '5% fat' describe the same yogurt. The first frame triggers a positive evaluation pathway; the second triggers a risk-avoidance pathway.
 

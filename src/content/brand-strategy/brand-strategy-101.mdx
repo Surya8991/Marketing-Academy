@@ -56,12 +56,23 @@ Apple's 2024 gross margin was 43%. Samsung's was 18%. Both make smartphones. The
 
 Brand strategy has four layers that must align. If any layer contradicts another, the brand collapses under its own weight.
 
-<Mermaid chart={`graph TD
-  A[Purpose: Why you exist beyond profit] --> B[Positioning: Where you win in the market]
-  B --> C[Personality: How you sound and feel]
-  C --> D[Promise: What customers can always count on]
-  D --> E[Every Ad, Email, Product, and Hire]
-`} />
+<VerticalFlow
+  title="From brand purpose to execution"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Purpose: Why you exist beyond profit",
+    "B": "Positioning: Where you win in the market",
+    "C": "Personality: How you sound and feel",
+    "D": "Promise: What customers can always count on",
+    "E": "Every Ad, Email, Product, and Hire"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ### Layer 1: Purpose
 

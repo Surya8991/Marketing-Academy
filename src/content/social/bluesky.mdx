@@ -22,21 +22,41 @@ Bluesky is a microblogging platform, short posts, replies, image attachments, li
 
 The practical consequence for marketers: there is no single company holding your audience hostage. Your followers belong to you, not to the platform. The tradeoff is that there is also no paid amplification infrastructure to rent your way into feeds.
 
-<Mermaid chart={`graph TD
-  A[Your Brand Account] --> B[Domain-Verified Handle @brand.com]
-  B --> C[Personal Data Server: Owned by You]
-  C --> D[Post Content]
-  D --> E{How Users Discover It}
-  E --> F[Following Feed: Chronological]
-  E --> G[Custom Feed 1: e.g. Marketing Pros]
-  E --> H[Custom Feed 2: e.g. Industry Niche]
-  E --> I[Custom Feed 3: e.g. Regional]
-  F --> J[Reply Engagement]
-  G --> J
-  H --> J
-  I --> J
-  J --> K[Starter Pack Mentions]
-  K --> L[New Followers Added to Your PDS]`} />
+<VerticalFlow
+  title="How brands reach people on Bluesky"
+  icon="Share2"
+  nodes={{
+    "A": "Your Brand Account",
+    "B": "Domain-Verified Handle @brand.com",
+    "C": "Personal Data Server: Owned by You",
+    "D": "Post Content",
+    "E": "How Users Discover It",
+    "F": "Following Feed: Chronological",
+    "G": "Custom Feed 1: e.g. Marketing Pros",
+    "H": "Custom Feed 2: e.g. Industry Niche",
+    "I": "Custom Feed 3: e.g. Regional",
+    "J": "Reply Engagement",
+    "K": "Starter Pack Mentions",
+    "L": "New Followers Added to Your PDS"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["E","G"],
+    ["E","H"],
+    ["E","I"],
+    ["F","J"],
+    ["G","J"],
+    ["H","J"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 ## Why It Matters (with data)
 

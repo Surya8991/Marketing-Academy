@@ -37,18 +37,32 @@ Today, manipulative link schemes, buying links, link farms, excessive link excha
 
 Modern link building looks more like public relations (PR) than technical work. Your job is to create things worth linking to, then actively promote that content to the right people.
 
-<Mermaid chart={`
-flowchart TD
-  A[Create Linkable Asset] --> B[Find Target Sites]
-  B --> C[Identify Right Contact]
-  C --> D[Send Personalized Pitch]
-  D --> E{Got a Response?}
-  E -->|Yes| F[Earn the Link]
-  E -->|No| G[Follow Up Once]
-  G --> E
-  F --> H[Track & Replicate]
-  H --> A
-`} />
+<VerticalFlow
+  title="Earning links to an asset"
+  icon="Link2"
+  nodes={{
+    "A": "Create Linkable Asset",
+    "B": "Find Target Sites",
+    "C": "Identify Right Contact",
+    "D": "Send Personalized Pitch",
+    "E": "Got a Response?",
+    "F": "Earn the Link",
+    "G": "Follow Up Once",
+    "H": "Track & Replicate"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["G","E"],
+    ["F","H"],
+    ["H","A"]
+  ]}
+/>
 
 ### Strategy 1: Linkable Asset Creation
 
@@ -148,13 +162,18 @@ If you run an outreach campaign, set realistic expectations:
 
 The math means volume and personalization both matter. Quality outreach to 50 targeted sites beats a mass blast to 500 irrelevant ones.
 
-<Mermaid chart={`
-flowchart LR
-  A[100 Emails Sent] --> B[8 Generic Replies]
-  A --> C[33 Personalized Replies]
-  B --> D[~3 Links]
-  C --> E[~10-15 Links]
-`} />
+<LessonFlow
+  title="What 100 outreach emails can produce"
+  icon="Mail"
+  blocks={[
+    {
+      routes: [
+        ["Generic outreach", "8 replies", "About 3 links"],
+        ["Personalized outreach", "33 replies", "About 10–15 links"],
+      ],
+    },
+  ]}
+/>
 
 ## What Makes a Good Link
 

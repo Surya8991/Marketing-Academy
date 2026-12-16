@@ -345,6 +345,27 @@ body {
   font-weight: 700;
 }
 
+/* The 4rem site header is joined by a 2.875rem summary below xl. */
+.lesson-reader {
+  --lesson-offset: 8rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 80rem) {
+  .lesson-reader { --lesson-offset: 5rem; }
+}
+.lesson-reader :is(#lesson-article, h2[id], h3[id], h4[id], h5[id], h6[id],
+  #projects-section, [id^="project-"], .lesson-alias) {
+  scroll-margin-top: var(--lesson-offset);
+}
+.lesson-reader #quiz-section {
+  /* Keep the accordion summary and the question visible together. */
+  scroll-margin-top: calc(var(--lesson-offset) + 4rem);
+}
+.lesson-reader h2:has(.lesson-alias) { position: relative; }
+.lesson-reader h2:has(.lesson-alias) > a { position: static; }
+.lesson-alias { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; }
+.lesson-reader :not(pre) > code { overflow-wrap: anywhere; white-space: normal; }
+
 /* Reading progress bar */
 .reading-progress {
   position: fixed;

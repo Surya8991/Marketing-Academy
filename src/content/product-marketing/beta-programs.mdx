@@ -126,17 +126,35 @@ A systematic conversion plan looks like this:
 - **Referrals**: give beta users a referral link or code before the public launch, they are your warmest possible referrers
 - **Pricing conversion**: offer a time-limited early adopter rate. A 30% conversion rate is achievable when the offer is exclusive and the relationship is strong.
 
-<Mermaid chart={`flowchart TD
-  A[Set Beta Goals: Product, Marketing, Sales KPIs] --> B[Build Application Landing Page]
-  B --> C[Recruit and Select Beta Testers]
-  C --> D[Onboard with Clear Expectations and Channels]
-  D --> E[Engage: Community, Office Hours, Insider Updates]
-  E --> F[Collect Feedback: In-product, Surveys, NPS, Interviews]
-  F --> G{Product Ready to Ship?}
-  G -- No --> H[Iterate and Share What Changed]
-  H --> E
-  G -- Yes --> I[Convert: Testimonials, Case Studies, Reviews, Referrals]
-  I --> J[Public Launch with Social Proof and Warm Advocates]`} />
+<VerticalFlow
+  title="Running a beta program"
+  icon="Target"
+  nodes={{
+    "A": "Set Beta Goals: Product, Marketing, Sales KPIs",
+    "B": "Build Application Landing Page",
+    "C": "Recruit and Select Beta Testers",
+    "D": "Onboard with Clear Expectations and Channels",
+    "E": "Engage: Community, Office Hours, Insider Updates",
+    "F": "Collect Feedback: In-product, Surveys, NPS, Interviews",
+    "G": "Product Ready to Ship?",
+    "H": "Iterate and Share What Changed",
+    "I": "Convert: Testimonials, Case Studies, Reviews, Referrals",
+    "J": "Public Launch with Social Proof and Warm Advocates"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","No"],
+    ["H","E"],
+    ["G","I","Yes"],
+    ["I","J"]
+  ]}
+/>
 
 ## Real Company Examples
 

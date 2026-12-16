@@ -45,12 +45,23 @@ Suppose a conference charges $599 early, $799 standard and $999 at the door. If 
 
 The turnout risk isn't usually the sticker price, it's uncertainty about value. Attendees weighing a $799 ticket aren't comparing it to free, they're comparing it to the cost of not attending: missed connections, missed content, a competitor's team showing up instead.
 
-<Mermaid chart={`graph LR
-A[Set base value: speakers, content, network] --> B[Price against that value, not competitor tickets]
-B --> C[Early bird: reward commitment]
-C --> D[Group rate: reward volume]
-D --> E[Final tier: reward urgency]
-E --> F[Track conversion by tier, adjust next cycle]`} />
+<LessonFlow
+  title="Build an event pricing ladder"
+  icon="Percent"
+  blocks={[
+    {
+      symbols: ["Goal", "CircleDollarSign", "CalendarDays", "Users", "Clock", "ChartColumn"],
+      steps: [
+        ["Set base value", "Speakers, content and networking"],
+        ["Set the ticket price", "Base it on that value instead of competitors’ ticket prices"],
+        ["Early bird", "Reward commitment"],
+        ["Group rate", "Reward volume"],
+        ["Final tier", "Reward urgency"],
+        ["Review results", "Track conversion by tier and adjust the next cycle"],
+      ],
+    },
+  ]}
+/>
 
 Track registrations by tier and compare them with the dates people first saw the offer. Weak early sales can reflect late promotion, unclear value or a purchasing cycle that needs more time.
 

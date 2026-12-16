@@ -87,12 +87,23 @@ That means AR is a calendar discipline: quarterly updates, inquiry calls to ask 
 
 Once an analyst trusts your data, they start referencing you unprompted in client calls you will never hear directly. That word-of-mouth inside the analyst firm is the real payoff, and it only comes from consistency, not a single great briefing.
 
-<Mermaid chart={`graph LR
-A[Request briefing\nTight, evidence-led ask] --> B[Send pre-read\n48 hours before]
-B --> C[Run the briefing\nTwo-way conversation]
-C --> D[Ask what moves\nthe rating]
-D --> E[Quarterly follow-up\nRoadmap + benchmarks]
-E --> A`} />
+<LessonFlow
+  title="An analyst briefing cycle"
+  icon="CalendarDays"
+  blocks={[
+    {
+      symbols: ["Mail", "FileText", "Users", "ListChecks", "CalendarDays"],
+      steps: [
+        ["Request a briefing", "Make a concise, evidence-led request"],
+        ["Send the pre-read", "48 hours before the meeting"],
+        ["Run the briefing", "Make it a two-way conversation"],
+        ["Ask about the rating", "Find out what would change it"],
+        ["Follow up quarterly", "Share the roadmap and benchmarks"],
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ## A Quick Gut Check
 

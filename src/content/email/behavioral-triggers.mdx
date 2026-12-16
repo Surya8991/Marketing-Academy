@@ -40,15 +40,30 @@ Use behavioral triggers when:
 
 Every behavioral trigger system follows the same four-step logic: detect an event, evaluate whether it qualifies, send the right email, and measure what happens next.
 
-<Mermaid chart={`flowchart TD
-    A[User takes an action] --> B{Does it match a trigger rule?}
-    B -- No --> C[No email sent]
-    B -- Yes --> D[Wait period applied if needed]
-    D --> E[Triggered email sent]
-    E --> F{Did user respond?}
-    F -- Yes --> G[Log conversion, exit sequence]
-    F -- No --> H[Send follow-up or escalate]
-`} />
+<VerticalFlow
+  title="How behavior triggers a message"
+  icon="Mail"
+  nodes={{
+    "A": "User takes an action",
+    "B": "Does it match a trigger rule?",
+    "C": "No email sent",
+    "D": "Wait period applied if needed",
+    "E": "Triggered email sent",
+    "F": "Did user respond?",
+    "G": "Log conversion, exit sequence",
+    "H": "Send follow-up or escalate"
+  }}
+  decisions={["B","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"]
+  ]}
+/>
 
 **Step 1, Define the trigger event.** Be specific. 'Viewed product page' is too broad. 'Viewed product page and did not add to cart within 60 minutes' is a trigger.
 

@@ -56,19 +56,39 @@ The structural reason this works differently from X or LinkedIn: Substack rebuil
 
 ## How It Works / The Playbook
 
-<Mermaid chart={`graph TD
-    A[Post a Note] --> B{Gets restacks?}
-    B -- Yes --> C[Algorithm pushes Note to overlapping audiences]
-    B -- No --> D[Note stays in your follower feed only]
-    C --> E[New readers see one-click subscribe button]
-    E --> F[Subscriber joins your email list]
-    F --> G[Welcome sequence drives paid conversion]
-    C --> H[Larger writers notice your restack of their content]
-    H --> I[They restack back, amplifying your reach]
-    I --> E
-    J[Turn on Recommendations] --> K[Other writers reciprocate]
-    K --> L[Cross-audience subscriber flow]
-    L --> F`} />
+<VerticalFlow
+  title="From a Note to a subscription"
+  icon="Share2"
+  nodes={{
+    "A": "Post a Note",
+    "B": "Gets restacks?",
+    "C": "Algorithm pushes Note to overlapping audiences",
+    "D": "Note stays in your follower feed only",
+    "E": "New readers see one-click subscribe button",
+    "F": "Subscriber joins your email list",
+    "G": "Welcome sequence drives paid conversion",
+    "H": "Larger writers notice your restack of their content",
+    "I": "They restack back, amplifying your reach",
+    "J": "Turn on Recommendations",
+    "K": "Other writers reciprocate",
+    "L": "Cross-audience subscriber flow"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["C","E"],
+    ["E","F"],
+    ["F","G"],
+    ["C","H"],
+    ["H","I"],
+    ["I","E"],
+    ["J","K"],
+    ["K","L"],
+    ["L","F"]
+  ]}
+/>
 
 ### The core signals the algorithm rewards
 

@@ -57,11 +57,23 @@ Sending an email isn't the goal; understanding and belief are. Track open rates 
 
 For a revised approval process, ask employees who signs off the next request. Compare the responses with actual routing errors in the following month.
 
-<Mermaid chart={`graph TD;
-A[Draft the message] --> B[Brief managers first\nGive talking points];
-B --> C[Push through matched channel\nEmail, app, town hall];
-C --> D[Measure understanding\nPulse survey, not just opens];
-D --> E[Adjust cadence\nClose the trust gap];`} />
+<VerticalFlow
+  title="Delivering an internal message"
+  icon="Megaphone"
+  nodes={{
+    "A": "Draft the message",
+    "B": "Brief managers first\nGive talking points",
+    "C": "Push through matched channel\nEmail, app, town hall",
+    "D": "Measure understanding\nPulse survey, not just opens",
+    "E": "Adjust cadence\nClose the trust gap"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 Treat every message as a loop, not a broadcast: send, listen, adjust, repeat.
 

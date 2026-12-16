@@ -46,13 +46,27 @@ A useful mental model: [cohort analysis](/learn/analytics/cohort-analysis) is th
 
 **Feature-adoption stalling.** Accounts using fewer than 30% of a product's core features show around 80% first-year churn, echoing the adoption-depth finding in `retention-cohorts.mdx` but applied prospectively: a single account stuck at shallow adoption for multiple consecutive weeks is a live warning, not a historical data point.
 
-<Mermaid chart={`graph LR
-  A[Usage Decline] --> D[Composite Risk Score]
-  B[Support Sentiment] --> D
-  C[Feature Adoption Stall] --> D
-  D --> E{Above Threshold?}
-  E -- Yes --> F[Proactive Save Campaign]
-  E -- No --> G[Continue Monitoring]`} />
+<LessonFlow
+  title="Spotting churn before a customer leaves"
+  icon="Activity"
+  blocks={[
+    {
+      heading: "Inputs to the composite risk score",
+      items: [
+        "Declining usage",
+        "Support sentiment",
+        "Stalled feature adoption",
+      ],
+    },
+    {
+      heading: "Is the score above the threshold?",
+      routes: [
+        ["Yes", "Launch a proactive campaign to keep the customer"],
+        ["No", "Continue monitoring"],
+      ],
+    },
+  ]}
+/>
 
 ## Turning Signals Into a Save Campaign
 

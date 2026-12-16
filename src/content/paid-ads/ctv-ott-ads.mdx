@@ -66,20 +66,40 @@ Why? On a TV, there is no easy skip button. Viewers are leaned back, not leaned 
 
 CTV campaigns also deliver measurable brand results: roughly a 20% lift in brand awareness on average, a 15% lift in brand consideration, and a 10% lift in purchase intent, according to 2025 industry benchmarks.
 
-<Mermaid chart={`flowchart TD
-    A[Advertiser] --> B{Buying Method}
-    B --> C[Self-Serve Platform]
-    B --> D[Programmatic DSP]
-    B --> E[Direct Upfront Buy]
-    C --> F[Roku / Netflix / Amazon]
-    D --> G[The Trade Desk / MNTN / DV360]
-    E --> H[Premium Sports / Events]
-    F --> I[Household Targeting]
-    G --> I
-    H --> I
-    I --> J[CTV Ad on Living Room TV]
-    J --> K[95% Completion Rate]
-    K --> L[Lift Study Measurement]`} />
+<VerticalFlow
+  title="How connected TV ads reach viewers"
+  icon="Megaphone"
+  nodes={{
+    "A": "Advertiser",
+    "B": "Buying Method",
+    "C": "Self-Serve Platform",
+    "D": "Programmatic DSP",
+    "E": "Direct Upfront Buy",
+    "F": "Roku / Netflix / Amazon",
+    "G": "The Trade Desk / MNTN / DV360",
+    "H": "Premium Sports / Events",
+    "I": "Household Targeting",
+    "J": "CTV Ad on Living Room TV",
+    "K": "95% Completion Rate",
+    "L": "Lift Study Measurement"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","I"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 ## How the Buying System Works
 
@@ -157,19 +177,21 @@ The right measurement methods:
 - **Media mix modeling (MMM)**: For larger budgets, a statistical model that separates the contribution of each channel to overall business results.
 - **Geo-lift tests**: Run in some markets but not others, then compare sales trends.
 
-<Mermaid chart={`sequenceDiagram
-    participant V as Viewer
-    participant S as Streaming App
-    participant D as DSP/Platform
-    participant B as Brand
-    V->>S: Watches Netflix
-    S->>D: Ad opportunity available
-    D->>B: Bid request matches audience
-    B->>D: Win bid at CPM
-    D->>S: Deliver 15s or 30s ad
-    S->>V: Full-screen unskippable ad
-    V->>B: Searches brand on Google (days later)
-    B->>B: Measure via lift study`} />
+<LessonSequence
+  title="How a streaming ad reaches a viewer"
+  icon="PanelsTopLeft"
+  participants={{"V":"Viewer","S":"Streaming App","D":"DSP/Platform","B":"Brand"}}
+  events={[
+    ["V","S","Watches Netflix"],
+    ["S","D","Ad opportunity available"],
+    ["D","B","Bid request matches audience"],
+    ["B","D","Win bid at CPM"],
+    ["D","S","Deliver 15s or 30s ad"],
+    ["S","V","Full-screen unskippable ad"],
+    ["V","B","Searches brand on Google (days later)"],
+    ["B","B","Measure via lift study"]
+  ]}
+/>
 
 ## Common Mistakes That Waste Budget
 

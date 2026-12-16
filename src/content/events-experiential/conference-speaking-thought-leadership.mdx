@@ -40,13 +40,28 @@ A strong CFP submission follows a predictable shape, and skipping any piece of i
 
 **Explain, briefly, why you're the right presenter.** One or two sentences on your specific experience with this exact problem, not a full bio. The committee wants a credible narrator, not a resume.
 
-<Mermaid chart={`graph TD
-    A[Name the audience's real problem] --> B[State the specific takeaway]
-    B --> C[One line: why you]
-    C --> D[Submit to CFP]
-    D --> E{Reads like a pitch?}
-    E -->|Yes| F[Rejected]
-    E -->|No, specific + useful| G[Accepted]`} />
+<VerticalFlow
+  title="Developing a conference talk"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Name the audience's real problem",
+    "B": "State the specific takeaway",
+    "C": "One line: why you",
+    "D": "Submit to CFP",
+    "E": "Reads like a pitch?",
+    "F": "Rejected",
+    "G": "Accepted"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No, specific + useful"]
+  ]}
+/>
 
 Keep the whole abstract to a single tight paragraph, roughly 3-6 sentences. A CFP reviewer scanning 200 submissions rewards the one that respects their time.
 

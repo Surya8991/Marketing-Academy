@@ -62,15 +62,31 @@ Check the platform’s current promotion terms separately. Look for rules about 
 
 "Tag to win" mechanics are a frequent violation source: tagging real people without their consent can also brush up against platform spam and privacy rules, separate from any sweepstakes law issue. Treat your official rules and your platform-specific disclaimers as two checklists, not one.
 
-<Mermaid chart={`graph TD;
-  A[Plan your giveaway] --> B{Winner chosen by chance or skill?}
-  B -->|Chance| C[Sweepstakes: entry must be free]
-  B -->|Skill| D[Contest: entry fee may be allowed]
-  C --> E[Add AMOE if any purchase step exists]
-  E --> F[Write Official Rules]
-  D --> F
-  F --> G[Check state registration thresholds]
-  G --> H[Add platform-specific disclaimers]`} />
+<VerticalFlow
+  title="Planning a giveaway"
+  icon="ListChecks"
+  nodes={{
+    "A": "Plan your giveaway",
+    "B": "Winner chosen by chance or skill?",
+    "C": "Sweepstakes: entry must be free",
+    "D": "Contest: entry fee may be allowed",
+    "E": "Add AMOE if any purchase step exists",
+    "F": "Write Official Rules",
+    "G": "Check state registration thresholds",
+    "H": "Add platform-specific disclaimers"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Chance"],
+    ["B","D","Skill"],
+    ["C","E"],
+    ["E","F"],
+    ["D","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ## International Complications
 

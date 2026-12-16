@@ -49,12 +49,25 @@ The exercise takes fifteen minutes and works best done honestly, alone, before y
 3. **Count the outside pile.** If more than 2 of 10 land there, you've been operating past your circle more than you realized.
 4. **Name the gaps specifically.** Not "I'm not technical", but "I don't understand how Google's Quality Score actually weights landing page relevance." Specific gaps are learnable; vague ones aren't.
 
-<Mermaid chart={`graph TD
-    A[Your circle of competence\ndeep, tested judgment] --> B[The edge\ninformed opinion, real gaps]
-    B --> C[Outside the circle\nguessing, borrowed confidence]
-    A --> D[Act with conviction]
-    B --> E[Act, but verify with an expert]
-    C --> F[Ask, don't decide]`} />
+<VerticalFlow
+  title="Testing the limits of your expertise"
+  icon="Brain"
+  nodes={{
+    "A": "Your circle of competence\ndeep, tested judgment",
+    "B": "The edge\ninformed opinion, real gaps",
+    "C": "Outside the circle\nguessing, borrowed confidence",
+    "D": "Act with conviction",
+    "E": "Act, but verify with an expert",
+    "F": "Ask, don't decide"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","F"]
+  ]}
+/>
 
 Do this quarterly, not once. Your circle moves as your role changes, and last year's map goes stale fast.
 

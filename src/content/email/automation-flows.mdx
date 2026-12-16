@@ -154,29 +154,60 @@ This flow targets a larger pool of high-intent visitors than cart abandonment, b
 
 ## How the Flows Connect
 
-<Mermaid chart={`flowchart TD
-    A[Subscriber Joins List] --> B[Welcome Series\n5 emails / 12 days]
-    B --> C{Converted?}
-    C -- Yes --> D[Post-Purchase Onboarding\n5 emails / 14 days]
-    C -- No --> E[Lead Nurture\n5-7 emails / 21 days]
-    D --> F{Active after 90 days?}
-    E --> F
-    F -- Yes --> G[Ongoing Sends + Behaviour Triggers]
-    F -- No --> H[Win-back Flow\n3 emails / 14 days]
-    H --> I{Re-engaged?}
-    I -- Yes --> G
-    I -- No --> J[Suppress and Remove]
-    G --> K[Browse Abandonment\n1-2 emails on page visit]
-    G --> L[Cart Abandonment\n3 emails / 72 hours]`} />
+<VerticalFlow
+  title="How email automations connect"
+  icon="Mail"
+  nodes={{
+    "A": "Subscriber Joins List",
+    "B": "Welcome Series\n5 emails / 12 days",
+    "C": "Converted?",
+    "D": "Post-Purchase Onboarding\n5 emails / 14 days",
+    "E": "Lead Nurture\n5-7 emails / 21 days",
+    "F": "Active after 90 days?",
+    "G": "Ongoing Sends + Behaviour Triggers",
+    "H": "Win-back Flow\n3 emails / 14 days",
+    "I": "Re-engaged?",
+    "J": "Suppress and Remove",
+    "K": "Browse Abandonment\n1-2 emails on page visit",
+    "L": "Cart Abandonment\n3 emails / 72 hours"
+  }}
+  decisions={["C","F","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","I"],
+    ["I","G","Yes"],
+    ["I","J","No"],
+    ["G","K"],
+    ["G","L"]
+  ]}
+/>
 
 ## Building a Flow: The Four-Part Structure
 
 Every automation flow, regardless of type, needs these four elements to work correctly:
 
-<Mermaid chart={`flowchart LR
-    T[Trigger\nWhat starts the flow] --> S[Segment Filter\nWho qualifies]
-    S --> E[Email Sequence\nContent + delays]
-    E --> X[Exit Conditions\nWho leaves early]`} />
+<LessonFlow
+  title="An automated email flow"
+  icon="Workflow"
+  blocks={[
+    {
+      symbols: ["Zap", "Filter", "Mail", "Goal"],
+      steps: [
+        ["Trigger", "What starts the flow?"],
+        ["Segment filter", "Who qualifies?"],
+        ["Email sequence", "What goes out and when?"],
+        ["Exit conditions", "Who leaves early?"],
+      ],
+    },
+  ]}
+/>
 
 **Trigger:** the specific action or event that starts the flow (form submission, purchase, page visit, 90 days of silence).
 

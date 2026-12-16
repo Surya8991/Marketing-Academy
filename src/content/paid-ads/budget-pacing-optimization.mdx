@@ -55,15 +55,27 @@ The expensive mistake is touching the budget while learning is in progress. On M
 
 The learning phase itself needs roughly 50 optimization events inside any rolling 7-day window to stabilize. Reset it twice in one month, and you may never accumulate enough signal to exit at all, the campaign lives in a permanent, expensive exploration state.
 
-<Mermaid chart={`
-flowchart TD
-  A[Want to change\nbudget mid-flight] --> B{Change size?}
-  B -- Under 20% --> C[Usually safe\nno reset]
-  B -- Over 20% --> D[Likely resets\nlearning phase]
-  D --> E[7 to 14 days\nperformance dip]
-  C --> F[Monitor 2 to 3 days\nbefore next change]
-  E --> F
-`} />
+<VerticalFlow
+  title="Deciding when to adjust a budget"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Want to change budget mid-flight",
+    "B": "Change size?",
+    "C": "Usually safe no reset",
+    "D": "Likely resets learning phase",
+    "E": "7 to 14 days performance dip",
+    "F": "Monitor 2 to 3 days before next change"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Under 20%"],
+    ["B","D","Over 20%"],
+    ["D","E"],
+    ["C","F"],
+    ["E","F"]
+  ]}
+/>
 
 The safe scaling pattern: increase budget in roughly 20% increments, wait 3 to 4 days between each step, and let the algorithm re-stabilize before the next nudge. Scaling a budget 5x this way takes about five weeks, slower than a single jump, but it preserves every signal the model already learned instead of throwing it away.
 

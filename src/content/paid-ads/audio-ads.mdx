@@ -62,17 +62,33 @@ Spotify's programmatic audio network adds precision targeting on top of reach. Y
 
 Audio ad buying follows a clear sequence from strategy to measurement.
 
-<Mermaid chart={`flowchart TD
-    A[Define Audience and Goal] --> B[Choose Channel: Podcast vs Streaming vs Radio]
-    B --> C{Format Decision}
-    C --> D[Host-Read: Direct sponsor deal with show]
-    C --> E[Programmatic: Spotify Ads or DSP]
-    D --> F[Negotiate CPM, placement, and creative brief]
-    E --> F2[Set targeting, budget, and upload audio creative]
-    F --> G[Measure: Promo codes, pixel, brand lift survey]
-    F2 --> G
-    G --> H[Optimize: Cut underperforming shows or segments]
-`} />
+<VerticalFlow
+  title="Planning an audio campaign"
+  icon="AudioLines"
+  nodes={{
+    "A": "Define Audience and Goal",
+    "B": "Choose Channel: Podcast vs Streaming vs Radio",
+    "C": "Format Decision",
+    "D": "Host-Read: Direct sponsor deal with show",
+    "E": "Programmatic: Spotify Ads or DSP",
+    "F": "Negotiate CPM, placement, and creative brief",
+    "F2": "Set targeting, budget, and upload audio creative",
+    "G": "Measure: Promo codes, pixel, brand lift survey",
+    "H": "Optimize: Cut underperforming shows or segments"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["D","F"],
+    ["E","F2"],
+    ["F","G"],
+    ["F2","G"],
+    ["G","H"]
+  ]}
+/>
 
 **Step 1, Define your audience and goal.** Are you building awareness or driving conversions? Audio is stronger for awareness and consideration than for direct response, though promo codes make attribution possible.
 

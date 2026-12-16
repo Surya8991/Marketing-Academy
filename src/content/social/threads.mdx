@@ -44,17 +44,34 @@ The Threads ranking model weights signals in this approximate order: **reply dep
 
 Here is what that means for your content strategy:
 
-<Mermaid chart={`graph TD
-    A[Post Published] --> B{Early engagement in first 30 min?}
-    B -->|Yes, replies and time-on-post| C[Algorithm boosts into For You feed]
-    B -->|No, low engagement velocity| D[Post stays in follower feed only]
-    C --> E{Reply depth?}
-    E -->|Multi-turn conversation| F[Boosted to wider For You clusters]
-    E -->|One-shot replies only| G[Modest incremental reach]
-    F --> H[New follows generated]
-    H --> I[Account authority increases]
-    I --> J[Next post starts with larger baseline reach]
-`} />
+<VerticalFlow
+  title="How a Threads post travels"
+  icon="Share2"
+  nodes={{
+    "A": "Post Published",
+    "B": "Early engagement in first 30 min?",
+    "C": "Algorithm boosts into For You feed",
+    "D": "Post stays in follower feed only",
+    "E": "Reply depth?",
+    "F": "Boosted to wider For You clusters",
+    "G": "Modest incremental reach",
+    "H": "New follows generated",
+    "I": "Account authority increases",
+    "J": "Next post starts with larger baseline reach"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, replies and time-on-post"],
+    ["B","D","No, low engagement velocity"],
+    ["C","E"],
+    ["E","F","Multi-turn conversation"],
+    ["E","G","One-shot replies only"],
+    ["F","H"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+/>
 
 ### The Core Tactics
 

@@ -33,11 +33,23 @@ The pattern repeats: [category-defining brands almost always got there by reject
 
 ## The Playbook: The Three-Step Method
 
-<Mermaid chart={`graph TD
-    A[Take the standard answer\n"we should do X because our category does"] --> B[Step 1: Name the assumption\nwrite the reasoning out as an if-then chain]
-    B --> C[Step 2: Test each link\nis this actually true, or just repeated often?]
-    C --> D[Step 3: Rebuild from survivors\nwhat does the surviving evidence actually imply?]
-    D --> E[Compare to the standard answer\nsame? sanity check. different? potential edge.]`} />
+<VerticalFlow
+  title="Testing assumptions from first principles"
+  icon="Brain"
+  nodes={{
+    "A": "Take the standard answer\n\"we should do X because our category does\"",
+    "B": "Step 1: Name the assumption\nwrite the reasoning out as an if-then chain",
+    "C": "Step 2: Test each link\nis this actually true, or just repeated often?",
+    "D": "Step 3: Rebuild from survivors\nwhat does the surviving evidence actually imply?",
+    "E": "Compare to the standard answer\nsame? sanity check. different? potential edge."
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 **Step 1: Name the assumption.** Write out the reasoning as an if-then chain. "We should launch on Product Hunt because that is where SaaS launches happen because that is where our buyers hang out."
 

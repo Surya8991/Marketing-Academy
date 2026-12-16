@@ -68,12 +68,24 @@ Most growth teams need exactly four recurring touchpoints, no more. Adding a fif
 
 **Biweekly or monthly, portfolio rebalance.** Zoom out from individual experiments to the whole roadmap. Are you over-indexed on one funnel stage? Has a "sure thing" experiment stopped moving the metric? This is where you kill zombie initiatives that keep getting re-added to sprints out of habit.
 
-<Mermaid chart={`graph TD
-    A[Backlog grooming\nMonday, async-scored] --> B[Build and ship\nTue-Thu, no meetings]
-    B --> C[Experiment review\nFriday, learnings not status]
-    C --> D[Decisions: scale, kill, iterate]
-    D --> E[Portfolio rebalance\nbiweekly or monthly]
-    E --> A`} />
+<VerticalFlow
+  title="A weekly growth team routine"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Backlog grooming\nMonday, async-scored",
+    "B": "Build and ship\nTue-Thu, no meetings",
+    "C": "Experiment review\nFriday, learnings not status",
+    "D": "Decisions: scale, kill, iterate",
+    "E": "Portfolio rebalance\nbiweekly or monthly"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 Notice the loop closes back to grooming. Every Friday's decisions directly reshape Monday's backlog, that connection is what makes the cadence self-correcting instead of a set of disconnected rituals.
 

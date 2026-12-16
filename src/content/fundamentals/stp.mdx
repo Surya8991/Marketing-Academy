@@ -36,13 +36,23 @@ A separate finding from B2B marketing research: 81% of B2B marketers use firmogr
 
 ## The Three Steps
 
-<Mermaid chart={`
-flowchart LR
-  A[Full Market] --> B[Segmentation\nDivide into groups]
-  B --> C[Targeting\nChoose your segment]
-  C --> D[Positioning\nCraft your message]
-  D --> E[Go-to-Market\nAds, content, channels]
-`} caption="The STP process: from a broad market to a focused go-to-market strategy" />
+<LessonFlow
+  title="From the full market to a launch plan"
+  icon="Target"
+  caption="The STP process: from a broad market to a focused go-to-market strategy"
+  blocks={[
+    {
+      symbols: ["Globe", "Filter", "Target", "Megaphone", "ShoppingCart"],
+      steps: [
+        ["Full market", "Start with everyone you could serve"],
+        ["Segmentation", "Divide the market into groups"],
+        ["Targeting", "Choose your segment"],
+        ["Positioning", "Craft your message"],
+        ["Go to market", "Choose ads, content and channels"],
+      ],
+    },
+  ]}
+/>
 
 ### Step 1: Segmentation
 
@@ -147,28 +157,16 @@ The outcome: Spotify's personalization positioning drove a 25% improvement in us
 
 ## Segmentation Types: A Deeper Look
 
-<Mermaid chart={`
-mindmap
-  root((Market))
-    Demographic
-      Age / Gender
-      Income Level
-      Job Title
-      Company Size
-    Geographic
-      Country / Region
-      Urban vs Rural
-      Climate
-    Psychographic
-      Values
-      Lifestyle
-      Personality
-    Behavioral
-      Purchase Frequency
-      Brand Loyalty
-      Feature Usage
-      Buying Stage
-`} caption="Four lenses for market segmentation - combine two or three for the sharpest targeting" />
+<MindMap
+  title="Market"
+  branches={[
+    ["Users","Demographic",["Age / Gender","Income Level","Job Title","Company Size"]],
+    ["MapPin","Geographic",["Country / Region","Urban vs Rural","Climate"]],
+    ["Brain","Psychographic",["Values","Lifestyle","Personality"]],
+    ["Activity","Behavioral",["Purchase Frequency","Brand Loyalty","Feature Usage","Buying Stage"]]
+  ]}
+  caption="Four lenses for market segmentation - combine two or three for the sharpest targeting"
+/>
 
 Most powerful segmentations use two lenses together. Some combinations that consistently work:
 

@@ -65,13 +65,25 @@ Being number two in a well-defined category is not a positioning problem you can
 
 Category design is a three-part move executed in five concrete steps: name a problem, name the solution class, and condition (educate) the market to believe both.
 
-<Mermaid chart={`flowchart TD
-    A[Find the Missing Problem] --> B[Name the Category]
-    B --> C[Publish a POV Manifesto or Report]
-    C --> D[Run Lightning Strikes]
-    D --> E[Sell the Problem First]
-    E --> F[Category King: 76% of Market Cap]
-    style F fill:#16a34a,color:#fff`} />
+<VerticalFlow
+  title="Creating a category"
+  icon="Workflow"
+  nodes={{
+    "A": "Find the Missing Problem",
+    "B": "Name the Category",
+    "C": "Publish a POV Manifesto or Report",
+    "D": "Run Lightning Strikes",
+    "E": "Sell the Problem First",
+    "F": "Category King: 76% of Market Cap"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ### Step 1: Find the "Missing Problem"
 

@@ -98,21 +98,42 @@ Run this four-stage workflow once per quarter for each content pillar.
 3. Monitor AI Overview appearances in Search Console to identify which entity topics are gaining traction.
 4. Revisit and update entity markup quarterly as your topic cluster coverage grows.
 
-<Mermaid chart={`graph TD
-    A[Export Keywords from GSC or Ahrefs] --> B[Cluster by SERP Overlap]
-    B --> C[Pillar Pages]
-    B --> D[Supporting Articles]
-    C --> E[Generate Content Brief via LLM]
-    D --> E
-    E --> F[Human Editorial Review]
-    F --> G[Publish Article]
-    G --> H[Embed Article Content in Vector DB]
-    H --> I[Find Top 5 Semantically Similar Pages]
-    I --> J[AI Suggests Anchor Text]
-    J --> K[Add Internal Links]
-    K --> L[Add Entity Linking via Schema Markup]
-    L --> M[Monitor AI Overview Visibility]
-    M --> N[Expand Topic Cluster Coverage]`} />
+<VerticalFlow
+  title="Working with keyword data"
+  icon="Search"
+  nodes={{
+    "A": "Export Keywords from GSC or Ahrefs",
+    "B": "Cluster by SERP Overlap",
+    "C": "Pillar Pages",
+    "D": "Supporting Articles",
+    "E": "Generate Content Brief via LLM",
+    "F": "Human Editorial Review",
+    "G": "Publish Article",
+    "H": "Embed Article Content in Vector DB",
+    "I": "Find Top 5 Semantically Similar Pages",
+    "J": "AI Suggests Anchor Text",
+    "K": "Add Internal Links",
+    "L": "Add Entity Linking via Schema Markup",
+    "M": "Monitor AI Overview Visibility",
+    "N": "Expand Topic Cluster Coverage"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"],
+    ["L","M"],
+    ["M","N"]
+  ]}
+/>
 
 ## Real Company Examples
 

@@ -115,20 +115,35 @@ The 'not doing' section is the most important. It shows members their feedback w
 
 ## The CAB Lifecycle
 
-<Mermaid chart={`
-graph TD
-    A[Define Strategic Questions] --> B[Recruit 12-15 Members]
-    B --> C[Kick-off Meeting]
-    C --> D[Quarterly Virtual Check-in]
-    D --> E[Annual In-Person Summit]
-    E --> F{Retention Check}
-    F -->|Member re-engages| D
-    F -->|Member churns or exits| G[Recruit Replacement]
-    G --> D
-    E --> H[Share Roadmap Updates]
-    H --> I[Close Feedback Loop in Writing]
-    I --> D
-`} />
+<VerticalFlow
+  title="Setting up a customer advisory board"
+  icon="Target"
+  nodes={{
+    "A": "Define Strategic Questions",
+    "B": "Recruit 12-15 Members",
+    "C": "Kick-off Meeting",
+    "D": "Quarterly Virtual Check-in",
+    "E": "Annual In-Person Summit",
+    "F": "Retention Check",
+    "G": "Recruit Replacement",
+    "H": "Share Roadmap Updates",
+    "I": "Close Feedback Loop in Writing"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","D","Member re-engages"],
+    ["F","G","Member churns or exits"],
+    ["G","D"],
+    ["E","H"],
+    ["H","I"],
+    ["I","D"]
+  ]}
+/>
 
 ## What the Best Programs Do Differently
 

@@ -49,13 +49,26 @@ User experience improvements informed by research can lift conversions by **400%
 
 A CRO research cycle has four stages. Research lives in stages one and two.
 
-<Mermaid chart={`flowchart TD
-  A["Stage 1: Discover: Analytics audit, find high-traffic low-conversion pages"] --> B["Stage 2: Diagnose: Heatmaps, recordings, surveys, user testing"]
-  B --> C["Stage 3: Hypothesize: Write prioritized test backlog with evidence"]
-  C --> D["Stage 4: Test: Run A/B or multivariate experiments"]
-  D --> E{"Result?"}
-  E -->|"Win, implement and move to next hypothesis"| A
-  E -->|"Loss, extract learnings, return to diagnosis"| B`} />
+<VerticalFlow
+  title="The conversion research process"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Stage 1: Discover: Analytics audit, find high-traffic low-conversion pages",
+    "B": "Stage 2: Diagnose: Heatmaps, recordings, surveys, user testing",
+    "C": "Stage 3: Hypothesize: Write prioritized test backlog with evidence",
+    "D": "Stage 4: Test: Run A/B or multivariate experiments",
+    "E": "Result?"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A","Win, implement and move to next hypothesis"],
+    ["E","B","Loss, extract learnings, return to diagnosis"]
+  ]}
+/>
 
 ### Stage 1: Discover
 

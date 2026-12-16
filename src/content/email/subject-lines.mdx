@@ -32,20 +32,42 @@ Think of the inbox as a competitive shelf. Your subscriber is scanning 50 to 150
 
 Here is the exact mental process a subscriber goes through before clicking:
 
-<Mermaid chart={`flowchart TD
-    A[Email arrives in inbox] --> B[Scan sender name]
-    B --> C{Sender recognized?}
-    C -->|No| D[Ignored or deleted]
-    C -->|Yes| E[Read subject line]
-    E --> F{Subject sparks interest?}
-    F -->|No| G[Skipped or archived]
-    F -->|Yes| H[Glance at preheader text]
-    H --> I{Preheader reinforces it?}
-    I -->|No, mismatch| J[Lower confidence, may skip]
-    I -->|Yes| K[Email opened]
-    K --> L{First line delivers on promise?}
-    L -->|No, bait and switch| M[Spam report or unsubscribe]
-    L -->|Yes| N[Reader engages with content]`} />
+<VerticalFlow
+  title="How a reader decides to open"
+  icon="Mail"
+  nodes={{
+    "A": "Email arrives in inbox",
+    "B": "Scan sender name",
+    "C": "Sender recognized?",
+    "D": "Ignored or deleted",
+    "E": "Read subject line",
+    "F": "Subject sparks interest?",
+    "G": "Skipped or archived",
+    "H": "Glance at preheader text",
+    "I": "Preheader reinforces it?",
+    "J": "Lower confidence, may skip",
+    "K": "Email opened",
+    "L": "First line delivers on promise?",
+    "M": "Spam report or unsubscribe",
+    "N": "Reader engages with content"
+  }}
+  decisions={["C","F","I","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["H","I"],
+    ["I","J","No, mismatch"],
+    ["I","K","Yes"],
+    ["K","L"],
+    ["L","M","No, bait and switch"],
+    ["L","N","Yes"]
+  ]}
+/>
 
 The key lesson from this flow: your subject line is not the only gatekeeper. Failing at any stage costs you. And if you get someone to open with a misleading subject line (called "bait and switch"), you damage your sender reputation with every spam report, making future emails harder to deliver.
 
@@ -174,26 +196,32 @@ Make the cost of waiting clear. Use genuine deadlines only.
 
 **Capitalization:** ALL CAPS words triggered the lowest open rates in the 2024 Belkins study at 30%. Sentence case and lowercase both outperformed all-caps and title case. "your guide is ready" consistently beats "YOUR GUIDE IS READY", because it reads like a message from a real person, not a broadcast.
 
-<Mermaid chart={`flowchart LR
-    A[Writing a subject line] --> B{Choose a formula}
-    B --> C[Number: 5 tips for...]
-    B --> D[Question: Are you...]
-    B --> E[Benefit: Get X free]
-    B --> F[Curiosity gap: We almost...]
-    B --> G[Personalized: Name comma...]
-    B --> H[Urgency: Last chance...]
-    C --> I{Check length}
-    D --> I
-    E --> I
-    F --> I
-    G --> I
-    H --> I
-    I -->|Under 6 words| J[Good for cold outreach]
-    I -->|6 to 10 words| K[Good for newsletters]
-    I -->|Over 10 words| L[Too long: trim it]
-    J --> M[A/B test vs alternative]
-    K --> M
-    L --> M`} />
+<LessonFlow
+  title="Build and test a subject line"
+  icon="FileText"
+  blocks={[
+    {
+      heading: "Choose a formula",
+      items: [
+        ["Number", "5 tips for…"],
+        ["Question", "Are you…?"],
+        ["Benefit", "Get X free"],
+        ["Curiosity gap", "We almost…"],
+        ["Personalization", "[First name],  …"],
+        ["Urgency", "Last chance…"],
+      ],
+    },
+    {
+      heading: "Check the length",
+      routes: [
+        ["Under 6 words", "Try it for cold outreach"],
+        ["6 to 10 words", "Try it for a newsletter"],
+        ["Over 10 words", "Trim the subject line"],
+      ],
+      result: "A/B test the subject line against an alternative.",
+    },
+  ]}
+/>
 
 ## How to A/B Test Subject Lines
 

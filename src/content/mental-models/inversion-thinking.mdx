@@ -49,13 +49,27 @@ The most practical form of inversion is the pre-mortem, popularized by psycholog
 
 Everyone spends ten minutes writing failure modes independently, then shares. The exercise surfaces risks that the optimism of forward planning had hidden.
 
-<Mermaid chart={`graph TD
-    A[Campaign about to launch] --> B[Assume it is 6 months from now\nand the launch failed]
-    B --> C[Each team member writes\nthe most likely failure causes]
-    C --> D[Consolidate the list]
-    D --> E[Rank by probability x impact]
-    E --> F[Assign preventions to the top 3-5]
-    F --> G[Launch with the failure map on file]`} />
+<VerticalFlow
+  title="Running a campaign pre-mortem"
+  icon="Brain"
+  nodes={{
+    "A": "Campaign about to launch",
+    "B": "Assume it is 6 months from now and the launch failed",
+    "C": "Each team member writes the most likely failure causes",
+    "D": "Consolidate the list",
+    "E": "Rank by probability x impact",
+    "F": "Assign preventions to the top 3-5",
+    "G": "Launch with the failure map on file"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Two rules make the pre-mortem work:
 

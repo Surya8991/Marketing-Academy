@@ -123,18 +123,34 @@ If you offer a discount, compare profit after discounts with the holdout. Some s
 
 ## Abandonment Decision Tree
 
-<Mermaid chart={`
-flowchart TD
-    A[Customer adds to cart] --> B{Views checkout?}
-    B -->|No| C[Check shopping intent]
-    B -->|Yes| D{Shipping cost clear?}
-    D -->|No| E[Show total earlier]
-    D -->|Yes| F{Guest checkout available?}
-    F -->|No| G[Offer guest checkout]
-    F -->|Yes| H{Payment succeeds?}
-    H -->|No| I[Inspect method availability and errors]
-    H -->|Yes| L[Verify order confirmation]
-`} />
+<VerticalFlow
+  title="From cart to checkout"
+  icon="ShoppingCart"
+  nodes={{
+    "A": "Customer adds to cart",
+    "B": "Views checkout?",
+    "C": "Check shopping intent",
+    "D": "Shipping cost clear?",
+    "E": "Show total earlier",
+    "F": "Guest checkout available?",
+    "G": "Offer guest checkout",
+    "H": "Payment succeeds?",
+    "I": "Inspect method availability and errors",
+    "L": "Verify order confirmation"
+  }}
+  decisions={["B","D","F","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E","No"],
+    ["D","F","Yes"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["H","I","No"],
+    ["H","L","Yes"]
+  ]}
+/>
 
 ---
 

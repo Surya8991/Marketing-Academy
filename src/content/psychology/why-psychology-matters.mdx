@@ -43,17 +43,34 @@ Make the first screen easy to interpret. Ask someone unfamiliar with the page to
 
 Understanding the path from "seeing something" to "buying something" makes every marketing decision clearer.
 
-<Mermaid chart={`flowchart TD
-    A[Stimulus: ad / email / page] --> B[System 1 scans for emotion]
-    B --> C{Emotional signal?}
-    C -- Positive --> D[Attention captured]
-    C -- Neutral/Negative --> E[Ignored: bounce]
-    D --> F[System 2 seeks justification]
-    F --> G{Logic checks out?}
-    G -- Yes --> H[Purchase or conversion]
-    G -- No --> I[Abandoned: trust gap]
-    H --> J[Post-purchase emotion: satisfaction or regret]
-`} />
+<VerticalFlow
+  title="From first impression to action"
+  icon="Brain"
+  nodes={{
+    "A": "Stimulus: ad / email / page",
+    "B": "System 1 scans for emotion",
+    "C": "Emotional signal?",
+    "D": "Attention captured",
+    "E": "Ignored: bounce",
+    "F": "System 2 seeks justification",
+    "G": "Logic checks out?",
+    "H": "Purchase or conversion",
+    "I": "Abandoned: trust gap",
+    "J": "Post-purchase emotion: satisfaction or regret"
+  }}
+  decisions={["C","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Positive"],
+    ["C","E","Neutral/Negative"],
+    ["D","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"],
+    ["H","J"]
+  ]}
+/>
 
 Most marketing fails at the very first step, the emotional signal. A technically perfect product page with clear specs and a fair price still loses if it triggers no emotion in the first second. The psychological principles covered in this lesson are essentially tools to produce that first positive emotional signal reliably.
 
@@ -119,28 +136,17 @@ Coca-Cola's “Share a Coke” campaign paired a familiar bottle with personal n
 
 Before writing any ad, email, or landing page, run through this checklist. Ask: which psychological levers are present in this piece?
 
-<Mermaid chart={`mindmap
-  root((Psychology-First Checklist))
-    Social Proof
-      Reviews and ratings visible?
-      Customer count shown?
-      Logos of known clients?
-    Loss Aversion
-      What does user LOSE by not acting?
-      Deadline real and visible?
-    Scarcity
-      Is supply or time actually limited?
-      Is limitation communicated clearly?
-    Reciprocity
-      Have we given value BEFORE asking?
-      Free resource, tool, or guide?
-    Authority
-      Expert or credential visible?
-      Trusted third-party endorsement?
-    Liking
-      Brand voice warm and human?
-      Visual familiarity consistent?
-`} />
+<MindMap
+  title="Psychology-First Checklist"
+  branches={[
+    ["Users","Social Proof",["Reviews and ratings visible?","Customer count shown?","Logos of known clients?"]],
+    ["Heart","Loss Aversion",["What does user LOSE by not acting?","Deadline real and visible?"]],
+    ["Clock","Scarcity",["Is supply or time actually limited?","Is limitation communicated clearly?"]],
+    ["RefreshCw","Reciprocity",["Have we given value BEFORE asking?","Free resource, tool, or guide?"]],
+    ["BadgeCheck","Authority",["Expert or credential visible?","Trusted third-party endorsement?"]],
+    ["UserRound","Liking",["Brand voice warm and human?","Visual familiarity consistent?"]]
+  ]}
+/>
 
 You do not need all six on every page. Picking one or two and executing them with honesty is far more effective than stacking all six and looking desperate.
 

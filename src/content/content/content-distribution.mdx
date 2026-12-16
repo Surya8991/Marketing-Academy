@@ -88,26 +88,50 @@ Your sales team, CS team, and leadership are 30 to 200 people with warm networks
 
 Tag every distributed link with UTMs at the channel level and wave level. Build a simple UTM taxonomy: `utm_source=linkedin&utm_medium=organic&utm_campaign=article-slug&utm_content=wave1-personal`. Then connect those parameters to your CRM so you can see which channels actually moved deals, not just which ones drove clicks.
 
-<Mermaid chart={`graph TD
-  A[Core Content Asset] --> B[Atomize into 8-12 units]
-  B --> C[Wave 1: Owned]
-  B --> D[Wave 2: Earned]
-  C --> E[Email List]
-  C --> F[LinkedIn Personal]
-  C --> G[Company Page]
-  C --> H[Internal Team Slack]
-  D --> I[Podcasts / Guest Posts]
-  D --> J[Communities / Reddit]
-  D --> K[Newsletter Swaps]
-  E --> L{Top 10% by Engagement?}
-  F --> L
-  G --> L
-  I --> L
-  J --> L
-  L -->|Yes| M[Wave 3: Paid Amplification]
-  L -->|No| N[Archive: Do Not Boost]
-  M --> O[LinkedIn Thought Leader Ads]
-  M --> P[Retargeting Campaigns]`} />
+<VerticalFlow
+  title="Distributing a core asset"
+  icon="FileText"
+  nodes={{
+    "A": "Core Content Asset",
+    "B": "Atomize into 8-12 units",
+    "C": "Wave 1: Owned",
+    "D": "Wave 2: Earned",
+    "E": "Email List",
+    "F": "LinkedIn Personal",
+    "G": "Company Page",
+    "H": "Internal Team Slack",
+    "I": "Podcasts / Guest Posts",
+    "J": "Communities / Reddit",
+    "K": "Newsletter Swaps",
+    "L": "Top 10% by Engagement?",
+    "M": "Wave 3: Paid Amplification",
+    "N": "Archive: Do Not Boost",
+    "O": "LinkedIn Thought Leader Ads",
+    "P": "Retargeting Campaigns"
+  }}
+  decisions={["L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["C","F"],
+    ["C","G"],
+    ["C","H"],
+    ["D","I"],
+    ["D","J"],
+    ["D","K"],
+    ["E","L"],
+    ["F","L"],
+    ["G","L"],
+    ["I","L"],
+    ["J","L"],
+    ["L","M","Yes"],
+    ["L","N","No"],
+    ["M","O"],
+    ["M","P"]
+  ]}
+/>
 
 ## Real Company Examples
 

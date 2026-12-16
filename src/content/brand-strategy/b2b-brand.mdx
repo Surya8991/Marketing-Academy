@@ -114,19 +114,34 @@ Brand strategy fails when it lives only in marketing. The revenue team needs to 
 
 ## B2B Brand Building Process
 
-<Mermaid chart={`
-flowchart TD
-    A[Define ICP and Buyer Roles] --> B[Competitive Positioning Workshop]
-    B --> C[Messaging Architecture by Stakeholder]
-    C --> D[Visual Identity System]
-    D --> E[Thought Leadership Content Plan]
-    E --> F[Revenue Team Activation]
-    F --> G[Dark Funnel Channels: LinkedIn, Podcasts, Events]
-    G --> H[Brand Tracking: Aided and Unaided Recall]
-    H --> I{Recall Improving?}
-    I -- Yes --> G
-    I -- No --> B
-`} />
+<VerticalFlow
+  title="Building a B2B brand"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Define ICP and Buyer Roles",
+    "B": "Competitive Positioning Workshop",
+    "C": "Messaging Architecture by Stakeholder",
+    "D": "Visual Identity System",
+    "E": "Thought Leadership Content Plan",
+    "F": "Revenue Team Activation",
+    "G": "Dark Funnel Channels: LinkedIn, Podcasts, Events",
+    "H": "Brand Tracking: Aided and Unaided Recall",
+    "I": "Recall Improving?"
+  }}
+  decisions={["I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","G","Yes"],
+    ["I","B","No"]
+  ]}
+/>
 
 ---
 

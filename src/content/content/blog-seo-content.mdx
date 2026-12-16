@@ -109,19 +109,37 @@ Google rewards freshness on established URLs more than net-new posts on new URLs
   source="https://backlinko.com/content-relaunch"
 />
 
-<Mermaid chart={`graph TD
-    A[Keyword Idea] --> B[SERP Analysis]
-    B --> C{Intent Type?}
-    C -->|Informational| D[How-To or Guide Format]
-    C -->|Commercial| E[Comparison or Review Format]
-    C -->|Transactional| F[Product Page: Not Blog]
-    D --> G[PAA Outline]
-    E --> G
-    G --> H[Write: Answer First, Context Second]
-    H --> I[Add Human Signal: Tests, Screenshots, Named Sources]
-    I --> J[Internal Links to Commercial Pages]
-    J --> K[Publish and Set Update Reminder: 6 Months]
-`} />
+<VerticalFlow
+  title="From keyword to published post"
+  icon="FileText"
+  nodes={{
+    "A": "Keyword Idea",
+    "B": "SERP Analysis",
+    "C": "Intent Type?",
+    "D": "How-To or Guide Format",
+    "E": "Comparison or Review Format",
+    "F": "Product Page: Not Blog",
+    "G": "PAA Outline",
+    "H": "Write: Answer First, Context Second",
+    "I": "Add Human Signal: Tests, Screenshots, Named Sources",
+    "J": "Internal Links to Commercial Pages",
+    "K": "Publish and Set Update Reminder: 6 Months"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Informational"],
+    ["C","E","Commercial"],
+    ["C","F","Transactional"],
+    ["D","G"],
+    ["E","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"]
+  ]}
+/>
 
 <Callout type="example">
 Ahrefs published a study in February 2026 analyzing 300,000 keywords via Google Search Console data. When Google showed an AI Overview for a query, position 1 saw a 58% drop in CTR compared to the same query without an AI Overview. Position 2 dropped 50.8%. Separately, SparkToro's June 2026 clickstream research found 68.01% of all US Google searches now end with zero clicks at all. The practical implication: queries where Google shows an AI Overview are now largely zero-click. Your best SEO content strategy redirects effort toward complex, opinion-driven, or experience-based queries that AI Overviews cannot fully answer, topics where "I tried this" beats "here is a summary."

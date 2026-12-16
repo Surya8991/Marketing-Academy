@@ -86,21 +86,38 @@ In October 2024, Bing extended its Search Performance history to 16 months, matc
 
 ## How the Two Tools Compare
 
-<Mermaid chart={`graph TD
-    A[Your Website] --> B[Google Search Console]
-    A --> C[Bing Webmaster Tools]
-    B --> D[Google index data]
-    B --> E[Core Web Vitals]
-    B --> F[Google penalty alerts]
-    C --> G[Bing + Copilot data]
-    C --> H[Competitor backlinks]
-    C --> I[IndexNow protocol]
-    C --> J[Free Clarity heatmaps]
-    D --> K[Improve Google rankings]
-    G --> K
-    E --> K
-    H --> K
-`} />
+<VerticalFlow
+  title="Connecting a site to search tools"
+  icon="Wrench"
+  nodes={{
+    "A": "Your Website",
+    "B": "Google Search Console",
+    "C": "Bing Webmaster Tools",
+    "D": "Google index data",
+    "E": "Core Web Vitals",
+    "F": "Google penalty alerts",
+    "G": "Bing + Copilot data",
+    "H": "Competitor backlinks",
+    "I": "IndexNow protocol",
+    "J": "Free Clarity heatmaps",
+    "K": "Improve Google rankings"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["C","H"],
+    ["C","I"],
+    ["C","J"],
+    ["D","K"],
+    ["G","K"],
+    ["E","K"],
+    ["H","K"]
+  ]}
+/>
 
 Both tools share these features:
 - Search performance reports (clicks, impressions, CTR, position)
@@ -141,19 +158,22 @@ Import from GSC first. It copies your sitemap and site verification in one step.
 
 ## The Workflow: How to Use Both Tools Each Month
 
-<Mermaid chart={`flowchart LR
-    A[Week 1: Check errors] --> B[Fix crawl errors in GSC]
-    B --> C[Fix crawl errors in BWT]
-    C --> D[Week 2: Performance review]
-    D --> E[Find pages with high impressions, low CTR]
-    E --> F[Improve title and meta description]
-    F --> G[Week 3: Submit new content]
-    G --> H[Submit sitemap in GSC]
-    H --> I[Use IndexNow in BWT]
-    I --> J[Week 4: Track rankings]
-    J --> K[Compare position changes vs last month]
-    K --> A
-`} />
+<LessonFlow
+  title="A monthly search maintenance cycle"
+  icon="CalendarDays"
+  blocks={[
+    {
+      symbols: ["Wrench", "Gauge", "FileText", "ChartColumn"],
+      steps: [
+        ["Week 1 · Check errors", "Fix crawl errors in Google Search Console, then in Bing Webmaster Tools."],
+        ["Week 2 · Review performance", "Find pages with high impressions and low CTR. Improve titles and meta descriptions."],
+        ["Week 3 · Submit new content", "Submit the sitemap in Search Console and use IndexNow in Bing Webmaster Tools."],
+        ["Week 4 · Track rankings", "Compare position changes with last month."],
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ### Step 1: Fix Crawl Errors First
 

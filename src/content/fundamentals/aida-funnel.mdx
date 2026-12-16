@@ -53,16 +53,22 @@ Think of a person scrolling through Instagram at 10pm. They are not looking for 
 
 ## The Funnel Shape: Why Most People Never Reach Action
 
-<Mermaid chart={`
-flowchart TD
-  A["ATTENTION\n(1,000 people see your ad)"] --> B["INTEREST\n(~200 click through)"]
-  B --> C["DESIRE\n(~40 seriously consider it)"]
-  C --> D["ACTION\n(~8 actually buy)"]
-  style A fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b
-  style B fill:#ede9fe,stroke:#8b5cf6,color:#1e1b4b
-  style C fill:#fce7f3,stroke:#ec4899,color:#1e1b4b
-  style D fill:#dcfce7,stroke:#16a34a,color:#14532d
-`} caption="A typical top-of-funnel ad: 1,000 impressions might produce 8 buyers. Every stage is a filter." />
+<VerticalFlow
+  title="How the AIDA funnel narrows"
+  icon="Filter"
+  nodes={{
+    "A": "ATTENTION\n(1,000 people see your ad)",
+    "B": "INTEREST\n(~200 click through)",
+    "C": "DESIRE\n(~40 seriously consider it)",
+    "D": "ACTION\n(~8 actually buy)"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"]
+  ]}
+  caption="A typical top-of-funnel ad: 1,000 impressions might produce 8 buyers. Every stage is a filter."
+/>
 
 This is why "just run more ads" rarely solves a conversion problem. If you are losing people at the Interest stage (high clicks, low time-on-page), running more ads just sends more people into a leaky pipe. Fix the leak first.
 
@@ -99,18 +105,22 @@ The simplest way to use AIDA is as a content audit checklist. For any campaign, 
 3. **Desire:** Are there real customer reviews, specific results, or before-and-after evidence? Measure add-to-cart rate or "request a demo" clicks.
 4. **Action:** Is the call to action (CTA, the button or link that asks the person to do something) a single clear instruction? Is the form as short as possible? Measure final conversion rate.
 
-<Mermaid chart={`
-flowchart LR
-  subgraph Metrics["What to Measure at Each Stage"]
-    A["Attention\nMetric: CTR, Reach"] --> B["Interest\nMetric: Time on page"]
-    B --> C["Desire\nMetric: Add-to-cart rate"]
-    C --> D["Action\nMetric: Conversion rate"]
-  end
-  style A fill:#e0e7ff,stroke:#6366f1
-  style B fill:#ede9fe,stroke:#8b5cf6
-  style C fill:#fce7f3,stroke:#ec4899
-  style D fill:#dcfce7,stroke:#16a34a
-`} caption="Each AIDA stage has a specific metric. Track all four to know exactly where your funnel is leaking." />
+<LessonFlow
+  title="What to measure at each AIDA stage"
+  icon="Gauge"
+  caption="Each AIDA stage has a specific metric. Track all four to know exactly where your funnel is leaking."
+  blocks={[
+    {
+      symbols: ["Megaphone", "Clock", "Heart", "MousePointerClick"],
+      steps: [
+        ["Attention", "Click-through rate and reach"],
+        ["Interest", "Time on page"],
+        ["Desire", "Add-to-cart rate"],
+        ["Action", "Conversion rate"],
+      ],
+    },
+  ]}
+/>
 
 ## Common Mistakes
 

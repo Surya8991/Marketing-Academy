@@ -6,6 +6,8 @@ import ReadingProgress from "@/components/ReadingProgress";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import { AUTHOR } from "@/lib/author";
 import { getAllPosts, getPostBySlug, getPostFaq, postSchemaDates } from "@/lib/blog";
+import { getPostAudio } from "@/lib/article-audio";
+import ArticleAudio from "../ArticleAudio";
 import { JsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { clip, fitTitle, shareImage, SITE_URL } from "@/lib/site";
 import ArticleMeta, { tagLabel } from "../ArticleMeta";
@@ -43,6 +45,7 @@ export default async function ArticlePage({ params }: Props) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
   const { default: Content } = await import(`@/content/blog/${slug}.mdx`);
+  const audio = getPostAudio(slug);
   const url = SITE_URL + "/blog/" + slug;
   const structured = [
     {
@@ -81,10 +84,11 @@ export default async function ArticlePage({ params }: Props) {
           </nav>
           <h1 className="mt-7 font-serif text-4xl sm:text-6xl tracking-tight leading-[1.08] text-balance">{post.title}</h1>
           <p className="mt-5 text-lg sm:text-xl text-pretty leading-relaxed text-[var(--muted-foreground)]">{post.description}</p>
-          <div className="mt-6 mb-8 flex flex-wrap gap-x-5 gap-y-3 items-center pb-7 border-b border-[var(--border)]">
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 items-center">
             <Link href={AUTHOR.url} rel="author" className="text-sm font-medium hover:underline">By {post.author}</Link>
             <ArticleMeta post={post} full />
           </div>
+          {audio ? <ArticleAudio key={audio.src} {...audio} /> : <hr className="mt-7 mb-8 border-border" />}
         </header>
         <div className="flex gap-12">
           <div className="mx-auto xl:mx-0 min-w-0 w-full max-w-3xl">

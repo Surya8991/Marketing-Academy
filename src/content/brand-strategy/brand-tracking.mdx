@@ -87,18 +87,36 @@ Use a reputable panel provider (YouGov BrandIndex, Dynata, Kantar, Quantilope, o
 
 Never present a brand tracking number without showing the trend line. A consideration score of 38% means nothing. A consideration score that went from 28% to 38% in two quarters while your nearest competitor dropped from 45% to 41% means everything.
 
-<Mermaid chart={`flowchart TD
-  A[Define Target Audience and Filters] --> B[Design Funnel Survey Questions]
-  B --> C[Establish Baseline: Wave 1]
-  C --> D[Field on Regular Cadence]
-  D --> E[Validate Data Quality]
-  E --> F[Plot Trend Lines vs Competitors]
-  F --> G[Identify Gaps and Inflection Points]
-  G --> H[Brief Leadership with Trend Context]
-  H --> I{Action Needed?}
-  I -->|Yes| J[Adjust Creative or Media]
-  I -->|No| D
-  J --> D`} />
+<VerticalFlow
+  title="Setting up brand tracking"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Define Target Audience and Filters",
+    "B": "Design Funnel Survey Questions",
+    "C": "Establish Baseline: Wave 1",
+    "D": "Field on Regular Cadence",
+    "E": "Validate Data Quality",
+    "F": "Plot Trend Lines vs Competitors",
+    "G": "Identify Gaps and Inflection Points",
+    "H": "Brief Leadership with Trend Context",
+    "I": "Action Needed?",
+    "J": "Adjust Creative or Media"
+  }}
+  decisions={["I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J","Yes"],
+    ["I","D","No"],
+    ["J","D"]
+  ]}
+/>
 
 ### Step 6: Connect Metrics to Business Outcomes
 

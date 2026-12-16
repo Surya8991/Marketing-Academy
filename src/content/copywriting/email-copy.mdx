@@ -20,12 +20,25 @@ Email generates **$36 to $42 for every $1 spent**, the highest ROI of any market
 
 Every email that drives action shares the same structure. Understanding each layer helps you diagnose what is failing and fix it systematically.
 
-<Mermaid chart={`graph TD
-  A[Subject Line: Gets the open] --> B[Preview Text: Reinforces the open]
-  B --> C[Opening Line: Earns the read]
-  C --> D[Body Copy: Builds desire]
-  D --> E[CTA: Drives the click]
-  E --> F[P.S. Line: Captures skimmers]`} />
+<VerticalFlow
+  title="How each line earns the next"
+  icon="Mail"
+  nodes={{
+    "A": "Subject Line: Gets the open",
+    "B": "Preview Text: Reinforces the open",
+    "C": "Opening Line: Earns the read",
+    "D": "Body Copy: Builds desire",
+    "E": "CTA: Drives the click",
+    "F": "P.S. Line: Captures skimmers"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ---
 

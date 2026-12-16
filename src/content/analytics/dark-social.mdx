@@ -73,17 +73,36 @@ When you click a link in a browser, the browser sends a "Referer" header (yes, t
 
 Private apps and email clients do not send this header. Or they actively strip it for privacy reasons. So when your analytics receives the click, it sees no source and records it as "direct."
 
-<Mermaid chart={`flowchart TD
-    A[User reads your content] --> B{How do they share it?}
-    B --> C[Public social post]
-    B --> D[Private channel]
-    C --> E[Link clicked from feed]
-    D --> F[WhatsApp / Email / DM]
-    E --> G[Analytics sees: source = twitter.com]
-    F --> H[No referrer header sent]
-    H --> I[Analytics sees: source = direct]
-    I --> J[You are blind to the conversion]
-    G --> K[You can track and optimise]`} />
+<VerticalFlow
+  title="How private sharing affects attribution"
+  icon="ChartColumn"
+  nodes={{
+    "A": "User reads your content",
+    "B": "How do they share it?",
+    "C": "Public social post",
+    "D": "Private channel",
+    "E": "Link clicked from feed",
+    "F": "WhatsApp / Email / DM",
+    "G": "Analytics sees: source = twitter.com",
+    "H": "No referrer header sent",
+    "I": "Analytics sees: source = direct",
+    "J": "You are blind to the conversion",
+    "K": "You can track and optimise"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","H"],
+    ["H","I"],
+    ["I","J"],
+    ["G","K"]
+  ]}
+/>
 
 ## Real Company Examples
 
@@ -149,17 +168,18 @@ Combine this with your quantitative data for a fuller picture.
 
 In GA4, segment your "direct/none" traffic by landing page. If someone is landing on a deep content page (like `/blog/post-name`) directly, they almost certainly got there through a shared link, not by typing the URL. That is dark social. Traffic landing directly on your homepage is more likely to be genuinely direct.
 
-<Mermaid chart={`flowchart LR
-    A[Dark Social Tactics] --> B[UTM tags on share buttons]
-    A --> C[Branded short links]
-    A --> D[Referral codes]
-    A --> E[Exit surveys]
-    A --> F[Segment direct traffic]
-    B --> G[Partial recovery]
-    C --> G
-    D --> G
-    E --> H[Qualitative signal]
-    F --> H`} />
+<LessonFlow
+  title="Two ways to measure dark social"
+  icon="Share2"
+  blocks={[
+    {
+      groups: [
+        ["Partial recovery", ["UTM tags on share buttons", "Branded short links", "Referral codes"]],
+        ["Qualitative signals", ["Exit surveys", "Segment direct traffic"]],
+      ],
+    },
+  ]}
+/>
 
 ## The Strategic Response: Build for Dark Social
 

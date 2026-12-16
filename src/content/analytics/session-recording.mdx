@@ -64,13 +64,27 @@ Add a visible “Filter by size” label to a test version. Compare successful f
 
 You do not need to understand the code to use session recordings, but knowing the basics helps you set them up correctly.
 
-<Mermaid chart={`flowchart TD
-  A[User visits your website] --> B[Recording script loads in browser]
-  B --> C[Script captures DOM changes and events]
-  C --> D[Data sent to recording tool servers]
-  D --> E[Tool reconstructs the session as video]
-  E --> F[You watch the replay in dashboard]
-  F --> G[Tag issues and share with team]`} />
+<VerticalFlow
+  title="How a visit becomes a recording"
+  icon="ChartColumn"
+  nodes={{
+    "A": "User visits your website",
+    "B": "Recording script loads in browser",
+    "C": "Script captures DOM changes and events",
+    "D": "Data sent to recording tool servers",
+    "E": "Tool reconstructs the session as video",
+    "F": "You watch the replay in dashboard",
+    "G": "Tag issues and share with team"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 The recording tool works by inserting a small JavaScript (a programming language that runs in the browser) snippet into your website. This script watches what happens on the page and sends that data to the tool's servers. When you want to review a session, the tool uses that data to reconstruct the visit as a video replay.
 
@@ -104,14 +118,24 @@ Start with a specific question, such as why shoppers leave after choosing delive
 
 ## A Practical Workflow: From Recording to Fix
 
-<Mermaid chart={`flowchart LR
-  A[Identify a problem in analytics] --> B[Filter recordings to that page]
-  B --> C[Watch 10 to 15 recordings]
-  C --> D[Tag patterns you notice]
-  D --> E[Form a hypothesis]
-  E --> F[Build and test a fix]
-  F --> G[Measure improvement]
-  G --> A`} />
+<LessonFlow
+  title="How to use session recordings"
+  icon="RefreshCw"
+  blocks={[
+    {
+      steps: [
+        "Identify a problem in analytics",
+        "Filter recordings to that page",
+        "Watch 10 to 15 recordings",
+        "Tag recurring patterns",
+        "Form a hypothesis",
+        "Build and test a fix",
+        "Measure improvement",
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ### Step 1, Identify the Problem First
 

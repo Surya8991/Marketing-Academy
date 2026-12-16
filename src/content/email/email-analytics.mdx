@@ -105,25 +105,47 @@ Formula: Campaign revenue / Emails delivered
 
 ## How Email Analytics Works: The Process
 
-<Mermaid chart={`flowchart TD
-    A[Send Campaign or Flow] --> B[Wait 24-72 hours]
-    B --> C{Bounce rate rising?}
-    C -->|Yes| D[Remove invalid addresses]
-    C -->|No| E{Unsubscribes rising?}
-    D --> E
-    E -->|Yes| F[Check relevance and frequency]
-    E -->|No| G{Click rate steady?}
-    F --> G
-    G -->|No| H[Weak CTA, copy, or offer]
-    G -->|Yes| I{Conversion rate healthy?}
-    H --> I
-    I -->|Low vs CTR| J[Landing page problem]
-    I -->|Aligned| K{Revenue per email on target?}
-    J --> K
-    K -->|Below target| L[Adjust segment or offer]
-    K -->|On target| M[Document the pattern]
-    M --> N[Apply to next campaign]
-    L --> N`} />
+<VerticalFlow
+  title="Measuring email performance"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Send Campaign or Flow",
+    "B": "Wait 24-72 hours",
+    "C": "Bounce rate rising?",
+    "D": "Remove invalid addresses",
+    "E": "Unsubscribes rising?",
+    "F": "Check relevance and frequency",
+    "G": "Click rate steady?",
+    "H": "Weak CTA, copy, or offer",
+    "I": "Conversion rate healthy?",
+    "J": "Landing page problem",
+    "K": "Revenue per email on target?",
+    "L": "Adjust segment or offer",
+    "M": "Document the pattern",
+    "N": "Apply to next campaign"
+  }}
+  decisions={["C","E","G","I","K"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["F","G"],
+    ["G","H","No"],
+    ["G","I","Yes"],
+    ["H","I"],
+    ["I","J","Low vs CTR"],
+    ["I","K","Aligned"],
+    ["J","K"],
+    ["K","L","Below target"],
+    ["K","M","On target"],
+    ["M","N"],
+    ["L","N"]
+  ]}
+/>
 
 ## Real Company Results
 
@@ -152,15 +174,21 @@ Beyond the seven core metrics, a healthy program also tracks these:
 - **Spam complaint rate.** [Gmail calculates it daily](https://support.google.com/a/answer/14229414). Aim below 0.1% and avoid reaching 0.3% or higher.
 - **Engagement score distribution:** What percentage of your list opened or clicked in the last 30, 60, 90, and 180 days? A list where 70% of contacts have been silent for 90 days is a deliverability liability.
 
-<Mermaid chart={`flowchart LR
-    A[Full Email List] --> B[Active 0-30 days]
-    A --> C[Warm 31-90 days]
-    A --> D[At-risk 91-180 days]
-    A --> E[Dormant 180+ days]
-    B --> F[Send normally]
-    C --> G[Monitor closely]
-    D --> H[Re-engagement sequence]
-    E --> I[Suppress or remove]`} />
+<LessonFlow
+  title="What to send by time since engagement"
+  icon="Clock"
+  blocks={[
+    {
+      heading: "Across the full email list",
+      routes: [
+        [["Active", "0–30 days"], "Send normally"],
+        [["Warm", "31–90 days"], "Monitor closely"],
+        [["At risk", "91–180 days"], "Send a re-engagement sequence"],
+        [["Dormant", "180+ days"], "Suppress or remove"],
+      ],
+    },
+  ]}
+/>
 
 <Callout type="warning">
 **Never blast your full list to 're-engage' dormant subscribers**

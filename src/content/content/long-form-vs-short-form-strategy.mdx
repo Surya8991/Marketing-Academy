@@ -52,17 +52,35 @@ Run every new content idea through three questions before choosing a format.
 2. **What is the channel's native behavior?** A blog and LinkedIn article reward depth. TikTok, Reels, and Shorts reward a single idea delivered fast.
 3. **What is the buyer's stage?** Cold audience scrolling a feed needs a hook in three seconds, not a thesis. A warm prospect actively researching a decision will read 2,000 words if it answers their question.
 
-<Mermaid chart={`graph TD
-    A[New content idea] --> B{Goal?}
-    B -->|SEO, authority, AI citation| C[Long-form: 1500-4000 words]
-    B -->|Reach, awareness, social| D[Short-form: under 60 seconds or 300 words]
-    C --> E{Structured for AI?}
-    E -->|Yes: headings, lists, stats| F[Publish as pillar asset]
-    E -->|No| G[Add structure before publishing]
-    D --> H[Publish natively per channel]
-    F --> I[Repurpose into short-form assets]
-    H --> J[Drive back to pillar asset]
-    I --> J`} />
+<VerticalFlow
+  title="Choosing a content length"
+  icon="FileText"
+  nodes={{
+    "A": "New content idea",
+    "B": "Goal?",
+    "C": "Long-form: 1500-4000 words",
+    "D": "Short-form: under 60 seconds or 300 words",
+    "E": "Structured for AI?",
+    "F": "Publish as pillar asset",
+    "G": "Add structure before publishing",
+    "H": "Publish natively per channel",
+    "I": "Repurpose into short-form assets",
+    "J": "Drive back to pillar asset"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","SEO, authority, AI citation"],
+    ["B","D","Reach, awareness, social"],
+    ["C","E"],
+    ["E","F","Yes: headings, lists, stats"],
+    ["E","G","No"],
+    ["D","H"],
+    ["F","I"],
+    ["H","J"],
+    ["I","J"]
+  ]}
+/>
 
 Two ideas often lose this framework by default: "authority builds slowly, so it needs long-form" and "attention is scarce, so it needs short-form." Both are true at once, which is why the smartest teams stop choosing and start sequencing.
 

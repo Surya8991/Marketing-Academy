@@ -35,18 +35,33 @@ A mismatched bidding strategy can waste half your budget even when everything el
 
 Here is every major strategy and where it fits:
 
-<Mermaid chart={`
-flowchart TD
-  A[New Campaign\nNo data yet] --> B{Monthly\nconversions?}
-  B -- Fewer than 30 --> C[Manual CPC\nor Max Clicks]
-  B -- 30 to 50 --> D[Max Conversions\nno target set]
-  B -- 50 or more --> E{Business goal?}
-  E -- Fixed cost\nper lead --> F[Target CPA]
-  E -- Revenue\nreturn ratio --> G[Target ROAS]
-  E -- Brand\nvisibility --> H[Target Impression\nShare]
-  F --> I[Review in\n2 to 4 weeks]
-  G --> I
-`} />
+<VerticalFlow
+  title="Selecting a bidding strategy"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "New Campaign No data yet",
+    "B": "Monthly conversions?",
+    "C": "Manual CPC or Max Clicks",
+    "D": "Max Conversions no target set",
+    "E": "Business goal?",
+    "F": "Target CPA",
+    "G": "Target ROAS",
+    "H": "Target Impression Share",
+    "I": "Review in 2 to 4 weeks"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Fewer than 30"],
+    ["B","D","30 to 50"],
+    ["B","E","50 or more"],
+    ["E","F","Fixed cost per lead"],
+    ["E","G","Revenue return ratio"],
+    ["E","H","Brand visibility"],
+    ["F","I"],
+    ["G","I"]
+  ]}
+/>
 
 ## The Four Strategies You Will Use Most
 

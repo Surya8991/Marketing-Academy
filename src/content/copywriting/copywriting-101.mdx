@@ -43,14 +43,21 @@ Copy does not just affect individual conversions. It multiplies the return on ev
 
 The most widely used copywriting framework is AIDA: Attention, Interest, Desire, Action. Every piece of copy that works follows this flow, whether it is a 6-word ad headline or a 10-page [sales letter](/learn/copywriting/sales-letter-anatomy).
 
-<Mermaid chart={`flowchart TD
-    A["ATTENTION\nStop the scroll\n(headline, subject line, first sentence)"]
-    B["INTEREST\nKeep them reading\n(reflect the reader's problem back at them)"]
-    C["DESIRE\nMake them want it\n(benefits over features, proof, specifics)"]
-    D["ACTION\nTell them what to do\n(one clear CTA, no ambiguity)"]
-    A --> B
-    B --> C
-    C --> D`} />
+<VerticalFlow
+  title="How copy moves a reader to action"
+  icon="FileText"
+  nodes={{
+    "A": "ATTENTION\nStop the scroll\n(headline, subject line, first sentence)",
+    "B": "INTEREST\nKeep them reading\n(reflect the reader's problem back at them)",
+    "C": "DESIRE\nMake them want it\n(benefits over features, proof, specifics)",
+    "D": "ACTION\nTell them what to do\n(one clear CTA, no ambiguity)"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"]
+  ]}
+/>
 
 ### Step 1: Attention
 

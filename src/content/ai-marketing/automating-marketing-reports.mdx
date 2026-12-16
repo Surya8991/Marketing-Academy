@@ -52,10 +52,21 @@ The gap that remains, even with dashboards everywhere, is narrative. Tools like 
 
 Think of the pipeline as four dominoes. Push the first one, and a finished report lands in Slack without anyone touching a spreadsheet.
 
-<Mermaid chart={`flowchart TD
-  A["API pulls\nGA4, ad platforms, CRM"] --> B["Data warehouse or spreadsheet\nBigQuery or Google Sheets"]
-  B --> C["AI narrative step\nLLM writes what changed and why"]
-  C --> D["Auto-delivery\nSlack, email, or Looker Studio link"]`} />
+<VerticalFlow
+  title="Automating a marketing report"
+  icon="ChartColumn"
+  nodes={{
+    "A": "API pulls\nGA4, ad platforms, CRM",
+    "B": "Data warehouse or spreadsheet\nBigQuery or Google Sheets",
+    "C": "AI narrative step\nLLM writes what changed and why",
+    "D": "Auto-delivery\nSlack, email, or Looker Studio link"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"]
+  ]}
+/>
 
 **Stage 1, API pulls.** A connector tool authenticates once with each data source, GA4, Google Ads, Meta Ads, HubSpot, whatever your CRM is, and pulls fresh numbers on a schedule. You never manually export a CSV again.
 

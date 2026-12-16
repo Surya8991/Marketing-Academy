@@ -79,17 +79,27 @@ Everything else, music, voiceover, product demo, call-to-action, is identical. A
 
 Creative testing follows a repeating four-step loop. Most failing programs skip step one (forming a hypothesis) and jump straight to "let's try a different image." That makes results unlearnable.
 
-<Mermaid chart={`
-flowchart LR
-  A[Form Hypothesis] --> B[Build Variants]
-  B --> C[Run Split Test]
-  C --> D{Result Significant?}
-  D -- No --> E[Extend Test]
-  E --> D
-  D -- Yes --> F[Pause Loser]
-  F --> G[Scale Winner]
-  G --> A
-`} />
+<LessonFlow
+  title="How to act on a creative test"
+  icon="Split"
+  blocks={[
+    {
+      symbols: ["Lightbulb", "PanelsTopLeft", "Split"],
+      steps: [
+        "Form a hypothesis",
+        "Build variants",
+        "Run a split test",
+      ],
+    },
+    {
+      heading: "Is the result significant?",
+      routes: [
+        ["No", "Extend the test and check significance again"],
+        ["Yes", "Pause the loser and scale the winner, then form the next hypothesis"],
+      ],
+    },
+  ]}
+/>
 
 ### Step 1: Form a Hypothesis
 
@@ -193,16 +203,28 @@ Start at the top of the list, not the bottom. Many advertisers spend months test
 
 The compounding advantage in creative testing comes from building what practitioners call a "testing flywheel": a system where each test feeds the next one automatically.
 
-<Mermaid chart={`
-flowchart TD
-  A[Weekly Creative Brief] --> B[3-5 New Concepts]
-  B --> C[Launch in Test Campaigns]
-  C --> D[Data After 7-14 Days]
-  D --> E[Kill Losers Fast]
-  E --> F[Document Winner Insight]
-  F --> G[Inform Next Brief]
-  G --> A
-`} />
+<VerticalFlow
+  title="The creative testing cycle"
+  icon="RefreshCw"
+  nodes={{
+    "A": "Weekly Creative Brief",
+    "B": "3-5 New Concepts",
+    "C": "Launch in Test Campaigns",
+    "D": "Data After 7-14 Days",
+    "E": "Kill Losers Fast",
+    "F": "Document Winner Insight",
+    "G": "Inform Next Brief"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 The key insight: **documenting what you learned is as important as the test result itself.** If a video showing a real customer outperforms a polished studio ad, write down "authenticity beat production value for this audience." That pattern guides your next 10 briefs, not just your next one.
 

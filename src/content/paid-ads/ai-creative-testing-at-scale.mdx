@@ -73,15 +73,27 @@ Generative models are trained on data that skews toward what has historically pe
 
 The fix is to force structural diversity into the brief before generation starts, not to hope the tool discovers it. Specify distinct angles explicitly: one variant leads with a pain point, one leads with social proof, one leads with an unexpected visual metaphor, one is UGC-style rather than polished. Only after those angles are locked in should you let AI generate multiple executions within each angle.
 
-<Mermaid chart={`
-flowchart TD
-  A[Brief 8-12 distinct angles] --> B[AI generates 3-5 executions per angle]
-  B --> C[QC gate: brand safety + accuracy]
-  C --> D[Launch structurally diverse test set]
-  D --> E{Winning angle emerges?}
-  E -- Yes --> F[Scale angle\nnot just the exact asset]
-  E -- No --> A
-`} />
+<VerticalFlow
+  title="Testing creative variety at scale"
+  icon="Megaphone"
+  nodes={{
+    "A": "Brief 8-12 distinct angles",
+    "B": "AI generates 3-5 executions per angle",
+    "C": "QC gate: brand safety + accuracy",
+    "D": "Launch structurally diverse test set",
+    "E": "Winning angle emerges?",
+    "F": "Scale angle not just the exact asset"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","A","No"]
+  ]}
+/>
 
 This structure also makes results more useful afterward. When angle 3 wins, you have learned something about audience psychology that applies to your next 10 briefs, not just a single winning pixel combination.
 

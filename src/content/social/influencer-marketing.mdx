@@ -45,23 +45,45 @@ Platform distribution has shifted sharply. TikTok now captures **31% of all crea
 
 ## How It Works / The Playbook
 
-<Mermaid chart={`graph TD
-  A[Define ICP and Budget] --> B[Creator Discovery]
-  B --> C{Tier Allocation}
-  C --> D[60% Micro-creators\n10k-100k followers]
-  C --> E[30% Mid-tier\n100k-500k followers]
-  C --> F[10% Hero partnership\n500k+ followers]
-  D --> G[Vet: engagement rate\naudience overlap\nbrand safety]
-  E --> G
-  F --> G
-  G --> H[Contract: deliverables\nexclusivity\nusage rights\nFTC disclosure]
-  H --> I[Campaign Live]
-  I --> J{Performance Check}
-  J --> K[Top posts: whitelist\nas paid ads]
-  J --> L[Underperformers:\ndo not renew]
-  K --> M[Measure: UTMs\ndiscount codes\nPartnership Ads]
-  L --> M
-  M --> N[Optimize next wave]`} />
+<VerticalFlow
+  title="Planning an influencer campaign"
+  icon="Share2"
+  nodes={{
+    "A": "Define ICP and Budget",
+    "B": "Creator Discovery",
+    "C": "Tier Allocation",
+    "D": "60% Micro-creators\n10k-100k followers",
+    "E": "30% Mid-tier\n100k-500k followers",
+    "F": "10% Hero partnership\n500k+ followers",
+    "G": "Vet: engagement rate\naudience overlap\nbrand safety",
+    "H": "Contract: deliverables\nexclusivity\nusage rights\nFTC disclosure",
+    "I": "Campaign Live",
+    "J": "Performance Check",
+    "K": "Top posts: whitelist\nas paid ads",
+    "L": "Underperformers:\ndo not renew",
+    "M": "Measure: UTMs\ndiscount codes\nPartnership Ads",
+    "N": "Optimize next wave"
+  }}
+  decisions={["C","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["J","L"],
+    ["K","M"],
+    ["L","M"],
+    ["M","N"]
+  ]}
+/>
 
 ### Step 1: Define your creator portfolio before outreach
 

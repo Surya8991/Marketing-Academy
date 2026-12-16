@@ -66,23 +66,44 @@ The performance gap between UGC and branded content is no longer subtle.
 
 A real UGC program has four stages. Most brands stall at stage one and wonder why they get one or two tagged posts a month.
 
-<Mermaid chart={`graph TD
-  A[Stage 1: Trigger Creation] --> B[Stage 2: Capture and Rights-Clear]
-  B --> C[Stage 3: Distribute Across Channels]
-  C --> D[Stage 4: Measure and Feed Back]
-  D --> A
-  A --> A1[Post-purchase email: day 7]
-  A --> A2[In-pack QR creator portal]
-  A --> A3[Loyalty credit for approved post]
-  B --> B1[Rights tool: TINT or Bazaarvoice]
-  B --> B2[Comment-reply permission workflow]
-  B --> B3[Tag: pending / cleared-organic / cleared-paid]
-  C --> C1[PDP gallery: 161% conversion lift]
-  C --> C2[Paid social: rotate weekly]
-  C --> C3[Retention email flows]
-  D --> D1[Tag assets in DAM with revenue data]
-  D --> D2[Recognize top contributors personally]
-`} />
+<VerticalFlow
+  title="From customer content to distribution"
+  icon="Share2"
+  nodes={{
+    "A": "Stage 1: Trigger Creation",
+    "B": "Stage 2: Capture and Rights-Clear",
+    "C": "Stage 3: Distribute Across Channels",
+    "D": "Stage 4: Measure and Feed Back",
+    "A1": "Post-purchase email: day 7",
+    "A2": "In-pack QR creator portal",
+    "A3": "Loyalty credit for approved post",
+    "B1": "Rights tool: TINT or Bazaarvoice",
+    "B2": "Comment-reply permission workflow",
+    "B3": "Tag: pending / cleared-organic / cleared-paid",
+    "C1": "PDP gallery: 161% conversion lift",
+    "C2": "Paid social: rotate weekly",
+    "C3": "Retention email flows",
+    "D1": "Tag assets in DAM with revenue data",
+    "D2": "Recognize top contributors personally"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","A"],
+    ["A","A1"],
+    ["A","A2"],
+    ["A","A3"],
+    ["B","B1"],
+    ["B","B2"],
+    ["B","B3"],
+    ["C","C1"],
+    ["C","C2"],
+    ["C","C3"],
+    ["D","D1"],
+    ["D","D2"]
+  ]}
+/>
 
 ### Stage 1: Trigger Creation
 

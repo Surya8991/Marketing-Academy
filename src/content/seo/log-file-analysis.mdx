@@ -72,16 +72,30 @@ Before AI answer engines existed, log file analysis was a specialist's tool, use
 **Non-Google AI crawler traffic now averages roughly 4% of all HTML requests network-wide, peaking near 6%.** That is a meaningful share of your server's total traffic, large enough to matter for capacity planning, and it is entirely invisible unless you look at raw logs. If you want to know whether GPTBot, PerplexityBot, or ClaudeBot can actually reach your key pages, before you spend any effort optimizing content for them, logs are the only way to check.
 </Callout>
 
-<Mermaid chart={`
-flowchart TD
-  A[Export 30 days of\nraw server logs] --> B[Parse with Screaming Frog\nLog File Analyser or SEOlyzer]
-  B --> C[Verify bot identity\nvia reverse DNS]
-  C --> D[Segment by bot:\nGooglebot, Bingbot, GPTBot,\nClaudeBot, PerplexityBot]
-  D --> E{Priority pages\nbeing crawled?}
-  E -- No --> F[Fix internal linking\nor sitemap gaps]
-  E -- Yes --> G[Check response codes\nserved to each bot]
-  G --> H[Re-run monthly]
-`} />
+<VerticalFlow
+  title="Reading crawler activity in server logs"
+  icon="CodeXml"
+  nodes={{
+    "A": "Export 30 days of raw server logs",
+    "B": "Parse with Screaming Frog Log File Analyser or SEOlyzer",
+    "C": "Verify bot identity via reverse DNS",
+    "D": "Segment by bot: Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot",
+    "E": "Priority pages being crawled?",
+    "F": "Fix internal linking or sitemap gaps",
+    "G": "Check response codes served to each bot",
+    "H": "Re-run monthly"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["G","H"]
+  ]}
+/>
 
 ## A Practical First Analysis
 

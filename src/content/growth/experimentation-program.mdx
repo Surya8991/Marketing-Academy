@@ -101,23 +101,47 @@ Every completed test gets a written readout: hypothesis, result (winner/loser/in
 
 Without the archive, you re-run tests you have already run. That is the most expensive failure mode in experimentation.
 
-<Mermaid chart={`graph TD
-  A[Idea Submission] --> B[Backlog Triage]
-  B --> C{Hypothesis Valid?}
-  C -- No --> D[Return for Revision]
-  C -- Yes --> E[ICE / PXL Scoring]
-  E --> F[Power Calculation]
-  F --> G{Enough Traffic?}
-  G -- No --> H[Defer or Reframe]
-  G -- Yes --> I[QA and Launch Review]
-  I --> J[Run Test]
-  J --> K[SRM Check]
-  K --> L{SRM Detected?}
-  L -- Yes --> M[Invalidate and Relaunch]
-  L -- No --> N[Read Results]
-  N --> O[Write Readout]
-  O --> P[Archive in Wiki]
-  P --> A`} />
+<VerticalFlow
+  title="How an experiment moves through the team"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Idea Submission",
+    "B": "Backlog Triage",
+    "C": "Hypothesis Valid?",
+    "D": "Return for Revision",
+    "E": "ICE / PXL Scoring",
+    "F": "Power Calculation",
+    "G": "Enough Traffic?",
+    "H": "Defer or Reframe",
+    "I": "QA and Launch Review",
+    "J": "Run Test",
+    "K": "SRM Check",
+    "L": "SRM Detected?",
+    "M": "Invalidate and Relaunch",
+    "N": "Read Results",
+    "O": "Write Readout",
+    "P": "Archive in Wiki"
+  }}
+  decisions={["C","G","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","No"],
+    ["G","I","Yes"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"],
+    ["L","M","Yes"],
+    ["L","N","No"],
+    ["N","O"],
+    ["O","P"],
+    ["P","A"]
+  ]}
+/>
 
 ## Real Company Examples
 

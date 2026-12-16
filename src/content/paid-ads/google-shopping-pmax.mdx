@@ -88,24 +88,42 @@ Return on ad spend (ROAS) divides conversion value by ad spend. A [target cost p
 
 The AI adjusts bids on every single auction, factoring in device type, location, time of day, user intent signals, and hundreds of other inputs simultaneously.
 
-<Mermaid chart={`
-flowchart TD
-  A[Product Feed\nin Merchant Center] --> B[Google validates\nand indexes feed]
-  B --> C[Shopping Campaign]
-  B --> D[Performance Max Campaign]
-  C --> E[Search & Shopping Tab]
-  D --> F[Asset Groups\n+ Audience Signals]
-  F --> G[Search]
-  F --> H[YouTube]
-  F --> I[Display / Discover\nGmail / Maps]
-  E --> S[Shopping bid strategy]
-  S --> K
-  G --> J[Smart Bidding\nConversions or value]
-  H --> J
-  I --> J
-  J --> K[Conversion data\nfeeds back to AI]
-  K --> J
-`} caption="Standard Shopping and retail Performance Max use the product feed with different placement and bidding options." />
+<VerticalFlow
+  title="Where a product feed can go"
+  icon="ShoppingCart"
+  nodes={{
+    "A": "Product Feed in Merchant Center",
+    "B": "Google validates and indexes feed",
+    "C": "Shopping Campaign",
+    "D": "Performance Max Campaign",
+    "E": "Search & Shopping Tab",
+    "F": "Asset Groups + Audience Signals",
+    "G": "Search",
+    "H": "YouTube",
+    "I": "Display / Discover Gmail / Maps",
+    "S": "Shopping bid strategy",
+    "J": "Smart Bidding Conversions or value",
+    "K": "Conversion data feeds back to AI"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["D","F"],
+    ["F","G"],
+    ["F","H"],
+    ["F","I"],
+    ["E","S"],
+    ["S","K"],
+    ["G","J"],
+    ["H","J"],
+    ["I","J"],
+    ["J","K"],
+    ["K","J"]
+  ]}
+  caption="Standard Shopping and retail Performance Max use the product feed with different placement and bidding options."
+/>
 
 ## The Learning Period
 
@@ -170,18 +188,21 @@ In traditional search ads, your competitive advantage is your ad copy. In Shoppi
 - Inventory level (overstocked items to push)
 - Seasonality (summer vs. winter products)
 
-<Mermaid chart={`
-flowchart LR
-  A[Raw Product Data] --> B[Optimized Feed]
-  B --> C[Strong Title:\nBrand + Model + Details]
-  B --> D[Accurate Price\n& Availability]
-  B --> E[GTIN / MPN\nfor catalog match]
-  B --> F[Custom Labels\nfor segmentation]
-  C --> G[More query\nmatches]
-  D --> H[Fewer\ndisapprovals]
-  E --> I[Higher ad\neligibility]
-  F --> J[Better campaign\nstructure]
-`} caption="The four feed quality levers that most directly drive Shopping and PMax performance" />
+<LessonFlow
+  title="Turn raw product data into an optimized feed"
+  icon="ShoppingCart"
+  caption="The four feed quality levers that most directly drive Shopping and PMax performance"
+  blocks={[
+    {
+      routes: [
+        [["Strong title", "Brand, model and details"], "More query matches"],
+        ["Accurate price and availability", "Fewer disapprovals"],
+        [["GTIN or MPN", "Match the catalog"], "Higher ad eligibility"],
+        [["Custom labels", "Segment products"], "Better campaign structure"],
+      ],
+    },
+  ]}
+/>
 
 ## Smart Bidding: What You Control vs. What the Algorithm Controls
 

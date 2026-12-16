@@ -99,15 +99,24 @@ Multiply the three percentages together. That product is your **loop factor**.
 
 The goal in the first 90 days is not to build the perfect loop -- it is to identify which of your four steps has the lowest rate and fix that bottleneck first.
 
-<Mermaid chart={`graph TD
-  A[New User Joins] --> B[Creates / Uses Product]
-  B --> C[Produces Shareable Output]
-  C --> D[Output Reaches External Audience]
-  D --> E[Some Viewers Convert to New Users]
-  E --> A
-  style A fill:#6366f1,color:#fff
-  style C fill:#10b981,color:#fff
-  style E fill:#f59e0b,color:#fff`} />
+<VerticalFlow
+  title="How a growth loop repeats"
+  icon="RefreshCw"
+  nodes={{
+    "A": "New User Joins",
+    "B": "Creates / Uses Product",
+    "C": "Produces Shareable Output",
+    "D": "Output Reaches External Audience",
+    "E": "Some Viewers Convert to New Users"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 **Step-by-step audit process:**
 

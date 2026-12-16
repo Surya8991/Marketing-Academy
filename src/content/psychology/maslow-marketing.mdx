@@ -18,11 +18,23 @@ The 1943 paper was theoretical, not an experimental study with a sample size, an
 
 Think of the hierarchy as a stack of distinct emotional jobs your product could be hired to do. The same category, say, a meal kit, can be sold at any level, and the level you choose determines everything downstream.
 
-<Mermaid chart={`graph TD
-  A[Self-Actualization<br/>growth, mastery] --> B[Esteem<br/>status, respect]
-  B --> C[Belonging<br/>love, community]
-  C --> D[Safety<br/>security, health]
-  D --> E[Physiological<br/>food, sleep, shelter]`} />
+<VerticalFlow
+  title="Customer needs and motivation"
+  icon="Brain"
+  nodes={{
+    "A": "Self-Actualization\ngrowth, mastery",
+    "B": "Esteem\nstatus, respect",
+    "C": "Belonging\nlove, community",
+    "D": "Safety\nsecurity, health",
+    "E": "Physiological\nfood, sleep, shelter"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 A meal kit sold on "ready in 15 minutes, no thinking required" is a physiological pitch. Sold on "organic, no seed oils, doctor-approved" it becomes a safety pitch. "Cook together on Sunday nights" is belonging. "Restaurant-quality plating" is esteem. "Learn to cook like a chef" is self-actualization. Same box, five completely different ads.
 

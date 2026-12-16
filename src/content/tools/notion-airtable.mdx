@@ -70,13 +70,26 @@ Ask yourself this question: "Does this need to be searched and filtered by 10 pe
 
 If it needs to be filtered and queried, use Airtable. If it needs to be read and referenced, use Notion.
 
-<Mermaid chart={`flowchart TD
-  A["New marketing need"] --> B{"Is it structured data?"}
-  B -->|"Yes, dates, statuses,\nlinked records"| C["Use Airtable"]
-  B -->|"No, writing,\ndocs, wikis"| D["Use Notion"]
-  C --> E["Campaign tracker\nEditorial calendar\nAsset library\nLead database"]
-  D --> F["Brand guidelines\nMeeting notes\nContent briefs\nTeam onboarding wiki"]
-`} />
+<VerticalFlow
+  title="Choosing a workspace for the task"
+  icon="Wrench"
+  nodes={{
+    "A": "New marketing need",
+    "B": "Is it structured data?",
+    "C": "Use Airtable",
+    "D": "Use Notion",
+    "E": "Campaign tracker\nEditorial calendar\nAsset library\nLead database",
+    "F": "Brand guidelines\nMeeting notes\nContent briefs\nTeam onboarding wiki"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, dates, statuses, linked records"],
+    ["B","D","No, writing, docs, wikis"],
+    ["C","E"],
+    ["D","F"]
+  ]}
+/>
 
 ---
 
@@ -152,13 +165,23 @@ Store every creative asset (ad images, video scripts, landing page copy) as reco
 
 The best marketing teams do not choose one. They use both, with a clear rule for what lives where.
 
-<Mermaid chart={`flowchart LR
-  A["Airtable\nContent Calendar"] -->|"Notion URL\nlinked in record"| B["Notion\nContent Brief"]
-  B -->|"Brief approved,\nstatus updated in Airtable"| C["Writer\nstarts draft"]
-  C -->|"Draft lives\nin Notion"| D["Editor reviews\nin Notion"]
-  D -->|"Approved, status\nchanges to Published"| E["Airtable\nautomation fires"]
-  E --> F["Slack alert\nto social team"]
-`} />
+<LessonFlow
+  title="How a brief becomes a published post"
+  icon="Workflow"
+  blocks={[
+    {
+      symbols: ["CalendarDays", "FileText", "BookOpen", "BadgeCheck", "Zap", "Send"],
+      steps: [
+        ["Airtable content calendar", "Link the Notion URL in the record"],
+        ["Notion content brief", "Approve the brief and update the Airtable status"],
+        ["Writer", "Start the draft in Notion"],
+        ["Editor", "Review in Notion. Once approved, set the status to Published."],
+        ["Airtable", "Run the publishing automation"],
+        ["Slack", "Alert the social team"],
+      ],
+    },
+  ]}
+/>
 
 The workflow above takes about one afternoon to set up. Once it is running, you have a publishing pipeline where nothing falls through a crack.
 

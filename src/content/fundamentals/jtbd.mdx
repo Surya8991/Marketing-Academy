@@ -55,19 +55,37 @@ Every job a customer hires your product to do has three layers stacked on top of
 
 Most marketing only addresses the functional layer. That's why emotionally resonant competitor ads often outperform technically superior products. The company that speaks to all three layers wins, even when their product is objectively similar.
 
-<Mermaid chart={`
-flowchart TD
-  A[Customer Has a Struggle] --> B[Trigger Event\n'Something changes']
-  B --> C[Passive Looking\n'Noticing alternatives']
-  C --> D[Active Search\n'Comparing options']
-  D --> E{Decision}
-  E --> F[Hires Your Product]
-  E --> G[Hires Competitor]
-  E --> H[Does Nothing]
-  F --> I{Job Done Well?}
-  I -->|Yes| J[Retained: Loyal]
-  I -->|No| K[Fired: They Churn]
-`} caption="The JTBD hiring timeline: from trigger event through decision to retention or churn" />
+<VerticalFlow
+  title="The customer’s hiring journey"
+  icon="UserRound"
+  nodes={{
+    "A": "Customer Has a Struggle",
+    "B": "Trigger Event\n'Something changes'",
+    "C": "Passive Looking\n'Noticing alternatives'",
+    "D": "Active Search\n'Comparing options'",
+    "E": "Decision",
+    "F": "Hires Your Product",
+    "G": "Hires Competitor",
+    "H": "Does Nothing",
+    "I": "Job Done Well?",
+    "J": "Retained: Loyal",
+    "K": "Fired: They Churn"
+  }}
+  decisions={["E","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["E","G"],
+    ["E","H"],
+    ["F","I"],
+    ["I","J","Yes"],
+    ["I","K","No"]
+  ]}
+  caption="The JTBD hiring timeline: from trigger event through decision to retention or churn"
+/>
 
 ## Real Company Examples
 
@@ -110,15 +128,24 @@ The goal is to reconstruct the timeline of their decision: what triggered the se
 
 A typical JTBD research project involves 30 to 40 interviews, each 45 to 60 minutes long. You are looking for patterns in language, not just patterns in behavior. When five customers use the same phrase to describe their struggle, that phrase belongs in your ad copy, not in your internal jargon.
 
-<Mermaid chart={`
-flowchart LR
-  A[Switch Interview\n30-40 people] --> B[Map the Timeline\n4 phases]
-  B --> C[Find Patterns\nin language]
-  C --> D[Identify the Job\n3 layers]
-  D --> E[Align Messaging\nto job context]
-  E --> F[Test Copy\nagainst job language]
-  F --> G[Measure\nconversion lift]
-`} caption="JTBD research pipeline: from interviews to measurable conversion improvement" />
+<LessonFlow
+  title="Find the job behind a purchase"
+  icon="Users"
+  caption="JTBD research pipeline: from interviews to measurable conversion improvement"
+  blocks={[
+    {
+      steps: [
+        ["Switch interviews", "Talk to 30–40 people"],
+        ["Map the timeline", "Trace four phases"],
+        ["Find patterns", "Look for recurring language"],
+        ["Identify the job", "Explore three layers"],
+        ["Align the message", "Match the context of the job"],
+        ["Test the copy", "Use the language buyers used"],
+        ["Measure the result", "Check conversion lift"],
+      ],
+    },
+  ]}
+/>
 
 ## Where to Apply JTBD in Your Marketing Funnel
 

@@ -28,15 +28,22 @@ This distinction matters because aggregate active-user counts can grow while und
 
 Plot cohort retention on a chart with time on the x-axis and percentage retained on the y-axis. The resulting line is the retention curve.
 
-<Mermaid chart={`
-graph LR
-  A[Day 0: 100% of cohort] --> B[Week 1: steep drop]
-  B --> C[Week 4: slower drop]
-  C --> D[Week 8: curve flattens]
-  D --> E[Long-run floor: retained core]
-  style A fill:#6366f1,color:#fff
-  style E fill:#22c55e,color:#fff
-`} />
+<LessonFlow
+  title="How a retention curve settles"
+  icon="Activity"
+  blocks={[
+    {
+      symbols: ["Users", "Activity", "ChartNoAxesCombined", "Gauge", "Heart"],
+      steps: [
+        ["Day 0", "100% of the cohort"],
+        ["Week 1", "Steep drop"],
+        ["Week 4", "Slower decline"],
+        ["Week 8", "The curve flattens"],
+        ["Long run", "The retained core sets the floor"],
+      ],
+    },
+  ]}
+/>
 
 Three zones matter:
 

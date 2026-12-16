@@ -91,16 +91,28 @@ From those interviews, patterns emerge. Maybe most customers were in a specific 
 
 Layer in data from your CRM (customer relationship management software): deal size, job title, company size, which features they use first. The interview gives you the "why." The data gives you the "who."
 
-<Mermaid chart={`
-flowchart TD
-  A[Talk to 8-15 real customers] --> B[Find the trigger moment]
-  B --> C[Spot patterns across interviews]
-  C --> D[Layer in CRM and analytics data]
-  D --> E[Write one focused persona]
-  E --> F[Test: does it change a real decision?]
-  F -->|Yes| G[Activate across copy, product, channels]
-  F -->|No| A
-`} />
+<VerticalFlow
+  title="Building and testing a buyer persona"
+  icon="Users"
+  nodes={{
+    "A": "Talk to 8-15 real customers",
+    "B": "Find the trigger moment",
+    "C": "Spot patterns across interviews",
+    "D": "Layer in CRM and analytics data",
+    "E": "Write one focused persona",
+    "F": "Test: does it change a real decision?",
+    "G": "Activate across copy, product, channels"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","A","No"]
+  ]}
+/>
 
 Then distill everything into one or two focused profiles. Each persona should include:
 
@@ -112,26 +124,15 @@ Then distill everything into one or two focused profiles. Each persona should in
 
 Give the persona a name, not to be cute, but so that in a meeting you can say "would Marcus care about this?" and everyone knows exactly who you mean. Research from top-performing B2B teams (83% of them) shows personas should be updated at least every 6 months to stay valid.
 
-<Mermaid chart={`
-mindmap
-  root((Buyer Persona))
-    Demographics
-      Role and seniority
-      Company size
-      Industry
-    Psychographics
-      Goals this quarter
-      What keeps them up at night
-      How they measure success
-    Behavior
-      Where they research
-      Who they trust
-      How they prefer to buy
-    Triggers
-      What made them start looking
-      What they tried before
-      What almost stopped the purchase
-`} />
+<MindMap
+  title="Buyer Persona"
+  branches={[
+    ["UserRound","Demographics",["Role and seniority","Company size","Industry"]],
+    ["Brain","Psychographics",["Goals this quarter","What keeps them up at night","How they measure success"]],
+    ["MousePointerClick","Behavior",["Where they research","Who they trust","How they prefer to buy"]],
+    ["Zap","Triggers",["What made them start looking","What they tried before","What almost stopped the purchase"]]
+  ]}
+/>
 
 ## What Goes Wrong
 

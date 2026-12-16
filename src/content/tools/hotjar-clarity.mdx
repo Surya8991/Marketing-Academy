@@ -118,22 +118,43 @@ You watch recordings to find "friction", moments where users get confused, give 
 - Rage clicks on a broken element
 - Users abandoning a page immediately after loading (fast bounce with no scroll)
 
-<Mermaid chart={`flowchart TD
-    A[Visitor lands on page] --> B[Tool records full session]
-    B --> C{User behavior signals}
-    C --> D[Rage clicks]
-    C --> E[Dead clicks]
-    C --> F[Quick exits]
-    C --> G[Form abandonment]
-    D --> H[Identify broken elements]
-    E --> I[Fix misleading design]
-    F --> J[Improve page relevance]
-    G --> K[Simplify form fields]
-    H --> L[Run A/B test]
-    I --> L
-    J --> L
-    K --> L
-    L --> M[Measure conversion lift]`} />
+<VerticalFlow
+  title="From a visit to session insights"
+  icon="Wrench"
+  nodes={{
+    "A": "Visitor lands on page",
+    "B": "Tool records full session",
+    "C": "User behavior signals",
+    "D": "Rage clicks",
+    "E": "Dead clicks",
+    "F": "Quick exits",
+    "G": "Form abandonment",
+    "H": "Identify broken elements",
+    "I": "Fix misleading design",
+    "J": "Improve page relevance",
+    "K": "Simplify form fields",
+    "L": "Run A/B test",
+    "M": "Measure conversion lift"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"],
+    ["F","J"],
+    ["G","K"],
+    ["H","L"],
+    ["I","L"],
+    ["J","L"],
+    ["K","L"],
+    ["L","M"]
+  ]}
+/>
 
 ---
 
@@ -157,15 +178,25 @@ Here is the exact process CRO professionals use, step by step.
 
 **Step 8, Measure the result.** Check your conversion rate in Google Analytics before and after. Or run an A/B test (split test) if you have enough traffic.
 
-<Mermaid chart={`flowchart LR
-    A[Install tool] --> B[Collect 100+ sessions]
-    B --> C[Check scroll maps]
-    C --> D[Watch recordings]
-    D --> E[Spot pattern]
-    E --> F[Form hypothesis]
-    F --> G[Make change]
-    G --> H[Measure result]
-    H --> B`} />
+<LessonFlow
+  title="A cycle for behavior analysis"
+  icon="Activity"
+  blocks={[
+    {
+      steps: [
+        "Install the tool",
+        "Collect 100+ sessions",
+        "Check scroll maps",
+        "Watch recordings",
+        "Spot a pattern",
+        "Form a hypothesis",
+        "Make a change",
+        "Measure the result",
+      ],
+      loopTo: 2,
+    },
+  ]}
+/>
 
 ---
 

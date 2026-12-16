@@ -69,16 +69,30 @@ The team consolidated all 40 into one comprehensive "Integrations" page with a g
 
 ## Auditing Your Own Site
 
-<Mermaid chart={`
-flowchart TD
-  A[Crawl site with\nScreaming Frog] --> B[Flag near-duplicate\nand thin pages]
-  B --> C{Legitimate technical\nduplicate, e.g. URL params?}
-  C -- Yes --> D[Add canonical tag]
-  C -- No --> E{Needed for users\nbut not search?}
-  E -- Yes --> F[Add noindex]
-  E -- No --> G[Consolidate into\none comprehensive page]
-  G --> H[301 redirect\nold thin URLs]
-`} />
+<VerticalFlow
+  title="Auditing duplicate and thin pages"
+  icon="Search"
+  nodes={{
+    "A": "Crawl site with Screaming Frog",
+    "B": "Flag near-duplicate and thin pages",
+    "C": "Legitimate technical duplicate, e.g. URL params?",
+    "D": "Add canonical tag",
+    "E": "Needed for users but not search?",
+    "F": "Add noindex",
+    "G": "Consolidate into one comprehensive page",
+    "H": "301 redirect old thin URLs"
+  }}
+  decisions={["C","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["G","H"]
+  ]}
+/>
 
 1. **Run a site-wide crawl** with Screaming Frog's near-duplicate content detection, or Copyscape for content duplicated externally.
 2. **Cross-reference against GA4 and [Search Console](/learn/tools/gsc-bing-webmaster)** for pages with both low traffic and low engagement, a strong thin-content signal even without exact duplication.

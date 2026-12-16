@@ -22,20 +22,41 @@ Reddit marketing is the practice of building brand presence, trust, and traffic 
 
 Unlike Instagram or LinkedIn, there is no brand-profile play. What works is one of three approaches: participating in conversations as a knowledgeable human, running precisely targeted paid ads against subreddit communities or keyword searches, or seeding content that the community itself wants to upvote. A single upvoted comment answering a specific question can generate qualified traffic for three to five years as the thread ranks in Google. That is the core leverage point no other platform offers.
 
-<Mermaid chart={`graph TD
-    A[Choose 3-5 Target Subreddits] --> B[Lurk and Read Rules for 2 Weeks]
-    B --> C{Account Ready?}
-    C -- No: Under 90 days or 1000 karma --> D[Build Karma with Helpful Comments]
-    D --> C
-    C -- Yes --> E[Own a Problem in the Community]
-    E --> F[9 Helpful Comments : 1 Brand Mention]
-    F --> G{Channel Strategy}
-    G --> H[Organic: Answer Questions and AMA]
-    G --> I[Paid: Reddit Ads via Keyword and Subreddit Targeting]
-    G --> J[SEO: Seed Intent-Matched Thread Titles for Google]
-    H --> K[Community Trust and Word of Mouth]
-    I --> L[High-Intent Clicks at Low CPC]
-    J --> M[Long-Tail Google Rankings for Years]`} />
+<VerticalFlow
+  title="Participating in a subreddit"
+  icon="Share2"
+  nodes={{
+    "A": "Choose 3-5 Target Subreddits",
+    "B": "Lurk and Read Rules for 2 Weeks",
+    "C": "Account Ready?",
+    "D": "Build Karma with Helpful Comments",
+    "E": "Own a Problem in the Community",
+    "F": "9 Helpful Comments : 1 Brand Mention",
+    "G": "Channel Strategy",
+    "H": "Organic: Answer Questions and AMA",
+    "I": "Paid: Reddit Ads via Keyword and Subreddit Targeting",
+    "J": "SEO: Seed Intent-Matched Thread Titles for Google",
+    "K": "Community Trust and Word of Mouth",
+    "L": "High-Intent Clicks at Low CPC",
+    "M": "Long-Tail Google Rankings for Years"
+  }}
+  decisions={["C","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No: Under 90 days or 1000 karma"],
+    ["D","C"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["G","I"],
+    ["G","J"],
+    ["H","K"],
+    ["I","L"],
+    ["J","M"]
+  ]}
+/>
 
 ## Why It Matters (with data)
 

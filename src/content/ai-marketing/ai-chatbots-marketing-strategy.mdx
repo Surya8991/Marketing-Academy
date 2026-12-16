@@ -62,14 +62,28 @@ Here's the practical test before you turn a bot on anywhere: can this bot answer
 
 Not every chatbot needs a language model. A rule-based flow, a fixed decision tree of buttons and branches, is faster to build, impossible to jailbreak, and perfectly reliable for narrow, predictable jobs: booking a demo, checking order status, routing by department.
 
-<Mermaid chart={`flowchart TD
-  A["What is the visitor's question?"]
-  A --> B{"Predictable and narrow?"}
-  B -- Yes --> C["Rule-based decision tree"]
-  B -- No, open-ended --> D["LLM-powered chat"]
-  C --> E["Fast, reliable, zero hallucination risk"]
-  D --> F["Handles novel questions, feels human"]
-  D --> G["Needs guardrails and a knowledge source"]`} />
+<VerticalFlow
+  title="Routing a chatbot question"
+  icon="Zap"
+  nodes={{
+    "A": "What is the visitor's question?",
+    "B": "Predictable and narrow?",
+    "C": "Rule-based decision tree",
+    "D": "LLM-powered chat",
+    "E": "Fast, reliable, zero hallucination risk",
+    "F": "Handles novel questions, feels human",
+    "G": "Needs guardrails and a knowledge source"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No, open-ended"],
+    ["C","E"],
+    ["D","F"],
+    ["D","G"]
+  ]}
+/>
 
 An LLM-powered bot earns its cost when the question space is genuinely open-ended, a prospect asking "how does this compare to what we're using now" or "would this work for a 40-person team with three locations." Rule-based trees can't cover that; they either misfire on unexpected phrasing or dump the visitor into "I didn't understand that, let me get someone" ([Robylon, 2025](https://www.robylon.ai/blog/rule-based-vs-ai-powered-chatbots-2025)).
 

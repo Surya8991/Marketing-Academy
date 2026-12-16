@@ -40,15 +40,31 @@ Imagine 40 people complete a trial registration, but a duplicated tag records tw
 
 With $800 in advertising spend, that would look like $10 per registration. After reconciling the 40 registrations, the cost is $20 each.
 
-<Mermaid chart={`flowchart TD
-    A[Create GA4 Property] --> B[Add Web Data Stream]
-    B --> C[Install via Google Tag Manager]
-    C --> D[Review data retention]
-    D --> E[Test internal traffic filter]
-    E --> F[Mark Key Events]
-    F --> G[Register Custom Dimensions]
-    G --> H[Verify in DebugView]
-    H --> I[GA4 is Production-Ready]`} />
+<VerticalFlow
+  title="Setting up a GA4 property"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Create GA4 Property",
+    "B": "Add Web Data Stream",
+    "C": "Install via Google Tag Manager",
+    "D": "Review data retention",
+    "E": "Test internal traffic filter",
+    "F": "Mark Key Events",
+    "G": "Register Custom Dimensions",
+    "H": "Verify in DebugView",
+    "I": "GA4 is Production-Ready"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 ## The Setup Playbook, Step by Step
 
@@ -156,13 +172,26 @@ Use recommended names and their expected parameters for common actions. Check fo
 
 A custom name like `product_purchased` lacks the standard meaning of `purchase` in ecommerce reports. A custom event can still be marked as a key event.
 
-<Mermaid chart={`flowchart LR
-    A[User Action] --> B{Recommended event exists?}
-    B -- Yes --> C[Use recommended event and parameters]
-    B -- No --> D[Choose custom event name]
-    C --> E[Verify in DebugView]
-    D --> E
-    E --> F[Check reports after processing]`} />
+<LessonFlow
+  title="From a user action to a GA4 report"
+  icon="Activity"
+  blocks={[
+    {
+      heading: "Is there a recommended event for this action?",
+      routes: [
+        ["Yes", "Use the recommended event and parameters"],
+        ["No", "Choose a custom event name"],
+      ],
+    },
+    {
+      symbols: ["BadgeCheck", "ChartColumn"],
+      steps: [
+        "Verify in DebugView",
+        "Check reports after processing",
+      ],
+    },
+  ]}
+/>
 
 ## Common Mistakes That Break Your Data
 

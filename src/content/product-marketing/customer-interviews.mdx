@@ -41,14 +41,28 @@ The Product Marketing Alliance 2025 benchmark found that 41% of companies operat
 
 ## The Interview Process
 
-<Mermaid chart={`graph TD
-    A[Identify Interview Cohort] --> B[Recruit Participants]
-    B --> C[Run Structured Interview]
-    C --> D[Transcribe and Tag Themes]
-    D --> E[Share Findings Cross-Functionally]
-    E --> F[Update Positioning / Roadmap / Enablement]
-    F --> G[Measure Win Rate and Retention Impact]
-    G --> A`} />
+<VerticalFlow
+  title="Planning customer interviews"
+  icon="Users"
+  nodes={{
+    "A": "Identify Interview Cohort",
+    "B": "Recruit Participants",
+    "C": "Run Structured Interview",
+    "D": "Transcribe and Tag Themes",
+    "E": "Share Findings Cross-Functionally",
+    "F": "Update Positioning / Roadmap / Enablement",
+    "G": "Measure Win Rate and Retention Impact"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 ### Step 1: Identify who to interview
 

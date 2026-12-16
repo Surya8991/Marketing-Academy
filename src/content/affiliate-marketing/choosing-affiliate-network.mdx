@@ -24,12 +24,26 @@ The cost of that convenience is twofold: a recurring platform fee plus a percent
 
 Running your own in-house program (using a tool like Rewardful, Tapfiliate, or a custom-built tracker) flips that equation. You own the affiliate relationships directly, negotiate custom terms per partner, and keep 100% of what would have been the network's cut.
 
-<Mermaid chart={`graph TD
-    A[Launching an\naffiliate program] --> B{Need fast discovery\nof affiliates?}
-    B -->|Yes, limited time/team| C[Join a network\nShareASale, Impact, CJ]
-    B -->|No, have time to recruit| D[Run direct program\nRewardful, Tapfiliate, custom]
-    C --> E[Pay platform fee\n+ commission cut]
-    D --> F[Own the tooling\nown the relationships]`} />
+<VerticalFlow
+  title="Choosing an affiliate network"
+  icon="Link2"
+  nodes={{
+    "A": "Launching an affiliate program",
+    "B": "Need fast discovery of affiliates?",
+    "C": "Join a network ShareASale, Impact, CJ",
+    "D": "Run direct program Rewardful, Tapfiliate, custom",
+    "E": "Pay platform fee + commission cut",
+    "F": "Own the tooling own the relationships"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, limited time/team"],
+    ["B","D","No, have time to recruit"],
+    ["C","E"],
+    ["D","F"]
+  ]}
+/>
 
 The tradeoff is not really about company size. A well-funded startup with strong affiliate relationships already (from founder networks or past partnerships) can go direct on day one; a large brand with no affiliate experience might still want a network's training wheels.
 

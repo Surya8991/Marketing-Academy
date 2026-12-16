@@ -57,15 +57,29 @@ Use webinars when:
 
 A successful webinar program has five phases. Skipping any one of them cuts the pipeline value of the event significantly.
 
-<Mermaid chart={`flowchart TD
-    A[Choose Specific Topic] --> B[Build Registration Page]
-    B --> C[Promote for 3 Weeks via Email and LinkedIn]
-    C --> D[Send 3-Touch Reminder Sequence]
-    D --> E[Run 45-Minute Session with Live Q and A]
-    E --> F[Follow Up Within 24 Hours]
-    F --> G[Repurpose Recording into Clips, Emails, Blog Posts]
-    G --> H[Route Hot Leads to Sales]
-`} />
+<VerticalFlow
+  title="Planning and running a webinar"
+  icon="FileText"
+  nodes={{
+    "A": "Choose Specific Topic",
+    "B": "Build Registration Page",
+    "C": "Promote for 3 Weeks via Email and LinkedIn",
+    "D": "Send 3-Touch Reminder Sequence",
+    "E": "Run 45-Minute Session with Live Q and A",
+    "F": "Follow Up Within 24 Hours",
+    "G": "Repurpose Recording into Clips, Emails, Blog Posts",
+    "H": "Route Hot Leads to Sales"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ### Phase 1: Topic Selection
 
