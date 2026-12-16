@@ -73,7 +73,9 @@ Not every chatbot needs a language model. A rule-based flow, a fixed decision tr
 
 An LLM-powered bot earns its cost when the question space is genuinely open-ended, a prospect asking "how does this compare to what we're using now" or "would this work for a 40-person team with three locations." Rule-based trees can't cover that; they either misfire on unexpected phrasing or dump the visitor into "I didn't understand that, let me get someone" ([Robylon, 2025](https://www.robylon.ai/blog/rule-based-vs-ai-powered-chatbots-2025)).
 
-The catch: an LLM answering pre-sales questions must be grounded in your actual product docs, pricing, and policies (retrieval, not free improvisation), or it will confidently invent a feature you don't have. Give it a narrow, current knowledge base and a clear instruction to say "I'm not sure, let me get you a person" rather than guess. Most teams end up running both engines side by side, rules for the predictable 80%, LLM for the open-ended 20%, which is exactly the hybrid approach now standard across mature implementations ([Mindflight AI, 2025](https://www.mindflight.be/blog/best-practices-designing-lead-qualification-chatbot/)).
+[Google Cloud’s Dialogflow CX guide](https://docs.cloud.google.com/dialogflow/cx/docs/generative-deterministic) describes ways to combine fixed conversation paths with generated answers. For example, a bot could follow a fixed sequence to book a demo and search approved product documentation to answer questions about multiple locations.
+
+If the documentation says nothing about a visitor’s setup, offer a human handoff. Test that path with a question about a feature your product does not offer.
 
 ---
 
@@ -148,7 +150,6 @@ Review both sides of the ledger monthly. A chatbot that only reports its wins is
   { title: "75% of Consumers Left Frustrated by AI Customer Service", url: "https://cxmtoday.com/news/75-of-consumers-left-frustrated-by-ai-customer-service/", type: "article", free: true, note: "2025 survey data on AI chat frustration and trust erosion" },
   { title: "Consumer Sentiment Towards AI Evolves, 2025", url: "https://www.qualtrics.com/research/consumer-sentiment-ai-evolves-global/", type: "article", free: true, note: "Qualtrics XM Institute research on AI disclosure and trust" },
   { title: "Rule-Based vs AI-Powered Chatbots in 2026", url: "https://www.robylon.ai/blog/rule-based-vs-ai-powered-chatbots-2025", type: "article", free: true, note: "Practical comparison of decision-tree bots and LLM-powered chat" },
-  { title: "Best Practices for Designing a Lead Qualification Chatbot", url: "https://www.mindflight.be/blog/best-practices-designing-lead-qualification-chatbot/", type: "article", free: true, note: "Hybrid rule-based and LLM flow design patterns" },
   { title: "HubSpot, Conversational Marketing Guide", url: "https://blog.hubspot.com/marketing/conversational-marketing", type: "article", free: true, note: "Foundational strategy guide for chat-based lead generation" },
   { title: "DeepLearning.AI, Building Systems with the ChatGPT API", url: "https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/", type: "course", free: false, note: "Hands-on course on grounding LLM chat in real data sources" },
   { title: "WsCube Tech, AI Chatbots for Marketing (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AI+Chatbots+for+Marketing", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

@@ -14,9 +14,9 @@ A cloud data warehouse is a managed SQL database built for analytics, not transa
 
 ## Why It Matters (with data)
 
-The global cloud data warehouse market hit roughly 26.8 billion dollars in 2024, with marketing called out as one of the fastest-growing use cases for warehouse-native data activation [MEXC News](https://www.mexc.co/news/897474). As of 2026, Snowflake holds about an 18.33 percent share of enterprise warehousing, while Databricks is growing 57 percent year over year on AI and ML workloads [Technology Match](https://technologymatch.com/blog/snowflake-vs-databricks-vs-bigquery-a-guide-for-it-leaders-in-2026). In 2026 sources, more than 90 percent of enterprises used some form of data warehousing, most of it cloud.
+Suppose an ad campaign brings in 200 orders, but your billing system later records 30 refunds. Joining order IDs lets you see which channels still delivered revenue after those refunds.
 
-For marketing specifically, the GA4 to BigQuery export is the entry drug. It streams every raw event row, unsampled, uncapped by the 14-month UI limit, and free for standard properties [OWOX](https://www.owox.com/blog/articles/google-analytics-4-to-bigquery-guide). Google shipped `session_traffic_source_last_click` to the export schema on July 17, 2024 and a `cross_channel_campaign` sub-record on October 9, 2024, finally making warehouse-side attribution match what the UI shows [Digital Applied](https://www.digitalapplied.com/blog/ga4-bigquery-export-2026-marketing-analytics-reference).
+[Google’s BigQuery Export guide](https://support.google.com/analytics/answer/9358801) explains how to combine raw Analytics events with other data. Standard properties can export up to **one million events** in a daily batch, so check event volume before promising a complete daily report.
 
 ## How It Works / The Playbook
 
@@ -28,7 +28,7 @@ For marketing specifically, the GA4 to BigQuery export is the entry drug. It str
 6. **Govern cost early.** BigQuery charges per TB scanned, Snowflake per warehouse second. Partition tables by date, cluster by `user_pseudo_id`, and never `SELECT *` on raw events.
 
 <Callout type="example">
-Instacart publicly migrated its marketing and growth analytics onto Snowflake and uses reverse ETL to sync warehouse-built audiences into ad platforms. Hightouch case studies and Snowflake's own customer pages describe teams replacing fragmented CDP setups with warehouse-native activation, cutting audience build times from days to hours and consolidating spend across MarTech. See the pattern documented in [Snowflake and BigQuery reshaping MarTech architecture](https://www.mexc.co/news/897474).
+[Hightouch’s JAKALA case study](https://hightouch.com/customers/jakala) describes how a fashion brand replaced manual audience uploads with segments built from its warehouse. Hightouch reported a 20% lower cost per action during peak campaigns, a result specific to that implementation.
 </Callout>
 
 ## Common Mistakes
@@ -50,7 +50,6 @@ Instacart publicly migrated its marketing and growth analytics onto Snowflake an
   { title: "GA4 to BigQuery: 2025 Step-by-Step Guide (OWOX)", url: "https://www.owox.com/blog/articles/google-analytics-4-to-bigquery-guide", type: "article", free: true },
   { title: "GA4 BigQuery Export 2026 Marketing Analytics Reference", url: "https://www.digitalapplied.com/blog/ga4-bigquery-export-2026-marketing-analytics-reference", type: "article", free: true },
   { title: "Snowflake vs Databricks vs BigQuery for IT Leaders 2026", url: "https://technologymatch.com/blog/snowflake-vs-databricks-vs-bigquery-a-guide-for-it-leaders-in-2026", type: "article", free: true },
-  { title: "Data Warehouse-Native Marketing (MEXC News)", url: "https://www.mexc.co/news/897474", type: "article", free: true },
   { title: "GA4 BigQuery Export Docs (Google)", url: "https://support.google.com/analytics/answer/9358801", type: "docs", free: true },
   { title: "dbt - Modeling layer for the warehouse", url: "https://www.getdbt.com/", type: "tool", free: true },
   { title: "WsCube Tech, Data Warehouses for Marketers (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Data+Warehouses+for+Marketers", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

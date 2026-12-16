@@ -14,7 +14,7 @@ In 2025, the average B2B SaaS product activates fewer than 4 in 10 new signups. 
 ## Quick Summary
 
 - AARRR (Acquisition, Activation, Retention, Referral, Revenue) maps the full user journey into five measurable stages.
-- The median activation rate across B2B SaaS is just 37%, meaning most of your ad spend evaporates before users see any value. [Source: Userpilot 2024](https://userpilot.com/blog/user-activation-rate-benchmark-report-2024/)
+- [Userpilot found an average activation rate of 37.5%](https://userpilot.com/blog/user-activation-for-saas/) across 62 companies. Decide what counts as first value before comparing your product with that benchmark.
 - Fixing one mid-funnel stage (like Activation) compounds benefits to every stage below it at zero extra acquisition cost.
 - The correct order to fix stages is: Retention first, then Activation, then Referral, then Revenue, then Acquisition last.
 - 90% of startups fail within five years, and a broken customer lifecycle is the most common root cause. [Source: Purchasely 2025](https://www.purchasely.com/blog/aarrr-framework-pirate-metrics-complete-guide-for-2025)
@@ -33,7 +33,7 @@ Think of it as a series of doors. Every new user starts outside and must walk th
 
 The data on broken funnels is stark:
 
-- The average user activation rate across 62 B2B companies is **37.5%**, and the median is **37%**. In sectors like FinTech and HR, it collapses to 5-8%. [Userpilot, 2024](https://userpilot.com/blog/user-activation-rate-benchmark-report-2024/)
+- [Userpilot’s SaaS sample](https://userpilot.com/blog/user-activation-for-saas/) ranged from **5%** activation for financial technology products to **54.8%** for AI and machine learning products. Two products can ask very different things of new users.
 - Amplitude's 2025 benchmark data (from 2,600+ companies) found that **over 98% of users who never hit a value milestone churn within two weeks.**
 - B2B SaaS companies report an average annual retention rate of 74%, with top performers achieving net revenue retention above 120%. [SaaS Metrics Benchmarks 2025](https://www.rockingweb.com.au/saas-metrics-benchmark-report-2025/)
 - CB Insights' 2024 analysis of 431 failed VC-backed startups found that **43% failed due to poor product-market fit**, which almost always shows up first as low Activation and Retention, not low Acquisition.
@@ -79,7 +79,7 @@ Every product has a distinct activation event. You have to find yours through da
 - **Slack:** a team that sent 2,000 messages considered itself genuinely activated.
 - **Duolingo:** completing the first lesson and setting a daily streak goal is the activation milestone.
 
-With an industry median of 37%, Activation is almost always the highest-leverage stage to improve. Doubling your activation rate doubles the output of every stage below it with no additional acquisition spend.
+If you double activation and every later conversion rate holds steady, you double the number of people who reach the end of the funnel. Check that the additional users keep coming back.
 
 **What to track:** percentage of signups who complete the activation event within 24 hours, 3 days, and 7 days.
 
@@ -149,7 +149,7 @@ Most teams optimize the wrong stage for months. Use this decision tree to find y
 flowchart LR
   S[Start] --> Q1{Day 30 retention\nbelow 20%?}
   Q1 -- Yes --> FIX1[Fix Retention first]
-  Q1 -- No --> Q2{Activation rate\nbelow 37%?}
+  Q1 -- No --> Q2{Activation rate\nbelow your target?}
   Q2 -- Yes --> FIX2[Fix Activation next]
   Q2 -- No --> Q3{K-factor\nbelow 0.5?}
   Q3 -- Yes --> FIX3[Build Referral loop]
@@ -210,7 +210,7 @@ The lesson: Activation is not a single event. It is a sequence of small wins tha
 
 ## Key Takeaways
 
-- The industry median activation rate is 37%. If yours is lower, fixing Activation is worth more than any new ad campaign.
+- Compare your activation rate against your own baseline. Userpilot’s sample average of 37.5% gives context, but the action you choose can change the rate dramatically.
 - 98% of users who never hit a value milestone churn within two weeks. Your onboarding sequence is a retention investment, not just a UX detail.
 - Fix stages in this order: Retention, then Activation, then Referral, then Revenue, then Acquisition. Working the funnel in reverse prevents you from scaling a leaky bucket.
 - Every great referral loop has three parts: a trigger, a mechanic, and an incentive. None of the three happens by accident.
@@ -225,7 +225,7 @@ AARRR stands for Acquisition, Activation, Retention, Referral and Revenue. Dave 
 
 ### What is a good activation rate?
 
-The median activation rate across B2B SaaS is 37%, per Userpilot's 2024 benchmark of 62 B2B companies. If yours is lower, fixing Activation is worth more than any new ad campaign.
+Userpilot found an average activation rate of 37.5% across 62 companies. A useful target for your team starts with a specific action, a fixed time window and your own baseline.
 
 ### Which AARRR stage should I fix first?
 
@@ -248,13 +248,6 @@ The healthy target is 3 to 1 or higher. If lifetime value is below 3x customer a
     url: "https://www.purchasely.com/blog/aarrr-framework-pirate-metrics-complete-guide-for-2025",
     type: "article",
     note: "Comprehensive 2025 guide covering all five stages with modern SaaS and mobile app examples including Duolingo, Strava, and Uber.",
-    free: true,
-  },
-  {
-    title: "User Activation Rate Benchmark Report 2024, Userpilot",
-    url: "https://userpilot.com/blog/user-activation-rate-benchmark-report-2024/",
-    type: "article",
-    note: "Data from 62 B2B companies showing industry-wide activation rates by sector and company size. Essential reading before you set activation targets.",
     free: true,
   },
   {

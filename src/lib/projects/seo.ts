@@ -24,11 +24,11 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       id: "keyword-research-export-audit",
       tier: "core",
       archetype: "audit",
-      title: "The Prioritization Call: Auditing a Real Keyword Export",
+      title: "The Prioritization Call: Auditing a Sample Keyword Export",
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Given a real 40-keyword export with volume, difficulty, CPC, intent, and current rank, apply the lesson's evaluation framework to decide which keywords deserve new content, which are a fast fix on a page you already rank for, and which are a high-volume trap for a site without page-one authority yet.",
+        "Use the 40-keyword practice export to choose new content, identify pages worth improving and explain which high-volume terms you would defer.",
       companyId: "freshworks",
       scenario:
         "You're the marketing analyst continuing the demand test from the paid-search Learning Phase simulation: Freshworks, the Chennai-founded, Nasdaq-listed B2B SaaS company (FRSH), is validating a prospective remote-team project-management add-on. The search campaign proved there's click demand. Now leadership wants an organic acquisition plan so they're not paying Google for every visitor forever. You've pulled a 40-keyword export from the team's target list, complete with current rank, and you have one quarter's content budget to allocate.",
@@ -43,7 +43,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       skills: ["Keyword Research", "Search Intent", "Content Prioritization", "Google Search Console"],
       keyQuestion:
-        "Given a real keyword export, which terms deserve a new page, which need a quick on-page fix, and which should be declined this quarter?",
+        "Which terms deserve a new page, which need a quick on-page fix, and which should be declined this quarter?",
       prerequisites: [
         "Basic familiarity with spreadsheets (sorting and filtering columns)",
         "Access to a Google Search Console property, for the quick-win step",
@@ -51,7 +51,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       terminology: [
         {
           term: "Keyword Difficulty (KD)",
-          definition: "a 0-100 score estimating how hard it would be to rank on page one for a term, based on the backlink strength of pages currently ranking.",
+          definition: "a tool's estimate of how difficult it may be to rank for a term. This export uses a scale from 0 to 100.",
         },
         {
           term: "Search Intent",
@@ -64,7 +64,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Filtering by search intent before filtering by anything else",
           lessonAnchor: "stage-3-filter-by-intent",
           theoryRecap:
-            "The lesson's Stage 3 splits every keyword into informational, navigational, commercial, or transactional intent, and cites SparkToro's 2024 data that 52.65% of searches are informational and only 0.69% are transactional. Intent tells you what kind of page to build, not just which words to use.",
+            "Stage 3 separates informational, navigational, commercial and transactional searches. The task behind the query helps determine which kind of page to build.",
           question:
             "Sorted by intent, this export has 24 commercial rows, 13 informational rows, 2 transactional rows, and 1 navigational row. Which bucket gets a dedicated landing page this quarter, and which is blog-post fodder that will never be the target of a sales page?",
           toolName: "Google Sheets",
@@ -114,34 +114,34 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring realistic targets with the volume/difficulty/relevance table",
           lessonAnchor: "stage-4-evaluate-and-prioritize",
           theoryRecap:
-            "The lesson's Stage 4 table sets a sweet spot of 100-2,000 monthly searches and KD under 30 for a new site, and its worked example contrasts an unrealistic 33,100-search/KD-62 term against a realistic 1,300-search/KD-17 alternative.",
+            "Stage 4 compares volume, difficulty and relevance. For this exercise, use KD below 35 as a first filter for the quarterly shortlist. Check the current results before making a commitment.",
           question:
-            "Of the commercial rows in this export that aren't ranking yet (current_rank is blank), which two are realistic new-page targets this quarter, and which two are the 'best coffee maker' trap, tempting because of the big number, unrealistic because of the difficulty score?",
+            "Which two unranked commercial rows would you investigate first under this quarter's KD filter, and which two higher-volume rows would you defer?",
           toolName: "Google Sheets",
           where: "Same sheet, filter `current_rank` blank and `intent` = commercial, sort by difficulty ascending.",
           procedure: [
             "Filter to commercial rows where current_rank is blank (not yet ranking at all)",
             "Sort by difficulty ascending",
-            "Flag anything under KD 35 with real volume as a realistic Q1 target",
+            "Shortlist unranked commercial rows below KD 35 for further review",
             "Flag anything with the highest volume in the filtered list and check its KD before getting excited about it",
           ],
           outputSample:
             "REALISTIC now (KD under 35, real buyer intent, not yet ranking)\n" +
             "  project management software pricing          880 vol   KD 29   cpc $5.50    rank —\n" +
             "  project management software for agencies      480 vol   KD 34   cpc $16.20   rank —\n\n" +
-            "THE TRAP (big number, no realistic shot without existing authority)\n" +
+            "DEFER (above the exercise's difficulty threshold)\n" +
             "  free project management tools               18,100 vol   KD 58   cpc $3.10    rank —\n" +
             "  enterprise project management software        1,900 vol   KD 62   cpc $18.40   rank —",
           healthy:
             "Greenlighting the pricing page and the agencies page as this quarter's two new landing pages, both under KD 35.",
           unhealthy:
-            "Greenlighting 'free project management tools' first because 18,100 dwarfs every other number in the sheet, without registering that KD 58 puts it out of reach for a site with no existing authority in this niche.",
+            "Choosing 'free project management tools' first because of its 18,100 searches, without checking whether you offer a free product.",
           interpret:
-            "KD 58-62 in a competitive commercial SaaS niche needs a backlink profile this site doesn't have yet, exactly the lesson's 'best coffee maker' logic. KD 29-34 pages are winnable within a quarter or two, which is the actual planning horizon leadership asked for.",
+            "The pricing and agencies queries pass this exercise's filter. Check that you can answer pricing questions and show real agency workflows before commissioning either page.",
           soWhat: [
             {
               symptom: "Leadership wants to chase the 18,100-search term first because it's the biggest number in the sheet",
-              action: "Show them the KD score and reframe it as a 12-18 month goal once backlinks exist, not this quarter's deliverable",
+              action: "Compare the current results with what your team can offer before committing to a timeline",
               effort: "30 min",
             },
             {
@@ -157,7 +157,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Treating search volume as the only metric that matters (Mistake 2)",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Mistake 2 warns that a 50-search keyword describing a ready-to-buy searcher is worth more than a 5,000-search keyword that never converts, and that CPC is a live signal advertisers pay for that answer.",
+            "Mistake 2 explains how a term with 50 searches could drive more orders than one with 5,000. Use CPC as a clue to advertiser demand and verify your own sales.",
           question:
             "Sorted by CPC, the top of this sheet looks nothing like the top by volume. What does the highest-CPC row tell you that the highest-volume row can't?",
           toolName: "Google Sheets",
@@ -181,16 +181,16 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Sorting the content calendar by volume alone and writing 'project management templates' (14,800 vol, informational, low CPC) ahead of 'project management software for agencies' (480 vol, $16.20 CPC) purely because the number looked bigger.",
           interpret:
-            "Advertisers only pay $14-18 per click when that click reliably turns into revenue. A high CPC on a low-volume term says the buyer at the other end is worth pursuing organically too, even though the raw traffic number looks unimpressive next to the head term.",
+            "High CPC suggests advertiser interest. Check trial signups and revenue to see whether these visitors become customers.",
           soWhat: [
             {
               symptom: "Every keyword report leadership sees only shows monthly search totals",
-              action: "Add a CPC column to every keyword report from now on, it's the fastest available proxy for 'will this traffic actually buy'",
+              action: "Compare CPC with actual qualified leads before increasing the budget",
               effort: "5 min",
             },
             {
               symptom: "The content calendar is sorted purely by search volume",
-              action: "Re-sort next quarter's calendar by volume x CPC, not volume alone",
+              action: "Review intent, CPC and conversion data alongside volume",
               effort: "30 min",
             },
           ],
@@ -201,15 +201,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Fixing keywords you already rank for before chasing new ones (Mistake 3)",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Mistake 3 says to check Google Search Console for page-2/3 rankings before hunting new keywords: a single optimization pass (H1, meta description, a subheading) can move a ranking from position 15 to position 5 in weeks, the fastest keyword win available to any site.",
+            "Mistake 3 recommends reviewing queries that already bring impressions before writing new pages. Check which existing pages could better answer a searcher's question.",
           question:
             "Six rows in this export already rank positions 11-20. Which one is the fastest win the lesson describes, and which nearby row is a decoy that looks similar but isn't?",
           toolName: "Google Search Console",
           where: "Search Console > Performance > filter to queries ranking positions 11-20.",
           procedure: [
             "Cross-reference current_rank 11-20 against the export",
-            "Rule out anything already at KD 55+ (that's an authority problem, not an on-page one)",
-            "Pick the row closest to position 10 with the lowest difficulty score and real commercial volume",
+            "Set aside rows at KD 55 or higher for this exercise's first pass",
+            "Identify the commercial query nearest position 10 and compare its volume and difficulty with the alternatives",
           ],
           outputSample:
             "Rows currently ranking positions 11-20 (page 2 of Google, borderline)\n" +
@@ -220,14 +220,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  simple project management tool                1,600 vol   KD 33   cpc $6.70    rank 16\n" +
             "  task management software                     9,900 vol   KD 55   cpc $8.75    rank 17\n\n" +
             "Best quick-win candidate: 'project management software comparison', rank 11, KD 38 —\n" +
-            "one spot off page 1, real commercial volume, and a difficulty score a page with any\n" +
-            "existing authority can realistically clear.",
+            "it is closest to the top ten and has an estimated 1,900 monthly searches.",
           healthy:
             "Opening the page that already ranks 11 and rewriting its title, H1, and opening paragraph before writing a single new article this sprint.",
           unhealthy:
             "Commissioning a brand-new 2,000-word article targeting 'project management software' (rank 14, KD 78) because it has the biggest volume in the sheet, the same trap as Step 2, now applied to a page decision instead of a content decision.",
           interpret:
-            "Ranking position 11 usually means Google already trusts this page for the topic; the missing piece is almost always an on-page signal, not more backlinks. That makes this the cheapest ranking gain available anywhere in the sheet.",
+            "Position 11 gives us a reason to review this page. Compare its examples and features with the current results, then measure clicks after making changes.",
           soWhat: [
             {
               symptom: "The 'project management software comparison' page has sat at rank 11 for months",
@@ -248,7 +247,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Google Search Console",
             role: "Find and confirm which keywords you already rank for on page 2 or 3",
-            why: "Free, and the only tool that shows YOUR actual current ranking position per query, which the exported spreadsheet snapshot can go stale without.",
+            why: "Check average position, clicks and impressions for a query over the same date range.",
             required: true,
             lastVerified: "2026-08-12",
           },
@@ -276,7 +275,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page prioritization memo: 2 new pages to brief this quarter (with why), 1 existing page to fix this week (with the exact on-page change), and 1 high-volume keyword to explicitly decline, with the KD-based reason written out.",
       sampleOutput:
-        "Applying the same four-step lens to Zillow's own early keyword sheet (illustrative): 'zestimate accuracy' (rank 9, moderate KD) got the on-page fix this sprint instead of a new page. 'home value calculator free' (huge volume, KD 70+) was logged as an 18-month authority goal, not a Q1 deliverable. 'home value estimator for a divorce settlement' (tiny volume, high commercial intent, high CPC) got greenlit as new content because the searcher is clearly close to paying for a professional referral. The whole memo took 25 minutes once the sheet was sorted.",
+        "I would brief pricing and agencies pages if we can supply clear plan details and agency examples. I would update the existing comparison page with a feature table and defer the free tools query until we confirm we have a relevant free offer.",
       successCriteria: [
         "Correctly separated the 2 transactional and 24 commercial rows from the 13 informational/1 navigational rows before prioritizing anything",
         "Picked at least one KD-under-35 unranked commercial row as a new-page target, not the highest-volume row in the sheet",
@@ -289,7 +288,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       whatToLookFor: [
         { label: "Intent", detail: "Does the keyword's intent match a landing page, or is it blog/help-center fodder?" },
         { label: "Difficulty vs authority", detail: "Is the keyword difficulty score realistic for a site with the marketer's current backlink profile?" },
-        { label: "Commercial signal beyond volume", detail: "Does CPC suggest advertisers are paying for clicks that convert, even though the raw volume looks modest?" },
+        { label: "Commercial signal beyond volume", detail: "Do signups or sales support the advertiser interest suggested by CPC?" },
         { label: "Existing rank", detail: "Is there a page already ranking on page two that a light on-page fix could push to page one?" },
       ],
       decision: {
@@ -302,18 +301,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "Wait until a paid tool confirms the difficulty score before doing anything", correct: false },
         ],
         explanation:
-          "The rank-11 page already has Google's trust for this topic and is one on-page fix away from page one. The 18,100-volume term is KD 58, which this project's framework treats as a 12-18 month authority build, not a one-sprint deliverable. Splitting effort under-resources the achievable win, and the free Search Console and spreadsheet data already used here doesn't need a paid tool to confirm.",
+          "The comparison page already appears near the top ten. Review the introduction and headings for clarity, then compare clicks after the update. The free tools query needs a separate check for product fit.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "This quarter's content budget should fund the pricing page (880 vol, KD 29) and the agencies page (480 vol, KD 34) as new landing pages, both realistic targets for a site without established authority. In parallel, the 'project management software comparison' page already ranking #11 should get an immediate title, H1, and opening-paragraph rewrite, the fastest ranking gain available in this sheet. 'Free project management tools' (18,100 vol, KD 58) should be explicitly declined for this quarter and logged as a 12-18 month goal once the site has a stronger backlink profile.",
+          "Investigate the pricing page (880 searches, KD 29) and agencies page (480 searches, KD 34). Update the comparison page at position 11 to make the feature comparison easier to find. Defer 'free project management tools' (18,100 searches, KD 58) until we confirm that the product can meet that need.",
       },
       commonMistakes: [
-        { mistake: "Prioritizing by raw search volume alone", explanation: "the 40,500-volume flagship term (KD 78) is a multi-year authority play, not a Q1 deliverable, while a 480-volume term with the right intent and CPC is winnable now." },
+        { mistake: "Prioritizing by raw search volume alone", explanation: "The 480-search query for agencies may be a closer fit for your offer than the broad term with 40,500 searches." },
         { mistake: "Writing a sales page for an informational query", explanation: "a searcher looking up 'project management methodology' wants a definition, not a demo request form, no matter how large the volume is." },
         { mistake: "Skipping the Search Console quick-win check", explanation: "commissioning brand-new content while a page already ranks #11 wastes budget on the hardest way to gain the same ranking territory." },
-        { mistake: "Treating every unranked commercial keyword as equally realistic", explanation: "KD 29 and KD 62 both look like 'commercial, not yet ranking' rows in a filtered view, but only one is winnable this quarter." },
+        { mistake: "Treating difficulty as a deadline", explanation: "KD helps narrow the shortlist. It cannot predict when a page will rank." },
       ],
       keyTakeaway:
         "Keyword research isn't about finding the biggest numbers, it's about matching each keyword's intent, difficulty, and buying signal to the right action: a new page, an existing-page fix, or a deliberate decline. The four-step lens in this project, intent first, then difficulty, then CPC, then existing rank, turns a flat spreadsheet into a defensible quarterly plan.",
@@ -326,46 +325,46 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given one new landing page to build and two competing keyword-targeting strategies, use the lesson's own cited numbers (the long-tail traffic share, the Airbnb location-keyword case, the realistic-target framework) to decide which strategy actually gets the page found, and defend the call in writing.",
+        "Compare a broad query with six specific searches and decide which user need to serve with one new page.",
       companyId: "policybazaar",
       scenario:
-        "PolicyBazaar (PB Fintech) built its entire acquisition engine on SEO- and comparison-content, not brand advertising, on its way to a ~$6.9B market cap at listing. You're briefing a new landing page for their term-insurance vertical, and two strategies are on the table. Strategy A targets the single broad head term everyone assumes matters. Strategy B targets a cluster of six specific, lower-volume phrases nobody else bothers writing pages for.",
+        "In this simulation, you have budget for one new page in PolicyBazaar's term insurance section. Strategy A targets the broad term 'term insurance'. Strategy B starts with six related queries. All volumes and difficulty scores below are illustrative.",
       brief:
-        "Read both strategies' numbers side by side, apply the lesson's long-tail math, and pick a winner, or a defensible hybrid, backed by the lesson's own cited evidence rather than a gut call.",
+        "Compare the numbers, then pick one searcher's task for the page. Explain what you would leave out and why.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Comparing a head term against a long-tail cluster using the lesson's own realistic-target framework",
-        "Applying the Airbnb long-tail case to justify the cluster strategy",
+        "Comparing search volume, difficulty and relevance",
+        "Choosing one page or separate pages by search intent",
       ],
       skills: ["Keyword Strategy", "Long-Tail SEO", "Competitive Analysis"],
       keyQuestion:
         "Should a new page with no existing authority target one high-volume head term or a cluster of long-tail phrases?",
       prerequisites: [
         "Understanding of keyword difficulty (KD) and search volume basics",
-        "Familiarity with the realistic-target framework from the keyword-research lesson",
+        "Familiarity with how to identify the task behind a search",
       ],
       terminology: [
         {
           term: "Long-Tail Keyword",
-          definition: "a longer, more specific search phrase with lower individual volume but, collectively, a higher traffic share and lower competition than a broad head term.",
+          definition: "a query with relatively few searches. Check competition separately, even for very specific phrases.",
         },
       ],
       steps: [
         {
           stepId: "step-1-head-vs-cluster",
-          concept: "Comparing a head term against a long-tail cluster using the lesson's own realistic-target framework",
+          concept: "Comparing search volume, difficulty and relevance",
           lessonAnchor: "stage-4-evaluate-and-prioritize",
           theoryRecap:
-            "The lesson's worked example contrasts 'best coffee maker' (33,100 vol, KD 62, unrealistic) against 'best mini coffee maker' (1,300 vol, KD 17, realistic), and the site-wide callout notes long-tail keywords collectively drive 70% of all search traffic despite each one being small on its own.",
+            "Stage 4 asks you to compare volume, difficulty and relevance. The coffee subscription example shows why a popular equipment query could attract the wrong audience.",
           question:
-            "Strategy A targets 'term insurance' alone. Strategy B targets a cluster of six long-tail phrases. Which does the lesson's framework favor for a page with no existing authority in this vertical?",
+            "Which of the six specific queries would you investigate first, and what could the head term's volume hide?",
           toolName: "Google Sheets",
           where: "A side-by-side spreadsheet, Strategy A vs. Strategy B columns, illustrative volumes for a hypothetical new page.",
           procedure: [
             "List Strategy A's single head term with its estimated volume and difficulty",
             "List all six of Strategy B's long-tail phrases with their estimated volume and difficulty",
-            "Sum Strategy B's total volume and average its difficulty",
-            "Compare both totals against the lesson's KD-under-30 realistic-target bar",
+            "Sum the six volume estimates and calculate the mean KD as a summary of the rows",
+            "Compare each query's intent with what the proposed page can deliver",
           ],
           outputSample:
             "Strategy A — single head term (illustrative volume/difficulty, unmeasured)\n" +
@@ -378,23 +377,22 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  'term insurance without medical test'             1,100 vol/mo   KD 28\n" +
             "  'term insurance claim settlement ratio'           2,400 vol/mo   KD 26\n" +
             "  Cluster total:                                    7,230 vol/mo   avg KD 25\n\n" +
-            "Lesson's cited framework: KD under 30 is winnable for a new page; long-tail\n" +
-            "keywords collectively drive 70% of all search traffic (the lesson's own callout).",
+            "Check for overlapping demand before estimating how many people might visit.",
           healthy:
-            "Choosing Strategy B, or a hybrid (one comprehensive page built around the cluster, with the head term as an aspirational secondary target), mirroring the coffee-maker worked example's logic exactly.",
+            "Shortlist a specific query that the team can answer well. Check which types of pages already appear in the results.",
           unhealthy:
-            "Choosing Strategy A alone because 74,000 sounds better than 7,230, the same trap the lesson's Mistake 1 describes: chasing high-volume terms before the site has authority.",
+            "Picking the broad query on volume alone or promising a new page 7,230 visits a month.",
           interpret:
-            "7,230 combined long-tail volume at an average KD of 25 is achievable within months. 74,000 at KD 71 needs the kind of backlink profile a comparison-content business like PolicyBazaar didn't have when it started; that authority is exactly what the cluster strategy is designed to build first.",
+            "The six rows sum to 7,230 estimated searches. People may make several searches, and some searches generate no clicks. The mean KD of 25 describes the rows, but each query has its own competitors.",
           soWhat: [
             {
               symptom: "Leadership wants the page to target the biggest number available",
-              action: "Show them the coffee-maker table from the lesson side by side with these real KD scores",
+              action: "Show the difference between searches for a calculator and searches for a comparison",
               effort: "30 min",
             },
             {
               symptom: "There's no single obvious 'the' keyword for this page",
-              action: "Build one comprehensive page around the whole cluster, the lesson's 'also rank for' multiplier means a thorough page naturally ranks for related phrases too",
+              action: "Group the phrases by task, then check whether the same pages rank for each group",
               effort: "half day",
             },
           ],
@@ -402,38 +400,31 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-airbnb-precedent",
-          concept: "Applying the Airbnb long-tail case to justify the cluster strategy",
-          lessonAnchor: "real-company-examples",
+          concept: "Choosing one page or separate pages by search intent",
+          lessonAnchor: "how-to-choose-between-one-page-and-two",
           theoryRecap:
-            "The lesson's Airbnb case shows organic traffic growing approximately 400% between 2013 and 2016 after Airbnb targeted thousands of hyper-specific location phrases (like 'private room San Francisco Mission District') instead of competing head-on for 'hotels in New York', eventually ranking on page one for over 100,000 location-specific keywords.",
+            "In the lesson's rental example, two ways of asking for the same listings can share one page. Weekend stays and long leases need different details.",
           question:
-            "How does Airbnb's 100,000-keyword, ~400%-growth precedent translate into a one-paragraph justification for Strategy B in this brief?",
+            "Would the same page satisfy someone looking for a calculator and someone comparing term and whole life insurance?",
           toolName: "Notion",
-          where: "One paragraph in the strategy memo, citing the lesson's Airbnb numbers directly.",
+          where: "One paragraph in your strategy memo.",
           procedure: [
-            "Restate Airbnb's two real numbers: 100,000+ page-one long-tail rankings, ~400% organic traffic growth 2013-2016",
-            "Name the parallel: Booking.com and Expedia owned 'hotels in New York' the way established insurance aggregators or agents may already own 'term insurance'",
-            "State the translation: don't fight for the term the incumbents already own, out-cover them on the specific phrases they ignore",
+            "Write down what each searcher wants to do",
+            "Compare the pages appearing for both queries, or use the simulated results below",
+            "Choose a single task to serve first and explain what would change your decision",
           ],
           outputSample:
-            "Airbnb, 2013-2016: could not out-rank Booking.com/Expedia for 'hotels in New York'.\n" +
-            "Targeted long-tail location phrases instead ('apartment rental Paris Marais', 'room\n" +
-            "for rent near Times Square'). Result: page-one rankings for 100,000+ location\n" +
-            "keywords, ~400% organic traffic growth over three years, without proportional paid\n" +
-            "spend increases.\n\n" +
-            "Translation to this brief: incumbents already own the broad 'term insurance' rankings.\n" +
-            "The six-phrase cluster targets exactly the specific searches those incumbents don't\n" +
-            "bother covering, the same gap Airbnb found in travel search.",
+            "Simulated results for the calculator query show interactive tools. The comparison query returns guides with side-by-side tables.\n\nIf our team can build a calculator, I would start with the calculator query (560 searches, KD 19) and save the comparison guide (1,900 searches, KD 31) for a separate brief.",
           healthy:
-            "The memo cites Airbnb's two real numbers directly instead of a vague 'long-tail is good' claim, and explicitly names which incumbent the strategy is avoiding a head-on fight with.",
+            "The memo names the visitor's task, the proposed page format and a query that needs a different page.",
           unhealthy:
-            "Citing 'the Airbnb example' without the actual numbers, which reads as a name-drop rather than evidence a stakeholder can evaluate.",
+            "Putting all six terms on a single page because they share the words 'term insurance'.",
           interpret:
-            "A citation with numbers is persuasive; a citation without them is just a company name. The specific 100,000-keyword and ~400%-growth figures are what make this argument checkable, not just plausible-sounding.",
+            "The task determines what the visitor needs on the page. If two searches return the same useful results, you may be able to cover both together.",
           soWhat: [
             {
-              symptom: "The strategy memo currently just says 'long-tail works, see Airbnb'",
-              action: "Rewrite it with the two specific numbers (100,000+ keywords, ~400% growth) and the explicit incumbent-avoidance parallel",
+              symptom: "The memo lists six target phrases without explaining which belong together",
+              action: "Name one task and show which queries the proposed page can satisfy",
               effort: "5 min",
             },
           ],
@@ -444,8 +435,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Keyword Planner",
-            role: "Get real volume/difficulty ranges for the actual cluster phrases before finalizing the brief",
-            why: "Free inside Google Ads, sufficient to replace the illustrative numbers above with real ones for any live vertical.",
+            role: "Check estimated monthly search volume for your target location",
+            why: "Use Keyword Planner for demand estimates. Its advertising competition metric measures competition among advertisers, separate from organic KD.",
             required: true,
             lastVerified: "2026-08-12",
           },
@@ -468,49 +459,49 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A half-page memo naming the chosen strategy (or hybrid), citing the volume/KD comparison table and the Airbnb precedent by number.",
+        "A half-page memo comparing both strategies, naming the task for your first page and explaining which queries you would defer.",
       sampleOutput:
-        "Care.com's own SEO-led growth ran on the identical logic: instead of one page fighting nationally for 'babysitter', they built city-plus-need pages ('babysitter Austin TX weekends', 'senior care Columbus Ohio overnight') that individually pull small volume but collectively built the largest care marketplace online. A hybrid memo for a similar brief: build the cluster page now, add the broad head term as an internal-linking target for a future pillar page once the cluster pages have earned some authority.",
+        "I would test Strategy B with one calculator page. The broad term has 74,000 monthly searches and KD 71 in the example. The six rows total 7,230 searches with a mean KD of 25, but only the 560-search calculator query explicitly asks for the tool we can build. I would check live results before committing and measure calculator completions after launch.",
       successCriteria: [
-        "Memo names Strategy B (or a cluster-first hybrid) and states why, not just which",
-        "Cites the specific 7,230 vol / avg KD 25 cluster total against the 74,000 vol / KD 71 head term, not a vague 'long-tail is better' claim",
-        "Cites Airbnb's actual numbers (100,000+ keywords, ~400% growth 2013-2016) rather than naming the company alone",
-        "States explicitly which incumbent the strategy avoids fighting head-on",
+        "Identifies the task and format for one page",
+        "Compares 7,230 summed searches and mean KD 25 with 74,000 searches and KD 71, labelling them as illustrative",
+        "Explains why the summed volume is insufficient to predict visits",
+        "Gives an example of a query that would need a different page",
       ],
       portfolioReady: true,
       stretch:
         "Take a real head term from your own niche, build a real 6-phrase long-tail cluster for it using a free keyword tool, and write the same comparison memo with real numbers instead of illustrative ones.",
       whatToLookFor: [
-        { label: "Total addressable volume", detail: "Does the cluster's combined volume come close to the head term's, even though each phrase alone looks small?" },
-        { label: "Difficulty ceiling", detail: "Is the head term's KD realistically winnable for a page with no existing authority?" },
+        { label: "Demand", detail: "Could the same person have made several of these searches?" },
+        { label: "Difficulty", detail: "Which individual result pages could you improve on?" },
         { label: "Incumbent occupation", detail: "Who already owns the head term, and does the strategy need to beat them head-on or route around them?" },
-        { label: "Precedent evidence", detail: "Is there a cited case study with real numbers backing the strategy, not just a name-drop?" },
+        { label: "Page format", detail: "Do the results suggest a calculator, a comparison or a guide?" },
       ],
       decision: {
         prompt:
-          "Strategy A targets 'term insurance' (~74,000 vol, KD 71). Strategy B's six-phrase cluster totals 7,230 vol at an average KD 25. Which should the memo recommend for a page with no existing authority?",
+          "Suppose we can build a calculator. The broad query gets 74,000 searches at KD 71. Six specific queries total 7,230 searches at mean KD 25. Which approach best fits one page?",
         options: [
           { id: "a", label: "Strategy A, because 74,000 is a much bigger number", correct: false },
-          { id: "b", label: "Strategy B, or a cluster-first hybrid", correct: true },
+          { id: "b", label: "Use Strategy B to select the calculator query and check the results before building", correct: true },
           { id: "c", label: "Neither, wait until the site has more authority before building any page", correct: false },
           { id: "d", label: "Strategy A, since incumbents already ranking there proves the term converts", correct: false },
         ],
         explanation:
-          "KD 71 needs a backlink profile a new page doesn't have; KD 25 is inside the realistic-target range, and the cluster's combined volume plus the 'also rank for' effect of one thorough page make it winnable within months, the same way Airbnb's long-tail approach worked around Booking.com and Expedia. Picking the bigger number ignores difficulty, and waiting entirely wastes the specific gap the cluster is built to exploit.",
+          "The calculator query names exactly what the page offers. Review competing tools before investing. The broad term's volume and the six rows' average difficulty cannot tell us how many visitors would use our calculator.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Recommend Strategy B, or a cluster-first hybrid: one comprehensive page built around all six long-tail phrases (7,230 combined vol/mo, avg KD 25), with the broad head term 'term insurance' held as an aspirational internal-linking target for a future pillar page once the cluster page has earned some authority. This mirrors Airbnb's own precedent of 100,000+ page-one long-tail rankings and roughly 400% organic traffic growth between 2013 and 2016, achieved by avoiding a head-on fight with Booking.com and Expedia for 'hotels in New York'.",
+          "Start with the calculator query (560 estimated searches, KD 19) if the live results confirm demand for a tool. Compare its features with existing calculators. Keep the policy comparison for a separate guide and measure calculator completions.",
       },
       commonMistakes: [
-        { mistake: "Comparing strategies by headline volume alone", explanation: "ignoring KD makes 74,000 look like the obvious winner when it's actually the less realistic option for a page with no authority." },
-        { mistake: "Treating the cluster as six separate small bets", explanation: "the stronger play is one comprehensive page covering the whole cluster, which also captures the 'also rank for' effect on related phrases." },
-        { mistake: "Citing a case study by name without its numbers", explanation: "'the Airbnb example' alone isn't evidence a stakeholder can evaluate; the specific 100,000-keyword and ~400%-growth figures are what make the citation checkable." },
-        { mistake: "Assuming the head term must be abandoned entirely", explanation: "keep it as a longer-term target once the cluster page has built authority, this isn't a permanent either/or choice." },
+        { mistake: "Choosing by volume alone", explanation: "A broad search can cover several tasks that one calculator cannot serve." },
+        { mistake: "Combining all six queries", explanation: "Someone comparing policies may need a table while someone estimating premiums needs a tool." },
+        { mistake: "Treating mean difficulty as a forecast", explanation: "The six individual scores range from 19 to 31. Inspect the actual competitors for the query you select." },
+        { mistake: "Counting searches as visitors", explanation: "Search demand can overlap and some searches end without a click." },
       ],
       keyTakeaway:
-        "Choosing between a head term and a long-tail cluster isn't about which number looks bigger, it's about matching the target to the authority the site actually has. A comprehensive cluster page can out-earn a single head-term page in the near term and still leave the door open to the head term later, once the site has earned the right to compete for it.",
+        "Choose a page around a task the visitor can complete. Use the individual estimates to shortlist queries, then check whether the same pages serve them well.",
     },
   ],
 
