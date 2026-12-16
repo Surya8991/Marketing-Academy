@@ -153,7 +153,7 @@ export default function CertificatePage() {
               height: 10,
               borderRadius: "999px",
               width: `${pct}%`,
-              background: "#4f46e5",
+              background: "#D43D1A",
               transition: "width 0.4s ease",
             }}
           />
@@ -289,7 +289,7 @@ export default function CertificatePage() {
         .cert-progress-bar-fill {
           height: 10px;
           border-radius: 999px;
-          background: #4f46e5;
+          background: #D43D1A;
           transition: width 0.6s ease;
         }
 
