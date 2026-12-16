@@ -79,8 +79,10 @@ async function readCapped(res: Response, maxBytes: number): Promise<string> {
   return text;
 }
 
-const GROQ_BASE = "https://api.groq.com/openai/v1";
-const MODEL = "llama-3.3-70b-versatile";
+// Gemini via its OpenAI-compatible endpoint, keyed by a Google AI Studio API key.
+// `-latest` alias so the model doesn't 404 when a pinned version is retired.
+const LLM_BASE = "https://generativelanguage.googleapis.com/v1beta/openai";
+const MODEL = "gemini-flash-lite-latest";
 
 const SYSTEM_PROMPT = `You are a GEO (Generative Engine Optimization) auditor. GEO is about making content discoverable and citable by AI models like ChatGPT, Claude, Gemini, and Perplexity.
 
@@ -169,9 +171,9 @@ export async function POST(req: NextRequest) {
   const denied = await checkGeoAuditAccess(db, session?.user);
   if (denied) return denied;
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.AI_API_KEY;
   if (!apiKey) {
-    return Response.json({ error: "groq_not_configured" }, { status: 503 });
+    return Response.json({ error: "llm_not_configured" }, { status: 503 });
   }
 
   let rawBody: unknown;
@@ -206,7 +208,7 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "fetch_failed", detail: String(e) }, { status: 422 });
   }
 
-  const groqRes = await fetch(`${GROQ_BASE}/chat/completions`, {
+  const groqRes = await fetch(`${LLM_BASE}/chat/completions`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -225,13 +227,13 @@ export async function POST(req: NextRequest) {
 
   if (!groqRes.ok) {
     const text = await groqRes.text();
-    return Response.json({ error: "groq_error", detail: text }, { status: 502 });
+    return Response.json({ error: "llm_error", detail: text }, { status: 502 });
   }
 
   const groqData = await groqRes.json();
   const raw: string = groqData?.choices?.[0]?.message?.content ?? "";
   if (!raw) {
-    return Response.json({ error: "invalid_groq_response" }, { status: 502 });
+    return Response.json({ error: "invalid_llm_response" }, { status: 502 });
   }
 
   let result: unknown;
