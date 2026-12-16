@@ -87,7 +87,9 @@ The fields that move the needle:
 - **offers** — must include `price`, `priceCurrency`, and `availability` (`InStock`, `OutOfStock`, or `PreOrder`)
 - **aggregateRating** — only if you have real, on-page reviews. Fabricated or scraped ratings violate Google's guidelines and can trigger a manual action.
 
-The rule that trips people up most: **your schema and your visible page must match.** If the page shows "out of stock" but the schema still says `InStock`, Google treats that as misleading structured data and can strip your rich result sitewide, not just on that one page. Automate schema generation from the same inventory data that drives your stock badge, never hand-maintain the two separately.
+**Keep your stock badge and structured data in sync.** If the page says “out of stock” and the schema says `InStock`, the mismatch can jeopardize [rich result eligibility](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
+
+Generate both from the same inventory record.
 
 ## Handling Out-of-Stock and Discontinued Products
 
@@ -113,8 +115,8 @@ A category page with no unique copy has nothing to rank on. A product page chasi
 
 - Pick one [variant strategy](https://hiagency.au/ecommerce-seo/product-variants-seo/) (single page with selector, or separate indexable pages with unique SKUs) and canonicalize everything else back to it.
 - Rewrite manufacturer descriptions around real buyer questions; copy-pasted spec sheets get indexed once, by someone else's store.
-- Keep schema `availability` perfectly synced with what the page visibly shows, mismatches can cost your rich results sitewide.
-- Never [auto-delete out-of-stock pages](https://ultracommerce.co/blog/discontinued-product-and-seo-to-remove-or-not-to-remove). Match your response, live with restock date, 301 to a real replacement, or 404, to the actual traffic and backlink value of that page.
+- Update `availability` whenever the stock status changes on the page.
+- For a temporary stockout, keep the page available and [update the availability in your feed](https://support.google.com/merchants/answer/6324448?hl=en). If you permanently remove a product, [redirect to a clear replacement or return a 404 or 410](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors/).
 - Let category pages own broad comparison keywords and product pages own specific buy-ready keywords; don't make one page try to do both jobs.
 
 <ResourceList resources={[
@@ -130,20 +132,6 @@ A category page with no unique copy has nothing to rank on. A product page chasi
     url: "https://scandiweb.com/blog/duplicate-content-seo-ecommerce-complete-guide/",
     type: "article",
     note: "Covers why copy-pasted manufacturer descriptions get quietly dropped from the index rather than penalized.",
-    free: true,
-  },
-  {
-    title: "E-commerce Schema Markup for Rich Results: Product, Merchant Listing, Variant, and Category Page Implementation Guide",
-    url: "https://almcorp.com/blog/ecommerce-schema-markup-rich-results-guide/",
-    type: "article",
-    note: "A full field-by-field breakdown of Product, Offer, and AggregateRating schema for ecommerce.",
-    free: true,
-  },
-  {
-    title: "Discontinued Product and SEO, To Remove or Not To Remove?",
-    url: "https://ultracommerce.co/blog/discontinued-product-and-seo-to-remove-or-not-to-remove",
-    type: "article",
-    note: "Lays out the decision tree for 301 redirect vs. keep-live vs. 404 based on traffic and backlinks.",
     free: true,
   },
   {

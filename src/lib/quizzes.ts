@@ -1359,48 +1359,48 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Why does the lesson say Amazon's 24-hour cookie window is more generous than it first appears?",
       options: [
         "Because Amazon secretly extends it to 90 days for all affiliates",
-        "Because anything added to cart within that window can still earn commission for up to 90 days, and the affiliate earns on the shopper's entire cart, not just the linked product",
+        "Eligible products added during the session can still qualify for a later purchase",
         "Because the 24-hour window only applies to digital products",
         "Because Amazon pays double commission after 24 hours",
       ],
       correct: 1,
-      explanation: "Items added to cart within 24 hours keep earning credit for up to 90 days, and the affiliate earns commission on the shopper's whole cart, not just the specific product they linked to.",
+      explanation: "Under Amazon US terms, an eligible physical item added to the cart during the session may qualify if ordered no later than 89 days after the initial click.",
     },
     {
       question: "What is the key structural difference between marketplace programs (Amazon, Walmart, Target, Etsy) and brand-run programs?",
       options: [
-        "Marketplace programs pay on whatever the shopper buys in their cart; brand-run programs pay only on the specific promoted product",
+        "A marketplace can offer products from several brands, while a brand program usually covers its own catalog",
         "Brand-run programs always have shorter cookie windows than marketplace programs",
         "Marketplace programs never use cookies for tracking",
         "There is no meaningful difference between the two categories",
       ],
       correct: 0,
-      explanation: "Marketplace programs pay on the entire cart regardless of which products it contains, while brand-run programs pay only on the specific product promoted, though brand programs typically offer higher rates and longer cookie windows.",
+      explanation: "The marketplace can cover multiple brands, with exclusions that vary by product and program.",
     },
     {
-      question: "How do Amazon Associates commission rates vary by category in 2026?",
+      question: "Which example matches the Amazon US rate card cited in the lesson?",
       options: [
         "Every category pays a flat 15% regardless of product type",
-        "Roughly 1% to 20%, with digital categories like Amazon Games near the top and most physical goods in the 1-4% range",
+        "Luxury beauty pays 10%, furniture pays 3% and gift cards pay 0%",
         "Only digital products earn any commission at all",
         "Rates are negotiated individually per affiliate, not set by category",
       ],
       correct: 1,
-      explanation: "Amazon Associates rates span roughly 1% to 20% by category, with digital purchases near the top and most everyday physical products like electronics paying in the low single digits.",
+      explanation: "Amazon US rates vary by category, so check the current rate card for the specific product.",
     },
     {
-      question: "What cookie window comparison does the lesson give for Walmart, Target, and Etsy?",
+      question: "What does the cited Etsy affiliate policy say about attribution?",
       options: [
-        "All three run identical 30-day windows",
-        "Walmart runs about 3 days, Target about 7 days, Etsy up to 30 days",
-        "Walmart runs 90 days, Target 60 days, Etsy 45 days",
-        "None of these marketplaces disclose their cookie windows",
+        "All orders qualify for 30 days regardless of other referrals",
+        "Seven days on the web and in the app, subject to partner terms and the last eligible referral",
+        "A qualifying purchase must occur within one hour",
+        "Every affiliate receives credit for the same order",
       ],
       correct: 1,
-      explanation: "The lesson cites Walmart at roughly 3 days, Target at about 7 days, and Etsy at up to 30 days, all shorter than most brand-run SaaS or DTC programs.",
+      explanation: "Etsy lists seven days on the web and in the app. Check the partner terms and which eligible referral came last.",
     },
     {
-      question: "Per the lesson's guidance on choosing between marketplace and brand-run programs, when does a brand-run program usually pay more per conversion?",
+      question: "When does the lesson suggest trying a direct brand offer with a higher payout for the same qualifying sale?",
       options: [
         "When the content sits at the 'which specific product should I buy' stage",
         "When the content sits at the 'which brand or service should I trust' stage",
@@ -1408,7 +1408,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Brand-run programs never pay more per conversion than marketplace programs",
       ],
       correct: 1,
-      explanation: "The lesson ties program choice to buying stage: marketplace programs win on basket-wide product-selection content, while brand-run programs' higher rates and longer windows pay more once the audience is deciding which brand to trust.",
+      explanation: "A direct brand offer can suit a detailed brand review. Compare approved earnings per click before choosing.",
     },
   ],
   "affiliate-marketing/affiliate-content-sites-seo": [
@@ -2361,15 +2361,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "seo/llms-txt-ai-crawler-management": [
     {
-      question: "What does the lesson say llms.txt actually is, as of 2026?",
+      question: "What is llms.txt?",
       options: [
         "An enforced web standard all major AI crawlers must follow",
-        "A proposed convention that most major AI crawlers still do not read in production",
+        "A proposed convention for publishing a guide to a site's content",
         "A replacement for robots.txt",
         "A required file for Google Search Console verification",
       ],
       correct: 1,
-      explanation: "The lesson states llms.txt is a convention, not an enforced standard, and as of Q1 2026 no major AI lab has publicly committed to reading or acting on it in production.",
+      explanation: "Publishers can offer this guide. Google Search does not use it to determine eligibility.",
     },
     {
       question: "Where does the lesson say real AI crawler control actually happens today?",
@@ -10158,15 +10158,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The investment stage involves the user adding value back to the product (such as building a streak, syncing data, or following other accounts). This makes the product more personalized and valuable to them, significantly increasing switching costs and prompting future triggers.",
     },
     {
-      question: "According to Duolingo's case study, what was the impact of their 'Streak Freeze' feature on at-risk users?",
+      question: "What did Duolingo find when learners could maintain a streak by completing one lesson, independently of their daily goal?",
       options: [
-        "It increased daily active users by 80% in the first session.",
-        "It reduced user churn by 21% by allowing them to protect their accumulated product investment (their streak).",
-        "It cost Duolingo an average of $2.50 per user in server maintenance fees.",
-        "It caused users to reset their progress, forcing them to repeat beginner lessons.",
+        "Day-14 retention fell by 3.3% relative to the original version.",
+        "Day-14 retention rose by 3.3% relative to the original version.",
+        "Day-14 retention rose by 3.3 percentage points.",
+        "Day-14 retention stayed the same even as daily use grew.",
       ],
       correct: 1,
-      explanation: "A streak represents a significant user investment. Duolingo's Streak Freeze allows users to save that investment even if they miss a day, which reduced the discouragement of losing progress and cut churn by 21% for at-risk users.",
+      explanation: "The experiment separated streak maintenance from daily goals. A relative lift of 3.3% would move a hypothetical 40% retention rate to 41.32%.",
     },
     {
       question: "How does Spotify Wrapped illustrate the investment-to-reward connection in an engagement loop?",
@@ -12351,15 +12351,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Technographics refer to the technologies, software, and tools a company uses in its operations. This helps determine if they have the necessary tech stack to integrate with and get value from your product.",
     },
     {
-      question: "Why does research suggest B2B companies should refresh their ICP quarterly rather than annually?",
+      question: "Why might a B2B team choose to review its ideal customer profile quarterly?",
       options: [
         "It satisfies audit requirements for venture capital investors.",
-        "It leads to 20 to 35 percent better conversion rates on outbound campaigns by keeping targeting aligned with product shifts and market dynamics.",
+        "It gives the team regular opportunities to compare targeting with recent wins, losses and product changes.",
         "It allows companies to change their pricing model every 90 days.",
         "It reduces the size of the total addressable market (TAM) to zero.",
       ],
       correct: 1,
-      explanation: "Markets, products, and customer needs shift quickly. Data shows that quarterly refreshes align targeting with these changes, improving conversion rates by preventing outbound campaigns from chasing stale or misaligned accounts.",
+      explanation: "Quarterly reviews are a practical starting point. Use customer evidence to decide whether the profile needs to change.",
     },
     {
       question: "What is the danger of building an Ideal Customer Profile (ICP) using data from your entire customer base instead of just your top customers?",
@@ -20204,10 +20204,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "seo/keyword-research": [
     {
-      question: "A marketer finds a keyword with 50,000 monthly searches but a Keyword Difficulty score of 85. A second keyword has 3,000 monthly searches and a difficulty of 20. Which is likely the better choice for a new website?",
-      options: ["The 50,000-search keyword - volume always wins", "The 3,000-search keyword - lower difficulty means a realistic chance of ranking and generating actual traffic", "Both are equally valid - choose based on content preference", "Neither - new websites should not target keywords with any competition"],
+      question: "If relevance and intent are equal, which keyword should a new site investigate first?",
+      options: [
+        "The 50,000-search keyword - volume always wins",
+        "The term with 3,000 searches and difficulty 20 over one with 50,000 searches and difficulty 85",
+        "Both are equally valid - choose based on content preference",
+        "Neither - new websites should not target keywords with any competition",
+      ],
       correct: 1,
-      explanation: "For new sites with low domain authority, targeting high-difficulty keywords is futile. A lower-competition keyword with meaningful volume will generate real traffic; a high-difficulty keyword will deliver page 5 rankings and zero clicks.",
+      explanation: "Lower estimated difficulty makes a useful starting point. Check the results before assuming you can compete.",
     },
     {
       question: "What does 'search intent' mean in keyword research, and why does it matter?",
@@ -20216,10 +20221,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Content that doesn't match intent won't rank - Google prioritises pages that best fulfil what searchers actually want. A product page targeting an informational query will lose to a how-to guide.",
     },
     {
-      question: "What is a 'long-tail keyword' and what is its primary advantage over head terms?",
-      options: ["A keyword that is more than 10 words long and always has lower competition", "A more specific, lower-volume keyword phrase that typically has lower competition and higher purchase intent, making it easier to rank and convert", "A keyword used exclusively in email marketing", "A broad keyword targeting a large demographic"],
+      question: "What makes a keyword a long-tail keyword?",
+      options: [
+        "A keyword that is more than 10 words long and always has lower competition",
+        "It has relatively low search volume compared with popular queries",
+        "A keyword used exclusively in email marketing",
+        "A broad keyword targeting a large demographic",
+      ],
       correct: 1,
-      explanation: "Long-tail keywords are specific phrases (e.g., 'best budget espresso machine under $200'). Their specificity means lower competition and clearer intent - visitors from long-tail searches are often closer to converting.",
+      explanation: "Volume defines the long tail. Word count, purchase intent and competition can all vary.",
     },
     {
       question: "A keyword tool shows a keyword has high monthly search volume but the 'clicks' metric is very low. What most likely explains this discrepancy?",
@@ -20228,15 +20238,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "High search volume with low clicks indicates a 'zero-click search' - Google's SERP features (featured snippets, knowledge panels, calculators) answer the query without requiring a website visit.",
     },
     {
-      question: "Per the lesson's SparkToro analysis of 332 million search queries, what share of searches are informational versus transactional, and what does that imply for content strategy?",
+      question: "Fifty phrases each show 90 searches per month. What can you infer?",
       options: [
-        "52.65% informational vs. 0.69% transactional - most content should serve informational and commercial intent first, since that's where the audience is largest",
-        "0.69% informational vs. 52.65% transactional - most content should be built as product pages",
-        "Roughly an even 50/50 split between informational and transactional intent",
-        "Transactional queries outnumber informational queries by nearly 10 to 1",
+        "The estimates add up to 4,500 searches, but visits may be much lower",
+        "The site will receive 4,500 visits",
+        "Each search represents a different buyer",
+        "Every phrase needs a separate page",
       ],
       correct: 0,
-      explanation: "SparkToro's 332-million-query dataset found 52.65% of searches are informational and only 0.69% are transactional, meaning the largest addressable audience is people looking to learn, not buy immediately, so informational and commercial content should come first.",
+      explanation: "The same person can search more than once, and some searches lead to no click.",
     },
   ],
 
@@ -25351,15 +25361,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Duolingo's variable rewards (gem chests, bonus XP, league promotion) are ethical because they reward the genuine behaviour users want, daily learning, and users would endorse the design if told honestly what it does.",
     },
     {
-      question: "A 2022 Harvard Kennedy School study found that users who felt manipulated rated a brand 2.3 points lower on trust, yet many continued using the product. What does this reveal about dopamine-driven engagement?",
+      question: "A survey measures how often people use a platform. What else do you need to learn whether they trust it?",
       options: [
-        "High engagement always correlates with high trust",
-        "Manipulation increases long-term retention by strengthening habit",
-        "Engagement built on exploitation can persist while trust silently erodes",
-        "Users who feel manipulated always switch to competitors immediately",
+        "Only the number of notifications sent",
+        "Only the total time people spend in the app",
+        "Ask people directly about trust and compare the responses with usage",
+        "Only their login streaks",
       ],
       correct: 2,
-      explanation: "The study shows that dopamine-driven engagement and brand trust are independent: users may keep returning out of habit or lack of alternatives even as trust declines, making such engagement fragile to competition or regulation.",
+      explanation: "Frequent use can reflect habit, convenience or a lack of alternatives. Frequency alone cannot establish trust.",
     },
     {
       question: "A product has a notification badge, but half the alerts are stale marketing emails and old messages that were never worth opening. What does the lesson say happens to the dopamine cue over time?",
@@ -26401,15 +26411,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "seo/content-decay-refresh": [
     {
-      question: "Per the lesson, roughly how much organic traffic do sites lose to content decay on average every six months?",
+      question: "A holiday guide loses traffic in January. What should you check before rewriting it?",
       options: [
-        "5-10%",
-        "20-30%",
-        "50-60%",
-        "70-80%",
+        "Change the publication date immediately",
+        "Compare with the same season last year",
+        "Assume every January drop is a ranking penalty",
+        "Remove the guide from search",
       ],
       correct: 1,
-      explanation: "The lesson cites content decaying at roughly 1.21% per week, with sites losing 20-30% of organic clicks every six months on average.",
+      explanation: "A seasonal fall in demand can look like content decay. Compare similar periods first.",
     },
     {
       question: "The lesson describes three decay patterns. Which one shows average position falling while impressions barely move?",
@@ -26445,15 +26455,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson instructs comparing Search Console's last six months to the prior six months and sorting by clicks lost (not percentage lost) so high-traffic pages are caught first.",
     },
     {
-      question: "Per the lesson, what is a realistic, strong outcome to expect from a well-executed content refresh?",
+      question: "Monthly clicks fell from 1,000 to 600, then rose to 800. What share of the loss did the page recover?",
       options: [
-        "100% of lost traffic recovered within 7 days",
-        "40-60% of lost traffic recovered within 60 days, with full impact measurable in 2-3 months",
-        "No measurable recovery until at least 12 months have passed",
-        "Recovery only happens if the URL is also changed",
+        "20%",
+        "50%",
+        "80%",
+        "100%",
       ],
       correct: 1,
-      explanation: "The lesson sets expectations directly: recovering 40-60% of lost traffic within 60 days is a realistic, strong outcome, with full impact usually measurable within 2-3 months as rankings settle.",
+      explanation: "The page recovered 200 of the 400 lost clicks.",
     },
   ],
   "paid-ads/ad-fraud-invalid-traffic": [
@@ -28076,15 +28086,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "When hundreds of stores run the identical manufacturer paragraph, Google indexes one version and the rest simply don't surface, making a store invisible rather than penalized.",
     },
     {
-      question: "What happens if a page shows 'out of stock' but its Product schema still says InStock?",
+      question: "What should you do if a page says 'out of stock' but its Product schema says InStock?",
       options: [
-        "Nothing, schema and visible content are evaluated independently",
-        "Google treats it as misleading structured data and can strip the rich result sitewide, not just on that page",
-        "The page automatically gets deleted from the index",
-        "Google fixes the mismatch automatically using the sitemap",
+        "Always report InStock to search engines",
+        "Correct the discrepancy and generate both from the same inventory record",
+        "Remove the visible stock badge and leave the markup",
+        "Wait for the next redesign",
       ],
       correct: 1,
-      explanation: "The lesson stresses that schema and the visible page must match; a mismatch is treated as misleading structured data and can cost rich results across the entire site, not just the one page.",
+      explanation: "The markup should match what shoppers can see. Conflicting stock information can jeopardize rich result eligibility.",
     },
     {
       question: "According to the lesson, what should you do with a discontinued product page that still gets traffic and has backlinks but has no direct replacement?",
@@ -28111,15 +28121,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "seo/image-seo-visual-search": [
     {
-      question: "What roughly accounts for 80% of the traffic lift from image SEO, per the lesson?",
+      question: "Which combination helps people and search engines understand an informative image while keeping downloads small?",
       options: [
-        "Getting alt text, descriptive filenames, and compression right",
+        "Meaningful alt text, a descriptive filename and compression",
         "Using the largest possible image files",
         "Adding as many images as possible to every page",
         "Choosing PNG format exclusively",
       ],
       correct: 0,
-      explanation: "The lesson states alt text, descriptive filenames, and compression are still the highest-leverage image SEO wins, responsible for roughly 80% of the traffic lift.",
+      explanation: "Describe the useful details, choose a relevant name and compare the compressed file with the original.",
     },
     {
       question: "How does visual search (Google Lens, Pinterest Lens) actually match images, according to the lesson?",
@@ -28133,15 +28143,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Visual search reads pixels, not metadata; alt text and filenames help Google decide whether to index the image at all, but the visual match itself is determined by the image content.",
     },
     {
-      question: "What did the lesson find about retailers with 4-6 product angles per image versus a single hero shot?",
+      question: "Why might a shoe store add a side view alongside its main product photo?",
       options: [
-        "No measurable difference in conversion",
-        "Retailers with multiple angles saw 25-40% higher conversion from visual search traffic",
-        "Multiple angles only help category pages, not product pages",
-        "Single hero shots always convert better",
+        "It guarantees a conversion increase",
+        "It can reveal a distinctive sole hidden in the front view",
+        "Google requires six views to index a product",
+        "It removes the need for descriptive alt text",
       ],
       correct: 1,
-      explanation: "Retailers seeing 25-40% higher conversion from visual search traffic are typically the ones with 4-6 angles per product, since a shopper's photo could be a front view, side view, or close-up.",
+      explanation: "Extra views can show useful details. Measure their effect on visits and purchases.",
     },
     {
       question: "What is the 2026 baseline image format the lesson recommends, and why pair AVIF with a fallback?",
@@ -28168,15 +28178,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "social/ai-influencers-virtual-creators": [
     {
-      question: "What ROI comparison does the lesson cite for Hyundai's Kenza Layli campaign versus traditional influencer spend?",
+      question: "How could Hyundai test whether adding Kenza Layli to an ad with Hicham Masrar helped generate more test drives?",
       options: [
-        "Kenza Layli returned 20x ROI versus roughly 5.78x for traditional influencer spend",
-        "Kenza Layli returned less ROI than traditional influencer spend",
-        "Both approaches returned identical ROI",
-        "The campaign was cancelled before results were measured",
+        "Randomly show comparable audiences the same offer with the presenter alone or with both ambassadors, then compare completed test drives",
+        "Compare the combined campaign's total views with the presenter's follower count",
+        "Divide total sales equally between the two ambassadors",
+        "Compare the launch with another country's campaign for a different car",
       ],
       correct: 0,
-      explanation: "Hyundai's Kenza Layli campaign for the Kona reportedly returned 20x ROI, compared to roughly 5.78x for the brand's average human-influencer spend.",
+      explanation: "The three videos featured both ambassadors. A controlled comparison with a presenter-only version helps isolate the virtual character's contribution.",
     },
     {
       question: "What trend does the lesson highlight in brand willingness to work with AI creators between October 2024 and August 2025?",
@@ -28193,12 +28203,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say about FTC disclosure rules for virtual influencers?",
       options: [
         "AI personas are exempt from endorsement disclosure rules",
-        "The FTC applies the same rules as for human endorsers: material connections must be disclosed, and undisclosed synthetic personas are a Section 5 violation",
+        "Clearly disclose a sponsor relationship that could affect credibility when viewers would not reasonably expect it",
         "Disclosure is only required for influencers with over 1 million followers",
         "Disclosure is optional if the brand labels the account as 'AI' anywhere on its own website",
       ],
       correct: 1,
-      explanation: "The FTC does not carve out an exception for AI; presenting a synthetic persona as real without disclosure is a deceptive practice under Section 5, and New York's AI Transparency in Advertising Act adds a state-level labeling requirement.",
+      explanation: "An unexpected payment or gift can change how viewers judge an endorsement. Labeling a character as virtual does not tell viewers who paid for the endorsement.",
     },
     {
       question: "According to the lesson's rule of thumb, when does a virtual influencer campaign tend to backfire?",

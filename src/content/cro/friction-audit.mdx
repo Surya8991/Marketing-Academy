@@ -6,13 +6,13 @@ export const lessonMeta = {
 
 # Friction Audit
 
-In 2025, the average ecommerce checkout still contains 34 usability issues, and 70.19% of shoppers abandon their carts before completing a purchase. A friction audit is the structured process that finds and eliminates those issues before they drain another dollar of ad spend.
+A friction audit finds where people struggle to finish a task and tests ways to remove those obstacles. Start with a specific step, such as the moment a shopper first sees shipping costs.
 
 ## Quick Summary
 
 - A friction audit maps every step in your funnel and identifies where users drop off, slow down, or rage-click their way out
-- Cart abandonment sits at 70.19% globally in 2025, with mobile abandonment reaching 85.65%, according to [Baymard Institute](https://baymard.com/lists/cart-abandonment-rate)
-- The top causes are preventable: unexpected costs (48%), forced account creation (24%), and overly long checkout flows (22%)
+- [Baymard’s analysis of 50 studies](https://baymard.com/blog/cart-abandonment-rate) puts average cart abandonment at 70.22%. Your own checkout data will tell you where to investigate.
+- Check for unexpected costs, forced account creation and complicated checkout steps.
 - The process combines quantitative data (where people drop) with qualitative research (why they drop)
 - Fixing friction is almost always cheaper than buying more traffic to replace lost conversions
 
@@ -26,27 +26,25 @@ The output is a prioritized list: friction points ranked by how many users they 
 
 ## Why It Matters (with data)
 
-The numbers make the business case hard to ignore:
+Start with two different measures. One describes what shoppers do, and the other describes the quality of the interface.
 
-- **70.19%** average cart abandonment rate across industries in 2025, per [Baymard Institute](https://baymard.com/lists/cart-abandonment-rate), barely changed from 72% in 2019
-- **85.65%** of mobile users abandon carts, running 15-16 points above desktop ([Baymard, 2025](https://baymard.com/lists/cart-abandonment-rate))
-- **$260 billion** in revenue is recoverable annually from checkout abandonment alone, according to [Baymard's ongoing research](https://baymard.com/lists/cart-abandonment-rate)
-- **34 usability issues** exist on average in the checkout flows of the top 60 US and European ecommerce sites ([Germain UX, 2026](https://germainux.com/2026/01/19/checkout-friction-audit-the-10-issues-behind-70-cart-abandonment))
-- Only **8% of sites** received a "Good" or "Acceptable" checkout experience rating in Baymard's 2024 audit
+- **Cart abandonment.** Baymard’s average combines 50 studies. Some shoppers are simply comparing prices, so only part of that loss may be recoverable.
+- **Checkout usability.** [Baymard’s 2026 benchmark](https://baymard.com/blog/current-state-of-checkout-ux) rated 59% of desktop and mobile sites mediocre or worse for checkout. That percentage describes sites, not shoppers.
+- **Your next step.** Compare your own mobile and desktop completion rates, then inspect the step with the largest gap.
 
-The breakdown of what causes abandonment tells you exactly where to look first:
+Use these questions to diagnose a drop in your own funnel.
 
-| Friction Point | % of Abandonments |
+| Friction point | What to check |
 |---|---|
-| Unexpected costs (shipping, taxes, fees) | 48% |
-| Forced account creation | 24% |
-| Lengthy or complicated checkout | 22% |
-| Trust and security concerns | 18% |
-| Technical errors or crashes | 17% |
-| Slow delivery timelines | 16% |
-| Hidden total order cost | 13% |
-| Poor return policy | 12% |
-| Limited payment options | 9% |
+| Unexpected costs | When can shoppers first see shipping and tax? |
+| Forced account creation | Can a guest finish the purchase? |
+| Complicated checkout | Which fields produce the most errors? |
+| Trust and security | Is the payment provider clear before card entry? |
+| Technical errors | Does an error erase the form? |
+| Slow delivery | Is the arrival date clear before payment? |
+| Hidden total | Can a shopper review the full amount before confirming? |
+| Returns | Can shoppers find the return policy from their cart? |
+| Payment options | Do mobile wallets work on the devices your shoppers use? |
 
 A friction audit is most urgent when:
 - Traffic is growing but conversions are flat or declining
@@ -161,13 +159,13 @@ One case documented by Venture Harbour found that reducing form fields for a cli
 
 **4. Treating the audit as a one-time project.** Your funnel changes. New devices, new browsers, new product additions, and new user demographics all introduce new friction. A friction audit should be a recurring quarterly exercise, not a one-time sprint.
 
-**5. Ignoring mobile entirely.** With mobile abandonment at 85.65%, a desktop-only audit leaves the majority of your problem unexamined. Run separate analysis for mobile sessions, the friction points are often completely different (tap target size, form autofill, payment method availability).
+**5. Ignoring mobile entirely.** Run a separate review of mobile sessions. Watch for small tap targets, broken autofill and payment methods that disappear on a phone.
 
 **6. Removing friction that is doing useful work.** Not all friction is bad. A confirmation screen before a destructive action is friction that prevents errors. A multi-step form that qualifies leads is friction that improves lead quality. Remove friction that serves no purpose for the user, not all friction indiscriminately.
 
 ## Key Takeaways
 
-- Cart abandonment is 70.19% in 2025: most of your traffic never converts, and a large share of that loss is preventable friction you put in their path
+- Use your own checkout data to identify preventable losses before estimating the value of a fix.
 - The top fixable causes are unexpected costs, forced account creation, and complicated checkout, all structural choices, not traffic problems
 - A friction audit combines analytics (where people leave), session recordings (what they struggle with), and exit surveys (why they give up)
 - Prioritize by impact times ease: high-impact, easy fixes go first and often deliver outsized returns for minimal effort
@@ -176,7 +174,6 @@ One case documented by Venture Harbour found that reducing form fields for a cli
 
 <ResourceList resources={[
   { title: "Baymard Institute - Cart Abandonment Rate Statistics", url: "https://baymard.com/lists/cart-abandonment-rate", type: "article", free: true, note: "The most cited and continuously updated source for ecommerce abandonment data" },
-  { title: "Germain UX - Checkout Friction Audit: 10 Issues Behind 70% Abandonment", url: "https://germainux.com/2026/01/19/checkout-friction-audit-the-10-issues-behind-70-cart-abandonment", type: "article", free: true, note: "Detailed breakdown of the 10 most common checkout friction drivers with 2025 data" },
   { title: "Nielsen Norman Group - How to Conduct a Heuristic Evaluation", url: "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/", type: "article", free: true, note: "Step-by-step audit methodology for systematically finding usability and friction issues" },
   { title: "Contentsquare - User Friction Guide", url: "https://contentsquare.com/guides/frustrated-users/user-friction/", type: "article", free: true, note: "Covers rage clicks, hesitation signals, and how to identify friction in session data" },
   { title: "Google Analytics - GA4 Funnel Exploration", url: "https://support.google.com/analytics/answer/9327974", type: "docs", free: true, note: "Official guide to building funnel reports in Google Analytics 4 to locate drop-off steps" },

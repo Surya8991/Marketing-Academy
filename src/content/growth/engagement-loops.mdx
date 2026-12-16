@@ -12,7 +12,7 @@ In 2025, the products winning on retention are not spending more on ads, they ha
 
 - An engagement loop is a repeating cycle: trigger, action, variable reward, investment, then repeat.
 - Unlike a funnel, a loop has no end. Each cycle strengthens the next.
-- Users who complete a full loop cycle churn at 2-3x lower rates than those who do not ([The Growth Terminal, 2025](https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/)).
+- Measure whether people who finish the loop return more often than those who stop partway through.
 - The investment stage is what makes loops durable: when users put something in, they have a reason to come back for it.
 - Loops built around user value compound; loops built around your metrics get ignored or uninstalled.
 
@@ -35,15 +35,13 @@ Spotify's annual Wrapped feature is a textbook investment-to-reward loop. Users 
 
 ## Why It Matters (with data)
 
-Retention is the most underleveraged lever in most marketing budgets. The numbers make the case clearly:
+Try a worked example. Imagine that 200 new users start a course in the same week.
 
-- A 5% improvement in monthly retention rate doubles year-one cohort value in most SaaS models ([The Growth Terminal, 2025](https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/)).
-- Users who interact with a product 5 or more times in their first week show 70% lower 30-day churn than users who do not ([The Growth Terminal, 2025](https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/)).
-- Annual contract value increases by 30-40% when users hit habit-forming thresholds of 8-15 engagements per week ([The Growth Terminal, 2025](https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/)).
-- 91% of companies surveyed in 2025 plan to increase investment in product-led growth strategies, of which engagement loops are the core mechanism ([klantroef.com, 2025](https://klantroef.com/growth-loops-vs-funnels-which-strategy-wins-in-2025/)).
-- Duolingo's DAU/MAU ratio reached approximately 37% in Q2 2025, meaning more than one in three monthly users show up every single day. That ratio is driven almost entirely by loop design, not ad spend ([SQ Magazine, 2025](https://sqmagazine.co.uk/duolingo-statistics/)).
+- Of 100 learners who finish their first lesson, 45 return on day seven. Their retention rate is 45%.
+- Of 100 who start but stop early, 30 return on day seven. Their retention rate is 30%.
+- The gap is 15 percentage points. Learners who finished may already have been more motivated.
 
-The fundamental shift engagement loops create: **customer acquisition cost stays fixed while lifetime value compounds**. A funnel gives you one conversion. A loop gives you hundreds.
+To test whether a shorter first lesson helps, randomly assign new learners to two versions. Compare the share who return after seven days across everyone assigned to each version.
 
 ## How It Works: The Playbook
 
@@ -133,18 +131,12 @@ The more users put into a product, the harder it becomes to leave. Map every use
 
 Duolingo's core loop: streak reminder notification (trigger), complete a daily lesson (action), streak counter increments plus leaderboard rank update (variable reward), streak count itself becomes the investment.
 
-The numbers behind this loop in 2025:
+Duolingo used to require learners to meet their chosen daily goal to keep a streak. The team [tested letting learners extend a streak with just one lesson](https://blog.duolingo.com/improving-the-streak/) while tracking their daily goal separately.
 
-- DAU reached 52.7 million in Q4 2025, up 29% year-over-year ([SQ Magazine, 2025](https://sqmagazine.co.uk/duolingo-statistics/)).
-- Over 5 million users hold year-plus streaks. The longest recorded streak is 4,003 consecutive days, over 10 years ([SQ Magazine, 2025](https://sqmagazine.co.uk/duolingo-statistics/)).
-- Users with a 7-day streak are 2.4 times more likely to return the following day compared to users without one ([Sensor Tower](https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth)).
-- The introduction of the Streak Freeze feature (letting users bank a freeze to protect a streak) reduced churn by 21% for at-risk users.
-- More than half of daily learners now hold streaks of at least 7 days, compared to roughly one-third the prior year.
-
-The streak is not a gamification layer bolted onto a language app. It IS the product's retention engine. Remove the streak and Duolingo becomes just another vocabulary app. That is how central a well-designed loop can be.
+The share of learners still active on day 14 rose **3.3% relative to the original version**. That result measures the effect of changing the rule for earning a streak.
 
 <Callout type="example">
-Duolingo's DAU/MAU ratio of 37% in Q2 2025 is exceptional context: the average consumer app sits at 10-20%. That gap is almost entirely attributable to loop design. Each daily lesson is short enough to complete in under 5 minutes, which lowers the action friction to near zero. The streak makes skipping one day feel like losing something real. The leaderboard makes coming back feel like winning something social. Three reward types fire on a single core action.
+Imagine 40% of learners originally returned on day 14. A 3.3% relative lift would take that to 41.32%, a gain of 1.32 percentage points.
 </Callout>
 
 ### Dropbox, The Viral Storage Loop
@@ -157,7 +149,7 @@ The result: Dropbox grew from 100,000 users to 4 million in 15 months, a 3,900% 
 
 Slack's loop: someone sends you a message (external trigger), you open Slack and read it (action), you see other active conversations and feel social context (variable reward), you reply and create new conversation threads (investment that creates future triggers for others). The loop compounds at the team level: every new team member added creates more potential triggers for all existing members.
 
-By some estimates, over 50% of Slack's long-term retention is attributable to this notification-connection loop rather than feature depth ([The Growth Terminal, 2025](https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/)). Users who are in active channels with 5 or more colleagues churn at a fraction of the rate of solo users.
+To test this idea in your own team app, count the people who reply to a notification and receive a response. Compare their return rate with that of people who open a notification and find no active conversation.
 
 ## Common Mistakes
 
@@ -184,13 +176,12 @@ If users still require an external notification to return after 60 days, the hab
 - Engagement loops are self-reinforcing cycles: trigger, action, variable reward, investment. Each stage feeds the next.
 - Loops beat funnels because they compound. A funnel ends at conversion. A loop has no finish line.
 - The investment stage is the compounding engine: the more users put in, the harder it is to leave, and the more valuable each return becomes.
-- Users who complete a full loop cycle churn at 2-3x lower rates than those who engage without completing one.
-- Duolingo reached 52.7 million DAU in Q4 2025, primarily through streak-loop design, not ad spend. Users with a 7-day streak are 2.4x more likely to return the next day.
+- Compare return rates across groups, then run a controlled test to see whether changing the loop actually helps.
+- Duolingo reported a 3.3% relative lift in day-14 retention after separating streaks from daily goals.
 - Build one Tier 1 loop (3+ weekly engagements, 50%+ participation rate) before adding secondary loops.
 - Measure loop completion rate and cohort delta, not just DAU or session time.
 
 <ResourceList resources={[
-  { title: "Retention Loops: The Hidden Growth Hack You're Missing - The Growth Terminal", url: "https://thegrowthterminal.com/blog/retention-loops-the-hidden-growth-hack-you-re-missing/", type: "article", free: true, note: "Framework and statistics for building high-performance retention loops" },
   { title: "How Duolingo Reignited User Growth - Lenny's Newsletter", url: "https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth", type: "article", free: true, note: "Deep dive into Duolingo's loop design decisions and growth metrics" },
   { title: "Growth Loops vs Funnels: Which Strategy Wins in 2025", url: "https://klantroef.com/growth-loops-vs-funnels-which-strategy-wins-in-2025/", type: "article", free: true, note: "Comparison of loop and funnel models with 2025 data" },
   { title: "Duolingo Streak Feature: Driving Engagement and Growth - Sensor Tower", url: "https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth", type: "article", free: true, note: "Data-backed analysis of streak impact on daily retention" },

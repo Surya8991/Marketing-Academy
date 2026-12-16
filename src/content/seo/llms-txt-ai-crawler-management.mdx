@@ -11,7 +11,7 @@ Somewhere in your marketing Slack, someone asked "did we add that llms.txt thing
 ## Quick Summary
 
 - llms.txt is a proposed markdown file at your site root that summarizes your content for AI systems, it is a convention, not an enforced web standard.
-- Adoption sits around 8.7% of the top 1,000 sites as of June 2026, but [most major AI crawlers still are not fetching it in production](https://www.rankability.com/data/llms-txt-adoption/).
+- [Google’s guidance for AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says Google Search does not use llms.txt.
 - robots.txt, not llms.txt, is where you actually gain or deny AI crawler access, and it works today because bots like GPTBot and ClaudeBot already check it.
 - Training bots and retrieval bots from the same company are different user-agents, you can block one and allow the other.
 - Treat this whole space as still emerging: revisit your configuration quarterly, not once and forget.
@@ -37,10 +37,10 @@ The idea launched in 2024 as a proposal, similar in spirit to `sitemap.xml` but 
 Here is the catch. A convention only works if the systems reading it agree to read it.
 
 <Callout type="warning">
-As of Q1 2026, no major AI lab, not OpenAI, Google, Anthropic, or Meta, has publicly committed to reading or acting on llms.txt in production. [GPTBot, ClaudeBot, PerplexityBot, and Google-Extended overwhelmingly crawl HTML directly and skip the file](https://ai.aeo.press/the-state-of-llms-txt-in-2026). Do not sell this internally as "how we control AI visibility," it is closer to a hopeful business card left at the door.
+The [llms.txt proposal](https://llmstxt.org/) describes a way to present links. Publishing the file gives you no guarantee of retrieval, ranking or citation.
 </Callout>
 
-That does not make it worthless. A well-written llms.txt still documents your priority pages for the day adoption catches up, and some smaller AI tools already parse it. Just do not confuse publishing the file with controlling anything.
+Use the file when readers or tools benefit from a short guide to your documentation. Put the same important links in your site navigation.
 
 ## robots.txt: Where Real Control Lives
 
@@ -58,7 +58,7 @@ That does not make it worthless. A well-written llms.txt still documents your pr
 
 robots.txt is the actual lever. AI companies each run multiple bots under different names for different jobs, and most of them respect robots.txt disallow rules today.
 
-The split that matters: training bots collect content to build future models, retrieval bots fetch a page live when a user asks the AI a direct question. You can allow one and block the other from the same company.
+Start with three separate decisions. Will you allow automated crawling for model training, crawling for a search index, and user-initiated page requests?
 
 ```
 # OpenAI
@@ -87,17 +87,17 @@ User-agent: Google-Extended
 Disallow: /
 ```
 
-This example says "do not train on us, but do cite us when someone asks live." [Practitioners in 2026 increasingly recommend this selective split](https://www.anagram.ai/blog/ai-crawlers-explained-gptbot-claudebot-perplexitybot-and-how-to-let-them-in-2026) over a single blanket rule for every AI user-agent.
+This example allows [OpenAI search crawling](https://developers.openai.com/api/docs/bots) and [Perplexity search](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) while declining GPTBot and ClaudeBot training crawls. [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) controls uses including Gemini training and grounding outside Google Search.
 
-Two honest caveats. Perplexity has been caught running crawlers that ignore its declared user-agent, so robots.txt alone will not stop every bad actor. And GPTBot's allow share has been rising through 2026 as more publishers decide training exposure is worth the visibility trade.
+A user asking an assistant to visit a link is a different case. OpenAI says robots.txt rules may not apply to those requests, so keep private material behind authentication.
 
 ## Practical Implementation Checklist
 
 Work through this in order, it takes under an hour for most sites.
 
 1. **Decide your training-data stance first.** Do you want your content used to train future models, in exchange for nothing directly measurable? Answer that before touching any file.
-2. **List the specific bots by name**, not a wildcard. GPTBot, ClaudeBot, PerplexityBot, Google-Extended for training; OAI-SearchBot, Claude-User, ChatGPT-User, Perplexity-User for live retrieval.
-3. **Write allow/disallow rules per bot** in `robots.txt`, matching the training-vs-retrieval split you decided on in step one.
+2. **Check each vendor’s crawler list.** For example, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) distinguishes ClaudeBot for training, Claude-SearchBot for search and Claude-User for requests from users.
+3. **Write separate groups when policies differ.** Repeat the relevant path restrictions in each specific group. [Google’s robots.txt rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) explain which group takes precedence.
 4. **Add an llms.txt anyway**, low cost, and it is your content map for the day adoption improves. Point it at your highest-value pages only, not everything.
 5. **Check server logs monthly** for these user-agent strings to see who is actually visiting, robots.txt is a request, not a lock.
 6. **Revisit the whole setup quarterly.** New bots appear, existing ones split into sub-agents, and industry compliance norms are still shifting month to month.
@@ -110,14 +110,13 @@ Small, correct, and revisited beats elaborate and stale. That is the whole game 
 
 ## Key Takeaways
 
-- llms.txt is a proposed convention, not an enforced standard, most major AI crawlers do not read it as of 2026.
+- The llms.txt proposal gives readers a short map of your site. Google Search does not require it.
 - robots.txt is where actual AI crawler control happens today, because the big bots still check it.
 - Training bots and retrieval bots from the same AI company are separate user-agents, control them separately.
 - Publish llms.txt anyway as a low-cost hedge, but never present it as a real access-control mechanism internally.
 - Review your AI crawler configuration every quarter, this space moves fast and last quarter's setup may already be outdated.
 
 <ResourceList resources={[
-  { title: "The State of llms.txt in 2026 (aeo.press)", url: "https://ai.aeo.press/the-state-of-llms-txt-in-2026", type: "article", free: true },
   { title: "LLMS.txt Adoption: 8.7% of the Top 1,000 (Rankability, June 2026)", url: "https://www.rankability.com/data/llms-txt-adoption/", type: "article", free: true },
   { title: "AI Crawlers Explained: GPTBot, ClaudeBot, PerplexityBot and How to Let Them In (Anagram, 2026)", url: "https://www.anagram.ai/blog/ai-crawlers-explained-gptbot-claudebot-perplexitybot-and-how-to-let-them-in-2026", type: "article", free: true },
   { title: "How to Block or Allow AI Bots in robots.txt (Mersel AI, 2026)", url: "https://www.mersel.ai/blog/how-to-block-or-allow-ai-bots-on-your-website", type: "article", free: true },

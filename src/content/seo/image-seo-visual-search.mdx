@@ -7,16 +7,16 @@ export const lessonMeta = {
   relatedConcepts: ["core-web-vitals", "schema-structured-data", "ecommerce-product-page-seo"],
 };
 
-[Google Lens](https://developers.google.com/lens) now handles roughly 20 billion visual searches a month, with about 4 billion of those tied to shopping. [Pinterest Lens](https://business.pinterest.com/blog/the-future-of-search-is-visual/) processes 1.5 billion queries a month, up 40% year over year. People aren't just typing 'blue running shoes' anymore, they're pointing a phone at a pair they saw on the street.
+In October 2024, [Google reported](https://blog.google/products-and-platforms/products/shopping/visual-search-lens-shopping/) nearly 20 billion monthly Lens searches, with 20% related to shopping. A shopper can point a phone at a pair of running shoes instead of trying to describe them.
 
 This lesson covers two things that work together: the image SEO basics that still drive Google Images traffic, and what visual search engines actually need from your images to find and understand them.
 
 ## Quick Summary
 
-- Alt text, descriptive filenames, and compression are still the highest-leverage image SEO wins, roughly 80% of the traffic lift comes from getting these three right.
+- Give informative images meaningful alt text, use descriptive filenames and compress the files.
 - WebP is the 2026 baseline format; AVIF compresses further but needs a fallback for older browsers.
 - Visual search engines (Google Lens, Pinterest Lens) match on objects and shapes, not filenames, so product angle, background, and image quality matter more than [keywords](/learn/seo/keyword-research).
-- 60% of Gen Z say they prefer visual search over typing a query, this is a discovery channel, not a novelty.
+- Check [Google’s image guidelines](https://developers.google.com/search/docs/appearance/google-images) for how to make the images discoverable.
 - Structured data (ImageObject, Product) helps Google attach licensing, pricing, and authorship to your images in results.
 
 ## Image SEO Fundamentals That Still Matter
@@ -79,11 +79,11 @@ This means a few things change in priority:
 
 **Image quality and framing become ranking factors in their own right.** A cluttered background, awkward crop, or heavy filter confuses the matching model. Clean, well-lit, single-subject product shots on a neutral background match far more reliably than lifestyle shots with multiple objects competing for attention.
 
-**Multiple angles multiply your match surface.** A shopper's photo could be a front view, a side view, or a close-up of a logo. If your catalog only has one hero shot, you only match one kind of query. Retailers seeing 25-40% higher conversion from visual search traffic are typically the ones with 4-6 angles per product, not one.
+**Show the details shoppers use to identify the product.** A side view might reveal a distinctive sole that a front view hides.
 
 **Context on the page still counts for shopping results.** Google and Pinterest pull surrounding text, price, and availability to turn a visual match into a shoppable result. An image with no product name, price, or description nearby can be visually matched but never surfaced as buyable.
 
-One in three online shoppers now uses an AI-powered discovery tool, chatbot, visual search, or conversational product finder, somewhere in their purchase journey. Adoption skews young: about 22% of 16-34 year-olds use visual search to find or buy something, versus 17% of 35-54 year-olds and just 5% of the 55+ group. If your audience is younger and your catalog is product-heavy, this is no longer optional groundwork.
+Try adding a close-up to one group of products and keeping a comparable group unchanged. Compare visits from image search and purchases before expanding the test.
 
 ## Practical Image Optimization Checklist
 
@@ -115,7 +115,7 @@ Here's the checklist above applied to a single real file, a pair of loafers a ph
 6. **Add ImageObject structured data.** `contentUrl`, `name: "Blue Suede Loafers"`, `license` pointing to the brand's usage terms.
 7. **Add it to the image sitemap.** So Google's crawl picks it up even if the product page itself is buried deep in the catalog.
 
-**After:** a 145KB JPEG shrinks to a 58KB AVIF (a 96% file-size cut from the original HEIC), the file has a real name and alt text a screen reader can use, and the image is now eligible for both a Google Images click and a Lens visual match, where the original cluttered, unnamed photo was eligible for neither.
+**After the example export**, the 145 KB JPEG becomes a 58 KB AVIF. Check the details at full size, confirm the alt text describes the shoes and test whether Google can fetch the file.
 
 ## Key Takeaways
 
@@ -131,7 +131,7 @@ Here's the checklist above applied to a single real file, a pair of loafers a ph
   { title: "Visual Search and the New Rules of Retail Discovery in 2026", url: "https://imagga.com/blog/visual-search-and-the-new-rules-of-retail-discovery-in-2026/", type: "article", free: true },
   { title: "Why Visual Search Marketing Is the Future (Pinterest Business)", url: "https://business.pinterest.com/blog/the-future-of-search-is-visual/", type: "article", free: true },
   { title: "Schema.org ImageObject Documentation", url: "https://schema.org/ImageObject", type: "docs", free: true },
-  { title: "Google Lens Developer Documentation", url: "https://developers.google.com/lens", type: "docs", free: true },
+  { title: "Google Search Help, Search with an image", url: "https://support.google.com/websearch/answer/1325808", type: "docs", free: true },
   { title: "WsCube Tech, Image SEO & Visual Search Optimization (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Image+SEO+%26+Visual+Search+Optimization", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, SEO", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=SEO", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, SEO", url: "https://www.youtube.com/@ODMTtelugu/search?query=SEO", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
