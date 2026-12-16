@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-16 for Session 107. The HTML and XML sitemaps share one public catalog. Updated the navigation, footer and logo cache.
+
 > Last audited on 2026-12-16 for Session 105. The [SEO and GEO audit](SEO_GEO_AUDIT_2026-12-16.md) covers the local fixes and remaining release checks.
 
 > Session 104 on 2026-12-15 combined the four [release branches](../CODEX_HANDOVER.md).
@@ -83,7 +85,7 @@
 ```
 1. Open the Marketing-Academy repository root.
 2. Count MDX files: (Get-ChildItem src/content -Recurse -Filter *.mdx).Count   [PowerShell]
-3. Current: 642 lessons · 158 glossary terms · 160 tool listings (157 names) · 26 tracks · 21 categories · 1,752 local sitemap URLs
+3. Current: 642 lessons · 158 glossary terms · 160 tool listings (157 names) · 26 tracks · 21 categories · 1,753 local sitemap URLs
 4. XP/Streak/Achievements system LIVE (Session 41). Cmd+K palette, skill-map, onboarding, settings page all shipped.
 5. Stats are dynamic everywhere: flatLessons().length, CATEGORIES.length, GLOSSARY_TERMS.length, TOOLS.length.
 6. Key constants: COMPLETED_KEY exported from progress.ts, COMMAND_PALETTE_EVENT from src/lib/events.ts.
@@ -551,8 +553,8 @@ Session 95 · ThemeToggle reads the same root attribute as Mermaid. The root lay
 ### Components
 | File | What it does |
 |---|---|
-| `Nav.tsx` | Keyboard-operated Topics, Learn and Resources menus with Escape focus return. Mobile menu includes search. Ctrl/Cmd + / opens search and Ctrl/Cmd + K opens the command palette. |
-| `Footer.tsx` | Navigation includes Curated Resources at /resources, reachable without JavaScript. |
+| `Nav.tsx` | Desktop menus show the topic groups, learning options and resources in columns. Escape returns focus. The mobile menu includes search and the sitemap. Ctrl/Cmd + / opens search and Ctrl/Cmd + K opens the command palette. |
+| `Footer.tsx` | Four groups link to lessons, topics, resources and tools. Both sitemaps, About, RSS and GitHub remain accessible without JavaScript. |
 | `Mermaid.tsx` | Client, dynamic import, dark-mode aware, fullscreen button (Maximize2 icon, Esc to close) |
 | `Callout.tsx` | 5 variants: info/warning/success/tip/example, semitransparent tints, readable in both modes |
 | `ResourceList.tsx` | Combines curated picks and MDX resources. Missing language picks get labeled channel searches. |
@@ -635,6 +637,11 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 ---
 
 ## Complete File Inventory
+
+Session 107 additions
+
+- `src/app/sitemap/directory.ts` supplies `src/app/sitemap.ts` and `src/app/sitemap/page.tsx`. `SitemapBrowser.tsx` renders the full list and filters by topic or title. `src/lib/comparisons.ts` supplies the shared comparison list.
+- `tests/brand-cache.test.ts` exercises the service worker upgrade and offline fallback. `tests/seo-data.test.ts` compares the rendered sitemap with XML destinations.
 
 Session 105 additions
 
@@ -881,6 +888,7 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
+| 107 | 2026-12-16 | Added /sitemap to the 1,752 existing public URLs, refreshed desktop and mobile navigation, and fixed the stale logo in the header and footer. TypeScript, ESLint, all 141 tests and 1,000 static generation tasks passed. Both served sitemaps contained the same 1,753 URLs. Browser checks covered search, keyboard focus, mobile topic labels and both themes. After adjusting footer spacing, verified the floating button cleared the links at 320, 669 and 1,280 pixels. |
 | 105 | 2026-12-16 | [SEO and GEO audit](SEO_GEO_AUDIT_2026-12-16.md) covers the hubs, identity, courses, quizzes, metadata, search access, mobile navigation and seven learner journeys. Repaired 330 repeatedly missing resource destinations. Updated lesson citations, quiz answers and project briefs. The contextual linking follow-up added 1,163 links across 629 lessons and a canonical destination check. The audit records browser verification and the outstanding Google retest. |
 | 104 | 2026-12-15 | Merged blog, profiles, guest digest and icons into local main. TypeScript, ESLint, 118 tests, the 999-page build, SQLite migration replay and Chrome installability checks passed. |
 | 103 | 2026-12-15 | Updated the install manifest and icons. Added `tests/app-icons.test.ts`. Verified the maskable artwork, active service worker and light theme in a fresh Chrome profile. |

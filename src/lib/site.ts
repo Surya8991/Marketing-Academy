@@ -1,6 +1,9 @@
 // The site's public origin. Set NEXT_PUBLIC_SITE_URL to move to a custom domain.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-academy-roan.vercel.app").replace(/\/$/, "");
 
+// A new URL also reaches returning visitors still controlled by the old cache-first worker.
+export const BRAND_ICON = "/icon.svg?v=ma-orange";
+
 const SUFFIX = " | Marketing Academy"; // the root layout's title.template
 // Keep the full title for H1 and sharing. Fit the document title to our 60-character budget.
 export function fitTitle(name: string) {

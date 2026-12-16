@@ -1044,3 +1044,9 @@ Run `npx next typegen` before the usual TypeScript check when branch changes add
 ### Rule 91 — Validate nested courses and public share image access
 
 Use `categoryCourse` in both the category page and the lesson’s `Article.isPartOf`. Google’s Rich Results Test rejected the nested course without a description even when the linked category passed. Validate all scripts from a built lesson together. Keep the narrow `/api/og$` and `/api/og?` exceptions in `robots.ts` so the general API exclusion does not block article images.
+
+### Rule 92 — Keep public assets fresh and sitemap routes in sync
+
+Reserve cache-first handling for hashed Next static assets. The old worker kept serving the indigo chart at `/icon.svg` after the orange monogram shipped. Change `BRAND_ICON` in `src/lib/site.ts` when replacing the logo to reach visitors still running an earlier worker. Check `tests/brand-cache.test.ts` for cache migration and offline behavior.
+
+Add public indexable routes to `src/app/sitemap/directory.ts`. Both sitemap formats use that inventory. Keep directory links in the initial HTML and check the rendered destinations against the XML route in `tests/seo-data.test.ts`.

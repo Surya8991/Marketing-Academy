@@ -15,6 +15,7 @@ import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/a
 import { categoryCourse, FaqJsonLd, LessonQuizJsonLd } from "@/components/JsonLd";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import SitemapPage from "@/app/sitemap/page";
 import { GET as manifest } from "@/app/llms.txt/route";
 import Certificates, { metadata as certificatesMeta } from "@/app/certificates/page";
 import InterviewQuestions from "@/app/interview-questions/page";
@@ -208,6 +209,15 @@ describe("crawl directives", () => {
     assert.equal(rules.userAgent, "*");
     assert.deepEqual(rules.allow, ["/", "/api/og$", "/api/og?"]);
     assert.ok(rules.disallow?.includes("/api/"));
+  });
+
+  it("renders every XML destination in the browsable sitemap before hydration", () => {
+    const { html } = readSchema(createElement(SitemapPage));
+    const links = [...html.matchAll(/<li><a href="(\/[^"]*)"/g)].map(m => m[1]);
+    const urls = sitemap().map(entry => new URL(entry.url).pathname);
+    assert.ok(urls.includes("/sitemap"));
+    assert.deepEqual(links.sort(), urls.sort());
+    assert.ok(html.includes('href="/sitemap.xml"'));
   });
 
   it("lists public track quizzes, projects and canonical lessons once, with editorial dates", async () => {

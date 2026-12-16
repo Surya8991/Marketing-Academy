@@ -77,6 +77,8 @@ public/        Static assets, PWA manifest, service worker
 
 ## Key files and routes
 
+- [Sitemap](src/app/sitemap/page.tsx) at `/sitemap` provides a searchable directory with expandable lesson, project and glossary groups. It shares [one inventory](src/app/sitemap/directory.ts) with [`/sitemap.xml`](src/app/sitemap.ts). Update that inventory when adding public routes. The comparison hub and both sitemaps read `src/lib/comparisons.ts`.
+
 - [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
 - Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
