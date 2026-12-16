@@ -211,7 +211,7 @@ function Auditor({ access }: { access: "loading" | "suspended" | "guest" | "unav
 
           {access === "active" && !expired && (
             <p className="mt-3 text-sm text-[var(--muted-foreground)]">
-              Up to 10 attempts per minute per account. Only submit public URLs. Groq receives the URL and page text for analysis.
+              Up to 10 attempts per minute per account. Only submit public URLs. The Google Gemini API receives the URL and page text for analysis.
             </p>
           )}
 
