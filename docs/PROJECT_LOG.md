@@ -1,6 +1,6 @@
 # Marketing Academy, Master Project Log
 
-> Last audited on 2026-12-16 for Session 114. The [release review](IMPROVEMENT_PLAN.md) covers links across 642 lessons, shared sitemaps, navigation, diagrams and the lesson reader.
+> Last audited on 2026-12-16 for Session 114. The [release review](SEO_GEO_AUDIT_2026-12-16.md#release-verification) covers links across 642 lessons, shared sitemaps, navigation, diagrams and the lesson reader.
 
 > Last audited on 2026-12-16 for Session 112. [Phase 5](LESSON_READER_REVIEW.md) addresses the seven lesson reader findings. The route owns grading and inline practice is ungraded.
 
@@ -933,7 +933,7 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
-| 114 | 2026-12-16 | Prepared the site release with 1,163 new contextual links, a searchable sitemap, refreshed menus and footer, 517 diagram replacements and separate practice and graded questions. Corrected the GEO audit article’s provider description. See the [audit](SEO_GEO_AUDIT_2026-12-16.md) for evidence and outstanding external checks. |
+| 114 | 2026-12-16 | Prepared the site release with 1,163 new contextual links, a searchable sitemap, refreshed menus and footer, 517 diagram replacements and separate practice and graded questions. Corrected the GEO audit article’s provider description. npm 10 clean install, TypeScript, ESLint, 149 tests and 1,000 static generation tasks passed. Chrome confirmed 1,753 matching sitemap paths, all 642 lesson dates and the quiz gate. See the [audit](SEO_GEO_AUDIT_2026-12-16.md) for evidence and outstanding external checks. |
 | 112 | 2026-12-16 | Implemented seven reader improvements. Kept all prior pass records and moved seven inline questions into practice. TypeScript, focused ESLint, 151 tests and 1,000 static generation tasks passed. |
 | 111 | 2026-12-16 | Converted S01–S02. Fixed a missing Sparkles registry entry caught during prerender. TypeScript, focused ESLint, 148 tests and 1,000 static generation tasks passed. Reviewed quiz completion, reading navigation, code and tables. |
 | 109 | 2026-12-16 | Converted V01–V33, preserving 3,305 nodes, 3,382 directed connections and 15 captions. Corrected the starting step for closed decision loops. TypeScript, focused ESLint, 145 tests and 1,000 static generation tasks passed. Chrome verified 387 diagrams and 13 cross-listed copies at five widths in both themes. |

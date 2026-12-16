@@ -1,6 +1,6 @@
 # Lesson reader review
 
-16 December 2026 · Phase 5 implemented locally
+16 December 2026 · Phase 5 implemented and [checked in the production build](SEO_GEO_AUDIT_2026-12-16.md#release-verification)
 
 ## Phase 5 changes
 

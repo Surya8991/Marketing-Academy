@@ -6,7 +6,7 @@ Live-site audit of `https://academy.suryalokesh.com` after the launch + rebrand.
 
 The [full audit and fixes](SEO_GEO_AUDIT_2026-12-16.md) include the subsequent resource repairs, updated source counts, course validation and remaining release checks. The figures below record the initial pass.
 
-Tasks 1–9 are implemented locally. The original audit below describes the site before these changes. Validation used the JSON-LD scripts from the production build in code mode, without deploying the site.
+Tasks 1–9 are implemented. See the [release checks](SEO_GEO_AUDIT_2026-12-16.md#release-verification) for the final sitemap and lesson counts. The original audit below describes the site before these changes. Validation used the JSON-LD scripts from the production build in code mode, without deploying the site.
 
 | Page | Built markup and verification |
 |---|---|
@@ -96,7 +96,7 @@ Add `BreadcrumbList` to `/tools`, `/glossary`, `/tracks`, `/blog`, `/cheat-sheet
 Blog articles currently emit `Article` only. If an article has a Q&A section, add `FAQPage` the way lessons do (`src/lib/faq.ts` parses `## Frequently Asked Questions`).
 
 ### 10. (Known content backlog) source links for ~369 lessons
-Separate, larger effort tracked in `PROJECTS_PLAN.md`; not structured-data work.
+The initial estimate is superseded by the [source review](SEO_GEO_AUDIT_2026-12-16.md). All 642 lessons have at least one external source link before the resource list. This checks attribution, not the accuracy of every claim.
 
 ---
 
