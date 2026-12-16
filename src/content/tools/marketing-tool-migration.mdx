@@ -56,20 +56,7 @@ Treat a tool migration like a project with phases, not a single cutover event. M
 
 **Phase 4, Cutover and decommission (1 week).** Redirect forms, integrations, and team logins to the new tool. Keep read-only access to the old system for 60-90 days in case you need to check something you missed.
 
-<Mermaid chart={`
-gantt
-    title Tool Migration Timeline
-    dateFormat  YYYY-MM-DD
-    section Prep
-    Data audit and cleanup   :a1, 2026-01-01, 21d
-    Field mapping            :a2, after a1, 10d
-    section Test
-    Sandbox test load        :a3, after a2, 7d
-    section Run
-    Parallel run             :a4, after a3, 21d
-    section Launch
-    Cutover and decommission :a5, after a4, 7d
-`} />
+<MigrationDiagram />
 
 Build in buffer time between phases. A field mapping doc that "looks done" on Friday often reveals gaps once real data hits the sandbox on Monday.
 

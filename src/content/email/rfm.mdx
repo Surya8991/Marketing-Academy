@@ -86,20 +86,42 @@ Sort customers by each metric independently and assign ranks 1 to 5. For Recency
 
 Each segment gets a different cadence, tone, and offer. Champions receive early access and exclusives, not 20-percent-off coupons. At-Risk customers receive a direct "we miss you" email referencing their favorite category with a meaningful, escalating offer sequence. Lapsed customers get a final re-permission email before removal from the active list.
 
-<Mermaid chart={`flowchart TD
-    A[Transaction Data] --> B[Calculate R / F / M per customer]
-    B --> C[Score 1-5 per dimension using quintiles]
-    C --> D{Map to Segment}
-    D --> E[Champions\nR4-5 F4-5 M4-5]
-    D --> F[Loyal Customers\nR3-5 F4-5]
-    D --> G[At-Risk\nR1-2 F3-5 M3-5]
-    D --> H[Can't Lose Them\nR1 F4-5 M4-5]
-    D --> I[Lapsed\nR1 F1-2 M1-2]
-    E --> J[Reward + Referral Flow]
-    F --> K[Upsell + Loyalty Program]
-    G --> L[3-Touch Win-Back Campaign]
-    H --> M[Aggressive Re-engagement]
-    I --> N[Last-Chance Email or Suppress]`} />
+<VerticalFlow
+  title="From purchase history to RFM segments"
+  icon="Database"
+  nodes={{
+    "A": "Transaction Data",
+    "B": "Calculate R / F / M per customer",
+    "C": "Score 1-5 per dimension using quintiles",
+    "D": "Map to Segment",
+    "E": "Champions\nR4-5 F4-5 M4-5",
+    "F": "Loyal Customers\nR3-5 F4-5",
+    "G": "At-Risk\nR1-2 F3-5 M3-5",
+    "H": "Can't Lose Them\nR1 F4-5 M4-5",
+    "I": "Lapsed\nR1 F1-2 M1-2",
+    "J": "Reward + Referral Flow",
+    "K": "Upsell + Loyalty Program",
+    "L": "3-Touch Win-Back Campaign",
+    "M": "Aggressive Re-engagement",
+    "N": "Last-Chance Email or Suppress"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["D","F"],
+    ["D","G"],
+    ["D","H"],
+    ["D","I"],
+    ["E","J"],
+    ["F","K"],
+    ["G","L"],
+    ["H","M"],
+    ["I","N"]
+  ]}
+/>
 
 ### Step 5: Refresh scores monthly
 

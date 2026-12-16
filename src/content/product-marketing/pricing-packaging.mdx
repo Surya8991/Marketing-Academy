@@ -143,24 +143,42 @@ The Hotjar 2025 analysis of 3,000 pricing pages found the gap between average (2
 
 ---
 
-## Mermaid Diagram: Pricing Feedback Loop
+## Pricing feedback loop<span id="mermaid-diagram-pricing-feedback-loop" className="lesson-alias" aria-hidden="true" />
 
-<Mermaid chart={`graph TD
-  A[Customer Segment Research] --> B[Define Value Metric]
-  B --> C[Willingness-to-Pay Research]
-  C --> D[Design Tier Architecture]
-  D --> E[Set Upgrade Triggers]
-  E --> F[Launch Pricing Page]
-  F --> G{Monitor Signals}
-  G -->|Low conversion| H[Test Presentation]
-  G -->|High churn at upgrade| I[Review Trigger Design]
-  G -->|Low expansion revenue| J[Revisit Tier Limits]
-  G -->|Strong NRR| K[Raise Prices / Add Tier]
-  H --> F
-  I --> E
-  J --> D
-  K --> C
-`} />
+<VerticalFlow
+  title="From segment research to packages"
+  icon="Target"
+  nodes={{
+    "A": "Customer Segment Research",
+    "B": "Define Value Metric",
+    "C": "Willingness-to-Pay Research",
+    "D": "Design Tier Architecture",
+    "E": "Set Upgrade Triggers",
+    "F": "Launch Pricing Page",
+    "G": "Monitor Signals",
+    "H": "Test Presentation",
+    "I": "Review Trigger Design",
+    "J": "Revisit Tier Limits",
+    "K": "Raise Prices / Add Tier"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Low conversion"],
+    ["G","I","High churn at upgrade"],
+    ["G","J","Low expansion revenue"],
+    ["G","K","Strong NRR"],
+    ["H","F"],
+    ["I","E"],
+    ["J","D"],
+    ["K","C"]
+  ]}
+/>
 
 ---
 

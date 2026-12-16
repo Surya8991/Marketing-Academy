@@ -56,12 +56,25 @@ Skip cost-per-lead. A lead who scanned your badge reader walking to the bathroom
 
 Instead, calculate cost-per-qualified-meeting: total sponsorship spend divided by meetings booked with people who match your [ideal customer profile](/learn/product-marketing/icp). This single number lets you compare a $20,000 booth against a $60,000 keynote on equal footing.
 
-<Mermaid chart={`graph TD
-    A[Sponsorship spend] --> B[Qualified meetings booked]
-    B --> C[Opportunities created]
-    C --> D[Closed-won revenue, 60-180 day window]
-    D --> E[ROI ratio vs spend]
-    E --> F[Renew, renegotiate, or walk]`} />
+<VerticalFlow
+  title="Measuring sponsorship returns"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Sponsorship spend",
+    "B": "Qualified meetings booked",
+    "C": "Opportunities created",
+    "D": "Closed-won revenue, 60-180 day window",
+    "E": "ROI ratio vs spend",
+    "F": "Renew, renegotiate, or walk"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Run this math before the event, using the organizer's own attendance data as your estimate, then again 90 and 180 days after. [Event-sourced leads convert opportunity-to-close at roughly 40%](https://vendelux.com/event-marketing/field-marketing), the strongest of any channel, so the lag is worth waiting for before you judge the deal a failure.
 

@@ -36,13 +36,28 @@ That's why "5 Tools for Better Emails" undersells and "The Email Tool We Almost 
 
 Video creators do this at the 3-second mark on purpose: show the outcome, withhold the method. Email marketers do it in [subject lines](/learn/email/subject-lines): name the topic, withhold the number. Podcast hosts do it with cold opens: play the punchline, cut away, explain how you got there.
 
-<Mermaid chart={`graph LR
-    A[Reader's current knowledge] --> B[Gap opens\nheadline hints at more]
-    B --> C[Curiosity: discomfort\nof the unknown]
-    C --> D[Click / open / watch]
-    D --> E{Gap closes\nsatisfyingly?}
-    E -->|Yes| F[Trust + return visits]
-    E -->|No| G[Backlash + distrust]`} />
+<LessonFlow
+  title="What happens after a curiosity-driven click?"
+  icon="Lightbulb"
+  blocks={[
+    {
+      symbols: ["BookOpen", "FileText", "Brain", "MousePointerClick"],
+      steps: [
+        "What the reader already knows",
+        "The headline hints at more",
+        "The gap creates curiosity and discomfort",
+        "The reader clicks, opens or watches",
+      ],
+    },
+    {
+      heading: "Does the answer close the gap satisfyingly?",
+      routes: [
+        ["Yes", "Trust and return visits"],
+        ["No", "Backlash and distrust"],
+      ],
+    },
+  ]}
+/>
 
 Every format above shares one structure: name the topic precisely enough to signal relevance, then withhold exactly one thing. Two withheld things reads as vague. Zero reads as a summary, not a hook.
 

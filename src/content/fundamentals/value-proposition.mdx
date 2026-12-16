@@ -44,13 +44,23 @@ If an ad offers delivery by Friday but the checkout promises only a dispatch dat
 
 The classic framework for building a value proposition has four parts: the customer segment (who exactly you are targeting), the problem or job (what they are struggling with or trying to accomplish), the outcome (what life looks like after they use your product), and the differentiator (why you deliver that outcome better than the alternatives). You need all four. A statement missing any one of them sounds either too broad to be believable or too vague to be compelling.
 
-<Mermaid chart={`
-flowchart LR
-  A[Who is the customer?] --> B[What problem do they have?]
-  B --> C[What outcome do they want?]
-  C --> D[Why are you the best choice?]
-  D --> E[Value Proposition]
-`} caption="The four building blocks of a value proposition, from customer segment to final statement" />
+<LessonFlow
+  title="Build a value proposition"
+  icon="Lightbulb"
+  caption="The four building blocks of a value proposition, from customer segment to final statement"
+  blocks={[
+    {
+      symbols: ["UserRound", "Wrench", "Goal", "BadgeCheck"],
+      steps: [
+        "Who is the customer?",
+        "What problem do they have?",
+        "What outcome do they want?",
+        "Why are you the best choice?",
+      ],
+      result: "Turn the four answers into a value proposition.",
+    },
+  ]}
+/>
 
 Start by writing down the most painful problem your target customer faces right before they would reach for your product. Be ruthlessly specific. "Small business owners who lose track of invoices and get paid late" is more useful than "businesses with cash flow problems." Then describe the outcome in the customer's own language, not in product features. Features are how you deliver the outcome. The value proposition is the outcome itself.
 
@@ -60,16 +70,30 @@ Once you have a draft, run it through the "so what?" test. After every sentence,
 
 Most people think a value proposition is one statement that lives on the homepage. In practice, you need value propositions at four different levels, and each serves a different job.
 
-<Mermaid chart={`
-flowchart TD
-  A[Company Level] --> B[Product Level]
-  B --> C[Process Level]
-  C --> D[Prospect Level]
-  A --> A1[Why our brand exists]
-  B --> B1[Why this product works]
-  C --> C1[Why our process is better]
-  D --> D1[Why this is right for YOU]
-`} caption="The four levels of value propositions - each level speaks to a different customer question" />
+<VerticalFlow
+  title="Four levels of a value proposition"
+  icon="Goal"
+  nodes={{
+    "A": "Company Level",
+    "B": "Product Level",
+    "C": "Process Level",
+    "D": "Prospect Level",
+    "A1": "Why our brand exists",
+    "B1": "Why this product works",
+    "C1": "Why our process is better",
+    "D1": "Why this is right for YOU"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["A","A1"],
+    ["B","B1"],
+    ["C","C1"],
+    ["D","D1"]
+  ]}
+  caption="The four levels of value propositions - each level speaks to a different customer question"
+/>
 
 - **Company level:** Why your brand exists and what it stands for overall. ("We make merit-based hiring accessible to every company.")
 - **Product level:** Why this specific product delivers results. ("Our resume screening tool cuts time-to-hire by 40%.")

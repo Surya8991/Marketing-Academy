@@ -84,22 +84,43 @@ Never argue facts in the replies. If someone is factually wrong in a viral threa
 
 Route every individual complaint to the same DM or ticket flow, do not respond to some publicly and others privately, inconsistency looks like favoritism.
 
-<Mermaid chart={`graph TD
-A[Spike detected] --> B{Velocity climbing?}
-B -->|No| Z[Log and monitor]
-B -->|Yes| C{Spreading to new platforms?}
-C -->|No| D{Amplified by large account?}
-D -->|No| Z
-D -->|Yes| E[Escalate: manager review]
-C -->|Yes| E
-E --> F{2 of 3 signals confirmed?}
-F -->|No| Z
-F -->|Yes| G[Full crisis protocol]
-G --> H[Pause scheduled posts]
-H --> I[Post holding statement, 30-60 min]
-I --> J[Respond on the platform where it's spreading]
-J --> K[Route individual cases to DM/support]
-K --> L[Publish substantive update within 2-4 hrs]`} />
+<VerticalFlow
+  title="Handling a social media crisis"
+  icon="Share2"
+  nodes={{
+    "A": "Spike detected",
+    "B": "Velocity climbing?",
+    "Z": "Log and monitor",
+    "C": "Spreading to new platforms?",
+    "D": "Amplified by large account?",
+    "E": "Escalate: manager review",
+    "F": "2 of 3 signals confirmed?",
+    "G": "Full crisis protocol",
+    "H": "Pause scheduled posts",
+    "I": "Post holding statement, 30-60 min",
+    "J": "Respond on the platform where it's spreading",
+    "K": "Route individual cases to DM/support",
+    "L": "Publish substantive update within 2-4 hrs"
+  }}
+  decisions={["B","C","D","F"]}
+  edges={[
+    ["A","B"],
+    ["B","Z","No"],
+    ["B","C","Yes"],
+    ["C","D","No"],
+    ["D","Z","No"],
+    ["D","E","Yes"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","Z","No"],
+    ["F","G","Yes"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 <Callout type="warning">
 Do not delete or hide the original complaint unless it violates platform policy. Deleting a visible complaint almost always gets screenshotted and reposted as evidence of a cover-up, turning a manageable thread into a second, worse crisis about transparency.

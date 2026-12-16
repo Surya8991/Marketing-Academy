@@ -47,21 +47,42 @@ Repeatedly checking the same fixed-sample test and stopping at the first favorab
   source="https://netflixtechblog.com/sequential-a-b-testing-keeps-the-world-streaming-netflix-part-1-continuous-data-cba6c7ed49df"
 />
 
-<Mermaid chart={`graph TD
-  A[Observe a problem or opportunity in data] --> B[Write a hypothesis]
-  B --> C[Calculate required sample size]
-  C --> D{Enough traffic?}
-  D -- No --> E[Reconsider MDE or wait for traffic]
-  D -- Yes --> F[Build variant and QA it]
-  F --> G[Launch test, set end date in advance]
-  G --> H[Monitor quality and guardrails]
-  H --> I[Test reaches sample size and duration]
-  I --> J{Statistically significant?}
-  J -- No --> K[Declare inconclusive, learn and iterate]
-  J -- Yes --> L{Practically significant?}
-  L -- No --> M[Not worth shipping, document and move on]
-  L -- Yes --> N[Ship variant, monitor guardrails]
-`} />
+<VerticalFlow
+  title="Running an A/B test"
+  icon="Split"
+  nodes={{
+    "A": "Observe a problem or opportunity in data",
+    "B": "Write a hypothesis",
+    "C": "Calculate required sample size",
+    "D": "Enough traffic?",
+    "E": "Reconsider MDE or wait for traffic",
+    "F": "Build variant and QA it",
+    "G": "Launch test, set end date in advance",
+    "H": "Monitor quality and guardrails",
+    "I": "Test reaches sample size and duration",
+    "J": "Statistically significant?",
+    "K": "Declare inconclusive, learn and iterate",
+    "L": "Practically significant?",
+    "M": "Not worth shipping, document and move on",
+    "N": "Ship variant, monitor guardrails"
+  }}
+  decisions={["D","J","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","No"],
+    ["D","F","Yes"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K","No"],
+    ["J","L","Yes"],
+    ["L","M","No"],
+    ["L","N","Yes"]
+  ]}
+/>
 
 **Step 1: Write the hypothesis before anything else.**
 

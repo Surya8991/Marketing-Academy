@@ -22,16 +22,33 @@ YouTube is a search engine that happens to host video. Every video you publish g
 
 Think of it this way: Instagram posts are perishable groceries. YouTube videos are real estate. Both require upfront investment, but only one appreciates and generates income while you sleep.
 
-<Mermaid chart={`graph TD
-    A[Publish Video] --> B{Algorithm Test Window\n24-48 hrs}
-    B --> C[Measures CTR + Retention\n+ Satisfaction Signals]
-    C --> D{Strong Signals?}
-    D -- Yes --> E[Expanded Distribution\nSuggested + Home]
-    D -- No --> F[Limited Reach\nSearch Only]
-    E --> G[Evergreen Loop\nSearch keeps re-serving]
-    G --> H[Compounding Views\nMonths to Years Later]
-    F --> I[Revisit at 90 Days\nSwap Thumbnail + Title]
-    I --> B`} />
+<VerticalFlow
+  title="How YouTube finds an audience"
+  icon="Share2"
+  nodes={{
+    "A": "Publish Video",
+    "B": "Algorithm Test Window\n24-48 hrs",
+    "C": "Measures CTR + Retention\n+ Satisfaction Signals",
+    "D": "Strong Signals?",
+    "E": "Expanded Distribution\nSuggested + Home",
+    "F": "Limited Reach\nSearch Only",
+    "G": "Evergreen Loop\nSearch keeps re-serving",
+    "H": "Compounding Views\nMonths to Years Later",
+    "I": "Revisit at 90 Days\nSwap Thumbnail + Title"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["E","G"],
+    ["G","H"],
+    ["F","I"],
+    ["I","B"]
+  ]}
+/>
 
 ## Why It Matters (with data)
 

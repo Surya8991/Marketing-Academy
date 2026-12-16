@@ -56,17 +56,24 @@ Brands increased Reel posting frequency by 33% year-over-year in 2025 (from 6 to
 
 The most effective Instagram accounts in 2025 use each format for its specific job, then cross-promote across them. Here is the framework:
 
-<Mermaid chart={`graph TD
-  A[New Audience] -->|Discovery via Explore| B[Reels]
-  B -->|Hook lands, they visit profile| C[Carousels]
-  C -->|They follow, save, or DM| D[Stories]
-  D -->|Polls, links, exclusive content| E[Loyal Community]
-  E -->|They share Reels to friends| A
-  style A fill:#6366f1,color:#fff
-  style B fill:#8b5cf6,color:#fff
-  style C fill:#ec4899,color:#fff
-  style D fill:#f59e0b,color:#fff
-  style E fill:#10b981,color:#fff`} />
+<VerticalFlow
+  title="How Instagram formats work together"
+  icon="Share2"
+  nodes={{
+    "A": "New Audience",
+    "B": "Reels",
+    "C": "Carousels",
+    "D": "Stories",
+    "E": "Loyal Community"
+  }}
+  edges={[
+    ["A","B","Discovery via Explore"],
+    ["B","C","Hook lands, they visit profile"],
+    ["C","D","They follow, save, or DM"],
+    ["D","E","Polls, links, exclusive content"],
+    ["E","A","They share Reels to friends"]
+  ]}
+/>
 
 ### Reels: Format for Reach
 

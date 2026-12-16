@@ -40,18 +40,25 @@ Unbounce analyzed thousands of real landing pages for its 2024 Conversion Benchm
 
 Think of a landing page as a vertical funnel. Each section does a specific job, and they must appear in order. Skip one or reorder them and the persuasion chain breaks.
 
-<Mermaid chart={`flowchart TD
-  A["1. Headline: Name the outcome the visitor wants"]
-  B["2. Subheadline: Who it is for and how it delivers"]
-  C["3. Social Proof: Logos, stats, or a specific testimonial"]
-  D["4. Features + Benefits: What you get and why it matters"]
-  E["5. Objection Handling: FAQ or trust signals"]
-  F["6. CTA: One action, first-person language"]
-  A --> B
-  B --> C
-  C --> D
-  D --> E
-  E --> F`} />
+<VerticalFlow
+  title="The landing page copy sequence"
+  icon="FileText"
+  nodes={{
+    "A": "1. Headline: Name the outcome the visitor wants",
+    "B": "2. Subheadline: Who it is for and how it delivers",
+    "C": "3. Social Proof: Logos, stats, or a specific testimonial",
+    "D": "4. Features + Benefits: What you get and why it matters",
+    "E": "5. Objection Handling: FAQ or trust signals",
+    "F": "6. CTA: One action, first-person language"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ### Step 1: Headline
 

@@ -1,0 +1,102 @@
+.example, .table {
+  margin-block: 1.5rem;
+  max-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow: clip;
+  container-type: inline-size;
+}
+.toolbar, .toolbar strong, .actions, .toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.toolbar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.toolbar strong { font-weight: 600; overflow-wrap: anywhere; }
+.toolbar strong svg { color: var(--accent); }
+.toolbar button {
+  cursor: pointer;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  justify-content: center;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+.toolbar button:disabled { opacity: 0.4; cursor: default; }
+.toolbar button:enabled:hover { background: var(--muted); }
+.toolbar button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+}
+.example pre, .example > code {
+  display: block;
+  margin: 0;
+  padding: 1rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 2;
+  overflow: auto;
+}
+.example pre code { font: inherit; }
+.example pre[data-wrap="true"], .example > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.example:has(> code) { margin-block: 0.875rem; }
+.example > code { background: var(--card); padding-block: 0.75rem; }
+.viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-behavior: smooth; }
+.viewport:focus-visible, .example pre:focus-visible { outline-offset: -3px; }
+.table table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.table :is(th, td) {
+  vertical-align: top;
+  padding: 0.75rem 0.875rem;
+  min-width: min(7rem, 42cqi);
+  overflow-wrap: anywhere;
+}
+.table tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: var(--card);
+  font-weight: 550;
+  max-width: 40cqi;
+}
+.table[data-left="true"] tr > :first-child {
+  box-shadow: 1px 0 var(--border), 5px 0 8px -6px var(--muted-foreground);
+}
+.table th, .table th:first-child { background: var(--muted); font-weight: 650; }
+.table td { border-top: 1px solid var(--border); }
+.table tbody tr:hover td { background: color-mix(in srgb, var(--blue) 50%, var(--card)); }
+@container (width < 32rem) {
+  .table :is(th, td) { padding: 0.625rem; min-width: 5.5rem; }
+  .table table:has(th:nth-child(5)) :is(th, td) { min-width: 4.5rem; }
+  .table tr > :first-child { max-width: 36cqi; }
+}
+@container (width < 20rem) {
+  .toolbar { padding-inline: 0.625rem; gap: 0.125rem; }
+  .toolbar button { padding-inline: 0.375rem; }
+  .example pre, .example > code { padding: 0.75rem; }
+}
+@media print {
+  .actions, .toolbar button, .table .toolbar { display: none; }
+  .example pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .table :is(th, td) { position: static; min-width: 0; }
+}

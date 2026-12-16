@@ -40,16 +40,23 @@ In 2025, the cost of positioning confusion grew further. As every SaaS product r
 
 Dunford's framework runs in a specific sequence. Each component is defined relative to the one before it. Running them out of order produces a doc that sounds good internally but falls apart in a real sales conversation.
 
-<Mermaid chart={`flowchart TD
-  A["1. Competitive Alternatives\\nWhat would buyers use if you did not exist?"]
-  B["2. Unique Attributes\\nWhat features or facts only you have?"]
-  C["3. Value, Not Features\\nWhat does each attribute actually do for the buyer?"]
-  D["4. Target Customer\\nWho feels that value most acutely?"]
-  E["5. Market Category\\nWhat frame lets buyers understand you fastest?"]
-  A --> B
-  B --> C
-  C --> D
-  D --> E`} />
+<VerticalFlow
+  title="Five parts of a positioning document"
+  icon="Target"
+  nodes={{
+    "A": "1. Competitive Alternatives\nWhat would buyers use if you did not exist?",
+    "B": "2. Unique Attributes\nWhat features or facts only you have?",
+    "C": "3. Value, Not Features\nWhat does each attribute actually do for the buyer?",
+    "D": "4. Target Customer\nWho feels that value most acutely?",
+    "E": "5. Market Category\nWhat frame lets buyers understand you fastest?"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ### Step 1: Competitive Alternatives
 

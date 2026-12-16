@@ -58,14 +58,26 @@ A simple version any team can build in a spreadsheet:
 
 This is also where assisted-path thinking pays off. [Attribution models that credit only the last click routinely undervalue channels and content that reliably assist conversions without closing them](https://www.storegrowers.com/attribution-models-google-analytics/), a blog post that earns five email opens across a week gets zero credit under last-click, yet it may be doing more work than the ad that happened to run last.
 
-<Mermaid chart={`graph TD
-    A[Awareness\nblog, ad, social] --> B[Micro-conversion 1\nemail signup]
-    B --> C[Micro-conversion 2\npricing page viewed]
-    C --> D[Micro-conversion 3\nadd-to-cart or demo request]
-    D --> E[Macro-conversion\npurchase]
-    B -.assist credit.-> E
-    C -.assist credit.-> E
-    D -.assist credit.-> E`} />
+<VerticalFlow
+  title="How smaller actions assist conversion"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Awareness\nblog, ad, social",
+    "B": "Micro-conversion 1\nemail signup",
+    "C": "Micro-conversion 2\npricing page viewed",
+    "D": "Micro-conversion 3\nadd-to-cart or demo request",
+    "E": "Macro-conversion\npurchase"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["B","E","assist credit","dotted"],
+    ["C","E","assist credit","dotted"],
+    ["D","E","assist credit","dotted"]
+  ]}
+/>
 
 Budget follows the assist data, not just the close data. That reshuffling is usually where the real CRO wins hide.
 

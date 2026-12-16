@@ -49,16 +49,30 @@ The marketers who win are the ones who spot the shift while it is still a whispe
 
 ## The Four Pattern Types Marketers Track
 
-<Mermaid chart={`graph TD
-    A[Signals everywhere\ndata, conversations, competitors] --> B[Temporal patterns\nseasonality, decay curves]
-    A --> C[Behavioral patterns\nrepeat paths users take]
-    A --> D[Language patterns\nphrases customers reuse]
-    A --> E[Structural patterns\nplaybooks that rhyme across markets]
-    B --> F[Pattern hypothesis]
-    C --> F
-    D --> F
-    E --> F
-    F --> G[Falsification test\ndoes it hold on new data?]`} />
+<VerticalFlow
+  title="Finding patterns in marketing signals"
+  icon="Brain"
+  nodes={{
+    "A": "Signals everywhere\ndata, conversations, competitors",
+    "B": "Temporal patterns\nseasonality, decay curves",
+    "C": "Behavioral patterns\nrepeat paths users take",
+    "D": "Language patterns\nphrases customers reuse",
+    "E": "Structural patterns\nplaybooks that rhyme across markets",
+    "F": "Pattern hypothesis",
+    "G": "Falsification test\ndoes it hold on new data?"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 **Temporal patterns** are rhythms in time: ad fatigue setting in around week three, B2B pipelines dipping every August. Once you know the rhythm, you stop panicking at noise and start pre-empting real dips.
 

@@ -44,20 +44,39 @@ The business case for archetypes is not theoretical. It runs through every layer
 
 The 12 archetypes are grouped around four core human drives. Your archetype lives in the group that matches your audience's deepest desire.
 
-<Mermaid chart={`flowchart TD
-  A[Start: What does your customer fundamentally want?] --> B{Core Drive}
-  B --> C[Safety and order\nInnocent · Caregiver · Ruler]
-  B --> D[Belonging and love\nEveryman · Lover · Jester]
-  B --> E[Mastery and achievement\nHero · Magician · Creator]
-  B --> F[Freedom and discovery\nExplorer · Outlaw · Sage]
-  C --> G[Choose one archetype from the matching group]
-  D --> G
-  E --> G
-  F --> G
-  G --> H[Define your voice in 3 to 5 words]
-  H --> I[Audit every brand touchpoint]
-  I --> J[Build a style guide with examples]
-  J --> K[Consistent brand that builds trust and revenue]`} />
+<VerticalFlow
+  title="Selecting a brand archetype"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Start: What does your customer fundamentally want?",
+    "B": "Core Drive",
+    "C": "Safety and order\nInnocent · Caregiver · Ruler",
+    "D": "Belonging and love\nEveryman · Lover · Jester",
+    "E": "Mastery and achievement\nHero · Magician · Creator",
+    "F": "Freedom and discovery\nExplorer · Outlaw · Sage",
+    "G": "Choose one archetype from the matching group",
+    "H": "Define your voice in 3 to 5 words",
+    "I": "Audit every brand touchpoint",
+    "J": "Build a style guide with examples",
+    "K": "Consistent brand that builds trust and revenue"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"]
+  ]}
+/>
 
 **Step 1, Identify the core desire.** Ask: what does my customer fundamentally want? Not what they want to buy, what emotional state they are trying to reach. Safety and predictability. A sense of belonging. The feeling of achievement. Or freedom from constraint.
 

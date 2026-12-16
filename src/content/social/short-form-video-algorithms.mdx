@@ -65,14 +65,29 @@ The algorithm's primary goal is to keep users on the platform. Therefore, it pri
 
 A 45-second video that gets watched to completion is worth more than a 15-second video that gets skipped.
 
-<Mermaid chart={`graph TD
-    A[Upload Video] --> B[Initial Seed Audience]
-    B --> C{Evaluate Retention Metrics}
-    C -- High Watch Time --> D[Distribute to Tier 2 Audience]
-    C -- Low Watch Time --> E[Halt Distribution]
-    D --> F{Evaluate Shares & Saves}
-    F -- High Engagement --> G[Viral Page Distribution]
-    F -- Low Engagement --> E`} />
+<VerticalFlow
+  title="How short videos earn distribution"
+  icon="Share2"
+  nodes={{
+    "A": "Upload Video",
+    "B": "Initial Seed Audience",
+    "C": "Evaluate Retention Metrics",
+    "D": "Distribute to Tier 2 Audience",
+    "E": "Halt Distribution",
+    "F": "Evaluate Shares & Saves",
+    "G": "Viral Page Distribution"
+  }}
+  decisions={["C","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","High Watch Time"],
+    ["C","E","Low Watch Time"],
+    ["D","F"],
+    ["F","G","High Engagement"],
+    ["F","E","Low Engagement"]
+  ]}
+/>
 
 To maintain high retention, keep your video pacing fast. Use jump cuts to remove pauses and add dynamic captioning to keep viewers visually engaged.
 

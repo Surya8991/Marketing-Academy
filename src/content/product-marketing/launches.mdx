@@ -102,25 +102,48 @@ This happens at most once or twice a year. It is a company-defining moment: a ne
 - Who owns it: CEO alignment required, PMM leads execution
 - Volume: 1 to 2 per year maximum
 
-<Mermaid chart={`flowchart TD
-    A[New Product or Feature] --> B{Answer 5 Tier Questions}
-    B --> Q1[Does it change purchase decisions?]
-    B --> Q2[Does it expand the addressable market?]
-    B --> Q3[Does it shift competitive positioning?]
-    B --> Q4[Does it create new revenue opportunity?]
-    B --> Q5[Does it require market education?]
-    Q1 --> C{Score the Answers}
-    Q2 --> C
-    Q3 --> C
-    Q4 --> C
-    Q5 --> C
-    C --> D[None or One Yes]
-    C --> E[Two or Three Yes]
-    C --> F[Four or Five Yes]
-    D --> T0[Tier 0: Ship and Note]
-    D --> T1[Tier 1: Targeted Campaign]
-    E --> T2[Tier 2: Multi-Channel Campaign]
-    F --> T3[Tier 3: Full Company Launch]`} />
+<VerticalFlow
+  title="Choosing a launch approach"
+  icon="Target"
+  nodes={{
+    "A": "New Product or Feature",
+    "B": "Answer 5 Tier Questions",
+    "Q1": "Does it change purchase decisions?",
+    "Q2": "Does it expand the addressable market?",
+    "Q3": "Does it shift competitive positioning?",
+    "Q4": "Does it create new revenue opportunity?",
+    "Q5": "Does it require market education?",
+    "C": "Score the Answers",
+    "D": "None or One Yes",
+    "E": "Two or Three Yes",
+    "F": "Four or Five Yes",
+    "T0": "Tier 0: Ship and Note",
+    "T1": "Tier 1: Targeted Campaign",
+    "T2": "Tier 2: Multi-Channel Campaign",
+    "T3": "Tier 3: Full Company Launch"
+  }}
+  decisions={["B","C"]}
+  edges={[
+    ["A","B"],
+    ["B","Q1"],
+    ["B","Q2"],
+    ["B","Q3"],
+    ["B","Q4"],
+    ["B","Q5"],
+    ["Q1","C"],
+    ["Q2","C"],
+    ["Q3","C"],
+    ["Q4","C"],
+    ["Q5","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","T0"],
+    ["D","T1"],
+    ["E","T2"],
+    ["F","T3"]
+  ]}
+/>
 
 ### The Five Tier-Assignment Questions
 

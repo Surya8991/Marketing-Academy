@@ -27,17 +27,32 @@ Google search used to give you a list of links. Now, millions of searches return
 
 Here is what the AI Overview process actually looks like under the hood:
 
-<Mermaid chart={`
-flowchart TD
-  A[User types a query] --> B[Google retrieves candidate web pages]
-  B --> C[AI checks E-E-A-T signals]
-  C --> D{Credible and well-structured?}
-  D -->|Yes| E[AI excerpts your passage]
-  D -->|No| F[Your page is skipped]
-  E --> G[AI Overview shown at top]
-  G --> H[Your brand cited as source]
-  F --> I[Competitor cited instead]
-`} />
+<VerticalFlow
+  title="Search paths with AI Overviews"
+  icon="Search"
+  nodes={{
+    "A": "User types a query",
+    "B": "Google retrieves candidate web pages",
+    "C": "AI checks E-E-A-T signals",
+    "D": "Credible and well-structured?",
+    "E": "AI excerpts your passage",
+    "F": "Your page is skipped",
+    "G": "AI Overview shown at top",
+    "H": "Your brand cited as source",
+    "I": "Competitor cited instead"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["E","G"],
+    ["G","H"],
+    ["F","I"]
+  ]}
+/>
 
 The model that powers AI Overviews is doing three things: retrieving pages, evaluating their trustworthiness, and synthesizing a clear answer. If your page fails at step two or makes step three hard, you are invisible, even if you rank on page one.
 
@@ -78,29 +93,15 @@ GEO is not a replacement for SEO, it is an extension of it. Here is the core log
 
 **Content depth and topical authority.** A niche blog with Domain Rating 30 can outrank Forbes (DR 90) in AI answers if it covers a topic more precisely. Breadth of related content matters too, a site with 20 interlinked articles on email marketing is more likely to be cited on any email marketing question than a site with one article.
 
-<Mermaid chart={`
-mindmap
-  root((GEO Signals))
-    Structure
-      Answer-first paragraphs
-      Numbered lists
-      FAQ sections
-      Definition blocks
-    Credibility
-      Named authors
-      Cited research
-      Verifiable sources
-      Fresh dates
-    Brand Presence
-      Reddit mentions
-      Forum discussions
-      Review sites
-      YouTube coverage
-    Topical Depth
-      Interlinked articles
-      Full topic clusters
-      Primary research
-`} />
+<MindMap
+  title="GEO Signals"
+  branches={[
+    ["ListChecks","Structure",["Answer-first paragraphs","Numbered lists","FAQ sections","Definition blocks"]],
+    ["BadgeCheck","Credibility",["Named authors","Cited research","Verifiable sources","Fresh dates"]],
+    ["Megaphone","Brand Presence",["Reddit mentions","Forum discussions","Review sites","YouTube coverage"]],
+    ["Network","Topical Depth",["Interlinked articles","Full topic clusters","Primary research"]]
+  ]}
+/>
 
 ## Real Company Examples
 

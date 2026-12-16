@@ -54,14 +54,29 @@ B2B forms that shorten their sign-up flow see an average **27% lift in conversio
 
 The four-stage framework for form optimization is Audit, Reduce, Sequence, and Test. Run through each stage in order before touching a single field label or button color.
 
-<Mermaid chart={`flowchart TD
-    A[Audit: List every field\nAsk: what decision does this enable?] --> B[Reduce: Remove unjustified fields\nCombine where possible]
-    B --> C[Sequence: Easy and low-stakes fields first\nSensitive fields last]
-    C --> D[Test: One variable at a time\nField count, layout, labels, CTA copy]
-    D --> E{Did conversion improve?}
-    E -- Yes --> F[Ship and monitor\nSet up ongoing analytics]
-    E -- No --> G[Form analytics audit\nIdentify specific drop-off field]
-    G --> B`} />
+<VerticalFlow
+  title="Auditing form fields"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Audit: List every field\nAsk: what decision does this enable?",
+    "B": "Reduce: Remove unjustified fields\nCombine where possible",
+    "C": "Sequence: Easy and low-stakes fields first\nSensitive fields last",
+    "D": "Test: One variable at a time\nField count, layout, labels, CTA copy",
+    "E": "Did conversion improve?",
+    "F": "Ship and monitor\nSet up ongoing analytics",
+    "G": "Form analytics audit\nIdentify specific drop-off field"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["G","B"]
+  ]}
+/>
 
 ### Stage 1, Audit
 

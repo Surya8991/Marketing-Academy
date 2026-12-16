@@ -42,12 +42,25 @@ Third, a reverse ETL tool like Hightouch reads the warehouse data and syncs it t
 
 Let us map out this architecture visually.
 
-<Mermaid chart={`graph TD
-    A[Web & App Client] -->|Segment Event Collection| B[Google BigQuery Warehouse]
-    C[CRM & Offline Data] -->|DB Sync| B
-    B -->|SQL Modeling & Enrichment| D[Hightouch Reverse ETL]
-    D -->|Targeted Audience Sync| E[Meta & Google Ads]
-    D -->|Customer Profile Sync| F[Salesforce & Braze]`} />
+<VerticalFlow
+  title="From data collection to activation"
+  icon="Database"
+  nodes={{
+    "A": "Web & App Client",
+    "B": "Google BigQuery Warehouse",
+    "C": "CRM & Offline Data",
+    "D": "Hightouch Reverse ETL",
+    "E": "Meta & Google Ads",
+    "F": "Salesforce & Braze"
+  }}
+  edges={[
+    ["A","B","Segment Event Collection"],
+    ["C","B","DB Sync"],
+    ["B","D","SQL Modeling & Enrichment"],
+    ["D","E","Targeted Audience Sync"],
+    ["D","F","Customer Profile Sync"]
+  ]}
+/>
 
 This setup ensures that every marketing tool works with the exact same customer records. Let us look at the activation process.
 

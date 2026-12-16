@@ -70,15 +70,31 @@ The alternative is decision by loudest voice. Uncertainty does not go away when 
 
 **Tool 4: The pre-mortem.** Before launch, write the future headline "this campaign failed because..." and have the team fill in the blank. It surfaces risks that optimism was hiding, while there is still time to hedge them.
 
-<Mermaid chart={`graph TD
-    A[Decision needed] --> B{Reversible?}
-    B -->|Two-way door| C[Decide fast\nsmall test, learn, iterate]
-    B -->|One-way door| D[Slow down]
-    D --> E[Estimate EV per option]
-    E --> F[Pre-mortem the favorite]
-    F --> G[Write down odds and reasoning]
-    G --> H[Commit and calendar the review]
-    C --> G`} />
+<VerticalFlow
+  title="Choosing under uncertainty"
+  icon="Brain"
+  nodes={{
+    "A": "Decision needed",
+    "B": "Reversible?",
+    "C": "Decide fast\nsmall test, learn, iterate",
+    "D": "Slow down",
+    "E": "Estimate EV per option",
+    "F": "Pre-mortem the favorite",
+    "G": "Write down odds and reasoning",
+    "H": "Commit and calendar the review"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Two-way door"],
+    ["B","D","One-way door"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["C","G"]
+  ]}
+/>
 
 <Callout type="tip">
 Put probabilities in numbers, not words. "Likely" means 40% to one stakeholder and 80% to another; "70%" means the same thing to everyone, and it can be scored for calibration later.

@@ -95,21 +95,40 @@ A low Confidence score is not a reason to kill an idea. It is a signal that the 
 
 A winning test raises Confidence on adjacent hypotheses. A flat test should lower it. A scoring system that does not update from results is theater, not science. Schedule a 30-minute backlog recalibration after every four shipped experiments.
 
-<Mermaid chart={`graph TD
-    A[New Idea Added to Backlog] --> B{Needs Engineering?}
-    B -- No: ships in under a week --> C[Score with ICE]
-    B -- Yes: competes for sprint --> D[Score with RICE]
-    C --> E[ICE = Impact x Confidence x Ease]
-    D --> F[RICE = Reach x Impact x Confidence / Effort]
-    E --> G[Rank ICE Backlog]
-    F --> H[Rank RICE Backlog]
-    G --> I{Confidence below 50%?}
-    H --> I
-    I -- Yes --> J[Research Queue: user interview or benchmark]
-    I -- No --> K[Ship Experiment]
-    K --> L[Update Confidence Scores on Adjacent Ideas]
-    J --> D
-`} />
+<VerticalFlow
+  title="Prioritizing the experiment backlog"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "New Idea Added to Backlog",
+    "B": "Needs Engineering?",
+    "C": "Score with ICE",
+    "D": "Score with RICE",
+    "E": "ICE = Impact x Confidence x Ease",
+    "F": "RICE = Reach x Impact x Confidence / Effort",
+    "G": "Rank ICE Backlog",
+    "H": "Rank RICE Backlog",
+    "I": "Confidence below 50%?",
+    "J": "Research Queue: user interview or benchmark",
+    "K": "Ship Experiment",
+    "L": "Update Confidence Scores on Adjacent Ideas"
+  }}
+  decisions={["B","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No: ships in under a week"],
+    ["B","D","Yes: competes for sprint"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","H"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J","Yes"],
+    ["I","K","No"],
+    ["K","L"],
+    ["J","D"]
+  ]}
+/>
 
 <Callout type="example">
 Intercom's original RICE post described a real scenario where their ICE scores kept surfacing a feature loved by a small set of power users. Once they added Reach as a variable, onboarding improvements with 40x the user exposure jumped to the top of the queue. The team reported their first RICE-ranked roadmap cut the time spent in prioritization meetings by roughly half, and the framework has since become the default template in Productboard, Asana, and Atlassian's product management toolkits.

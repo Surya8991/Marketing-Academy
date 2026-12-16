@@ -56,20 +56,42 @@ Every transactional email fits into one of four groups:
 - Feedback or NPS (Net Promoter Score) request
 - Weekly digest or activity summary
 
-<Mermaid chart={`flowchart TD
-    A[Customer Takes Action] --> B{What type?}
-    B --> C[Makes purchase]
-    B --> D[Signs up]
-    B --> E[Forgets password]
-    B --> F[Contacts support]
-    C --> C1[Order confirmation]
-    C --> C2[Shipping notification]
-    C --> C3[Delivery confirmation]
-    D --> D1[Account confirmation]
-    D --> D2[Email verification]
-    E --> E1[Password reset]
-    F --> F1[Ticket confirmation]
-    F --> F2[Resolution update]`} />
+<VerticalFlow
+  title="What triggers a transactional email"
+  icon="Mail"
+  nodes={{
+    "A": "Customer Takes Action",
+    "B": "What type?",
+    "C": "Makes purchase",
+    "D": "Signs up",
+    "E": "Forgets password",
+    "F": "Contacts support",
+    "C1": "Order confirmation",
+    "C2": "Shipping notification",
+    "C3": "Delivery confirmation",
+    "D1": "Account confirmation",
+    "D2": "Email verification",
+    "E1": "Password reset",
+    "F1": "Ticket confirmation",
+    "F2": "Resolution update"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","C1"],
+    ["C","C2"],
+    ["C","C3"],
+    ["D","D1"],
+    ["D","D2"],
+    ["E","E1"],
+    ["F","F1"],
+    ["F","F2"]
+  ]}
+/>
 
 ---
 
@@ -147,10 +169,21 @@ For high-priority messages, decide who investigates a delay and where a customer
 
 ## How to Measure Transactional Email Performance
 
-<Mermaid chart={`flowchart LR
-    A[Reset requested] --> B[Message accepted]
-    B --> C[Link used]
-    C --> D[Reset completed]`} />
+<LessonFlow
+  title="A password reset from start to finish"
+  icon="BadgeCheck"
+  blocks={[
+    {
+      symbols: ["UserRound", "Mail", "Link2", "BadgeCheck"],
+      steps: [
+        "Reset requested",
+        "Message accepted",
+        "Link used",
+        "Reset completed",
+      ],
+    },
+  ]}
+/>
 
 Suppose 100 people request a reset, 98 messages are accepted, 90 people use the link and 85 complete the reset. The completion rate per request is 85%.
 

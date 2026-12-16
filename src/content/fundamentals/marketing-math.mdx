@@ -94,14 +94,30 @@ A shorter payback can free cash for the next group of customers. Set your limit 
 
 ## How the Four Metrics Work Together
 
-<Mermaid chart={`flowchart TD
-  A["Total Sales and\nMarketing Spend"] --> B["CAC = Spend / New Customers"]
-  B --> C["Estimate lifetime gross profit"]
-  C --> D["Divide by CAC"]
-  D --> E["Check payback against cash limits"]
-  E --> F{"Can we fund the next cohort?"}
-  F -- No --> G["Review costs and retention"]
-  F -- Yes --> H["Test the next spending level"]`} />
+<VerticalFlow
+  title="How marketing costs and returns connect"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Total Sales and Marketing Spend",
+    "B": "CAC = Spend / New Customers",
+    "C": "Estimate lifetime gross profit",
+    "D": "Divide by CAC",
+    "E": "Check payback against cash limits",
+    "F": "Can we fund the next cohort?",
+    "G": "Review costs and retention",
+    "H": "Test the next spending level"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","No"],
+    ["F","H","Yes"]
+  ]}
+/>
 
 **The workflow in plain English:**
 

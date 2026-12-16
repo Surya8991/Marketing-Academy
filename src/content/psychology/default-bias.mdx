@@ -26,20 +26,38 @@ These forces combine to make defaults disproportionately sticky. Even users who 
 
 ## The Default Decision Flow
 
-<Mermaid chart={`graph TD
-    A[User encounters choice] --> B{Is a default set?}
-    B -- No --> C[User must evaluate all options actively]
-    B -- Yes --> D[Default option is highlighted]
-    D --> E{Does user notice?}
-    E -- No --> F[Default accepted automatically]
-    E -- Yes --> G{Does user have strong preference?}
-    G -- No --> H[Default accepted: effort avoided]
-    G -- Yes --> I[User actively changes option]
-    C --> J[Higher drop-off or abandonment]
-    F --> K[Conversion complete]
-    H --> K
-    I --> K
-`} />
+<VerticalFlow
+  title="How defaults steer a choice"
+  icon="Brain"
+  nodes={{
+    "A": "User encounters choice",
+    "B": "Is a default set?",
+    "C": "User must evaluate all options actively",
+    "D": "Default option is highlighted",
+    "E": "Does user notice?",
+    "F": "Default accepted automatically",
+    "G": "Does user have strong preference?",
+    "H": "Default accepted: effort avoided",
+    "I": "User actively changes option",
+    "J": "Higher drop-off or abandonment",
+    "K": "Conversion complete"
+  }}
+  decisions={["B","E","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["G","H","No"],
+    ["G","I","Yes"],
+    ["C","J"],
+    ["F","K"],
+    ["H","K"],
+    ["I","K"]
+  ]}
+/>
 
 ## Marketing Applications
 

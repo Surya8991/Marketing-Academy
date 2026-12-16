@@ -52,11 +52,21 @@ The organizers compared $128.74 in purchase costs with $3,612.51 in auction proc
 
 Try this structure when you have space for a short paragraph. In a two-sentence ad, combine the opening and struggle in the first sentence and the turn and result in the second.
 
-<Mermaid chart={`graph TD
-  A["Hook: Specific, relatable situation"] -->|"Reader sees themselves"| B["Struggle: The real cost of the problem"]
-  B -->|"Tension builds"| C["Turn: The mechanism that changes everything"]
-  C -->|"Transformation happens"| D["After State: Life on the other side"]
-`} />
+<VerticalFlow
+  title="Building a story around a problem"
+  icon="FileText"
+  nodes={{
+    "A": "Hook: Specific, relatable situation",
+    "B": "Struggle: The real cost of the problem",
+    "C": "Turn: The mechanism that changes everything",
+    "D": "After State: Life on the other side"
+  }}
+  edges={[
+    ["A","B","Reader sees themselves"],
+    ["B","C","Tension builds"],
+    ["C","D","Transformation happens"]
+  ]}
+/>
 
 **Hook.** Open with a concrete situation. "Every Sunday night, I stared at the blank content calendar" gives the reader a time, a place and an unfinished task.
 

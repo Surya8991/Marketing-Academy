@@ -102,15 +102,31 @@ Use "hook, body, payoff" for every post:
 - Follower Ads work well for B2B accounts with a clear niche. Target by keyword, interest, and follower lookalike.
 - Expect a CPC of $0.74-$2.00 for promoted posts and a CPM around $5.80 for awareness campaigns.
 
-<Mermaid chart={`graph TD
-  A[Post text-only content] --> B{First 30 min: replies and bookmarks?}
-  B -- Yes: strong early signal --> C[Algorithm amplifies to For You feeds]
-  B -- No: weak signal --> D[Reach stays limited to followers]
-  C --> E[New profile visitors]
-  E --> F{Do they follow?}
-  F -- Yes --> G[Audience compounds over time]
-  F -- No --> H[Re-engage via Reply Game]
-  H --> A`} />
+<VerticalFlow
+  title="Growing an audience on X"
+  icon="Share2"
+  nodes={{
+    "A": "Post text-only content",
+    "B": "First 30 min: replies and bookmarks?",
+    "C": "Algorithm amplifies to For You feeds",
+    "D": "Reach stays limited to followers",
+    "E": "New profile visitors",
+    "F": "Do they follow?",
+    "G": "Audience compounds over time",
+    "H": "Re-engage via Reply Game"
+  }}
+  decisions={["B","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes: strong early signal"],
+    ["B","D","No: weak signal"],
+    ["C","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","A"]
+  ]}
+/>
 
 ## Real Company Examples
 

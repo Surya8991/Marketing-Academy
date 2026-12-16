@@ -61,16 +61,28 @@ Meta Ads uses a three-level structure. Understanding this prevents a lot of conf
 - **Ad Set level:** You define your audience, budget, schedule, and placements. Each campaign can have multiple ad sets targeting different audiences.
 - **Ad level:** You upload the actual creative, image, video, carousel, or collection. Each ad set can contain multiple ads so Meta can test which one performs best.
 
-<Mermaid chart={`
-flowchart TD
-  A[Campaign: Choose Objective] --> B[Ad Set: Define Audience]
-  B --> C[Ad Set: Set Budget & Schedule]
-  C --> D[Ad: Upload Creative]
-  D --> E[Meta Delivers Ads]
-  E --> F[Pixel Tracks Conversions]
-  F --> G[Algorithm Optimizes Delivery]
-  G --> E
-`} />
+<VerticalFlow
+  title="Meta campaign structure"
+  icon="Megaphone"
+  nodes={{
+    "A": "Campaign: Choose Objective",
+    "B": "Ad Set: Define Audience",
+    "C": "Ad Set: Set Budget & Schedule",
+    "D": "Ad: Upload Creative",
+    "E": "Meta Delivers Ads",
+    "F": "Pixel Tracks Conversions",
+    "G": "Algorithm Optimizes Delivery"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","E"]
+  ]}
+/>
 
 ---
 
@@ -78,14 +90,23 @@ flowchart TD
 
 Meta is not just a "top of funnel" tool. Savvy advertisers use it at every stage of the customer journey.
 
-<Mermaid chart={`
-flowchart LR
-  A[Cold Audience\nLookalike / Broad] --> B[Warm Audience\nVideo Viewers / Page Fans]
-  B --> C[Hot Audience\nWebsite Visitors]
-  C --> D[Buyers\nCustom List]
-  D --> E[Lookalike Seed\nFind More Like Them]
-  E --> A
-`} />
+<LessonFlow
+  title="How buyers seed a new audience"
+  icon="Users"
+  blocks={[
+    {
+      symbols: ["Globe", "Users", "MousePointerClick", "ShoppingCart", "Target"],
+      steps: [
+        ["Cold audience", "Broad or lookalike targeting"],
+        ["Warm audience", "Video viewers and page fans"],
+        ["Hot audience", "Website visitors"],
+        ["Buyers", "A custom list"],
+        ["Lookalike seed", "Find more people like your buyers"],
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 - **Top of funnel (cold):** Use Lookalike Audiences or broad Advantage+ targeting to reach people who have never heard of you.
 - **Middle of funnel (warm):** Retarget people who watched 50%+ of your video or engaged with your Instagram posts.

@@ -45,11 +45,23 @@ Airbnb released its full brand identity system in 2014 alongside a public brand 
 
 A brand book is built in five layers, from the most abstract to the most concrete. Build it top-down. Teams use it bottom-up.
 
-<Mermaid chart={`flowchart TD
-  A["Layer 1: Brand Foundation\n(Mission, Values, Positioning)"] --> B["Layer 2: Verbal Identity\n(Voice, Tone, Vocabulary)"]
-  B --> C["Layer 3: Visual Identity\n(Logo, Colors, Typography)"]
-  C --> D["Layer 4: Usage Rules\n(Do's, Don'ts, Templates)"]
-  D --> E["Layer 5: Distribution\n(Digital hub, Onboarding, Contracts)"]`} />
+<VerticalFlow
+  title="The layers of a brand book"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Layer 1: Brand Foundation\n(Mission, Values, Positioning)",
+    "B": "Layer 2: Verbal Identity\n(Voice, Tone, Vocabulary)",
+    "C": "Layer 3: Visual Identity\n(Logo, Colors, Typography)",
+    "D": "Layer 4: Usage Rules\n(Do's, Don'ts, Templates)",
+    "E": "Layer 5: Distribution\n(Digital hub, Onboarding, Contracts)"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ### Layer 1: Brand Foundation
 

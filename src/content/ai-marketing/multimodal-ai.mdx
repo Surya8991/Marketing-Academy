@@ -58,14 +58,29 @@ Google Lens handles roughly 20 billion visual searches monthly heading into 2026
 
 A multimodal marketing workflow runs through five stages. Follow this sequence and you get consistent outputs. Skip any stage and you get the errors listed in the Common Mistakes section below.
 
-<Mermaid chart={`flowchart TD
-    A[Stage 1: Collect All Inputs\nBrief, product images, past ads, brand guidelines, competitor video] --> B[Stage 2: Cross-Modal Analysis\nAI finds relationships and flags mismatches across all formats]
-    B --> C[Stage 3: Multi-Format Generation\nCopy variants, image concepts, video scripts, captions: all aligned]
-    C --> D[Stage 4: Human Review\nFact-check, brand accuracy, legal compliance, channel fit]
-    D --> E{Approved?}
-    E -- Yes --> F[Stage 5: Channel-Specific Optimization\nResize images, trim captions, adapt specs per platform]
-    F --> G[Publish]
-    E -- No --> C`} />
+<VerticalFlow
+  title="Combining inputs in different formats"
+  icon="Zap"
+  nodes={{
+    "A": "Stage 1: Collect All Inputs\nBrief, product images, past ads, brand guidelines, competitor video",
+    "B": "Stage 2: Cross-Modal Analysis\nAI finds relationships and flags mismatches across all formats",
+    "C": "Stage 3: Multi-Format Generation\nCopy variants, image concepts, video scripts, captions: all aligned",
+    "D": "Stage 4: Human Review\nFact-check, brand accuracy, legal compliance, channel fit",
+    "E": "Approved?",
+    "F": "Stage 5: Channel-Specific Optimization\nResize images, trim captions, adapt specs per platform",
+    "G": "Publish"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["F","G"],
+    ["E","C","No"]
+  ]}
+/>
 
 **Stage 1, Input Collection.** Feed the model everything that defines the campaign: the written brief, product photos, past ad performance data, brand voice guidelines, a competitor's recent video ad. The more relevant context you provide, the more coherent the output.
 

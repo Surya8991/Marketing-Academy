@@ -48,23 +48,42 @@ Source: ReferralCandy Industry Benchmarks Report, 2024. Conversion defined as re
 
 Understanding where referrals break down is as important as understanding why they work.
 
-<Mermaid chart={`
-flowchart TD
-    A[Customer has positive experience] --> B{Share moment triggered?}
-    B -- No --> Z[Referral never happens]
-    B -- Yes --> C[Customer sees share prompt]
-    C --> D{Friction low enough?}
-    D -- No --> Z
-    D -- Yes --> E[Customer shares link or code]
-    E --> F[Friend receives recommendation]
-    F --> G{Friend trusts the source?}
-    G -- No --> Z
-    G -- Yes --> H[Friend clicks and converts]
-    H --> I{Tracking fires correctly?}
-    I -- No --> J[Reward never triggers: advocate disappointed]
-    I -- Yes --> K[Reward issued to advocate]
-    K --> L[Advocate shares again]
-`} />
+<VerticalFlow
+  title="The referral funnel"
+  icon="Users"
+  nodes={{
+    "A": "Customer has positive experience",
+    "B": "Share moment triggered?",
+    "Z": "Referral never happens",
+    "C": "Customer sees share prompt",
+    "D": "Friction low enough?",
+    "E": "Customer shares link or code",
+    "F": "Friend receives recommendation",
+    "G": "Friend trusts the source?",
+    "H": "Friend clicks and converts",
+    "I": "Tracking fires correctly?",
+    "J": "Reward never triggers: advocate disappointed",
+    "K": "Reward issued to advocate",
+    "L": "Advocate shares again"
+  }}
+  decisions={["B","D","G","I"]}
+  edges={[
+    ["A","B"],
+    ["B","Z","No"],
+    ["B","C","Yes"],
+    ["C","D"],
+    ["D","Z","No"],
+    ["D","E","Yes"],
+    ["E","F"],
+    ["F","G"],
+    ["G","Z","No"],
+    ["G","H","Yes"],
+    ["H","I"],
+    ["I","J","No"],
+    ["I","K","Yes"],
+    ["K","L"]
+  ]}
+/>
 
 The two highest-failure nodes are B (the share moment never surfaces) and I (tracking fails on mobile, particularly on iOS due to Safari's link decoration stripping). Both are engineering problems, not incentive problems.
 

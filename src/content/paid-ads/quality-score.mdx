@@ -51,17 +51,33 @@ Google breaks Quality Score into three parts. You can see each one rated as "Bel
 
 Expected CTR and Landing Page Experience carry roughly equal weight and together account for about 78% of your score. Ad Relevance matters, but it is the smaller lever.
 
-<Mermaid chart={`
-flowchart TD
-  A[User types a search] --> B[Google auction fires]
-  B --> C[Your Quality Score calculated]
-  C --> D[Expected CTR]
-  C --> E[Ad Relevance]
-  C --> F[Landing Page Experience]
-  D & E & F --> G[QS x Max Bid = Ad Rank]
-  G --> H[Ad position set]
-  H --> I[CPC charged: just enough\nto beat next advertiser]
-`} />
+<VerticalFlow
+  title="How Quality Score signals connect"
+  icon="Megaphone"
+  nodes={{
+    "A": "User types a search",
+    "B": "Google auction fires",
+    "C": "Your Quality Score calculated",
+    "D": "Expected CTR",
+    "E": "Ad Relevance",
+    "F": "Landing Page Experience",
+    "G": "QS x Max Bid = Ad Rank",
+    "H": "Ad position set",
+    "I": "CPC charged: just enough to beat next advertiser"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 ## How Quality Score Affects Your CPC
 

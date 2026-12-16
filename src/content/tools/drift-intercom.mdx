@@ -39,18 +39,34 @@ The shift makes sense when you look at buyer behavior: 63% of customers already 
 
 Both tools put a chat widget on your website. But they are built for different jobs.
 
-<Mermaid chart={`graph TD
-  A["Website Visitor Arrives"]
-  A --> B{"Which Tool?"}
-  B --> C["Drift"]
-  B --> D["Intercom"]
-  C --> E["Qualify for Sales Pipeline"]
-  C --> F["Route to Sales Rep"]
-  C --> G["Book Meeting on Calendar"]
-  D --> H["Qualify or Support"]
-  D --> I["Route to Sales or Support"]
-  D --> J["Nurture Across Lifecycle"]
-`} />
+<VerticalFlow
+  title="Routing a visitor conversation"
+  icon="Wrench"
+  nodes={{
+    "A": "Website Visitor Arrives",
+    "B": "Which Tool?",
+    "C": "Drift",
+    "D": "Intercom",
+    "E": "Qualify for Sales Pipeline",
+    "F": "Route to Sales Rep",
+    "G": "Book Meeting on Calendar",
+    "H": "Qualify or Support",
+    "I": "Route to Sales or Support",
+    "J": "Nurture Across Lifecycle"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["C","F"],
+    ["C","G"],
+    ["D","H"],
+    ["D","I"],
+    ["D","J"]
+  ]}
+/>
 
 **Drift is a sales acceleration tool.** Its entire design is around one outcome: get qualified B2B prospects into a meeting with a sales rep as fast as possible. It uses "playbooks" (pre-built conversation flows) to ask qualifying questions, score the lead, and drop a calendar link into chat, all without human intervention.
 
@@ -140,22 +156,22 @@ For marketing, Intercom shines in three areas:
 Unity Technologies, the game development platform, used Intercom's live chat as its primary sales channel for its inside sales motion. The result: Unity's inside sales team drove 80% of its revenue through Intercom live chat. The chat widget was not a support tool, it was a revenue tool. Sales reps monitored incoming conversations, identified high-intent prospects (game studios asking about enterprise plans), and converted them without any outbound prospecting.
 </Callout>
 
-<Mermaid chart={`sequenceDiagram
-  participant V as Visitor
-  participant B as Chatbot (AI)
-  participant R as Sales or Support Rep
-  participant CRM as CRM / Data Layer
-
-  V->>B: Lands on pricing page
-  B->>V: Proactive message fires
-  V->>B: Asks a question
-  B->>B: Checks knowledge base
-  B->>V: Answers (or qualifies)
-  B->>CRM: Logs conversation + contact data
-  B->>R: Routes to human if needed
-  R->>V: Picks up conversation live
-  CRM->>R: Shows full visitor history
-`} />
+<LessonSequence
+  title="From chatbot to human support"
+  icon="Users"
+  participants={{"V":"Visitor","B":"Chatbot (AI)","R":"Sales or Support Rep","CRM":"CRM / Data Layer"}}
+  events={[
+    ["V","B","Lands on pricing page"],
+    ["B","V","Proactive message fires"],
+    ["V","B","Asks a question"],
+    ["B","B","Checks knowledge base"],
+    ["B","V","Answers (or qualifies)"],
+    ["B","CRM","Logs conversation + contact data"],
+    ["B","R","Routes to human if needed"],
+    ["R","V","Picks up conversation live"],
+    ["CRM","R","Shows full visitor history"]
+  ]}
+/>
 
 ---
 

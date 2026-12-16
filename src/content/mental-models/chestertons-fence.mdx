@@ -46,13 +46,28 @@ That distinction, missing information versus missing value, is the one reformers
 
 The framework has four steps, and it is designed to be fast, not to stall every decision for a quarter.
 
-<Mermaid chart={`graph TD
-    A[Notice the fence\ncampaign, process, rule] --> B[Ask: who built this\nand can I still find them?]
-    B --> C[Reconstruct the why\ndata, interviews, old docs]
-    C --> D{Understand it now?}
-    D -->|Yes, and it is obsolete| E[Remove it, document why]
-    D -->|Yes, and it still works| F[Keep it, maybe modernize]
-    D -->|No| G[Time-box a small reversible test\nbefore removing anything]`} />
+<VerticalFlow
+  title="Understanding a rule before changing it"
+  icon="Brain"
+  nodes={{
+    "A": "Notice the fence\ncampaign, process, rule",
+    "B": "Ask: who built this\nand can I still find them?",
+    "C": "Reconstruct the why\ndata, interviews, old docs",
+    "D": "Understand it now?",
+    "E": "Remove it, document why",
+    "F": "Keep it, maybe modernize",
+    "G": "Time-box a small reversible test\nbefore removing anything"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes, and it is obsolete"],
+    ["D","F","Yes, and it still works"],
+    ["D","G","No"]
+  ]}
+/>
 
 **Find the builder.** Someone approved that process or launched that campaign. A five-minute Slack search or a coffee chat with the person who has been there longest often answers 80% of the question.
 

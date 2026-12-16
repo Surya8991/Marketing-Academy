@@ -24,17 +24,35 @@ A real working entry looks like this: "Nov 3, Blog, 'How to audit your Q4 email 
 
 The format is secondary. What makes a document an editorial calendar rather than a to-do list is that every row has three things: a publish date, one named owner, and a status the whole team can see at a glance.
 
-<Mermaid chart={`graph TD
-    A[Content Idea] --> B[Add to Calendar]
-    B --> C[Assign Owner + Publish Date]
-    C --> D[Status: Outline]
-    D --> E[Status: Draft]
-    E --> F[Status: In Review]
-    F --> G{Approved?}
-    G -->|Yes| H[Status: Scheduled]
-    G -->|No| E
-    H --> I[Status: Live]
-    I --> J[Measure + Archive]`} />
+<VerticalFlow
+  title="Moving an idea through the calendar"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Content Idea",
+    "B": "Add to Calendar",
+    "C": "Assign Owner + Publish Date",
+    "D": "Status: Outline",
+    "E": "Status: Draft",
+    "F": "Status: In Review",
+    "G": "Approved?",
+    "H": "Status: Scheduled",
+    "I": "Status: Live",
+    "J": "Measure + Archive"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","E","No"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+/>
 
 ## Why It Matters (with data)
 

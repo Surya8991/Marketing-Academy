@@ -59,15 +59,30 @@ That answer still isn't wrong, it's just averaged away the thing that matters: y
 For a new list, test two plausible times while keeping the offer fixed. Check the tool’s eligibility requirements before enabling automated timing.
 </Callout>
 
-<Mermaid chart={`flowchart TD
-  A["New list or campaign"] --> B{"Enough relevant history?"}
-  B -- No --> C["Fixed best-time send\nIndustry benchmark or A/B test"]
-  B -- Yes --> D{"Time-sensitive content?\nFlash sale, live event"}
-  D -- Yes --> C
-  D -- No --> E["Per-subscriber AI\nsend-time optimization"]
-  C --> F["Track opens, clicks\nover 4+ sends"]
-  E --> F
-  F --> G["Refine and repeat"]`} />
+<VerticalFlow
+  title="Choosing a send schedule"
+  icon="Clock"
+  nodes={{
+    "A": "New list or campaign",
+    "B": "Enough relevant history?",
+    "C": "Fixed best-time send\nIndustry benchmark or A/B test",
+    "D": "Time-sensitive content?\nFlash sale, live event",
+    "E": "Per-subscriber AI\nsend-time optimization",
+    "F": "Track opens, clicks\nover 4+ sends",
+    "G": "Refine and repeat"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","C","Yes"],
+    ["D","E","No"],
+    ["C","F"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Momentum check: the tooling question has a clean answer, use AI send-time optimization once you have the data and non-urgent content to justify it. The frequency question is harder, because your ceiling is specific to your list.
 

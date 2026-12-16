@@ -46,15 +46,30 @@ Zapier's pricing is based on "tasks." Each time an action step runs, it counts a
 
 Every Zap follows the same structure. Understanding this lets you design any automation.
 
-<Mermaid chart={`flowchart TD
-  A["Trigger App\ne.g. Facebook Lead Ads"] -->|"New lead arrives"| B["Zapier\nchecks trigger"]
-  B --> C{"Filter\npasses?"}
-  C -->|"Yes"| D["Action 1\nAdd to HubSpot CRM"]
-  C -->|"No"| E["Stop: skip this lead"]
-  D --> F["Action 2\nAdd to Mailchimp list"]
-  F --> G["Action 3\nSlack alert to sales"]
-  G --> H["Done in under 10 seconds"]
-`} />
+<VerticalFlow
+  title="How a Zap runs"
+  icon="Wrench"
+  nodes={{
+    "A": "Trigger App\ne.g. Facebook Lead Ads",
+    "B": "Zapier\nchecks trigger",
+    "C": "Filter\npasses?",
+    "D": "Action 1\nAdd to HubSpot CRM",
+    "E": "Stop: skip this lead",
+    "F": "Action 2\nAdd to Mailchimp list",
+    "G": "Action 3\nSlack alert to sales",
+    "H": "Done in under 10 seconds"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B","New lead arrives"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 Zapier polls your trigger app for new events on a schedule. Free and Starter plans check every 15 minutes. Professional and above check every 2-5 minutes. When a new event is detected, Zapier runs all action steps in sequence and logs the result.
 
@@ -182,13 +197,22 @@ The sales cycle close is usually logged manually and often delayed. This closes 
 
 **Step 5, Name your Zap and turn it on.** It runs automatically from this point forward. You will see every run logged in the Zap's history.
 
-<Mermaid chart={`flowchart LR
-  A["1. Pick\npain point"] --> B["2. Sign up\nfree account"]
-  B --> C["3. Set trigger\napp and event"]
-  C --> D["4. Map\naction fields"]
-  D --> E["5. Test\nand turn on"]
-  E --> F["Runs\nautomatically"]
-`} />
+<LessonFlow
+  title="Set up your first automation"
+  icon="Zap"
+  blocks={[
+    {
+      steps: [
+        "Pick a pain point",
+        "Sign up for a free account",
+        "Set the trigger app and event",
+        "Map the action fields",
+        "Test and turn it on",
+      ],
+      result: "The workflow runs automatically.",
+    },
+  ]}
+/>
 
 ---
 

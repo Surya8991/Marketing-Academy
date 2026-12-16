@@ -110,23 +110,45 @@ If 75-80% of searches end on the SERP, the SERP is where your brand lives. Every
 
 ## How a Query Becomes a Zero-Click (The Full Path)
 
-<Mermaid chart={`flowchart TD
-  A[User types a query] --> B{Does a SERP feature trigger?}
-  B -->|No| C[Ten blue links shown]
-  B -->|Yes| D{Which feature?}
-  D --> E[AI Overview]
-  D --> F[Featured Snippet]
-  D --> G[Knowledge Panel]
-  D --> H[Local Pack / PAA]
-  C --> I[User clicks a result]
-  E --> J{Answer satisfies user?}
-  F --> J
-  G --> J
-  H --> J
-  J -->|Yes| K[Zero-click: brand impression only]
-  J -->|No| L[User clicks source citation]
-  I --> M[Traffic lands on your site]
-  L --> N[Small citation traffic: still valuable]`} />
+<VerticalFlow
+  title="When a search ends without a click"
+  icon="Search"
+  nodes={{
+    "A": "User types a query",
+    "B": "Does a SERP feature trigger?",
+    "C": "Ten blue links shown",
+    "D": "Which feature?",
+    "E": "AI Overview",
+    "F": "Featured Snippet",
+    "G": "Knowledge Panel",
+    "H": "Local Pack / PAA",
+    "I": "User clicks a result",
+    "J": "Answer satisfies user?",
+    "K": "Zero-click: brand impression only",
+    "L": "User clicks source citation",
+    "M": "Traffic lands on your site",
+    "N": "Small citation traffic: still valuable"
+  }}
+  decisions={["B","D","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["D","F"],
+    ["D","G"],
+    ["D","H"],
+    ["C","I"],
+    ["E","J"],
+    ["F","J"],
+    ["G","J"],
+    ["H","J"],
+    ["J","K","Yes"],
+    ["J","L","No"],
+    ["I","M"],
+    ["L","N"]
+  ]}
+/>
 
 The key insight from this diagram: zero-click does not mean zero-value. When your content is cited in an AI Overview or featured snippet, users see your brand name. Some click the citation. And those who do not click are still being influenced by the brand exposure.
 
@@ -199,15 +221,20 @@ The old tactic of burying the payoff to increase time-on-page actively hurts you
 
 Not every query needs the same tactic. Here is how to match your approach to the intent:
 
-<Mermaid chart={`flowchart LR
-  A[Query intent] --> B[Informational]
-  A --> C[Local]
-  A --> D[Transactional]
-  A --> E[Navigational]
-  B --> F[Direct answers + examples]
-  C --> G[Google Business Profile + LocalBusiness schema + reviews]
-  D --> H[Product schema + pricing pages + comparison content]
-  E --> I[Brand schema + knowledge panel + Wikipedia presence]`} />
+<LessonFlow
+  title="Match the response to the query"
+  icon="Search"
+  blocks={[
+    {
+      routes: [
+        ["Informational", "Direct answers and examples"],
+        ["Local", "Google Business Profile, LocalBusiness schema and reviews"],
+        ["Transactional", "Product schema, pricing pages and comparisons"],
+        ["Navigational", "Brand schema, a knowledge panel and Wikipedia presence"],
+      ],
+    },
+  ]}
+/>
 
 **Informational queries** (“how does X work?”) can end on the results page. Give a clear explanation and include something worth visiting, like a calculator or a worked example.
 

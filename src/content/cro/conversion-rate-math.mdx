@@ -105,15 +105,31 @@ Suppose $5,000 in monthly ad spend brings in 500 eligible visitors, each of whom
 
 With paid traffic and spend fixed, doubling the conversion rate halves CPA.
 
-<Mermaid chart={`flowchart TD
-    A[Visitor Lands on Page] --> B{Did They Convert?}
-    B -- Yes --> C[Count as Conversion]
-    B -- No --> D[Count as a visitor without a conversion]
-    C --> E[Calculate conversion rate]
-    D --> E
-    E --> F[RPV = revenue divided by visitors]
-    F --> G[Compare monthly revenue at fixed traffic]
-    G --> H[Calculate CPA for paid acquisitions]`} />
+<VerticalFlow
+  title="How a visit becomes a conversion"
+  icon="Percent"
+  nodes={{
+    "A": "Visitor Lands on Page",
+    "B": "Did They Convert?",
+    "C": "Count as Conversion",
+    "D": "Count as a visitor without a conversion",
+    "E": "Calculate conversion rate",
+    "F": "RPV = revenue divided by visitors",
+    "G": "Compare monthly revenue at fixed traffic",
+    "H": "Calculate CPA for paid acquisitions"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ### Step 4: Know what a realistic lift looks like
 

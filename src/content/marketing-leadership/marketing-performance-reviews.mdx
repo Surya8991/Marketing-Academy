@@ -32,14 +32,29 @@ A content marketer at the IC track grows by "deepening craft, expanding impact, 
 
 Contrast that with vague leveling language like "shows leadership" or "strategic thinker." Those phrases cannot be scored consistently by two different managers, which means two people at the same actual skill level can land on different rungs depending on who reviews them.
 
-<Mermaid chart={`graph TD
-    A[Mid-level marketer] --> B{Track choice}
-    B --> C[IC track\ndeepens craft and scope]
-    B --> D[Management track\nbuilds and leads teams]
-    C --> E[Senior IC / Principal\nowns ambiguous, high-impact work solo]
-    D --> F[Manager / Director\nowns team output and growth]
-    E --> G[Equal pay band and prestige at each level]
-    F --> G`} />
+<VerticalFlow
+  title="Reviewing a marketer’s performance"
+  icon="Users"
+  nodes={{
+    "A": "Mid-level marketer",
+    "B": "Track choice",
+    "C": "IC track\ndeepens craft and scope",
+    "D": "Management track\nbuilds and leads teams",
+    "E": "Senior IC / Principal\nowns ambiguous, high-impact work solo",
+    "F": "Manager / Director\nowns team output and growth",
+    "G": "Equal pay band and prestige at each level"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","G"]
+  ]}
+/>
 
 Write the criteria down before the next promotion cycle, not during it. A ladder built in the middle of a specific person's promotion case is not a ladder, it is a justification.
 

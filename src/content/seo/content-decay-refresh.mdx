@@ -90,18 +90,35 @@ Measure the share of lost traffic you recover. For example, if monthly clicks fe
 
 ## The Traffic Lifecycle of a Page
 
-<Mermaid chart={`graph TD
-    A[Publish\nfresh, ranks well] --> B[Peak traffic\n3-6 months in]
-    B --> C[Plateau\nstable rankings]
-    C --> D{Decay signal?}
-    D -->|Cliff decay| E[Sudden 40-60% drop\nSERP or algo update]
-    D -->|Slow bleed| F[5-10% monthly loss\nstale facts, thin sections]
-    D -->|Position drift| G[Rank falls\nimpressions hold, clicks fall]
-    E --> H[Refresh: intro, stats,\ngaps, outdated claims]
-    F --> H
-    G --> H
-    H --> I[Measure recovery against the baseline]
-    I --> B`} />
+<VerticalFlow
+  title="When to refresh a page"
+  icon="Activity"
+  nodes={{
+    "A": "Publish\nfresh, ranks well",
+    "B": "Peak traffic\n3-6 months in",
+    "C": "Plateau\nstable rankings",
+    "D": "Decay signal?",
+    "E": "Sudden 40-60% drop\nSERP or algo update",
+    "F": "5-10% monthly loss\nstale facts, thin sections",
+    "G": "Rank falls\nimpressions hold, clicks fall",
+    "H": "Refresh: intro, stats,\ngaps, outdated claims",
+    "I": "Measure recovery against the baseline"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Cliff decay"],
+    ["D","F","Slow bleed"],
+    ["D","G","Position drift"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","B"]
+  ]}
+/>
 
 The page doesn't die after one refresh, it just re-enters the plateau, and the clock to the next decay signal starts again. Treat refreshing as a recurring calendar item, not a one-time rescue.
 

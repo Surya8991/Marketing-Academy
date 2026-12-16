@@ -43,19 +43,33 @@ Google has officially stated that local rankings depend on three things:
 2. **Distance**, How close is your business to the person searching (or to the location they mentioned)? You cannot change your address, but you can signal your service area clearly.
 3. **Prominence**, How well-known and trusted is your business? This includes Google reviews, mentions on other websites (called citations), backlinks from local sites, and how complete and active your Google Business Profile is.
 
-<Mermaid chart={`
-flowchart TD
-  A[User searches near me or city keyword] --> B[Google evaluates 3 signals]
-  B --> D[Relevance\nCategory + keywords match]
-  B --> E[Distance\nProximity to searcher]
-  B --> F[Prominence\nReviews + citations + backlinks]
-  D --> G[Local Pack Ranking]
-  E --> G
-  F --> G
-  G --> H1[User clicks your listing]
-  G --> H2[User calls your number]
-  G --> H3[User gets directions]
-`} />
+<VerticalFlow
+  title="How local results are selected"
+  icon="MapPin"
+  nodes={{
+    "A": "User searches near me or city keyword",
+    "B": "Google evaluates 3 signals",
+    "D": "Relevance\nCategory + keywords match",
+    "E": "Distance\nProximity to searcher",
+    "F": "Prominence\nReviews + citations + backlinks",
+    "G": "Local Pack Ranking",
+    "H1": "User clicks your listing",
+    "H2": "User calls your number",
+    "H3": "User gets directions"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H1"],
+    ["G","H2"],
+    ["G","H3"]
+  ]}
+/>
 
 ---
 
@@ -160,17 +174,25 @@ A local boutique retailer used Google Business Profile's event features to promo
 
 ## The Local SEO Optimization Process
 
-<Mermaid chart={`
-flowchart LR
-  A[Claim GBP] --> B[Verify NAP everywhere]
-  B --> C[Build citations\nYelp Bing Apple Maps]
-  C --> D[Add LocalBusiness schema\nto website]
-  D --> E[Create location page]
-  E --> F[Build review system]
-  F --> G[Post weekly GBP updates]
-  G --> H[Earn local backlinks]
-  H --> I[Monitor rankings\nand adjust]
-`} />
+<LessonFlow
+  title="Local SEO from listing to backlinks"
+  icon="MapPin"
+  blocks={[
+    {
+      steps: [
+        "Claim your Google Business Profile",
+        "Verify your name, address and phone number everywhere",
+        "Build citations on Yelp, Bing and Apple Maps",
+        "Add LocalBusiness schema to your website",
+        "Create a location page",
+        "Build a review system",
+        "Post weekly Google Business Profile updates",
+        "Earn local backlinks",
+        "Monitor rankings and adjust",
+      ],
+    },
+  ]}
+/>
 
 ---
 

@@ -48,18 +48,35 @@ The practical test that separates a legitimate offer from a [dark pattern](/lear
 
 The shape below fits both the stricter state rules and the FTC's general direction, while still capturing the 10-34% save opportunity.
 
-<Mermaid chart={`graph TD
-    A[Customer clicks Cancel] --> B[Exit survey\none question, why leaving]
-    B --> C{Reason category}
-    C -->|Price| D[Single discount offer\nor downgrade tier]
-    C -->|Missing feature| E[Single roadmap note\nor workaround]
-    C -->|Not using it| F[Single pause option\ninstead of cancel]
-    C -->|Other/no reason| G[Skip straight to confirm]
-    D --> H[Clear Confirm Cancel button\nalways visible]
-    E --> H
-    F --> H
-    G --> H
-    H --> I[Cancellation confirmed\nno further steps]`} />
+<VerticalFlow
+  title="Responding to a cancellation"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Customer clicks Cancel",
+    "B": "Exit survey\none question, why leaving",
+    "C": "Reason category",
+    "D": "Single discount offer\nor downgrade tier",
+    "E": "Single roadmap note\nor workaround",
+    "F": "Single pause option\ninstead of cancel",
+    "G": "Skip straight to confirm",
+    "H": "Clear Confirm Cancel button\nalways visible",
+    "I": "Cancellation confirmed\nno further steps"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Price"],
+    ["C","E","Missing feature"],
+    ["C","F","Not using it"],
+    ["C","G","Other/no reason"],
+    ["D","H"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 Four design rules make this both compliant and effective:
 

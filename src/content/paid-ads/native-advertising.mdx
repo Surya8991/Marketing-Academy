@@ -63,14 +63,29 @@ Use native advertising when:
 
 The process has four stages: create the content, choose the platform or network, set targeting, and measure performance.
 
-<Mermaid chart={`flowchart TD
-  A[Create Content: article, video, or post] --> B[Choose Channel: Taboola, Outbrain, social, or direct deal]
-  B --> C[Set Targeting: audience, topic, device, geography]
-  C --> D[Launch and Measure: CTR, time on page, conversions]
-  D --> E{Is it working?}
-  E -- Yes --> F[Scale budget]
-  E -- No --> G[Test new headline or image]
-  G --> C`} />
+<VerticalFlow
+  title="Running a native ad campaign"
+  icon="Megaphone"
+  nodes={{
+    "A": "Create Content: article, video, or post",
+    "B": "Choose Channel: Taboola, Outbrain, social, or direct deal",
+    "C": "Set Targeting: audience, topic, device, geography",
+    "D": "Launch and Measure: CTR, time on page, conversions",
+    "E": "Is it working?",
+    "F": "Scale budget",
+    "G": "Test new headline or image"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["G","C"]
+  ]}
+/>
 
 **Stage 1: Create the content.** This is not a product page. It is a piece that gives the reader something, information, a story, a how-to. The brand message comes second.
 

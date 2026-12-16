@@ -45,27 +45,49 @@ Loss aversion is not a trick. It is how human cognition works. Ethical urgency d
 
 **Social urgency** shows real-time demand signals: "47 people viewing this now" or "Sold 200 in the last 24 hours." This works when the numbers are accurate and refreshed. Fabricated viewer counts are explicitly targeted in UK CMA guidance and FTC enforcement.
 
-## Mermaid: Urgency Decision Flow
+## Urgency decision flow<span id="mermaid-urgency-decision-flow" className="lesson-alias" aria-hidden="true" />
 
-<Mermaid chart={`flowchart TD
-    A[Identify conversion opportunity] --> B{Is there a real deadline or constraint?}
-    B -->|Yes| C[Surface it clearly]
-    B -->|No| D{Can you create a legitimate one?}
-    D -->|Yes| E[Design real constraint: limited batch, launch price, event date]
-    D -->|No| F[Do NOT fabricate urgency]
-    C --> G{What type?}
-    E --> G
-    G -->|Time| H[Countdown timer tied to real end event]
-    G -->|Inventory| I[Live stock count from actual inventory]
-    G -->|Social| J[Real-time demand data, refreshed]
-    H --> K[A/B test with and without timer]
-    I --> K
-    J --> K
-    K --> L{Lift observed?}
-    L -->|Yes| M[Roll out + monitor trust signals]
-    L -->|No| N[Test copy, placement, or type]
-    F --> O[Use non-manipulative alternatives: value, social proof, guarantees]
-`} />
+<VerticalFlow
+  title="Deciding whether to use urgency"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Identify conversion opportunity",
+    "B": "Is there a real deadline or constraint?",
+    "C": "Surface it clearly",
+    "D": "Can you create a legitimate one?",
+    "E": "Design real constraint: limited batch, launch price, event date",
+    "F": "Do NOT fabricate urgency",
+    "G": "What type?",
+    "H": "Countdown timer tied to real end event",
+    "I": "Live stock count from actual inventory",
+    "J": "Real-time demand data, refreshed",
+    "K": "A/B test with and without timer",
+    "L": "Lift observed?",
+    "M": "Roll out + monitor trust signals",
+    "N": "Test copy, placement, or type",
+    "O": "Use non-manipulative alternatives: value, social proof, guarantees"
+  }}
+  decisions={["B","D","G","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["C","G"],
+    ["E","G"],
+    ["G","H","Time"],
+    ["G","I","Inventory"],
+    ["G","J","Social"],
+    ["H","K"],
+    ["I","K"],
+    ["J","K"],
+    ["K","L"],
+    ["L","M","Yes"],
+    ["L","N","No"],
+    ["F","O"]
+  ]}
+/>
 
 ## Case Studies
 

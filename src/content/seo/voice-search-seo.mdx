@@ -48,13 +48,27 @@ Try these listening checks on your own content.
 
 An assistant may find information in a listing, a web page or several sources. Here is a simplified example of the paths a local question might take.
 
-<Mermaid chart={`flowchart LR
-  A[User speaks query] --> B[Assistant transcribes text]
-  B --> C{What does the user need?}
-  C -->|Opening times| D[Local listing]
-  C -->|Instructions| E[Relevant help page]
-  D --> F[Spoken answer]
-  E --> F`} />
+<LessonFlow
+  title="From a spoken question to an answer"
+  icon="AudioLines"
+  blocks={[
+    {
+      symbols: ["AudioLines", "FileText"],
+      steps: [
+        "The user asks a question",
+        "The assistant transcribes it",
+      ],
+    },
+    {
+      heading: "What does the user need?",
+      routes: [
+        ["Opening times", "Check the local listing"],
+        ["Instructions", "Find a relevant help page"],
+      ],
+      result: "The assistant speaks the answer.",
+    },
+  ]}
+/>
 
 Three layers do the heavy lifting:
 
@@ -126,14 +140,27 @@ The core checklist for local voice search:
 - **Answer "near me" questions in your content.** Write a paragraph on your About or Contact page: "We are a [service] in [city], serving [area]." That sentence can win voice answers.
 - **Get reviews.** 51% of consumers research restaurant businesses by voice. High-rated businesses surface more often in assistant answers.
 
-<Mermaid chart={`flowchart TD
-  A[Local Voice Query] --> B[Google Business Profile]
-  A --> C[LocalBusiness Schema]
-  A --> D[On-page NAP content]
-  B --> E[Assistant picks winner]
-  C --> E
-  D --> E
-  E --> F[Customer calls or visits]`} />
+<VerticalFlow
+  title="Local voice search results"
+  icon="AudioLines"
+  nodes={{
+    "A": "Local Voice Query",
+    "B": "Google Business Profile",
+    "C": "LocalBusiness Schema",
+    "D": "On-page NAP content",
+    "E": "Assistant picks winner",
+    "F": "Customer calls or visits"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ## Technical Checklist for Voice SEO
 

@@ -45,15 +45,27 @@ The document is not magic. Writing it forces the goal-alignment and prioritizati
 
 Build your strategy in this order. Each step kills a category of bad content before it ever gets commissioned.
 
-<Mermaid chart={`graph TD
-    A[Pick One Primary Audience] --> B[Map Their 3-Stage Journey]
-    B --> C[Choose 2 Channels Max]
-    C --> D[Define Success Per Format]
-    D --> E[Set a 12-Month Cadence]
-    E --> F[Write the Will-Not-Publish List]
-    F --> G[Review Quarterly]
-    style A fill:#4f46e5,color:#fff
-    style G fill:#059669,color:#fff`} />
+<VerticalFlow
+  title="Building a content strategy"
+  icon="FileText"
+  nodes={{
+    "A": "Pick One Primary Audience",
+    "B": "Map Their 3-Stage Journey",
+    "C": "Choose 2 Channels Max",
+    "D": "Define Success Per Format",
+    "E": "Set a 12-Month Cadence",
+    "F": "Write the Will-Not-Publish List",
+    "G": "Review Quarterly"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ### Step 1: Pick one primary audience
 

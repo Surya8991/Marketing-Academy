@@ -57,14 +57,30 @@ Even ranking systems fall into this trap. Google's ranking algorithm was gamed h
   source="https://incidentdatabase.ai/cite/149/"
 />
 
-<Mermaid chart={`graph TD
-    A[Real business outcome\ne.g. profitable pipeline] --> B[Proxy metric\ne.g. MQL count]
-    B --> C[Team optimizes the proxy]
-    C --> D[Metric hits target]
-    D --> E{Did the real outcome move?}
-    E -->|Yes| F[Metric still valid]
-    E -->|No| G[Goodhart failure]
-    G --> H[Redesign: multi-metric,\nharder to game, closer to outcome]`} />
+<VerticalFlow
+  title="Testing a metric for unintended incentives"
+  icon="Brain"
+  nodes={{
+    "A": "Real business outcome\ne.g. profitable pipeline",
+    "B": "Proxy metric\ne.g. MQL count",
+    "C": "Team optimizes the proxy",
+    "D": "Metric hits target",
+    "E": "Did the real outcome move?",
+    "F": "Metric still valid",
+    "G": "Goodhart failure",
+    "H": "Redesign: multi-metric,\nharder to game, closer to outcome"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["G","H"]
+  ]}
+/>
 
 Three design rules make metrics more resistant to Goodhart:
 

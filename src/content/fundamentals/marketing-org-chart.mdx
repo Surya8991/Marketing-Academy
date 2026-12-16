@@ -67,28 +67,35 @@ A five-person startup does not need five directors. Structure should match headc
 
 **50+ marketers (VP layer, pod or hybrid model).** Multiple VPs report to the CMO, each owning a function or a region. [Larger orgs often split into pods, cross-functional teams aligned to a product line, vertical, or geography, each with its own demand gen, content, and ops slice](https://improvado.io/blog/marketing-team-structure), while brand and analytics stay centralized for consistency.
 
-<Mermaid chart={`flowchart TD
-  CMO["CMO / VP Marketing"]
-  D1["Director, Demand Gen"]
-  D2["Director, Content"]
-  D3["Director, Product Marketing"]
-  D4["Director, Marketing Ops"]
-  D5["Director, Brand"]
-  IC1["Paid Media Manager"]
-  IC2["SEO Manager"]
-  IC3["Content Writers"]
-  IC4["Product Marketing Manager"]
-  IC5["Marketing Ops Analyst"]
-  CMO --> D1
-  CMO --> D2
-  CMO --> D3
-  CMO --> D4
-  CMO --> D5
-  D1 --> IC1
-  D1 --> IC2
-  D2 --> IC3
-  D3 --> IC4
-  D4 --> IC5`} />
+<VerticalFlow
+  title="Marketing team reporting lines"
+  icon="Users"
+  nodes={{
+    "CMO": "CMO / VP Marketing",
+    "D1": "Director, Demand Gen",
+    "D2": "Director, Content",
+    "D3": "Director, Product Marketing",
+    "D4": "Director, Marketing Ops",
+    "D5": "Director, Brand",
+    "IC1": "Paid Media Manager",
+    "IC2": "SEO Manager",
+    "IC3": "Content Writers",
+    "IC4": "Product Marketing Manager",
+    "IC5": "Marketing Ops Analyst"
+  }}
+  edges={[
+    ["CMO","D1"],
+    ["CMO","D2"],
+    ["CMO","D3"],
+    ["CMO","D4"],
+    ["CMO","D5"],
+    ["D1","IC1"],
+    ["D1","IC2"],
+    ["D2","IC3"],
+    ["D3","IC4"],
+    ["D4","IC5"]
+  ]}
+/>
 
 Role mix shifts too. [Mature teams average roughly 25% demand gen, 20% content, 15% ops, 15% brand, 15% product marketing, and 10% leadership](https://www.digitalapplied.com/blog/marketing-team-structure-2026-headcount-benchmarks), though SaaS companies weight product marketing higher and enterprise sales-led companies weight demand gen higher.
 

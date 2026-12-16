@@ -20,7 +20,22 @@ Daniel Kahneman later packaged this in *Thinking, Fast and Slow* (2011) as **[Sy
 
 The sequence inside a buyer's head looks like this:
 
-<Mermaid chart={`graph LR; A[Stimulus: Ad or Product] --> B[System 1: Gut Feeling in ~50ms]; B --> C[Decision Already Leaning]; C --> D[System 2: Logical Justification]; D --> E[Purchase + Confidence It Was Rational]`} />
+<LessonFlow
+  title="How a first impression can shape a purchase"
+  icon="Brain"
+  blocks={[
+    {
+      symbols: ["Megaphone", "Heart", "Split", "Brain", "ShoppingCart"],
+      steps: [
+        ["Stimulus", "An ad or product"],
+        ["System 1", "A gut feeling in about 50 ms"],
+        ["Initial preference", "The decision already leans one way"],
+        ["System 2", "The buyer finds a logical justification"],
+        ["Purchase", "The buyer feels confident it was rational"],
+      ],
+    },
+  ]}
+/>
 
 A shopper sees an iPhone. Within 50 milliseconds, the brain has already produced an emotional verdict: *premium, safe, me*. Only then does System 2 wake up to construct the reasoning, "the camera is better," "it holds resale value," "the ecosystem locks in." Those reasons are real, but they arrived **after** the decision, not before. The customer believes they reasoned their way in. They felt their way in.
 

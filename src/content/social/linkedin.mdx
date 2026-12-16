@@ -32,19 +32,38 @@ No other platform comes close for professional intent.
 
 LinkedIn's algorithm runs a four-stage evaluation for every post.
 
-<Mermaid chart={`graph TD
-    A[Post Published] --> B{Initial Quality Check}
-    B -->|Spam signals detected| C[Suppressed: low reach]
-    B -->|Passes| D[Shown to 1st-degree connections]
-    D --> E{Engagement Rate in 60 min}
-    E -->|Below threshold| F[Reach stays small]
-    E -->|3+ commenters in 60 min| G[3.5x distribution boost]
-    G --> H[Shown to 2nd-degree network]
-    H --> I{Continued engagement}
-    I -->|Strong| J[Viral loop: 3rd degree and beyond]
-    I -->|Weak| K[Reach plateaus]
-    J --> L[Pipeline and follower growth]
-`} />
+<VerticalFlow
+  title="How LinkedIn distributes a post"
+  icon="Share2"
+  nodes={{
+    "A": "Post Published",
+    "B": "Initial Quality Check",
+    "C": "Suppressed: low reach",
+    "D": "Shown to 1st-degree connections",
+    "E": "Engagement Rate in 60 min",
+    "F": "Reach stays small",
+    "G": "3.5x distribution boost",
+    "H": "Shown to 2nd-degree network",
+    "I": "Continued engagement",
+    "J": "Viral loop: 3rd degree and beyond",
+    "K": "Reach plateaus",
+    "L": "Pipeline and follower growth"
+  }}
+  decisions={["B","E","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Spam signals detected"],
+    ["B","D","Passes"],
+    ["D","E"],
+    ["E","F","Below threshold"],
+    ["E","G","3+ commenters in 60 min"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J","Strong"],
+    ["I","K","Weak"],
+    ["J","L"]
+  ]}
+/>
 
 **Stage 1, Quality Filter:** The algorithm checks for spam signals (keyword stuffing, excessive hashtags, suspicious links) before showing the post to anyone.
 

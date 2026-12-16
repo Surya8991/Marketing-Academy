@@ -11,9 +11,9 @@ the `CATEGORY_INDEX` bundle regression, no `llms.txt`, no monetization/lead-capt
 
 ---
 
-## Priorities updated 2026-12-14
+## Priorities updated 2026-12-16
 
-Interlink map (#22) is deliberately **LAST** (largest task). Owner-requested features first.
+All 642 lessons now link to relevant explanations in the teaching text. The [SEO and GEO audit](SEO_GEO_AUDIT_2026-12-16.md) distinguishes local checks from external validation. Search rankings, indexing and AI citations remain unverified.
 
 **Tier 1, Owner-requested features**
 1. ~~**#23 Quiz: revisable answers + review-before-submit**~~, ✅ DONE.
@@ -30,8 +30,9 @@ Global search, bylines, publication dates and sharing cards are on the release b
 
 The release branch includes the related-lesson cleanup (#29), smaller project previews (#12), loading states (#13), links between related hubs (#14) and 100 XP for track capstones (#16). GEO access (#21) passed local SQLite checks. Production migration and live sign-in remain pending.
 
-**Tier 4, LAST (large batch)**
-15. **#22 Per-lesson interlink map** (642 lessons; 9 SEO done, resume category-by-category on Sonnet). **Owner note (2026-09-17): paused, owner will resume this personally.**
+**Completed on 16 December**
+
+The [sitemap directory](../src/app/sitemap/directory.ts) supplies the HTML and XML sitemaps. Desktop and mobile menus and the footer now link to the same public catalog. See the [diagram checklist](LESSON_SVG_CHECKLIST.md) and [reader review](LESSON_READER_REVIEW.md) for the 517 replacements, keyboard navigation and quiz changes.
 
 *(Done this session: #1, #3, #4, #5, #6, #6b, #8, #11, #15, #18, #19, #20, #2 sitemap half, #23, #24, #25, #27, #26 code, #30 code, #28 code.)*
 
@@ -51,7 +52,7 @@ The release branch includes the related-lesson cleanup (#29), smaller project pr
 - [x] **6b. Title double-suffix bug (~30 pages)**, ✅ DONE (2026-09-17). Stripped `| Marketing Academy` from the **document** title on 30 pages (left `openGraph.title` branded, since the template doesn't apply there). Verified in browser: `/about` → "About | Marketing Academy" (was doubled). `tsc`/lint clean. *(See Perspective 9.)*
 - [x] **6c.** Glossary descriptions use word boundaries. Interior glossary, interview, cheat-sheet, comparison and hub pages have specific share images. (2026-12-14, release branch)
 - [x] **6d. Blog and articles hub** — Phase 1 implemented locally on 2026-12-14 with five researched articles, tag archives, search, homepage and feed integration. Release pending. See [the roadmap](ACADEMY_ROADMAP.md).
-- [ ] **6e. Interlinking depth.** The learning index previews three lessons per category. The shared search index covers all lesson entries. The owner is handling in-body links separately under #22.
+- [x] **6e. Interlinking depth.** The searchable sitemap lists every canonical lesson. The learning index still previews three lessons per category. See #22 for links in the teaching text.
 - [ ] **7. In-place core navigation.** The proposed same-tab change for previous, next and recently viewed lessons conflicts with the new-tab convention in AGENTS Rule 60. Keep the current behavior pending a product decision.
 - [x] **8. Accessibility fixes**, ✅ DONE (2026-09-17). `error.tsx` red box → theme-aware rgba; search input `type=search` + `aria-label`; notes textarea `aria-label`; `Callout` label text → `--foreground` (was failing-AA `-500` on tint, icon stays brand-coloured). Newsletter `aria-live` moot (component deleted). Verified in browser. `tsc`/lint clean.
 - [x] **9. Author and citation details.** The lesson header shows a summary and author. The article metadata includes the named author and dates from the lesson history. (Verified locally 2026-12-14)
@@ -71,12 +72,11 @@ The release branch includes the related-lesson cleanup (#29), smaller project pr
 - [x] **20. Monetization / newsletter**, ✅ DONE (2026-09-17, owner: remove dead code). Deleted orphaned `NewsletterSignup.tsx` + `/api/newsletter` (501 stub). README updated. *(Broader monetization/audience-capture strategy remains an open owner decision, no code path today.)*
 - [x] **21.** GEO Auditor requires an active account and enforces a shared 10-attempt window per minute per account. Deploy migration 0003 before rollout. (2026-12-14, release branch)
 
-### 🏁 LAST: largest task (run after everything above)
-- [ ] **22. Per-lesson interlink map (642 lessons)** `🏁 FINAL / HUGE`, **IN PROGRESS.** For **each lesson**, weave **2–3 internal links** (to related lessons/glossary) and **2–3 external authoritative links** **INLINE into the article body** (owner clarification 2026-09-17: contextual anchors in the prose, NOT end sections like "## Related Concepts"/"## Further Reading").
-  - **The load-bearing safety rule:** only turn an **existing phrase already in the sentence** into a link (`[existing phrase](/learn/cat/slug)`). **Never rewrite, rephrase, or add sentences.** This keeps prose byte-identical except for link syntax → safe at 642-file scale.
-  - Internal targets come from the lesson's own category list (+ adjacent categories/glossary); slugs MUST resolve. External links: most lessons already have inline external links (Rule 11 research), leave them (the `rehype-external-links` plugin now makes all external links open in a new tab with `rel=noopener`); only add 2–3 (linkifying existing phrases to the lesson's own ResourceList URLs) if the body has fewer than ~2.
-  - Placement: inline in `<p>`/`<li>` body text. Do NOT touch `lessonMeta`, `<Callout>`, `<Mermaid>` labels, `<InAction>`, or `<ResourceList>`. Strengthens topical clustering, crawl depth (#6e), AEO citability.
-  - **Execution:** batched subagents category-by-category (Rule 56). Toolchain ready: `rehype-external-links` added. Pilot done: `seo/content-decay-refresh.mdx` (3 internal links woven in). Fan-out started with the SEO category.
+### Lesson links
+
+- [x] **22. Contextual internal links across all 642 lessons** (2026-12-16). Added 1,163 links in 629 lessons and retained the links in the remaining 13. Choose a destination that answers the reader’s next question. A single useful link is enough.
+  - Keep links in teaching prose and use canonical lesson paths. Check the destination and the meaning of the anchor when editing.
+  - The [audit](SEO_GEO_AUDIT_2026-12-16.md) covers examples and the separate external source review. No quota applies to internal links or citations.
 
 ### After the interlink map (owner-added 2026-09-17)
 - [x] **23. Quiz: revisable answers + full review before submit**, ✅ DONE (2026-09-17). `Quiz.tsx`: `selections` is now a fixed-length, freely-revisable array (any option can be re-picked before moving on); after the last question, a new "review" screen lists every question with the picked answer (no correctness shown) and a per-question "Edit" button that jumps back and returns to review afterward; only "Submit Quiz" from the review screen grades the attempt. Mid-quiz correctness reveal was NOT reintroduced (Rule 25/40 anti-farming intact). `tsc`/lint clean, 66/66 tests pass (updated the Rule-47-style regression test for the renamed `handleSubmit`/`finalSelections`).
@@ -205,10 +205,10 @@ Added 2026-09-17 per owner request. Some overlaps with SEO/AEO above; collected 
 ### Interlinking / crawlability
 | # | Finding | Ref |
 |---|---|---|
-| 6e | `/learn` index previews 3 lessons/category (`PREVIEW_COUNT=3`) → 642 lessons 3 clicks deep, no full master index | `learn/page.tsx:20` |
+| 6e | Resolved. The searchable sitemap exposes all lessons alongside category previews. | [Directory](../src/app/sitemap/directory.ts) |
 | 7 | Sitewide `target="_blank"` on internal lesson links (incl. Prev/Next) fragments sessions + dwell signals | many (see Perspective 1/2) |
 |, | No topical-cluster hub pages (pillar→cluster internal-linking model) |, |
-|, | No in-body contextual cross-links between related lessons (only structured Related blocks) |, |
+| 22 | Resolved. All canonical lessons have in-body links. | [Review](SEO_GEO_AUDIT_2026-12-16.md) |
 |, | No lesson→glossary term auto-linking (glossary terms are orphaned from lesson bodies) |, |
 | ✓ | Strong: breadcrumbs (visible + JSON-LD), RelatedLessons, RelatedConcepts, all `next/link` crawlable |, |
 

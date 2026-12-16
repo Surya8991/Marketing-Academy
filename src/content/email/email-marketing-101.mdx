@@ -36,17 +36,34 @@ The three core reasons email works so well:
 
 Before sending a single email, you need to understand the tools involved.
 
-<Mermaid chart={`flowchart TD
-    A[You have a product/service] --> B[Choose an ESP]
-    B --> C[Build a signup form]
-    C --> D[Subscriber joins your list]
-    D --> E{Trigger type?}
-    E -->|Automatic| F[Automated email sent]
-    E -->|Manual| G[Broadcast campaign sent]
-    F --> H[Track opens and clicks]
-    G --> H
-    H --> I[Segment and improve]
-    I --> C`} />
+<VerticalFlow
+  title="How email marketing fits together"
+  icon="Mail"
+  nodes={{
+    "A": "You have a product/service",
+    "B": "Choose an ESP",
+    "C": "Build a signup form",
+    "D": "Subscriber joins your list",
+    "E": "Trigger type?",
+    "F": "Automated email sent",
+    "G": "Broadcast campaign sent",
+    "H": "Track opens and clicks",
+    "I": "Segment and improve"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Automatic"],
+    ["E","G","Manual"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","C"]
+  ]}
+/>
 
 **ESP (Email Service Provider)**, the software that stores your list and sends your emails. Popular options include:
 
@@ -123,16 +140,35 @@ Suppress invalid addresses and unsubscribes. Check clicks, purchases and prefere
 
 ## Writing Emails That Get Opened and Clicked
 
-<Mermaid chart={`flowchart LR
-    A[Subject line] --> B{Opens email?}
-    B -->|Yes| C[Preview text]
-    C --> D[Headline]
-    D --> E[Body copy]
-    E --> F[Call to action]
-    F --> G{Clicks?}
-    G -->|Yes| H[Goal achieved]
-    B -->|No| I[Test new subject]
-    G -->|No| J[Test new CTA]`} />
+<LessonFlow
+  title="Two decisions in an email"
+  icon="Mail"
+  blocks={[
+    {
+      heading: "Does the subject line earn an open?",
+      routes: [
+        ["No", "Test a new subject line"],
+        ["Yes", "The reader sees the preview text"],
+      ],
+    },
+    {
+      symbols: ["Megaphone", "FileText", "MousePointerClick"],
+      steps: [
+        "Headline",
+        "Body copy",
+        "Call to action",
+      ],
+      heading: "Inside the email",
+    },
+    {
+      heading: "Does the reader click?",
+      routes: [
+        ["Yes", "Goal achieved"],
+        ["No", "Test a new call to action"],
+      ],
+    },
+  ]}
+/>
 
 ### Subject lines
 

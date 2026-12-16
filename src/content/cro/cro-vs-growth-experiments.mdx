@@ -74,18 +74,34 @@ A new trial offer could reduce first-week paid sign-ups because customers now ha
 
 ### How the Two Modes Connect
 
-<Mermaid chart={`flowchart TD
-    A[Strategic Question] --> B{Growth Experiment}
-    B -->|Fails| C[Document learning\nEliminate hypothesis]
-    B -->|Wins, new funnel found| D[Hand off to CRO team]
-    D --> E[Diagnose funnel drop-offs]
-    E --> F{CRO Test}
-    F -->|Lifts conversion| G[Scale: increase traffic\nor budget]
-    F -->|No lift| H[New hypothesis\nfrom diagnostics]
-    H --> F
-    G --> I{New strategic question\nemerges}
-    I --> B
-`} />
+<VerticalFlow
+  title="Choosing a growth or conversion experiment"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Strategic Question",
+    "B": "Growth Experiment",
+    "C": "Document learning\nEliminate hypothesis",
+    "D": "Hand off to CRO team",
+    "E": "Diagnose funnel drop-offs",
+    "F": "CRO Test",
+    "G": "Scale: increase traffic\nor budget",
+    "H": "New hypothesis\nfrom diagnostics",
+    "I": "New strategic question\nemerges"
+  }}
+  decisions={["B","F","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Fails"],
+    ["B","D","Wins, new funnel found"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Lifts conversion"],
+    ["F","H","No lift"],
+    ["H","F"],
+    ["G","I"],
+    ["I","B"]
+  ]}
+/>
 
 ---
 

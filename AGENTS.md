@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -165,7 +165,7 @@ src/content/ai-marketing/rag-for-marketers.mdx
 Category slugs: `fundamentals`, `seo`, `paid-ads`, `growth`, `social`, `content`, `email`, `analytics`, `tools`, `psychology`, `copywriting`, `cro`, `brand-strategy`, `product-marketing`, `ai-marketing`
 
 ### Rule 13, New global components available in MDX
-In addition to Callout, Mermaid, ResourceList, the Quiz component is registered globally too. Do NOT import it.
+Use `PracticeCheck` for ungraded questions in MDX. The legacy MDX name `Quiz` resolves to ungraded practice for compatibility. Only the lesson page mounts the graded component. See Rule 96.
 
 ### Rule 14, ResourceList lang field
 ```mdx
@@ -1050,3 +1050,19 @@ Use `categoryCourse` in both the category page and the lesson’s `Article.isPar
 Reserve cache-first handling for hashed Next static assets. The old worker kept serving the indigo chart at `/icon.svg` after the orange monogram shipped. Change `BRAND_ICON` in `src/lib/site.ts` when replacing the logo to reach visitors still running an earlier worker. Check `tests/brand-cache.test.ts` for cache migration and offline behavior.
 
 Add public indexable routes to `src/app/sitemap/directory.ts`. Both sitemap formats use that inventory. Keep directory links in the initial HTML and check the rendered destinations against the XML route in `tests/seo-data.test.ts`.
+
+### Rule 93 — Check LessonFlow data inside MDX
+
+The MDX component map provides `LessonFlow` globally. In a steps block, use `heading` for text and `loopTo` for a one-based integer pointing to an earlier step. Supply one symbol per step when using `symbols`. TypeScript can pass while a malformed MDX value still breaks compilation. Run `node --import tsx --test tests/lesson-flow.test.ts` and the MDX build after bulk conversions.
+
+### Rule 94 — Preserve the starting step of a closed decision loop
+
+The global `VerticalFlow` reads node and edge JSON in MDX. A closed loop may have no node with zero incoming edges. Declare its intended starting step first using a nonnumeric ID. Starting at the first branch can put a final review before the work being reviewed. Preserve parallel answers as separate edges even when their endpoints match. Run `node --import tsx --test tests/vertical-flow.test.ts` after layout or data changes.
+
+### Rule 95 — Check diagram icons against the shared registry
+
+Use `MindMap` for grouped concepts and `LessonSequence` for exchanges in lesson MDX. Keep icon names in `src/components/diagrams/diagram-icons.ts`. The schema lesson passed TypeScript and then failed prerender because its `Sparkles` icon was missing from the map renderer. Run `node --import tsx --test tests/lesson-diagrams.test.ts` to check branch icons and sequence participants before the production build. Use the [authoring guide](docs/LESSON_SVG_PLAN.md) for the event and branch formats.
+
+### Rule 96 — Only the route owns graded lesson quizzes
+
+Five lessons previously had a second quiz in MDX. A one-question pass could unlock completion and make the five-question quiz look passed after a reload. Author `<PracticeCheck questions={[...]} />` without category or slug for inline questions. Keep it independent of quiz storage, review, XP and completion events. Do not add `<Quiz>` or `id="quiz-section"` to lesson MDX. Use `node --import tsx --test tests/lesson-reader.test.ts` to check the lesson inventory and heading aliases.

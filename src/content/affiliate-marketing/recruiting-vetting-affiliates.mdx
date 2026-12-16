@@ -24,15 +24,29 @@ Niche content sites are the second source. A review blog, comparison site, or Yo
 
 Competitor program research rounds this out. Look at who is actively promoting a competitor's affiliate link, they have already proven they can produce content and drive clicks in your exact space.
 
-<Mermaid chart={`graph TD
-    A[Recruit affiliate] --> B[Existing customers\nauthentic voice]
-    A --> C[Niche content sites\nbuilt-in audience trust]
-    A --> D[Competitor program research\nproven category fit]
-    B --> E[Apply to program]
-    C --> E
-    D --> E
-    E --> F[Vet before approval]
-    F --> G[Approve or reject]`} />
+<VerticalFlow
+  title="Reviewing a potential affiliate"
+  icon="Link2"
+  nodes={{
+    "A": "Recruit affiliate",
+    "B": "Existing customers\nauthentic voice",
+    "C": "Niche content sites\nbuilt-in audience trust",
+    "D": "Competitor program research\nproven category fit",
+    "E": "Apply to program",
+    "F": "Vet before approval",
+    "G": "Approve or reject"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Networks like ShareASale and Impact list affiliates actively seeking new programs, which is a faster path than cold outreach. Either way, recruiting only gets you applicants, it does not get you quality.
 

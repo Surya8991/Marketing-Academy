@@ -51,15 +51,32 @@ A search visitor's trust builds gradually: domain recognition, star ratings, a s
 - **Design for mobile and embedded browsers first.** A large share of ChatGPT and Perplexity clicks open inside the app's own in-context browser, not a full mobile Safari or Chrome tab. Test your page inside those in-app views, not just standard mobile emulators, since in-app browsers often clip sticky headers and disable some autofill behavior.
 - **Cut the friction between landing and the value moment.** These visitors did not spend three minutes evaluating alternatives, so they have less patience for a five-field form before seeing what you offer.
 
-<Mermaid chart={`graph TD
-    U[User has a question] --> S{Where do they search?}
-    S -->|Traditional search| G[Search results page\nskims 5-10 snippets]
-    G --> GC[Compares options\nbuilds trust gradually]
-    GC --> GL[Clicks your page\nalready decided you are a contender]
-    S -->|AI assistant| A[ChatGPT / Perplexity\nsynthesizes one answer]
-    A --> AC[Cites your page\nas a source]
-    AC --> AL[Clicks your page\nto verify or go deeper]
-    AL --> ALT[Zero comparison shopping done\nfull trust job lands on you]`} />
+<VerticalFlow
+  title="The journey from an AI answer"
+  icon="MousePointerClick"
+  nodes={{
+    "U": "User has a question",
+    "S": "Where do they search?",
+    "G": "Search results page\nskims 5-10 snippets",
+    "GC": "Compares options\nbuilds trust gradually",
+    "GL": "Clicks your page\nalready decided you are a contender",
+    "A": "ChatGPT / Perplexity\nsynthesizes one answer",
+    "AC": "Cites your page\nas a source",
+    "AL": "Clicks your page\nto verify or go deeper",
+    "ALT": "Zero comparison shopping done\nfull trust job lands on you"
+  }}
+  decisions={["S"]}
+  edges={[
+    ["U","S"],
+    ["S","G","Traditional search"],
+    ["G","GC"],
+    ["GC","GL"],
+    ["S","A","AI assistant"],
+    ["A","AC"],
+    ["AC","AL"],
+    ["AL","ALT"]
+  ]}
+/>
 
 Every step traditional search visitors did before clicking, an AI-referred visitor does after landing. Your page has to compress a multi-tab research session into one scroll.
 

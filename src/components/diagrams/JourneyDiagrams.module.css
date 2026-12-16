@@ -1,0 +1,144 @@
+.loop { position: relative; padding-right: 3rem; }
+.loop ol { display: grid; gap: 2.5rem; }
+.loop li, .endpoint {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+.loop strong { font-size: 1.25rem; }
+.loop p, .endpoint p { margin-top: 0.25rem; }
+.arrow, .transfer, .next { color: var(--secondary); rotate: 90deg; }
+.arrow {
+  position: absolute;
+  left: 2rem;
+  top: calc(100% + 1.25rem);
+  translate: -50% -50%;
+  width: 1.5rem;
+}
+
+.return {
+  color: var(--accent);
+  position: absolute;
+  inset: 2rem 0.75rem 2rem auto;
+  border: 2px solid;
+  border-left: none;
+  width: 1.5rem;
+  border-radius: 0 1rem 1rem 0;
+  display: flex;
+  align-items: center;
+}
+.return::before {
+  content: "";
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid;
+  border-width: 2px 0 0 2px;
+  top: -1px;
+  translate: 0 -50%;
+  rotate: -45deg;
+}
+.return > span:first-child {
+  position: absolute;
+  left: 100%;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  background: var(--card);
+}
+
+.steps { display: grid; gap: 2rem; }
+.steps li {
+  display: grid;
+  position: relative;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.25rem 1rem;
+}
+.marker {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.steps li:nth-child(2) .marker, .steps li:nth-child(3) .marker { background: var(--lav); }
+.steps li:nth-child(n+4) .marker { background: var(--mint); }
+.steps p, .note, .endpoint p {
+  font-size: 0.9375rem;
+  color: var(--secondary);
+}
+.next {
+  position: absolute;
+  width: 1.25rem;
+  left: 1.5rem;
+  top: calc(50% + 2.5rem);
+  translate: -50% -50%;
+}
+.tracking { display: grid; gap: 0.625rem; }
+.transfer { margin-left: 1rem; width: 2rem; }
+.receivers {
+  border-top: var(--rule);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+.receivers li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+}
+.receivers svg { color: var(--accent); flex: none; width: 1.5rem; }
+.note { border-top: var(--rule); margin-top: 1.25rem; padding-top: 1rem; }
+
+@container (min-width: 34rem) {
+  .steps li {
+    grid-template-columns: 3rem 1fr 1.5fr;
+    align-items: center;
+    gap: 1rem;
+  }
+  .marker { grid-row: auto; }
+  .steps strong { font-size: 1.0625rem; }
+  .loop { padding: 0 0 3.75rem; }
+  .loop ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .loop li { grid-template-columns: 1fr; align-content: start; justify-items: center; padding-inline: 0.5rem; }
+  .arrow { top: 2.5rem; left: 100%; width: 2.25rem; rotate: none; }
+  .return {
+    inset: auto calc(100% / 6) 0.75rem;
+    border: 2px solid;
+    border-top: none;
+    width: auto;
+    height: 2.25rem;
+    border-radius: 0 0 1.25rem 1.25rem;
+  }
+  .return::before { rotate: 45deg; left: -1px; translate: -50% 0; }
+  .return > span:first-child {
+    top: 100%;
+    left: 50%;
+    translate: -50% -50%;
+    writing-mode: horizontal-tb;
+    rotate: none;
+    padding: 0 0.75rem;
+  }
+  .tracking {
+    grid-template-columns: 1fr 2rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .endpoint { grid-template-columns: 1fr; justify-items: center; text-align: center; text-wrap: balance; }
+  .transfer { rotate: none; margin: 2rem 0 0; }
+  .receivers { grid-column: 1 / -1; }
+  .receivers ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .receivers li { align-items: flex-start; text-wrap: balance; }
+  .receivers svg { margin-top: 0.25rem; }
+}

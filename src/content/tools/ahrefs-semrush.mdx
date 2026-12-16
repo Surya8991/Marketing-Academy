@@ -116,20 +116,39 @@ Ahrefs has a competitive intelligence view for PPC but cannot help you actually 
 
 Most professional SEO teams use both tools. Here is a typical workflow:
 
-<Mermaid chart={`flowchart TD
-    A[Start a new project] --> B[Semrush: Site Audit]
-    B --> C{Technical issues?}
-    C -- Yes --> D[Fix issues first]
-    C -- No --> E[Ahrefs: Competitor backlinks]
-    D --> E
-    E --> F[Find link gaps vs competitors]
-    F --> G[Semrush: Keyword research]
-    G --> H[Build content plan]
-    H --> I[Publish content]
-    I --> J[Ahrefs: Monitor new backlinks]
-    J --> K[Semrush: Track keyword rankings]
-    K --> L[Repeat monthly]
-`} />
+<VerticalFlow
+  title="Using Ahrefs and Semrush together"
+  icon="Search"
+  nodes={{
+    "A": "Start a new project",
+    "B": "Semrush: Site Audit",
+    "C": "Technical issues?",
+    "D": "Fix issues first",
+    "E": "Ahrefs: Competitor backlinks",
+    "F": "Find link gaps vs competitors",
+    "G": "Semrush: Keyword research",
+    "H": "Build content plan",
+    "I": "Publish content",
+    "J": "Ahrefs: Monitor new backlinks",
+    "K": "Semrush: Track keyword rankings",
+    "L": "Repeat monthly"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 ---
 
@@ -170,17 +189,33 @@ Both offer annual discounts (Semrush: up to 17% off). Ahrefs also has a $29/mont
 
 ## Who Should Use What
 
-<Mermaid chart={`flowchart TD
-    A[What is your main goal?] --> B[Link building / backlinks]
-    A --> C[Keyword research only]
-    A --> D[Running Google Ads]
-    A --> E[Full SEO + content + PPC]
-    B --> F[Ahrefs]
-    C --> G[Either tool works]
-    D --> H[Semrush: essential]
-    E --> I[Semrush as primary]
-    I --> J[Add Ahrefs later]
-`} />
+<VerticalFlow
+  title="Choosing an SEO research tool"
+  icon="Search"
+  nodes={{
+    "A": "What is your main goal?",
+    "B": "Link building / backlinks",
+    "C": "Keyword research only",
+    "D": "Running Google Ads",
+    "E": "Full SEO + content + PPC",
+    "F": "Ahrefs",
+    "G": "Either tool works",
+    "H": "Semrush: essential",
+    "I": "Semrush as primary",
+    "J": "Add Ahrefs later"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"],
+    ["I","J"]
+  ]}
+/>
 
 **Choose Ahrefs if:**
 - Your main job is link building

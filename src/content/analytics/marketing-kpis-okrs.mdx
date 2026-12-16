@@ -49,15 +49,29 @@ Start with the objective. It should be qualitative, inspiring, and directional. 
 
 Then write 2 to 4 key results. Each one must be a number with a deadline. "Reach 50,000 monthly organic sessions from India by September 30" is a key result. "Do more SEO" is not.
 
-<Mermaid chart={`flowchart TD
-  A[Company OKR: Grow revenue 40% this year] --> B[Marketing OKR: Reduce CAC from 80 to 55 USD]
-  B --> C[KR1: Launch 3 lower-cost acquisition channels by Q2]
-  B --> D[KR2: Increase MQL-to-SQL rate from 18% to 28%]
-  B --> E[KR3: Grow organic traffic by 60% to reduce paid dependency]
-  C --> F[Weekly KPI review: CAC, CPC, CVR by channel]
-  D --> F
-  E --> F
-  F --> G[Monthly board KPI report]`} />
+<VerticalFlow
+  title="Connecting marketing OKRs to revenue"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Company OKR: Grow revenue 40% this year",
+    "B": "Marketing OKR: Reduce CAC from 80 to 55 USD",
+    "C": "KR1: Launch 3 lower-cost acquisition channels by Q2",
+    "D": "KR2: Increase MQL-to-SQL rate from 18% to 28%",
+    "E": "KR3: Grow organic traffic by 60% to reduce paid dependency",
+    "F": "Weekly KPI review: CAC, CPC, CVR by channel",
+    "G": "Monthly board KPI report"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ### The Cascade Rule
 

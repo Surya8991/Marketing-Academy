@@ -51,20 +51,37 @@ The study used traffic estimates for a sample of pages. It cannot tell you why a
 
 The process has four stages, and each one builds on the last.
 
-<Mermaid chart={`
-flowchart TD
-  A[Start: Seed Keywords] --> B[Expand with Tools]
-  B --> C[Filter by Intent]
-  C --> D{Evaluate Each Keyword}
-  D --> E[Volume: How many search?]
-  D --> F[Difficulty: Can you rank?]
-  D --> G[Relevance: Will they convert?]
-  E --> H[Build Shortlist]
-  F --> H
-  G --> H
-  H --> I[Group by Topic]
-  I --> J[Assign to Pages]
-`} caption="The four-stage keyword research workflow: from seed terms to page assignments" />
+<VerticalFlow
+  title="From seed keywords to pages"
+  icon="Search"
+  nodes={{
+    "A": "Start: Seed Keywords",
+    "B": "Expand with Tools",
+    "C": "Filter by Intent",
+    "D": "Evaluate Each Keyword",
+    "E": "Volume: How many search?",
+    "F": "Difficulty: Can you rank?",
+    "G": "Relevance: Will they convert?",
+    "H": "Build Shortlist",
+    "I": "Group by Topic",
+    "J": "Assign to Pages"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["D","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+  caption="The four-stage keyword research workflow: from seed terms to page assignments"
+/>
 
 ### Stage 1, Build Your Seed List
 
@@ -176,14 +193,7 @@ Before you write a page targeting any keyword, search for it yourself. Look at t
 
 Your content must match that format or you are fighting the algorithm instead of working with it.
 
-<Mermaid chart={`
-flowchart LR
-  A[User types keyword] --> B{What do they want?}
-  B --> C[Information: Write a guide]
-  B --> D[Comparison: Write a vs post]
-  B --> E[Purchase: Build a landing page]
-  B --> F[Navigation: Optimize your homepage]
-`} caption="Match your content format to what the search intent tells you the person wants" />
+<SearchIntentDiagram />
 
 ## A Zero-Cost Starting Point
 

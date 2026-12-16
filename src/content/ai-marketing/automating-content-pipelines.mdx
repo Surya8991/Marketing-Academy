@@ -61,18 +61,35 @@ Keep this step narrow. One prompt that extracts, not one prompt that also tries 
 
 A second LLM step takes the extracted quotes and takeaways and drafts each target format in its native voice: a LinkedIn post, an email newsletter blurb, and a 45-second short-form video script. Three separate prompts, one per format, each told to write in that platform's grammar rather than reusing one generic paragraph.
 
-<Mermaid chart={`graph TD
-    A[Source File\nPodcast / Webinar / Blog] --> B[Trigger\nn8n / Zapier / Make]
-    B --> C[Transcribe\nWhisper API]
-    C --> D[Extract\nLLM: quotes, summary, takeaways]
-    D --> E1[Draft: LinkedIn post]
-    D --> E2[Draft: Email newsletter blurb]
-    D --> E3[Draft: Short-form video script]
-    E1 --> F[Human Review\nvoice check, fact-check]
-    E2 --> F
-    E3 --> F
-    F --> G[Schedule\nBuffer / Later]
-    G --> H[Published Across Channels]`} />
+<VerticalFlow
+  title="Turning a source file into content"
+  icon="Zap"
+  nodes={{
+    "A": "Source File\nPodcast / Webinar / Blog",
+    "B": "Trigger\nn8n / Zapier / Make",
+    "C": "Transcribe\nWhisper API",
+    "D": "Extract\nLLM: quotes, summary, takeaways",
+    "E1": "Draft: LinkedIn post",
+    "E2": "Draft: Email newsletter blurb",
+    "E3": "Draft: Short-form video script",
+    "F": "Human Review\nvoice check, fact-check",
+    "G": "Schedule\nBuffer / Later",
+    "H": "Published Across Channels"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E1"],
+    ["D","E2"],
+    ["D","E3"],
+    ["E1","F"],
+    ["E2","F"],
+    ["E3","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ### Station 5: Schedule
 

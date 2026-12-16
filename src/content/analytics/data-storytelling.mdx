@@ -43,19 +43,37 @@ Before renewing, check whether sales had enough time to qualify both groups. A c
 
 ## The Three-Layer Framework
 
-<Mermaid chart={`flowchart TD
-    A[Start: Raw Data] --> B[Layer 1: Data Quality]
-    B --> C{Is data accurate?}
-    C -->|No| D[Clean and validate]
-    D --> C
-    C -->|Yes| E[Layer 2: Visuals]
-    E --> F[Choose chart type]
-    F --> G[Highlight key insight]
-    G --> H[Layer 3: Narrative]
-    H --> I[State the 'so what']
-    I --> J[Name the action]
-    J --> K[Finished Story]
-`} />
+<VerticalFlow
+  title="From raw data to a story"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Start: Raw Data",
+    "B": "Layer 1: Data Quality",
+    "C": "Is data accurate?",
+    "D": "Clean and validate",
+    "E": "Layer 2: Visuals",
+    "F": "Choose chart type",
+    "G": "Highlight key insight",
+    "H": "Layer 3: Narrative",
+    "I": "State the 'so what'",
+    "J": "Name the action",
+    "K": "Finished Story"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No"],
+    ["D","C"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"]
+  ]}
+/>
 
 ### Layer 1, Build on Clean Data
 
@@ -134,12 +152,22 @@ What decision or action closes the gap? The resolution is the "so what", the sin
 
 Use data to back up each point in the narrative. Numbers are not the story, they are the proof that your story is true.
 
-<Mermaid chart={`flowchart LR
-    A[Protagonist\nWho or what?] --> B[Tension\nWhat is the gap?]
-    B --> C[Turning Point\nWhat changed?]
-    C --> D[Resolution\nWhat action?]
-    D --> E[Evidence\nWhat proves it?]
-`} />
+<LessonFlow
+  title="Five questions for a data story"
+  icon="BookOpen"
+  blocks={[
+    {
+      symbols: ["UserRound", "Split", "Lightbulb", "Goal", "ChartColumn"],
+      steps: [
+        ["Protagonist", "Who or what is the story about?"],
+        ["Tension", "What is the gap?"],
+        ["Turning point", "What changed?"],
+        ["Resolution", "What action follows?"],
+        ["Evidence", "What proves it?"],
+      ],
+    },
+  ]}
+/>
 
 ## How to Structure a Data Story for Different Audiences
 

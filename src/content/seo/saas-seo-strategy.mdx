@@ -26,13 +26,25 @@ To rank comparison pages effectively, you must build a logical site architecture
 
 You start with a comparison overview hub that links out to individual comparison pages. This signals topical authority to search engine crawlers.
 
-<Mermaid chart={`graph TD
-    A[Comparison Hub Page] --> B[Your Product vs competitor A]
-    A --> C[Your Product vs competitor B]
-    A --> D[Your Product vs competitor C]
-    B --> E[Free Trial Sign Up]
-    C --> E
-    D --> E`} />
+<VerticalFlow
+  title="Organizing comparison pages"
+  icon="Search"
+  nodes={{
+    "A": "Comparison Hub Page",
+    "B": "Your Product vs competitor A",
+    "C": "Your Product vs competitor B",
+    "D": "Your Product vs competitor C",
+    "E": "Free Trial Sign Up"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"]
+  ]}
+/>
 
 This architecture passes [internal link equity](/learn/seo/internal-linking) across all comparison pages. It helps individual pages rank faster for highly competitive search terms.
 

@@ -40,14 +40,28 @@ If a customer has spent 3 hours setting up their profile, imported 5 years of da
 
 The fallacy operates through a simple psychological loop. A person invests resources, feels committed to justify the investment, keeps investing to avoid feeling that the original spend was wasted, and the cycle repeats.
 
-<Mermaid chart={`flowchart TD
-    A[Customer makes initial investment\nfee, time, or effort] --> B[Investment creates psychological ownership]
-    B --> C[Customer seeks to justify the investment\nby continuing to use the product]
-    C --> D{Product delivers\nenough value?}
-    D -- Yes --> E[Positive experience reinforces loyalty]
-    D -- No --> F[Sunk cost fallacy kicks in\n'I have already paid, I may as well keep going']
-    E --> C
-    F --> C`} />
+<VerticalFlow
+  title="How prior investment affects a choice"
+  icon="Brain"
+  nodes={{
+    "A": "Customer makes initial investment\nfee, time, or effort",
+    "B": "Investment creates psychological ownership",
+    "C": "Customer seeks to justify the investment\nby continuing to use the product",
+    "D": "Product delivers\nenough value?",
+    "E": "Positive experience reinforces loyalty",
+    "F": "Sunk cost fallacy kicks in\n'I have already paid, I may as well keep going'"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["E","C"],
+    ["F","C"]
+  ]}
+/>
 
 The loop on the left is healthy retention, the customer stays because the product is good. The loop on the right is sunk cost retention, the customer stays because leaving feels like admitting defeat. Both loops keep the customer, but only one is sustainable long-term.
 

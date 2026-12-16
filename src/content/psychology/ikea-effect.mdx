@@ -44,12 +44,23 @@ This matters most when you want to:
 
 The effect moves through four stages: invitation, effort, completion, and ownership. Each stage builds on the last.
 
-<Mermaid chart={`flowchart TD
-    A["Invitation\\nCustomer is asked to\\nparticipate in creation"] --> B["Effort\\nCustomer invests time,\\nchoice, or customization"]
-    B --> C["Completion\\nCustomer sees a finished\\nresult tied to their input"]
-    C --> D["Ownership\\nCustomer feels the product\\nis partly theirs"]
-    D --> E["Higher Perceived Value\\nWillingness to pay more,\\nstronger loyalty, more referrals"]
-`} />
+<VerticalFlow
+  title="How effort builds ownership"
+  icon="Brain"
+  nodes={{
+    "A": "Invitation\nCustomer is asked to\nparticipate in creation",
+    "B": "Effort\nCustomer invests time,\nchoice, or customization",
+    "C": "Completion\nCustomer sees a finished\nresult tied to their input",
+    "D": "Ownership\nCustomer feels the product\nis partly theirs",
+    "E": "Higher Perceived Value\nWillingness to pay more,\nstronger loyalty, more referrals"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 **Stage 1, Invitation:** The brand gives the customer a meaningful role. This could be choosing ingredients, configuring a product, answering questions that shape a recommendation, or building something step by step.
 

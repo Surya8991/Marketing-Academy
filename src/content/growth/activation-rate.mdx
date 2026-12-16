@@ -85,19 +85,31 @@ Facebook discovered that users who added 7 friends within their first 10 days be
   source="https://www.reflectdigital.co.uk/case-studies/hellofresh"
 />
 
-<Mermaid chart={`graph TD
-    A[New Signup] --> B{Reaches activation event?}
-    B -->|Yes, within window| C[Activated User]
-    B -->|No| D[Churned / Dormant]
-    C --> E[Day 30+ Retention]
-    C --> F[Expansion Revenue]
-    D --> G[CAC Write-off]
-    E --> H[High NRR]
-    F --> H
-    style C fill:#22c55e,color:#fff
-    style D fill:#ef4444,color:#fff
-    style H fill:#3b82f6,color:#fff
-    style G fill:#ef4444,color:#fff`} />
+<VerticalFlow
+  title="Measuring activation after signup"
+  icon="Percent"
+  nodes={{
+    "A": "New Signup",
+    "B": "Reaches activation event?",
+    "C": "Activated User",
+    "D": "Churned / Dormant",
+    "E": "Day 30+ Retention",
+    "F": "Expansion Revenue",
+    "G": "CAC Write-off",
+    "H": "High NRR"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, within window"],
+    ["B","D","No"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","H"]
+  ]}
+/>
 
 **Step 1: Find the aha behavior.**
 

@@ -103,20 +103,40 @@ Never run one version. Write at least three variants that test:
 
 Run variants simultaneously with equal budgets. Give each at least 100 impressions before drawing conclusions. Kill the bottom performers and allocate budget to the winner. Then write new challengers to beat the current winner.
 
-<Mermaid chart={`flowchart TD
-    A[Define audience and channel] --> B{Which channel?}
-    B -->|Search| C[Mirror the query in H1]
-    B -->|Social| D[Stop the scroll in line 1]
-    B -->|Display| E[One benefit, standalone headline]
-    C --> F[Add differentiator in H2]
-    D --> G[Lead with problem or outcome]
-    E --> H[Active verb, match visual tone]
-    F --> I[Write 3 to 5 variants per ad]
-    G --> I
-    H --> I
-    I --> J[Run with equal budget and 100+ impressions each]
-    J --> K[Kill bottom performers]
-    K --> L[Scale winner, write new challengers]`} />
+<VerticalFlow
+  title="Developing copy for an ad"
+  icon="FileText"
+  nodes={{
+    "A": "Define audience and channel",
+    "B": "Which channel?",
+    "C": "Mirror the query in H1",
+    "D": "Stop the scroll in line 1",
+    "E": "One benefit, standalone headline",
+    "F": "Add differentiator in H2",
+    "G": "Lead with problem or outcome",
+    "H": "Active verb, match visual tone",
+    "I": "Write 3 to 5 variants per ad",
+    "J": "Run with equal budget and 100+ impressions each",
+    "K": "Kill bottom performers",
+    "L": "Scale winner, write new challengers"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Search"],
+    ["B","D","Social"],
+    ["B","E","Display"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","I"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 ## Real Company Examples
 

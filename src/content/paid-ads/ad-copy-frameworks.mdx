@@ -113,25 +113,44 @@ The rewrite is Urgent (14-day deadline), Unique (money-back promise), Useful (CT
 
 The biggest mistake marketers make is using the same framework for every placement. The right framework depends on two things: the length of your ad format, and how much your audience already knows about their problem.
 
-<Mermaid chart={`
-flowchart TD
-  A[New ad to write] --> B{Format length?}
-  B -->|Short: 30-60 chars| C[Google Search / Short]
-  B -->|Medium: 125-300 chars| D[Meta Feed / LinkedIn]
-  B -->|Long: script or email| E[YouTube / Long-form]
-  C --> F[Use PAS]
-  D --> G{Audience awareness?}
-  E --> H[Use AIDA full version]
-  G -->|Cold audience| I[Use PAS or AIDA]
-  G -->|Warm audience| J[Use 4 Us filter on FAB]
-  F --> K[Run 4 Us quality check]
-  I --> K
-  H --> K
-  J --> K
-  K -->|Score 3-4 Us| L[Publish and test]
-  K -->|Score 1-2 Us| M[Rewrite headline]
-  M --> K
-`} />
+<VerticalFlow
+  title="Choosing an ad copy framework"
+  icon="Megaphone"
+  nodes={{
+    "A": "New ad to write",
+    "B": "Format length?",
+    "C": "Google Search / Short",
+    "D": "Meta Feed / LinkedIn",
+    "E": "YouTube / Long-form",
+    "F": "Use PAS",
+    "G": "Audience awareness?",
+    "H": "Use AIDA full version",
+    "I": "Use PAS or AIDA",
+    "J": "Use 4 Us filter on FAB",
+    "K": "Run 4 Us quality check",
+    "L": "Publish and test",
+    "M": "Rewrite headline"
+  }}
+  decisions={["B","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Short: 30-60 chars"],
+    ["B","D","Medium: 125-300 chars"],
+    ["B","E","Long: script or email"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["G","I","Cold audience"],
+    ["G","J","Warm audience"],
+    ["F","K"],
+    ["I","K"],
+    ["H","K"],
+    ["J","K"],
+    ["K","L","Score 3-4 Us"],
+    ["K","M","Score 1-2 Us"],
+    ["M","K"]
+  ]}
+/>
 
 Cold audiences (people seeing your ad for the first time) respond best to PAS and AIDA because these frameworks do the work of establishing why they should care. Warm audiences (people who have visited your site or engaged before) respond better to FAB (Features-Advantages-Benefits) because they already understand the problem, they just need to see why your solution is the best one.
 

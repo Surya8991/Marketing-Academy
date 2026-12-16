@@ -129,24 +129,45 @@ You need both:
 - **Search Console** (search.google.com/search-console): Shows field data across your entire site, grouped by URL type (product pages, blog posts, etc.). Use it to find which page templates have the most "Poor" URLs.
 - **PageSpeed Insights** (pagespeed.web.dev): Shows both field and lab data for a single URL. Use it to diagnose specific issues after Search Console tells you where the problems are.
 
-<Mermaid chart={`
-flowchart TD
-  A[Check Search Console\nCore Web Vitals report] --> B{Any Poor URLs?}
-  B -- No --> C[Monitor monthly]
-  B -- Yes --> D[Identify affected\nURL template]
-  D --> E[Run PageSpeed Insights\non a sample URL]
-  E --> F[Fix top Opportunities\nin order shown]
-  F --> G[Deploy fix to\nall similar pages]
-  G --> H[Wait 28 days\nfor field data update]
-  H --> B
-`} />
+<VerticalFlow
+  title="Investigating Core Web Vitals"
+  icon="Gauge"
+  nodes={{
+    "A": "Check Search Console Core Web Vitals report",
+    "B": "Any Poor URLs?",
+    "C": "Monitor monthly",
+    "D": "Identify affected URL template",
+    "E": "Run PageSpeed Insights on a sample URL",
+    "F": "Fix top Opportunities in order shown",
+    "G": "Deploy fix to all similar pages",
+    "H": "Wait 28 days for field data update"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","B"]
+  ]}
+/>
 
-<Mermaid chart={`
-flowchart LR
-  LCP["LCP\nLargest Contentful Paint\nTarget: under 2.5s"] --> LCP_FIX["Compress images\nPreload hero image\nFast server response"]
-  INP["INP\nInteraction to Next Paint\nTarget: under 200ms"] --> INP_FIX["Reduce JavaScript\nDefer third-party scripts\nBreak up long tasks"]
-  CLS["CLS\nCumulative Layout Shift\nTarget: under 0.1"] --> CLS_FIX["Set image dimensions\nReserve ad space\nAvoid late injections"]
-`} />
+<LessonFlow
+  title="Core Web Vitals and their fixes"
+  icon="Gauge"
+  blocks={[
+    {
+      routes: [
+        [["LCP", "Largest Contentful Paint · under 2.5 s"], "Compress images, preload the hero image and speed up the server response"],
+        [["INP", "Interaction to Next Paint · under 200 ms"], "Reduce JavaScript, defer third-party scripts and break up long tasks"],
+        [["CLS", "Cumulative Layout Shift · under 0.1"], "Set image dimensions, reserve ad space and avoid late insertions"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

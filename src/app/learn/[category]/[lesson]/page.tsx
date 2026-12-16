@@ -190,7 +190,7 @@ export default async function LessonPage({ params }: Props) {
       <FaqJsonLd entries={faq} />
       {hasQuiz && <LessonQuizJsonLd lessonUrl={articleLd.url} title={articleLd.name} />}
       <JsonLd data={breadcrumbLd} />
-      <ReadingProgress />
+      <ReadingProgress articleId="lesson-article" />
       <LessonViewTracker
         categorySlug={category}
         slug={lesson}
@@ -210,7 +210,7 @@ export default async function LessonPage({ params }: Props) {
           />
 
           {/* Main column */}
-          <div className="flex-1 min-w-0 max-w-3xl mx-auto xl:mx-0">
+          <div className="lesson-reader flex-1 min-w-0 max-w-3xl mx-auto xl:mx-0">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm text-[var(--muted-foreground)] mb-6 flex-wrap">
               <Link href="/learn" className="hover:text-[var(--foreground)] transition-colors">
@@ -289,7 +289,7 @@ export default async function LessonPage({ params }: Props) {
             />
 
             {/* MDX content */}
-            <article className="prose prose-slate max-w-none">
+            <article id="lesson-article" className="prose prose-slate max-w-none">
               <LessonContent components={lessonResourceComponents(sourceCat, lesson)} />
             </article>
 

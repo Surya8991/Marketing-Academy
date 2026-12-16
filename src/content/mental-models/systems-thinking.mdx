@@ -46,15 +46,29 @@ Your December pipeline drought was caused by the content you did not publish in 
 
 **[Second-order effects](/learn/mental-models/second-order-thinking).** Every action has consequences, and those consequences have consequences. Aggressive discounting lifts Q4 revenue (first order), trains customers to wait for sales (second order), and erodes margin permanently (third order).
 
-<Mermaid chart={`graph TD
-    A[Content published] --> B[Organic traffic]
-    B --> C[Signups]
-    C --> D[Users share templates]
-    D --> B
-    C --> E[Revenue]
-    E --> F[Budget for more content]
-    F --> A
-    G[Time delay\n3-6 months] -.-> B`} />
+<VerticalFlow
+  title="Feedback and delays in content growth"
+  icon="RefreshCw"
+  nodes={{
+    "A": "Content published",
+    "B": "Organic traffic",
+    "C": "Signups",
+    "D": "Users share templates",
+    "E": "Revenue",
+    "F": "Budget for more content",
+    "G": "Time delay\n3-6 months"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","B"],
+    ["C","E"],
+    ["E","F"],
+    ["F","A"],
+    ["G","B","","dotted"]
+  ]}
+/>
 
 That diagram is a reinforcing loop with a delay. Most [compounding marketing](/learn/mental-models/compounding-marketing) engines reduce to some version of it.
 

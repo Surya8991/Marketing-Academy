@@ -38,13 +38,27 @@ Owning the stage flips every one of those trade-offs. You control the agenda, th
 
 The rule of thumb: sponsor other events while your community is still forming, and only commit to your own conference once you can already fill a room without buying the audience. A useful check is whether your customer advisory board would show up even if you didn't pay for their flights.
 
-<Mermaid chart={`graph TD
-    A[No engaged community yet] --> B[Sponsor other events\nspeak, exhibit, rent audience]
-    B --> C[Community forms\norganic advocacy, forums, referrals]
-    C --> D{Can you fill a room\nwithout buying attendees?}
-    D -->|No| B
-    D -->|Yes| E[Launch small owned event\n50-250 attendees]
-    E --> F[Scale year over year\nas retention data proves ROI]`} />
+<VerticalFlow
+  title="Deciding when to host a user conference"
+  icon="CalendarDays"
+  nodes={{
+    "A": "No engaged community yet",
+    "B": "Sponsor other events\nspeak, exhibit, rent audience",
+    "C": "Community forms\norganic advocacy, forums, referrals",
+    "D": "Can you fill a room\nwithout buying attendees?",
+    "E": "Launch small owned event\n50-250 attendees",
+    "F": "Scale year over year\nas retention data proves ROI"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","B","No"],
+    ["D","E","Yes"],
+    ["E","F"]
+  ]}
+/>
 
 ## The Multi-Year Investment Curve
 

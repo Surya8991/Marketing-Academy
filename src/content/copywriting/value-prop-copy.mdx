@@ -105,16 +105,29 @@ The most common failure mode: founders score their own value prop at 5/5 because
   source="https://www.abtestcases.com/testcases/redesigning-the-homepage-to-a-long-form/"
 />
 
-<Mermaid chart={`
-flowchart TD
-    A[Collect 20+ customer verbatims] --> B[Identify the single most repeated outcome]
-    B --> C[Draft 3 versions: bold claim / outcome / contrast]
-    C --> D[Run 5-second test with 5 strangers]
-    D --> E{Pass rate 4 out of 5?}
-    E -- No --> F[Identify which question failed]
-    F --> C
-    E -- Yes --> G[Place above fold and test with live traffic]
-`} />
+<VerticalFlow
+  title="From customer language to a value proposition"
+  icon="FileText"
+  nodes={{
+    "A": "Collect 20+ customer verbatims",
+    "B": "Identify the single most repeated outcome",
+    "C": "Draft 3 versions: bold claim / outcome / contrast",
+    "D": "Run 5-second test with 5 strangers",
+    "E": "Pass rate 4 out of 5?",
+    "F": "Identify which question failed",
+    "G": "Place above fold and test with live traffic"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","No"],
+    ["F","C"],
+    ["E","G","Yes"]
+  ]}
+/>
 
 **Step 1, Mine customer language.** Pull your last 20 support tickets, sales call transcripts, and review site entries. Highlight every phrase where a customer describes what they gained or what pain they escaped. These are your raw materials. Do not invent language; borrow it.
 

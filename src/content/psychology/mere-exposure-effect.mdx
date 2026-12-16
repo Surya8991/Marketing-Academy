@@ -42,14 +42,27 @@ This is the mere exposure effect industrialized.
 
 ## The Exposure-to-Purchase Process
 
-<Mermaid chart={`graph TD
-  A[First Impression: Neutral or Low Attention] --> B[Repeated Exposures Across Channels]
-  B --> C[Fluency Increases: Brain Processes Faster]
-  C --> D[Unconscious Positive Association Forms]
-  D --> E[Brand Feels Familiar and Trustworthy]
-  E --> F[Consideration Set Inclusion]
-  F --> G[Purchase Decision Favors Familiar Brand]
-`} />
+<VerticalFlow
+  title="How familiarity develops"
+  icon="Brain"
+  nodes={{
+    "A": "First Impression: Neutral or Low Attention",
+    "B": "Repeated Exposures Across Channels",
+    "C": "Fluency Increases: Brain Processes Faster",
+    "D": "Unconscious Positive Association Forms",
+    "E": "Brand Feels Familiar and Trustworthy",
+    "F": "Consideration Set Inclusion",
+    "G": "Purchase Decision Favors Familiar Brand"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ---
 

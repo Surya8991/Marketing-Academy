@@ -143,18 +143,32 @@ Understanding why these two modes work differently helps you avoid applying the 
 
 **Performance marketing works through intent signals.** When someone searches "best CRM software," they are signaling active intent to buy. Performance marketing intercepts that signal at the exact moment of maximum readiness. The creative, the offer, and the landing page then do the work of converting that intent into a purchase.
 
-<Mermaid chart={`
-flowchart TD
-  A[Total Addressable Market] --> B[95% Not Ready to Buy]
-  A --> C[5% In-Market Now]
-  B --> D[Brand Marketing\nBuilds memory & preference]
-  C --> E[Performance Marketing\nCaptures active intent]
-  D --> F[Future In-Market Pool\nGrows larger & warmer]
-  E --> G[Revenue This Quarter]
-  F --> H[Lower CAC\nHigher Conversion Rate]
-  G --> I[Sustainable\nProfit Growth]
-  H --> I
-`} />
+<VerticalFlow
+  title="Brand building and purchase intent"
+  icon="Workflow"
+  nodes={{
+    "A": "Total Addressable Market",
+    "B": "95% Not Ready to Buy",
+    "C": "5% In-Market Now",
+    "D": "Brand Marketing\nBuilds memory & preference",
+    "E": "Performance Marketing\nCaptures active intent",
+    "F": "Future In-Market Pool\nGrows larger & warmer",
+    "G": "Revenue This Quarter",
+    "H": "Lower CAC\nHigher Conversion Rate",
+    "I": "Sustainable\nProfit Growth"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","H"],
+    ["G","I"],
+    ["H","I"]
+  ]}
+/>
 
 The diagram above shows why the two modes are not competitors, they work on different portions of the market at different points in time. Brand investment today expands and warms the pool that performance campaigns will convert in six, twelve, or twenty-four months.
 
@@ -207,15 +221,19 @@ The 60/40 rule is a research-backed starting point, not a law. Here is how to th
 
 **B2B-specific note:** B2B SaaS companies with 90-day sales cycles often need to skew toward 65-70% brand investment. A buying committee of five people needs repeated exposure to your brand before a single member will request a demo. Performance ads alone cannot do that job.
 
-<Mermaid chart={`
-flowchart LR
-  A[Early Stage\nNo PMF yet] -->|More performance| B[70% Performance\n30% Brand]
-  C[Growth Stage\nProven offer] -->|Balanced| D[40-60% Performance\n40-60% Brand]
-  E[Scale Stage\nMarket leader] -->|More brand| F[60% Brand\n40% Performance]
-  B --> G[Learn what converts]
-  D --> H[Grow efficiently]
-  F --> I[Defend margin\nand pricing power]
-`} />
+<LessonFlow
+  title="Brand and performance spending by stage"
+  icon="ChartColumn"
+  blocks={[
+    {
+      routes: [
+        [["Early stage", "No product–market fit yet"], ["70% performance", "30% brand"], "Learn what converts"],
+        [["Growth", "Proven offer"], ["40–60% performance", "40–60% brand"], "Grow efficiently"],
+        [["Scale", "Market leader"], ["60% brand", "40% performance"], "Defend margin and pricing power"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

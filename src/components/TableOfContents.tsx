@@ -6,6 +6,18 @@ import { List, ChevronDown } from "lucide-react";
 type Heading = { id: string; text: string; level: number };
 type ExtraSection = { id: string; text: string };
 
+function followSection(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  event.currentTarget.closest("details")?.removeAttribute("open");
+  const accordion = target.closest("details");
+  if (accordion) accordion.open = true;
+  // Leave fragment navigation and history to the browser.
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
 function useHeadings(extraSections?: ExtraSection[]) {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>("");
@@ -62,6 +74,8 @@ export function TableOfContentsDesktop({
   extraSections?: ExtraSection[];
 } = {}) {
   const { headings, activeId } = useHeadings(extraSections);
+  // Reserve the desktop rail before hydration so deep links keep the same line wraps.
+  if (!headings.length) return <aside aria-hidden="true" className="hidden xl:block w-44 shrink-0" />;
   if (headings.length < 2) return null;
 
   return (
@@ -74,6 +88,8 @@ export function TableOfContentsDesktop({
           <a
             key={h.id}
             href={`#${h.id}`}
+            onClick={event => followSection(event, h.id)}
+            aria-current={activeId === h.id ? "location" : undefined}
             className={cn(
               "flex items-baseline gap-2 text-sm py-1 leading-snug transition-colors",
               h.level === 3 && "pl-3",
@@ -103,12 +119,27 @@ export function TableOfContentsMobile({
 } = {}) {
   const { headings } = useHeadings(extraSections);
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // The summary appears after hydration, changing the position of deep links.
+    if (!headings.length || !location.hash) return;
+    const el = document.getElementById(location.hash.slice(1));
+    if (!el?.closest(".lesson-reader") || el.id.startsWith("project-")) return;
+    const hash = location.hash;
+    let cancelled = false;
+    let frame = 0;
+    // Let the two rails and the loaded typeface settle before measuring the target.
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        if (location.hash === hash) el.scrollIntoView({ behavior: "instant" });
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [headings]);
   if (headings.length < 2) return null;
-
-  const closeDetails = (e: React.MouseEvent) => {
-    const details = (e.currentTarget as HTMLElement).closest("details");
-    if (details) details.removeAttribute("open");
-  };
 
   return (
     <div className="xl:hidden sticky top-16 z-20 bg-[var(--background)] mb-8">
@@ -130,9 +161,9 @@ export function TableOfContentsMobile({
             <a
               key={h.id}
               href={`#${h.id}`}
-              onClick={closeDetails}
+              onClick={event => followSection(event, h.id)}
               className={cn(
-                "block text-sm py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                "block text-sm py-2.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
                 h.level === 3 && "pl-4"
               )}
             >

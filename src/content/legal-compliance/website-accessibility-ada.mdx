@@ -44,16 +44,32 @@ The [W3C’s WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) gives design, dev
 
 **Readable structure.** Use headings that describe the page hierarchy. Make each link’s purpose clear in context.
 
-<Mermaid chart={`graph TD
-    A[Marketing publishes a page] --> B{Does every image have alt text?}
-    A --> C{Does text pass 4.5:1 contrast?}
-    A --> D{Are headings in order, links descriptive?}
-    B --> E[Screen reader users can understand content]
-    C --> F[Low-vision users can read text]
-    D --> G[Keyboard and screen reader users can navigate]
-    E --> H[Lower legal exposure]
-    F --> H
-    G --> H`} />
+<VerticalFlow
+  title="Checking a page for accessibility"
+  icon="PanelsTopLeft"
+  nodes={{
+    "A": "Marketing publishes a page",
+    "B": "Does every image have alt text?",
+    "C": "Does text pass 4.5:1 contrast?",
+    "D": "Are headings in order, links descriptive?",
+    "E": "Screen reader users can understand content",
+    "F": "Low-vision users can read text",
+    "G": "Keyboard and screen reader users can navigate",
+    "H": "Lower legal exposure"
+  }}
+  decisions={["B","C","D"]}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"]
+  ]}
+/>
 
 <Callout type="example">
 Consider a promotional banner that puts “50% off, ends Sunday” in the image alone. Without a text equivalent, a screen reader user could miss both the offer and the deadline.

@@ -53,12 +53,24 @@ The first two are answered with data from tools like Google Analytics 4 (GA4), M
 
 ## The Funnel Analysis Process (5 Steps)
 
-<Mermaid chart={`flowchart TD
-  A[Define Your Funnel Stages] --> B[Collect Data Per Stage]
-  B --> C[Calculate Drop-off Rates]
-  C --> D[Investigate the Biggest Drops]
-  D --> E[Test a Fix and Measure]
-  E --> C`} />
+<VerticalFlow
+  title="Finding drop-off in a funnel"
+  icon="Filter"
+  nodes={{
+    "A": "Define Your Funnel Stages",
+    "B": "Collect Data Per Stage",
+    "C": "Calculate Drop-off Rates",
+    "D": "Investigate the Biggest Drops",
+    "E": "Test a Fix and Measure"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","C"]
+  ]}
+/>
 
 ### Step 1, Define Your Funnel Stages
 
@@ -175,14 +187,27 @@ Most marketers look at their funnel as one number. Smart marketers break it into
 
 The Converica case above is a perfect example: overall checkout conversion looked acceptable, but breaking it down by device revealed a desktop-specific problem that was masking a major revenue leak.
 
-<Mermaid chart={`flowchart LR
-  A[All Funnel Data] --> B[Segment by Source]
-  A --> C[Segment by Device]
-  A --> D[Segment by User Type]
-  B --> E[Organic: 5.2% CVR]
-  B --> F[Paid: 1.8% CVR]
-  C --> G[Desktop: 4.1% CVR]
-  C --> H[Mobile: 1.9% CVR]`} />
+<LessonFlow
+  title="Three ways to segment a funnel"
+  icon="Filter"
+  blocks={[
+    {
+      heading: "Start with all funnel data",
+      items: [
+        "Source",
+        "Device",
+        "User type",
+      ],
+    },
+    {
+      heading: "Example conversion rates",
+      groups: [
+        ["Conversion by source", ["Organic · 5.2%", "Paid · 1.8%"]],
+        ["Conversion by device", ["Desktop · 4.1%", "Mobile · 1.9%"]],
+      ],
+    },
+  ]}
+/>
 
 When you see a big difference between segments, you have found a specific, actionable problem.
 

@@ -60,15 +60,32 @@ Someone asking how to segment a list of first-time buyers needs a rule they can 
 
 Here is a simplified model for thinking about answer formats. Different services can summarize and combine multiple sources.
 
-<Mermaid chart={`flowchart TD
-  Q[User asks a question] --> I[Engine classifies intent]
-  I --> R[Pulls top candidate pages]
-  R --> E[Extracts best-matching passage]
-  E --> F{Does it fit the answer format?}
-  F -->|Yes, short paragraph| S[Featured snippet]
-  F -->|Yes, numbered steps| P[Step list]
-  F -->|Yes, cited source| A[AI chatbot answer]
-  F -->|No match found| L[Standard blue link only]`} />
+<VerticalFlow
+  title="How an answer engine responds"
+  icon="Search"
+  nodes={{
+    "Q": "User asks a question",
+    "I": "Engine classifies intent",
+    "R": "Pulls top candidate pages",
+    "E": "Extracts best-matching passage",
+    "F": "Does it fit the answer format?",
+    "S": "Featured snippet",
+    "P": "Step list",
+    "A": "AI chatbot answer",
+    "L": "Standard blue link only"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["Q","I"],
+    ["I","R"],
+    ["R","E"],
+    ["E","F"],
+    ["F","S","Yes, short paragraph"],
+    ["F","P","Yes, numbered steps"],
+    ["F","A","Yes, cited source"],
+    ["F","L","No match found"]
+  ]}
+/>
 
 For [Google’s generative search features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), start with two eligibility checks.
 

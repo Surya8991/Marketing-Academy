@@ -125,21 +125,40 @@ The strong version transfers risk from buyer to seller explicitly. A/B test the 
 
 ## Trust Signal Flow
 
-<Mermaid chart={`
-flowchart TD
-    A[Visitor lands on page] --> B{Immediate credibility check}
-    B -->|Fails| C[Exit: brand not recognized]
-    B -->|Passes| D[Engages with offer]
-    D --> E{Value vs. risk anxiety}
-    E -->|Unresolved| F[Exit: price seems high for unknown brand]
-    E -->|Resolved by reviews + guarantee| G[Moves to checkout]
-    G --> H{Payment security check}
-    H -->|Fails| I[Abandons at checkout]
-    H -->|Resolved by SSL + payment logos| J[Completes purchase]
-    J --> K[Post-purchase: data privacy check]
-    K -->|Unresolved| L[Unsubscribes, disputes charge]
-    K -->|Resolved by clear privacy policy| M[Retained customer]
-`} />
+<VerticalFlow
+  title="Where trust signals matter"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Visitor lands on page",
+    "B": "Immediate credibility check",
+    "C": "Exit: brand not recognized",
+    "D": "Engages with offer",
+    "E": "Value vs. risk anxiety",
+    "F": "Exit: price seems high for unknown brand",
+    "G": "Moves to checkout",
+    "H": "Payment security check",
+    "I": "Abandons at checkout",
+    "J": "Completes purchase",
+    "K": "Post-purchase: data privacy check",
+    "L": "Unsubscribes, disputes charge",
+    "M": "Retained customer"
+  }}
+  decisions={["B","E","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Fails"],
+    ["B","D","Passes"],
+    ["D","E"],
+    ["E","F","Unresolved"],
+    ["E","G","Resolved by reviews + guarantee"],
+    ["G","H"],
+    ["H","I","Fails"],
+    ["H","J","Resolved by SSL + payment logos"],
+    ["J","K"],
+    ["K","L","Unresolved"],
+    ["K","M","Resolved by clear privacy policy"]
+  ]}
+/>
 
 ---
 

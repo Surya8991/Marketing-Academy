@@ -89,13 +89,23 @@ GA4 added a native "AI Assistant" channel to its Default Channel Group in 2026, 
 
 **The gap:** the native channel only recognizes ChatGPT, Gemini, and Claude. Perplexity and Copilot referrals still fall into generic Referral unless you build your own custom channel group.
 
-<Mermaid chart={`
-flowchart TD
-  A[Reports > Acquisition >\nTraffic acquisition] --> B[Check for native\nAI Assistant row]
-  B --> C[Build custom channel group\nfor perplexity.ai, copilot.microsoft.com]
-  C --> D[Spot-check Session source\nfor each AI domain manually]
-  D --> E[Tag content links with UTMs\nso AI-cited clicks are attributable]
-`} />
+<VerticalFlow
+  title="Finding AI referrals in GA4"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Reports > Acquisition > Traffic acquisition",
+    "B": "Check for native AI Assistant row",
+    "C": "Build custom channel group for perplexity.ai, copilot.microsoft.com",
+    "D": "Spot-check Session source for each AI domain manually",
+    "E": "Tag content links with UTMs so AI-cited clicks are attributable"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 1. Go to **Reports > Acquisition > Traffic acquisition**, set the primary dimension to Session default channel group, and check whether an "AI Assistant" row already appears.
 2. Build a **custom channel group** under Admin > Data display > Channel groups, explicitly bucketing `perplexity.ai`, `chatgpt.com`, `gemini.google.com`, and `copilot.microsoft.com` as sources.

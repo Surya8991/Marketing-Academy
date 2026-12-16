@@ -75,22 +75,41 @@ Every piece of content lives on a spectrum from 'pillar' (deep, comprehensive, l
 - FAQ page entry (one question answered fully)
 - Podcast clip audiogram (30-60 seconds with captions)
 
-<Mermaid chart={`flowchart TD
-    A[Pillar Asset\nBlog / Webinar / Report] --> B[Extract Key Ideas]
-    B --> C1[LinkedIn Posts]
-    B --> C2[Short Video Clips]
-    B --> C3[Email Sections]
-    B --> C4[Infographics]
-    B --> C5[Threads / Carousels]
-    C1 --> D[Distribute Across Channels]
-    C2 --> D
-    C3 --> D
-    C4 --> D
-    C5 --> D
-    D --> E[Track Performance\nUTM Tags per Atom]
-    E --> F{6-12 Month Review}
-    F -->|Top performers| G[Refresh + Re-publish]
-    F -->|New angles| A`} />
+<VerticalFlow
+  title="Turning one asset into many"
+  icon="Split"
+  nodes={{
+    "A": "Pillar Asset\nBlog / Webinar / Report",
+    "B": "Extract Key Ideas",
+    "C1": "LinkedIn Posts",
+    "C2": "Short Video Clips",
+    "C3": "Email Sections",
+    "C4": "Infographics",
+    "C5": "Threads / Carousels",
+    "D": "Distribute Across Channels",
+    "E": "Track Performance\nUTM Tags per Atom",
+    "F": "6-12 Month Review",
+    "G": "Refresh + Re-publish"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C1"],
+    ["B","C2"],
+    ["B","C3"],
+    ["B","C4"],
+    ["B","C5"],
+    ["C1","D"],
+    ["C2","D"],
+    ["C3","D"],
+    ["C4","D"],
+    ["C5","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Top performers"],
+    ["F","A","New angles"]
+  ]}
+/>
 
 ---
 

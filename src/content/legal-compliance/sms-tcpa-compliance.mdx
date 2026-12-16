@@ -74,12 +74,24 @@ Beyond timing, a few habits keep programs out of trouble:
 
 None of this requires exotic tooling, most reputable SMS platforms (Twilio, Attentive, Klaviyo, EZ Texting) build STOP handling and quiet-hours logic in by default. Your job is to not override it and to keep proof that consent was real.
 
-<Mermaid chart={`graph TD
-A[Get opt-in\nUnbundled checkbox] --> B[Send only what was disclosed]
-B --> C[Watch for opt-out\nAny reasonable method]
-C --> D[Suppress within 10 business days]
-D --> E[Audit consent records\nQuarterly]
-E --> A`} />
+<VerticalFlow
+  title="Managing SMS consent"
+  icon="Smartphone"
+  nodes={{
+    "A": "Get opt-in\nUnbundled checkbox",
+    "B": "Send only what was disclosed",
+    "C": "Watch for opt-out\nAny reasonable method",
+    "D": "Suppress within 10 business days",
+    "E": "Audit consent records\nQuarterly"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 Treat consent as a living record, not a one-time checkbox, and the TCPA becomes a manageable compliance task instead of a lawsuit waiting to happen.
 

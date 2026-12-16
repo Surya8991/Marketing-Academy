@@ -28,14 +28,25 @@ Meta's internal ranking system, updated to RankNet-7 in late 2024, reduced conte
 
 All major platforms use a similar architecture. Understanding the stages tells you where your content gets eliminated.
 
-<Mermaid chart={`graph TD
-  A[All content in network] --> B[Candidate Generation]
-  B --> C[Light Ranking: fast signals]
-  C --> D[Heavy Ranking: deep ML scoring]
-  D --> E[Re-Ranking: diversity and policy filters]
-  E --> F[User Feed]
-  style A fill:#6366f1,color:#fff
-  style F fill:#22c55e,color:#fff`} />
+<VerticalFlow
+  title="How feeds rank content"
+  icon="Share2"
+  nodes={{
+    "A": "All content in network",
+    "B": "Candidate Generation",
+    "C": "Light Ranking: fast signals",
+    "D": "Heavy Ranking: deep ML scoring",
+    "E": "Re-Ranking: diversity and policy filters",
+    "F": "User Feed"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Stage 1, Candidate Generation:** The system pulls a small subset of content from accounts you follow, topics you have engaged with, and trending content in your region. Most content never makes it past this stage for most users.
 

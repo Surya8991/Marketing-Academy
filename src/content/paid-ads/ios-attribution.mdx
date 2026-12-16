@@ -101,31 +101,63 @@ You cannot easily see which is which.
 
 ## How the Data Flows: A Visual
 
-<Mermaid chart={`
-flowchart TD
-  A[User sees iOS ad] --> B{ATT: Allow tracking?}
-  B -- Yes, 35% of users --> C[Browser pixel fires]
-  B -- No, 65% of users --> D[Pixel blocked]
-  C --> E[Direct conversion recorded]
-  D --> F[SKAdNetwork postback: 24 to 72 hr delay]
-  D --> G[CAPI server event: if you built it]
-  F --> H[Aggregated signal: no user detail]
-  G --> I[Hashed match to Meta user]
-  H --> J[Platform model fills remaining gaps]
-  I --> J
-  E --> K[Ads Manager total]
-  J --> K
-  K --> L[Mixed: real plus estimated data]
-`} />
+<VerticalFlow
+  title="Tracing an iOS ad conversion"
+  icon="Smartphone"
+  nodes={{
+    "A": "User sees iOS ad",
+    "B": "ATT: Allow tracking?",
+    "C": "Browser pixel fires",
+    "D": "Pixel blocked",
+    "E": "Direct conversion recorded",
+    "F": "SKAdNetwork postback: 24 to 72 hr delay",
+    "G": "CAPI server event: if you built it",
+    "H": "Aggregated signal: no user detail",
+    "I": "Hashed match to Meta user",
+    "J": "Platform model fills remaining gaps",
+    "K": "Ads Manager total",
+    "L": "Mixed: real plus estimated data"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, 35% of users"],
+    ["B","D","No, 65% of users"],
+    ["C","E"],
+    ["D","F"],
+    ["D","G"],
+    ["F","H"],
+    ["G","I"],
+    ["H","J"],
+    ["I","J"],
+    ["E","K"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
-<Mermaid chart={`
-flowchart LR
-  A[SKAN 4.0 Postbacks] --> D[MMP: AppsFlyer or Singular]
-  B[CAPI Events] --> D
-  C[Pixel Events] --> D
-  D --> E[De-duplicated unified report]
-  E --> F[Your source of truth]
-`} />
+<LessonFlow
+  title="One attribution report from three sources"
+  icon="Database"
+  blocks={[
+    {
+      heading: "Inputs to the measurement partner",
+      items: [
+        "SKAN 4.0 postbacks",
+        "CAPI events",
+        "Pixel events",
+      ],
+    },
+    {
+      symbols: ["Database", "Filter", "BadgeCheck"],
+      steps: [
+        ["MMP", "AppsFlyer or Singular"],
+        ["Unified report", "Remove duplicate events"],
+        "One source of truth",
+      ],
+    },
+  ]}
+/>
 
 ---
 

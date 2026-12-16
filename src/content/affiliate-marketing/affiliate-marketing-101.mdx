@@ -24,12 +24,22 @@ First, you (the merchant) give an affiliate a unique tracked link, one that enco
 
 Third, a visitor clicks the link and a tracking cookie (or a server-side click ID) attaches to their session. Fourth, if that visitor buys within the attribution window, usually 7 to 90 days, the sale gets credited to the affiliate and a commission fires automatically.
 
-<Mermaid chart={`graph LR
-    A[Affiliate shares\ntracked link] --> B[Visitor clicks]
-    B --> C[Cookie or click ID\nattaches to session]
-    C --> D[Visitor buys\nwithin window]
-    D --> E[Sale attributed\nto affiliate]
-    E --> F[Commission paid\nautomatically]`} />
+<LessonFlow
+  title="How an affiliate earns a commission"
+  icon="Link2"
+  blocks={[
+    {
+      steps: [
+        "Affiliate shares a tracked link",
+        "Visitor clicks",
+        "A cookie or click ID attaches to the session",
+        "Visitor buys within the attribution window",
+        "Sale is attributed to the affiliate",
+        "Commission is paid automatically",
+      ],
+    },
+  ]}
+/>
 
 Nobody gets paid for the click. Nobody gets paid for the impression. The entire chain only pays out on step six, an actual result.
 

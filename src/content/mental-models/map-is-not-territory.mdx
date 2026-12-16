@@ -50,12 +50,26 @@ Engagement rate is a map of "people find this valuable." Time-on-page is a map o
 
 This is where the map/territory problem overlaps with [Goodhart's Law](/learn/mental-models/goodharts-law), but they're not the same failure. Goodhart's Law describes what happens when a team *knowingly* games a metric to hit a target. The map/territory confusion is subtler: nobody is gaming anything, the team has simply forgotten the metric was ever a proxy, and treats "engagement went up" as identical to "we won."
 
-<Mermaid chart={`graph TD
-    A[Territory\nreal customer behavior] --> B[Map\ndashboard, persona, metric]
-    B --> C[Team makes decisions from the map]
-    C --> D{Does anyone check\nthe map against reality?}
-    D -->|Yes| E[Map gets corrected,\nstays useful]
-    D -->|No| F[Map drifts from territory\nbad decisions compound]`} />
+<VerticalFlow
+  title="How a model represents reality"
+  icon="Brain"
+  nodes={{
+    "A": "Territory\nreal customer behavior",
+    "B": "Map\ndashboard, persona, metric",
+    "C": "Team makes decisions from the map",
+    "D": "Does anyone check\nthe map against reality?",
+    "E": "Map gets corrected,\nstays useful",
+    "F": "Map drifts from territory\nbad decisions compound"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"]
+  ]}
+/>
 
 The fix isn't abandoning proxy metrics, that's not optional at scale. It's scheduling a recurring check: pick your top three dashboard metrics and ask, quarterly, "what would have to be true in the real world for this number to be misleading right now?"
 

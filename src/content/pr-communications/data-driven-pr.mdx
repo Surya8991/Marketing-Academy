@@ -81,7 +81,23 @@ Data journalists prioritize stories backed by original research that reveals a n
 
 Reporters who can independently check your numbers trust them more, and trust converts into a byline with your brand's name attached.
 
-<Mermaid chart={`graph TD; A[Find or commission data] --> B[Extract one sharp finding]; B --> C[Package: stat, methodology, CSV, chart]; C --> D[Pitch under 200 words]; D --> E[Reporter verifies and writes]`} />
+<VerticalFlow
+  title="Turning data into a press story"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Find or commission data",
+    "B": "Extract one sharp finding",
+    "C": "Package: stat, methodology, CSV, chart",
+    "D": "Pitch under 200 words",
+    "E": "Reporter verifies and writes"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ## Writing the Pitch Itself
 

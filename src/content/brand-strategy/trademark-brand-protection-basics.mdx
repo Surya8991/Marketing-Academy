@@ -38,11 +38,23 @@ The two symbols look similar and mean very different things.
 
 Here is the gap that surprises most founders: using ™ on day one already gives you something called common-law rights, just by operating in commerce. But [common-law rights only protect the geographic area where your mark is actually known and used, so a bakery in Portland has no claim over an unrelated bakery with the same name in Miami](https://www.marqvision.com/glossary/tm-vs-r-symbol-when-to-use). Federal registration is what extends that protection nationwide and gives you standing to sue in federal court.
 
-<Mermaid chart={`graph TD
-    A[Start using the name\ncommon-law rights, local only] --> B[Add TM symbol\nsignals your claim publicly]
-    B --> C[File for registration\nUSPTO or national office]
-    C --> D[Registration granted\ncan now use R symbol]
-    D --> E[Nationwide protection\nstanding to sue in federal court]`} />
+<VerticalFlow
+  title="Protecting a brand name"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Start using the name\ncommon-law rights, local only",
+    "B": "Add TM symbol\nsignals your claim publicly",
+    "C": "File for registration\nUSPTO or national office",
+    "D": "Registration granted\ncan now use R symbol",
+    "E": "Nationwide protection\nstanding to sue in federal court"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 Think of ™ as staking a small local flag and ® as getting the deed recorded at the national registry. Both matter, but only one of them travels with you everywhere.
 

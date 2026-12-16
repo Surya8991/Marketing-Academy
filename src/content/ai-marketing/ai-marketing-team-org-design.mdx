@@ -70,15 +70,31 @@ None of these four roles is "prompt engineer" in the narrow sense of writing cle
 
 The clearest way to plan a restructure is a simple division-of-labor map, not a headcount spreadsheet. Draw the line at judgment, not at task type.
 
-<Mermaid chart={`graph TD
-    A[Marketing work] --> B[Stays human\nstrategy, judgment, relationships]
-    A --> C[AI-owned\ndrafting, analysis, first-pass execution]
-    B --> B1[Positioning and messaging calls]
-    B --> B2[Client and stakeholder relationships]
-    B --> B3[Brand risk and legal judgment calls]
-    C --> C1[First-draft copy and creative variants]
-    C --> C2[Data pulls and pattern surfacing]
-    C --> C3[Campaign QA checklists and reporting]`} />
+<VerticalFlow
+  title="Assigning work across an AI-assisted team"
+  icon="Users"
+  nodes={{
+    "A": "Marketing work",
+    "B": "Stays human\nstrategy, judgment, relationships",
+    "C": "AI-owned\ndrafting, analysis, first-pass execution",
+    "B1": "Positioning and messaging calls",
+    "B2": "Client and stakeholder relationships",
+    "B3": "Brand risk and legal judgment calls",
+    "C1": "First-draft copy and creative variants",
+    "C2": "Data pulls and pattern surfacing",
+    "C3": "Campaign QA checklists and reporting"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","B1"],
+    ["B","B2"],
+    ["B","B3"],
+    ["C","C1"],
+    ["C","C2"],
+    ["C","C3"]
+  ]}
+/>
 
 **Strategy and judgment stay human** because they require context AI does not have: your CEO's risk tolerance, this specific client's history with your brand, what will actually offend your audience versus what merely sounds edgy. [Authentic brand judgment, knowing what to say, to whom, and why it matters, is the scarcest asset](https://improvado.io/blog/ai-cmo) once AI has commoditized speed.
 

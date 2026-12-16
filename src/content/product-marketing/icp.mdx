@@ -128,23 +128,42 @@ These become your proof points in sales decks, case studies, and onboarding mile
 
 ## The ICP Development Process
 
-<Mermaid chart={`
-flowchart TD
-    A[Pull your top 20% revenue accounts] --> B[Interview 8-10 of them]
-    B --> C[Identify shared firmographic patterns]
-    C --> D[Map shared technographic signals]
-    D --> E[Document behavioral triggers]
-    E --> F[Extract psychographic themes from calls]
-    F --> G[Define success indicators per segment]
-    G --> H[Score all accounts in CRM against ICP criteria]
-    H --> I[Run 90-day outbound pilot on ICP-scored list]
-    I --> J{Win rate improved?}
-    J -- Yes --> K[Document ICP v1 and share with all GTM teams]
-    J -- No --> L[Review scoring model and refine signals]
-    L --> I
-    K --> M[Quarterly ICP review with new revenue data]
-    M --> A
-`} />
+<VerticalFlow
+  title="Building an ideal customer profile"
+  icon="UserRound"
+  nodes={{
+    "A": "Pull your top 20% revenue accounts",
+    "B": "Interview 8-10 of them",
+    "C": "Identify shared firmographic patterns",
+    "D": "Map shared technographic signals",
+    "E": "Document behavioral triggers",
+    "F": "Extract psychographic themes from calls",
+    "G": "Define success indicators per segment",
+    "H": "Score all accounts in CRM against ICP criteria",
+    "I": "Run 90-day outbound pilot on ICP-scored list",
+    "J": "Win rate improved?",
+    "K": "Document ICP v1 and share with all GTM teams",
+    "L": "Review scoring model and refine signals",
+    "M": "Quarterly ICP review with new revenue data"
+  }}
+  decisions={["J"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K","Yes"],
+    ["J","L","No"],
+    ["L","I"],
+    ["K","M"],
+    ["M","A"]
+  ]}
+/>
 
 ### Step 1: Start With Your Best Customers
 

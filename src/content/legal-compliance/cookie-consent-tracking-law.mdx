@@ -63,13 +63,28 @@ Regulators have been explicit about which banner designs constitute manipulative
 
 Here is the flow a compliant setup follows before a single marketing pixel fires.
 
-<Mermaid chart={`graph TD
-A[User lands on page] --> B[CMP blocks all non-essential tags]
-B --> C[Banner shown\nAccept, Reject, or Customize]
-C --> D{User choice}
-D -->|Accept all| E[All tags fire, choice logged]
-D -->|Reject all| F[Only essential cookies run]
-D -->|Customize| G[Only selected categories fire]`} />
+<VerticalFlow
+  title="How consent affects tracking"
+  icon="ListChecks"
+  nodes={{
+    "A": "User lands on page",
+    "B": "CMP blocks all non-essential tags",
+    "C": "Banner shown\nAccept, Reject, or Customize",
+    "D": "User choice",
+    "E": "All tags fire, choice logged",
+    "F": "Only essential cookies run",
+    "G": "Only selected categories fire"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Accept all"],
+    ["D","F","Reject all"],
+    ["D","G","Customize"]
+  ]}
+/>
 
 Get this flow right and the rest of your compliance program has a solid foundation to stand on.
 

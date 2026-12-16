@@ -43,23 +43,23 @@ The pattern is consistent: most teams invest heavily in Acquisition (ads, SEO, P
 
 ## How It Works: The Five Stages
 
-<Mermaid chart={`
-flowchart TD
-  A["Acquisition\nHow they find you"] --> B["Activation\nFirst 'aha' moment"]
-  B --> C["Retention\nThey come back"]
-  C --> D["Referral\nThey bring others"]
-  D --> E["Revenue\nThey pay"]
-  A:::acq
-  B:::act
-  C:::ret
-  D:::ref
-  E:::rev
-  classDef acq fill:#6366f1,color:#fff,rx:8
-  classDef act fill:#8b5cf6,color:#fff,rx:8
-  classDef ret fill:#a855f7,color:#fff,rx:8
-  classDef ref fill:#c026d3,color:#fff,rx:8
-  classDef rev fill:#db2777,color:#fff,rx:8
-`} />
+<VerticalFlow
+  title="Five stages of AARRR"
+  icon="Filter"
+  nodes={{
+    "A": "Acquisition\nHow they find you",
+    "B": "Activation\nFirst 'aha' moment",
+    "C": "Retention\nThey come back",
+    "D": "Referral\nThey bring others",
+    "E": "Revenue\nThey pay"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ### Stage 1: Acquisition, How Do People Find You?
 
@@ -145,18 +145,22 @@ Strava locks advanced analytics and route planning behind a paid tier. The free 
 
 Most teams optimize the wrong stage for months. Use this decision tree to find your real bottleneck:
 
-<Mermaid chart={`
-flowchart LR
-  S[Start] --> Q1{Day 30 retention\nbelow 20%?}
-  Q1 -- Yes --> FIX1[Fix Retention first]
-  Q1 -- No --> Q2{Activation rate\nbelow your target?}
-  Q2 -- Yes --> FIX2[Fix Activation next]
-  Q2 -- No --> Q3{K-factor\nbelow 0.5?}
-  Q3 -- Yes --> FIX3[Build Referral loop]
-  Q3 -- No --> Q4{LTV less than\n3x CAC?}
-  Q4 -- Yes --> FIX4[Fix Revenue model]
-  Q4 -- No --> FIX5[Scale Acquisition]
-`} />
+<LessonFlow
+  title="Which growth problem comes first?"
+  icon="Filter"
+  blocks={[
+    {
+      heading: "Take the first action that gets a yes. Otherwise move down.",
+      routes: [
+        ["Day 30 retention below 20%?", "Fix retention first"],
+        ["Activation below target?", "Fix activation"],
+        ["K-factor below 0.5?", "Build a referral loop"],
+        ["LTV below 3× CAC?", "Fix the revenue model"],
+      ],
+      result: "If all four answers are no, scale acquisition.",
+    },
+  ]}
+/>
 
 Run this diagnostic every month. Your bottleneck shifts as the product matures, and a fix in one stage often reveals a new constraint in another.
 

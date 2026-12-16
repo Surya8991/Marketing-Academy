@@ -68,16 +68,33 @@ A reliable beginner workflow has six steps:
 5. **Fact-check everything specific.** Numbers, dates, names, quotes, citations, URLs. Models invent these constantly and state them with total confidence.
 6. **Measure.** A/B test AI-generated variants against your human baseline. If AI does not win or tie, either your brief was weak or the task is wrong for AI.
 
-<Mermaid chart={`graph TD
-    A[Define the task] --> B[Write a detailed brief]
-    B --> C[Generate 5 to 10 variants]
-    C --> D[Human edit and brand-voice pass]
-    D --> E[Fact-check all specifics]
-    E --> F[A/B test vs baseline]
-    F --> G{Did AI version win?}
-    G -->|Yes| H[Scale the workflow]
-    G -->|No| I[Revise brief or change task]
-    I --> B`} />
+<VerticalFlow
+  title="Choosing a task for AI"
+  icon="Zap"
+  nodes={{
+    "A": "Define the task",
+    "B": "Write a detailed brief",
+    "C": "Generate 5 to 10 variants",
+    "D": "Human edit and brand-voice pass",
+    "E": "Fact-check all specifics",
+    "F": "A/B test vs baseline",
+    "G": "Did AI version win?",
+    "H": "Scale the workflow",
+    "I": "Revise brief or change task"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"],
+    ["I","B"]
+  ]}
+/>
 
 ### Where AI Adds the Most Value for Marketers
 

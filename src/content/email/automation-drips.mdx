@@ -57,20 +57,40 @@ Triggered when a subscriber has not opened or clicked in 90 days. Three-email se
 
 Triggered when a subscriber visits a specific product or content page but does not convert. One or two emails referencing what they looked at and answering the implied question or objection. This flow is often overlooked by businesses that only run cart abandonment, yet it targets an earlier and often larger pool of high-intent visitors.
 
-<Mermaid chart={`flowchart TD
-    A[Subscriber Joins List] --> B[Welcome Series\n5 emails over 12 days]
-    B --> C{Converted?}
-    C -- Yes --> D[Post-Purchase Onboarding\n5 emails over 14 days]
-    C -- No --> E[Lead Nurture\n5-7 emails over 21 days]
-    D --> F{Active after 90 days?}
-    E --> F
-    F -- Yes --> G[Ongoing Broadcasts\nplus Behaviour Triggers]
-    F -- No --> H[Win-back Flow\n3 emails over 14 days]
-    H --> I{Re-engaged?}
-    I -- Yes --> G
-    I -- No --> J[Suppress and Sunset]
-    G --> K[Browse Abandonment\n1-2 emails on intent signal]
-    G --> L[Cart Abandonment\n3 emails over 72 hours]`} />
+<VerticalFlow
+  title="How a drip campaign adapts"
+  icon="Mail"
+  nodes={{
+    "A": "Subscriber Joins List",
+    "B": "Welcome Series\n5 emails over 12 days",
+    "C": "Converted?",
+    "D": "Post-Purchase Onboarding\n5 emails over 14 days",
+    "E": "Lead Nurture\n5-7 emails over 21 days",
+    "F": "Active after 90 days?",
+    "G": "Ongoing Broadcasts\nplus Behaviour Triggers",
+    "H": "Win-back Flow\n3 emails over 14 days",
+    "I": "Re-engaged?",
+    "J": "Suppress and Sunset",
+    "K": "Browse Abandonment\n1-2 emails on intent signal",
+    "L": "Cart Abandonment\n3 emails over 72 hours"
+  }}
+  decisions={["C","F","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","I"],
+    ["I","G","Yes"],
+    ["I","J","No"],
+    ["G","K"],
+    ["G","L"]
+  ]}
+/>
 
 ## Common Mistakes
 

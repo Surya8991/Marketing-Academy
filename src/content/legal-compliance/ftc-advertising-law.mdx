@@ -30,14 +30,28 @@ The FTC's framework, built on Section 5 of the FTC Act, boils down to three test
 
 **Not deceptive, even if technically true.** An ad can use accurate words and still mislead through emphasis, omission, or the overall impression it creates. The FTC calls this the "net impression" test.
 
-<Mermaid chart={`graph TD
-    A[Draft ad claim] --> B{Is it true?}
-    B -->|No| Z[Do not run]
-    B -->|Yes| C{Do we have evidence\nbefore we say it?}
-    C -->|No| Z
-    C -->|Yes| D{Does the overall ad\nimply more than we can prove?}
-    D -->|Yes| Z
-    D -->|No| E[Cleared to run]`} />
+<VerticalFlow
+  title="Reviewing an advertising claim"
+  icon="ListChecks"
+  nodes={{
+    "A": "Draft ad claim",
+    "B": "Is it true?",
+    "Z": "Do not run",
+    "C": "Do we have evidence before we say it?",
+    "D": "Does the overall ad imply more than we can prove?",
+    "E": "Cleared to run"
+  }}
+  decisions={["B","C","D"]}
+  edges={[
+    ["A","B"],
+    ["B","Z","No"],
+    ["B","C","Yes"],
+    ["C","Z","No"],
+    ["C","D","Yes"],
+    ["D","Z","Yes"],
+    ["D","E","No"]
+  ]}
+/>
 
 Fail any one of the three and the claim is a liability, regardless of how the other two check out.
 

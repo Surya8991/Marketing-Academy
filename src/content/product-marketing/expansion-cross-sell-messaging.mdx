@@ -39,11 +39,24 @@ That changes what "convincing" means. You are not building belief from nothing, 
 
 This is why blanket "upgrade now!" campaigns sent to an entire customer base perform so poorly, and often generate [churn risk](/learn/growth/churn-prediction-early-warning) instead of revenue. The message ignores the one advantage you have: data on what this specific account actually does with your product.
 
-<Mermaid chart={`graph TD
-    A[Acquisition messaging\nstranger, zero context] --> B[Convince from scratch\nbroad claims, social proof]
-    C[Expansion messaging\ncustomer, rich context] --> D[Confirm from evidence\ntheir own usage data]
-    B --> E[Works at scale,\nsame message to everyone]
-    D --> F[Works per-account,\ndifferent trigger per usage pattern]`} />
+<VerticalFlow
+  title="From acquisition to expansion messaging"
+  icon="Target"
+  nodes={{
+    "A": "Acquisition messaging\nstranger, zero context",
+    "B": "Convince from scratch\nbroad claims, social proof",
+    "C": "Expansion messaging\ncustomer, rich context",
+    "D": "Confirm from evidence\ntheir own usage data",
+    "E": "Works at scale,\nsame message to everyone",
+    "F": "Works per-account,\ndifferent trigger per usage pattern"
+  }}
+  edges={[
+    ["A","B"],
+    ["C","D"],
+    ["B","E"],
+    ["D","F"]
+  ]}
+/>
 
 Acquisition scales through repetition. Expansion scales through relevance, one usage signal at a time.
 

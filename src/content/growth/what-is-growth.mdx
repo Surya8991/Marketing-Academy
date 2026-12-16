@@ -98,29 +98,35 @@ One test per funnel stage at a time. Overlapping tests on the same audience in t
 
 A test that fails is not wasted. It rules out a hypothesis and narrows the search space. Top-performing teams maintain a shared experiment log that becomes a compounding knowledge base. The log is the asset, not any individual result.
 
-<Mermaid chart={`
-flowchart TD
-  A[Pick North Star Metric] --> B[Map AARRR Funnel]
-  B --> C[Find Biggest Drop-off]
-  C --> D[Generate Hypothesis]
-  D --> E[ICE Score and Prioritize]
-  E --> F[Run One Clean Test]
-  F --> G{Result?}
-  G -- Win --> H[Scale It]
-  G -- Loss --> I[Log the Learning]
-  H --> C
-  I --> D
-
-  style A fill:#6366f1,color:#fff
-  style B fill:#7c3aed,color:#fff
-  style C fill:#9333ea,color:#fff
-  style D fill:#a855f7,color:#fff
-  style E fill:#c084fc,color:#fff
-  style F fill:#d8b4fe,color:#1e1b4b
-  style G fill:#ede9fe,color:#1e1b4b
-  style H fill:#4ade80,color:#14532d
-  style I fill:#fbbf24,color:#1c1917
-`} caption="The growth loop: every cycle produces a documented learning that feeds the next round of experiments" />
+<VerticalFlow
+  title="The growth experiment cycle"
+  icon="RefreshCw"
+  nodes={{
+    "A": "Pick North Star Metric",
+    "B": "Map AARRR Funnel",
+    "C": "Find Biggest Drop-off",
+    "D": "Generate Hypothesis",
+    "E": "ICE Score and Prioritize",
+    "F": "Run One Clean Test",
+    "G": "Result?",
+    "H": "Scale It",
+    "I": "Log the Learning"
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Win"],
+    ["G","I","Loss"],
+    ["H","C"],
+    ["I","D"]
+  ]}
+  caption="The growth loop: every cycle produces a documented learning that feeds the next round of experiments"
+/>
 
 ---
 
@@ -134,20 +140,24 @@ Traditional marketing thinks in linear funnels: awareness leads to acquisition l
 
 The shift from funnel thinking to loop thinking is one of the defining moves of modern growth marketing. Funnels drain. Loops compound.
 
-<Mermaid chart={`
-flowchart LR
-  A[User Gets Value] --> B[User Invites Friend]
-  B --> C[Friend Gets Value]
-  C --> D[CAC Drops]
-  D --> E[Budget Shifts to Retention]
-  E --> A
-
-  style A fill:#6366f1,color:#fff
-  style B fill:#8b5cf6,color:#fff
-  style C fill:#a855f7,color:#fff
-  style D fill:#c084fc,color:#fff
-  style E fill:#d8b4fe,color:#1e1b4b
-`} caption="A referral growth loop: each cycle of value creates the next cycle of acquisition without proportionally increasing spend" />
+<LessonFlow
+  title="How a referral starts the next cycle"
+  icon="Share2"
+  caption="A referral growth loop: each cycle of value creates the next cycle of acquisition without proportionally increasing spend"
+  blocks={[
+    {
+      symbols: ["Heart", "Share2", "Users", "CircleDollarSign", "RefreshCw"],
+      steps: [
+        "A user gets value",
+        "The user invites a friend",
+        "The friend gets value",
+        "Acquisition cost drops",
+        "More budget goes to retention",
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ---
 

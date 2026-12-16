@@ -78,20 +78,37 @@ Different MTA models assign credit differently:
 
 MTA is fast, granular, and actionable for in-platform optimization. But it only sees what it can track. This means it systematically undercounts TV, podcasts, organic social, and any touch where the user cannot be identified (which is increasingly common after iOS 14).
 
-<Mermaid chart={`
-flowchart TD
-  A[Business Question] --> B{Time Horizon?}
-  B -->|Strategic / Quarterly| C[Use MMM]
-  B -->|Tactical / Daily| D[Use MTA]
-  C --> E[Aggregate historical data]
-  E --> F[Regression model: all channels]
-  F --> G[Channel budget allocation]
-  D --> H[User-level touchpoint data]
-  H --> I[Attribution model assigns credit]
-  I --> J[In-platform bid optimization]
-  G --> K[Unified measurement view]
-  J --> K
-`} />
+<VerticalFlow
+  title="Choosing an attribution approach"
+  icon="Megaphone"
+  nodes={{
+    "A": "Business Question",
+    "B": "Time Horizon?",
+    "C": "Use MMM",
+    "D": "Use MTA",
+    "E": "Aggregate historical data",
+    "F": "Regression model: all channels",
+    "G": "Channel budget allocation",
+    "H": "User-level touchpoint data",
+    "I": "Attribution model assigns credit",
+    "J": "In-platform bid optimization",
+    "K": "Unified measurement view"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Strategic / Quarterly"],
+    ["B","D","Tactical / Daily"],
+    ["C","E"],
+    ["E","F"],
+    ["F","G"],
+    ["D","H"],
+    ["H","I"],
+    ["I","J"],
+    ["G","K"],
+    ["J","K"]
+  ]}
+/>
 
 ## Real-World Examples
 
@@ -137,15 +154,23 @@ In 2022, Airbnb ran a large-scale brand awareness campaign across TV, digital di
 - You want MTA to optimize how you spend within each channel day-to-day
 - You want geo-based experiments to validate and calibrate both models against real-world lift
 
-<Mermaid chart={`
-flowchart LR
-  A[Annual Budget] --> B[MMM: Channel Mix]
-  B --> C[Q Budget per Channel]
-  C --> D[MTA: In-Channel Optimization]
-  D --> E[Bid Decisions Daily]
-  E --> F[Results Feed Back to MMM]
-  F --> B
-`} />
+<LessonFlow
+  title="From annual budget to daily bids"
+  icon="ChartColumn"
+  blocks={[
+    {
+      steps: [
+        "Set the annual budget",
+        ["MMM", "Decide the channel mix"],
+        "Allocate quarterly budgets by channel",
+        ["MTA", "Optimize within each channel"],
+        "Adjust bids daily",
+        "Feed results back into MMM",
+      ],
+      loopTo: 2,
+    },
+  ]}
+/>
 
 ## Common Mistakes
 

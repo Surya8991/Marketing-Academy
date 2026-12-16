@@ -61,16 +61,28 @@ You’ll need access to your site in Google Search Console for this exercise. Go
 4. **Check access and markup.** If a page is excluded, look for a crawl block or a `noindex` instruction that asks search engines to leave it out. Use the [Rich Results Test](https://search.google.com/test/rich-results) to check supported product markup with the smartphone crawler.
 5. **Repeat on a phone.** Try to reach the same detail and follow its links. A crawler can read a link that a customer struggles to tap.
 
-<Mermaid chart={`
-flowchart TD
-  A[Inspect the product URL] --> B{Can the live test load the page?}
-  B -- No --> C[Check access and failed resources]
-  B -- Yes --> D{Is the key detail present before a tap?}
-  D -- No --> E[Load the detail with the page]
-  C --> A
-  E --> A
-  D -- Yes --> F[Compare with the last crawl and test on a phone]
-`} />
+<VerticalFlow
+  title="Checking mobile-first indexing"
+  icon="Smartphone"
+  nodes={{
+    "A": "Inspect the product URL",
+    "B": "Can the live test load the page?",
+    "C": "Check access and failed resources",
+    "D": "Is the key detail present before a tap?",
+    "E": "Load the detail with the page",
+    "F": "Compare with the last crawl and test on a phone"
+  }}
+  decisions={["B","D"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E","No"],
+    ["C","A"],
+    ["E","A"],
+    ["D","F","Yes"]
+  ]}
+/>
 
 <Callout type="example">
 **Practice with a sample product page**

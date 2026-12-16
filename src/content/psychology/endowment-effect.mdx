@@ -44,12 +44,25 @@ Marketers don't need you to actually buy anything to trigger this. They just nee
 
 **Virtual ownership** doesn't even need a physical handoff. Amazon's cart, Netflix's "My List," and any wishlist feature create what researchers call a "quasi-endowment effect": a 2021 study in the *Journal of Consumer Behaviour* found that items added to a wish list were rated as more valuable and less likely to be removed than the identical item viewed without adding it, purely because adding it made it feel provisionally owned.
 
-<Mermaid chart={`graph TD
-  A[User has zero contact with product] --> B[Free trial, cart add, or guarantee triggers]
-  B --> C[Psychological ownership forms]
-  C --> D[Reference point shifts: 'this is mine now']
-  D --> E[Giving it up now feels like a loss]
-  E --> F[User converts, keeps, or doesn't return]`} />
+<VerticalFlow
+  title="How ownership changes perceived value"
+  icon="Brain"
+  nodes={{
+    "A": "User has zero contact with product",
+    "B": "Free trial, cart add, or guarantee triggers",
+    "C": "Psychological ownership forms",
+    "D": "Reference point shifts: 'this is mine now'",
+    "E": "Giving it up now feels like a loss",
+    "F": "User converts, keeps, or doesn't return"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Notice the pattern: none of these tactics require deception. They just accelerate a bias that would form naturally with enough real usage time, momentum worth building deliberately.
 

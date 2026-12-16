@@ -93,18 +93,34 @@ Vanity metrics (total views, follower count) do not tell you whether your video 
 
 ## Video Funnel Map
 
-<Mermaid chart={`graph TD
-  A[Short-Form Video<br/>TikTok / Reels / Shorts] --> B[Awareness: New Audience]
-  B --> C{Did they follow or click?}
-  C -->|Yes, clicked| D[Landing Page Video<br/>30-90 sec product demo]
-  C -->|Yes, followed| E[Long-Form YouTube<br/>Tutorial or deep-dive]
-  C -->|No| F[Retargeting Ad<br/>Short testimonial cut]
-  D --> G[Conversion / Purchase]
-  E --> H[Email Opt-in or Lead Magnet]
-  H --> I[Nurture Video in Email<br/>FAQ or onboarding clip]
-  F --> D
-  I --> G
-`} />
+<VerticalFlow
+  title="Video formats across the funnel"
+  icon="FileText"
+  nodes={{
+    "A": "Short-Form Video\nTikTok / Reels / Shorts",
+    "B": "Awareness: New Audience",
+    "C": "Did they follow or click?",
+    "D": "Landing Page Video\n30-90 sec product demo",
+    "E": "Long-Form YouTube\nTutorial or deep-dive",
+    "F": "Retargeting Ad\nShort testimonial cut",
+    "G": "Conversion / Purchase",
+    "H": "Email Opt-in or Lead Magnet",
+    "I": "Nurture Video in Email\nFAQ or onboarding clip"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes, clicked"],
+    ["C","E","Yes, followed"],
+    ["C","F","No"],
+    ["D","G"],
+    ["E","H"],
+    ["H","I"],
+    ["F","D"],
+    ["I","G"]
+  ]}
+/>
 
 ## Real Company Examples
 

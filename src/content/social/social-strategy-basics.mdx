@@ -93,21 +93,40 @@ Each channel gets exactly one job: awareness, traffic, leads, or direct sales. A
 
 Three quality posts per week for 12 weeks outperforms a burst of 20 posts followed by six weeks of silence. The algorithm rewards consistency. So does your audience's memory. Pick a cadence that survives a sick week.
 
-<Mermaid chart={`graph TD
-  A[Define Your Audience] --> B{Age and Intent?}
-  B -->|Under 25, entertainment| C[TikTok + Instagram Reels]
-  B -->|25-40, broad consumer| D[Instagram + Facebook]
-  B -->|B2B, professional| E[LinkedIn + YouTube]
-  B -->|Visual products| F[Instagram + Pinterest]
-  B -->|Niche communities| G[Reddit + YouTube]
-  C --> H[Pick 1-2 Platforms]
-  D --> H
-  E --> H
-  F --> H
-  G --> H
-  H --> I[Set One Goal Per Channel]
-  I --> J[Define 12-Week Cadence]
-  J --> K[Measure and Adjust]`} />
+<VerticalFlow
+  title="Designing a social strategy"
+  icon="Share2"
+  nodes={{
+    "A": "Define Your Audience",
+    "B": "Age and Intent?",
+    "C": "TikTok + Instagram Reels",
+    "D": "Instagram + Facebook",
+    "E": "LinkedIn + YouTube",
+    "F": "Instagram + Pinterest",
+    "G": "Reddit + YouTube",
+    "H": "Pick 1-2 Platforms",
+    "I": "Set One Goal Per Channel",
+    "J": "Define 12-Week Cadence",
+    "K": "Measure and Adjust"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Under 25, entertainment"],
+    ["B","D","25-40, broad consumer"],
+    ["B","E","B2B, professional"],
+    ["B","F","Visual products"],
+    ["B","G","Niche communities"],
+    ["C","H"],
+    ["D","H"],
+    ["E","H"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"]
+  ]}
+/>
 
 ## Real Company Examples
 

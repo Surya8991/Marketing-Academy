@@ -13,7 +13,7 @@ npm run dev     # http://localhost:3000
 
 ## What's inside
 
-642 lessons across 21 disciplines. Each lesson includes a short quiz and learning resources. Hindi, Tamil, and Telugu options include direct picks where available and labeled YouTube channel searches elsewhere.
+642 lessons across 21 disciplines. Each lesson links to related lessons in the text and includes a short quiz and learning resources. Practice questions give feedback without changing quiz progress. Hindi, Tamil, and Telugu options include direct picks where available and labeled YouTube channel searches elsewhere.
 
 Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email & Lifecycle, Analytics, Tools, Psychology, Copywriting, CRO, Brand Strategy, Product Marketing, AI in Marketing, Mental Models, PR & Communications, Events, Affiliate Marketing, Leadership & Career, and Legal & Compliance.
 
@@ -38,7 +38,7 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 - **Next.js** (App Router) + **TypeScript**
 - **Tailwind CSS v4** with CSS-variable theming
 - **MDX** for lesson content
-- **Fuse.js** search, **Mermaid** diagrams
+- **Fuse.js** search, responsive SVG lesson illustrations and **Mermaid** diagrams
 - Deployed on **Vercel** (auto-deploys on push to `main`)
 
 ## Development
@@ -78,6 +78,9 @@ public/        Static assets, PWA manifest, service worker
 ## Key files and routes
 
 - [Sitemap](src/app/sitemap/page.tsx) at `/sitemap` provides a searchable directory with expandable lesson, project and glossary groups. It shares [one inventory](src/app/sitemap/directory.ts) with [`/sitemap.xml`](src/app/sitemap.ts). Update that inventory when adding public routes. The comparison hub and both sitemaps read `src/lib/comparisons.ts`.
+
+- The [SVG authoring guide](docs/LESSON_SVG_PLAN.md) and [checklist](docs/LESSON_SVG_CHECKLIST.md) cover all 517 migrated diagrams. In lesson MDX use `LessonFlow` for ordered blocks, `VerticalFlow` for connected nodes, `MindMap` for grouped concepts and `LessonSequence` for exchanges. The [diagram components](src/components/diagrams/) share an [icon registry](src/components/diagrams/diagram-icons.ts). The [graph layout](src/lib/vertical-flow.ts) tracks branches, joins and loops. Tests check [blocks](tests/lesson-flow.test.ts), [graphs](tests/vertical-flow.test.ts), [icons and participants](tests/lesson-diagrams.test.ts).
+- The [lesson reader](docs/LESSON_READER_REVIEW.md) provides [ungraded practice](src/components/PracticeCheck.tsx), one graded quiz per lesson and article-based reading progress. The [lesson MDX overrides](src/components/LessonResources.tsx) apply [responsive tables and code controls](src/components/LessonExamples.tsx). Use `ExampleLink` for copyable URLs and `PracticeCheck` for inline questions. [Reader tests](tests/lesson-reader.test.ts) protect quiz ownership and saved fragments.
 
 - [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
 - Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.

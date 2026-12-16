@@ -47,14 +47,30 @@ The Worchel cookie study is the citation to know in any job interview or client 
 
 Scarcity short-circuits deliberation. When supply looks limited, the brain shifts from "should I want this?" to "will I lose the chance?" That shift collapses comparison shopping, reduces price sensitivity, and accelerates decisions.
 
-<Mermaid chart={`graph TD
-  A[Customer sees a product] --> B{Is supply limited?}
-  B -- No --> C[Slow comparison shopping]
-  B -- Yes --> D[Loss-aversion fires]
-  D --> E[Perceived value increases]
-  E --> F[Urgency to act NOW]
-  F --> G[Faster purchase decision]
-  C --> H[May or may not buy]`} />
+<VerticalFlow
+  title="How scarcity changes a decision"
+  icon="Brain"
+  nodes={{
+    "A": "Customer sees a product",
+    "B": "Is supply limited?",
+    "C": "Slow comparison shopping",
+    "D": "Loss-aversion fires",
+    "E": "Perceived value increases",
+    "F": "Urgency to act NOW",
+    "G": "Faster purchase decision",
+    "H": "May or may not buy"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["C","H"]
+  ]}
+/>
 
 A key finding from the Worchel study: the cookies became *even more* valuable when participants watched the jar go from ten to two in front of them. Sudden scarcity beats steady scarcity.
 
@@ -68,15 +84,19 @@ This is why "selling fast" outperforms "limited edition" in most A/B tests, the 
 
 Both types work. They work even better in combination, a low-stock item with a sale deadline creates a double trigger.
 
-<Mermaid chart={`graph LR
-  A[Scarcity Types] --> B[Quantity Scarcity]
-  A --> C[Time Scarcity]
-  B --> D["Only 3 left in stock"]
-  B --> E["Limited to 500 units"]
-  C --> F["Sale ends Sunday 11:59 PM"]
-  C --> G["Offer closes Friday"]
-  D --> H[Combine both for max effect]
-  F --> H`} />
+<LessonFlow
+  title="Two types of scarcity"
+  icon="Clock"
+  blocks={[
+    {
+      groups: [
+        ["Quantity", ["Only 3 left in stock", "Limited to 500 units"]],
+        ["Time", ["Sale ends Sunday at 11:59 PM", "Offer closes Friday"]],
+      ],
+      result: "Combine both when accurate. Only 3 left in stock, and the sale ends Sunday at 11:59 PM.",
+    },
+  ]}
+/>
 
 ## Real Numbers: What the Data Shows
 

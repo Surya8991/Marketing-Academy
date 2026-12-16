@@ -103,22 +103,39 @@ Catching this one is mostly about not changing the experiment while it's running
 
 ## How the Three Pitfalls Interact
 
-<Mermaid chart={`
-flowchart TD
-    A[Test is running] --> B{Checking results daily?}
-    B -- Yes --> C[Peeking inflates false positive rate]
-    B -- No, fixed end date --> D{Testing many metrics or variants?}
-    D -- Yes, uncorrected --> E[Multiple comparisons inflates false positive rate]
-    D -- No, one primary metric --> F{Traffic mix changed mid-test?}
-    F -- Yes --> G[Simpson's Paradox risk, segment vs aggregate conflict]
-    F -- No, stable allocation --> H[Result is trustworthy]
-    C --> I[Pre-register plan: fixed horizon or sequential method]
-    E --> J[Apply Bonferroni or Benjamini-Hochberg correction]
-    G --> K[Hold allocation constant, check segment balance]
-    I --> H
-    J --> H
-    K --> H
-`} />
+<VerticalFlow
+  title="Checking a running test"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Test is running",
+    "B": "Checking results daily?",
+    "C": "Peeking inflates false positive rate",
+    "D": "Testing many metrics or variants?",
+    "E": "Multiple comparisons inflates false positive rate",
+    "F": "Traffic mix changed mid-test?",
+    "G": "Simpson's Paradox risk, segment vs aggregate conflict",
+    "H": "Result is trustworthy",
+    "I": "Pre-register plan: fixed horizon or sequential method",
+    "J": "Apply Bonferroni or Benjamini-Hochberg correction",
+    "K": "Hold allocation constant, check segment balance"
+  }}
+  decisions={["B","D","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No, fixed end date"],
+    ["D","E","Yes, uncorrected"],
+    ["D","F","No, one primary metric"],
+    ["F","G","Yes"],
+    ["F","H","No, stable allocation"],
+    ["C","I"],
+    ["E","J"],
+    ["G","K"],
+    ["I","H"],
+    ["J","H"],
+    ["K","H"]
+  ]}
+/>
 
 ---
 

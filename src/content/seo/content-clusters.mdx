@@ -52,28 +52,37 @@ Think of it like a university department:
 
 Every time a cluster article earns a backlink (a link from another website), some of that link authority flows through your internal links to the pillar page. The pillar then ranks better for the big, competitive head term. The whole system lifts together.
 
-<Mermaid chart={`
-flowchart TD
-  P["Pillar Page\n(broad head term)"]
-  C1["Cluster: Subtopic 1"]
-  C2["Cluster: Subtopic 2"]
-  C3["Cluster: Subtopic 3"]
-  C4["Cluster: Subtopic 4"]
-  C5["Cluster: Subtopic 5"]
-  P --> C1
-  P --> C2
-  P --> C3
-  P --> C4
-  P --> C5
-  C1 --> P
-  C2 --> P
-  C3 --> P
-  C4 --> P
-  C5 --> P
-  C1 <--> C2
-  C3 <--> C4
-  C4 <--> C5
-`} caption="The pillar links out to all clusters. Each cluster links back to the pillar. Related clusters also link to each other, forming a tight web of topical relevance." />
+<VerticalFlow
+  title="How pillar and cluster pages connect"
+  icon="Network"
+  nodes={{
+    "P": "Pillar Page\n(broad head term)",
+    "C1": "Cluster: Subtopic 1",
+    "C2": "Cluster: Subtopic 2",
+    "C3": "Cluster: Subtopic 3",
+    "C4": "Cluster: Subtopic 4",
+    "C5": "Cluster: Subtopic 5"
+  }}
+  edges={[
+    ["P","C1"],
+    ["P","C2"],
+    ["P","C3"],
+    ["P","C4"],
+    ["P","C5"],
+    ["C1","P"],
+    ["C2","P"],
+    ["C3","P"],
+    ["C4","P"],
+    ["C5","P"],
+    ["C1","C2"],
+    ["C2","C1"],
+    ["C3","C4"],
+    ["C4","C3"],
+    ["C4","C5"],
+    ["C5","C4"]
+  ]}
+  caption="The pillar links out to all clusters. Each cluster links back to the pillar. Related clusters also link to each other, forming a tight web of topical relevance."
+/>
 
 ---
 
@@ -172,15 +181,24 @@ Backlinko's analysis of 912 million blog posts found that long-form content (3,0
 
 Pillar pages should be reviewed every 3-6 months for fast-moving topics. As you publish new cluster articles, add them to the pillar. The cluster model is never "done", it grows as your audience's questions evolve.
 
-<Mermaid chart={`
-flowchart LR
-  A["1. Pick pillar topic"] --> B["2. Audit existing content"]
-  B --> C["3. Map subtopics"]
-  C --> D["4. Write pillar page"]
-  D --> E["5. Publish clusters\n+ link them up"]
-  E --> F["6. Update quarterly"]
-  F --> C
-`} caption="The content cluster build process is a cycle, not a one-time project. Step 6 feeds back into Step 3 as new subtopics emerge." />
+<LessonFlow
+  title="Build and maintain a content cluster"
+  icon="Network"
+  caption="The content cluster build process is a cycle, not a one-time project. Step 6 feeds back into Step 3 as new subtopics emerge."
+  blocks={[
+    {
+      steps: [
+        "Pick the pillar topic",
+        "Audit existing content",
+        "Map subtopics",
+        "Write the pillar page",
+        "Publish cluster pages and link them together",
+        "Update quarterly",
+      ],
+      loopTo: 3,
+    },
+  ]}
+/>
 
 ---
 

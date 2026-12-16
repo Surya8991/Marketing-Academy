@@ -102,19 +102,39 @@ In late 2025, VWO and AB Tasty merged under Everstone Capital, creating a combin
 
 Here is the exact workflow both platforms use, start to finish.
 
-<Mermaid chart={`flowchart TD
-    A[Identify low-converting page] --> B[Form a hypothesis]
-    B --> C[Build variation in visual editor]
-    C --> D[Set traffic split]
-    D --> E[Define conversion goal]
-    E --> F[Launch test]
-    F --> G{Collecting data}
-    G --> H[Check statistical significance]
-    H --> I{Reached 95%?}
-    I -- No --> G
-    I -- Yes --> J[Declare winner]
-    J --> K[Implement winning version]
-    K --> L[Run next test]`} />
+<VerticalFlow
+  title="Running a website experiment"
+  icon="Split"
+  nodes={{
+    "A": "Identify low-converting page",
+    "B": "Form a hypothesis",
+    "C": "Build variation in visual editor",
+    "D": "Set traffic split",
+    "E": "Define conversion goal",
+    "F": "Launch test",
+    "G": "Collecting data",
+    "H": "Check statistical significance",
+    "I": "Reached 95%?",
+    "J": "Declare winner",
+    "K": "Implement winning version",
+    "L": "Run next test"
+  }}
+  decisions={["G","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","G","No"],
+    ["I","J","Yes"],
+    ["J","K"],
+    ["K","L"]
+  ]}
+/>
 
 **Step 1, Pick a page with a problem.** Use data (Google Analytics, heatmaps) to find where visitors drop off. The checkout page, pricing page, and landing pages are common starting points.
 
@@ -188,16 +208,32 @@ Optimizely is built for companies running 30 or more experiments per quarter wit
 
 ## Choosing the Right Tool
 
-<Mermaid chart={`flowchart TD
-    A[Start here] --> B{Budget?}
-    B -- Under 5k/year --> C[VWO Starter or free tools]
-    B -- 2k to 30k/year --> D[VWO Testing]
-    B -- 36k+ per year --> E{Dedicated CRO team?}
-    E -- No --> D
-    E -- Yes --> F{Running 30+ tests/quarter?}
-    F -- No --> D
-    F -- Yes --> G[Optimizely]
-    C --> H[Start with Google Optimize alternative]`} />
+<VerticalFlow
+  title="Choosing an experimentation platform"
+  icon="Split"
+  nodes={{
+    "A": "Start here",
+    "B": "Budget?",
+    "C": "VWO Starter or free tools",
+    "D": "VWO Testing",
+    "E": "Dedicated CRO team?",
+    "F": "Running 30+ tests/quarter?",
+    "G": "Optimizely",
+    "H": "Start with Google Optimize alternative"
+  }}
+  decisions={["B","E","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Under 5k/year"],
+    ["B","D","2k to 30k/year"],
+    ["B","E","36k+ per year"],
+    ["E","D","No"],
+    ["E","F","Yes"],
+    ["F","D","No"],
+    ["F","G","Yes"],
+    ["C","H"]
+  ]}
+/>
 
 **Choose VWO if:**
 - Your budget is under $30,000/year

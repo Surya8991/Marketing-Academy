@@ -108,16 +108,30 @@ When you build a campaign, the AI works on two parallel tracks:
 
 The platform schedules each email for the predicted optimal window per subscriber, not a single blast time for everyone. After the campaign sends, engagement data flows back in, the models update, and the next campaign benefits from that new signal.
 
-<Mermaid chart={`flowchart TD
-  A[Subscriber Data\nopens, clicks, purchases, browse] --> B[AI Model Training]
-  B --> C[Subject Line\nGeneration and Ranking]
-  B --> D[Dynamic Content\nPersonalization]
-  B --> E[Send-Time\nOptimization per Subscriber]
-  C --> F[Personalized Email\nDelivered to Each Recipient]
-  D --> F
-  E --> F
-  F --> G[Engagement Data\nCollected]
-  G --> B`} />
+<VerticalFlow
+  title="Using subscriber data in email"
+  icon="Mail"
+  nodes={{
+    "A": "Subscriber Data\nopens, clicks, purchases, browse",
+    "B": "AI Model Training",
+    "C": "Subject Line\nGeneration and Ranking",
+    "D": "Dynamic Content\nPersonalization",
+    "E": "Send-Time\nOptimization per Subscriber",
+    "F": "Personalized Email\nDelivered to Each Recipient",
+    "G": "Engagement Data\nCollected"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"],
+    ["G","B"]
+  ]}
+/>
 
 ### The 5-Step Implementation Playbook
 

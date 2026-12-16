@@ -105,27 +105,46 @@ Use 4Ps (Promise, Picture, Proof, Push) for long-form sales pages and [direct re
 Match the framework to audience temperature. Cold audiences (no awareness of your brand or product) need AIDA to build from scratch. Warm audiences (already aware of their pain) move faster with PAS. Existing customers or hot leads respond best to BAB or 4Ps, which assume prior context.
 </Callout>
 
-<Mermaid chart={`flowchart TD
-    Q{"Audience awareness?"}
-    Q -->|"Cold, no brand awareness"| AIDA
-    Q -->|"Warm, feels the pain"| PAS
-    Q -->|"Hot, ready to buy"| BAB
-
-    AIDA --> A1["Attention: Stop the scroll"]
-    A1 --> A2["Interest: Build relevance"]
-    A2 --> A3["Desire: Show the outcome"]
-    A3 --> A4["Action: One clear CTA"]
-    A4 --> CV["Conversion"]
-
-    PAS --> P1["Problem: Name the pain"]
-    P1 --> P2["Agitate: Show cost of inaction"]
-    P2 --> P3["Solution: Present your offer"]
-    P3 --> CV
-
-    BAB --> B1["Before: Current painful state"]
-    B1 --> B2["After: Life with the solution"]
-    B2 --> B3["Bridge: Your product is the path"]
-    B3 --> CV`} />
+<VerticalFlow
+  title="Matching a framework to awareness"
+  icon="Split"
+  nodes={{
+    "Q": "Audience awareness?",
+    "A1": "Attention: Stop the scroll",
+    "A2": "Interest: Build relevance",
+    "A3": "Desire: Show the outcome",
+    "A4": "Action: One clear CTA",
+    "CV": "Conversion",
+    "P1": "Problem: Name the pain",
+    "P2": "Agitate: Show cost of inaction",
+    "P3": "Solution: Present your offer",
+    "B1": "Before: Current painful state",
+    "B2": "After: Life with the solution",
+    "B3": "Bridge: Your product is the path",
+    "AIDA": "AIDA",
+    "PAS": "PAS",
+    "BAB": "BAB"
+  }}
+  decisions={["Q"]}
+  edges={[
+    ["Q","AIDA","Cold, no brand awareness"],
+    ["Q","PAS","Warm, feels the pain"],
+    ["Q","BAB","Hot, ready to buy"],
+    ["AIDA","A1"],
+    ["A1","A2"],
+    ["A2","A3"],
+    ["A3","A4"],
+    ["A4","CV"],
+    ["PAS","P1"],
+    ["P1","P2"],
+    ["P2","P3"],
+    ["P3","CV"],
+    ["BAB","B1"],
+    ["B1","B2"],
+    ["B2","B3"],
+    ["B3","CV"]
+  ]}
+/>
 
 ## Real Company Examples
 

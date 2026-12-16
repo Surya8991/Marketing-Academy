@@ -65,11 +65,23 @@ Most case studies you read are flagship-brand outliers. The framework below work
 
 **Seed the first wave yourself.** Do not wait for organic discovery. Brief 10-20 micro-creators or loyal customers to attend and post within the first hour, giving the algorithm and the crowd something to react to.
 
-<Mermaid chart={`graph TD
-    A[One-sentence premise] --> B[Shareable artifact\nobject, photo op, or moment]
-    B --> C[Active participation\nnot passive viewing]
-    C --> D[Seeded first wave\nmicro-creators, loyal customers]
-    D --> E[Organic earned media]`} />
+<VerticalFlow
+  title="Designing a brand experience"
+  icon="CalendarDays"
+  nodes={{
+    "A": "One-sentence premise",
+    "B": "Shareable artifact\nobject, photo op, or moment",
+    "C": "Active participation\nnot passive viewing",
+    "D": "Seeded first wave\nmicro-creators, loyal customers",
+    "E": "Organic earned media"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 <Callout type="tip">
 Budget the same amount for seeding as you do for the physical build. An unseeded activation with a great artifact can still die quietly; a modest artifact with a strong first wave regularly outperforms it.

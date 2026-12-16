@@ -114,16 +114,32 @@ Early engagement within the first 15 minutes after posting dramatically impacts 
 
 Optimal posting frequency is 3-5 times per week, not once a day. Quality of retention signals beats volume of posts. Posting too often with mixed-quality videos confuses the algorithm's topic clustering and dilutes niche authority.
 
-<Mermaid chart={`graph TD
-    A[Video Posted] --> B{First 15 min test}
-    B -->|High completion rate| C[Expanded to 2nd audience cluster]
-    B -->|Low completion rate| D[Limited distribution]
-    C --> E{2nd cluster signals}
-    E -->|Strong shares + saves| F[Pushed to FYP broadly]
-    E -->|Weak signals| G[Stays in niche feed]
-    F --> H[Viral loop: replays boost ranking]
-    D --> I[Video stays low-reach]
-`} />
+<VerticalFlow
+  title="How a TikTok video spreads"
+  icon="Share2"
+  nodes={{
+    "A": "Video Posted",
+    "B": "First 15 min test",
+    "C": "Expanded to 2nd audience cluster",
+    "D": "Limited distribution",
+    "E": "2nd cluster signals",
+    "F": "Pushed to FYP broadly",
+    "G": "Stays in niche feed",
+    "H": "Viral loop: replays boost ranking",
+    "I": "Video stays low-reach"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","High completion rate"],
+    ["B","D","Low completion rate"],
+    ["C","E"],
+    ["E","F","Strong shares + saves"],
+    ["E","G","Weak signals"],
+    ["F","H"],
+    ["D","I"]
+  ]}
+/>
 
 ## Real Company Examples
 

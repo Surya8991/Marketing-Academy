@@ -62,17 +62,36 @@ Check the [IAPP state privacy tracker](https://www.iapp.org/resources/article/us
 
 Each law sets its own thresholds and rights, which means a site serving customers in California, Colorado, and Texas must satisfy all three simultaneously, not just the strictest one.
 
-<Mermaid chart={`flowchart TD
-    A[Visitor lands on your site] --> B{Which state are they in?}
-    B --> C[California: CCPA/CPRA]
-    B --> D[Colorado or another covered state]
-    B --> E[State with no law yet]
-    C --> C1[Opt-out of sale/share required]
-    C1 --> C2[Check limits on sensitive data use]
-    D --> D1[Check applicable rights]
-    D1 --> D2[Check access and deletion procedures]
-    E --> E1[Check other laws and data types]
-    E1 --> E2[GDPR may still apply if EU traffic exists]`} />
+<VerticalFlow
+  title="Applying privacy rules to a visit"
+  icon="ListChecks"
+  nodes={{
+    "A": "Visitor lands on your site",
+    "B": "Which state are they in?",
+    "C": "California: CCPA/CPRA",
+    "D": "Colorado or another covered state",
+    "E": "State with no law yet",
+    "C1": "Opt-out of sale/share required",
+    "C2": "Check limits on sensitive data use",
+    "D1": "Check applicable rights",
+    "D2": "Check access and deletion procedures",
+    "E1": "Check other laws and data types",
+    "E2": "GDPR may still apply if EU traffic exists"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","C1"],
+    ["C1","C2"],
+    ["D","D1"],
+    ["D1","D2"],
+    ["E","E1"],
+    ["E1","E2"]
+  ]}
+/>
 
 Use these three questions for each jurisdiction.
 

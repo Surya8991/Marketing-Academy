@@ -37,12 +37,26 @@ The reverse is also true. Teams that live in slide decks and bullet lists produc
 
 Before any decision that would benefit from clear thinking, write out the reasoning as prose. Not bullets, not a matrix. Complete sentences that string into paragraphs.
 
-<Mermaid chart={`graph TD
-    A[Decision or plan on the table] --> B[Write it as prose\nfull sentences, not bullets]
-    B --> C{Does the reasoning\nsurvive the sentences?}
-    C -->|Yes| D[The plan is real\ncommit and share]
-    C -->|No| E[Rewrite until it does]
-    E --> F[If it does not survive rewriting\nthe plan itself was the problem]`} />
+<VerticalFlow
+  title="Writing through a decision"
+  icon="Brain"
+  nodes={{
+    "A": "Decision or plan on the table",
+    "B": "Write it as prose full sentences, not bullets",
+    "C": "Does the reasoning survive the sentences?",
+    "D": "The plan is real commit and share",
+    "E": "Rewrite until it does",
+    "F": "If it does not survive rewriting the plan itself was the problem"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["E","F"]
+  ]}
+/>
 
 The test is deceptively simple. Take the plan from bullets to prose. Read it back. Ask: does the reasoning actually hold sentence to sentence, or does it collapse into "and then a miracle happens"?
 

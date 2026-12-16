@@ -62,13 +62,27 @@ Bots automate the parts that would otherwise require a moderator awake at 3am. T
 2. **Role-assignment bot** so members self-select interests via reaction or menu, no manual tagging required.
 3. **Moderation bot** to auto-flag banned words, links, and raid patterns, catching problems while your team sleeps.
 
-<Mermaid chart={`graph TD
-    A[New Member Joins] --> B[Start Here\nwelcome, rules, get-roles]
-    B --> C[Verification Bot\ngates access]
-    C --> D[Brand Core\nannouncements, updates, feedback]
-    C --> E[Community\ngeneral chat, intros, wins]
-    D --> F[Beta Tester Role\nprivate channel unlock]
-    E --> G[Top Contributor Role\nrecognition + perks]`} />
+<VerticalFlow
+  title="Onboarding a Discord member"
+  icon="Share2"
+  nodes={{
+    "A": "New Member Joins",
+    "B": "Start Here\nwelcome, rules, get-roles",
+    "C": "Verification Bot\ngates access",
+    "D": "Brand Core\nannouncements, updates, feedback",
+    "E": "Community\ngeneral chat, intros, wins",
+    "F": "Beta Tester Role\nprivate channel unlock",
+    "G": "Top Contributor Role\nrecognition + perks"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"]
+  ]}
+/>
 
 Get the skeleton right first. A server with three tight channels and active moderation beats one with thirty channels and a dead general chat.
 

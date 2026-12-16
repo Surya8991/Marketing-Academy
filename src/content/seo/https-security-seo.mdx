@@ -78,16 +78,29 @@ Beyond the certificate itself, a handful of HTTP response headers meaningfully h
 
 ## Testing Your Setup
 
-<Mermaid chart={`
-flowchart TD
-  A[Run securityheaders.com scan] --> B{Grade B or below?}
-  B -- Yes --> C[Add missing headers\none at a time]
-  B -- No --> D[Check for mixed content\nin DevTools Console]
-  C --> D
-  D --> E{Mixed content found?}
-  E -- Yes --> F[Fix each asset\nto load over HTTPS]
-  E -- No --> G[Re-test quarterly]
-`} />
+<VerticalFlow
+  title="Checking the HTTPS setup"
+  icon="Search"
+  nodes={{
+    "A": "Run securityheaders.com scan",
+    "B": "Grade B or below?",
+    "C": "Add missing headers one at a time",
+    "D": "Check for mixed content in DevTools Console",
+    "E": "Mixed content found?",
+    "F": "Fix each asset to load over HTTPS",
+    "G": "Re-test quarterly"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"]
+  ]}
+/>
 
 1. Run your domain through **securityheaders.com** or **Mozilla Observatory**, both give a letter grade and list exactly which headers are missing.
 2. Add headers incrementally, starting with HSTS and `X-Content-Type-Options`, then CSP in report-only mode once the basics are stable.

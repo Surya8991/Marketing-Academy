@@ -71,12 +71,25 @@ Three forces are converging to make this a priority right now:
 
 The flow from question to action follows five stages:
 
-<Mermaid chart={`flowchart TD
-  A["You type a plain-English question"] --> B["AI maps your question to the data schema"]
-  B --> C["LLM generates a precise database query"]
-  C --> D["Query runs against your connected data source"]
-  D --> E["AI returns chart, table, and plain-language summary"]
-  E --> F["You ask a follow-up or export the insight"]`} />
+<VerticalFlow
+  title="From a question to an analysis"
+  icon="Zap"
+  nodes={{
+    "A": "You type a plain-English question",
+    "B": "AI maps your question to the data schema",
+    "C": "LLM generates a precise database query",
+    "D": "Query runs against your connected data source",
+    "E": "AI returns chart, table, and plain-language summary",
+    "F": "You ask a follow-up or export the insight"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Stage 1, Connect your data sources.** The AI tool needs live access to your data. Most platforms support direct connectors to GA4, Salesforce, HubSpot, Shopify, BigQuery, Snowflake, and common ad platforms. Setup is typically a guided OAuth flow, not a developer task.
 

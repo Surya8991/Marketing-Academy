@@ -40,12 +40,24 @@ Three signal categories feed the prediction:
 
 The model then outputs one of three actions: a price shown directly, a discount code timed to your hesitation, or a bundle swap (same product, different attach-rate offer). Airlines and hotels have run yield management for decades using aggregate demand curves. What changed is the unit of analysis. It shifted from "the market" to "you specifically," and that shift is what regulators now call surveillance pricing.
 
-<Mermaid chart={`flowchart TD
-  A[Collect Individual Signals\ndevice, location, browsing, past purchases] --> B[Predict Willingness to Pay\nper-user price ceiling estimate]
-  B --> C[Generate Personalized Offer\nprice, discount, or bundle]
-  C --> D[Deliver at Point of Sale\nweb, app, email]
-  D --> E[Measure Conversion and Margin]
-  E --> A`} />
+<VerticalFlow
+  title="From individual signals to an offer"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Collect Individual Signals\ndevice, location, browsing, past purchases",
+    "B": "Predict Willingness to Pay\nper-user price ceiling estimate",
+    "C": "Generate Personalized Offer\nprice, discount, or bundle",
+    "D": "Deliver at Point of Sale\nweb, app, email",
+    "E": "Measure Conversion and Margin"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","A"]
+  ]}
+/>
 
 ## The Regulatory and Backlash Risk
 

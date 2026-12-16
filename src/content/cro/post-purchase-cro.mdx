@@ -26,12 +26,24 @@ Additionally, embed referral prompts directly on the confirmation screen. Provid
 
 Keep the referral mechanism simple. A complex process will discourage users from sharing the link with their networks.
 
-<Mermaid chart={`graph TD
-    A[Initial Purchase Completed] --> B[One-Click Upsell Offer]
-    B -- Accepted --> C[Charge Card & Add to Order]
-    B -- Declined --> D[Show Thank-You Page]
-    C --> D
-    D --> E[Show Loyalty & Referral Prompt]`} />
+<VerticalFlow
+  title="After the first purchase"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Initial Purchase Completed",
+    "B": "One-Click Upsell Offer",
+    "C": "Charge Card & Add to Order",
+    "D": "Show Thank-You Page",
+    "E": "Show Loyalty & Referral Prompt"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C","Accepted"],
+    ["B","D","Declined"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ## Account Activation and Onboarding Loops
 For SaaS platforms and digital products, the post-purchase phase marks the beginning of the onboarding journey. The goal is to move the user to their first value milestone as quickly as possible.

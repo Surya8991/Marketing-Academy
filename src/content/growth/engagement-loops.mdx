@@ -110,14 +110,27 @@ Types of variable rewards:
 
 The more users put into a product, the harder it becomes to leave. Map every user action to an investment: completing a profile, following accounts, uploading content, building a streak, adding connections. Each one increases switching costs and strengthens the next loop cycle.
 
-<Mermaid chart={`flowchart TD
-    A[Trigger: external or internal cue] --> B[Action: simplest core behavior]
-    B --> C[Variable Reward: partially unpredictable payoff]
-    C --> D[Investment: user adds data, effort, or social capital]
-    D --> A
-    C --> E[Share or refer to others]
-    E --> F[New user enters loop]
-    F --> A`} />
+<VerticalFlow
+  title="How engagement repeats"
+  icon="RefreshCw"
+  nodes={{
+    "A": "Trigger: external or internal cue",
+    "B": "Action: simplest core behavior",
+    "C": "Variable Reward: partially unpredictable payoff",
+    "D": "Investment: user adds data, effort, or social capital",
+    "E": "Share or refer to others",
+    "F": "New user enters loop"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","A"],
+    ["C","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 ### Step 6, Measure loop health with three metrics
 

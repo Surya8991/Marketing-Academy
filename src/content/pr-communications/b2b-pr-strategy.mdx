@@ -50,12 +50,23 @@ A trade-first approach does not mean ignoring consumer press entirely, it means 
 - **Use analysts as a bridge.** Briefing analysts at firms like Gartner or Forrester often earns you a mention that trade press later cites, compounding your reach.
 - **Save consumer press for milestones.** A funding round or major acquisition can justify a broader push, but your everyday PR calendar should live in trade media.
 
-<Mermaid chart={`graph TD;
-A[Identify buyer's trade outlets] --> B[Pitch data-driven story angles];
-B --> C[Build reporter relationships];
-C --> D[Earn trade coverage];
-D --> E[Cite coverage in sales and analyst conversations];
-`} />
+<VerticalFlow
+  title="Reaching trade publications"
+  icon="Megaphone"
+  nodes={{
+    "A": "Identify buyer's trade outlets",
+    "B": "Pitch data-driven story angles",
+    "C": "Build reporter relationships",
+    "D": "Earn trade coverage",
+    "E": "Cite coverage in sales and analyst conversations"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 Once trade coverage exists, it becomes ammunition. Sales teams can cite it in calls, and it becomes a credible link in a nurture email in a way a self-published blog post never will.
 

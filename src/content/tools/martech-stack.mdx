@@ -79,20 +79,36 @@ This layer tells you what is working.
 - **Attribution**: Understanding which channel gets credit for a sale. Tools like Triple Whale or Northbeam for ecommerce.
 - **Dashboards**: Looker Studio (free) to pull data from multiple tools into one view.
 
-<Mermaid chart={`
-flowchart TD
-    A[Attract Strangers] --> B[SEO + Adtech Layer]
-    B --> C[Convert Visitors]
-    C --> D[CMS + Landing Pages]
-    D --> E[Capture Leads]
-    E --> F[CRM + CDP Layer]
-    F --> G[Nurture Leads]
-    G --> H[Email + Automation Layer]
-    H --> I[Close Customers]
-    I --> J[Retain and Upsell]
-    J --> K[Analytics Layer measures all steps]
-    K --> A
-`} />
+<VerticalFlow
+  title="How marketing tools work together"
+  icon="Wrench"
+  nodes={{
+    "A": "Attract Strangers",
+    "B": "SEO + Adtech Layer",
+    "C": "Convert Visitors",
+    "D": "CMS + Landing Pages",
+    "E": "Capture Leads",
+    "F": "CRM + CDP Layer",
+    "G": "Nurture Leads",
+    "H": "Email + Automation Layer",
+    "I": "Close Customers",
+    "J": "Retain and Upsell",
+    "K": "Analytics Layer measures all steps"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","A"]
+  ]}
+/>
 
 ## Real Company Examples
 
@@ -184,16 +200,24 @@ Do not try to build the perfect stack on day one.
 
 **13% of companies never review their martech stack.** This is how you end up paying for tools you stopped using 18 months ago. Set a quarterly calendar reminder: list every tool, check usage data, cut what nobody uses.
 
-<Mermaid chart={`
-flowchart LR
-    A[Set Goals] --> B[Audit Current Tools]
-    B --> C[Map Customer Journey]
-    C --> D[Identify Gaps]
-    D --> E[Choose Tools with Best Integrations]
-    E --> F[Pilot for 90 Days]
-    F --> G[Review and Cut]
-    G --> A
-`} />
+<LessonFlow
+  title="Review your marketing tools"
+  icon="Wrench"
+  blocks={[
+    {
+      steps: [
+        "Set goals",
+        "Audit current tools",
+        "Map the customer journey",
+        "Identify gaps",
+        "Choose tools with the best integrations",
+        "Pilot for 90 days",
+        "Review the results and cut what you don’t need",
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ## The Martech Market in Numbers (2026)
 

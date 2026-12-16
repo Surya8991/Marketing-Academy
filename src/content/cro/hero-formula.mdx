@@ -96,15 +96,32 @@ An image, product screenshot, short video, or illustration that shows the outcom
 
 The visual must reinforce the headline, not contradict it. A photo of smiling stock-photo people next to a headline about accounting software creates cognitive dissonance. Show the product, the result, or the customer's situation being solved.
 
-<Mermaid chart={`flowchart TD
-  A["Visitor Lands on Page"] --> B["Headline: Names the Outcome"]
-  B --> C["Subheadline: Who It Is For + How"]
-  C --> D["Single CTA Button: Outcome-Labeled"]
-  D --> E["Contextual Visual: Shows Product or Result"]
-  E --> F{"Visitor Decision in 3 Seconds"}
-  F -->|"Understands + Interested"| G["Clicks CTA or Scrolls Down"]
-  F -->|"Confused or Unconvinced"| H["Bounces: Hero Failed"]
-  G --> I["Lead, Trial, or Sale"]`} />
+<VerticalFlow
+  title="What visitors see in the hero"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Visitor Lands on Page",
+    "B": "Headline: Names the Outcome",
+    "C": "Subheadline: Who It Is For + How",
+    "D": "Single CTA Button: Outcome-Labeled",
+    "E": "Contextual Visual: Shows Product or Result",
+    "F": "Visitor Decision in 3 Seconds",
+    "G": "Clicks CTA or Scrolls Down",
+    "H": "Bounces: Hero Failed",
+    "I": "Lead, Trial, or Sale"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Understands + Interested"],
+    ["F","H","Confused or Unconvinced"],
+    ["G","I"]
+  ]}
+/>
 
 ## Real Company Examples
 

@@ -82,18 +82,28 @@ The most effective internal linking structure today is called the topic cluster 
 
 This creates a dense web of internal links in one topic area. It concentrates authority onto the pillar page. It signals to Google that your site covers this subject in depth. That depth is what earns rankings for competitive keywords.
 
-<Mermaid chart={`
-flowchart TD
-  HP[Homepage / Top Posts] --> P[Pillar Page: Broad Topic]
-  P --> C1[Cluster Post: Subtopic 1]
-  P --> C2[Cluster Post: Subtopic 2]
-  P --> C3[Cluster Post: Subtopic 3]
-  C1 --> P
-  C2 --> P
-  C3 --> P
-  C1 --> C2
-  C2 --> C3
-`} />
+<VerticalFlow
+  title="Linking a topic cluster"
+  icon="Link2"
+  nodes={{
+    "HP": "Homepage / Top Posts",
+    "P": "Pillar Page: Broad Topic",
+    "C1": "Cluster Post: Subtopic 1",
+    "C2": "Cluster Post: Subtopic 2",
+    "C3": "Cluster Post: Subtopic 3"
+  }}
+  edges={[
+    ["HP","P"],
+    ["P","C1"],
+    ["P","C2"],
+    ["P","C3"],
+    ["C1","P"],
+    ["C2","P"],
+    ["C3","P"],
+    ["C1","C2"],
+    ["C2","C3"]
+  ]}
+/>
 
 ---
 
@@ -145,15 +155,19 @@ How to fix deep pages:
 - Restructure your navigation to surface key categories one click from the homepage
 - Use site-wide links (sidebar, footer) for your most important standalone pages
 
-<Mermaid chart={`
-flowchart LR
-  HP[Homepage] --> L1A[Category Page]
-  L1A --> L2A[Topic Page]
-  L2A --> L3A[Article: 3 clicks OK]
-  L3A --> L4A[Deep Article - 4 clicks: fix this]
-  HP --> L1B[Blog]
-  L1B --> L2B[Any Article: 2 clicks ideal]
-`} />
+<LessonFlow
+  title="How many clicks from the homepage?"
+  icon="Link2"
+  blocks={[
+    {
+      heading: "Start at the homepage",
+      groups: [
+        ["Through a category", ["1 · Category page", "2 · Topic page", "3 · Article, within reach", "4 · Deep article, shorten this path"]],
+        ["Through the blog", ["1 · Blog", "2 · Article, ideal"]],
+      ],
+    },
+  ]}
+/>
 
 ---
 

@@ -54,14 +54,30 @@ Score every badge scan in the moment, not after the show. A 10-second tag beats 
 
 Build the tag into your lead retrieval app as a single tap: a color or a number, nothing that requires typing mid-conversation. If your team can't score in under 10 seconds, the system is too complicated and staff will skip it under booth pressure.
 
-<Mermaid chart={`graph TD
-    A[Badge scan at booth] --> B{Score in the moment}
-    B --> C[Hot: buying signal or DM title]
-    B --> D[Warm: real interest, no urgency]
-    B --> E[Cold: swag grab, no fit]
-    C --> F[Sales call within hours]
-    D --> G[Personal email within 24h]
-    E --> H[Nurture sequence]`} />
+<VerticalFlow
+  title="Following up after a badge scan"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Badge scan at booth",
+    "B": "Score in the moment",
+    "C": "Hot: buying signal or DM title",
+    "D": "Warm: real interest, no urgency",
+    "E": "Cold: swag grab, no fit",
+    "F": "Sales call within hours",
+    "G": "Personal email within 24h",
+    "H": "Nurture sequence"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"]
+  ]}
+/>
 
 ## The Follow-Up Window: Data on Response Decay
 

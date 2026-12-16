@@ -58,16 +58,32 @@ Every page on your site should have exactly one primary conversion goal. Pages w
 
 CRO is not a one-time project. It is a continuous loop of research, hypothesis, test, and learn.
 
-<Mermaid chart={`flowchart TD
-    A[Collect Data] --> B[Identify Friction]
-    B --> C[Form Hypothesis]
-    C --> D[Design Variation]
-    D --> E[Run A/B Test]
-    E --> F{Significant Result?}
-    F -- Yes --> G[Implement Winner]
-    F -- No --> H[Learn and Reframe]
-    G --> A
-    H --> C`} />
+<VerticalFlow
+  title="The conversion optimization cycle"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Collect Data",
+    "B": "Identify Friction",
+    "C": "Form Hypothesis",
+    "D": "Design Variation",
+    "E": "Run A/B Test",
+    "F": "Significant Result?",
+    "G": "Implement Winner",
+    "H": "Learn and Reframe"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["G","A"],
+    ["H","C"]
+  ]}
+/>
 
 Each cycle tightens your understanding of what your visitors actually want, as opposed to what you assume they want.
 
@@ -104,20 +120,7 @@ Never stop a test early because one variant looks better. You need enough data f
 
 Not every test idea is worth running. Prioritize using impact, confidence, and ease:
 
-<Mermaid chart={`quadrantChart
-    title Test Priority Matrix
-    x-axis Low Effort --> High Effort
-    y-axis Low Impact --> High Impact
-    quadrant-1 Plan Carefully
-    quadrant-2 Do First
-    quadrant-3 Skip or Deprioritize
-    quadrant-4 Quick Wins
-    CTA Copy: [0.2, 0.8]
-    Headline Test: [0.3, 0.9]
-    Form Shortening: [0.4, 0.85]
-    Page Redesign: [0.85, 0.9]
-    Color Change: [0.15, 0.3]
-    Checkout Flow: [0.75, 0.8]`} />
+<PriorityDiagram />
 
 Focus your first tests on high-impact, low-effort changes: headlines, CTA copy, and form length.
 

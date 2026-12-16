@@ -42,14 +42,27 @@ A better framework scores each candidate market on four factors:
 
 Score every candidate market on these four, then rank. The highest-scoring market is rarely the biggest market. It is the one where the fewest things have to be invented from scratch.
 
-<Mermaid chart={`graph TD
-  A["Demand Signal<br/>Organic traffic, search volume, tickets"] --> E["Market Score"]
-  B["Unit Economics Fit<br/>Price vs local purchasing power"] --> E
-  C["Channel Availability<br/>Do your growth channels exist there"] --> E
-  D["Regulatory + Payment Friction<br/>Entities, data laws, local rails"] --> E
-  E --> F["Rank Candidate Markets"]
-  F --> G["Pick the Lowest-Friction Beachhead<br/>Not the biggest TAM"]
-`} />
+<VerticalFlow
+  title="Selecting a market for localization"
+  icon="Globe"
+  nodes={{
+    "A": "Demand Signal\nOrganic traffic, search volume, tickets",
+    "E": "Market Score",
+    "B": "Unit Economics Fit\nPrice vs local purchasing power",
+    "C": "Channel Availability\nDo your growth channels exist there",
+    "D": "Regulatory + Payment Friction\nEntities, data laws, local rails",
+    "F": "Rank Candidate Markets",
+    "G": "Pick the Lowest-Friction Beachhead\nNot the biggest TAM"
+  }}
+  edges={[
+    ["A","E"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Companies planned to accelerate global expansion by **36% in 2026**, with 42% targeting two or more new markets at once (GrowthFactor, 2026). That pace only works if the scoring happens before the launch date is set, not after.
 

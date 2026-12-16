@@ -94,23 +94,40 @@ The psychological mechanism is ownership. "Your" keeps the CTA at arm's length. 
 
 ---
 
-## Mermaid Decision Tree: Writing a VSF CTA
+## Writing a VSF CTA<span id="mermaid-decision-tree-writing-a-vsf-cta" className="lesson-alias" aria-hidden="true" />
 
-<Mermaid chart={`flowchart TD
-    A[Write a draft CTA] --> B{Does it state a VALUE\nthe user receives?}
-    B -- No --> C[Rewrite: name the outcome\ne.g. report, trial, quote]
-    C --> B
-    B -- Yes --> D{Is it SPECIFIC?\nDoes it name what/how much?}
-    D -- No --> E[Add a number, format,\nor named deliverable]
-    E --> D
-    D -- Yes --> F{Is it FIRST PERSON?\nDoes it use 'my' not 'your'?}
-    F -- No --> G[Swap 'your' for 'my']
-    G --> F
-    F -- Yes --> H{Is it under 7 words?}
-    H -- No --> I[Cut filler words\nkeep noun + verb + value]
-    I --> H
-    H -- Yes --> J[CTA is ready to test]
-`} />
+<VerticalFlow
+  title="Reviewing a call to action"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Write a draft CTA",
+    "B": "Does it state a VALUE the user receives?",
+    "C": "Rewrite: name the outcome e.g. report, trial, quote",
+    "D": "Is it SPECIFIC? Does it name what/how much?",
+    "E": "Add a number, format, or named deliverable",
+    "F": "Is it FIRST PERSON? Does it use 'my' not 'your'?",
+    "G": "Swap 'your' for 'my'",
+    "H": "Is it under 7 words?",
+    "I": "Cut filler words keep noun + verb + value",
+    "J": "CTA is ready to test"
+  }}
+  decisions={["B","D","F","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["C","B"],
+    ["B","D","Yes"],
+    ["D","E","No"],
+    ["E","D"],
+    ["D","F","Yes"],
+    ["F","G","No"],
+    ["G","F"],
+    ["F","H","Yes"],
+    ["H","I","No"],
+    ["I","H"],
+    ["H","J","Yes"]
+  ]}
+/>
 
 ---
 

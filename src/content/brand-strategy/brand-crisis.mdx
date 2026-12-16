@@ -41,14 +41,21 @@ The trust retention curve is stark. Responding within 15 minutes keeps 95% of au
 
 Effective crisis management follows a four-stage sequence. Each stage has a clear owner and a hard time constraint.
 
-<Mermaid chart={`flowchart TD
-    A["Stage 1: DETECT\\n0-15 minutes\\nSocial listening spike alert\\nInternal escalation trigger"]
-    B["Stage 2: ASSESS\\n15-60 minutes\\nSeverity scoring 1-5\\nIdentify affected audiences\\nBrief crisis lead"]
-    C["Stage 3: RESPOND\\n1-4 hours\\nPublish holding statement\\nActivate full crisis team\\nCommit to update time"]
-    D["Stage 4: RECOVER\\nWeeks to months\\nTransparent updates\\nPolicy or product changes\\nProof-of-change over time"]
-    A --> B
-    B --> C
-    C --> D`} />
+<VerticalFlow
+  title="Responding to a brand crisis"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Stage 1: DETECT\n0-15 minutes\nSocial listening spike alert\nInternal escalation trigger",
+    "B": "Stage 2: ASSESS\n15-60 minutes\nSeverity scoring 1-5\nIdentify affected audiences\nBrief crisis lead",
+    "C": "Stage 3: RESPOND\n1-4 hours\nPublish holding statement\nActivate full crisis team\nCommit to update time",
+    "D": "Stage 4: RECOVER\nWeeks to months\nTransparent updates\nPolicy or product changes\nProof-of-change over time"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"]
+  ]}
+/>
 
 ### Stage 1: Detect (0-15 minutes)
 

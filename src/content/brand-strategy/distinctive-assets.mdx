@@ -49,17 +49,24 @@ KitKat has maintained its 'Have a Break' tagline and the snap-of-bar visual as c
 
 Building a portfolio of genuine distinctive assets follows four stages.
 
-<Mermaid chart={`flowchart TD
-  A["1. Audit\nInventory all current assets\n(colors, logos, shapes, sounds, characters)"]
-  B["2. Test\nMeasure Fame and Uniqueness\nfor each asset in your category"]
-  C["3. Classify\nSort into: Protect / Build / Drop"]
-  D["4. Deploy\nConsistent use across every touchpoint"]
-  E["5. Protect\nTrademark and legal registration"]
-  A --> B
-  B --> C
-  C --> D
-  D --> E
-  E -->|"Annual review"| B`} />
+<VerticalFlow
+  title="Building distinctive assets"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "1. Audit\nInventory all current assets\n(colors, logos, shapes, sounds, characters)",
+    "B": "2. Test\nMeasure Fame and Uniqueness\nfor each asset in your category",
+    "C": "3. Classify\nSort into: Protect / Build / Drop",
+    "D": "4. Deploy\nConsistent use across every touchpoint",
+    "E": "5. Protect\nTrademark and legal registration"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","B","Annual review"]
+  ]}
+/>
 
 ### Stage 1: Audit
 

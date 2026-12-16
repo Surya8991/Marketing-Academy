@@ -36,11 +36,18 @@ Adding something new is a bet on an unknown. A new paid channel, a new tool, a n
 
 Removing something bad is a bet on a known. You already have the data, the underperforming channel has been losing money or attention for months, and stopping it locks in a gain you can already see.
 
-<Mermaid chart={`graph LR
-    A[Improve the system] --> B[Addition path\nbet on an unknown idea]
-    A --> C[Subtraction path\nremove a known problem]
-    B --> D[Uncertain payoff\nnew risk introduced]
-    C --> E[Predictable gain\nno new risk introduced]`} />
+<LessonFlow
+  title="Two ways to improve a system"
+  icon="Split"
+  blocks={[
+    {
+      routes: [
+        [["Addition", "Bet on an unknown idea"], ["Uncertain payoff", "Introduces a new risk"]],
+        [["Subtraction", "Remove a known problem"], ["Predictable gain", "No new risk in this example"]],
+      ],
+    },
+  ]}
+/>
 
 There's a compounding effect too. Every tool, channel, or message you keep adds coordination cost, someone has to maintain it, report on it, and defend its budget line at review time.
 

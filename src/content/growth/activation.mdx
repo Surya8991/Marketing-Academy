@@ -97,16 +97,34 @@ Time-based drip sequences ("Day 3 tip email") are easy to build and poor perform
 
 Activation curves drift. A pricing change that attracts a new segment shifts who is signing up. A new feature changes what the core value moment is. An ICP expansion means the "magic number" for an enterprise buyer may be different from the one for a solo founder. Treat your activation metric as a living number, not a permanent fixture.
 
-<Mermaid chart={`graph TD
-    A[User Signs Up] --> B{Hits activation event?}
-    B -->|Yes, within 3 days| C[Activated User]
-    B -->|No, after 3+ days| D[High churn risk: 90% likely to leave]
-    C --> E{Day 7 active?}
-    E -->|Yes| F[Strong retention predictor: top 25% if DAU > 7%]
-    E -->|No| G[Lifecycle re-engagement window]
-    F --> H[Month 1 retained: expansion and referral eligible]
-    G --> I[Win-back sequence triggered off last action]
-    D --> J[Urgent onboarding intervention needed]`} />
+<VerticalFlow
+  title="Finding the activation moment"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "User Signs Up",
+    "B": "Hits activation event?",
+    "C": "Activated User",
+    "D": "High churn risk: 90% likely to leave",
+    "E": "Day 7 active?",
+    "F": "Strong retention predictor: top 25% if DAU > 7%",
+    "G": "Lifecycle re-engagement window",
+    "H": "Month 1 retained: expansion and referral eligible",
+    "I": "Win-back sequence triggered off last action",
+    "J": "Urgent onboarding intervention needed"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, within 3 days"],
+    ["B","D","No, after 3+ days"],
+    ["C","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["F","H"],
+    ["G","I"],
+    ["D","J"]
+  ]}
+/>
 
 ## Real Company Examples
 

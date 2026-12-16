@@ -38,16 +38,30 @@ Marketers reference competitors constantly: comparison pages, "why we're differe
 
 Courts use a four-factor fair use test to decide which side of the line a use falls on:
 
-<Mermaid chart={`graph TD
-    A[Using someone else's content] --> B[Factor 1\nPurpose: transformative or just copying?]
-    A --> C[Factor 2\nNature: creative work or factual?]
-    A --> D[Factor 3\nAmount: how much was used?]
-    A --> E[Factor 4\nMarket harm: does it replace the original?]
-    B --> F[Court weighs all four]
-    C --> F
-    D --> F
-    E --> F
-    F --> G[Fair use or infringement]`} />
+<VerticalFlow
+  title="Reviewing rights to third-party content"
+  icon="ListChecks"
+  nodes={{
+    "A": "Using someone else's content",
+    "B": "Factor 1\nPurpose: transformative or just copying?",
+    "C": "Factor 2\nNature: creative work or factual?",
+    "D": "Factor 3\nAmount: how much was used?",
+    "E": "Factor 4\nMarket harm: does it replace the original?",
+    "F": "Court weighs all four",
+    "G": "Fair use or infringement"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 Parody that comments on an original may support a fair use argument. The [Copyright Office’s four-factor guide](https://www.copyright.gov/fair-use/) explains why a court also considers the nature of the work, the amount used and potential market harm.
 

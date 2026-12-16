@@ -30,11 +30,23 @@ Structure your documents logically. Use metadata tags, such as campaign date and
 
 This preparation ensures that the AI references only your best work. It prevents the system from generating copy based on outdated strategies.
 
-<Mermaid chart={`graph TD
-    A[User Queries AI Assistant] --> B[Retrieve Brand Guides & Performance Data]
-    B --> C[Combine Query with Retrieved Context]
-    C --> D[Secure LLM Generates Ad Copy]
-    D --> E[Human Editor Approves Draft]`} />
+<VerticalFlow
+  title="Answering questions from internal documents"
+  icon="BookOpen"
+  nodes={{
+    "A": "User Queries AI Assistant",
+    "B": "Retrieve Brand Guides & Performance Data",
+    "C": "Combine Query with Retrieved Context",
+    "D": "Secure LLM Generates Ad Copy",
+    "E": "Human Editor Approves Draft"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ## Automating the Creative Drafting Flow
 

@@ -54,12 +54,23 @@ The baseline requirements, consistent across Perplexity's merchant program and t
 
 Perplexity has been explicit that feed completeness is a direct ranking input: the more complete your data, the more the agent has to work with when it writes a pros-and-cons comparison or matches your product to a specific query.
 
-<Mermaid chart={`graph LR
-    A[Shopper asks agent\na question or need] --> B[Agent searches\nmerchant feeds + schema]
-    B --> C[Agent compares\nprice, reviews, availability]
-    C --> D[Agent recommends\nor shortlists options]
-    D --> E[Agent completes checkout\nvia ACP or AP2 mandate]
-    E --> F[Merchant fulfills order\nas system of record]`} />
+<LessonFlow
+  title="How an agent completes a purchase"
+  icon="ShoppingCart"
+  blocks={[
+    {
+      symbols: ["UserRound", "Search", "Split", "ListChecks", "ShoppingCart", "BadgeCheck"],
+      steps: [
+        ["Shopper", "Asks a question or describes a need"],
+        ["Agent search", "Checks merchant feeds and schema"],
+        ["Comparison", "Weighs price, reviews and availability"],
+        ["Recommendation", "Suggests a product or shortlists options"],
+        ["Checkout", "Uses an ACP or AP2 mandate"],
+        ["Merchant", "Fulfills the order as the system of record"],
+      ],
+    },
+  ]}
+/>
 
 Notice the merchant only enters this flow twice: as a feed the agent reads, and as the fulfillment system at the end. Everything in between happens without a human visiting your site.
 

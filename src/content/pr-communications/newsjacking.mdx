@@ -44,14 +44,28 @@ Not every trending story calls for the same response. Picking the wrong lane is 
 
 Astronomer's 2025 response to its own viral Coldplay-concert moment fell into cultural moment territory. Rather than staying silent, the company posted a short video featuring Gwyneth Paltrow as a 'very temporary spokesperson,' then redirected the attention toward its actual product message on LinkedIn. Owning the joke on your own terms beats letting the internet write your narrative for you.
 
-<Mermaid chart={`graph TD;
-A[News breaks] --> B{Which lane fits?};
-B -->|Journalist needs a source| C[Expert commentary];
-B -->|Shared cultural moment| D[Light, on-brand tie-in];
-B -->|Public confusion or need| E[Service response];
-C --> F[Pitch fast, cite data];
-D --> F;
-E --> F;`} />
+<VerticalFlow
+  title="Choosing a response to breaking news"
+  icon="Megaphone"
+  nodes={{
+    "A": "News breaks",
+    "B": "Which lane fits?",
+    "C": "Expert commentary",
+    "D": "Light, on-brand tie-in",
+    "E": "Service response",
+    "F": "Pitch fast, cite data"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Journalist needs a source"],
+    ["B","D","Shared cultural moment"],
+    ["B","E","Public confusion or need"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"]
+  ]}
+/>
 
 Knowing your lane tells you how fast to move and how much risk to accept. Next comes the harder question: should you even be in this story at all?
 

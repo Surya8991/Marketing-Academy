@@ -76,15 +76,32 @@ No single tool eliminates fraud. Advertisers who keep IVT loss low layer three t
 
 **Mobile measurement partners (MMPs).** App install fraud lives at a different layer than display fraud. SDK spoofing, where fraudsters reverse-engineer an attribution SDK and replay fake install events with spoofed device IDs, and click injection, where a malicious app fires a click the instant a real install begins so it steals attribution credit, are both caught at the MMP layer (AppsFlyer, Adjust, Kochava), not by generic web verification tools.
 
-<Mermaid chart={`graph TD
-    A[Ad Impression or Click\nRequest arrives] --> B[GIVT filter\nknown bots, data centers]
-    B --> C{Passed basic filter?}
-    C -->|No| D[Blocked, logged as GIVT]
-    C -->|Yes| E[SIVT analysis\nbehavior, device, proxy signals]
-    E --> F{Anomaly detected?}
-    F -->|Yes| G[Flagged SIVT\nexcluded from billing]
-    F -->|No| H[Counted as valid traffic]
-    H --> I[Conversion quality review\ncatches what slipped through]`} />
+<VerticalFlow
+  title="Checking for invalid traffic"
+  icon="Megaphone"
+  nodes={{
+    "A": "Ad Impression or Click\nRequest arrives",
+    "B": "GIVT filter\nknown bots, data centers",
+    "C": "Passed basic filter?",
+    "D": "Blocked, logged as GIVT",
+    "E": "SIVT analysis\nbehavior, device, proxy signals",
+    "F": "Anomaly detected?",
+    "G": "Flagged SIVT\nexcluded from billing",
+    "H": "Counted as valid traffic",
+    "I": "Conversion quality review\ncatches what slipped through"
+  }}
+  decisions={["C","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","No"],
+    ["C","E","Yes"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["H","I"]
+  ]}
+/>
 
 ## Red Flags a Marketer Should Watch For
 

@@ -47,11 +47,25 @@ Never use hostile language. Avoid blaming the user for input mistakes.
 
 Timing depends on the task. [GOV.UK's design system](https://design-system.service.gov.uk/patterns/validation/) recommends waiting until someone tries to continue, while [Baymard's checkout research](https://baymard.com/research-articles/inline-form-validation) describes benefits of earlier feedback when shoppers have finished an entry.
 
-<Mermaid chart={`graph TD
-    A[User completes entry] --> B{Valid input?}
-    B -- Yes --> C[Clear any previous error]
-    B -- No --> D[Show Empathetic Guidance]
-    D --> E[User corrects entry] --> B`} />
+<VerticalFlow
+  title="Guiding users through an entry"
+  icon="FileText"
+  nodes={{
+    "A": "User completes entry",
+    "B": "Valid input?",
+    "C": "Clear any previous error",
+    "D": "Show Empathetic Guidance",
+    "E": "User corrects entry"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E"],
+    ["E","B"]
+  ]}
+/>
 
 ## Transactional Email Alerts
 People open [transactional emails](/learn/email/transactional-emails) to complete a task or check what just happened. A shipping confirmation should make it easy to find the order number and expected delivery window.

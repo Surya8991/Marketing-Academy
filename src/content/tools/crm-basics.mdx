@@ -79,18 +79,36 @@ CRMs send emails automatically based on triggers. For example: if someone downlo
   source="https://www.hubspot.com/case-studies/agicap"
 />
 
-<Mermaid chart={`flowchart TD
-    A[New Lead Enters] --> B[CRM Creates Contact]
-    B --> C[Auto Email: Welcome]
-    C --> D{Lead Responds?}
-    D -->|Yes| E[Sales Rep Gets Alert]
-    D -->|No| F[Auto Follow-up Day 3]
-    F --> G{Responds Now?}
-    G -->|Yes| E
-    G -->|No| H[Moved to Nurture List]
-    E --> I[Demo Booked]
-    I --> J[Deal Won or Lost]
-    J --> K[CRM Logs Outcome]`}
+<VerticalFlow
+  title="Following a lead through a CRM"
+  icon="Wrench"
+  nodes={{
+    "A": "New Lead Enters",
+    "B": "CRM Creates Contact",
+    "C": "Auto Email: Welcome",
+    "D": "Lead Responds?",
+    "E": "Sales Rep Gets Alert",
+    "F": "Auto Follow-up Day 3",
+    "G": "Responds Now?",
+    "H": "Moved to Nurture List",
+    "I": "Demo Booked",
+    "J": "Deal Won or Lost",
+    "K": "CRM Logs Outcome"
+  }}
+  decisions={["D","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","G"],
+    ["G","E","Yes"],
+    ["G","H","No"],
+    ["E","I"],
+    ["I","J"],
+    ["J","K"]
+  ]}
 />
 
 ---
@@ -183,13 +201,22 @@ This is a practical checklist for someone starting from zero:
 
 That one automation alone typically saves 30 minutes per day for a small sales team.
 
-<Mermaid chart={`flowchart LR
-    A[Choose CRM] --> B[Set Pipeline Stages]
-    B --> C[Define 5 Key Fields]
-    C --> D[Import CSV Contacts]
-    D --> E[Connect Email Inbox]
-    E --> F[Build 1 Automation]
-    F --> G[CRM is Live]`}
+<LessonFlow
+  title="Bring a CRM online"
+  icon="Database"
+  blocks={[
+    {
+      steps: [
+        "Choose a CRM",
+        "Set pipeline stages",
+        "Define five key fields",
+        "Import contacts from a CSV",
+        "Connect the email inbox",
+        "Build one automation",
+      ],
+      result: "The CRM is live.",
+    },
+  ]}
 />
 
 ---

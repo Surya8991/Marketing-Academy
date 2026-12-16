@@ -54,12 +54,25 @@ An embargo lets you brief reporters on your news early, in exchange for an agree
 
 Use embargoes selectively. [Embargoes should not be used for routine updates, thin product announcements, or stories that only matter internally](https://leveluppr.io/understanding-embargoes-public-relations-strategy/), because reporters remember who wasted their early access, and that memory costs you cooperation on the next real announcement.
 
-<Mermaid chart={`graph TD
-    A[Brief press under embargo] --> B[Reporters research + write]
-    B --> C[Event day: embargo lifts]
-    C --> D[Coordinated coverage wave]
-    D --> E[Follow-up angles for week 2+]
-    E --> F[Sustained media narrative]`} />
+<VerticalFlow
+  title="Coordinating event coverage"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Brief press under embargo",
+    "B": "Reporters research + write",
+    "C": "Event day: embargo lifts",
+    "D": "Coordinated coverage wave",
+    "E": "Follow-up angles for week 2+",
+    "F": "Sustained media narrative"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ## Making Coverage Outlast the Event
 

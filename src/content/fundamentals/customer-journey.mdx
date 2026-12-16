@@ -120,16 +120,30 @@ The customer is asking: "Who else should know about this?"
 
 A happy customer who tells three friends is worth more than any paid ad. Referral programs, community features, and shareable moments (like Spotify Wrapped) all live here. Advocacy also loops back to Awareness, referrals are your cheapest source of new top-of-funnel traffic.
 
-<Mermaid chart={`
-flowchart LR
-  A[Awareness\n'Do I have a problem?'] --> B[Consideration\n'What are my options?']
-  B --> C[Decision\n'Why pick you?']
-  C --> D[Retention\n'Did I choose right?']
-  D --> E[Advocacy\n'Who else needs this?']
-  E -->|Referrals loop back| A
-  B -->|Research loops| B
-  C -->|Price check loops| B
-`} />
+<LessonFlow
+  title="The questions behind a customer journey"
+  icon="Waypoints"
+  blocks={[
+    {
+      symbols: ["Lightbulb", "Search", "Split", "Heart", "Share2"],
+      steps: [
+        ["Awareness", "Do I have a problem?"],
+        ["Consideration", "What are my options?"],
+        ["Decision", "Why pick you?"],
+        ["Retention", "Did I choose right?"],
+        ["Advocacy", "Who else needs this?"],
+      ],
+    },
+    {
+      heading: "Where the journey loops back",
+      routes: [
+        ["More research", "Continue comparing options"],
+        ["Price check", "Return to consideration"],
+        ["Referral", "Return to awareness through a new customer"],
+      ],
+    },
+  ]}
+/>
 
 ## A Second Real Example: Duolingo's Retention Engine
 

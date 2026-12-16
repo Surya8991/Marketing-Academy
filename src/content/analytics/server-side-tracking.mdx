@@ -64,15 +64,7 @@ The combined effect: marketing teams routinely find 20-40% more conversions exis
 
 ## How Server-Side Tracking Works: A Visual
 
-<Mermaid chart={`sequenceDiagram
-    participant B as Browser
-    participant S as Your Server (sGTM)
-    participant G as Google / GA4
-    participant M as Meta CAPI
-    participant T as TikTok API
-
-    B->>S: 1 event to metrics.yourbrand.com
-    Note over S: Enrich: hash email,<br/>attach FBP/FBC cookies,<br/>add event_id
+<TrackingDiagram />
     S->>G: Forward to GA4 Measurement Protocol
     S->>M: Forward to Meta Conversions API
     S->>T: Forward to TikTok Events API
@@ -134,16 +126,31 @@ The right approach: pass consent state from your CMP (consent management platfor
 
 MecShopping (an Italian retailer) actually used server-side tagging to improve their consent-based tracking. By running sGTM through Stape, they doubled their consent-based tracking coverage from 24% to 50%. Why? Because the server-set first-party cookies survived Safari ITP where the old JavaScript pixels had expired. More users who had given consent were actually being tracked.
 
-<Mermaid chart={`flowchart TD
-    A[User Visits Site] --> B{Consent Given?}
-    B -->|No| C[Fire No Tags]
-    B -->|Yes, Analytics| D[Fire GA4 Server Tag]
-    B -->|Yes, Ads| E[Fire Meta CAPI + Google Ads Tags]
-    D --> F[Your sGTM Server]
-    E --> F
-    F --> G[Enrich with Hashed Email + User ID]
-    G --> H[Send to Platforms via Server APIs]
-`} />
+<VerticalFlow
+  title="How consent shapes server-side tracking"
+  icon="Database"
+  nodes={{
+    "A": "User Visits Site",
+    "B": "Consent Given?",
+    "C": "Fire No Tags",
+    "D": "Fire GA4 Server Tag",
+    "E": "Fire Meta CAPI + Google Ads Tags",
+    "F": "Your sGTM Server",
+    "G": "Enrich with Hashed Email + User ID",
+    "H": "Send to Platforms via Server APIs"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes, Analytics"],
+    ["B","E","Yes, Ads"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ## Who Should Implement This Now
 

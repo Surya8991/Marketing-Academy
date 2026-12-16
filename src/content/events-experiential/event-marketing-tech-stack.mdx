@@ -26,15 +26,31 @@ Most event stacks are built from parts that were never designed to talk to each 
 
 **CRM sync** is the pipe connecting scanner data to Salesforce, HubSpot, or Pipedrive, usually via a native integration, an API, or a Zapier workflow stitched together by whoever set up the booth. Each layer is a hand-off point, and hand-offs are where leads die.
 
-<Mermaid chart={`graph TD
-    A[Registration platform\nAttendee signs up] --> B[Badge scan at booth\nQR or barcode capture]
-    B --> C{CRM sync method}
-    C --> D[Native integration]
-    C --> E[API push]
-    C --> F[Manual CSV export]
-    D --> G[Leads land in CRM]
-    E --> G
-    F --> H[Leads sit in spreadsheet]`} />
+<VerticalFlow
+  title="Connecting event platforms"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Registration platform\nAttendee signs up",
+    "B": "Badge scan at booth\nQR or barcode capture",
+    "C": "CRM sync method",
+    "D": "Native integration",
+    "E": "API push",
+    "F": "Manual CSV export",
+    "G": "Leads land in CRM",
+    "H": "Leads sit in spreadsheet"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","G"],
+    ["F","H"]
+  ]}
+/>
 
 ## Where the Integration Actually Breaks
 

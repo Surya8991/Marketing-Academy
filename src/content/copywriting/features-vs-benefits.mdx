@@ -109,16 +109,19 @@ The emotional layer is usually what drives the purchase. The functional benefit 
 
 ## Visualizing the Chain
 
-<Mermaid chart={`graph LR
-  A["Feature: 1 TB cloud storage"] --> B["Functional benefit: Access files from any device"]
-  B --> C["Emotional benefit: Never be stuck without what you need"]
-
-  D["Feature: 1,000 songs in your pocket (iPod, 2001)"] --> E["Functional benefit: Carry your whole music library"]
-  E --> F["Emotional benefit: Your music goes everywhere you go"]
-
-  G["Feature: Real-time grammar suggestions"] --> H["Functional benefit: Catch errors before sending"]
-  H --> I["Emotional benefit: Feel confident every time you hit send"]
-`} />
+<LessonFlow
+  title="From product features to emotional benefits"
+  icon="FileText"
+  blocks={[
+    {
+      routes: [
+        [["Feature", "1 TB of cloud storage"], ["Functional benefit", "Access files from any device"], ["Emotional benefit", "Never feel stuck without what you need"]],
+        [["Feature", "1,000 songs in your pocket (iPod, 2001)"], ["Functional benefit", "Carry your whole music library"], ["Emotional benefit", "Your music goes everywhere you go"]],
+        [["Feature", "Real-time grammar suggestions"], ["Functional benefit", "Catch errors before sending"], ["Emotional benefit", "Feel confident every time you hit send"]],
+      ],
+    },
+  ]}
+/>
 
 Apple's iPod launch in 2001 is the canonical example. The feature was "5 GB hard drive." Steve Jobs translated it to "1,000 songs in your pocket." That six-word benefit statement is still studied in copywriting courses 24 years later.
 

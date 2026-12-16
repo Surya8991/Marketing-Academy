@@ -64,14 +64,27 @@ AI governance for marketing breaks into three distinct risk surfaces. Treat them
 
 **Vendor risk.** Your AI tools have their own AI tools. A creator-matching platform, a content generator, an ad-optimization vendor, each one processes your data through models you did not choose and cannot audit directly. [A DPA specifies exactly what a vendor can collect, how long it retains data, and who else can access it](https://www.document.com/documents/ai-data-processing-addendum), so the contract is your only real visibility into that chain.
 
-<Mermaid chart={`graph TD
-    A[Marketing team uses AI tool] --> B[Data privacy risk\ncustomer PII pasted into prompts]
-    A --> C[Disclosure risk\nAI content shown without label]
-    A --> D[Vendor risk\nsub-processors, no DPA]
-    B --> E[Governance policy\nwhat data, what tools, what approval]
-    C --> E
-    D --> E
-    E --> F[Documented, auditable, fast]`} />
+<VerticalFlow
+  title="Reviewing AI use in marketing"
+  icon="Zap"
+  nodes={{
+    "A": "Marketing team uses AI tool",
+    "B": "Data privacy risk\ncustomer PII pasted into prompts",
+    "C": "Disclosure risk\nAI content shown without label",
+    "D": "Vendor risk\nsub-processors, no DPA",
+    "E": "Governance policy\nwhat data, what tools, what approval",
+    "F": "Documented, auditable, fast"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 None of these three risks require slowing down. They require deciding the rules once, in writing, before someone improvises under deadline pressure.
 

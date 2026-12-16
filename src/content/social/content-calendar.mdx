@@ -102,19 +102,38 @@ Buffer's 2025 analysis found that replying to comments after publishing delivers
 
 Every Friday, spend 20 minutes reviewing the week. Note top-performing and bottom-performing posts by format, pillar, and platform. Kill what flopped. Double down on what worked. Carry one insight into the next week's calendar. Without this loop, the calendar becomes a habit rather than a system.
 
-<Mermaid chart={`graph TD
-    A[Define 3-5 Content Pillars] --> B[Set Monthly Calendar Shell]
-    B --> C[Apply 70/20/10 Split]
-    C --> D[Fill 70% Evergreen Slots]
-    D --> E[Batch Produce in Weekly Session]
-    E --> F[Schedule via Tool: Never Manual]
-    F --> G[Post Goes Live]
-    G --> H[Reply to Comments: First 60 Min]
-    H --> I[Friday Review: Top vs Bottom Posts]
-    I --> J[Fill 20% Reactive Slots for Coming Week]
-    J --> E
-    C --> K[Leave 20% Reactive Slots Empty]
-    C --> L[Fill 10% Experimental Slots]`} />
+<VerticalFlow
+  title="Planning a social calendar"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Define 3-5 Content Pillars",
+    "B": "Set Monthly Calendar Shell",
+    "C": "Apply 70/20/10 Split",
+    "D": "Fill 70% Evergreen Slots",
+    "E": "Batch Produce in Weekly Session",
+    "F": "Schedule via Tool: Never Manual",
+    "G": "Post Goes Live",
+    "H": "Reply to Comments: First 60 Min",
+    "I": "Friday Review: Top vs Bottom Posts",
+    "J": "Fill 20% Reactive Slots for Coming Week",
+    "K": "Leave 20% Reactive Slots Empty",
+    "L": "Fill 10% Experimental Slots"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","E"],
+    ["C","K"],
+    ["C","L"]
+  ]}
+/>
 
 <Callout type="example">
 Buffer ran its 52-million-post analysis for 2025 using the same system it sells. The company operates a pillar-based [editorial calendar](/learn/content/editorial-calendar), batches content weekly, and uses its own scheduler, not inspiration. The result: Buffer's accounts maintained top-10% consistency scores across LinkedIn and Instagram throughout the year. The lesson is simple. The team selling the calendar runs on the calendar.

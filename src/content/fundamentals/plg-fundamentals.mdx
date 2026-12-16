@@ -70,13 +70,26 @@ Minimizing TTV is the most effective way to improve your overall activation rate
 
 The user journey in a product-led model is cyclical rather than linear. It relies on a continuous loop of value delivery, habit formation, and monetization.
 
-<Mermaid chart={`graph TD
-    A[User Sign Up] --> B[Experience Aha Moment]
-    B --> C[Establish Habit Loop]
-    C --> D[Trigger Value Paywall]
-    D --> E[Convert to Paid Plan]
-    E --> F[Invite Teammates]
-    F --> A`} />
+<VerticalFlow
+  title="The product-led growth engine"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "User Sign Up",
+    "B": "Experience Aha Moment",
+    "C": "Establish Habit Loop",
+    "D": "Trigger Value Paywall",
+    "E": "Convert to Paid Plan",
+    "F": "Invite Teammates"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 Each stage of this loop must be optimized to prevent drop-off and maximize customer lifetime value.
 

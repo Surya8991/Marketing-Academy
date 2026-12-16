@@ -59,17 +59,31 @@ Pick the game that matches how your product creates value. A productivity tool m
 
 ## How the NSM Fits into Your Metrics Stack
 
-<Mermaid chart={`flowchart TD
-    A[Company Goal: Sustainable Revenue] --> B[North Star Metric]
-    B --> C[Input: Breadth]
-    B --> D[Input: Depth]
-    B --> E[Input: Frequency]
-    B --> F[Input: Efficiency]
-    C --> G[Team Actions and Sprints]
-    D --> G
-    E --> G
-    F --> G
-    G --> B`} />
+<VerticalFlow
+  title="Connecting the North Star to daily metrics"
+  icon="Goal"
+  nodes={{
+    "A": "Company Goal: Sustainable Revenue",
+    "B": "North Star Metric",
+    "C": "Input: Breadth",
+    "D": "Input: Depth",
+    "E": "Input: Frequency",
+    "F": "Input: Efficiency",
+    "G": "Team Actions and Sprints"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","B"]
+  ]}
+/>
 
 The NSM sits at the center of your metrics stack. Above it is the company's ultimate goal, revenue or profit. Below it are the input metrics that individual teams own and move every week. The feedback loop is the point: team actions move inputs, inputs move the NSM, and the NSM predicts revenue.
 
@@ -113,16 +127,36 @@ An NSM that only the CEO can influence is useless. Break it into 3-5 input metri
 - **Frequency:** How often do they return? (sessions per week, monthly active rate)
 - **Efficiency:** How fast do they reach value? (time-to-first-value in minutes, onboarding completion rate)
 
-<Mermaid chart={`flowchart LR
-    A[Value Statement] --> B[Core Verb]
-    B --> C[NSM Candidate]
-    C --> D{3-Criteria Test}
-    D -->|Pass| E[Decompose to Inputs]
-    D -->|Fail| B
-    E --> F[Breadth Input]
-    E --> G[Depth Input]
-    E --> H[Frequency Input]
-    E --> I[Efficiency Input]`} />
+<LessonFlow
+  title="Choose a north star metric"
+  icon="Goal"
+  blocks={[
+    {
+      symbols: ["FileText", "Search", "Goal"],
+      steps: [
+        "Write the value statement",
+        "Identify the core verb",
+        "Propose a north star metric",
+      ],
+    },
+    {
+      heading: "Does it pass the three criteria?",
+      routes: [
+        ["Fail", "Return to the core verb"],
+        ["Pass", "Break the metric into inputs"],
+      ],
+    },
+    {
+      heading: "Four inputs to examine after a pass",
+      items: [
+        "Breadth",
+        "Depth",
+        "Frequency",
+        "Efficiency",
+      ],
+    },
+  ]}
+/>
 
 <Callout type="example">
 **Worked Example: A SaaS Project Management Tool**

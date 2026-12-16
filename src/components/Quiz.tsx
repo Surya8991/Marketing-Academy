@@ -294,6 +294,7 @@ export default function Quiz({ questions, category, slug, lessonTitle }: Props) 
     return (
       <div
         id="quiz-section"
+        tabIndex={-1}
         className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center text-sm text-[var(--muted-foreground)]"
       >
         Loading questions&hellip;
@@ -356,7 +357,7 @@ export default function Quiz({ questions, category, slug, lessonTitle }: Props) 
     ) : null;
 
     return (
-      <div id="quiz-section">
+      <div id="quiz-section" tabIndex={-1}>
         {passed ? (
           <div
             id="quiz-results"
@@ -439,6 +440,7 @@ export default function Quiz({ questions, category, slug, lessonTitle }: Props) 
     return (
       <div
         id="quiz-section"
+        tabIndex={-1}
         className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6"
         role="region"
         aria-label="Review your answers before submitting"
@@ -509,6 +511,7 @@ export default function Quiz({ questions, category, slug, lessonTitle }: Props) 
   return (
     <div
       id="quiz-section"
+      tabIndex={-1}
       className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6"
       role="region"
       aria-label={`Quiz question ${current + 1} of ${totalQuestions}`}

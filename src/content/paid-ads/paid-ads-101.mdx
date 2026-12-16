@@ -57,18 +57,34 @@ Consider a Google Search auction for a nearby fitness class.
 
 [Google describes Quality Score as a diagnostic](https://support.google.com/google-ads/answer/6167118). Multiplying a displayed score by a bid cannot tell you which ad wins.
 
-<Mermaid chart={`
-flowchart TD
-  A[Search] --> B[Check eligibility]
-  B --> C[Evaluate Ad Rank]
-  C --> D[Winning ad shown]
-  D --> E{User clicks?}
-  E -- Yes --> F[Landing page visit]
-  E -- No --> G[Impression only\nno charge on CPC]
-  F --> H{User converts?}
-  H -- Yes --> I[Revenue recorded\nROAS calculated]
-  H -- No --> J[Optimize page\nor targeting]
-`} />
+<VerticalFlow
+  title="From search auction to conversion"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Search",
+    "B": "Check eligibility",
+    "C": "Evaluate Ad Rank",
+    "D": "Winning ad shown",
+    "E": "User clicks?",
+    "F": "Landing page visit",
+    "G": "Impression only\nno charge on CPC",
+    "H": "User converts?",
+    "I": "Revenue recorded\nROAS calculated",
+    "J": "Optimize page\nor targeting"
+  }}
+  decisions={["E","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","Yes"],
+    ["E","G","No"],
+    ["F","H"],
+    ["H","I","Yes"],
+    ["H","J","No"]
+  ]}
+/>
 
 ## Interactive Practice: Unit Economics & ROAS
 
@@ -133,14 +149,24 @@ That is a 0.8x first-month ROAS, which looks bad until you factor in lifetime va
 
 Paid ad platforms organize campaigns in layers. Understanding the structure stops you from making expensive mistakes.
 
-<Mermaid chart={`
-flowchart TD
-  A[Campaign\nGoal + Budget + Platform] --> B[Ad Group / Ad Set\nAudience or Keyword Theme]
-  B --> C1[Ad 1\nHeadline + Creative + URL]
-  B --> C2[Ad 2\nVariant for A/B testing]
-  C1 --> D[Landing Page\nSingle action focused]
-  C2 --> D
-`} />
+<VerticalFlow
+  title="Inside a paid campaign"
+  icon="Network"
+  nodes={{
+    "A": "Campaign\nGoal + Budget + Platform",
+    "B": "Ad Group / Ad Set\nAudience or Keyword Theme",
+    "C1": "Ad 1\nHeadline + Creative + URL",
+    "C2": "Ad 2\nVariant for A/B testing",
+    "D": "Landing Page\nSingle action focused"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C1"],
+    ["B","C2"],
+    ["C1","D"],
+    ["C2","D"]
+  ]}
+/>
 
 **Campaign level:** you set the goal (sales, leads, traffic), the daily or monthly budget, and the platform/network. Changes here affect everything below.
 

@@ -64,12 +64,25 @@ The practical consequence: most marketing skill compounds by accident when it co
   source="https://startupspells.com/p/duolingo-tiktok-playbook-850m-views-143-viral-videos"
 />
 
-<Mermaid chart={`graph TD
-    A[Pick one specific skill to develop this month\ne.g. headline writing, brief writing, deck construction] --> B[Set up feedback source\npeer review, real data, senior review]
-    B --> C[Practice 2 hours per week\nat the edge of current ability]
-    C --> D[Get immediate feedback\non every rep]
-    D --> E[Adjust next rep\nbased on the feedback]
-    E --> F[After 4 weeks: rotate skill\nor go deeper on same skill]`} />
+<VerticalFlow
+  title="A deliberate practice routine"
+  icon="Brain"
+  nodes={{
+    "A": "Pick one specific skill to develop this month\ne.g. headline writing, brief writing, deck construction",
+    "B": "Set up feedback source\npeer review, real data, senior review",
+    "C": "Practice 2 hours per week\nat the edge of current ability",
+    "D": "Get immediate feedback\non every rep",
+    "E": "Adjust next rep\nbased on the feedback",
+    "F": "After 4 weeks: rotate skill\nor go deeper on same skill"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Step 1: Pick one specific skill.** Not a job title (be a great CMO) but a discrete skill (write briefs a designer can execute without questions, forecast pipeline from top-of-funnel signals, write cold emails that get replies). One skill at a time.
 

@@ -85,23 +85,42 @@ Ask these three questions about the top 5 results:
 2. **What does the title promise?** "How to...", "Best X for Y", "Buy X online", "X login", these are Google telling you exactly what users want.
 3. **What does the page actually deliver?** Scroll through the top result. Is it teaching, comparing, or selling?
 
-<Mermaid chart={`
-flowchart TD
-  A[Pick a keyword] --> B[Google it: read top 5 results]
-  B --> C{What format dominates?}
-  C -->|How-to guides / FAQs| D[Informational intent]
-  C -->|Comparison tables / reviews| E[Commercial intent]
-  C -->|Product pages / buy buttons| F[Transactional intent]
-  C -->|Brand pages / login pages| G[Navigational intent]
-  D --> H[Write an explainer or tutorial]
-  E --> I[Write a comparison or best-of list]
-  F --> J[Build a product or landing page]
-  G --> K[Optimize your branded page]
-  H --> L[Match the 3 Cs: type, format, angle]
-  I --> L
-  J --> L
-  K --> L
-`} caption="How to detect and match search intent before writing a single word" />
+<VerticalFlow
+  title="Matching content to search intent"
+  icon="Search"
+  nodes={{
+    "A": "Pick a keyword",
+    "B": "Google it: read top 5 results",
+    "C": "What format dominates?",
+    "D": "Informational intent",
+    "E": "Commercial intent",
+    "F": "Transactional intent",
+    "G": "Navigational intent",
+    "H": "Write an explainer or tutorial",
+    "I": "Write a comparison or best-of list",
+    "J": "Build a product or landing page",
+    "K": "Optimize your branded page",
+    "L": "Match the 3 Cs: type, format, angle"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","How-to guides / FAQs"],
+    ["C","E","Comparison tables / reviews"],
+    ["C","F","Product pages / buy buttons"],
+    ["C","G","Brand pages / login pages"],
+    ["D","H"],
+    ["E","I"],
+    ["F","J"],
+    ["G","K"],
+    ["H","L"],
+    ["I","L"],
+    ["J","L"],
+    ["K","L"]
+  ]}
+  caption="How to detect and match search intent before writing a single word"
+/>
 
 ---
 
@@ -205,17 +224,20 @@ Here is what happens when intent does not match:
 
 This is why 91% of marketers said that aligning content with search intent improved their website's SEO performance, according to Conductor's 2025 State of SEO Survey. Pages with a significant intent mismatch regularly show engagement rates below 25% and average engagement times under 45 seconds, even when they rank well at first. Intent mismatch isn't optional to fix. It's the baseline requirement for ranking.
 
-<Mermaid chart={`
-flowchart LR
-  A[User searches keyword] --> B[Clicks your result]
-  B --> C{Does content match intent?}
-  C -->|Yes| D[User stays, reads, converts]
-  C -->|No| E[User hits back button]
-  D --> F[Google records: page satisfied query]
-  E --> G[Google records: pogo-stick signal]
-  F --> H[Rankings improve over time]
-  G --> I[Rankings drop over time]
-`} caption="How intent matching (or mismatching) feeds directly into Google's ranking signals" />
+<LessonFlow
+  title="After the searcher clicks your result"
+  icon="Search"
+  caption="How intent matching (or mismatching) feeds directly into Google's ranking signals"
+  blocks={[
+    {
+      heading: "Does the content match the search intent?",
+      routes: [
+        [["Yes", "The visitor stays, reads and converts"], "The page appears to satisfy the query", "Rankings may improve over time"],
+        [["No", "The visitor goes back to search"], "A quick return may signal a poor match", "Rankings may decline over time"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

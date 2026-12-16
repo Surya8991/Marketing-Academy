@@ -51,13 +51,27 @@ Loss aversion is part of "prospect theory" (the formal name for Kahneman and Tve
 
 The brain treats your current state, what you own, what you almost had, what you signed up for, as a reference point. Anything that pulls you below that point registers as a loss. Losses trigger stronger emotional responses than identical gains above the same reference point.
 
-<Mermaid chart={`graph TD
-  A[Reference Point: current state] --> B[Outcome above reference point]
-  A --> C[Outcome below reference point]
-  B --> D[Gain: +1 unit of feeling]
-  C --> E[Loss: -2.5 units of feeling]
-  E --> F[Strong urge to avoid or recover]
-  D --> G[Mild positive response]`} />
+<VerticalFlow
+  title="How a reference point frames a loss"
+  icon="Brain"
+  nodes={{
+    "A": "Reference Point: current state",
+    "B": "Outcome above reference point",
+    "C": "Outcome below reference point",
+    "D": "Gain: +1 unit of feeling",
+    "E": "Loss: -2.5 units of feeling",
+    "F": "Strong urge to avoid or recover",
+    "G": "Mild positive response"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["C","E"],
+    ["E","F"],
+    ["D","G"]
+  ]}
+/>
 
 The implication for marketers is concrete: framing the same offer as "avoid losing X" produces stronger action than framing it as "gain X", even when the math is identical.
 
@@ -112,16 +126,20 @@ In most e-commerce and SaaS A/B tests documented by AB Tasty and others, the los
 
 Free trials are the most systematically engineered use of loss aversion in software. Here is the sequence:
 
-<Mermaid chart={`sequenceDiagram
-  participant U as User
-  participant P as Product
-  U->>P: Signs up for free trial
-  P->>U: Unlocks premium features immediately
-  Note over U: Reference point shifts upward
-  Note over U: These features now feel "mine"
-  P->>U: Day 27: "Trial ends in 3 days"
-  Note over U: Losing features = loss, not non-purchase
-  U->>P: Converts to paid to avoid loss`} />
+<LessonSequence
+  title="How a free trial changes expectations"
+  icon="Clock"
+  participants={{"U":"User","P":"Product"}}
+  events={[
+    ["U","P","Signs up for free trial"],
+    ["P","U","Unlocks premium features immediately"],
+    ["U",null,"Reference point shifts upward"],
+    ["U",null,"These features now feel \"mine\""],
+    ["P","U","Day 27: \"Trial ends in 3 days\""],
+    ["U",null,"Losing features = loss, not non-purchase"],
+    ["U","P","Converts to paid to avoid loss"]
+  ]}
+/>
 
 Spotify, Netflix, and Notion all follow this model. Cancelling no longer feels like "not buying", it feels like losing features you already use. The longer the trial, the deeper the endowment effect sets in, and the stronger the conversion impulse at expiry.
 

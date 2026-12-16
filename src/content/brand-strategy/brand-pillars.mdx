@@ -67,15 +67,31 @@ For each candidate pillar, ask: "If we lived by this pillar fully, what would we
 
 Pillars only work if they are referenced in real decisions. Embed them in your brand guidelines, hiring criteria, performance reviews, content briefs, and partnership evaluation checklists. The goal is that any team member in any department can check a decision against the pillars without escalating to leadership.
 
-<Mermaid chart={`flowchart TD
-  A[Audit current brand behavior] --> B[Customer interviews: why us?]
-  B --> C[Map competitor pillar claims]
-  C --> D[Draft 3-5 specific pillar phrases]
-  D --> E{Does each pillar exclude something?}
-  E -- No --> D
-  E -- Yes --> F[Final 3-5 pillars]
-  F --> G[Embed in guidelines, hiring, briefs]
-  G --> H[Review annually against customer data]`} />
+<VerticalFlow
+  title="Defining brand pillars"
+  icon="BadgeCheck"
+  nodes={{
+    "A": "Audit current brand behavior",
+    "B": "Customer interviews: why us?",
+    "C": "Map competitor pillar claims",
+    "D": "Draft 3-5 specific pillar phrases",
+    "E": "Does each pillar exclude something?",
+    "F": "Final 3-5 pillars",
+    "G": "Embed in guidelines, hiring, briefs",
+    "H": "Review annually against customer data"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","D","No"],
+    ["E","F","Yes"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ## Real Company Examples
 

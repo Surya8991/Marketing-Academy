@@ -105,18 +105,36 @@ Pre-populate workspaces with sample data, example projects, or template content 
 
 Treat the signup-to-activation funnel exactly like an ad funnel. Pick one step each week, run one test, measure the change. This is not a quarterly project, it is a weekly operational habit.
 
-<Mermaid chart={`graph TD
-    A[Signup] --> B{Intent Picker}
-    B -->|Solo user| C[Personalized Flow A]
-    B -->|Team / Enterprise| D[Personalized Flow B]
-    C --> E[Seeded Empty State]
-    D --> E
-    E --> F[First Core Action]
-    F --> G{Aha Moment Reached?}
-    G -->|Yes| H[Defer: Billing, Profile, Invites]
-    G -->|No| I[Contextual Tooltip / Nudge]
-    I --> F
-    H --> J[Paid Conversion Prompt]`} />
+<VerticalFlow
+  title="Onboarding after signup"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Signup",
+    "B": "Intent Picker",
+    "C": "Personalized Flow A",
+    "D": "Personalized Flow B",
+    "E": "Seeded Empty State",
+    "F": "First Core Action",
+    "G": "Aha Moment Reached?",
+    "H": "Defer: Billing, Profile, Invites",
+    "I": "Contextual Tooltip / Nudge",
+    "J": "Paid Conversion Prompt"
+  }}
+  decisions={["B","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Solo user"],
+    ["B","D","Team / Enterprise"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Yes"],
+    ["G","I","No"],
+    ["I","F"],
+    ["H","J"]
+  ]}
+/>
 
 ## Real Company Examples
 

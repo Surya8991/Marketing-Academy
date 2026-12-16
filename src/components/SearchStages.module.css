@@ -1,0 +1,108 @@
+.figure {
+  container-type: inline-size;
+  margin-block: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.flow {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.25rem;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.375rem 0.875rem;
+}
+
+.art {
+  grid-row: 1 / 4;
+  width: 100%;
+}
+
+.arrow {
+  position: absolute;
+  color: var(--muted-foreground);
+  width: 3rem;
+  left: 0.5rem;
+  /* Center the arrow between this illustration and the next one. */
+  top: calc(50% + 2.54rem);
+  translate: 0 -50%;
+  rotate: 90deg;
+}
+
+.name {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.issue {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.issue strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@container (min-width: 38rem) {
+  .flow {
+    padding: 1.75rem 1.25rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem 1.25rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .stage {
+    grid-row: span 4;
+    grid-template-columns: 1fr;
+    grid-template-rows: subgrid;
+    row-gap: inherit;
+  }
+
+  .art {
+    grid-row: auto;
+    width: 6rem;
+    justify-self: center;
+  }
+
+  .arrow {
+    width: 40%;
+    left: calc(80% + 0.625rem);
+    top: 2.5rem;
+    rotate: none;
+  }
+
+  .issue::before {
+    content: "";
+    display: block;
+    height: 1rem;
+    width: 1px;
+    margin: 0 auto 0.5rem;
+    border-left: 1px dashed var(--muted-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .arrow path:first-child {
+      animation: advance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes advance {
+  to { stroke-dashoffset: -54; }
+}

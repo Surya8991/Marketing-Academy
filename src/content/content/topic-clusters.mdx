@@ -70,32 +70,37 @@ If you already have a content library, do a content audit first. You likely alre
 
 The diagram below shows how pages connect in a two-cluster setup:
 
-<Mermaid chart={`graph TD
-  Home["Home / Site Root"]
-  P1["Pillar Page A\n(Email Marketing)"]
-  P2["Pillar Page B\n(SEO)"]
-  C1["Cluster: Subject Lines"]
-  C2["Cluster: List Segmentation"]
-  C3["Cluster: Deliverability"]
-  C4["Cluster: Keyword Research"]
-  C5["Cluster: On-Page SEO"]
-  C6["Cluster: Link Building"]
-
-  Home --> P1
-  Home --> P2
-  P1 --> C1
-  P1 --> C2
-  P1 --> C3
-  C1 --> P1
-  C2 --> P1
-  C3 --> P1
-  P2 --> C4
-  P2 --> C5
-  P2 --> C6
-  C4 --> P2
-  C5 --> P2
-  C6 --> P2
-`} />
+<VerticalFlow
+  title="Pillar pages and supporting topics"
+  icon="Network"
+  nodes={{
+    "Home": "Home / Site Root",
+    "P1": "Pillar Page A\n(Email Marketing)",
+    "P2": "Pillar Page B\n(SEO)",
+    "C1": "Cluster: Subject Lines",
+    "C2": "Cluster: List Segmentation",
+    "C3": "Cluster: Deliverability",
+    "C4": "Cluster: Keyword Research",
+    "C5": "Cluster: On-Page SEO",
+    "C6": "Cluster: Link Building"
+  }}
+  edges={[
+    ["Home","P1"],
+    ["Home","P2"],
+    ["P1","C1"],
+    ["P1","C2"],
+    ["P1","C3"],
+    ["C1","P1"],
+    ["C2","P1"],
+    ["C3","P1"],
+    ["P2","C4"],
+    ["P2","C5"],
+    ["P2","C6"],
+    ["C4","P2"],
+    ["C5","P2"],
+    ["C6","P2"]
+  ]}
+/>
 
 Every cluster page links to its pillar. The pillar links back to every cluster. No orphan pages.
 

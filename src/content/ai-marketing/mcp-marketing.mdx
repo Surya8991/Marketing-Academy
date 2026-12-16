@@ -63,19 +63,38 @@ MCP follows a client-server model. Here is how the pieces fit together:
 
 **What happens when you give the AI a task:**
 
-<Mermaid chart={`flowchart TD
-  A[Marketer types a task in plain language] --> B[AI identifies which tools are needed]
-  B --> C{Calls MCP servers in parallel}
-  C --> D[HubSpot MCP Server]
-  C --> E[Google Ads MCP Server]
-  C --> F[GA4 MCP Server]
-  D --> G[Live data returned to AI]
-  E --> G
-  F --> G
-  G --> H[AI synthesizes result]
-  H --> I1[Report delivered]
-  H --> I2[Campaign updated]
-  H --> I3[Alert sent to Slack]`} />
+<VerticalFlow
+  title="How MCP connects a task to tools"
+  icon="Zap"
+  nodes={{
+    "A": "Marketer types a task in plain language",
+    "B": "AI identifies which tools are needed",
+    "C": "Calls MCP servers in parallel",
+    "D": "HubSpot MCP Server",
+    "E": "Google Ads MCP Server",
+    "F": "GA4 MCP Server",
+    "G": "Live data returned to AI",
+    "H": "AI synthesizes result",
+    "I1": "Report delivered",
+    "I2": "Campaign updated",
+    "I3": "Alert sent to Slack"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I1"],
+    ["H","I2"],
+    ["H","I3"]
+  ]}
+/>
 
 The parallel queries in steps D, E, and F are what make this dramatically faster than a human analyst. The AI does not wait for one tool before querying the next. A task that requires data from three platforms takes roughly the same wall-clock time as a query to a single platform.
 

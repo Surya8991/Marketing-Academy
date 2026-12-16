@@ -46,22 +46,41 @@ The most common fatal mistake is treating the migration as a one-time redirect f
 
 Think of a migration as three phases, not one launch day. Skipping the 'during' or 'after' phase is where most of the damage happens.
 
-<Mermaid chart={`graph TD
-    A[Pre-Migration\nweeks before launch] --> B[URL mapping\nevery old URL to new URL]
-    A --> C[Staging tests\n301s, canonicals, robots.txt]
-    A --> D[Baseline capture\nrankings, traffic, backlinks]
-    B --> E[Launch Day]
-    C --> E
-    D --> E
-    E --> F[During\nfirst 48 hours]
-    F --> G[Verify redirects live\nno unexpected noindex]
-    F --> H[Submit new sitemap\nupdate Search Console property]
-    G --> I[Post-Migration\nweeks 1 to 8]
-    H --> I
-    I --> J[Daily crawl error checks]
-    I --> K[Weekly ranking and traffic review]
-    J --> L[Fix regressions fast]
-    K --> L`} />
+<VerticalFlow
+  title="The three phases of a site migration"
+  icon="Search"
+  nodes={{
+    "A": "Pre-Migration\nweeks before launch",
+    "B": "URL mapping\nevery old URL to new URL",
+    "C": "Staging tests\n301s, canonicals, robots.txt",
+    "D": "Baseline capture\nrankings, traffic, backlinks",
+    "E": "Launch Day",
+    "F": "During\nfirst 48 hours",
+    "G": "Verify redirects live\nno unexpected noindex",
+    "H": "Submit new sitemap\nupdate Search Console property",
+    "I": "Post-Migration\nweeks 1 to 8",
+    "J": "Daily crawl error checks",
+    "K": "Weekly ranking and traffic review",
+    "L": "Fix regressions fast"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["F","H"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"],
+    ["I","K"],
+    ["J","L"],
+    ["K","L"]
+  ]}
+/>
 
 **Pre-migration** is where the real work happens. Crawl the entire existing site and export every indexed URL, then build a 1:1 redirect map, no many-to-one redirects to a homepage, ever.
 

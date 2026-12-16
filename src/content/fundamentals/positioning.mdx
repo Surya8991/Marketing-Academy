@@ -70,15 +70,27 @@ In 2024, 68.8% of marketing budgets shifted toward short-term performance tactic
 
 Positioning has three steps. Each step builds on the last, and skipping any of them produces messaging that sounds fine but does not actually change how customers think about you.
 
-<Mermaid chart={`
-flowchart TD
-  A[Step 1: Pick your\nframe of reference] --> B[Step 2: Find your\npoint of difference]
-  B --> C[Step 3: Check\ncredibility and relevance]
-  C --> D{Defensible\nfor 5 years?}
-  D -- Yes --> E[Write your\nposition statement]
-  D -- No --> B
-  E --> F[Align messaging,\nads, and sales]
-`} />
+<VerticalFlow
+  title="Finding a market position"
+  icon="Workflow"
+  nodes={{
+    "A": "Step 1: Pick your frame of reference",
+    "B": "Step 2: Find your point of difference",
+    "C": "Step 3: Check credibility and relevance",
+    "D": "Defensible for 5 years?",
+    "E": "Write your position statement",
+    "F": "Align messaging, ads, and sales"
+  }}
+  decisions={["D"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","B","No"],
+    ["E","F"]
+  ]}
+/>
 
 ### Step 1: Choose Your Frame of Reference
 
@@ -166,24 +178,15 @@ Try it with a brand you know. Volvo: "Volvo is the only car brand that puts safe
 
 Now try it for something you are working on. If the sentence sounds generic, your point of difference is not specific enough yet. If the target customer description fits half the internet, your segmentation needs more work. Keep tightening until the sentence could only apply to you.
 
-<Mermaid chart={`
-mindmap
-  root((Positioning))
-    Frame of Reference
-      Who are your real competitors?
-      What category do customers use?
-    Point of Difference
-      One thing, not a list
-      Must be credible
-      Must be relevant
-    Target Customer
-      Who cares most?
-      What pain do they have?
-    Defensibility
-      Business model
-      Founding story
-      Distribution edge
-`} />
+<MindMap
+  title="Positioning"
+  branches={[
+    ["Globe","Frame of Reference",["Who are your real competitors?","What category do customers use?"]],
+    ["Target","Point of Difference",["One thing, not a list","Must be credible","Must be relevant"]],
+    ["Users","Target Customer",["Who cares most?","What pain do they have?"]],
+    ["ShieldCheck","Defensibility",["Business model","Founding story","Distribution edge"]]
+  ]}
+/>
 
 Try writing [a positioning statement](/learn/product-marketing/positioning-doc) that names the alternative your customer would otherwise choose.
 

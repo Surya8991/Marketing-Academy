@@ -40,15 +40,27 @@ Most case studies fail because they are written from the vendor's point of view.
 
 ## The Seven-Step Playbook
 
-<Mermaid chart={`
-graph TD
-  A[1. Select the Right Customer] --> B[2. Run the Interview]
-  B --> C[3. Build the Snapshot Box]
-  C --> D[4. Write the Narrative Arc]
-  D --> E[5. Add Proof Elements]
-  E --> F[6. Get Approval]
-  F --> G[7. Distribute Strategically]
-`} />
+<VerticalFlow
+  title="Producing a customer case study"
+  icon="FileText"
+  nodes={{
+    "A": "1. Select the Right Customer",
+    "B": "2. Run the Interview",
+    "C": "3. Build the Snapshot Box",
+    "D": "4. Write the Narrative Arc",
+    "E": "5. Add Proof Elements",
+    "F": "6. Get Approval",
+    "G": "7. Distribute Strategically"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 ### Step 1 -- Select the Right Customer
 

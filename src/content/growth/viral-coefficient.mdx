@@ -71,19 +71,34 @@ The takeaway: you do not need K above 1 to make viral mechanics worthwhile. Even
 
 ## The Viral Loop Visualized
 
-<Mermaid chart={`
-flowchart TD
-    A[New User Activates] --> B{Does product prompt sharing?}
-    B -- No --> C[Growth stalls, paid/organic only]
-    B -- Yes --> D[User sends invites]
-    D --> E{Recipient clicks?}
-    E -- No --> F[Loop ends, K contribution = 0]
-    E -- Yes --> G{Recipient converts?}
-    G -- No --> F
-    G -- Yes --> H[New User Activates]
-    H --> B
-    H --> I[K increases]
-`} />
+<VerticalFlow
+  title="The viral referral loop"
+  icon="RefreshCw"
+  nodes={{
+    "A": "New User Activates",
+    "B": "Does product prompt sharing?",
+    "C": "Growth stalls, paid/organic only",
+    "D": "User sends invites",
+    "E": "Recipient clicks?",
+    "F": "Loop ends, K contribution = 0",
+    "G": "Recipient converts?",
+    "H": "New User Activates",
+    "I": "K increases"
+  }}
+  decisions={["B","E","G"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["G","F","No"],
+    ["G","H","Yes"],
+    ["H","B"],
+    ["H","I"]
+  ]}
+/>
 
 The loop only compounds when both the sharing prompt and the recipient experience are strong. A break at any node collapses K toward zero.
 

@@ -47,19 +47,37 @@ Beyond legality, consent is the signal Gmail and Outlook use to decide whether y
 
 ## The Core Playbook
 
-<Mermaid chart={`flowchart TD
-    A[Create a specific lead magnet] --> B[Place opt-in form at high-intent spots]
-    B --> C[Visitor enters email address]
-    C --> D[Confirmation email sent]
-    D --> E{Subscriber clicks confirm?}
-    E -- No --> F[Address discarded safely]
-    E -- Yes --> G[Welcome email sent immediately]
-    G --> H[Tag by source and interest]
-    H --> I[Send segmented sequences]
-    I --> J{Still active after 90-180 days?}
-    J -- No --> K[Sunset sequence then remove]
-    J -- Yes --> I
-`} />
+<VerticalFlow
+  title="Building a subscriber list"
+  icon="Mail"
+  nodes={{
+    "A": "Create a specific lead magnet",
+    "B": "Place opt-in form at high-intent spots",
+    "C": "Visitor enters email address",
+    "D": "Confirmation email sent",
+    "E": "Subscriber clicks confirm?",
+    "F": "Address discarded safely",
+    "G": "Welcome email sent immediately",
+    "H": "Tag by source and interest",
+    "I": "Send segmented sequences",
+    "J": "Still active after 90-180 days?",
+    "K": "Sunset sequence then remove"
+  }}
+  decisions={["E","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K","No"],
+    ["J","I","Yes"]
+  ]}
+/>
 
 ### Step 1: Build a Specific Lead Magnet
 

@@ -57,12 +57,25 @@ Base rates are also how the professionals bet. Every good investor, poker player
   source="https://hbr.org/2003/07/delusions-of-success-how-optimism-undermines-executives-decisions"
 />
 
-<Mermaid chart={`graph TD
-    A[Define your prediction\n"how many trial signups from this launch?"] --> B[Step 1: Pick a reference class\nlast 10 launches like this one]
-    B --> C[Step 2: Look up the base rate\naverage and range of that class]
-    C --> D[Step 3: Adjust for specifics\nwhat makes this case genuinely different?]
-    D --> E[Step 4: Write it down\nprediction + reasoning + confidence]
-    E --> F[Score after the fact\nbuild calibration over time]`} />
+<VerticalFlow
+  title="Forecasting from a base rate"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Define your prediction\n\"how many trial signups from this launch?\"",
+    "B": "Step 1: Pick a reference class\nlast 10 launches like this one",
+    "C": "Step 2: Look up the base rate\naverage and range of that class",
+    "D": "Step 3: Adjust for specifics\nwhat makes this case genuinely different?",
+    "E": "Step 4: Write it down\nprediction + reasoning + confidence",
+    "F": "Score after the fact\nbuild calibration over time"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 **Step 1: Pick a reference class.** The class should be broad enough to have data (at least 5 to 10 cases) and narrow enough to be comparable (same channel, same customer type, same rough scale).
 

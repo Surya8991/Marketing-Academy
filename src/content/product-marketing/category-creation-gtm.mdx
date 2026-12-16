@@ -41,11 +41,23 @@ Your positioning must contrast your new category directly with the old way of do
   source="https://martech.org/drift-acquired-by-sales-engagement-platform-salesloft/"
 />
 
-<Mermaid chart={`graph TD
-    A[Identify Systemic Friction] --> B[Define & Name the Problem]
-    B --> C[Name the New Category]
-    C --> D[Launch Educational Content & Academy]
-    D --> E[Establish Brand as Category Leader]`} />
+<VerticalFlow
+  title="Taking a new category to market"
+  icon="Target"
+  nodes={{
+    "A": "Identify Systemic Friction",
+    "B": "Define & Name the Problem",
+    "C": "Name the New Category",
+    "D": "Launch Educational Content & Academy",
+    "E": "Establish Brand as Category Leader"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ## The GTM Playbook Execution
 A category creation GTM playbook requires alignment across your entire company. Marketing, sales, and product development must all reinforce the same category narrative.

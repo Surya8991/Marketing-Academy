@@ -67,15 +67,31 @@ Use these tools when:
 
 The process is a loop, not a linear pipeline. Plan for 3 to 8 iterations before landing on something publishable.
 
-<Mermaid chart={`flowchart TD
-  A["1. Define the brief\n(format, audience, platform, brand constraints)"] --> B["2. Write a structured prompt\n(subject + setting + style + mood + format)"]
-  B --> C["3. Generate first batch\n(tool produces 2-4 variations)"]
-  C --> D["4. Evaluate against brief\n(anatomy, brand colors, text, composition)"]
-  D --> E{Passes review?}
-  E -- No --> F["Refine prompt\n(add constraints, fix errors, rerun)"]
-  F --> C
-  E -- Yes --> G["5. Apply brand layer\n(logo, fonts, color grade, legal copy)"]
-  G --> H["6. Export and publish"]`} />
+<VerticalFlow
+  title="Creating visual assets from a brief"
+  icon="Zap"
+  nodes={{
+    "A": "1. Define the brief\n(format, audience, platform, brand constraints)",
+    "B": "2. Write a structured prompt\n(subject + setting + style + mood + format)",
+    "C": "3. Generate first batch\n(tool produces 2-4 variations)",
+    "D": "4. Evaluate against brief\n(anatomy, brand colors, text, composition)",
+    "E": "Passes review?",
+    "F": "Refine prompt\n(add constraints, fix errors, rerun)",
+    "G": "5. Apply brand layer\n(logo, fonts, color grade, legal copy)",
+    "H": "6. Export and publish"
+  }}
+  decisions={["E"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F","No"],
+    ["F","C"],
+    ["E","G","Yes"],
+    ["G","H"]
+  ]}
+/>
 
 ### Step 1: Define the brief before opening the tool
 

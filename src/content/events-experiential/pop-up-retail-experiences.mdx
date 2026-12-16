@@ -40,12 +40,25 @@ Picking a location for a pop-up is a different exercise than picking one for a p
 
 **Landlords increasingly build for this.** Short-term retail leasing has become its own category, with property owners specifically courting pop-up brands to fill vacant storefronts, which means negotiating power and pricing have shifted in favor of brands running these campaigns.
 
-<Mermaid chart={`graph TD
-    A[Define campaign goal] --> B[Pick audience-dense location]
-    B --> C[Negotiate short-term lease]
-    C --> D[Design experience, not just merchandising]
-    D --> E[Run pop-up 1-8 weeks]
-    E --> F[Measure brand lift + foot traffic]`} />
+<VerticalFlow
+  title="Planning a pop-up experience"
+  icon="MapPin"
+  nodes={{
+    "A": "Define campaign goal",
+    "B": "Pick audience-dense location",
+    "C": "Negotiate short-term lease",
+    "D": "Design experience, not just merchandising",
+    "E": "Run pop-up 1-8 weeks",
+    "F": "Measure brand lift + foot traffic"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 ## Measuring Brand Lift, Not Just the Register
 

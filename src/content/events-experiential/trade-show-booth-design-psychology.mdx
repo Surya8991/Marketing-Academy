@@ -37,15 +37,32 @@ None of this requires a bigger budget, it requires rearranging what you already 
 
 Dwell time measures how long people stay. A long visit could mean genuine interest or a stalled queue, so record qualified conversations and wait times alongside it.
 
-<Mermaid chart={`graph TD
-A[Aisle walker] --> B{Sightline clear and inviting?}
-B -->|No| C[Walks past]
-B -->|Yes| D[Enters attraction zone]
-D --> E{Something to do, not just look at?}
-E -->|No| F[Glances, leaves]
-E -->|Yes| G[Enters interaction zone]
-G --> H[Dwell time increases]
-H --> I[Moves to conversion zone]`} />
+<VerticalFlow
+  title="From aisle to booth conversion"
+  icon="Waypoints"
+  nodes={{
+    "A": "Aisle walker",
+    "B": "Sightline clear and inviting?",
+    "C": "Walks past",
+    "D": "Enters attraction zone",
+    "E": "Something to do, not just look at?",
+    "F": "Glances, leaves",
+    "G": "Enters interaction zone",
+    "H": "Dwell time increases",
+    "I": "Moves to conversion zone"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","E"],
+    ["E","F","No"],
+    ["E","G","Yes"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 Interactive elements, a live demo, a quick quiz, something hands-on, are what turn a glance into a stay. Static signage and a stack of brochures don't hold attention long enough to matter; a well-designed booth keeps visitors engaged for roughly 40% longer than a purely static one.
 

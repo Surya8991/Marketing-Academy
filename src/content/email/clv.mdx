@@ -36,12 +36,22 @@ CLV also changes how you segment. A customer who has spent $50 three times is wo
 
 The process for operationalizing CLV in email marketing follows a four-phase loop:
 
-<Mermaid chart={`flowchart LR
-    A[Calculate Historic\nCLV by Cohort] --> B[Segment List\ninto CLV Tiers]
-    B --> C[Assign Email\nFlows by Tier]
-    C --> D[Measure Retention\nand Repeat AOV]
-    D --> E[Update Predictive\nCLV Model]
-    E --> B`} />
+<LessonFlow
+  title="Use lifetime value to refine email flows"
+  icon="ChartNoAxesCombined"
+  blocks={[
+    {
+      steps: [
+        "Calculate historical CLV by cohort",
+        "Segment the list into CLV tiers",
+        "Assign email flows by tier",
+        "Measure retention and repeat average order value",
+        "Update the predictive CLV model",
+      ],
+      loopTo: 2,
+    },
+  ]}
+/>
 
 **Step 1 -- Calculate historic CLV by cohort.** Pull all orders for the last 24-36 months. Group customers by acquisition month. For each cohort, calculate total revenue, gross margin, and months retained. Cohorts acquired via paid social in Q4 may have radically different CLV curves than cohorts acquired via email in Q1 -- and you cannot fix what you cannot see.
 

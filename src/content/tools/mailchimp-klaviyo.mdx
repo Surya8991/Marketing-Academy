@@ -113,17 +113,19 @@ This lets Klaviyo send emails like: "Hey, you looked at these shoes three times,
 
 ## Feature-by-Feature Comparison
 
-<Mermaid chart={`graph LR
-  A[Your Business] --> B{Ecommerce Store?}
-  B -- Yes --> C[Klaviyo]
-  B -- No --> D[Mailchimp]
-  C --> E[Connect Shopify / WooCommerce]
-  C --> F[Set Up Automated Flows]
-  C --> G[Segment by Purchase Behavior]
-  D --> H[Choose Template]
-  D --> I[Build List]
-  D --> J[Send Campaigns]
-`} />
+<LessonFlow
+  title="Which email tool fits the business?"
+  icon="Mail"
+  blocks={[
+    {
+      heading: "Does the business run an ecommerce store?",
+      groups: [
+        ["Ecommerce · Klaviyo", ["Connect Shopify or WooCommerce", "Set up automated flows", "Segment by purchase behavior"]],
+        ["Other businesses · Mailchimp", ["Choose a template", "Build a list", "Send campaigns"]],
+      ],
+    },
+  ]}
+/>
 
 | Feature | Mailchimp | Klaviyo |
 |---|---|---|
@@ -216,17 +218,32 @@ Ask yourself these four questions:
 - Under 500 contacts, just starting out: Mailchimp's free plan
 - Growing ecommerce list: Klaviyo scales better because its segmentation stays powerful at any list size
 
-<Mermaid chart={`flowchart TD
-  A[Start: Which platform?] --> B{Do you sell products online?}
-  B -- No --> C[Mailchimp]
-  B -- Yes --> D{Budget over $20/mo?}
-  D -- No --> C
-  D -- Yes --> E{Willing to learn for 2-4 weeks?}
-  E -- No --> C
-  E -- Yes --> F[Klaviyo]
-  C --> G[Free plan or Essentials tier]
-  F --> H[Connect store and set up flows]
-`} />
+<VerticalFlow
+  title="Choosing between Mailchimp and Klaviyo"
+  icon="Wrench"
+  nodes={{
+    "A": "Start: Which platform?",
+    "B": "Do you sell products online?",
+    "C": "Mailchimp",
+    "D": "Budget over $20/mo?",
+    "E": "Willing to learn for 2-4 weeks?",
+    "F": "Klaviyo",
+    "G": "Free plan or Essentials tier",
+    "H": "Connect store and set up flows"
+  }}
+  decisions={["B","D","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","No"],
+    ["B","D","Yes"],
+    ["D","C","No"],
+    ["D","E","Yes"],
+    ["E","C","No"],
+    ["E","F","Yes"],
+    ["C","G"],
+    ["F","H"]
+  ]}
+/>
 
 ---
 

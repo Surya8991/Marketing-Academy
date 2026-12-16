@@ -48,18 +48,36 @@ Key stats that explain the opportunity:
 
 Most marketing teams make one mistake: they try to serve every audience with one dashboard. It does not work.
 
-<Mermaid chart={`graph TD
-    A[Raw Data Sources] --> B[Data Layer]
-    B --> C{Who needs it?}
-    C --> D[Executive Dashboard]
-    C --> E[Operator Dashboard]
-    D --> F[Revenue & ROI]
-    D --> G[Budget Pacing]
-    D --> H[Pipeline Created]
-    E --> I[Channel Performance]
-    E --> J[Creative Leaderboard]
-    E --> K[Conversion Rate by Segment]
-`} />
+<VerticalFlow
+  title="How data feeds a dashboard"
+  icon="PanelsTopLeft"
+  nodes={{
+    "A": "Raw Data Sources",
+    "B": "Data Layer",
+    "C": "Who needs it?",
+    "D": "Executive Dashboard",
+    "E": "Operator Dashboard",
+    "F": "Revenue & ROI",
+    "G": "Budget Pacing",
+    "H": "Pipeline Created",
+    "I": "Channel Performance",
+    "J": "Creative Leaderboard",
+    "K": "Conversion Rate by Segment"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["D","F"],
+    ["D","G"],
+    ["D","H"],
+    ["E","I"],
+    ["E","J"],
+    ["E","K"]
+  ]}
+/>
 
 ### Dashboard 1: The Executive Scorecard
 
@@ -175,16 +193,34 @@ HubSpot's internal marketing team replaced a 30-tab reporting deck with a single
 
 ## Choosing the Right Tool
 
-<Mermaid chart={`graph LR
-    A[Start here] --> B{Budget?}
-    B -->|Free| C[Looker Studio]
-    B -->|Paid| D{Team size?}
-    D -->|Small team| E[Databox or Klipfolio]
-    D -->|Enterprise| F{Priority?}
-    F -->|Best visuals| G[Tableau]
-    F -->|Microsoft stack| H[Power BI]
-    F -->|Marketing-specific| I[Improvado]
-`} />
+<LessonFlow
+  title="Choose a dashboard tool"
+  icon="PanelsTopLeft"
+  blocks={[
+    {
+      heading: "What is your budget?",
+      routes: [
+        ["Free", "Looker Studio"],
+        ["Paid", "Check team size"],
+      ],
+    },
+    {
+      heading: "For a paid tool, how big is the team?",
+      routes: [
+        ["Small team", "Databox or Klipfolio"],
+        ["Enterprise", "Choose by priority"],
+      ],
+    },
+    {
+      heading: "What matters most to the enterprise?",
+      routes: [
+        ["Best visuals", "Tableau"],
+        ["Microsoft stack", "Power BI"],
+        ["Marketing-specific reporting", "Improvado"],
+      ],
+    },
+  ]}
+/>
 
 | Tool | Cost | Best For |
 |---|---|---|

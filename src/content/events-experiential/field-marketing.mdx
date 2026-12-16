@@ -46,14 +46,27 @@ The fix is a shared skeleton with local muscle. Standardize the parts that do no
 
 Leave local judgment on the parts that do: guest list curation, the specific pain point framed in the invite, and which sales rep hosts the table. A regional owner who knows the top 20 accounts in their market will always out-perform a centrally-generated invite list.
 
-<Mermaid chart={`graph TD
-    A[Central playbook\nvenue, invites, follow-up template] --> B[Regional owner\nAustin]
-    A --> C[Regional owner\nChicago]
-    A --> D[Regional owner\nDenver]
-    B --> E[Locally curated guest list]
-    C --> E
-    D --> E
-    E --> F[Consistent post-event\nsales follow-up]`} />
+<VerticalFlow
+  title="Adapting a central plan for local teams"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Central playbook\nvenue, invites, follow-up template",
+    "B": "Regional owner\nAustin",
+    "C": "Regional owner\nChicago",
+    "D": "Regional owner\nDenver",
+    "E": "Locally curated guest list",
+    "F": "Consistent post-event\nsales follow-up"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 [Roadshow-style programs typically cost $50K to $300K and span 4 to 12 cities per quarter](https://vendelux.com/event-marketing/field-marketing), which only pencils out if each stop is staffed by someone with real regional account knowledge, not a rotating generalist.
 

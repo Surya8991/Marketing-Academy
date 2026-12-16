@@ -56,18 +56,34 @@ This is the most powerful type because actions reveal intent far more reliably t
 
 **4. Lifecycle segmentation** groups by where someone is in the customer journey: new lead, active buyer, at-risk churner (a customer who is showing signs of leaving), or lapsed customer. This is the clearest path to ROI because the needed action at each stage is obvious.
 
-<Mermaid chart={`flowchart TD
-  A["All Subscribers"] --> B["Demographic\nWho they are"]
-  A --> C["Behavioral\nWhat they did"]
-  A --> D["Psychographic\nWhat they value"]
-  A --> E["Lifecycle Stage\nWhere they are"]
-  B --> F["Targeted Message"]
-  C --> F
-  D --> F
-  E --> F
-  F --> G["Higher Open Rate"]
-  F --> H["Higher Click Rate"]
-  F --> I["Lower Unsubscribes"]`} />
+<VerticalFlow
+  title="Ways to segment subscribers"
+  icon="Users"
+  nodes={{
+    "A": "All Subscribers",
+    "B": "Demographic\nWho they are",
+    "C": "Behavioral\nWhat they did",
+    "D": "Psychographic\nWhat they value",
+    "E": "Lifecycle Stage\nWhere they are",
+    "F": "Targeted Message",
+    "G": "Higher Open Rate",
+    "H": "Higher Click Rate",
+    "I": "Lower Unsubscribes"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G"],
+    ["F","H"],
+    ["F","I"]
+  ]}
+/>
 
 ---
 
@@ -136,15 +152,29 @@ Segmentation is not a one-time setup. It is a repeating cycle.
 
 **Step 4, Measure, prune, and iterate.** Track open rate, click rate, conversion, and unsubscribe rate per segment. Kill segments that consistently underperform after two or three campaigns. Merge segments whose messages end up nearly identical. Add new segments as you gather new behavioral data.
 
-<Mermaid chart={`flowchart LR
-  A["Collect Data"] --> B["Define Segments"]
-  B --> C["Write Targeted Copy"]
-  C --> D["Send Campaign"]
-  D --> E["Measure Results"]
-  E --> F{Performing?}
-  F -- Yes --> C
-  F -- No --> G["Refine or Merge"]
-  G --> B`} />
+<LessonFlow
+  title="Improve email segments after each send"
+  icon="Users"
+  blocks={[
+    {
+      symbols: ["Database", "Filter", "FileText", "Send", "ChartColumn"],
+      steps: [
+        "Collect data",
+        "Define segments",
+        "Write targeted copy",
+        "Send the campaign",
+        "Measure results",
+      ],
+    },
+    {
+      heading: "Are the segments performing?",
+      routes: [
+        ["Yes", "Write the next round of targeted copy"],
+        ["No", "Refine or merge segments and define them again"],
+      ],
+    },
+  ]}
+/>
 
 ---
 

@@ -70,7 +70,27 @@ A single win typically supports:
 
 Recognition alone does not close deals, it has to be activated and woven into ongoing sales, recruiting, and content plans to compound in value. Treat the announcement as the start of a content cycle, not the end of one.
 
-<Mermaid chart={`graph TD; A[Shortlist Awards] --> B[Draft Submission with Metrics]; B --> C[Submit Before Deadline]; C --> D[Win Announced]; D --> E[Press Release and Social]; E --> F[Sales Deck and Website Badge]; F --> G[Case Study Content]`} />
+<VerticalFlow
+  title="Planning an award submission"
+  icon="Megaphone"
+  nodes={{
+    "A": "Shortlist Awards",
+    "B": "Draft Submission with Metrics",
+    "C": "Submit Before Deadline",
+    "D": "Win Announced",
+    "E": "Press Release and Social",
+    "F": "Sales Deck and Website Badge",
+    "G": "Case Study Content"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"]
+  ]}
+/>
 
 That cycle, repeated every year across two or three well-chosen awards, builds a credibility library your competitors cannot fake overnight.
 

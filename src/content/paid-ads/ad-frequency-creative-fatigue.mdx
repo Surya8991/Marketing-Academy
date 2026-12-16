@@ -26,11 +26,22 @@ TikTok compresses that entire curve into days. [The platform's optimal frequency
 
 On Meta, watch **frequency** directly: once it crosses 3.0 over a rolling 7-day window, First-Time Impression Ratio (the share of impressions reaching someone new) falls below 20%. That number tells you the campaign is now mostly re-showing the same faces, not finding fresh ones.
 
-<Mermaid chart={`graph LR
-    A[Day 1-3\nPeak CTR] --> B[Day 4-7\nCTR drifts down 15-20%]
-    B --> C[Day 8-10\nCTR down 30-50%, CPA climbs]
-    C --> D[Refresh triggered\nnew creative or new audience]
-    D --> A`} />
+<LessonFlow
+  title="When creative fatigue sets in"
+  icon="Clock"
+  blocks={[
+    {
+      symbols: ["ChartNoAxesCombined", "Activity", "Gauge", "RefreshCw"],
+      steps: [
+        ["Days 1–3", "Peak click-through rate"],
+        ["Days 4–7", "CTR drifts down 15–20%"],
+        ["Days 8–10", "CTR drops 30–50% and CPA climbs"],
+        ["Refresh", "Try new creative or a new audience"],
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 Momentum insight: fatigue is not a failure of the creative, it is a failure of exposure math. The fix is timing, not a better headline.
 

@@ -57,18 +57,34 @@ Quality Score, covered in depth in [Quality Score & Ad Rank](/learn/paid-ads/qua
 
 Here is the chain reaction when message match breaks:
 
-<Mermaid chart={`
-flowchart TD
-  A[Ad promises X] --> B{Landing page delivers X?}
-  B -->|Yes, exact match| C[Landing Page Experience: Above Average]
-  B -->|No, generic page| D[Landing Page Experience: Below Average]
-  C --> E[Higher Quality Score]
-  D --> F[Lower Quality Score]
-  E --> G[Lower CPC, better Ad Rank]
-  F --> H[Higher CPC, worse Ad Rank]
-  D --> I[Visitor confused, bounces]
-  I --> J[Conversion rate drops on paid traffic already bought]
-`} />
+<VerticalFlow
+  title="From ad promise to landing page"
+  icon="Megaphone"
+  nodes={{
+    "A": "Ad promises X",
+    "B": "Landing page delivers X?",
+    "C": "Landing Page Experience: Above Average",
+    "D": "Landing Page Experience: Below Average",
+    "E": "Higher Quality Score",
+    "F": "Lower Quality Score",
+    "G": "Lower CPC, better Ad Rank",
+    "H": "Higher CPC, worse Ad Rank",
+    "I": "Visitor confused, bounces",
+    "J": "Conversion rate drops on paid traffic already bought"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes, exact match"],
+    ["B","D","No, generic page"],
+    ["C","E"],
+    ["D","F"],
+    ["E","G"],
+    ["F","H"],
+    ["D","I"],
+    ["I","J"]
+  ]}
+/>
 
 Notice the page splits into two costs, not one. A weak message match raises what you pay per click AND lowers what percentage of those clicks convert. You lose on both ends of the same transaction.
 

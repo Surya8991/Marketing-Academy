@@ -28,15 +28,30 @@ The opposite is Sales-Led Growth (SLG): a prospect talks to a sales rep, goes th
 
 ## The PLG Flywheel
 
-<Mermaid chart={`graph TD
-  A[User Discovers Product] --> B[Self-Serve Onboarding]
-  B --> C[Hits 'Aha Moment': Real Value]
-  C --> D[Invites Teammates or Shares Work]
-  D --> E[Viral / Word-of-Mouth Loop]
-  E --> F[Hits Freemium Gate or Usage Limit]
-  F --> G[Converts to Paid: PQL Trigger]
-  G --> H[Expands Seats or Features]
-  H --> A`} />
+<VerticalFlow
+  title="The product-led growth flywheel"
+  icon="RefreshCw"
+  nodes={{
+    "A": "User Discovers Product",
+    "B": "Self-Serve Onboarding",
+    "C": "Hits 'Aha Moment': Real Value",
+    "D": "Invites Teammates or Shares Work",
+    "E": "Viral / Word-of-Mouth Loop",
+    "F": "Hits Freemium Gate or Usage Limit",
+    "G": "Converts to Paid: PQL Trigger",
+    "H": "Expands Seats or Features"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","A"]
+  ]}
+/>
 
 Every stage of this flywheel must be optimized. A leak at any step kills the model. If users never hit the "aha moment," they churn. If the freemium gate is too restrictive, they never bother converting.
 

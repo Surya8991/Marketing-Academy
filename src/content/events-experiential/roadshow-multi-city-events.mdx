@@ -38,14 +38,27 @@ Lock the format once and repeat it. [Vendelux's benchmark half-day agenda](https
 
 Standardize the parts that do not need local judgment, invite templates, the outreach cadence, the run-of-show. A typical cadence is 28 days: executive invitation, a value preview, cold calls, peer signals, then logistics confirmation, [applied identically in every city](https://vendelux.com/event-marketing/b2b-roadshow-strategy).
 
-<Mermaid chart={`graph TD
-    A[One core format\nagenda, invites, outreach cadence] --> B[Stop 1: Denver]
-    A --> C[Stop 2: Atlanta]
-    A --> D[Stop 3: Minneapolis]
-    B --> E[Local account list\nfilled by regional sales]
-    C --> E
-    D --> E
-    E --> F[Same 60/180/365-day\npipeline report, per city]`} />
+<VerticalFlow
+  title="Taking an event to multiple cities"
+  icon="MapPin"
+  nodes={{
+    "A": "One core format\nagenda, invites, outreach cadence",
+    "B": "Stop 1: Denver",
+    "C": "Stop 2: Atlanta",
+    "D": "Stop 3: Minneapolis",
+    "E": "Local account list\nfilled by regional sales",
+    "F": "Same 60/180/365-day\npipeline report, per city"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Leave the guest list to local judgment, not the central template. City-specific audience segments of 100-300 contacts typically convert to 30-50 RSVPs and 25-40 actual attendees, and bringing a local customer to speak multiplies RSVPs 2-3x on its own.
 

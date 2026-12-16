@@ -80,19 +80,35 @@ Spark Ads have a 142% higher engagement rate than standard In-Feed ads, accordin
 
 **Branded Hashtag Challenges** invite users to create content around a specific theme or sound. Best for massive awareness campaigns with large budgets.
 
-<Mermaid chart={`
-flowchart LR
-  A[Organic Post or\nCreator Video] --> B{High Engagement?}
-  B -- Yes --> C[Authorize as\nSpark Ad]
-  B -- No --> D[Produce New\nNative Creative]
-  C --> E[Set Targeting\nand Budget]
-  D --> E
-  E --> F[TikTok Auction\nAlgorithm]
-  F --> G[For You Page\nDelivery]
-  G --> H{Engagement\nSignals}
-  H -- Strong --> I[Lower CPM\nMore Reach]
-  H -- Weak --> J[Refresh Creative\nWithin 7 Days]
-`} caption="TikTok Ads flow: from creative selection through the auction to delivery and optimization" />
+<LessonFlow
+  title="Choosing and refreshing a TikTok ad"
+  icon="Smartphone"
+  caption="TikTok Ads flow: from creative selection through the auction to delivery and optimization"
+  blocks={[
+    {
+      heading: "Does the organic post or creator video have high engagement?",
+      routes: [
+        ["Yes", "Authorize it as a Spark Ad"],
+        ["No", "Produce new native creative"],
+      ],
+    },
+    {
+      symbols: ["Target", "CircleDollarSign", "Smartphone"],
+      steps: [
+        "Set targeting and budget",
+        "Enter the TikTok auction",
+        "Deliver on the For You page",
+      ],
+    },
+    {
+      heading: "How strong are the engagement signals?",
+      routes: [
+        ["Strong", "Lower CPM and more reach"],
+        ["Weak", "Refresh the creative within 7 days"],
+      ],
+    },
+  ]}
+/>
 
 ---
 
@@ -207,19 +223,21 @@ Spark Ads require an authorization code. The process:
 
 Your destination URL, TikTok Pixel tracking, and conversion reporting all work exactly as they would with a standard In-Feed ad.
 
-<Mermaid chart={`
-sequenceDiagram
-  participant C as Creator
-  participant TM as TikTok Ads Manager
-  participant A as Algorithm
-  C->>C: Post organic video
-  C->>TM: Generate auth code
-  TM->>TM: Link post to ad account
-  TM->>A: Launch Spark Ad campaign
-  A->>A: Measure hook rate and engagement
-  A-->>TM: Lower CPM for high engagement
-  TM-->>C: Organic post gains more views too
-`} caption="Spark Ads authorization flow from creator post to paid campaign" />
+<LessonSequence
+  title="From organic post to Spark Ad"
+  icon="Megaphone"
+  participants={{"C":"Creator","TM":"TikTok Ads Manager","A":"Algorithm"}}
+  events={[
+    ["C","C","Post organic video"],
+    ["C","TM","Generate auth code"],
+    ["TM","TM","Link post to ad account"],
+    ["TM","A","Launch Spark Ad campaign"],
+    ["A","A","Measure hook rate and engagement"],
+    ["A","TM","Lower CPM for high engagement","reply"],
+    ["TM","C","Organic post gains more views too","reply"]
+  ]}
+  caption="Spark Ads authorization flow from creator post to paid campaign"
+/>
 
 ---
 

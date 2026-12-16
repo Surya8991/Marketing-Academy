@@ -52,11 +52,24 @@ Formats that cause drop-off share the opposite trait: passive, one-way delivery 
 
 Session length matters more online than in person. Cap virtual sessions at 20-25 minutes per segment, with a built-in interaction point before the 20-minute mark, rather than running the same 45-60 minute block you would use on a physical stage.
 
-<Mermaid chart={`graph TD
-    A[Virtual session starts] --> B[Minute 0-20\nhigh attention]
-    B --> C{Interaction point?\npoll, Q&A, chat prompt}
-    C -->|Yes| D[Attention resets\ncontinue engaged]
-    C -->|No| E[Drop-off begins\nminute 25-30]`} />
+<VerticalFlow
+  title="Engaging a virtual audience"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Virtual session starts",
+    "B": "Minute 0-20\nhigh attention",
+    "C": "Interaction point?\npoll, Q&A, chat prompt",
+    "D": "Attention resets\ncontinue engaged",
+    "E": "Drop-off begins\nminute 25-30"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"]
+  ]}
+/>
 
 ## Designing Hybrid So Neither Audience Is an Afterthought
 

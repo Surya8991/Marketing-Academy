@@ -70,18 +70,34 @@ The good version tells Google: the page is about running shoes for beginners. It
 
 Every page sends Google a set of layered signals. Here is the full sequence from top to bottom:
 
-<Mermaid chart={`
-flowchart TD
-  A[Target Keyword] --> B[Title Tag\nKeyword near start, under 60 chars]
-  B --> C[URL Slug\nShort, keyword-included]
-  C --> D[H1 Heading\nMatches search intent]
-  D --> E[H2 and H3 Subheadings\nCover subtopics and questions]
-  E --> F[Body Content\nDepth, natural keyword use, EEAT]
-  F --> G[Image Alt Text\nDescribe visuals, include keyword if natural]
-  G --> H[Internal Links\nConnect to 2-5 related pages]
-  H --> I[Meta Description\nNot a ranking factor, but drives CTR]
-  I --> J[Page Ranks and Earns Clicks]
-`} caption="The on-page SEO signal stack: each layer reinforces the page's relevance for the target keyword" />
+<VerticalFlow
+  title="How on-page signals connect"
+  icon="Search"
+  nodes={{
+    "A": "Target Keyword",
+    "B": "Title Tag\nKeyword near start, under 60 chars",
+    "C": "URL Slug\nShort, keyword-included",
+    "D": "H1 Heading\nMatches search intent",
+    "E": "H2 and H3 Subheadings\nCover subtopics and questions",
+    "F": "Body Content\nDepth, natural keyword use, EEAT",
+    "G": "Image Alt Text\nDescribe visuals, include keyword if natural",
+    "H": "Internal Links\nConnect to 2-5 related pages",
+    "I": "Meta Description\nNot a ranking factor, but drives CTR",
+    "J": "Page Ranks and Earns Clicks"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+  caption="The on-page SEO signal stack: each layer reinforces the page's relevance for the target keyword"
+/>
 
 ### 1. Title Tag
 
@@ -153,18 +169,34 @@ The meta description is the short paragraph below your title in search results. 
 
 Note: Google rewrites meta descriptions **63% of the time** (Ahrefs, 2020), but your original still influences what they choose to show.
 
-<Mermaid chart={`
-flowchart LR
-  A[Search Intent] --> B{Does your page\nmatch intent?}
-  B -- Yes --> C[Google ranks it]
-  B -- No --> D[Google ignores it\neven with good keywords]
-  C --> E{Is your title\ncompelling?}
-  E -- Yes --> F[User clicks]
-  E -- No --> G[User scrolls past]
-  F --> H{Does content\ndeliver the answer?}
-  H -- Yes --> I[User stays, ranks improve]
-  H -- No --> J[User bounces, ranks drop]
-`} caption="The intent-to-click-to-rank loop: on-page SEO only works when intent, title, and content all align" />
+<LessonFlow
+  title="Three checks between search and conversion"
+  icon="MousePointerClick"
+  caption="The intent-to-click-to-rank loop: on-page SEO only works when intent, title, and content all align"
+  blocks={[
+    {
+      heading: "Does the page match search intent?",
+      routes: [
+        ["Yes", "Google may rank the page"],
+        ["No", "Keywords alone may not get it ranked"],
+      ],
+    },
+    {
+      heading: "Once the page ranks, is the title compelling?",
+      routes: [
+        ["Yes", "The user clicks"],
+        ["No", "The user scrolls past"],
+      ],
+    },
+    {
+      heading: "After the click, does the content answer the question?",
+      routes: [
+        ["Yes", "The user stays and rankings may improve"],
+        ["No", "The user leaves and rankings may drop"],
+      ],
+    },
+  ]}
+/>
 
 ## EEAT: The Modern Layer on Top of All This
 

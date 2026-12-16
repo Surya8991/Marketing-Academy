@@ -1,0 +1,92 @@
+.matrix {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
+}
+.chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+}
+.xAxis, .yAxis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--secondary);
+  font-weight: 500;
+}
+.xAxis { grid-column: 2; }
+.yAxis { writing-mode: vertical-rl; rotate: 180deg; }
+.plot {
+  position: relative;
+  height: 20rem;
+  border-radius: 0.75rem;
+}
+.plot svg, .quadrants {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.quadrants {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  text-align: center;
+  text-wrap: balance;
+}
+.quadrants strong {
+  align-self: end;
+  padding: 0 0.25rem 1rem;
+  line-height: 1.2;
+}
+.point {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--background);
+  background: var(--foreground);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.plot .point {
+  position: absolute;
+  translate: -50% 50%;
+}
+.key { display: grid; gap: 0.875rem; }
+.key li { display: flex; align-items: center; gap: 0.625rem; }
+@container (min-width: 26rem) {
+  .key { grid-template-columns: repeat(2, 1fr); }
+}
+@container (min-width: 36rem) {
+  .matrix { grid-template-columns: 1fr 11rem; gap: 1.5rem; }
+  .key { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+.dates, .note, .tasks p {
+  font-size: 0.9375rem;
+  color: var(--secondary);
+}
+.dates { margin: -0.75rem 0 1rem; }
+.tasks li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.625rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-top: var(--rule);
+}
+.tasks li > span { font-variant-numeric: tabular-nums; text-align: right; }
+.tasks p { margin-top: 0.125rem; font-size: 0.875rem; }
+.tasks svg { grid-area: 2 / 1 / 3 / -1; color: var(--secondary); }
+.tasks li:nth-child(3) svg, .tasks li:nth-child(4) svg { color: var(--foreground); }
+.tasks li:last-child svg { color: var(--accent); }
+.note { border-top: var(--rule); padding-top: 1rem; }
+@container (min-width: 34rem) {
+  .tasks li { grid-template-columns: 12rem 1fr 4.25rem; gap: 1rem; }
+  .tasks svg { grid-area: auto; }
+}

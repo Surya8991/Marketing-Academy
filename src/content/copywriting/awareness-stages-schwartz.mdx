@@ -56,17 +56,22 @@ The reader already wants your product specifically. They just need the final nud
 - **Headline strategy:** lead with the offer itself. Name, price, and urgency, nothing else needed.
 - **Illustrative example.** “Save 40% on the annual plan through Friday.”
 
-<Mermaid chart={`flowchart LR
-    U["Unaware\nNo problem felt"] --> PA["Problem Aware\nFeels the pain"]
-    PA --> SA["Solution Aware\nShopping categories"]
-    SA --> PrA["Product Aware\nKnows your brand"]
-    PrA --> MA["Most Aware\nReady to buy"]
-
-    U -.->|"Headline: story, question, shock"| U
-    PA -.->|"Headline: name the pain"| PA
-    SA -.->|"Headline: lead with outcome"| SA
-    PrA -.->|"Headline: lead with proof"| PrA
-    MA -.->|"Headline: lead with the offer"| MA`} />
+<LessonFlow
+  title="Choose the headline for each awareness stage"
+  icon="Megaphone"
+  blocks={[
+    {
+      symbols: ["UserRound", "Lightbulb", "Split", "Search", "ShoppingCart"],
+      steps: [
+        ["Unaware", "Feels no problem. Open with a story, question or shock."],
+        ["Problem aware", "Feels the pain. Name it in the headline."],
+        ["Solution aware", "Compares categories. Lead with the outcome."],
+        ["Product aware", "Knows your brand. Lead with proof."],
+        ["Most aware", "Ready to buy. Lead with the offer."],
+      ],
+    },
+  ]}
+/>
 
 Notice the direction only runs one way in a single piece of copy. You cannot jump a reader from Unaware to Most Aware in one headline. You can only meet them where they already are, then walk them one stage further.
 

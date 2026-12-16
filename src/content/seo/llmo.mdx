@@ -64,14 +64,28 @@ There are two stages you need to win.
 
 **Stage 2, Inference-time retrieval.** When an AI runs a live search (Perplexity always does; ChatGPT and Gemini do when grounded), your page must be crawlable, extractable, and shaped like an answer.
 
-<Mermaid chart={`flowchart TD
-  A[Brand visible across web] --> B[AI training corpus]
-  A --> C[Live retrieval at query time]
-  B --> D[Model picks 3 to 5 sources]
-  C --> D
-  E[On-page: stats, quotes, tables] --> C
-  F[Crawl access: robots.txt open] --> C
-  D --> G[Your brand cited in answer]`} />
+<VerticalFlow
+  title="How AI models find brands to cite"
+  icon="Search"
+  nodes={{
+    "A": "Brand visible across web",
+    "B": "AI training corpus",
+    "C": "Live retrieval at query time",
+    "D": "Model picks 3 to 5 sources",
+    "E": "On-page: stats, quotes, tables",
+    "F": "Crawl access: robots.txt open",
+    "G": "Your brand cited in answer"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["B","D"],
+    ["C","D"],
+    ["E","C"],
+    ["F","C"],
+    ["D","G"]
+  ]}
+/>
 
 The Princeton/IIT Delhi GEO study tested 10,000 queries and nine different optimization strategies. Key findings:
 

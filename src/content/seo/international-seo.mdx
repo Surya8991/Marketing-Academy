@@ -53,15 +53,27 @@ A trading platform audited by SEO firm SeoProfy had 120,000 pages with over 100 
 
 Before you touch a single hreflang tag, you need to decide how your URLs will be structured. This is the biggest architectural decision in international SEO, and it is hard to reverse later.
 
-<Mermaid chart={`
-flowchart TD
-  A[International SEO: Pick URL Structure] --> B[ccTLD<br/>nike.fr / ikea.de]
-  A --> C[Subfolder<br/>example.com/fr/]
-  A --> D[Subdomain<br/>fr.example.com]
-  B --> E[Strongest geo signal<br/>Most expensive]
-  C --> F[Inherits domain authority<br/>Best for most companies]
-  D --> G[Google treats as<br/>separate site: avoid]
-`} />
+<VerticalFlow
+  title="Choosing an international URL structure"
+  icon="Globe"
+  nodes={{
+    "A": "International SEO: Pick URL Structure",
+    "B": "ccTLD\nnike.fr / ikea.de",
+    "C": "Subfolder\nexample.com/fr/",
+    "D": "Subdomain\nfr.example.com",
+    "E": "Strongest geo signal\nMost expensive",
+    "F": "Inherits domain authority\nBest for most companies",
+    "G": "Google treats as\nseparate site: avoid"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","F"],
+    ["D","G"]
+  ]}
+/>
 
 **ccTLD (Country-Code Top-Level Domain):** A separate domain per country, like `amazon.fr` or `booking.de`. This sends the strongest geographic signal to Google. The downside: each domain starts with zero authority and you need a separate SEO strategy for each one. Best for large enterprises with dedicated local teams and big budgets.
 
@@ -131,16 +143,24 @@ Proper localization includes:
 
 ## The International SEO Workflow
 
-<Mermaid chart={`
-flowchart LR
-  A[Validate demand<br/>in target country] --> B[Choose URL<br/>structure]
-  B --> C[Set up hreflang<br/>on all pages]
-  C --> D[Native keyword<br/>research per locale]
-  D --> E[Localize content<br/>not just translate]
-  E --> F[Build local<br/>backlinks]
-  F --> G[Monitor GSC<br/>for hreflang errors]
-  G --> A
-`} />
+<LessonFlow
+  title="Taking search into a new market"
+  icon="Globe"
+  blocks={[
+    {
+      steps: [
+        "Validate demand in the target country",
+        "Choose a URL structure",
+        "Set up hreflang on all pages",
+        "Research keywords in each local language",
+        "Adapt content to local needs as you translate",
+        "Build local backlinks",
+        "Monitor Search Console for hreflang issues",
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 **Step 1, Validate demand first:** Before building anything, check Google Search Console for organic impressions from your target countries on your existing English pages. If you are already getting 5,000+ monthly impressions from Germany with zero German content, that is proof of latent demand worth investing in.
 

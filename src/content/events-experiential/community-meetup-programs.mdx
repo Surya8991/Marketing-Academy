@@ -34,14 +34,27 @@ Recruit ambassadors from people already organizing informally, a Slack channel a
 
 Chapter budgets are deliberately small and predictable, not scaled like a corporate event. The typical package covers three things: a venue or catering reimbursement per event, swag or merchandise credits, and direct access, office hours, early feature previews, a direct Slack channel to your team.
 
-<Mermaid chart={`graph TD
-    A[Central program] --> B[Chapter budget\nvenue + swag credits]
-    A --> C[Renewal criteria\nmust stay active]
-    A --> D[Direct access\noffice hours, previews]
-    B --> E[Local organizer\nruns the meetup]
-    C --> E
-    D --> E
-    E --> F[Organic word of mouth\nnot a lead-gen report]`} />
+<VerticalFlow
+  title="Running local meetups"
+  icon="Users"
+  nodes={{
+    "A": "Central program",
+    "B": "Chapter budget\nvenue + swag credits",
+    "C": "Renewal criteria\nmust stay active",
+    "D": "Direct access\noffice hours, previews",
+    "E": "Local organizer\nruns the meetup",
+    "F": "Organic word of mouth\nnot a lead-gen report"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["B","E"],
+    ["C","E"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Keep the reimbursement process light, a simple expense form beats a procurement process every time a volunteer organizer has to use it. The moment the paperwork costs more of their time than the event does, ambassadors quietly stop applying for reimbursement and eventually stop organizing.
 

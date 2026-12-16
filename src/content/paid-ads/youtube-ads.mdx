@@ -58,16 +58,30 @@ Because Google owns both the ad platform and YouTube, you can combine intent sig
 
 **In-feed ads** can appear on the YouTube homepage or in search results. A viewer can click the thumbnail, and [Google also measures qualifying inline autoplay views](https://support.google.com/google-ads/answer/2375431).
 
-<Mermaid chart={`
-flowchart TD
-  A[Campaign Goal] --> B{Awareness or Action?}
-  B -->|Brand Awareness| C[Bumper or\nNon-skippable ad]
-  B -->|Consideration| D[Skippable In-Stream\nor In-Feed]
-  B -->|Conversions| E[Demand Gen\nYouTube channels]
-  C --> F[Measure: Brand Lift\nAd Recall]
-  D --> G[Measure: View Rate\nSite Visits]
-  E --> H[Measure: CPA\nROAS]
-`} />
+<VerticalFlow
+  title="Matching YouTube ads to campaign goals"
+  icon="Megaphone"
+  nodes={{
+    "A": "Campaign Goal",
+    "B": "Awareness or Action?",
+    "C": "Bumper or Non-skippable ad",
+    "D": "Skippable In-Stream or In-Feed",
+    "E": "Demand Gen YouTube channels",
+    "F": "Measure: Brand Lift Ad Recall",
+    "G": "Measure: View Rate Site Visits",
+    "H": "Measure: CPA ROAS"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Brand Awareness"],
+    ["B","D","Consideration"],
+    ["B","E","Conversions"],
+    ["C","F"],
+    ["D","G"],
+    ["E","H"]
+  ]}
+/>
 
 ---
 
@@ -135,13 +149,22 @@ Use [Google’s ABCD framework](https://support.google.com/google-ads/answer/147
 - **Connection.** Show a commuter picking up the order on the way to work.
 - **Direction.** Invite viewers to order ahead.
 
-<Mermaid chart={`
-flowchart LR
-  A["A: Attention\nOpen with the product"] --> B["B: Branding\nShow the shop name"]
-  B --> C["C: Connection\nShow the morning routine"]
-  C --> D["D: Direction\nInvite an order"]
-  D --> E["Test a second opening"]
-`} />
+<LessonFlow
+  title="The ABCD model for a video ad"
+  icon="Megaphone"
+  blocks={[
+    {
+      symbols: ["Megaphone", "BadgeCheck", "Heart", "MousePointerClick"],
+      steps: [
+        ["A · Attention", "Open with the product"],
+        ["B · Branding", "Show the shop name"],
+        ["C · Connection", "Show the morning routine"],
+        ["D · Direction", "Invite an order"],
+      ],
+      result: "Test a second opening.",
+    },
+  ]}
+/>
 
 ---
 

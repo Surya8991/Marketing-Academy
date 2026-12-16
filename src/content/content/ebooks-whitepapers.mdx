@@ -40,15 +40,31 @@ The format is not declining, it is becoming more selective. Generic assets get i
 
 Creating a gated asset that converts requires getting six things right in sequence.
 
-<Mermaid chart={`flowchart TD
-  A[Find a high-intent topic] --> B[Research: data, quotes, case studies]
-  B --> C[Write tight, structured content]
-  C --> D[Design the PDF for credibility]
-  D --> E[Build a landing page with short form]
-  E --> F[Drive traffic: LinkedIn, ads, SEO, email]
-  F --> G[Reader fills form and downloads]
-  G --> H[Automated nurture sequence begins]
-  H --> I[Sales qualifying call or demo]`} />
+<VerticalFlow
+  title="Producing a long-form guide"
+  icon="FileText"
+  nodes={{
+    "A": "Find a high-intent topic",
+    "B": "Research: data, quotes, case studies",
+    "C": "Write tight, structured content",
+    "D": "Design the PDF for credibility",
+    "E": "Build a landing page with short form",
+    "F": "Drive traffic: LinkedIn, ads, SEO, email",
+    "G": "Reader fills form and downloads",
+    "H": "Automated nurture sequence begins",
+    "I": "Sales qualifying call or demo"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 ### Step 1: Find a High-Intent Topic
 

@@ -90,17 +90,31 @@ Reddit is not the only forum Google surfaces. The right platform depends entirel
 
 Prioritise the platform where your buyers already have discussions happening. A presence spread thin across five forums is weaker than deep engagement on one.
 
-<Mermaid chart={`graph TD
-  A[Target Keyword] --> B{Query Intent}
-  B -->|Reviews / Best X / vs| C[Reddit]
-  B -->|How-to / What is| D[Quora]
-  B -->|Technical / Dev tools| E[Stack Overflow or HN]
-  B -->|SaaS / Startup tools| F[IndieHackers or PH]
-  C --> G[Google Rank + AI Citation]
-  D --> G
-  E --> G
-  F --> G
-`} />
+<VerticalFlow
+  title="Choosing a forum for a keyword"
+  icon="Search"
+  nodes={{
+    "A": "Target Keyword",
+    "B": "Query Intent",
+    "C": "Reddit",
+    "D": "Quora",
+    "E": "Stack Overflow or HN",
+    "F": "IndieHackers or PH",
+    "G": "Google Rank + AI Citation"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Reviews / Best X / vs"],
+    ["B","D","How-to / What is"],
+    ["B","E","Technical / Dev tools"],
+    ["B","F","SaaS / Startup tools"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"]
+  ]}
+/>
 
 ## Measuring Forum SEO Impact
 

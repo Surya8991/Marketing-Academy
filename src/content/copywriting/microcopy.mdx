@@ -107,17 +107,34 @@ A new team channel might say "Nobody else has joined this channel yet" and offer
 
 ## The Decision Framework
 
-<Mermaid chart={`flowchart TD
-    A[User encounters a UI string] --> B{What is the user's state?}
-    B --> C[About to act]
-    B --> D[Mid-task / filling a form]
-    B --> E[Just failed]
-    B --> F[Nothing here yet]
-    C --> G[Button label: outcome-centric verb phrase]
-    D --> H[Helper text + reassurance + live validation]
-    E --> I[Error: what went wrong + how to fix it]
-    F --> J[Empty state: explain + prompt next action]
-`} />
+<VerticalFlow
+  title="What happens when users read microcopy"
+  icon="FileText"
+  nodes={{
+    "A": "User encounters a UI string",
+    "B": "What is the user's state?",
+    "C": "About to act",
+    "D": "Mid-task / filling a form",
+    "E": "Just failed",
+    "F": "Nothing here yet",
+    "G": "Button label: outcome-centric verb phrase",
+    "H": "Helper text + reassurance + live validation",
+    "I": "Error: what went wrong + how to fix it",
+    "J": "Empty state: explain + prompt next action"
+  }}
+  decisions={["B"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["B","D"],
+    ["B","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"],
+    ["F","J"]
+  ]}
+/>
 
 ---
 

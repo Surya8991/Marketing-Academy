@@ -73,13 +73,26 @@ The rule of thumb from founders who have been burned: if a competitor reading th
 
 ## Why It Works: The Trust and Attention Payoff
 
-<Mermaid chart={`graph TD
-  A[Share real number or decision] --> B[Audience verifies it is true]
-  B --> C[Trust compounds faster than polished content]
-  C --> D[Strangers follow the story, not just the product]
-  D --> E[Followers convert to users, customers, hires]
-  E --> F[Milestones become shareable proof]
-  F --> A`} />
+<VerticalFlow
+  title="How sharing progress builds trust"
+  icon="ChartNoAxesCombined"
+  nodes={{
+    "A": "Share real number or decision",
+    "B": "Audience verifies it is true",
+    "C": "Trust compounds faster than polished content",
+    "D": "Strangers follow the story, not just the product",
+    "E": "Followers convert to users, customers, hires",
+    "F": "Milestones become shareable proof"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","A"]
+  ]}
+/>
 
 Specificity is what makes the loop spin. A round number like "growing fast" is forgettable. A precise number like "$38K this month, up 9% from last" is the kind of detail people screenshot and share, because it reads as evidence, not marketing.
 

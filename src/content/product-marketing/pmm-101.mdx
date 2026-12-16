@@ -97,18 +97,23 @@ After launch, PMMs measure whether the story is working. Metrics vary by company
 
 ## The 5-Stage PMM Cycle
 
-<Mermaid chart={`graph LR
-  A[Discovery] --> B[Positioning]
-  B --> C[Launch]
-  C --> D[Enablement]
-  D --> E[Analysis]
-  E --> A
-  style A fill:#6366f1,color:#fff
-  style B fill:#8b5cf6,color:#fff
-  style C fill:#ec4899,color:#fff
-  style D fill:#f59e0b,color:#fff
-  style E fill:#10b981,color:#fff
-`} />
+<LessonFlow
+  title="The product marketing cycle"
+  icon="RefreshCw"
+  blocks={[
+    {
+      symbols: ["Search", "Target", "Megaphone", "BookOpen", "ChartColumn"],
+      steps: [
+        "Discovery",
+        "Positioning",
+        "Launch",
+        "Enablement",
+        "Analysis",
+      ],
+      loopTo: 1,
+    },
+  ]}
+/>
 
 ## Core PMM Deliverables
 

@@ -57,12 +57,25 @@ Nassim Taleb calls the general shape of this failure "iatrogenics": harm caused 
   source="https://thehustle.co/01072021-uber-ad-fraud"
 />
 
-<Mermaid chart={`graph TD
-    A[Proposed action:\n"heavy discount to hit Q4 number"] --> B[First-order effect\n"revenue lift this quarter"]
-    B --> C[And then what?\n"customers learn to wait for sales"]
-    C --> D[And then what?\n"full-price demand shrinks structurally"]
-    D --> E[And then what?\n"gross margin permanently lower"]
-    E --> F[Compare cost of Q4 miss\nvs. cost of long-term margin loss]`} />
+<VerticalFlow
+  title="Tracing second-order effects"
+  icon="Brain"
+  nodes={{
+    "A": "Proposed action:\n\"heavy discount to hit Q4 number\"",
+    "B": "First-order effect\n\"revenue lift this quarter\"",
+    "C": "And then what?\n\"customers learn to wait for sales\"",
+    "D": "And then what?\n\"full-price demand shrinks structurally\"",
+    "E": "And then what?\n\"gross margin permanently lower\"",
+    "F": "Compare cost of Q4 miss\nvs. cost of long-term margin loss"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 The drill is the boxes on the right: ask "and then what?" at least twice after every proposed action. Three times is better.
 

@@ -60,16 +60,31 @@ The friction audit does not care how beautiful your design is. It only cares whe
 
 The audit combines quantitative data (where people stop) with qualitative research (why they stop). Neither alone is enough. Data tells you what is broken; recordings and surveys tell you why.
 
-<Mermaid chart={`flowchart TD
-    A[1. Map the full funnel] --> B[2. Pull drop-off data from analytics]
-    B --> C[3. Watch session recordings]
-    C --> D[4. Run exit surveys]
-    D --> E[5. Build the friction inventory]
-    E --> F[6. Prioritize by impact and effort]
-    F --> G{Fix and A/B test}
-    G -- Improved --> H[Document win. Move to next point.]
-    G -- No change --> C
-`} />
+<VerticalFlow
+  title="Finding friction across the funnel"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "1. Map the full funnel",
+    "B": "2. Pull drop-off data from analytics",
+    "C": "3. Watch session recordings",
+    "D": "4. Run exit surveys",
+    "E": "5. Build the friction inventory",
+    "F": "6. Prioritize by impact and effort",
+    "G": "Fix and A/B test",
+    "H": "Document win. Move to next point."
+  }}
+  decisions={["G"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H","Improved"],
+    ["G","C","No change"]
+  ]}
+/>
 
 ### Step 1: Map the Full Funnel
 

@@ -76,12 +76,25 @@ The card fishbowl, a bowl visitors drop a business card into for a prize drawing
 
 Modern lead capture fixes this by tying data collection to something the visitor is already doing. A badge scan to start a demo, an NFC tap to join a contest, an app that logs the qualifying conversation, all give sales a reason to follow up beyond "we met at a show."
 
-<Mermaid chart={`graph TD
-    A[Visitor engages\ndemo, game, conversation] --> B[Badge scan or NFC tap\ncaptures contact + context]
-    B --> C[Staff logs 2 qualifying notes\nrole, timeline, fit]
-    C --> D[Synced to CRM in real time]
-    D --> E[Lead scored by engagement\nnot just contact info]
-    E --> F[Sales follows up\nwithin 24-48 hours]`} />
+<VerticalFlow
+  title="From booth visit to follow-up"
+  icon="CalendarDays"
+  nodes={{
+    "A": "Visitor engages\ndemo, game, conversation",
+    "B": "Badge scan or NFC tap\ncaptures contact + context",
+    "C": "Staff logs 2 qualifying notes\nrole, timeline, fit",
+    "D": "Synced to CRM in real time",
+    "E": "Lead scored by engagement\nnot just contact info",
+    "F": "Sales follows up\nwithin 24-48 hours"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"]
+  ]}
+/>
 
 Real-time CRM sync matters more than it sounds. A lead logged and followed up within 48 hours converts at a meaningfully higher rate than one that sits in a spreadsheet until the team is back in the office. Confirm your lead-capture app works offline too, convention center Wi-Fi fails constantly, and a lost scan is a lost lead.
 

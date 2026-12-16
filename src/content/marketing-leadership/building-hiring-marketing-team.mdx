@@ -28,11 +28,23 @@ The mistake is hiring in the order roles sound important, not the order the busi
 
 **30+ people, specialist and leadership layer.** This is where dedicated product marketing, marketing ops, and a people-manager layer start to earn their cost, because coordination overhead now exceeds what one generalist can absorb alone.
 
-<Mermaid chart={`graph TD
-    A[0 marketers\nfounder-led] --> B[1st hire\ngrowth generalist]
-    B --> C[Evidence: which channel worked?]
-    C --> D[2nd-3rd hires\nspecialize in what worked]
-    D --> E[30+ people\nops, PMM, managers]`} />
+<VerticalFlow
+  title="Building a marketing team"
+  icon="Users"
+  nodes={{
+    "A": "0 marketers\nfounder-led",
+    "B": "1st hire\ngrowth generalist",
+    "C": "Evidence: which channel worked?",
+    "D": "2nd-3rd hires\nspecialize in what worked",
+    "E": "30+ people\nops, PMM, managers"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"]
+  ]}
+/>
 
 ## Writing Job Descriptions That Attract the Right People
 

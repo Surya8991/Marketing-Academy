@@ -49,14 +49,28 @@ The problem is supply-side: B2B marketers grew thought leadership budgets by 53%
 
 The process has six steps. Each one is harder than it looks.
 
-<Mermaid chart={`graph TD
-    A[Define a single defensible POV] --> B[Anchor in proprietary data or lived experience]
-    B --> C[Choose one named author, not a brand voice]
-    C --> D[Publish on a fixed cadence]
-    D --> E[Distribute harder than you write]
-    E --> F[Measure pipeline influence, not pageviews]
-    F --> G[Refine the POV based on what prospects quote back]
-    G --> A`} />
+<VerticalFlow
+  title="Building a point of view"
+  icon="FileText"
+  nodes={{
+    "A": "Define a single defensible POV",
+    "B": "Anchor in proprietary data or lived experience",
+    "C": "Choose one named author, not a brand voice",
+    "D": "Publish on a fixed cadence",
+    "E": "Distribute harder than you write",
+    "F": "Measure pipeline influence, not pageviews",
+    "G": "Refine the POV based on what prospects quote back"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","A"]
+  ]}
+/>
 
 ### Step 1, Pick One Defensible POV
 

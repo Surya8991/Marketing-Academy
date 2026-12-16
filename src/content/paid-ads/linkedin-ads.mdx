@@ -79,24 +79,43 @@ LinkedIn's Campaign Manager (the tool where you build and manage campaigns) has 
 
 When you set up a campaign, you choose an objective first: Awareness, Consideration, or Conversion. The objective controls which ad formats and bidding options LinkedIn shows you.
 
-<Mermaid chart={`
-flowchart TD
-  A[Define Your ICP\nJob title + seniority\n+ company size] --> B[Build Audience\nin Campaign Manager]
-  B --> C{Audience\nSize?}
-  C -->|Under 10k, too narrow| D[Broaden filters\nor add lookalikes]
-  C -->|50k to 500k, ideal| E[Pick Ad Format]
-  D --> B
-  E --> F[Sponsored Content\nor Lead Gen Form]
-  E --> G[Message Ads\nor Dynamic Ads]
-  F --> H[Set Bid + Budget\nCPC or CPL]
-  G --> H
-  H --> I[Launch Campaign]
-  I --> J{Weekly Review}
-  J -->|CPL too high| K[Test new creative\nor narrow audience]
-  J -->|CPL on target| L[Scale budget\nor expand audience]
-  K --> I
-  L --> I
-`} caption="LinkedIn Ads campaign flow from audience definition through launch and optimization" />
+<VerticalFlow
+  title="Launching a LinkedIn campaign"
+  icon="Megaphone"
+  nodes={{
+    "A": "Define Your ICP Job title + seniority + company size",
+    "B": "Build Audience in Campaign Manager",
+    "C": "Audience Size?",
+    "D": "Broaden filters or add lookalikes",
+    "E": "Pick Ad Format",
+    "F": "Sponsored Content or Lead Gen Form",
+    "G": "Message Ads or Dynamic Ads",
+    "H": "Set Bid + Budget CPC or CPL",
+    "I": "Launch Campaign",
+    "J": "Weekly Review",
+    "K": "Test new creative or narrow audience",
+    "L": "Scale budget or expand audience"
+  }}
+  decisions={["C","J"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Under 10k, too narrow"],
+    ["C","E","50k to 500k, ideal"],
+    ["D","B"],
+    ["E","F"],
+    ["E","G"],
+    ["F","H"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K","CPL too high"],
+    ["J","L","CPL on target"],
+    ["K","I"],
+    ["L","I"]
+  ]}
+  caption="LinkedIn Ads campaign flow from audience definition through launch and optimization"
+/>
 
 ---
 
@@ -204,15 +223,30 @@ If you have a limited budget, Q1 and Q2 give you the most bang for your spend. S
 
 Not every campaign should ask for a sale on first contact. B2B buying cycles are long. A structured funnel approach works better:
 
-<Mermaid chart={`
-flowchart LR
-  A[Awareness\nThought leadership\nVideo ads] --> B[Consideration\nCase studies\nWebinar invites]
-  B --> C[Decision\nLead Gen Form\nFree trial offer]
-  C --> D[CRM + Sales\nFollow-up sequence]
-  D --> E[Closed Deal]
-  F[Retargeting\nInsight Tag visitors] --> B
-  G[Matched Audiences\nTarget account list] --> A
-`} caption="A three-stage LinkedIn Ads funnel from awareness through closed deal" />
+<LessonFlow
+  title="From a LinkedIn audience to a closed deal"
+  icon="Users"
+  caption="A three-stage LinkedIn Ads funnel from awareness through closed deal"
+  blocks={[
+    {
+      heading: "Where each audience enters",
+      routes: [
+        [["Matched Audiences", "Target account list"], "Enter at awareness"],
+        [["Retargeting", "Insight Tag visitors"], "Enter at consideration"],
+      ],
+    },
+    {
+      symbols: ["Megaphone", "BookOpen", "FileText", "Database", "BadgeCheck"],
+      steps: [
+        ["Awareness", "Thought leadership and video ads"],
+        ["Consideration", "Case studies and webinar invitations"],
+        ["Decision", "Lead Gen Form and free trial offer"],
+        ["CRM and sales", "Follow-up sequence"],
+        "Closed deal",
+      ],
+    },
+  ]}
+/>
 
 **Top of funnel (Awareness):** Video ads and thought leadership posts. Goal is impressions and brand recall, not clicks. Use CPM bidding. Keep the ask light (no forms).
 

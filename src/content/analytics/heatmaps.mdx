@@ -56,15 +56,31 @@ A move map tracks cursor movements on desktop. Someone can leave the pointer ove
 
 An attention map can estimate how long parts of a page remain visible. Check how your tool defines attention before treating a long pause as a sign of interest.
 
-<Mermaid chart={`flowchart TD
-  A[Heatmap Types] --> B[Click Map]
-  A --> C[Scroll Map]
-  A --> D[Move Map]
-  A --> E[Attention Map]
-  B --> F[Where do users click?]
-  C --> G[How far do users scroll?]
-  D --> H[What do users look at?]
-  E --> I[Where is attention focused?]`} />
+<VerticalFlow
+  title="Choosing a heatmap"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Heatmap Types",
+    "B": "Click Map",
+    "C": "Scroll Map",
+    "D": "Move Map",
+    "E": "Attention Map",
+    "F": "Where do users click?",
+    "G": "How far do users scroll?",
+    "H": "What do users look at?",
+    "I": "Where is attention focused?"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","G"],
+    ["D","H"],
+    ["E","I"]
+  ]}
+/>
 
 ---
 
@@ -108,15 +124,25 @@ On pages with less text (like landing pages or homepages), users scan left to ri
 
 ## Reading a Heatmap: A Step-by-Step Process
 
-<Mermaid chart={`flowchart LR
-  A[Install Tool] --> B[Collect Comparable Sessions]
-  B --> C[Filter by Device]
-  C --> D[Check Click Map]
-  D --> E[Check Scroll Map]
-  E --> F[Identify Biggest Problems]
-  F --> G[Form Hypothesis]
-  G --> H[Run A/B Test]
-  H --> I[Measure Results]`} />
+<LessonFlow
+  title="From a heatmap to an A/B test"
+  icon="MousePointerClick"
+  blocks={[
+    {
+      steps: [
+        "Install the tool",
+        "Collect comparable sessions",
+        "Filter by device",
+        "Check the click map",
+        "Check the scroll map",
+        "Identify the biggest problems",
+        "Form a hypothesis",
+        "Run an A/B test",
+        "Measure results",
+      ],
+    },
+  ]}
+/>
 
 ### Step 1, Install the tool and wait for data
 

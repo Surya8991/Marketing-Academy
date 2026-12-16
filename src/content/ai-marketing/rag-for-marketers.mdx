@@ -74,12 +74,26 @@ The system searches the vector database for the passages most semantically relev
 **Step 4: Generate**
 The AI model receives both the original query AND the retrieved text chunks as context. It generates its response using those retrieved passages as grounding. The output cites your documents, not the open internet.
 
-<Mermaid chart={`flowchart TD
-  A["Your Documents\nbrand guide, product docs, FAQs, compliance"] --> B["Vector Database\ntext converted to embeddings"]
-  B --> C{"Retrieval Engine\nfinds semantically relevant chunks"}
-  D["User Query\ne.g. write a CFO-targeted subject line"] --> C
-  C --> E["AI Model\nquery + retrieved context combined"]
-  E --> F["Output\non-brand, accurate, traceable to your docs"]`} />
+<VerticalFlow
+  title="How retrieval grounds an answer"
+  icon="Database"
+  nodes={{
+    "A": "Your Documents\nbrand guide, product docs, FAQs, compliance",
+    "B": "Vector Database\ntext converted to embeddings",
+    "C": "Retrieval Engine\nfinds semantically relevant chunks",
+    "D": "User Query\ne.g. write a CFO-targeted subject line",
+    "E": "AI Model\nquery + retrieved context combined",
+    "F": "Output\non-brand, accurate, traceable to your docs"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["D","C"],
+    ["C","E"],
+    ["E","F"]
+  ]}
+/>
 
 ### Document Types to Prioritize
 

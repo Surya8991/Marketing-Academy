@@ -51,19 +51,38 @@ Within marketing email, there is a second axis: **broadcast** vs. **automation**
 
 Understanding these two axes gives you the mental model that underlies every email strategy.
 
-<Mermaid chart={`flowchart TD
-    A[Planned email] --> B{Primary purpose?}
-    B -->|Complete a transaction| C[Transactional Email]
-    B -->|Promote an offer| D[Marketing Email]
-    D --> E{One-time or triggered?}
-    E -->|One-time send to segment or full list| F[Broadcast]
-    E -->|Triggered by condition or behavior| G[Automation Sequence]
-    F --> H[Newsletter / Promo / Announcement]
-    G --> I[Welcome Series / Drip / Re-engagement]
-    C --> J[Order Confirm / Password Reset / Receipt]
-    H --> K[Measure: Open Rate, CTR, Revenue]
-    I --> K
-    J --> K`} />
+<VerticalFlow
+  title="Planning an email send"
+  icon="Mail"
+  nodes={{
+    "A": "Planned email",
+    "B": "Primary purpose?",
+    "C": "Transactional Email",
+    "D": "Marketing Email",
+    "E": "One-time or triggered?",
+    "F": "Broadcast",
+    "G": "Automation Sequence",
+    "H": "Newsletter / Promo / Announcement",
+    "I": "Welcome Series / Drip / Re-engagement",
+    "J": "Order Confirm / Password Reset / Receipt",
+    "K": "Measure: Open Rate, CTR, Revenue"
+  }}
+  decisions={["B","E"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Complete a transaction"],
+    ["B","D","Promote an offer"],
+    ["D","E"],
+    ["E","F","One-time send to segment or full list"],
+    ["E","G","Triggered by condition or behavior"],
+    ["F","H"],
+    ["G","I"],
+    ["C","J"],
+    ["H","K"],
+    ["I","K"],
+    ["J","K"]
+  ]}
+/>
 
 A modern email program has four layers. Build them in this order:
 

@@ -44,15 +44,29 @@ The format has survived a century of media shifts because it maps precisely to h
 
 ## How It Works: The 8-Part Playbook
 
-<Mermaid chart={`graph TD
-  A["1. Headline: Stop the scroll, earn the next sentence"] --> B["2. Lead: Confirm, agitate, hint at solution"]
-  B --> C["3. Story: Build empathy and credibility"]
-  C --> D["4. Mechanism: Name what makes you different"]
-  D --> E["5. Proof Stack: Testimonials, data, case studies"]
-  E --> F["6. Offer Stack: Build perceived value before price"]
-  F --> G["7. Guarantee: Transfer all risk to yourself"]
-  G --> H["8. Close: One action, one button, one moment"]
-`} />
+<VerticalFlow
+  title="The structure of a sales letter"
+  icon="FileText"
+  nodes={{
+    "A": "1. Headline: Stop the scroll, earn the next sentence",
+    "B": "2. Lead: Confirm, agitate, hint at solution",
+    "C": "3. Story: Build empathy and credibility",
+    "D": "4. Mechanism: Name what makes you different",
+    "E": "5. Proof Stack: Testimonials, data, case studies",
+    "F": "6. Offer Stack: Build perceived value before price",
+    "G": "7. Guarantee: Transfer all risk to yourself",
+    "H": "8. Close: One action, one button, one moment"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 ### Step 1: The Headline
 

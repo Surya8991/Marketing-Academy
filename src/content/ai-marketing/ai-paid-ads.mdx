@@ -32,18 +32,36 @@ This is not about replacing creative thinking. It is about removing the producti
 
 ## Where AI Fits in the Paid Ads Workflow
 
-<Mermaid chart={`graph TD
-    A[Campaign Goal] --> B[Audience Research with AI]
-    B --> C[Creative Brief: 4 concepts]
-    C --> D[AI Copy Generation: 16+ variants]
-    D --> E[Platform AI: smart bidding + placement]
-    E --> F{Learning Phase Complete?}
-    F -->|Yes, 50 conversions / 7 days| G[Analyze Winners]
-    F -->|No, budget too low| H[Increase Budget or Extend Window]
-    H --> F
-    G --> I[Scale Winners: pause losers]
-    I --> J[Refresh Creative at 4 weeks]
-    J --> C`} />
+<VerticalFlow
+  title="Using AI in a paid campaign"
+  icon="Zap"
+  nodes={{
+    "A": "Campaign Goal",
+    "B": "Audience Research with AI",
+    "C": "Creative Brief: 4 concepts",
+    "D": "AI Copy Generation: 16+ variants",
+    "E": "Platform AI: smart bidding + placement",
+    "F": "Learning Phase Complete?",
+    "G": "Analyze Winners",
+    "H": "Increase Budget or Extend Window",
+    "I": "Scale Winners: pause losers",
+    "J": "Refresh Creative at 4 weeks"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Yes, 50 conversions / 7 days"],
+    ["F","H","No, budget too low"],
+    ["H","F"],
+    ["G","I"],
+    ["I","J"],
+    ["J","C"]
+  ]}
+/>
 
 ---
 

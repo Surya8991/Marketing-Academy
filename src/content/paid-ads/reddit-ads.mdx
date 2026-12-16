@@ -55,17 +55,33 @@ The catch: engagement is fragmented. Broad targeting wastes every dollar. The mo
 
 ## How Reddit Ads Works: The Process
 
-<Mermaid chart={`flowchart TD
-    A[Pick 5-15 subreddits] --> B[Layer keyword targeting]
-    B --> C[Write native-style creative]
-    C --> D[Install Reddit Pixel]
-    D --> E[Launch with manual CPC bid]
-    E --> F{Got 50+ conversions?}
-    F -- No --> G[Keep manual CPC, keep testing]
-    F -- Yes --> H[Switch to oCPM Conversions]
-    G --> F
-    H --> I[Scale budget + retarget]
-`} />
+<VerticalFlow
+  title="Planning a Reddit campaign"
+  icon="Megaphone"
+  nodes={{
+    "A": "Pick 5-15 subreddits",
+    "B": "Layer keyword targeting",
+    "C": "Write native-style creative",
+    "D": "Install Reddit Pixel",
+    "E": "Launch with manual CPC bid",
+    "F": "Got 50+ conversions?",
+    "G": "Keep manual CPC, keep testing",
+    "H": "Switch to oCPM Conversions",
+    "I": "Scale budget + retarget"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["G","F"],
+    ["H","I"]
+  ]}
+/>
 
 ### Step 1: Pick 5-15 Subreddits, Not 50
 
@@ -192,15 +208,20 @@ Reddit gives you several ways to narrow your audience. Use them in combination:
 
 ## Campaign Structure That Works
 
-<Mermaid chart={`flowchart LR
-    A[Campaign: Objective] --> B[Ad Group 1: Subreddit A+B]
-    A --> C[Ad Group 2: Subreddit C+D]
-    A --> D[Ad Group 3: Retargeting]
-    B --> E[Creative 1: Native text]
-    B --> F[Creative 2: Meme/screenshot]
-    C --> G[Creative 1: Native text]
-    D --> H[Creative: Product-specific]
-`} />
+<LessonFlow
+  title="How a Reddit campaign branches"
+  icon="Network"
+  blocks={[
+    {
+      heading: "One campaign objective, three ad groups",
+      routes: [
+        [["Ad group 1", "Subreddits A and B"], "Native text and a meme or screenshot"],
+        [["Ad group 2", "Subreddits C and D"], "Native text"],
+        [["Ad group 3", "Retargeting"], "Product-specific creative"],
+      ],
+    },
+  ]}
+/>
 
 Run separate ad groups per subreddit cluster so you can see which communities actually convert. Retargeting should always be a separate ad group with separate creative, it is a warmer audience and deserves a different message.
 

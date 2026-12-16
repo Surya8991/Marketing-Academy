@@ -97,18 +97,35 @@ The rule: any trust signal that pushes your CTA below the fold is worse than no 
 
 Mobile CRO is iterative. Run this loop on every page or flow you want to improve.
 
-<Mermaid chart={`flowchart TD
-    A[Measure baseline\nconversion rate by device] --> B[Identify drop-off\nwith funnel analytics]
-    B --> C[Diagnose root cause:\nspeed, UX, forms, or trust]
-    C --> D{Fixable\nin one sprint?}
-    D -- Yes --> E[Implement fix]
-    D -- No --> F[Prioritize and\nschedule fix]
-    F --> E
-    E --> G[Run A/B test\nor before-after measurement]
-    G --> H{Statistically\nsignificant lift?}
-    H -- Yes --> I[Ship and document]
-    H -- No --> B
-    I --> A`} />
+<VerticalFlow
+  title="Improving mobile conversions"
+  icon="Smartphone"
+  nodes={{
+    "A": "Measure baseline conversion rate by device",
+    "B": "Identify drop-off with funnel analytics",
+    "C": "Diagnose root cause: speed, UX, forms, or trust",
+    "D": "Fixable in one sprint?",
+    "E": "Implement fix",
+    "F": "Prioritize and schedule fix",
+    "G": "Run A/B test or before-after measurement",
+    "H": "Statistically significant lift?",
+    "I": "Ship and document"
+  }}
+  decisions={["D","H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","E"],
+    ["E","G"],
+    ["G","H"],
+    ["H","I","Yes"],
+    ["H","B","No"],
+    ["I","A"]
+  ]}
+/>
 
 ---
 

@@ -34,22 +34,43 @@ The stakes are real. For a list of 50,000 subscribers with an average order valu
 
 ## How an Email A/B Test Works
 
-<Mermaid chart={`flowchart TD
-    A[Choose ONE element to test] --> B[Write Version A and Version B]
-    B --> C[Split list randomly: 3 groups]
-    C --> D[Group 1 = 45% gets Version A]
-    C --> E[Group 2 = 45% gets Version B]
-    C --> F[Group 3 = 10% held back]
-    D --> G[Wait at least 4 hours]
-    E --> G
-    G --> H{Which version wins?}
-    H -->|Version A wins| I[Send A to held-back 10%]
-    H -->|Version B wins| J[Send B to held-back 10%]
-    H -->|No clear winner| K[Log as inconclusive, re-test]
-    I --> L[Record result in test log]
-    J --> L
-    K --> L
-    L --> M[Run next test on next send]`} />
+<VerticalFlow
+  title="Testing a single email variable"
+  icon="Split"
+  nodes={{
+    "A": "Choose ONE element to test",
+    "B": "Write Version A and Version B",
+    "C": "Split list randomly: 3 groups",
+    "D": "Group 1 = 45% gets Version A",
+    "E": "Group 2 = 45% gets Version B",
+    "F": "Group 3 = 10% held back",
+    "G": "Wait at least 4 hours",
+    "H": "Which version wins?",
+    "I": "Send A to held-back 10%",
+    "J": "Send B to held-back 10%",
+    "K": "Log as inconclusive, re-test",
+    "L": "Record result in test log",
+    "M": "Run next test on next send"
+  }}
+  decisions={["H"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["C","E"],
+    ["C","F"],
+    ["D","G"],
+    ["E","G"],
+    ["G","H"],
+    ["H","I","Version A wins"],
+    ["H","J","Version B wins"],
+    ["H","K","No clear winner"],
+    ["I","L"],
+    ["J","L"],
+    ["K","L"],
+    ["L","M"]
+  ]}
+/>
 
 The 45/45/10 split is the most common approach. Some platforms use 50/50 with no held-back group, which is fine for lists under 10,000 where the winner-send step is less meaningful. The key is that the split is random, the platform handles this automatically.
 
@@ -180,17 +201,31 @@ After 10 to 15 tests, patterns emerge. You might discover your audience consiste
 
 ## A/B Testing Process Checklist
 
-<Mermaid chart={`flowchart LR
-    A[Define hypothesis] --> B[Pick metric to measure]
-    B --> C[Set sample size]
-    C --> D[Set time window]
-    D --> E[Send test]
-    E --> F[Wait full window]
-    F --> G[Check significance]
-    G -->|Significant| H[Log + apply winner]
-    G -->|Not significant| I[Log as inconclusive]
-    H --> J[Plan next test]
-    I --> J`} />
+<LessonFlow
+  title="Run an email A/B test"
+  icon="Split"
+  blocks={[
+    {
+      steps: [
+        "Define a hypothesis",
+        "Choose the metric",
+        "Set the sample size",
+        "Set the time window",
+        "Send the test",
+        "Wait for the full window",
+        "Check statistical significance",
+      ],
+    },
+    {
+      heading: "How did the test finish?",
+      routes: [
+        ["Significant", "Log and apply the winner"],
+        ["Not significant", "Log the test as inconclusive"],
+      ],
+      result: "Plan the next test.",
+    },
+  ]}
+/>
 
 ## Platform-Specific Notes
 

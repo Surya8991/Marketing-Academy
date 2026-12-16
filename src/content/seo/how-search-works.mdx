@@ -84,18 +84,9 @@ Key ranking signals include:
 - **Content quality**: Is the content accurate, in-depth, and up to date?
 - **Search intent match**: Does the page give the user what they actually wanted?
 
-<Mermaid chart={`
-flowchart LR
-  A[Page Published] --> B[Googlebot Discovers URL]
-  B --> C{Crawl Allowed?}
-  C -- No --> D[Invisible to Google]
-  C -- Yes --> E[Page Crawled & Rendered]
-  E --> F{Worth Indexing?}
-  F -- No --> G[Excluded from Index]
-  F -- Yes --> H[Added to Index]
-  H --> I[Ranked for Matching Queries]
-  I --> J[Appears in Results]
-`} caption="Every page must survive all three stages: crawl, index, then rank." />
+import SearchStages from "@/components/SearchStages"
+
+<SearchStages />
 
 ## Real-World Examples
 
@@ -150,19 +141,7 @@ Search results are no longer just ten blue links. Google now shows:
 
 This means ranking #1 no longer guarantees the most clicks. For many queries, users get answers directly on the results page without clicking through. Understanding this helps you target the right kinds of queries and structure content so Google can extract and feature it.
 
-<Mermaid chart={`
-flowchart TD
-  Q[User Types a Query] --> A[AI Overviews]
-  Q --> B[Featured Snippet]
-  Q --> C[Knowledge Panel]
-  Q --> D[Top 10 Blue Links]
-  Q --> E[People Also Ask]
-  A --> F[User May Not Click Through]
-  B --> F
-  C --> F
-  D --> G[User Clicks to Your Site]
-  E --> G
-`} caption="Modern search results include multiple answer formats before the traditional blue links." />
+<SearchResultsDiagram />
 
 ## The One-Line Takeaway
 

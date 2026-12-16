@@ -74,18 +74,33 @@ Each "C" is a structured set of questions you answer before strategy work begins
 
 **Context**, What external forces are shaping the market? This includes economic conditions, regulations, technology shifts, and cultural trends. Some versions call this "Climate" or use the PESTLE lens (Political, Economic, Social, Technological, Legal, Environmental).
 
-<Mermaid chart={`flowchart TD
-    A[Start: Strategic Question] --> B[Customer\nWho buys and why?]
-    A --> C[Company\nWhat can we do?]
-    A --> D[Competitors\nWho else is there?]
-    A --> E[Collaborators\nWho helps us win?]
-    A --> F[Context\nWhat forces shape the market?]
-    B --> G[Situational Picture]
-    C --> G
-    D --> G
-    E --> G
-    F --> G
-    G --> H[Strategy and Positioning]`} />
+<VerticalFlow
+  title="Applying the 5 Cs"
+  icon="Workflow"
+  nodes={{
+    "A": "Start: Strategic Question",
+    "B": "Customer\nWho buys and why?",
+    "C": "Company\nWhat can we do?",
+    "D": "Competitors\nWho else is there?",
+    "E": "Collaborators\nWho helps us win?",
+    "F": "Context\nWhat forces shape the market?",
+    "G": "Situational Picture",
+    "H": "Strategy and Positioning"
+  }}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["A","F"],
+    ["B","G"],
+    ["C","G"],
+    ["D","G"],
+    ["E","G"],
+    ["F","G"],
+    ["G","H"]
+  ]}
+/>
 
 Run the analysis by answering 3 to 5 specific questions under each heading. Write your answers in a shared document so the whole team is working from the same facts. Revisit it at least once a year, markets change, and stale analysis leads to stale strategy.
 

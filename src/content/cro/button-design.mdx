@@ -39,23 +39,44 @@ Keep the number of eligible visitors in view. A percentage calculated from click
 
 Start with the clearest observed problem. If a button is hard to reach with a thumb, fix the target size before debating two similar labels.
 
-<Mermaid chart={`flowchart TD
-    A[Define the ONE goal of this page] --> B[Step 1: Rewrite the copy]
-    B --> C{Does the label explain the action?}
-    C -- No --> B
-    C -- Yes --> D[Step 2: Check contrast ratio]
-    D --> E{Does label contrast meet the requirement?}
-    E -- No --> F[Adjust button or background color]
-    F --> E
-    E -- Yes --> G[Step 3: Verify size and tap targets]
-    G --> H[Measure target area and spacing]
-    H --> I[Step 4: Check placement]
-    I --> J[Above fold for simple offers / below explanation for complex offers]
-    J --> K[Run A/B test on single variable]
-    K --> L{Evidence of a worthwhile improvement?}
-    L -- Yes --> M[Review guardrails before rollout]
-    L -- No --> N[Document uncertainty and reassess]
-`} />
+<VerticalFlow
+  title="Designing a button for one goal"
+  icon="MousePointerClick"
+  nodes={{
+    "A": "Define the ONE goal of this page",
+    "B": "Step 1: Rewrite the copy",
+    "C": "Does the label explain the action?",
+    "D": "Step 2: Check contrast ratio",
+    "E": "Does label contrast meet the requirement?",
+    "F": "Adjust button or background color",
+    "G": "Step 3: Verify size and tap targets",
+    "H": "Measure target area and spacing",
+    "I": "Step 4: Check placement",
+    "J": "Above fold for simple offers / below explanation for complex offers",
+    "K": "Run A/B test on single variable",
+    "L": "Evidence of a worthwhile improvement?",
+    "M": "Review guardrails before rollout",
+    "N": "Document uncertainty and reassess"
+  }}
+  decisions={["C","E","L"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","B","No"],
+    ["C","D","Yes"],
+    ["D","E"],
+    ["E","F","No"],
+    ["F","E"],
+    ["E","G","Yes"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J"],
+    ["J","K"],
+    ["K","L"],
+    ["L","M","Yes"],
+    ["L","N","No"]
+  ]}
+/>
 
 ### Step 1: Copy
 

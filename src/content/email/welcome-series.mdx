@@ -63,18 +63,37 @@ Use the second email to show a specific decision that illustrates your brand val
 **Email 3, Day 5 to 7**
 Convert. Restate the offer (if there is one), add urgency, and make the call to action unmissable. Use single-use, personalized discount codes generated per subscriber rather than a shared code that can leak onto coupon sites.
 
-<Mermaid chart={`flowchart TD
-  A([New subscriber joins]) --> B[Email 1: Welcome + Incentive\nSend within 5 minutes]
-  B --> C{Already purchased?}
-  C -- Yes --> D[Skip to customer flow]
-  C -- No --> E[Email 2: Brand Story + Social Proof\nDay 2 to 3]
-  E --> F{Opened Email 2?}
-  F -- No --> G[Resend with new subject line\n24 hours later]
-  F -- Yes --> H[Email 3: Offer + Urgency\nDay 5 to 7]
-  G --> H
-  H --> I{Converted?}
-  I -- Yes --> J[Exit: Move to customer flow]
-  I -- No --> K[Exit: Add to re-engagement segment]`} />
+<VerticalFlow
+  title="The welcome series"
+  icon="Send"
+  nodes={{
+    "A": "New subscriber joins",
+    "B": "Email 1: Welcome + Incentive\nSend within 5 minutes",
+    "C": "Already purchased?",
+    "D": "Skip to customer flow",
+    "E": "Email 2: Brand Story + Social Proof\nDay 2 to 3",
+    "F": "Opened Email 2?",
+    "G": "Resend with new subject line\n24 hours later",
+    "H": "Email 3: Offer + Urgency\nDay 5 to 7",
+    "I": "Converted?",
+    "J": "Exit: Move to customer flow",
+    "K": "Exit: Add to re-engagement segment"
+  }}
+  decisions={["C","F","I"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["E","F"],
+    ["F","G","No"],
+    ["F","H","Yes"],
+    ["G","H"],
+    ["H","I"],
+    ["I","J","Yes"],
+    ["I","K","No"]
+  ]}
+/>
 
 ## Conditional Splits: The Feature Most Brands Ignore
 

@@ -30,10 +30,21 @@ A metric answers: "What happened?" A KPI answers: "Are we on track to hit our go
 
 Marketing KPIs map to the stages a customer goes through before and after buying. Knowing which stage you are optimising for tells you which KPIs to track.
 
-<Mermaid chart={`flowchart LR
-  A[Awareness KPIs\nImpressions, Reach,\nBrand Search Volume] --> B[Consideration KPIs\nCTR, Time on Page,\nEmail Open Rate]
-  B --> C[Conversion KPIs\nConversion Rate,\nCAC, ROAS]
-  C --> D[Retention KPIs\nCLTV, NPS,\nChurn Rate]`} />
+<LessonFlow
+  title="Which KPIs matter at each stage?"
+  icon="Gauge"
+  blocks={[
+    {
+      symbols: ["Megaphone", "Clock", "ShoppingCart", "Heart"],
+      steps: [
+        ["Awareness", "Impressions, reach and brand search volume"],
+        ["Consideration", "CTR, time on page, email open rate"],
+        ["Conversion", "Conversion rate, CAC and ROAS"],
+        ["Retention", "CLTV, NPS and churn rate"],
+      ],
+    },
+  ]}
+/>
 
 ### Awareness KPIs
 
@@ -129,14 +140,29 @@ The SMART framework is the most widely used method for setting KPIs that actuall
 
 A KPI that fails any of these five tests is not a KPI, it is a wish.
 
-<Mermaid chart={`flowchart TD
-  A[Choose a Business Goal] --> B[Identify the metric\nthat best measures progress]
-  B --> C{Is it SMART?}
-  C -->|Yes| D[This is your KPI\nSet baseline + target]
-  C -->|No| E[Refine it:\nAdd number + deadline]
-  E --> C
-  D --> F[Track weekly or\nmonthly depending on\ncampaign length]
-  F --> G[Review and adjust\nat end of period]`} />
+<VerticalFlow
+  title="Choosing a KPI for a business goal"
+  icon="ChartColumn"
+  nodes={{
+    "A": "Choose a Business Goal",
+    "B": "Identify the metric that best measures progress",
+    "C": "Is it SMART?",
+    "D": "This is your KPI Set baseline + target",
+    "E": "Refine it: Add number + deadline",
+    "F": "Track weekly or monthly depending on campaign length",
+    "G": "Review and adjust at end of period"
+  }}
+  decisions={["C"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D","Yes"],
+    ["C","E","No"],
+    ["E","C"],
+    ["D","F"],
+    ["F","G"]
+  ]}
+/>
 
 ## The Vanity Metric Trap
 

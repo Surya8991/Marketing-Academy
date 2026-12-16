@@ -49,16 +49,32 @@ The research on pricing framing is unusually strong, and the lift is large enoug
 
 ## The Five Core Levers
 
-<Mermaid chart={`flowchart TD
-    A[Visitor lands on pricing page] --> B[Sees high anchor first]
-    B --> C[Enterprise tier: highest price]
-    C --> D[Target tier: highlighted as Most Popular]
-    D --> E[Entry tier: charm-priced floor]
-    E --> F{Decoy comparison active}
-    F -->|Target dominates entry on key feature| G[Buyer picks Target tier]
-    G --> H[Annual billing shown first]
-    H --> I[Conversion goal met]
-`} />
+<VerticalFlow
+  title="How buyers read a pricing page"
+  icon="CircleDollarSign"
+  nodes={{
+    "A": "Visitor lands on pricing page",
+    "B": "Sees high anchor first",
+    "C": "Enterprise tier: highest price",
+    "D": "Target tier: highlighted as Most Popular",
+    "E": "Entry tier: charm-priced floor",
+    "F": "Decoy comparison active",
+    "G": "Buyer picks Target tier",
+    "H": "Annual billing shown first",
+    "I": "Conversion goal met"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G","Target dominates entry on key feature"],
+    ["G","H"],
+    ["H","I"]
+  ]}
+/>
 
 ### Lever 1, Anchor High, Then Descend
 
@@ -133,14 +149,18 @@ Show annual savings as a concrete dollar amount ("Save $240/year"), not just a p
 
 Most pricing pages are organized around features. The best ones are organized around outcomes. Here is the difference:
 
-<Mermaid chart={`flowchart LR
-    subgraph Wrong["Feature-Led (weaker)"]
-        W1[Plan A: 5 users] --> W2[Plan B: 20 users] --> W3[Plan C: Unlimited]
-    end
-    subgraph Right["Outcome-Led (stronger)"]
-        R1[Launch: get your first 100 customers] --> R2[Grow: scale to 10k customers] --> R3[Scale: enterprise ready]
-    end
-`} />
+<LessonFlow
+  title="Two ways to name pricing plans"
+  icon="CircleDollarSign"
+  blocks={[
+    {
+      groups: [
+        ["Feature-led · weaker", ["Plan A · 5 users", "Plan B · 20 users", "Plan C · Unlimited"]],
+        ["Outcome-led · stronger", ["Launch · Get your first 100 customers", "Grow · Scale to 10,000 customers", "Scale · Get ready for enterprise"]],
+      ],
+    },
+  ]}
+/>
 
 **HubSpot** built its entire pricing structure around a value metric: the number of contacts in your database. As your business grew, your bill grew with it. This aligned pricing with the value buyers actually experienced. The result: HubSpot grew from $255 million to $1.3 billion in annual revenue over five years, while maintaining gross revenue retention above 100%.
 

@@ -51,16 +51,32 @@ The format that fits the funnel stage matters. Quizzes work best at the top of t
 
 Building interactive content that actually generates leads follows a nine-step loop.
 
-<Mermaid chart={`flowchart TD
-  A[Identify the buyer question worth answering] --> B[Choose the right format for funnel stage]
-  B --> C[Build the tool: keep inputs minimal]
-  C --> D[Design a specific personalized output]
-  D --> E[Drive traffic via SEO, paid, or sales outreach]
-  E --> F[Gate or ungate the result page]
-  F --> G[Pass result data into CRM]
-  G --> H[Trigger personalized follow-up sequences]
-  H --> I[Measure completion rate and pipeline conversion]
-  I --> A`} />
+<VerticalFlow
+  title="Designing interactive content"
+  icon="FileText"
+  nodes={{
+    "A": "Identify the buyer question worth answering",
+    "B": "Choose the right format for funnel stage",
+    "C": "Build the tool: keep inputs minimal",
+    "D": "Design a specific personalized output",
+    "E": "Drive traffic via SEO, paid, or sales outreach",
+    "F": "Gate or ungate the result page",
+    "G": "Pass result data into CRM",
+    "H": "Trigger personalized follow-up sequences",
+    "I": "Measure completion rate and pipeline conversion"
+  }}
+  edges={[
+    ["A","B"],
+    ["B","C"],
+    ["C","D"],
+    ["D","E"],
+    ["E","F"],
+    ["F","G"],
+    ["G","H"],
+    ["H","I"],
+    ["I","A"]
+  ]}
+/>
 
 ### Step 1: Find the question worth answering
 

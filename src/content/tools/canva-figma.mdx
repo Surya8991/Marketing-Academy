@@ -73,17 +73,32 @@ Key features for marketers who collaborate with developers:
 
 The smartest marketing teams do not choose one or the other. They use both with clear rules about which job goes where.
 
-<Mermaid chart={`flowchart TD
-    A[New Marketing Task] --> B{Does it go to a developer?}
-    B -- Yes --> C[Use Figma]
-    B -- No --> D{Is it time-sensitive or template-driven?}
-    D -- Yes --> E[Use Canva]
-    D -- No --> F{Is brand precision critical?}
-    F -- Yes --> C
-    F -- No --> E
-    C --> G[Export specs or Figma link to dev team]
-    E --> H[Export PNG/MP4 and publish directly]
-`} />
+<VerticalFlow
+  title="Choosing a design tool"
+  icon="Wrench"
+  nodes={{
+    "A": "New Marketing Task",
+    "B": "Does it go to a developer?",
+    "C": "Use Figma",
+    "D": "Is it time-sensitive or template-driven?",
+    "E": "Use Canva",
+    "F": "Is brand precision critical?",
+    "G": "Export specs or Figma link to dev team",
+    "H": "Export PNG/MP4 and publish directly"
+  }}
+  decisions={["B","D","F"]}
+  edges={[
+    ["A","B"],
+    ["B","C","Yes"],
+    ["B","D","No"],
+    ["D","E","Yes"],
+    ["D","F","No"],
+    ["F","C","Yes"],
+    ["F","E","No"],
+    ["C","G"],
+    ["E","H"]
+  ]}
+/>
 
 The rule is simple: if a developer needs to build it, use Figma. If you are publishing it yourself, use Canva.
 
@@ -209,24 +224,14 @@ Here is how a growth marketer at a mid-stage startup might use both tools in one
 
 Two tools, one week, zero design agency tickets.
 
-<Mermaid chart={`mindmap
-  root((Marketing Design))
-    Canva Daily Use
-      Social posts
-      Email headers
-      Blog thumbnails
-      Decks and slides
-      Short-form video
-    Figma Precision Work
-      Landing page mockups
-      Web banners for dev
-      Prototype reviews
-      Design system updates
-    Shared Workflow
-      Brand Kit sync
-      File naming conventions
-      Export standards
-`} />
+<MindMap
+  title="Marketing Design"
+  branches={[
+    ["PanelsTopLeft","Canva Daily Use",["Social posts","Email headers","Blog thumbnails","Decks and slides","Short-form video"]],
+    ["Target","Figma Precision Work",["Landing page mockups","Web banners for dev","Prototype reviews","Design system updates"]],
+    ["RefreshCw","Shared Workflow",["Brand Kit sync","File naming conventions","Export standards"]]
+  ]}
+/>
 
 ## The One-Line Takeaway
 

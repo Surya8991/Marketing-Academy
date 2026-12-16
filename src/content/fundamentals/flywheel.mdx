@@ -51,14 +51,26 @@ The funnel also ignores something important: **81% of consumers trust recommenda
 
 The funnel wastes that asset. The flywheel puts it to work.
 
-<Mermaid chart={`graph LR
-  A["Attract\n(Content, SEO, Ads)"] -->|"Visitors become leads"| B["Engage\n(Sales, Onboarding)"]
-  B -->|"Leads become customers"| C["Delight\n(Support, Community)"]
-  C -->|"Customers become advocates"| A
-  C -->|"Renewals and upsells"| B
-  style A fill:#4f46e5,color:#fff
-  style B fill:#0891b2,color:#fff
-  style C fill:#059669,color:#fff`} />
+<LessonFlow
+  title="The marketing flywheel"
+  icon="RefreshCw"
+  blocks={[
+    {
+      symbols: ["Megaphone", "Users", "Heart"],
+      steps: [
+        ["Attract", "Content, SEO and ads turn visitors into leads."],
+        ["Engage", "Sales and onboarding turn leads into customers."],
+        ["Delight", "Support and community turn customers into advocates."],
+      ],
+      loopTo: 1,
+    },
+    {
+      routes: [
+        ["Renewals and upsells", "Bring delighted customers back to Engage"],
+      ],
+    },
+  ]}
+/>
 
 ## The Economics Behind It (Real Numbers)
 
@@ -134,16 +146,29 @@ Force multipliers are things that spin the wheel faster. Look for:
 
 Most companies spend 80% of their marketing budget on Attract. Consider shifting 10-20% toward retention, onboarding improvement, and customer advocacy programs. The return on Delight spending is almost always higher than the return on more ad spend.
 
-<Mermaid chart={`graph TD
-  F1["Friction: Slow onboarding"] -->|"Slows wheel"| W["Flywheel Momentum"]
-  F2["Friction: Poor support"] -->|"Slows wheel"| W
-  F3["Friction: No referral program"] -->|"Slows wheel"| W
-  P1["Force: Great content"] -->|"Speeds wheel"| W
-  P2["Force: Referral incentives"] -->|"Speeds wheel"| W
-  P3["Force: Community building"] -->|"Speeds wheel"| W
-  W --> G["Compounding Growth"]
-  style W fill:#4f46e5,color:#fff
-  style G fill:#059669,color:#fff`} />
+<VerticalFlow
+  title="Friction in the marketing flywheel"
+  icon="RefreshCw"
+  nodes={{
+    "F1": "Friction: Slow onboarding",
+    "W": "Flywheel Momentum",
+    "F2": "Friction: Poor support",
+    "F3": "Friction: No referral program",
+    "P1": "Force: Great content",
+    "P2": "Force: Referral incentives",
+    "P3": "Force: Community building",
+    "G": "Compounding Growth"
+  }}
+  edges={[
+    ["F1","W","Slows wheel"],
+    ["F2","W","Slows wheel"],
+    ["F3","W","Slows wheel"],
+    ["P1","W","Speeds wheel"],
+    ["P2","W","Speeds wheel"],
+    ["P3","W","Speeds wheel"],
+    ["W","G"]
+  ]}
+/>
 
 ## The Metrics That Actually Matter
 

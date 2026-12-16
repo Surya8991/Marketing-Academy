@@ -34,22 +34,39 @@ A December 2025 study by Wellows analyzed 15,847 AI Overview citations across 63
 
 ## Breaking Down Each Letter
 
-<Mermaid chart={`
-flowchart TD
-  A[Your Content] --> B[Experience]
-  A --> C[Expertise]
-  A --> D[Authoritativeness]
-  A --> E[Trustworthiness]
-  B --> F{YMYL Topic?}
-  C --> F
-  D --> F
-  E --> F
-  F -- Yes --> G[Very High Bar Applied]
-  F -- No --> H[Standard Bar Applied]
-  G --> I[Quality Rating Sent to Algorithm]
-  H --> I
-  I --> J[Ranking Potential Determined]
-`} caption="How each EEAT signal feeds into Google's quality evaluation before influencing rankings" />
+<VerticalFlow
+  title="How E-E-A-T signals fit together"
+  icon="Search"
+  nodes={{
+    "A": "Your Content",
+    "B": "Experience",
+    "C": "Expertise",
+    "D": "Authoritativeness",
+    "E": "Trustworthiness",
+    "F": "YMYL Topic?",
+    "G": "Very High Bar Applied",
+    "H": "Standard Bar Applied",
+    "I": "Quality Rating Sent to Algorithm",
+    "J": "Ranking Potential Determined"
+  }}
+  decisions={["F"]}
+  edges={[
+    ["A","B"],
+    ["A","C"],
+    ["A","D"],
+    ["A","E"],
+    ["B","F"],
+    ["C","F"],
+    ["D","F"],
+    ["E","F"],
+    ["F","G","Yes"],
+    ["F","H","No"],
+    ["G","I"],
+    ["H","I"],
+    ["I","J"]
+  ]}
+  caption="How each EEAT signal feeds into Google's quality evaluation before influencing rankings"
+/>
 
 ### Experience: Have You Actually Done This?
 
@@ -118,17 +135,20 @@ A page can have all three other letters and still fail on Trust if it buries cor
 
 YMYL stands for "Your Money or Your Life." It is Google's label for topics where bad advice causes real-world harm: health, finance, legal advice, safety instructions. Google applies much stricter EEAT thresholds to YMYL content because the cost of ranking a low-quality result is not just a bad user experience, it can be a dangerous one.
 
-<Mermaid chart={`
-flowchart LR
-  A[Content Type] --> B{YMYL?}
-  B -- Yes: Health / Finance / Legal / Safety --> C[Strict EEAT Required]
-  B -- No: Recipes / Hobbies / Entertainment --> D[Standard EEAT Applies]
-  C --> E[Named Expert Author]
-  C --> F[Medical or Legal Review]
-  C --> G[Verifiable Sources Cited]
-  D --> H[Clear Authorship Helps]
-  D --> I[First-hand Experience Valued]
-`} caption="YMYL topics face stricter EEAT scrutiny. Non-YMYL content benefits from EEAT but is not penalised as severely for gaps." />
+<LessonFlow
+  title="How the topic changes trust requirements"
+  icon="BadgeCheck"
+  caption="YMYL topics face stricter EEAT scrutiny. Non-YMYL content benefits from EEAT but is not penalised as severely for gaps."
+  blocks={[
+    {
+      heading: "Does the content affect someone’s money or life?",
+      groups: [
+        ["YMYL · stricter checks", ["Health, finance, legal or safety topics", "Name the expert author", "Arrange medical or legal review", "Cite verifiable sources"]],
+        ["Standard E-E-A-T", ["Recipes, hobbies or entertainment", "Make authorship clear", "Show first-hand experience"]],
+      ],
+    },
+  ]}
+/>
 
 ---
 
