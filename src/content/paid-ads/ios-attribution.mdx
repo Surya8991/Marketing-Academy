@@ -82,7 +82,7 @@ The current version, SKAdNetwork 4.0 (SKAN 4), is a significant improvement. It 
 
 Meta's Conversions API works from your side, not the user's device. Instead of relying on a browser pixel (which gets blocked), your own server sends purchase data directly to Meta: "someone with this hashed email address bought $89 worth of product at 2:04 PM." Meta matches that event to one of its users using hashed identifiers like email or phone number.
 
-This completely bypasses ATT because you are using your own first-party data (data you collected directly from the customer). The ATT prompt only restricts cross-app device tracking, it does not stop you from sending your own server data.
+This completely bypasses ATT because you are using your own [first-party data](/learn/paid-ads/first-party-data-activation) (data you collected directly from the customer). The ATT prompt only restricts cross-app device tracking, it does not stop you from sending your own server data.
 
 **Key rule:** Always run CAPI alongside your browser pixel, not instead of it. The pixel captures clicks that CAPI might miss; CAPI captures purchases that the pixel misses. Together they recover far more signal than either alone.
 
@@ -210,6 +210,8 @@ Here is what a solid iOS attribution setup looks like in 2025:
 <Callout type="tip">
 **Pro tip:** Android performance looks artificially better than iOS on your dashboard, because Android users are more trackable (no ATT equivalent). Before cutting iOS budget because "iOS ROAS is low," check whether the gap is real or a measurement artifact. Run a geo-based test: spend heavily in an iOS-dominant region vs. an Android-dominant region, and compare against your internal revenue data.
 </Callout>
+
+For an App Store campaign, compare the install counts with [the reporting in Apple Search Ads](/learn/paid-ads/apple-search-ads).
 
 ---
 

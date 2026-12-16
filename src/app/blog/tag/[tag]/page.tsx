@@ -18,8 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = tagLabel(tag) + " articles";
   return {
     title,
-    alternates: { canonical: "/blog/tag/" + tag },
-    ...pageShare("Explore " + tagLabel(tag) + " articles with worked examples and free Marketing Academy lessons.", title, "Blog"),
+    ...pageShare("/blog/tag/" + tag, "Explore " + tagLabel(tag) + " articles with worked examples and free Marketing Academy lessons.", title, "Blog"),
   };
 }
 

@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import ReadingProgress from "@/components/ReadingProgress";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import { AUTHOR } from "@/lib/author";
-import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getPostBySlug, getPostFaq, postSchemaDates } from "@/lib/blog";
+import { JsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { clip, fitTitle, shareImage, SITE_URL } from "@/lib/site";
 import ArticleMeta, { tagLabel } from "../ArticleMeta";
 
@@ -45,16 +46,16 @@ export default async function ArticlePage({ params }: Props) {
   const url = SITE_URL + "/blog/" + slug;
   const structured = [
     {
-      "@context": "https://schema.org", "@type": "Article",
+      "@type": "Article", "@id": url + "#post",
       headline: post.title, description: post.description, url,
       mainEntityOfPage: url,
       image: shareImage(post.title, tagLabel(post.tags[0]), "Article").images[0].url,
       author: { "@type": "Person", name: post.author, url: SITE_URL + AUTHOR.url, sameAs: AUTHOR.sameAs },
       publisher: { "@type": "Organization", name: "Marketing Academy", url: SITE_URL },
-      datePublished: post.publishedAt, dateModified: post.updatedAt, keywords: post.tags.map(tagLabel),
+      ...postSchemaDates(post), keywords: post.tags.map(tagLabel),
     },
     {
-      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Marketing Academy", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: SITE_URL + "/blog" },
@@ -67,10 +68,8 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <ReadingProgress />
-      {structured.map(item => (
-        <script key={item["@type"]} type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />
-      ))}
+      {structured.map(item => <JsonLd key={item["@type"]} data={item} />)}
+      <FaqJsonLd entries={getPostFaq(post)} />
       <div className="mx-auto max-w-[66rem] px-5 sm:px-8 py-10 sm:py-16">
         <header className="mx-auto max-w-3xl xl:mx-0">
           <nav aria-label="Article navigation" className="flex flex-wrap items-center gap-4 text-sm text-[var(--accent)]">

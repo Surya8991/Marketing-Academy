@@ -11,7 +11,7 @@ export const lessonMeta = {
 
 ## The Ground Truth Search Console Cannot Give You
 
-Log files are your server's raw, unfiltered record of every single request it receives, including every visit from Googlebot, Bingbot, and every AI crawler now roaming the web. Search Console shows you a sampled, Google-only, aggregated summary. Your logs show you exactly what happened, to the URL, to the second, to the specific bot.
+Log files are your server's raw, unfiltered record of every single request it receives, including every visit from [Googlebot](/learn/seo/how-search-works), Bingbot, and every AI crawler now roaming the web. Search Console shows you a sampled, Google-only, aggregated summary. Your logs show you exactly what happened, to the URL, to the second, to the specific bot.
 
 This distinction matters more in 2026 than it ever has, because Search Console literally cannot show you anything about how GPTBot, ClaudeBot, or PerplexityBot interact with your site. If you want to know whether AI crawlers can even reach your most important pages, log files are the only place that question can be answered.
 
@@ -88,7 +88,7 @@ flowchart TD
 1. **Export at least 30 days of raw access logs** from your server, CDN, or hosting provider, most platforms offer a download option even without a dedicated logging tool.
 2. **Parse the file with a dedicated tool.** Screaming Frog's Log File Analyser and SEOlyzer are the two most common choices, both handle the reverse DNS verification step automatically.
 3. **Segment traffic by bot.** Look at Googlebot and Bingbot first for classic SEO health, then specifically isolate GPTBot, ClaudeBot, and PerplexityBot to see whether AI crawlers reach your site at all.
-4. **Cross-reference against your sitemap and site architecture.** Pages you consider important but that bots rarely visit are strong candidates for an internal linking fix.
+4. **Cross-reference against your sitemap and [site architecture](/learn/seo/internal-linking).** Pages you consider important but that bots rarely visit are strong candidates for an internal linking fix.
 5. **Check response codes served specifically to bots.** A page returning intermittent 500 errors only under crawler load, perhaps due to rate limiting or server strain, will quietly suppress both indexing and AI visibility.
 
 <Callout type="example">
@@ -112,19 +112,13 @@ Crawl behavior shifts after every major release: a redesign, a robots.txt change
 **Search Console shows you Google's summary of your site, log files show you the truth, including the AI crawlers no dashboard tracks, make checking them a monthly habit, not a one-time audit.**
 
 <ResourceList resources={[
+  { title: "GoAccess open-source server log analyzer", url: "https://goaccess.io/", type: "tool", free: true, note: "Analyze an access log locally and export an HTML report." },
   {
     title: "Screaming Frog Log File Analyser",
     url: "https://www.screamingfrog.co.uk/log-file-analyser/",
     type: "tool",
     note: "The most widely used log analysis tool, includes automatic bot-identity verification via reverse DNS.",
     free: false,
-  },
-  {
-    title: "SEOlyzer",
-    url: "https://www.seolyzer.io/en/",
-    type: "tool",
-    note: "Cloud-based log monitoring with a free tier, useful for ongoing rather than one-time analysis.",
-    free: true,
   },
   {
     title: "Verifying Googlebot and Other Google Crawlers, Google Search Central",

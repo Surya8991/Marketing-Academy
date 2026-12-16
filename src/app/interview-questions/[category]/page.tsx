@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { pageShare, fitTitle, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
+import { FaqJsonLd, JsonLd } from "@/components/JsonLd";
 import CopyQuestionsButton from "./CopyQuestionsButton";
 
 type Props = { params: Promise<{ category: string }> };
@@ -18,8 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const total = section.conceptualQAs.length + section.scenarioQAs.length;
   return {
     title: fitTitle(`${section.title} 2026`),
-    ...pageShare(`${total} real ${section.categoryLabel} interview questions with detailed answers, ${section.conceptualQAs.length} conceptual and ${section.scenarioQAs.length} scenario-based questions for 2026.`, section.categoryLabel, "Interview questions"),
-    alternates: { canonical: `/interview-questions/${category}` },
+    ...pageShare(`/interview-questions/${category}`, `${total} real ${section.categoryLabel} interview questions with detailed answers, ${section.conceptualQAs.length} conceptual and ${section.scenarioQAs.length} scenario-based questions for 2026.`, section.title, "Interview questions"),
   };
 }
 
@@ -46,20 +46,7 @@ export default async function InterviewCategoryPage({ params }: Props) {
   const prev = currentIndex > 0 ? INTERVIEW_SECTIONS[currentIndex - 1] : null;
   const next = currentIndex < INTERVIEW_SECTIONS.length - 1 ? INTERVIEW_SECTIONS[currentIndex + 1] : null;
 
-  // Build FAQPage schema from first 10 Q&As (all conceptual + first few scenario)
-  const allQAs = [...section.conceptualQAs, ...section.scenarioQAs].slice(0, 10);
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: allQAs.map((qa) => ({
-      "@type": "Question",
-      name: qa.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: qa.a.replace(/\n\n/g, " ").slice(0, 500),
-      },
-    })),
-  };
+  const questions = [...section.conceptualQAs, ...section.scenarioQAs];
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -73,8 +60,8 @@ export default async function InterviewCategoryPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <FaqJsonLd entries={questions} />
+      <JsonLd data={breadcrumbLd} />
       <style dangerouslySetInnerHTML={{ __html: pageCss }} />
       <div style={{ maxWidth: "860px", margin: "0 auto", padding: "2rem 1.5rem 4rem", color: "var(--foreground)" }}>
         {/* Breadcrumb */}

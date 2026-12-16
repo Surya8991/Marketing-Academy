@@ -7,6 +7,7 @@ import { TRACKS } from "@/lib/tracks";
 
 const ROLE_OPTIONS = [
   { label: "Solo Founder", slug: "solo-founder", level: "Beginner" },
+  { label: "Career Switcher", slug: "first-marketing-job", level: "Beginner" },
   { label: "Growth Marketer", slug: "growth-marketing-mastery", level: "Intermediate" },
   { label: "SEO & Content", slug: "content-creator", level: "Beginner" },
   { label: "Paid Ads & CRO", slug: "paid-ads-mastery", level: "Intermediate" },
@@ -42,15 +43,14 @@ export default function LearningPaths() {
         </div>
 
         {/* Role Selector Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Choose your marketing role">
+        <div className="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Choose your marketing role">
           {ROLE_OPTIONS.map((opt) => {
             const active = opt.slug === activeOption.slug;
             return (
               <button
                 key={opt.slug}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setSelectedSlug(opt.slug)}
                 className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
                   active
@@ -77,7 +77,7 @@ export default function LearningPaths() {
               <span>·</span>
               <span>{track.lessons.length} lessons</span>
             </div>
-            <h3 className="text-xl font-medium text-[var(--foreground)]">
+            <h3 aria-live="polite" className="text-xl font-medium text-[var(--foreground)]">
               {track.title.replace(/ Track$/, "")}
             </h3>
             <p className="text-sm text-[var(--muted-foreground)] font-ui-sans leading-relaxed">

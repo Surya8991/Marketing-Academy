@@ -22,7 +22,7 @@ A new tool announcement feels exciting. A migration feels like "just moving data
 
 Your CRM is not a spreadsheet, it holds relationship history: every email opened, every deal stage change, every automation trigger tied to a specific field name. When you migrate, you are not copying rows, you are rebuilding the logic that made those rows meaningful in the first place.
 
-More than half of CRM platform migrations are delayed or derailed due to poor data quality, inadequate planning, or underestimated complexity, according to migration specialists tracking 2026 projects. The pattern repeats everywhere: 64% of organizations cite data quality as their top data integrity challenge, and teams with weak data quality see 60% higher project failure rates than teams with strong data hygiene.
+More than half of CRM platform migrations are delayed or derailed due to poor [data quality](/learn/analytics/marketing-data-governance), inadequate planning, or underestimated complexity, according to migration specialists tracking 2026 projects. The pattern repeats everywhere: 64% of organizations cite data quality as their top data integrity challenge, and teams with weak data quality see 60% higher project failure rates than teams with strong data hygiene.
 
 <Callout type="warning">
 The most common migration mistake is starting with the software instead of the data. Teams pick the new tool, sign the contract, then ask "how do we move our data?" as an afterthought. By then the migration deadline is already fixed, and there is no time left to clean duplicates or fix broken field mappings. Reverse the order, audit your data first, THEN set a go-live date.
@@ -91,7 +91,7 @@ Three mistakes account for most migration disasters, and each one is preventable
 
 **Lost historical data.** Activity timelines, email engagement history, and custom field data are the first things to get flattened during import. Before migrating, export a full backup of the old system in its native format, not just a CSV, so you have a fallback if the new tool's import strips context.
 
-**Broken automations.** Every workflow trigger in your old marketing automation tool references specific field names and values. If a field gets renamed or reformatted during migration, the automation either breaks silently or fires incorrectly. Test every single automation against sandbox data before cutover, not just the top three.
+**Broken automations.** Every workflow trigger in your old [marketing automation](/learn/ai-marketing/no-code-marketing-automation) tool references specific field names and values. If a field gets renamed or reformatted during migration, the automation either breaks silently or fires incorrectly. Test every single automation against sandbox data before cutover, not just the top three.
 
 **Email IP warmup, the deliverability trap.** This is the failure point unique to ESP migrations, and it catches even experienced teams off guard. Your domain reputation (tied to your sending domain) usually carries over to a new provider. Your IP reputation does not, if your new ESP assigns you new sending IPs, mailbox providers see you as a stranger with zero sending history.
 

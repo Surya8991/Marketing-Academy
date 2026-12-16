@@ -1,4 +1,4 @@
-import { pageShare } from "@/lib/site";
+import { fitTitle, pageShare } from "@/lib/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,9 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const track = getTrack(slug);
   if (!track) return {};
   return {
-    title: `${track.title} Quiz`,
-    ...pageShare(`Test your knowledge across all ${track.lessons.length} lessons in the ${track.title}.`, track.title, "Track quiz"),
-    alternates: { canonical: `/tracks/${slug}/quiz` },
+    title: fitTitle(`${track.title} Quiz`),
+    ...pageShare(`/tracks/${slug}/quiz`, `Test your knowledge across all ${track.lessons.length} lessons in the ${track.title}.`, `${track.title} Quiz`, "Track quiz"),
   };
 }
 
@@ -60,8 +59,21 @@ export default async function TrackQuizPage({ params }: Props) {
       <div className="mb-8">
         <h1 className="text-2xl sm:text-3xl font-semibold mb-2">{track.title}: Knowledge Check</h1>
         <p className="text-[var(--muted-foreground)]">
-          {questions.length} questions across {track.lessons.length} lessons · pass 80% to mark all complete
+          {questions.length} questions across {track.lessons.length} lessons. Pass with 80% overall.
+          To earn completion for a lesson, also score at least 50% on its questions.
         </p>
+        <details className="mt-4">
+          <summary className="cursor-pointer font-medium">Review the lessons before you start</summary>
+          <ol className="mt-3 list-decimal pl-6">
+            {track.lessons.map(lesson => (
+              <li key={lesson.category + "/" + lesson.slug}>
+                <Link className="inline-block py-1 underline" href={`/learn/${lesson.category}/${lesson.slug}`}>
+                  {lesson.title}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </details>
       </div>
 
       <TrackQuizPageClient

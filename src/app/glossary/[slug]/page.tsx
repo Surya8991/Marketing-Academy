@@ -18,8 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!term) return {};
   return {
     title: fitTitle(`${term.term}: Marketing Glossary`),
-    ...pageShare(clip(term.definition), term.term, "Marketing glossary"),
-    alternates: { canonical: `/glossary/${slug}` },
+    ...pageShare(`/glossary/${slug}`, clip(term.definition), `${term.term}: Marketing Glossary`, "Marketing glossary"),
   };
 }
 

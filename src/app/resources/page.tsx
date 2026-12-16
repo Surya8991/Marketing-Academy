@@ -6,8 +6,7 @@ import PageMasthead from "@/components/PageMasthead";
 
 export const metadata: Metadata = {
   title: "Curated Resources",
-  alternates: { canonical: "/resources" },
-  ...pageShare("Every newsletter, course, channel, and community worth your time. Curated picks for marketers - no noise.", "Marketing Resources"),
+  ...pageShare("/resources", "Every newsletter, course, channel, and community worth your time. Curated picks for marketers - no noise.", "Marketing Resources"),
 };
 
 const TIER_STYLES: Record<string, { bg: string; fg: string; label: string }> = {

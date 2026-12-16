@@ -152,6 +152,7 @@ export default function ProjectsClient({ initial, total, categories, archetypes,
         {/* Search */}
         <input
           type="text"
+          aria-label="Search projects by title or concept"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -284,6 +285,7 @@ export default function ProjectsClient({ initial, total, categories, archetypes,
 
           <select
             value={sortBy}
+            aria-label="Sort projects"
             onChange={(e) => setSortBy(e.target.value as SortOption)}
             className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--accent)]"
           >
@@ -310,7 +312,7 @@ export default function ProjectsClient({ initial, total, categories, archetypes,
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
                 gap: "1.25rem",
               }}
             >
@@ -406,7 +408,7 @@ export default function ProjectsClient({ initial, total, categories, archetypes,
                       className="inline-flex items-center gap-1.5 self-start mt-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors"
                       style={{ background: "var(--accent)", color: "var(--accent-foreground)" }}
                     >
-                      View details
+                      View details<span className="sr-only"> for {project.title} (opens in a new tab)</span>
                       <ArrowUpRight size={14} />
                     </a>
                   </div>

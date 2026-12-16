@@ -20,7 +20,7 @@ The numbers are not small. Google says advanced Consent Mode recovers around 65%
 
 Air France implemented Consent Mode across European markets and reported a 9% uplift in measured conversions, revenue that was previously invisible to Smart Bidding ([Axept.io](https://www.axept.io/blog/consent-mode-v2-data-modeling-adtech)).
 
-Enforcement also has teeth. From July 21, 2025, Google began turning off remarketing, conversion tracking, and demographic reports for EEA/UK accounts that had not implemented Consent Mode v2 ([PPC Land](https://ppc.land/consent-mode-v2-enforcement-is-silently-breaking-google-ads-conversions/)). DMA fines start at 10% of global revenue and reach 20% for repeat violations.
+Enforcement also has teeth. From July 21, 2025, Google began turning off remarketing, [conversion tracking](/learn/analytics/conversion-tracking), and demographic reports for EEA/UK accounts that had not implemented Consent Mode v2 ([PPC Land](https://ppc.land/consent-mode-v2-enforcement-is-silently-breaking-google-ads-conversions/)). DMA fines start at 10% of global revenue and reach 20% for repeat violations.
 
 ## How It Works / The Playbook
 
@@ -46,7 +46,7 @@ Implementation steps:
 5. Wait 7-14 days, then check Google Ads for the "Modeled conversions" column and GA4 for "Behavioural modeling" status under Reporting Identity.
 
 <Callout type="example">
-A Google Ads account documented in April 2026 lost 90% of measured conversions overnight after a misconfigured consent banner collected user preferences but failed to transmit signals to Google's tag. After fixing the wiring, the account recovered roughly 40% of its attribution data through modeling within two weeks ([Axept.io](https://www.axept.io/blog/consent-mode-v2-data-modeling-adtech)).
+A Google Ads account documented in April 2026 lost 90% of measured conversions overnight after a misconfigured consent banner collected user preferences but failed to transmit signals to Google's tag. After fixing the wiring, the account recovered roughly 40% of its [attribution](/learn/analytics/attribution) data through modeling within two weeks ([Axept.io](https://www.axept.io/blog/consent-mode-v2-data-modeling-adtech)).
 </Callout>
 
 ## Common Mistakes
@@ -55,7 +55,7 @@ A Google Ads account documented in April 2026 lost 90% of measured conversions o
 - **Forgetting the two new v2 signals.** Many v1 implementations still pass only `ad_storage` and `analytics_storage`. Without `ad_user_data` and `ad_personalization`, Google treats you as non-compliant and disables modeling.
 - **Skipping the default-denied state.** If your tags fire with implicit consent before the banner loads, you leak data and violate the DMA. Set defaults to `denied` and update on user choice.
 - **Comparing modeled numbers to raw GA4.** Modeled conversions appear in Google Ads but not always in GA4 acquisition reports. Expect the two to disagree, and reconcile via the Data API.
-- **Ignoring the 700-click threshold.** Smaller accounts may never qualify for modeling. Consider server-side tagging and Enhanced Conversions as a backstop.
+- **Ignoring the 700-click threshold.** Smaller accounts may never qualify for modeling. Consider [server-side tagging](/learn/analytics/server-side-tracking) and Enhanced Conversions as a backstop.
 
 ## Key Takeaways
 

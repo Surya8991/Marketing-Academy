@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // fitTitle drops the layout's "| Marketing Academy" suffix when it would push past 60 chars (Rule 79).
   const socialTitle = `${row.title} | Marketing Academy Projects`;
+  const url = `${BASE}/projects/${category}/${slug}`;
   const project = row.track ? trackProjects.find(p => p.id === slug && p.trackSlug === category)
     : await getProjectByCategoryAndId(category, slug);
   const description = clip(
@@ -45,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fitTitle(row.title),
     description,
-    alternates: { canonical: `${BASE}/projects/${category}/${slug}` },
-    openGraph: { title: socialTitle, description, type: "article", images },
+    alternates: { canonical: url },
+    openGraph: { title: socialTitle, description, type: "article", images, url },
     twitter: { ...twitter, title: socialTitle, description },
   };
 }

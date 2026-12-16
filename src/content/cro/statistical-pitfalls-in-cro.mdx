@@ -30,7 +30,7 @@ export const lessonMeta = {
 
 Peeking means checking your test dashboard mid-flight and stopping the moment you see a significant result. It feels responsible. It is actually the single most common way CRO teams fool themselves.
 
-Here is the mechanism. A p-value calculated for a fixed sample size assumes you look once, at the end. Every extra look is another roll of the dice, and random noise crosses the significance line constantly during a test even when there is zero real effect. If you keep watching, you eventually catch it crossing and stop right there.
+Here is the mechanism. A p-value calculated for a fixed [sample size](/learn/cro/sample-size-math) assumes you look once, at the end. Every extra look is another roll of the dice, and random noise crosses the significance line constantly during a test even when there is zero real effect. If you keep watching, you eventually catch it crossing and stop right there.
 
 A concrete illustration: you launch a new homepage design, and after three days the conversion rate reads +4% with p = 0.04. That looks like a clean win. But a 2024 write-up on p-hacking in A/B testing notes this is a textbook p-hack, the more often you check, the higher the odds you catch a false signal that happens to look real ([Medium, P-hacking and peeking](https://medium.com/@r_valeev/p-hacking-and-peeking-6c829264f901)).
 

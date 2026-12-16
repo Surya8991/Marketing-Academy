@@ -1,4 +1,5 @@
-import { shareImage } from "@/lib/site";
+import { pageShare, SITE_URL } from "@/lib/site";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { projectCatalog } from "@/lib/project-catalog";
 import ProjectsClient from "./ProjectsClient";
@@ -6,21 +7,12 @@ import PageMasthead from "@/components/PageMasthead";
 
 export const metadata: Metadata = {
   title: "Practice Projects",
-  alternates: { canonical: "/projects" },
-  description:
-    `Hands-on practice projects tied to real lessons: ${projectCatalog.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies. Free-tool path on every one.`,
-  openGraph: {
-    title: "Practice Projects | Marketing Academy",
-    description:
-      `Hands-on practice projects tied to real lessons: ${projectCatalog.length}+ diagnostics, simulations, teardowns, and builds set against real, cited company case studies.`,
-    type: "website",
-    images: shareImage("Practice Projects").images,
-  },
-  twitter: shareImage("Practice Projects").twitter,
+  ...pageShare("/projects", `Practice marketing with ${projectCatalog.length} hands-on projects based on real company case studies. Each includes a way to complete it with free tools.`, "Practice Projects | Marketing Academy"),
 };
 
 export default function ProjectsPage() {
   const totalProjects = projectCatalog.length;
+  const initial = [...projectCatalog].sort((a, b) => a.timeMinutes - b.timeMinutes).slice(0, 9);
   const categories = new Set(projectCatalog.filter(p => !p.track).map(p => p.category));
   const companies = new Set(projectCatalog.map((p) => p.companyName));
   const totalMinutes = projectCatalog.reduce((sum, p) => sum + p.timeMinutes, 0);
@@ -34,6 +26,10 @@ export default function ProjectsPage() {
 
   return (
     <>
+      <HubBreadcrumb name="Practice Projects" path="/projects" />
+      <ItemList name="Practice Projects" total={totalProjects} items={initial.map(({ title, category, id }) => ({
+        "@type": "LearningResource", name: title, url: SITE_URL + "/projects/" + category + "/" + id,
+      }))} />
       <PageMasthead
         left="Marketing Academy · Field Work"
         right={`${totalProjects} projects · ${companies.size} cited companies`}
@@ -68,7 +64,7 @@ export default function ProjectsPage() {
       {/* Interactive client section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <ProjectsClient
-          initial={[...projectCatalog].sort((a, b) => a.timeMinutes - b.timeMinutes).slice(0, 9)}
+          initial={initial}
           total={totalProjects}
           categories={Array.from(new Set(projectCatalog.map(p => p.category))).sort()}
           archetypes={Array.from(new Set(projectCatalog.map(p => p.archetype))).sort()}

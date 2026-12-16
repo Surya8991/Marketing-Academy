@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import { CATEGORIES, getCategory, canonicalLessonId } from "@/lib/curriculum";
 import LevelBadge from "@/components/LevelBadge";
+import { categoryCourse, JsonLd } from "@/components/JsonLd";
 import CategoryProgress from "@/components/CategoryProgress";
 import { ArrowRight, ChevronLeft, Clock } from "lucide-react";
 import type { Metadata } from "next";
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const cat = getCategory(category);
   if (!cat) return {};
-  const description = clip(cat.description ?? `Free ${cat.title} lessons from beginner to advanced. ${cat.lessons.length} structured lessons, no account required.`);
+  const description = clip(cat.metaDescription ?? cat.description);
   const title = `${cat.title} Course: ${cat.lessons.length} Free Lessons`;
   const { images, twitter } = shareImage(title, "Course");
   return {
@@ -91,21 +92,14 @@ export default async function CategoryPage({ params }: Props) {
     .map((x) => x.t);
 
   const courseLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: cat.title,
-    description: cat.description ?? `Free ${cat.title} lessons from beginner to advanced.`,
-    url: `${BASE}/learn/${cat.slug}`,
-    provider: { "@type": "Organization", name: "Marketing Academy", url: BASE },
+    ...categoryCourse(cat),
     educationalLevel: "Beginner to Advanced",
-    numberOfCredits: cat.lessons.length,
     timeRequired: totalMinutes >= 60 ? `PT${Math.round(totalMinutes / 60)}H` : `PT${totalMinutes}M`,
     isAccessibleForFree: true,
     inLanguage: "en",
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      instructor: { "@type": "Organization", name: "Marketing Academy" },
     },
   };
 
@@ -121,8 +115,8 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <JsonLd data={courseLd} />
+      <JsonLd data={breadcrumbLd} />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Breadcrumb */}
       <Link
@@ -178,7 +172,7 @@ export default async function CategoryPage({ params }: Props) {
           <section key={level}>
             <div className="mb-6">
               <div className="flex items-center gap-3 mb-2">
-                <LevelBadge level={level} />
+                <h2><LevelBadge level={level} /></h2>
                 <div className="flex-1 h-px bg-[var(--border)]" />
                 <span className="text-xs text-[var(--muted-foreground)]">
                   {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"}

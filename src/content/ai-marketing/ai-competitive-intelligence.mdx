@@ -11,7 +11,7 @@ Most teams track competitors the same way they did in 2015: a shared Google Doc,
 The problem is not effort, it is signal volume. A single mid-size competitor changes their pricing page, job postings, G2 reviews, ad copy, blog output, and LinkedIn messaging dozens of times per month. No human catches all of it. An AI system does.
 
 <Callout type="info">
-Companies using structured competitive intelligence programs see 28% higher win rates, according to Klue's 2025 benchmark data. The gap between teams using AI-assisted CI and those still working manually is widening fast.
+Companies using structured [competitive intelligence](/learn/product-marketing/competitive-intel) programs see 28% higher win rates, according to Klue's 2025 benchmark data. The gap between teams using AI-assisted CI and those still working manually is widening fast.
 </Callout>
 
 ## The AI Monitoring Stack: Crayon, Klue, Kompyte, Brandwatch
@@ -53,7 +53,7 @@ This approach works especially well for pricing pages. Competitors rarely announ
 
 ## Building a Competitor Alert System with n8n + Perplexity
 
-You do not need a $30K platform to build a functioning alert system. n8n (open-source workflow automation) plus Perplexity's API is a fully capable stack for teams with a developer on hand.
+You do not need a $30K platform to build a functioning alert system. n8n (open-source [workflow automation](/learn/ai-marketing/choosing-marketing-automation-stack)) plus Perplexity's API is a fully capable stack for teams with a developer on hand.
 
 The architecture has four stages. First, a scheduled n8n trigger fires daily for each competitor. Second, an HTTP node fetches the competitor's key pages (pricing, features, about, recent blog posts). Third, the scraped text goes to Perplexity's `sonar` model with a structured prompt asking for a JSON summary of changes in pricing, positioning, and product claims. Fourth, n8n routes the output to Slack, a Google Sheet log, and a weekly digest email to the sales team.
 

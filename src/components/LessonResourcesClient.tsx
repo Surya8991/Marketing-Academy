@@ -7,11 +7,11 @@ import type { LessonResourceData, VideoLink, TextLink } from "@/lib/lesson-resou
 type Tab = "watch" | "read" | "use";
 type Lang = "en" | "hi" | "te" | "ta";
 
-const LANG_META: Record<Lang, { label: string; flag: string }> = {
-  en: { label: "English", flag: "🇬🇧" },
-  hi: { label: "Hindi",   flag: "🇮🇳" },
-  te: { label: "Telugu",  flag: "🇮🇳" },
-  ta: { label: "Tamil",   flag: "🇮🇳" },
+const LANG_META: Record<Lang, { label: string; native?: string }> = {
+  en: { label: "English" },
+  hi: { label: "Hindi", native: "हिन्दी" },
+  te: { label: "Telugu", native: "తెలుగు" },
+  ta: { label: "Tamil", native: "தமிழ்" },
 };
 
 function ytId(url: string): string | null {
@@ -106,12 +106,12 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
 
   return (
     <div className="not-prose mt-10 mb-2">
-      <p className="text-xs font-medium text-[var(--muted-foreground)] mb-3">
-        Lesson resources
-      </p>
+      <h2 id="academy-lesson-resources" className="scroll-mt-32 text-base font-semibold mb-3">
+        {totalVideos ? "Videos and lesson resources" : "Lesson resources"}
+      </h2>
 
       {/* Tab bar */}
-      <div className="flex flex-wrap gap-1 mb-4 border-b border-[var(--border)]">
+      <div role="group" aria-label="Resource type" className="flex flex-wrap gap-1 mb-4 border-b border-[var(--border)]">
         {TABS.map(t => (
           <button
             key={t.id}
@@ -132,19 +132,19 @@ export default function LessonResourcesClient({ data }: { data: LessonResourceDa
       {tab === "watch" && (
         <div>
           {/* Language switcher */}
-          <div className="flex gap-1.5 mb-4 flex-wrap">
+          <div role="group" aria-label="Video language" className="flex gap-1.5 mb-4 flex-wrap">
             {(["en","hi","te","ta"] as Lang[]).filter(l => data.videos[l].length > 0).map(l => (
               <button
                 key={l}
                 aria-pressed={lang === l}
                 onClick={() => setLang(l)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium border transition-colors ${
                   lang === l
                     ? "bg-[var(--accent)] text-[var(--accent-foreground)] border-[var(--accent)]"
                     : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
                 }`}
               >
-                <span>{LANG_META[l].flag}</span>
+                {LANG_META[l].native && <span lang={l}>{LANG_META[l].native}</span>}
                 {LANG_META[l].label}
                 <Badge n={data.videos[l].length} />
               </button>

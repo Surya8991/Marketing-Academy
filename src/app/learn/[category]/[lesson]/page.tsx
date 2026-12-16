@@ -5,6 +5,7 @@ import MarkComplete from "@/components/MarkComplete";
 import ReadingProgress from "@/components/ReadingProgress";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import Quiz from "@/components/Quiz";
+import { categoryCourse, JsonLd, FaqJsonLd, LessonQuizJsonLd } from "@/components/JsonLd";
 import { QUIZZES } from "@/lib/quizzes";
 import { projectPreview } from "@/lib/project-catalog";
 import ProjectList from "@/components/ProjectList";
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const cat = getCategory(category);
     const lessonRef = cat?.lessons.find((l) => l.slug === lesson);
     const sourceCat = lessonRef?.sourceCategory ?? category;
+    const canonical = `${BASE}/learn/${sourceCat}/${lesson}`;
     const mod = await import(`@/content/${sourceCat}/${lesson}.mdx`);
     const title = mod.lessonMeta?.title ?? lesson;
     const level = mod.lessonMeta?.level ?? "";
@@ -55,9 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       alternates: {
         // Cross-listed lessons canonicalize to their source category to avoid duplicate content
-        canonical: `${BASE}/learn/${sourceCat}/${lesson}`,
+        canonical,
       },
       openGraph: {
+        url: canonical,
         title,
         description,
         images: [{ url: ogUrl, width: 1200, height: 630, alt: title }],
@@ -140,7 +143,8 @@ export default async function LessonPage({ params }: Props) {
   // signals do not contradict the canonical link when the lesson is viewed via
   // a cross-listed URL. The visible HTML breadcrumb still reflects the user's
   // actual navigation path (current category).
-  const sourceCatTitle = getCategory(sourceCat)?.title ?? cat.title;
+  const course = categoryCourse(getCategory(sourceCat) ?? cat);
+  const sourceCatTitle = course.name;
   const [datePublished, dateModified] = LESSON_DATES[`${sourceCat}/${lesson}`] ?? [];
   const articleLd = {
     "@context": "https://schema.org",
@@ -162,10 +166,10 @@ export default async function LessonPage({ params }: Props) {
     about: { "@type": "Thing", name: sourceCatTitle },
     inLanguage: "en",
     timeRequired: `PT${readTime}M`,
-    isPartOf: { "@type": "Course", name: sourceCatTitle, url: `${BASE}/learn/${sourceCat}` },
+    isPartOf: course,
     image: `${BASE}/api/og?title=${encodeURIComponent(lessonMeta?.title ?? lesson)}&category=${encodeURIComponent(sourceCatTitle)}&level=${encodeURIComponent(lessonMeta?.level ?? "")}`,
-    datePublished,
-    dateModified,
+    datePublished: datePublished && new Date(datePublished).toISOString(),
+    dateModified: dateModified && new Date(dateModified).toISOString(),
     isAccessibleForFree: true,
   };
 
@@ -180,17 +184,12 @@ export default async function LessonPage({ params }: Props) {
     ],
   };
 
-  const faqLd = faq.length >= 2 && {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
-      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <JsonLd data={articleLd} />
+      <FaqJsonLd entries={faq} />
+      {hasQuiz && <LessonQuizJsonLd lessonUrl={articleLd.url} title={articleLd.name} />}
+      <JsonLd data={breadcrumbLd} />
       <ReadingProgress />
       <LessonViewTracker
         categorySlug={category}
@@ -309,7 +308,7 @@ export default async function LessonPage({ params }: Props) {
                   className="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden"
                 >
                   <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden font-semibold text-sm">
-                    <span>Test Your Knowledge</span>
+                    <span>Test Your Knowledge · {quizQuestions.length} questions</span>
                     <ChevronRight
                       size={16}
                       className="details-chevron shrink-0 text-[var(--muted-foreground)] transition-transform"

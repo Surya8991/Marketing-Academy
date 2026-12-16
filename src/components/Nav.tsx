@@ -20,10 +20,8 @@ import { COMMAND_PALETTE_EVENT } from "@/lib/events";
 
 /**
  * Nav reorganized: 5 top-level items -> 4 (Topics, Learn, Resources, About).
- * "Progress" folded into "Learn" as a labeled section (its 3 items didn't
- * justify a dedicated dropdown). "Bookmarks" and "Search" dropped from their
- * dropdowns, both already have dedicated icon buttons in the Actions bar
- * below, listing them twice was redundant. "Resources" split into Reference
+ * "Progress" folded into "Learn" as a labeled section. Small screens have
+ * a direct search link in the menu. "Resources" split into Reference
  * vs. Tools sections so GEO Auditor / Compare Tools (interactive utilities)
  * read distinctly from Glossary / Interview Prep (study material).
  */
@@ -107,7 +105,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const router = useRouter();
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -117,7 +115,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement).tagName;
-      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+      if (e.key === "/" && (e.metaKey || e.ctrlKey) && tag !== "INPUT" && tag !== "TEXTAREA") {
         e.preventDefault();
         router.push("/search");
       }
@@ -131,24 +129,31 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
   }, [router]);
 
   useEffect(() => {
-    if (!openDrop) return;
-    function onClick(e: MouseEvent) {
+    if (!openDrop && !mobileOpen) return;
+    function closeOutside(e: Event) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpenDrop(null);
+        setMobileOpen(false);
       }
     }
     function onEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpenDrop(null);
+      if (e.key !== "Escape") return;
+      navRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+      setOpenDrop(null);
+      setMobileOpen(false);
     }
-    document.addEventListener("mousedown", onClick);
+    document.addEventListener("mousedown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", onEsc);
     return () => {
-      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("mousedown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       document.removeEventListener("keydown", onEsc);
     };
-  }, [openDrop]);
+  }, [openDrop, mobileOpen]);
 
   function toggle(id: DropId) {
+    setMobileOpen(false);
     setOpenDrop((prev) => (prev === id ? null : id));
   }
 
@@ -203,7 +208,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
   ) => {
     const active = sections.find((s) => s.tabLabel === activeTab) ?? sections[0];
     return (
-      <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(560px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl overflow-hidden flex">
+      <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(560px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto hidden lg:flex">
         {/* Sidebar: section tabs */}
         <div className="w-48 shrink-0 border-r border-[var(--border)] bg-[var(--muted)]/30 p-2">
           {sections.map((section) => {
@@ -213,7 +218,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
               <button
                 key={section.tabLabel}
                 onMouseEnter={() => setActiveTab(section.tabLabel)}
-                onFocus={() => setActiveTab(section.tabLabel)}
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(section.tabLabel)}
                 className={cn(
                   "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm font-medium text-left transition-colors",
@@ -260,9 +265,8 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <header ref={navRef} className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
       <div
-        ref={navRef}
         className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
       >
         {/* Logo */}
@@ -274,7 +278,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-0.5 relative">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5 relative">
 
           {/* Topics dropdown trigger (panel itself is anchored to the full header below,
               not to this button, so it never overflows the viewport when Topics sits
@@ -312,7 +316,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
             (not the small Topics button) so its left edge always lines up with the
             page's left padding and it never overflows the viewport on wide screens. */}
         {openDrop === "topics" && (
-          <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(780px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl overflow-hidden flex">
+          <div className="absolute left-4 sm:left-6 lg:left-8 top-full mt-2 w-[min(780px,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto hidden lg:flex">
             {/* Sidebar: discipline tabs */}
             <div className="w-52 shrink-0 border-r border-[var(--border)] bg-[var(--muted)]/30 p-2">
               <p className="px-2.5 pt-1.5 pb-2 text-xs text-[var(--muted-foreground)] font-semibold">
@@ -325,7 +329,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
                   <button
                     key={group.label}
                     onMouseEnter={() => setActiveGroup(group.label)}
-                    onFocus={() => setActiveGroup(group.label)}
+                    aria-pressed={active}
                     onClick={() => setActiveGroup(group.label)}
                     className={cn(
                       "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium text-left transition-colors",
@@ -426,7 +430,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
               instead of four. /profile, /bookmarks and /settings work for guests
               too; the account/sign-in rows adapt to auth state. Desktop only, on
               mobile the hamburger menu below already carries all of these. */}
-          <div className="relative hidden md:block">
+          <div className="relative hidden lg:block">
             <button
               onClick={() => toggle("account")}
               aria-expanded={openDrop === "account"}
@@ -441,7 +445,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
               )}
             </button>
             {openDrop === "account" && (
-              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl overflow-hidden py-1">
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto py-1">
                 {signedIn && (
                   <div className="px-4 pt-2 pb-2.5 border-b border-[var(--border)] mb-1">
                     <p className="text-xs font-medium text-[var(--muted-foreground)]">Signed in as</p>
@@ -490,8 +494,10 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
             )}
           </div>
           <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden p-2 rounded-md text-[var(--muted-foreground)] hover:bg-[var(--muted)] transition-colors"
+            onClick={() => { setOpenDrop(null); setMobileOpen((v) => !v); }}
+            className="lg:hidden p-2 rounded-md text-[var(--muted-foreground)] hover:bg-[var(--muted)] transition-colors"
+            aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? "mobile-navigation" : undefined}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -501,7 +507,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[var(--border)] bg-[var(--background)] px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <nav id="mobile-navigation" aria-label="Main" className="lg:hidden border-t border-[var(--border)] bg-[var(--background)] px-4 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
 
           {/* Primary CTA first */}
           <Link
@@ -510,6 +516,11 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
           >
             <BookOpen size={14} />
             Start Learning
+          </Link>
+
+          <Link href="/search" onClick={() => setMobileOpen(false)} className={mobileLinkCls(pathname === "/search")}>
+            <Search size={16} aria-hidden="true" />
+            Search the academy
           </Link>
 
           {/* Topics, Learn, Resources are collapsed accordions so the menu opens
@@ -661,7 +672,7 @@ export default function Nav({ authConfigured = false }: { authConfigured?: boole
               </Link>
             ) : null}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

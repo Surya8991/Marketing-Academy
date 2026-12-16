@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 ## What a CDP Actually Does
 
-A Customer Data Platform collects data from every touchpoint, your website, app, CRM, email tool, ad platforms, and stitches it into a single unified customer profile. That profile is what powers segmentation, personalization, and activation.
+A [Customer Data Platform](/learn/analytics/cdp) collects data from every touchpoint, your website, app, CRM, email tool, ad platforms, and stitches it into a single unified customer profile. That profile is what powers segmentation, personalization, and activation.
 
 The problem: there are now two very different models for *how* that unification happens, and choosing wrong costs you either money, flexibility, or both.
 
@@ -24,7 +24,7 @@ The setup is relatively fast because the vendor handles the storage layer. But t
 
 A composable CDP flips the model entirely. Instead of storing your data inside a vendor's system, it sits *on top* of your existing data warehouse, Snowflake, BigQuery, Databricks, or Redshift. The warehouse is the CDP. No duplication.
 
-The core mechanism is **Reverse ETL**, a process that takes your already-unified, transformed warehouse data and syncs it back to operational tools in real time. Your audience in Snowflake becomes a Custom Audience in Facebook Ads. A lead score calculated in BigQuery flows into Salesforce without manual export.
+The core mechanism is **[Reverse ETL](/learn/analytics/reverse-etl)**, a process that takes your already-unified, transformed warehouse data and syncs it back to operational tools in real time. Your audience in Snowflake becomes a Custom Audience in Facebook Ads. A lead score calculated in BigQuery flows into Salesforce without manual export.
 
 <Callout type="tip">
 Think of composable CDP as: warehouse = brain, Reverse ETL = the hands that push decisions into every tool you use.
@@ -77,7 +77,7 @@ The inflection point is typically: when your data team has built a warehouse and
 
 Ask three questions before choosing:
 
-1. Do you have a data warehouse already in production? If no, packaged is easier.
+1. Do you have a [data warehouse](/learn/analytics/data-warehouses) already in production? If no, packaged is easier.
 2. Is your marketing team blocked on data access, or is the data team the bottleneck? Composable accelerates data teams; packaged accelerates marketing independence.
 3. Is vendor lock-in a concern in your procurement process? Composable wins clearly here.
 

@@ -32,16 +32,18 @@ export const metadata: Metadata = {
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": BASE + "/#organization",
   name: "Marketing Academy",
   url: BASE,
   logo: { "@type": "ImageObject", url: `${BASE}/logo.png`, width: 512, height: 512 },
   description: "Free marketing education: SEO, paid ads, growth, social, email, analytics, and AI in plain English.",
-  sameAs: ["https://github.com/Surya8991/Marketing-Academy", "https://twitter.com/SURYA_L1998"],
+  sameAs: ["https://github.com/Surya8991/Marketing-Academy"],
 };
 
 const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  publisher: { "@id": organizationLd["@id"] },
   name: "Marketing Academy",
   url: BASE,
   description: `${uniqueLessonCount()}+ free marketing lessons across ${CATEGORIES.length} disciplines. No account required.`,

@@ -26,7 +26,7 @@ An attribution model is a rule for splitting credit for a conversion across the 
   source="https://www.nber.org/system/files/working_papers/w20171/w20171.pdf"
 />
 
-Modern buying journeys are long and noisy. Analysis cited across attribution vendors shows a typical retail consumer touches a brand roughly 56 times before purchase, so any single-touch model ignores about 55 of them ([Cometly](https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5)).
+Modern buying journeys are long and noisy. Analysis cited across [attribution](/learn/analytics/attribution) vendors shows a typical retail consumer touches a brand roughly 56 times before purchase, so any single-touch model ignores about 55 of them ([Cometly](https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5)).
 
 The tracking layer underneath is also leaking. Privacy features, ITP, ad blockers, and consent banners commonly hide 30 to 40 percent of touchpoints, which means even a sophisticated model is reasoning from a Swiss-cheese dataset ([MarketingMary](https://www.marketingmary.ai/blog/marketing-attribution-models-guide)).
 
@@ -56,7 +56,7 @@ The playbook:
 
 - Pick the model that matches the decision. Channel kill-or-scale calls need multi-touch or DDA. Creative testing inside one channel only needs last-click.
 - Run two models in parallel and look at the delta. If linear and last-click disagree by more than 25 percent on a channel, that channel is either a discovery engine or a closer, and you treat it differently.
-- Pair attribution with incrementality. Geo holdouts, ghost bids, and PSA tests tell you what would have happened anyway. Attribution alone cannot.
+- Pair attribution with [incrementality](/learn/analytics/incrementality). Geo holdouts, ghost bids, and PSA tests tell you what would have happened anyway. Attribution alone cannot.
 
 <Callout type="example">
 Airbnb publicly shut down most of its brand search and paid budget in 2020 and again pressure-tested it in 2022. Last-click attribution had been crediting paid channels with conversions that were happening anyway. After the cut, direct and organic absorbed the demand and Airbnb reported it kept marketing spend roughly 50 percent below 2019 levels while traffic stayed strong, with brand-led traffic above 90 percent of total. The number on the dashboard was a lie the entire time. Source: [Airbnb Q4 2022 shareholder letter](https://news.airbnb.com/airbnb-q4-2022-and-full-year-financial-results/).
@@ -68,6 +68,8 @@ Airbnb publicly shut down most of its brand search and paid budget in 2020 and a
 - Comparing channel ROAS across models without recalculating CAC payback. Switching from last-click to time-decay can move a channel from profitable to unprofitable on paper overnight.
 - Ignoring view-through and offline touches. If you do not feed CRM closed-won data back into the model, B2B attribution is fiction.
 - Letting the agency pick the model. Agencies optimize for the model that makes their channel look best.
+
+As a check on your interpretation, list [what the model leaves out](/learn/mental-models/map-is-not-territory) about the customer’s actual journey.
 
 ## Key Takeaways
 

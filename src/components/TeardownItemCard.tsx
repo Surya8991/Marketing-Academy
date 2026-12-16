@@ -37,7 +37,7 @@ export default function TeardownItemCard({ item }: { item: TeardownItem }) {
 
   return (
     <div className="flex flex-col gap-3 p-4 rounded-xl border" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-      <p className="text-sm font-semibold text-[var(--foreground)] m-0">{item.prompt}</p>
+      <h3 className="text-sm font-semibold text-[var(--foreground)] m-0">{item.prompt}</h3>
 
       <OutputSample content={item.specimen} />
 
@@ -59,9 +59,9 @@ export default function TeardownItemCard({ item }: { item: TeardownItem }) {
         <div className="flex flex-col gap-4 pt-2 border-t" style={{ borderColor: "var(--border)" }}>
           {item.answerKey.length > 0 ? (
             <div className="flex flex-col gap-3">
-              <h5 className="text-xs font-semibold text-[var(--muted-foreground)] m-0">
+              <h4 className="text-xs font-semibold text-[var(--muted-foreground)] m-0">
                 Real defects ({item.answerKey.length})
-              </h5>
+              </h4>
               {item.answerKey.map((d, i) => (
                 <div key={i} className="flex flex-col gap-1.5 p-3 rounded-lg" style={{ background: "var(--muted)" }}>
                   <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -103,10 +103,10 @@ export default function TeardownItemCard({ item }: { item: TeardownItem }) {
 
           {item.distractors.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h5 className="text-xs font-semibold text-[var(--muted-foreground)] m-0 flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-[var(--muted-foreground)] m-0 flex items-center gap-1.5">
                 <AlertTriangle size={13} />
                 Looks wrong, but is not ({item.distractors.length})
-              </h5>
+              </h4>
               <ul className="flex flex-col gap-1.5 m-0 pl-5">
                 {item.distractors.map((dist, i) => (
                   <li key={i} className="text-sm text-[var(--muted-foreground)]">

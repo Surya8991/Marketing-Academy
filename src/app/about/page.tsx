@@ -7,12 +7,12 @@ import { TOOLS } from "@/lib/tools-directory";
 import { TRACKS } from "@/lib/tracks";
 import PageMasthead from "@/components/PageMasthead";
 import { pageShare, SITE_URL } from "@/lib/site";
-import { AUTHOR } from "@/lib/author";
+import { AUTHOR, AUTHOR_PROFILES } from "@/lib/author";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About",
-  alternates: { canonical: "/about" },
-  ...pageShare(`Marketing Academy is a free, structured marketing education site built by ${AUTHOR.name} from Bangalore. ${uniqueLessonCount()} lessons across ${CATEGORIES.length} topics, no paywalls, no email required.`, "About Marketing Academy"),
+  ...pageShare("/about", `Marketing Academy is a free, structured marketing education site built by ${AUTHOR.name} from Bangalore. ${uniqueLessonCount()} lessons across ${CATEGORIES.length} topics, no paywalls, no email required.`, "About Marketing Academy"),
 };
 
 const hoverCSS = `
@@ -64,25 +64,30 @@ export default function AboutPage() {
   ];
 
   // Mirrors what this page already says in prose: who built the site and what it covers.
-  const aboutLd = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    url: `${SITE_URL}/about`,
-    name: "About Marketing Academy",
-    mainEntity: {
-      "@type": "Organization",
-      name: "Marketing Academy",
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
-      description: metadata.description,
-      founder: { "@type": "Person", name: AUTHOR.name, url: `${SITE_URL}${AUTHOR.url}`, sameAs: AUTHOR.sameAs, address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" } },
-      sameAs: ["https://github.com/Surya8991/Marketing-Academy", "https://twitter.com/SURYA_L1998"],
-    },
-  };
+  const url = SITE_URL + AUTHOR.url;
+  const organizationId = SITE_URL + "/#organization";
+  const personId = url + "#person";
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }} />
+      <JsonLd data={{
+        "@type": "AboutPage", url, name: "About Marketing Academy",
+        mainEntity: { "@id": organizationId },
+        author: { "@id": personId },
+      }} />
+      <JsonLd data={{
+        "@type": "Organization", "@id": organizationId,
+        name: "Marketing Academy", url: SITE_URL,
+        logo: { "@type": "ImageObject", url: SITE_URL + "/logo.png", width: 512, height: 512 },
+        description: metadata.description,
+        founder: { "@id": personId },
+        sameAs: ["https://github.com/Surya8991/Marketing-Academy"],
+      }} />
+      <JsonLd data={{
+        "@type": "Person", "@id": personId,
+        name: AUTHOR.name, url, sameAs: AUTHOR.sameAs,
+        address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
+      }} />
       <style dangerouslySetInnerHTML={{ __html: hoverCSS }} />
       <PageMasthead left="Marketing Academy · Masthead" right="Built solo, open source" />
 
@@ -157,33 +162,18 @@ export default function AboutPage() {
                 paywalls, no email required, no bias toward any tool or platform.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://github.com/Surya8991"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <ExternalLink size={15} />
-                  Surya8991
-                </a>
-                <a
-                  href="https://twitter.com/SURYA_L1998"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <ExternalLink size={15} />
-                  @SURYA_L1998
-                </a>
-                <a
-                  href="https://ivy-cave-ef2.notion.site/Surya-L-147e68f554e280e2809fdf88d75dc950"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <ExternalLink size={15} />
-                  Portfolio
-                </a>
+                {AUTHOR_PROFILES.map(({ label, url }) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    <ExternalLink size={15} />
+                    {label}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

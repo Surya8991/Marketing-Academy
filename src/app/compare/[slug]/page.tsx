@@ -36,13 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  // Alias slugs (e.g. ga4-vs-mixpanel) share the full slug for search and social cards.
+  const path = `/compare/${slugify(toolA.name)}-vs-${slugify(toolB.name)}`;
+  const title = `${toolA.name} vs ${toolB.name} Comparison`;
   return {
-    title: fitTitle(`${toolA.name} vs ${toolB.name} Comparison`),
-    ...pageShare(`Compare ${toolA.name} vs ${toolB.name} side-by-side. Read structured features, pros & cons, pricing tiers, and expert software recommendations.`, `${toolA.name} vs ${toolB.name}`, "Tool comparison"),
-    alternates: {
-      // Alias slugs (e.g. ga4-vs-mixpanel) render the same content; point them at the full slug
-      canonical: `${SITE_URL}/compare/${slugify(toolA.name)}-vs-${slugify(toolB.name)}`,
-    },
+    title: fitTitle(title),
+    ...pageShare(path, `Compare ${toolA.name} vs ${toolB.name} side-by-side. Read structured features, pros & cons, pricing tiers, and expert software recommendations.`, title, "Tool comparison"),
   };
 }
 

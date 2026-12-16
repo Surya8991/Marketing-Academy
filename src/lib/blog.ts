@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { AUTHOR } from "./author";
+import { parseFaq } from "./faq";
 
 const dir = path.join(process.cwd(), "src", "content", "blog");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -16,6 +17,14 @@ const postMeta = z.object({
   .refine(p => new Set(p.tags).size === p.tags.length, "Duplicate tag");
 
 export type BlogPost = z.infer<typeof postMeta> & { slug: string; minutes: number };
+
+// Match the feed's UTC start of day for the calendar dates in postMeta.
+export function postSchemaDates(post: BlogPost) {
+  return {
+    datePublished: new Date(post.publishedAt).toISOString(),
+    dateModified: new Date(post.updatedAt).toISOString(),
+  };
+}
 
 // Index only the JSON metadata. Load the actual MDX component on its reader route.
 export function parsePost(slug: string, text: string): BlogPost {
@@ -39,6 +48,12 @@ export function getAllPosts(): BlogPost[] {
 
 export function getPostBySlug(slug: string) {
   return getAllPosts().find(post => post.slug === slug);
+}
+
+// Keep answers off the blog index and out of the client-side search data.
+export function getPostFaq({ slug }: BlogPost) {
+  if (!slugPattern.test(slug)) throw new Error("Invalid blog slug");
+  return parseFaq(readFileSync(path.join(dir, slug + ".mdx"), "utf8"));
 }
 
 export function getTags(posts: BlogPost[]) {

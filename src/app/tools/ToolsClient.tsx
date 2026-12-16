@@ -196,7 +196,7 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))",
                 gap: "1.25rem",
               }}
             >
@@ -380,6 +380,7 @@ export default function ToolsClient({ tools, categories, pricingTiers }: ToolsCl
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                   <button
                     key={p}
+                    aria-current={safePage === p ? "page" : undefined}
                     onClick={() => setPage(p)}
                     style={{
                       padding: "0.5rem 0.85rem",

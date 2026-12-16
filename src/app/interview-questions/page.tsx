@@ -1,14 +1,14 @@
-import { pageShare } from "@/lib/site";
+import { fitTitle, pageShare, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { INTERVIEW_SECTIONS } from "@/lib/interview-questions";
+import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 
 const QA_COUNT = INTERVIEW_SECTIONS.reduce((sum, s) => sum + s.conceptualQAs.length + s.scenarioQAs.length, 0);
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/interview-questions" },
-  title: "Digital Marketing Interview Questions 2026",
-  ...pageShare(`Practice ${QA_COUNT} marketing interview questions with answers across ${INTERVIEW_SECTIONS.length} topics, including conceptual and scenario questions.`, "Marketing Interview Questions"),
+  title: fitTitle("Digital Marketing Interview Questions 2026"),
+  ...pageShare("/interview-questions", `Practice ${QA_COUNT} marketing interview questions with answers across ${INTERVIEW_SECTIONS.length} topics, including conceptual and scenario questions.`, "Marketing Interview Questions"),
   keywords: [
     "digital marketing interview questions 2026",
     "marketing interview questions and answers 2026",
@@ -68,60 +68,13 @@ export default function InterviewQuestionsPage() {
     0
   );
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Walk me through the 4Ps framework and explain when it breaks down as a strategic tool.",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The 4Ps, Product, Price, Place, Promotion, give a structured way to audit how a business delivers value to a market. The framework breaks down for service businesses and SaaS products because Place and Product blur together when delivery is digital and continuous.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is Generative Engine Optimization (GEO) and how does it differ from traditional SEO?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "GEO is the practice of structuring content so it gets cited inside AI-generated answers from tools like Google AI Overviews, ChatGPT, and Perplexity. As of 2026, roughly 40-50% of Google searches return an AI Overview before any organic links.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the difference between a CDP and a DMP, and which should a brand prioritize in 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A CDP collects and unifies first-party identified customer data. A DMP collected anonymous third-party cookie data for ad targeting. With third-party cookies gone in 2025, CDPs have become the foundational first-party data tool while DMPs have declined in relevance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is incrementality testing and why does it matter more in 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Incrementality testing measures the true lift a paid channel drives versus what would have happened without it. It matters more in 2026 because iOS privacy changes and cookie deprecation have made platform-reported attribution increasingly inflated.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does the TikTok For You Page algorithm differ from Instagram Reels?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "TikTok's algorithm weights watch time and completion rate so new accounts can reach millions. Instagram Reels weights social graph signals, giving established accounts an advantage. TikTok favors hook-first novelty; Instagram rewards consistency with an existing audience.",
-        },
-      },
-    ],
-  };
-
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: hoverCSS }} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <HubBreadcrumb name="Interview Questions" path="/interview-questions" />
+      <ItemList name="Interview question topics" items={INTERVIEW_SECTIONS.map(section => ({
+        "@type": "WebPage", name: section.title, url: SITE_URL + "/interview-questions/" + section.id,
+      }))} />
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
         {/* Hero */}
         <div style={{ marginBottom: "2.5rem" }}>
@@ -181,7 +134,7 @@ export default function InterviewQuestionsPage() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: "1.25rem",
             marginBottom: "3rem",
           }}

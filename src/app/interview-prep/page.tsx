@@ -1,4 +1,4 @@
-import { shareImage } from "@/lib/site";
+import { shareImage, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/curriculum";
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Marketing Interview Practice Plan",
   description: "Rehearse answers aloud, turn projects into interview examples and check your marketing knowledge with sample questions.",
   openGraph: {
+    url: SITE_URL + "/interview-prep",
     title: "Marketing Interview Practice Plan",
     description: "Build a preparation plan with sample questions and examples from your portfolio.",
     type: "website",
@@ -204,7 +205,7 @@ export default function InterviewPrepPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
               gap: "1rem",
             }}
           >

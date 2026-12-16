@@ -11,8 +11,7 @@ const QUESTION_COUNT = Object.values(QUIZZES).reduce((sum, q) => sum + q.length,
 
 export const metadata: Metadata = {
   title: "Marketing Quizzes | Test Your Knowledge",
-  ...pageShare(`Test your marketing knowledge with ${QUESTION_COUNT.toLocaleString("en-US")} quiz questions across ${CATEGORIES.length} topics: SEO, Paid Ads, Growth, Email, Analytics, AI Marketing and more. Free interactive quizzes.`, "Marketing Quizzes"),
-  alternates: { canonical: "/quizzes" },
+  ...pageShare("/quizzes", `Test your marketing knowledge with ${QUESTION_COUNT.toLocaleString("en-US")} quiz questions across ${CATEGORIES.length} topics: SEO, Paid Ads, Growth, Email, Analytics, AI Marketing and more. Free interactive quizzes.`, "Marketing Quizzes"),
 };
 
 const hoverCSS = `.quiz-cat-card { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }

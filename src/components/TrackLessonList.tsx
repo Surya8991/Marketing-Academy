@@ -80,6 +80,7 @@ export default function TrackLessonList({ track, milestones }: {
   ).length;
   const total = track.lessons.length;
   const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+  const nextLesson = track.lessons.find(l => !completed.has(lessonId(l.category, l.slug)));
 
   return (
     <div>
@@ -120,15 +121,20 @@ export default function TrackLessonList({ track, milestones }: {
             style={{ width: mounted ? `${pct}%` : "0%" }}
           />
         </div>
-        <div className="flex items-center justify-between mt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
           {mounted && pct === 100 ? (
-            <p className="text-sm font-medium" style={{ color: "rgb(22 163 74)" }}>
+            <p className="text-sm font-medium text-[var(--success)]">
               Track complete. Well done.
             </p>
+          ) : mounted && completedCount > 0 && nextLesson ? (
+            <Link href={`/learn/${nextLesson.category}/${nextLesson.slug}`}
+              className="text-sm font-medium text-[var(--accent)] hover:underline">
+              Continue with {nextLesson.title}
+            </Link>
           ) : (
             <span />
           )}
-          {mounted && pct < 100 && (
+          {pct < 100 && (
             <Link
               href={`/tracks/${track.slug}/quiz`}
               className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
@@ -139,7 +145,7 @@ export default function TrackLessonList({ track, milestones }: {
               }}
             >
               <ClipboardList size={12} />
-              Take track quiz to mark all complete
+                Take the track quiz
             </Link>
           )}
         </div>
@@ -160,9 +166,9 @@ export default function TrackLessonList({ track, milestones }: {
               {/* Checkbox / lock */}
               <button
                 onClick={() => toggle(lesson.category, lesson.slug)}
-                aria-label={done ? "Mark incomplete" : locked ? "Take quiz to unlock" : "Mark complete"}
+                aria-label={`${done ? "Mark incomplete" : locked ? "Take quiz to unlock" : "Mark complete"} — ${lesson.title}`}
                 title={locked ? "Take this lesson's quiz to unlock" : undefined}
-                className={`shrink-0 transition-colors ${
+                className={`shrink-0 inline-flex items-center justify-center size-8 transition-colors ${
                   done
                     ? "text-[var(--success)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--accent)]"
@@ -181,7 +187,7 @@ export default function TrackLessonList({ track, milestones }: {
                 href={`/learn/${lesson.category}/${lesson.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex-1 min-w-0 text-sm font-medium truncate transition-colors ${
+                className={`flex-1 min-w-0 text-sm font-medium break-words transition-colors ${
                   done
                     ? "line-through text-[var(--muted-foreground)]"
                     : "group-hover:text-[var(--accent)]"

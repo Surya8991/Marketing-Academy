@@ -23,7 +23,7 @@ An A/B test randomly assigns visitors to an original experience (control A) or a
 
 For a two-sided test, the **p-value** measures how surprising the result would be if the two versions really converted equally. A p-value of 0.05 means that, under that assumption and the test design, a difference at least as extreme in either direction would occur about 5% of the time.
 
-A result is **statistically significant** when it meets the threshold chosen before the experiment. This test cannot tell you the probability that B is better or whether the change pays for itself.
+A result is **[statistically significant](/learn/cro/statistical-pitfalls-in-cro)** when it meets the threshold chosen before the experiment. This test cannot tell you the probability that B is better or whether the change pays for itself.
 
 ## Why It Matters (with data)
 
@@ -132,7 +132,7 @@ If a fixed-sample test first looks significant on day three, record the observat
 
 Testing several changes against one control creates more chances for a false positive. One option, a Bonferroni correction, divides the overall significance threshold by the number of planned comparisons.
 
-**Ignoring the minimum detectable effect.**
+**Ignoring the [minimum detectable effect](/learn/cro/sample-size-math).**
 
 A test designed to detect a 20% lift can miss a real 2% improvement. Check whether the confidence interval still includes meaningful gains or losses before describing the change as ineffective.
 
