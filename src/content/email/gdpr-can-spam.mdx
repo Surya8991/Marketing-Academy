@@ -1,46 +1,30 @@
 export const lessonMeta = {
-  title: "GDPR and CAN-SPAM for Email Marketers",
+  title: "GDPR and CAN-SPAM: Compare Email Permission Rules",
   level: "Advanced",
-  summary: "Understand the two laws that govern most email marketing on earth, what they require, and how to stay compliant without killing your campaigns.",
+  summary: "Review a signup form under US commercial email rules and an EU example, separating channel permission from use of personal data.",
   category: "email",
   slug: "gdpr-can-spam",
 };
 
-# GDPR and CAN-SPAM for Email Marketers
+# GDPR and CAN-SPAM: Compare Email Permission Rules
 
-If you send commercial email, two laws almost certainly apply to you. CAN-SPAM (United States, 2003) and GDPR (European Union, 2018) set the global floor for email marketing.
+A customer enters an email address to receive a receipt. Can the shop use that address for weekly promotions? The answer depends on which rules apply, how the shop collected the address and what the person chose.
 
-Break them and you can face fines that run into millions of dollars per campaign. Follow them and you build the kind of trust that actually improves your open rates.
+## Review the same checkout twice
 
-## Quick Summary
+For this exercise, assume the US review concerns federal CAN-SPAM requirements. For the EU example, use an Irish consumer and Irish electronic marketing rules alongside the GDPR. Other jurisdictions, contracts and platform policies may impose additional restrictions.
 
-- CAN-SPAM is an opt-out law: you can email first, but you must let people leave easily.
-- GDPR is an opt-in law: you must get clear permission before sending a single marketing email to an EU resident.
-- The CAN-SPAM fine is $53,088 per individual email as of January 2025 (not per campaign).
-- Cumulative GDPR fines crossed 6.11 billion euros by early 2026, covering 2,685 enforcement actions.
-- Where your subscriber lives, not where your company is registered, determines which law applies.
+| Check | US commercial email | Irish consumer marketing email |
+|---|---|---|
+| Before the first promotion | Check prior opt-outs, message purpose and other applicable rules | Verify channel permission and a lawful basis for processing |
+| At checkout | Make the marketing choice clear | Keep optional marketing separate from the receipt |
+| After a refusal | Update suppression records | Stop the relevant marketing and propagate the objection |
 
----
-
-## Why This Matters (With Real Numbers)
-
-Email marketing delivers roughly $42 in return for every $1 spent. That ROI collapses instantly if your account gets suspended or you face a regulatory fine.
-
-Here is what enforcement actually looks like:
-
-- **Verkada, March 2024:** The FTC fined this B2B security-camera company $2.95 million, the largest CAN-SPAM penalty on record at the time, for sending marketing emails with no working unsubscribe mechanism. Verkada was a well-funded startup, not a spammer. That is the point regulators were making.
-- **LinkedIn, October 2024:** Ireland's Data Protection Commission fined LinkedIn 310 million euros for using member data to serve behavioral advertising without a valid legal basis. The company had a "business relationship" with its users, but that is not the same as consent under GDPR.
-- **Experian, 2024:** The FTC extracted a $650,000 settlement from Experian for sending marketing messages to consumers who had opted out.
-
-<Callout type="info">
-As of January 17, 2025, the FTC adjusted the CAN-SPAM civil penalty ceiling to $53,088 per email. Both the company that sent the email and the brand being advertised can be fined separately on the same campaign. A single 50,000-person send with a broken unsubscribe link is theoretically 50,000 violations.
-</Callout>
-
----
+The same unchecked box can serve both versions of a form. Keep the exact wording a customer saw so the team can tell a product newsletter apart from unrelated partner offers.
 
 ## How CAN-SPAM Works
 
-CAN-SPAM (Controlling the Assault of Non-Solicited Pornography And Marketing Act) sets rules for commercial email in the United States. It uses an **opt-out model**: you are allowed to send the first email without permission, but you must make it easy for people to stop receiving future messages.
+Under [the FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), federal rules for commercial messages generally do not require an initial opt-in. They do require a usable way to refuse future marketing. Check the primary purpose of a mixed receipt and promotion before treating it as transactional.
 
 <InAction
   concept="How CAN-SPAM Works"
@@ -50,28 +34,28 @@ CAN-SPAM (Controlling the Assault of Non-Solicited Pornography And Marketing Act
   what="Verkada agreed to a stipulated order requiring CAN-SPAM compliance going forward, including honoring opt-out requests"
   benefit="$2.95 million civil penalty, the largest CAN-SPAM penalty on record at the time"
   timeframe="Settlement announced"
-  date="2024-08"
-  source="https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-takes-action-against-security-camera-firm-verkada-over-charges-it-failed-secure-videos-other"
+  date="2024-09"
+  source="https://www.ftc.gov/legal-library/browse/cases-proceedings/2123068-verkada-inc-us-v"
 />
 
 Six things every commercial email must have under CAN-SPAM:
 
 1. **Honest From name and address**, The sender must accurately identify who is sending. No misleading display names.
 2. **Non-deceptive subject line**, The subject line must reflect what is actually in the email.
-3. **Clear ad identification**, If the email is commercial, it must be identifiable as an advertisement (unless there is a pre-existing transactional relationship).
-4. **Physical postal address**, Your company's street address, P.O. Box, or registered agent address must appear in the email body.
+3. **Ad identification.** Clearly identify advertising. Check any claimed exception for prior affirmative consent.
+4. **Postal address.** Include a valid physical postal address, such as a current street address or a properly registered post office box.
 5. **Working unsubscribe link**, A clear, functional mechanism to opt out of future emails must appear in every message.
 6. **Timely opt-out processing**, You must honor unsubscribe requests within 10 business days. You cannot charge a fee or require the user to do more than send a reply email or visit a single web page.
 
 <Callout type="warning">
-CAN-SPAM has one trap that catches experienced marketers: the 10-business-day window is not a license to keep emailing after an opt-out arrives. Best practice is to suppress the contact within 24-72 hours. If your system sends a scheduled broadcast the next morning after someone unsubscribed at midnight, that is still a violation, even if it is inside the legal window.
+Treat the ten-business-day deadline as an outer limit. Suppressing immediately also reduces the chance that an older list puts the address back into circulation.
 </Callout>
 
 ---
 
 ## How GDPR Works
 
-GDPR (General Data Protection Regulation) governs how companies collect, store, and use personal data for anyone in the European Union or UK. For email marketing, the critical rule is simple: **you need explicit consent before you send anything**.
+The GDPR governs processing of personal data within its scope. Identify a lawful basis for that processing and check the national rules for sending electronic marketing separately.
 
 "Consent" under GDPR is not a checkbox at the bottom of a checkout form. It must be:
 
@@ -92,15 +76,7 @@ GDPR (General Data Protection Regulation) governs how companies collect, store, 
   source="https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million"
 />
 
-GDPR also gives subscribers rights you must support:
-
-| Right | What it means in practice |
-|---|---|
-| Access | Subscriber can request all data you hold on them |
-| Erasure | Subscriber can ask to be deleted within 30 days |
-| Restriction | Subscriber can ask you to stop processing data |
-| Portability | Subscriber can request their data in a machine-readable format |
-| Withdraw consent | Subscriber can pull consent at any time, easily |
+The [European Commission explains the right to object](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en). If someone objects to direct marketing, stop processing their data for that purpose. Route access and erasure requests through the privacy team, which can check scope and applicable exceptions.
 
 <Callout type="example">
 Here is the difference between a compliant and non-compliant sign-up form.
@@ -108,78 +84,27 @@ Here is the difference between a compliant and non-compliant sign-up form.
 **Non-compliant (pre-ticked, bundled):**
 A checkout form with a pre-ticked box that says "By purchasing, you agree to our Terms of Service and consent to receive marketing emails."
 
-**Compliant (specific, unticked, separate):**
+**A clearer choice, separate from the order**
 A dedicated, empty checkbox below the purchase form that says: "Yes, I want to receive weekly marketing tips from Acme Ltd. I can unsubscribe at any time." The consent is separate from the purchase, unticked by default, and describes exactly what the user is signing up for.
 
-When a regulator asks you to prove consent, you will need to show: the email address, the timestamp, the IP address, the form version, and the exact wording the subscriber saw. Log all of it.
+Record when and how the person chose the newsletter and which version of the wording they saw. Limit the record to evidence you need.
 </Callout>
 
 ---
 
-## The Key Difference: Opt-Out vs. Opt-In
+## Test an existing-customer exception
 
-This single distinction changes everything about how you build and manage your list.
+Suppose the Irish shop sold a bicycle six months ago and wants to promote its own similar bicycles. [Ireland’s Data Protection Commission](https://dataprotection.ie/en/faqs/direct-marketing/consent-explicitly-required-all-cases-electronic-direct-marketing) describes a limited exception for contact details lawfully obtained during a sale.
 
-<VerticalFlow
-  title="Choosing a consent path"
-  icon="Mail"
-  nodes={{
-    "A": "New Contact",
-    "B": "Where do they live?",
-    "C": "United States",
-    "D": "EU or UK",
-    "E": "Canada",
-    "C1": "CAN-SPAM applies",
-    "C2": "Can email without prior consent",
-    "C3": "Must include unsubscribe",
-    "C4": "Honor opt-out in 10 days",
-    "D1": "GDPR applies",
-    "D2": "Need consent BEFORE first email",
-    "D3": "Log consent timestamp and wording",
-    "D4": "Honor erasure in 30 days",
-    "E1": "CASL applies",
-    "E2": "Need express or implied consent",
-    "E3": "Implied expires in 2 years",
-    "E4": "Honor opt-out in 10 days"
-  }}
-  decisions={["B"]}
-  edges={[
-    ["A","B"],
-    ["B","C"],
-    ["B","D"],
-    ["B","E"],
-    ["C","C1"],
-    ["C1","C2"],
-    ["C2","C3"],
-    ["C3","C4"],
-    ["D","D1"],
-    ["D1","D2"],
-    ["D2","D3"],
-    ["D3","D4"],
-    ["E","E1"],
-    ["E1","E2"],
-    ["E2","E3"],
-    ["E3","E4"]
-  ]}
-/>
+Check that the promotion covers the seller’s own similar products or services. The customer must have had a clear, free opportunity to object at collection and in each message. The initial marketing communication must also fall within 12 months of the original sale.
 
-**The practical implication:** your list-building strategy must be different for different audiences. A lead magnet that collects emails without a clear opt-in is legal in the US but illegal for EU recipients.
+If the checkout provided no way to object, the recent purchase alone cannot support that exception. A different business offering insurance cannot simply inherit the bicycle shop’s customer relationship either.
 
-Geographic segmentation at the point of signup, not just at the point of sending, is the only safe approach.
+For a campaign involving several countries, use the [campaign routing exercise](/learn/email/compliance). Ask a qualified reviewer to resolve uncertainty about the specific market.
 
----
+## Check delivery separately
 
-## What Inbox Providers Add on Top
-
-Since February 2024, Google, Yahoo, and Microsoft have enforced their own requirements for bulk senders (5,000 or more emails per day to their domains). These are not laws, they are technical gatekeeping rules.
-
-Violate them and your email is blocked, not just reported.
-
-Requirements include:
-
-- **Email authentication:** SPF, DKIM, and DMARC must all be configured.
-- **Spam complaint rate:** Must stay below 0.3%. Above 0.1% starts hurting deliverability.
-- **One-click unsubscribe headers:** Gmail and Yahoo require the List-Unsubscribe-Post header so users can opt out directly from the inbox UI.
+Inbox providers may impose additional authentication, unsubscribe and sender reputation requirements. Check the current policies of the services receiving your mail.
 
 <Callout type="tip">
 Spam complaint rates and legal unsubscribe compliance are related but not identical. A subscriber can tolerate your emails for months and never unsubscribe legally, but if they hit "Mark as spam" in Gmail, that counts against your [sender reputation](/learn/email/deliverability) immediately. The only defense is to send emails subscribers actually want to receive, from a recognizable sender name, at a predictable frequency they signed up for.
@@ -196,7 +121,7 @@ Spam complaint rates and legal unsubscribe compliance are related but not identi
     {
       groups: [
         ["CAN-SPAM checklist", ["Honest From name", "Non-deceptive subject", "Physical postal address", "Clear unsubscribe link", "Honor opt-out in 10 days"]],
-        ["GDPR checklist", ["Consent obtained first", "Consent logged with timestamp", "Easy withdrawal of consent", "Data Processing Agreement with ESP", "Honor erasure request in 30 days"]],
+        ["Irish consumer example", ["Confirm channel permission", "Identify lawful basis", "Record evidence", "Make objections easy", "Apply suppression"]],
       ],
     },
   ]}
@@ -204,48 +129,14 @@ Spam complaint rates and legal unsubscribe compliance are related but not identi
 
 ---
 
-## Common Mistakes That Get Marketers Fined
+## Test the refusal path
 
-1. **Assuming CAN-SPAM covers everything.** If even one subscriber on your list is in the EU, GDPR applies to that subscriber's data. Running a single opt-out list globally is the most common compliance mistake among US-based email marketers.
+1. Subscribe with a test address and save the confirmation.
+2. Unsubscribe from the weekly newsletter. Check that the next scheduled campaign excludes the address.
+3. Import an older export containing the address and repeat the test.
+4. Confirm a requested receipt can still reach the customer without a promotional insert.
 
-2. **Using pre-ticked checkboxes for consent.** Pre-ticked boxes are explicitly invalid under GDPR. Regulators treat them as no consent at all, meaning every email you sent to that subscriber is potentially a violation.
-
-3. **Not logging consent.** Proving you had consent is the marketer's burden, not the regulator's. Without a timestamped consent record, you have no defense. Store the email address, the date, the form URL, the IP address, and the exact consent wording together.
-
-4. **Forgetting the physical address.** CAN-SPAM requires a physical mailing address in every commercial email. This is one of the most commonly skipped requirements, especially for small businesses and solopreneurs who use a home address and feel uncomfortable publishing it. A registered agent address or P.O. Box is acceptable.
-
-5. **Soft opt-ins for GDPR audiences.** "By signing up for our free guide, you agree to receive marketing emails" is not valid GDPR consent. Consent must be a separate, affirmative action, not a condition for accessing something.
-
----
-
-## A Simple Compliance Checklist
-
-Before your next campaign send, run through this:
-
-**Every email (all jurisdictions):**
-- [ ] From name accurately identifies the sender
-- [ ] Subject line is not misleading
-- [ ] Physical mailing address is in the footer
-- [ ] Working unsubscribe link is present
-- [ ] Unsubscribe requests are suppressed within 10 business days
-
-**For EU or UK subscribers (GDPR):**
-- [ ] Consent was obtained before the subscriber was added
-- [ ] Consent record exists (timestamp, IP, form, wording)
-- [ ] Data Processing Agreement is signed with your email service provider
-- [ ] You can fulfill access and erasure requests within 30 days
-
-**For technical bulk senders (5,000+ emails/day):**
-- [ ] SPF record is configured
-- [ ] DKIM is signing your email
-- [ ] DMARC policy is published
-- [ ] List-Unsubscribe-Post header is enabled in your ESP
-
----
-
-## The One-Line Takeaway
-
-**Compliance is not a legal department problem, it is a list quality problem, and fixing it improves your open rates at the same time as it keeps you out of court.**
+If the import restores marketing access, correct the sync rule. A newer refusal should survive an older permission record.
 
 <ResourceList resources={[
   { title: "FTC CAN-SPAM Act: A Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true, note: "The FTC's official step-by-step CAN-SPAM compliance guide - the primary authoritative source." },
@@ -254,7 +145,7 @@ Before your next campaign send, run through this:
   { title: "Hustler Marketing: Email Marketing Compliance 2026", url: "https://www.hustlermarketing.com/email-marketing-compliance-in-2026-gdpr-can-spam-privacy-laws-explained/", type: "article", free: true, note: "Updated for 2026 with new US state privacy laws and inbox provider requirements." },
   { title: "HubSpot Academy: Email Marketing Certification", url: "https://academy.hubspot.com/courses/email-marketing", type: "course", free: true, note: "Free certification covering email compliance, deliverability, and campaign strategy." },
   { title: "GDPR Fines and Penalties 2025 - CookieYes Guide", url: "https://www.cookieyes.com/blog/gdpr-fines/", type: "article", free: true, note: "Covers the 20 biggest GDPR fines with context on what violations triggered each one." },
-  { title: "WsCube Tech, CAN-SPAM, GDPR, CASL (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=CAN-SPAM%2C+GDPR%2C+CASL", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, GDPR and CAN-SPAM (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=GDPR+and+CAN-SPAM", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

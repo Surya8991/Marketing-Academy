@@ -1,8 +1,25 @@
 export const lessonMeta = {
-  title: "Reverse Trials: Converting Free Users to Paid",
+  title: "Reverse Trials: Design a Safe Downgrade to Free",
   level: "Advanced",
-  summary: "Unlock premium features for all new users, then gate them after a time window to drive urgency and boost freemium-to-paid conversion rates.",
+  summary: "Plan which premium features change, how customers keep their work and what the account owner sees at expiry.",
 };
+
+A customer builds five scheduled reports during a premium trial. The free plan permits one schedule. Which four should stop, and what happens to the reports themselves?
+
+## Design the transition before the trial starts
+
+For this example, keep saved reports readable and let the owner choose one active schedule. State the fallback rule at signup so an absent owner can predict what will happen.
+
+| Moment | Product behavior |
+|---|---|
+| First premium schedule | Label the free limit and expiry date |
+| Before expiry | Preview the five schedules and invite the owner to choose |
+| At expiry | Keep the chosen schedule or the earliest active one and pause the rest |
+| After upgrade | Let the owner confirm which schedules to resume |
+
+Test the case where the chosen schedule is deleted just before expiry. Show the fallback selection and the next send time. Avoid sending a backlog of missed reports when premium returns.
+
+Ask a tester to recover a paused report without upgrading. If they think it was deleted, revise the status label before measuring [trial economics](/learn/growth/reverse-trials-monetization).
 
 ## Quick Summary
 

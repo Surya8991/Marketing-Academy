@@ -1,20 +1,32 @@
 export const lessonMeta = {
-  title: "Activation Rate (the metric)",
+  title: "Activation Rate: Calculate a Fixed Signup Cohort",
   level: "Intermediate",
-  summary: "The one number that predicts retention better than any other early signal, and why a 25% lift here compounds into 34% more MRR.",
+  summary: "Define the unit, time window and exclusions, then calculate activation without double counting or including immature signups.",
 };
 
-# Activation Rate (the metric)
+# Activation Rate: Calculate a Fixed Signup Cohort
 
-Today, roughly two out of every three SaaS signups never reach the value moment that makes them stick. Activation rate is the single metric that separates growth teams running profitable retention machines from teams burning CAC on signups that ghost them.
+Your dashboard shows 132 exports from 300 signups. Dividing those numbers gives 44%. That is not yet a user activation rate.
 
-## Quick Summary
+## Rebuild the denominator
 
-- Activation rate is the percentage of new users who complete one specific, retention-correlated action within a fixed time window.
-- The most recent industry benchmark (2025) put the median at 37%, with top-quartile companies hitting 2.3x that figure.
-- A 25% improvement in activation translates to a 34% increase in MRR over 12 months, according to Agile Growth Labs research.
-- AI and machine learning products lead all verticals at 54.8% activation; FinTech and Insurance trail at just 5%.
-- 90% of users abandon a product if they cannot see clear value within the first week.
+Assume the activation event is the first successful export within 168 hours of signup. At the reporting cutoff, 40 accounts have had less than 168 hours. Set those aside, even if some already exported.
+
+Of the remaining 260 accounts, ten are internal testers identified by a rule agreed before launch. That leaves 250 eligible signups.
+
+| Filter on the event log | Count |
+|---|---:|
+| Raw exports | 132 |
+| Exports by eligible accounts inside their own windows | 115 |
+| Distinct eligible users with at least one qualifying export | 100 |
+
+The rate is 100 divided by 250, or **40%**. Count a user once regardless of repeat exports. Use the same cutoff convention for an event exactly 168 hours after signup. For this report, the window ends just before that instant.
+
+Save the 40 newer signups for a later run. Including only the fast successes from that group would bias the result upward.
+
+## Keep the report reproducible
+
+Save the signup range, time zone, eligibility rules, event name and extraction time beside the result. If someone reruns the report tomorrow, you should be able to explain every difference.
 
 ## What It Actually Is
 
@@ -37,7 +49,7 @@ Think of it like a turnstile. Signing up is buying a ticket. Activation is walki
 
 **Formula:**
 
-`Activation Rate = (Users who hit the milestone within window X / Total new signups in window X) x 100`
+`Activation rate = distinct eligible signups completing the event in time / all eligible signups with a full observation window × 100`
 
 The key word is "specific." Not "logged in twice," not "viewed the dashboard," not "clicked around." The [activation event](/learn/growth/activation) must be the earliest single behavior that correlates with users still being active 30 days later. Derive it from cohort data, not gut feel.
 
@@ -49,24 +61,13 @@ The time window matters as much as the behavior itself. For most B2B SaaS the wi
 
 The most recent SaaS activation landscape report, compiled by [Agile Growth Labs](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/), shows an average activation rate of 37.5% and a median of 37% across SaaS and AI tools. Top-quartile companies hit 2.3x the median, which means the gap between good and great activation is massive, and largely untapped.
 
-The revenue math is direct. A 25% improvement in activation produces a 34% increase in MRR over 12 months. This is not a soft metric: it drives hard revenue faster than almost any other lever.
+Before comparing your result with a benchmark, ask whether the other report counts users, accounts or workspaces. A team of ten people could create ten user records and only one workspace. A team-level milestone belongs in a workspace report.
 
-Industry performance varies dramatically:
+### Compare like with like
 
-| Vertical | Activation Rate (2025) |
-|---|---|
-| AI and Machine Learning | 54.8% |
-| CRM and Sales | 42.6% |
-| MarTech | 24.0% |
-| Healthcare | 23.8% |
-| HR Software | 8.3% |
-| FinTech and Insurance | 5.0% |
+Suppose 50 of 100 invited teammates export a photo and 50 of 150 independent signups do the same. The two groups contribute the same number of successes but have rates of 50% and 33.3%. The overall rate is 40%.
 
-Source: [Agile Growth Labs Activation Benchmarks 2025](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/)
-
-The downstream churn math is even more sobering. According to [Userpilot research](https://userpilot.com/blog/user-activation-benchmarks/), users who disengage within 3 days have a 90% likelihood of churning permanently. Meanwhile, 43% of churn traces back to users never finding clear "next steps", which is a pure activation problem.
-
-Onboarding mechanics matter too. Video-based onboarding doubles conversion rates and improves retention by 35%. Interactive walkthroughs drive activation 50% higher than static alternatives. Early "quick wins" inside the product increase retention by 80%.
+An acquisition campaign that brings in many more independent users could lower the combined rate even if both segments hold steady. Keep each segment’s count and rate together.
 
 Facebook discovered that users who added 7 friends within their first 10 days became lifelong, engaged users at overwhelming rates. That single finding reshaped their entire onboarding architecture, and became the blueprint every growth team now follows.
 
@@ -89,19 +90,19 @@ Facebook discovered that users who added 7 friends within their first 10 days be
   title="Measuring activation after signup"
   icon="Percent"
   nodes={{
-    "A": "New Signup",
-    "B": "Reaches activation event?",
-    "C": "Activated User",
-    "D": "Churned / Dormant",
-    "E": "Day 30+ Retention",
-    "F": "Expansion Revenue",
-    "G": "CAC Write-off",
-    "H": "High NRR"
+    "A": "Signup record",
+    "B": "Full window and eligible?",
+    "C": "Check export timestamps",
+    "D": "Separate incomplete or excluded rows",
+    "E": "Count one qualifying success per user",
+    "F": "Count every eligible signup once",
+    "G": "Report reason for exclusion",
+    "H": "Divide successes by eligible signups"
   }}
   decisions={["B"]}
   edges={[
     ["A","B"],
-    ["B","C","Yes, within window"],
+    ["B","C","Yes"],
     ["B","D","No"],
     ["C","E"],
     ["C","F"],
@@ -111,59 +112,31 @@ Facebook discovered that users who added 7 friends within their first 10 days be
   ]}
 />
 
-**Step 1: Find the aha behavior.**
+### Step 1. Choose a stable identifier
 
-Pull two cohorts: users who retained past day 30, and users who churned before it. Look for the earliest behavior that separates them. Common candidates include: number of collaborators invited, files created, messages sent, API calls made, or a second session within 48 hours.
+For an individual product, use the account identifier rather than a browser cookie. If one person exports from a laptop and a phone, both events should point to the same signup.
 
-**Step 2: Set the time window.**
+### Step 2. Record the observation window
 
-Pick the shortest window that still captures 80% of eventual retainers completing the event. Longer windows feel safer but destroy experiment velocity. A 7-day window lets you run weekly iterations. A 30-day window makes you wait a month per learning.
+A seven-day window lets you evaluate a completed group sooner than a 30-day window. Pick a length that covers a realistic first task. A product billed around a monthly close may need longer.
 
-**Step 3: Write the definition down and freeze it.**
+### Step 3. Handle late records
 
-Document the exact event name, the threshold count, and the time window. Every team, growth, product, marketing, CS, measures against the identical definition. Ambiguity here causes teams to optimize for different things and produce metrics that cannot be compared quarter to quarter.
+An export completed on day six may reach the warehouse on day eight. Use the time of the successful export to decide eligibility and publish a correction if a late event changes the rate.
 
-**Step 4: Instrument a single event.**
+### Step 4. Instrument a single event
 
-Fire one event called `activated` the moment a user crosses the threshold. Do not derive it on the fly from five other events. Analysts will reinterpret derived logic differently every quarter, and you will spend reviews arguing about methodology instead of acting on data.
+Emit the success event when the file is ready. A click on the export button may be followed by a failed job. Test a timeout and a retry with the same account before publishing the dashboard.
 
-**Step 5: Segment by acquisition channel.**
+### Step 5. Segment by acquisition channel
 
-Paid social activation will run 30 to 60 percentage points below organic referral. An average activation rate hides the channels burning your CAC. Segment first, then decide which channels are worth defending.
+Use the same eligibility rules for every channel. Keep a row for unknown sources. Check that segment totals add back to 250 eligible users and 100 successes in the practice calculation.
 
-**Step 6: Map the drop-off funnel.**
+### Explain a revision
 
-Between signup and the activation event, users drop at specific steps. Find the single biggest drop-off step and fix it first. Common culprits: empty states that do not show value, invite flows with too many friction points, and time-to-first-value that requires setup work before any reward.
+Suppose five additional eligible users have a late-arriving success inside the window. The revised figure is 105 out of 250, or 42%. Describe the change as two percentage points, equivalent to a 5% relative increase from 40%.
 
-**Step 7: Run experiments on the gap weekly.**
-
-Every week, one hypothesis, one test. Prioritize experiments that shorten time-to-aha over experiments that increase feature discoverability. Users do not churn because they missed a feature. They churn because they never understood why the product was worth their time.
-
-<Callout type="tip">
-Product-led companies average 34.6% activation versus 41.6% for sales-led companies. This is counterintuitive: PLG teams often assume self-serve is more efficient. The gap exists because sales-assisted onboarding literally walks users to the aha moment. PLG teams have to engineer that same guidance into the product itself.
-</Callout>
-
-## Real Company Examples
-
-### Slack: 2,000 Messages as the Retention Threshold
-
-Slack's growth team identified that teams who sent 2,000 messages retained at 93%. That single finding drove every onboarding decision: the channel suggestions, the bot integrations on day 1, the "Slackbot" that prodded new users toward their first exchange. By 2025, Slack reports more than 10 million daily active users across 150+ countries, with over half outside the United States. The activation threshold was not the whole story, but it was the anchor for every experiment that got them there.
-
-### Dropbox: Onboarding Redesign Delivers 5 to 10% Activation Lift
-
-Dropbox disclosed in its Q2 2025 earnings call that a core FSS onboarding redesign improved activation rates by 5 to 10% and doubled desktop downloads. That is not a coincidence: getting users to install the desktop client was their version of the aha moment. Desktop install meant Dropbox became part of the file system, making churn structurally harder. The earnings callout shows how mature companies still treat activation as a live experiment, not a solved problem.
-
-### Attention Insight: 47% Activation Lift via Interactive Walkthroughs
-
-In a widely cited case study, Attention Insight achieved a 47% increase in activation by switching from static onboarding documentation to interactive walkthroughs. The lesson generalizes: passive explanations of value do not activate users. Guided, in-product demonstrations of value do. The gap between those two approaches is the gap between a 37% median and a top-quartile result.
-
-### Facebook: The "7 Friends in 10 Days" Rule
-
-Facebook's growth team, during their hyper-growth phase, discovered that new users who added 7 friends within 10 days were overwhelmingly likely to become long-term retained users. This finding, now widely cited in product-led growth literature, fundamentally changed how Facebook treated the "connections" step in onboarding. It was not presented as optional setup, it became the product's first job.
-
-<Callout type="example">
-Notion's reported activation threshold is "added 2 blocks on day 1 across 2+ sessions." Once the team identified that signal, they eliminated the empty workspace and replaced it with pre-populated templates. Users experienced the product's value before making any creative decisions. The result was not just higher activation, it reduced the intimidation of a blank page, which had been one of the biggest early drop-off causes. The takeaway is not the specific number. It is that a sharp definition gave every team a shared target instead of a shared debate.
-</Callout>
+Label the update as a data correction. A product change made after the cohort closed cannot explain those five records.
 
 ## Common Mistakes
 
@@ -174,7 +147,7 @@ Notion's reported activation threshold is "added 2 blocks on day 1 across 2+ ses
 Absolute numbers inflate with marketing spend even when the product experience is deteriorating. A growing number of activated users alongside a declining rate means your acquisition efficiency is collapsing. Always track the ratio.
 
 **Setting a 30-day activation window.**
-A 30-day window produces one data point per month and makes it impossible to run weekly experiments. Most meaningful SaaS activation behaviors happen in the first 3 to 7 days for users who will retain. If your aha moment genuinely takes 30 days, the product has a time-to-value problem that predates the activation measurement problem.
+A longer window delays results. Match it to the task, then wait until the entire group has had that much time.
 
 **Defining it once and never updating it.**
 As your ICP shifts, your aha behavior shifts. A usage pattern that predicted retention 18 months ago may reflect a customer segment you no longer serve. Re-validate the correlation with day-30 retention every two quarters.
@@ -187,12 +160,9 @@ Some tactics, heavy email nudges, forced "quick win" tutorials, inflate short-te
 
 ## Key Takeaways
 
-- The most recent industry median activation rate is 37% (2025 benchmark), two out of three signups never reach the value moment.
-- A 25% lift in activation produces 34% more MRR over 12 months, making it the highest-leverage growth lever in most SaaS products.
-- The activation event must be derived from cohort analysis: find the earliest behavior that separates day-30 retainers from churned users.
-- AI and ML products lead all verticals at 54.8% activation; most SaaS verticals have significant room to improve.
-- Interactive, in-product onboarding outperforms static documentation by 50% on activation rates.
-- One sharp definition, owned by every team, beats five loosely defined metrics owned by no one.
+- Count each eligible signup once.
+- Exclude incomplete observation windows consistently.
+- Reconcile segment totals and identify late data before explaining a change.
 
 <ResourceList resources={[
   { title: "Agile Growth Labs - User Activation Rate Benchmarks 2025", url: "https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/", type: "article", free: true },

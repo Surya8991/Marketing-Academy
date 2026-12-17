@@ -1,43 +1,30 @@
 export const lessonMeta = {
-  title: "Customer Interviews for Product Marketing",
+  title: "Customer Discovery Interviews: Uncover the Current Workaround",
   level: "Intermediate",
-  summary: "How to run win-loss and customer interviews that actually change what your team builds, prices, and sells.",
+  summary: "Recruit recent users, reconstruct a real task and turn interview evidence into a product question worth testing.",
 };
 
-# Customer Interviews for Product Marketing
+# Customer Discovery Interviews: Uncover the Current Workaround
 
-Most product teams think they know why deals are won or lost. They are usually wrong. According to Clozd's 2025 [Win-Loss](/learn/product-marketing/win-loss-analysis) Report, CRM closed-lost reasons are inaccurate 85% of the time, and the wrong competitor is tagged 65% of the time. Customer interviews are the fix.
+A customer says, “We need a better dashboard.” Before you design one, ask about the last time they needed the numbers. You may discover that the real difficulty is getting permission to share them.
 
-<Callout type="info">
-**Quick Summary:** Customer interviews are structured conversations with buyers, users, and churned customers that reveal why decisions were made. For product marketers, they are the primary tool for aligning positioning, roadmap, and sales enablement with reality.
-</Callout>
+## Choose the right conversation
 
-## What It Actually Is
+A discovery interview reconstructs work someone has already done. Ask about a recent task, what triggered it, what got in the way and how the person knew it was finished.
 
-A customer interview in product marketing is not a support call and not a sales discovery call. It is a structured research conversation designed to surface:
+If the question is why a buyer selected another supplier, use a [post-deal interview](/learn/product-marketing/win-loss-analysis). For discovery, include people who still use a workaround and have never evaluated your product.
 
-- The real reasons behind a purchase decision (or a rejection)
-- How buyers perceive your product versus alternatives
-- The language customers use to describe their own problems
-- Gaps between what your team believes and what the market experiences
+The [GOV.UK interview guide](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews) recommends grounding conversations in concrete experiences. Start with a specific occasion the participant can remember.
 
-There are three primary interview types:
+## Replace predictions with evidence
 
-**Win interviews**, Conducted with new customers within 30 days of closing. Goal: understand what tipped the decision in your favor and which messages resonated.
+| Tempting question | Ask instead |
+|---|---|
+| Would a shared dashboard help? | How did your last report reach the reviewer? |
+| Do permissions slow you down? | What happened after you exported the report? |
+| Would you pay for automation? | What did the last workaround cost in time or money? |
 
-**Loss interviews**, Conducted with prospects who chose a competitor or no solution. Goal: understand the real objection, not the polite one given to sales.
-
-**Churn interviews**, Conducted with recently churned customers. Goal: identify where the product or experience failed to deliver on the promise made during the sale.
-
-## Why It Matters
-
-<Callout type="example">
-**Intercom case:** After running structured win-loss interviews, Intercom's product marketing team discovered that buyers consistently mentioned a specific integration capability as their deciding factor. That capability had not been featured in any marketing materials. After repositioning around it, their demo-to-close rate improved by 18%.
-</Callout>
-
-The Clozd 2025 Win-Loss Report found that ongoing interview programs deliver positive ROI 85% of the time, compared to 55% for one-off research projects. Continuous programs also show a 63% rate of direct win-rate improvement across organizations that adopt them.
-
-The Product Marketing Alliance 2025 benchmark found that 41% of companies operated product-first go-to-market motions (up from 31% in 2023), and in those companies, customer interviews are the top-cited research method for informing launch positioning.
+A participant may praise the proposed feature out of politeness. A sequence of events gives you details you can check with another participant.
 
 ## The Interview Process
 
@@ -51,7 +38,7 @@ The Product Marketing Alliance 2025 benchmark found that 41% of companies operat
     "D": "Transcribe and Tag Themes",
     "E": "Share Findings Cross-Functionally",
     "F": "Update Positioning / Roadmap / Enablement",
-    "G": "Measure Win Rate and Retention Impact"
+    "G": "Test whether the workaround disappears"
   }}
   edges={[
     ["A","B"],
@@ -66,42 +53,24 @@ The Product Marketing Alliance 2025 benchmark found that 41% of companies operat
 
 ### Step 1: Identify who to interview
 
-Set a cadence, not a one-time project. Interview at least 5 wins and 5 losses per quarter. For churn, target anyone who cancelled within the last 60 days and had used the product for at least 90 days.
+Recruit people who recently prepared the report, people who checked it and someone who abandoned the task. A manager who receives a finished PDF may never see the manual cleanup that produced it.
 
-Segment by:
-- Deal size (enterprise vs. SMB interviews reveal different things)
-- Competitor involved
-- Industry vertical
-- Sales rep (to isolate rep-specific patterns from product-market patterns)
+### Step 2. Agree on boundaries
 
-### Step 2: Recruit participants
+Explain why you are asking, who will see the notes and whether recording is optional. Offer a fictional example if a participant wants to demonstrate their process without showing real records. Avoid collecting names or private files you do not need.
 
-- Wins: ask your customer success or account manager to make the warm introduction
-- Losses: reach out from a research or product email address, not sales
-- Churn: send a personal note from the head of product or CEO for higher response rates
+### Step 3. Reconstruct one occasion
 
-Offer a small incentive for losses and churn (a $25-50 gift card is standard). For wins, the relationship itself is usually enough.
+Try this 25-minute practice guide.
 
-Target 30-45 minutes per session. Record with consent.
+- Spend five minutes understanding the person’s role and the last deadline they faced.
+- Spend ten minutes walking through the sequence from request to delivery. Ask what happened immediately before each change of tool.
+- Spend five minutes on exceptions. What happens when the usual approver is away?
+- Use the final five minutes to read back your understanding and invite corrections.
 
-### Step 3: Run the interview
+Suppose a coordinator says, “I sent a screenshot because the reviewer had no login.” Ask what the reviewer did next. If the reviewer typed numbers back into a spreadsheet, an editable export might matter more than a new chart.
 
-Open with context-setting: "I am not here to sell you anything. I am doing research to understand your decision process."
-
-Core question sequence for win-loss:
-
-1. "Walk me through what triggered the search for a solution in the first place."
-2. "Which alternatives did you seriously evaluate?"
-3. "What did you see as the key differences between the options?"
-4. "What was the final factor that drove your decision?"
-5. "Was there anything about [your company] that gave you pause?"
-6. "If you could change one thing about how we presented ourselves, what would it be?"
-
-Listen for language. The exact words buyers use to describe their problem are your positioning copy.
-
-<Callout type="warning">
-Do not ask leading questions like "Did our pricing seem competitive?" Ask instead: "How did you think about the pricing across the options you evaluated?" Open questions surface the real answer; closed questions confirm your existing assumptions.
-</Callout>
+Avoid finishing the participant’s sentences. A pause often gives them time to remember a detail they initially skipped.
 
 ### Step 4: Synthesize and distribute
 
@@ -117,46 +86,28 @@ Do not ask leading questions like "Did our pricing seem competitive?" Ask instea
   source="https://klue.com/case-study/competitiveenablement-programincreases-win-ratesby-up-to-10"
 />
 
-Transcribe every interview (AI transcription tools work well for this). Tag each response with:
-- Decision factor mentioned
-- Competitor mentioned
-- Product area mentioned
-- Sentiment (positive / negative / neutral)
+Create a row per occasion, with columns for the trigger, action, obstacle, consequence and exact language. Mark your interpretation separately.
 
-After 8-10 interviews, patterns emerge. Build a simple theme matrix. Share a one-page summary with product, sales leadership, and marketing within one week of reaching your sample size.
+| Observation | Possible interpretation | What would challenge it? |
+|---|---|---|
+| Coordinator sent a screenshot | Reviewer lacked access | A reviewer with access still requests screenshots |
+| Reviewer retyped the figures | Editable data was needed | They retyped only to double-check a total |
 
-The 31% year-over-year jump in cross-functional research adoption (Clozd 2025) is driven by teams that make distribution fast and easy, not by teams that produce comprehensive research decks months later.
+Look for a counterexample before grouping observations into a finding. Two stories can describe the same symptom for different reasons.
 
 ### Step 5: Close the loop
 
-<InAction
-  concept="Closing the loop by turning interview insights into an active battlecard program"
-  companyName="StrongDM"
-  where="StrongDM's go-to-market and product marketing team"
-  why="Competitive objections and win-loss reasons surfaced in interviews were not making it into a system sellers actually used in live deals, so the same objections kept recurring."
-  what="StrongDM built a centralized competitive program from win-loss and interview insights, integrated it into Salesforce, Slack, and Gong so battlecards updated where reps already worked, and tracked adoption through a revenue analytics dashboard."
-  benefit="Win rate against their top competitor increased more than 50%, average deal size (ACV) grew 2.5x, and seller usage of the program stayed above 90%"
-  timeframe="fiscal year 2024"
-  date="2024"
-  source="https://klue.com/case-study/strongdm-drives-strong-seller-adoption-of-their-compete-program-making-a-significant-impact-to-revenue"
-/>
+Turn one finding into a small usability test. For the reporting example, give a coordinator a sample report with a shareable, read-only view. Ask them to deliver it to a reviewer using the same steps as last week.
 
-Research that does not change anything is waste. After each interview cycle:
+If the reviewer still needs to retype figures, investigate the export format next. If the coordinator refuses to send a link outside the company, the constraint may be policy. A successful demo inside your own team would have missed that distinction.
 
-- Update your competitive battlecards if new objections or competitor strengths surfaced
-- Flag roadmap gaps to product leadership with direct customer quotes
-- Revise sales talk tracks if buyers consistently misunderstand a feature or benefit
-- Update your ICP (ideal customer profile) if win patterns cluster around specific firmographic or behavioral signals
-
-<Callout type="example">
-**Clearbit case:** Clearbit ran a structured win-loss interview program across 40 accounts in one quarter. The research revealed that churned customers consistently cited data freshness as the failure point, while their positioning had focused on breadth of coverage. After updating their onboarding sequence and repositioning around freshness guarantees, they achieved a 10% gross retention increase in the following two quarters (Clozd 2025 Win-Loss Report).
-</Callout>
+Send the team a short research note containing the observed behavior, the consequence, an alternative explanation and the next test. Label findings from a small set of interviews as hypotheses. They cannot tell you how common a problem is across the entire market.
 
 ## Common Mistakes
 
-**Interviewing too late:** Loss interviews conducted more than 60 days after the decision suffer from memory decay. The buyer has rationalized the decision and will give you a cleaner story than what actually happened. Run them within 30 days.
+**Recruiting only enthusiasts.** Include someone who gave up and someone who found another way to finish. Their stories may reveal the cost of adopting your approach.
 
-**Letting sales run the loss interviews:** Sales reps have a conflict of interest and buyers know it. They will not share the real objection with the person they rejected. Use a neutral interviewer, product marketing, a researcher, or a third-party firm.
+**Mistaking a request for a requirement.** Record “better dashboard” as the participant’s words. Describe the task and the obstacle before proposing a feature.
 
 **Treating interviews as validation:** If you are interviewing customers to confirm what you already believe, you will find confirmation. Go in with open questions and genuine curiosity about what you got wrong.
 
@@ -168,11 +119,9 @@ You can [rehearse questions with simulated buyers](/learn/ai-marketing/synthetic
 
 ## Key Takeaways
 
-- CRM data is wrong most of the time. Customer interviews are the only reliable source of win-loss insight.
-- Run interviews continuously, not as one-off projects. Ongoing programs deliver positive ROI 85% of the time.
-- Use neutral interviewers for loss and churn interviews. Buyers will not tell sales the real reason.
-- Distribute findings fast and tie them to specific changes in positioning, enablement, or roadmap.
-- The language customers use in interviews is your best source of positioning copy.
+- Ask about a recent task the person can reconstruct.
+- Keep observations separate from your explanation of them.
+- Find a counterexample and test a small change before committing to a roadmap item.
 
 <ResourceList resources={[
   { title: "Clozd 2025 State of Win-Loss Analysis Report", url: "https://www.clozd.com/state-of-win-loss", type: "docs", free: true, note: "Primary source for 2025 win-loss benchmarks cited in this lesson" },
@@ -182,7 +131,7 @@ You can [rehearse questions with simulated buyers](/learn/ai-marketing/synthetic
   { title: "Dovetail - Research Repository", url: "https://dovetail.com/", type: "tool", free: false, note: "Transcription, tagging, and synthesis tool for qualitative research" },
   { title: "April Dunford on Positioning and Customer Research", url: "https://www.youtube.com/watch?v=q8d5JFQ3ri4", type: "video", free: true, note: "How win-loss interviews directly inform positioning work" },
   { title: "Lenny's Podcast - Teresa Torres on How to Interview Customers", url: "https://www.lennysnewsletter.com/p/teresa-torres-on-how-to-interview", type: "article", free: true, note: "Practical guide with question frameworks from top PMs and PMMs" },
-  { title: "WsCube Tech, Customer Interviews (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Customer+Interviews", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Customer Discovery Interviews (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Customer+Discovery+Interviews", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Product Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Product+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Product Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Product+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

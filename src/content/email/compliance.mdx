@@ -1,12 +1,12 @@
 export const lessonMeta = {
-  title: "CAN-SPAM, GDPR, CASL",
+  title: "Email Compliance: Route a US, Canadian and Irish Campaign",
   level: "Advanced",
-  summary: "Compare permission, identification and unsubscribe requirements before sending across borders.",
+  summary: "Triage a promotional list under CAN-SPAM, CASL and Irish electronic marketing rules, then document holds and exceptions.",
   category: "email",
   slug: "compliance",
 };
 
-# CAN-SPAM, GDPR, CASL
+# Email Compliance: Route a US, Canadian and Irish Campaign
 
 ## What It Is
 
@@ -16,11 +16,23 @@ In the US, [the FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/re
 
 In Europe, distinguish the lawful basis for processing personal data from permission to use a particular communication channel. Check the electronic marketing rules that apply in each country.
 
-## Real-World Example
+## Route a three-country promotion
 
-<Callout type="example">
-On September 4, 2024, the [FTC published its case against Verkada](https://www.ftc.gov/legal-library/browse/cases-proceedings/2123068-verkada-inc-us-v), including allegations under CAN-SPAM. For your own campaign, give a reviewer the final message and ask them to find the sender and stop future offers. Then verify that the next audience export excludes the test address.
-</Callout>
+You inherit a list for a product launch. The sender has already asked counsel which rules apply to each group. Your job is to check records against those instructions. Location alone cannot settle a cross-border question.
+
+| Record | Evidence in the export | Campaign decision |
+|---|---|---|
+| US prospect | Opted out yesterday in a second sending tool | Suppress in both systems before uploading the list |
+| Canadian prospect | A conference badge scan with no other record | Hold while the list owner checks for a valid consent basis or exception |
+| Irish consumer | Previously requested a receipt, no marketing choice recorded | Hold until the team verifies consent or every condition of the customer exception |
+
+For Ireland, [the Data Protection Commission](https://dataprotection.ie/en/faqs/direct-marketing/consent-explicitly-required-all-cases-electronic-direct-marketing) describes limits on product similarity, timing and opportunities to object. A receipt alone cannot establish all three.
+
+### Reconcile the release
+
+Start with 300 records. Suppose 18 are suppressed and another 22 need investigation. That leaves 260 candidates for the remaining message checks. Save the counts, the reviewer and the decision date. If the sending tool shows 278 recipients, stop and check whether the 18 suppressed contacts slipped back in.
+
+Recheck the suppression list immediately before launch. A new opt-out should override yesterday’s export. Route uncertain cases to the compliance owner instead of guessing from an email domain.
 
 ## Why It Matters
 
@@ -124,7 +136,7 @@ Store the basis, date and source alongside the address. For consent, retain the 
   { title: "FTC CAN-SPAM Act: A Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true, note: "The FTC's authoritative step-by-step guide to CAN-SPAM requirements -- the primary source." },
   { title: "CRTC CASL Compliance and Enforcement Overview", url: "https://crtc.gc.ca/eng/internet/anti.htm", type: "docs", free: true, note: "Canada's official CASL guidance covering consent rules, implied consent timelines, and enforcement examples." },
   { title: "GDPR Fines and Penalties: 2025 Enforcement Guide", url: "https://complydog.com/blog/gdpr-fines-penalties-2025-enforcement-guide", type: "article", free: true, note: "Comprehensive breakdown of GDPR enforcement trends, penalty tiers, and recent cases through 2025." },
-  { title: "WsCube Tech, Email Compliance & Enforcement (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Email+Compliance+%26+Enforcement", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel (4M+ subscribers) -- search for this lesson topic here." },
+  { title: "WsCube Tech, Email Compliance (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Email+Compliance", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel (4M+ subscribers) -- search for this lesson topic here." },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials -- search for CAN-SPAM GDPR CASL on this channel." },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam." },
 ]} />

@@ -1,10 +1,10 @@
 export const lessonMeta = {
-  title: "Funnel Analysis",
+  title: "Funnel Analysis: Find the Costliest Drop-Off",
   level: "Intermediate",
-  summary: "Learn how to map, measure, and fix every stage of your marketing funnel to stop losing customers and grow revenue.",
+  summary: "Compare step losses, downstream conversion and expected recovered purchases to decide which funnel problem to investigate first.",
 };
 
-Imagine 1,000 people visit your website. Only 26 buy something. Where did the other 974 go? Funnel analysis is the discipline of answering that exact question, finding the leaks, fixing them, and turning more visitors into customers.
+You can recover 100 lost visitors at the top of a funnel or 20 buyers at checkout. Which fix is worth more? Try the calculator, then follow those people through the remaining steps.
 
 <FunnelAnalysisLab />
 
@@ -12,7 +12,7 @@ Imagine 1,000 people visit your website. Only 26 buy something. Where did the ot
 
 - A marketing funnel tracks the steps a user takes from first hearing about you to buying from you.
 - Funnel analysis finds the stages where the most people drop off.
-- The average funnel converts just 3.1% of visitors, the top 10% of optimized funnels convert at 9.2% (2025 data).
+- Separate the number of people lost from the share lost at each step.
 - You need both numbers (how many dropped off) and context (why they dropped off).
 - Small fixes at high-drop stages produce outsized revenue gains.
 
@@ -96,13 +96,19 @@ Key numbers to capture per stage:
 
 The **drop-off rate** (also called the abandonment rate) at each stage is:
 
-> **Drop-off Rate = (Users who entered, Users who completed) / Users who entered x 100**
+> **Drop-off rate = (entrants − completers) ÷ entrants × 100**
 
 For example: 500 people add a product to the cart. Only 200 reach checkout. Drop-off rate = (500, 200) / 500 x 100 = **60%**.
 
 The **conversion rate** is the inverse: 200 / 500 = **40% conversion rate** for that stage.
 
-The stage with the biggest drop-off is your biggest opportunity.
+### Rank opportunities by recovered purchases
+
+In a practice funnel, you can recover 100 product views. Only 5% of comparable viewers eventually buy, so you expect about five extra orders. Another fix could recover 20 checkout starts, of which 40% might finish. That gives eight orders.
+
+At equal cost, investigate checkout first. The decision changes if those 20 shoppers are mostly ineligible for delivery. Check the shipping errors before treating every exit as recoverable.
+
+Write down the assumption most likely to reverse your ranking. If reloading the payment screen creates two starts, verify the [event tracking](/learn/analytics/funnel-analytics) before commissioning a redesign.
 
 ### Step 4, Investigate the Biggest Drops
 

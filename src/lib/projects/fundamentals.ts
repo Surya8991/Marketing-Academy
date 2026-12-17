@@ -4035,7 +4035,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "category-design-snowflake-step-1-pov-structure",
           concept: "The 10-Part Point of View Structure",
-          lessonAnchor: "the-10-part-point-of-view-structure",
+          lessonAnchor: "pressure-test-the-point-of-view",
           theoryRecap:
             "A strong category manifesto opens with four sections in order: Context (sets the scene), Problem (names the pain), Villain (the old way), and Why Now (the timing argument), before it ever mentions the solution.",
           question:

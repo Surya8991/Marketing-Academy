@@ -1137,7 +1137,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
               severity: "moderate",
               whyItMatters:
                 "When email clicks lack clean UTM campaign headers, the final conversion gets claimed by whichever ad platform has an active click-through cookie in the prospect's browser.",
-              lessonRef: "1-last-click-attribution",
+              lessonRef: "prepare-the-fields-for-a-credit-comparison",
               owner: "developer",
             },
           ],
@@ -1184,7 +1184,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
               severity: "critical",
               whyItMatters:
                 "The prospect was already purchasing; clicking a branded search ad on Day 114 was just a convenient navigation shortcut to the sign-in page. Last-click steals credit from the 3 previous months of marketing.",
-              lessonRef: "1-last-click-attribution",
+              lessonRef: "prepare-the-fields-for-a-credit-comparison",
               owner: "you",
             },
           ],
@@ -1395,7 +1395,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "attribution-audit-step-1",
           concept: "Last-Click vs. First-Click Channel Bias",
-          lessonAnchor: "1-last-click-attribution",
+          lessonAnchor: "prepare-the-fields-for-a-credit-comparison",
           theoryRecap:
             "Last-click gives 100% credit to the final touchpoint (heavily biasing toward branded search and email), while first-click gives 100% to discovery channels (YouTube, PR, organic search). Comparing both reveals which channels create demand vs. which simply harvest it.",
           question:
@@ -1443,7 +1443,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "attribution-audit-step-2",
           concept: "Multi-Touch Model Credit Distribution",
-          lessonAnchor: "3-linear-attribution",
+          lessonAnchor: "prepare-the-fields-for-a-credit-comparison",
           theoryRecap:
             "Multi-touch models distribute credit across the entire path. Linear splits credit equally, while Time-Decay weights recent interactions. Position-based models (U-shaped) give 40% to first and last touches with 20% in the middle.",
           question:
@@ -1483,7 +1483,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "attribution-audit-step-3",
           concept: "W-Shaped Attribution for B2B Milestones",
-          lessonAnchor: "6-w-shaped-attribution",
+          lessonAnchor: "prepare-the-fields-for-a-credit-comparison",
           theoryRecap:
             "W-shaped attribution allocates 30% to First Touch (awareness), 30% to Lead Creation (form fill), 30% to Opportunity Creation (sales stage validation), and 10% to intermediate nurturing touches.",
           question:

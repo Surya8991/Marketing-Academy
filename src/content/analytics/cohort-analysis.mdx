@@ -1,14 +1,27 @@
 export const lessonMeta = {
-  title: "Cohort Analysis",
+  title: "Cohort Analysis: Build a Retention Table",
   level: "Intermediate",
-  summary: "The only way to see if your product is actually getting better.",
+  summary: "Group people by start date, count unique returners and leave incomplete observation windows out of the average.",
 };
 
-# Cohort Analysis
+# Cohort Analysis: Build a Retention Table
 
-Average retention numbers lie. They blend last year's loyal users with this week's new signups, smooth out the cracks, and hide the fact that your product may be silently deteriorating.
+A blank cell can save you from reporting a collapse in retention. Build a small table by hand before opening an analytics tool.
 
-Cohort analysis is the antidote: it groups users by when they joined (or what they did), then tracks each group separately over time. That separation is what reveals whether the changes you ship are actually working.
+## Work from a dated event log
+
+Group each user by the week of their first completed lesson. Count a return only when they finish another lesson in the specified later calendar week. Use Monday through Sunday in the same time zone throughout.
+
+| Start week | Learners | Week 1 | Week 2 |
+|---|---:|---:|---:|
+| 1 June | 40 | 16 / 40 | 10 / 40 |
+| 8 June | 60 | 18 / 60 | — |
+
+The export ends on Sunday 21 June. The second group has not had a second return week yet. That missing observation is called **right censoring**.
+
+If three of the 16 returners finish two lessons each, they still count once. Week 1 retention across both groups is 34 out of 100, or 34%. Averaging 40% and 30% would give the smaller group too much weight.
+
+For Week 2, only 40 learners qualify. Report 25% with the eligible count beside it. [Amplitude’s retention calculations](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-calculation) also distinguish users who have reached a given interval.
 
 ## Quick Summary
 

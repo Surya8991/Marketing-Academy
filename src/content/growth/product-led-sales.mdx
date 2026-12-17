@@ -1,16 +1,24 @@
 export const lessonMeta = {
-  title: "Product-Led Sales: When PLG Meets Enterprise",
+  title: "Product-Led Sales: Decide When to Hand Off an Account",
   level: "Advanced",
-  summary: "Learn how to layer a sales motion on top of product-led growth using Product Qualified Leads, PQL scoring, and CRM-integrated triggers to convert power users into enterprise customers.",
+  summary: "Combine account activity, buying signals and exclusions into a routing rule that sales can act on.",
 };
 
-## The Ceiling PLG Always Hits
+A workspace has 20 active users. Another has six and an administrator asking about a security review. Which deserves a conversation today?
 
-Pure product-led growth (PLG) is a beautiful thing until it isn't. Self-serve works brilliantly for individual users and small teams, but when a 500-person company wants custom security controls, a BAA, SSO provisioning, and a negotiated contract, no freemium flow closes that deal.
+## Test the handoff on three accounts
 
-That's the ceiling. And it's why Product-Led Sales (PLS) exists.
+For this exercise, flag a workspace when at least five teammates complete a shared task in seven days and an administrator requests purchasing help. Check existing ownership and contact preferences before creating a task.
 
-PLS is the hybrid motion where self-serve and sales work in the same funnel instead of separate ones. Product usage generates the pipeline signals, and a lean sales layer acts on them at exactly the right moment.
+| Account | Observed behavior | Route |
+|---|---|---|
+| Pine | 20 active users, no request | Continue self-service |
+| Ash | Six collaborators and a security review request | Assign to a rep with the request attached |
+| Elm | Eight collaborators and an open renewal | Notify the current owner |
+
+Write the routing reason, last qualifying date and owner to the CRM. Repeated events should update the same task. If a smaller account explicitly asks for help, answer it through the normal inquiry queue.
+
+Review declined tasks weekly. A high rejection count for student workspaces may indicate a missing eligibility rule. Send confirmed objections to the team preparing [sales materials](/learn/product-marketing/product-led-sales-pmm).
 
 ## Why Not Just Keep Sales and PLG Separate?
 

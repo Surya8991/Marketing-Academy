@@ -1,8 +1,24 @@
 export const lessonMeta = {
-  title: "Automating Your Content Pipeline with AI",
+  title: "Automating Content Pipelines: From Recording to Approved Clips",
   level: "Intermediate",
-  summary: "Chain transcription, an LLM, and a scheduling tool so one podcast or blog post automatically becomes a dozen distributed formats.",
+  summary: "Turn one recording into traceable clips and posts, with a review step that catches edits that change the meaning.",
 };
+
+A speaker says “we cut review time in half” and then adds “for returning customers only.” Your clipping tool ends the clip before the qualification. How would the editor catch it?
+
+## Keep an edit log beside the recording
+
+Try this practice cut. Register the asset as Webinar 8, version 1. Each output needs its own time range and review decision.
+
+| Output | Source interval | Editorial decision |
+|---|---|---|
+| Clip A | 08:12–08:29 | Hold. The audience qualification is missing. |
+| Clip B | 08:12–08:36 | Check the extended audio against the transcript. |
+| Social post | 08:12–08:36 | Replace “all reviews” with “returning customer reviews.” |
+
+Ask the speaker to approve the longer excerpt and confirm the usage rights before scheduling. If a correction arrives later, search the log for that interval and pull every affected derivative.
+
+Count approved outputs per recording alongside the number returned for context errors. A tool that creates 30 clips and leaves one usable excerpt may simply have moved the bottleneck to the editor.
 
 ## Quick Summary
 
@@ -192,7 +208,7 @@ A pipeline's job is to eliminate retyping, not to eliminate judgment. Build the 
   { title: "State of AI in Marketing 2026 Benchmarks Report (Averi)", url: "https://www.averi.ai/blog/the-state-of-ai-content-marketing-2026-benchmarks-report", type: "article", free: true },
   { title: "n8n, Official Workflow Automation Docs", url: "https://docs.n8n.io/", type: "docs", free: true },
   { title: "Buffer, Social Media Scheduling Tool", url: "https://buffer.com/", type: "tool", free: false, note: "Free tier available; paid plans from $6/month per channel" },
-  { title: "WsCube Tech, Automating Your Content Pipeline with AI (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Automating+Your+Content+Pipeline+with+AI", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Automating Content Pipelines (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Automating+Content+Pipelines", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, AI in Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=AI+in+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, AI in Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=AI+in+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

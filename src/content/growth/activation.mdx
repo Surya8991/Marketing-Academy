@@ -1,20 +1,28 @@
 export const lessonMeta = {
-  title: "Activation and Aha Moments",
+  title: "Finding the Aha Moment: Test an Activation Event",
   level: "Intermediate",
-  summary: "How to find and accelerate the moment new users first experience real value in your product.",
+  summary: "Identify a first experience of value through interviews, behavioral evidence and a test that can disprove your hypothesis.",
 };
 
-# Activation and Aha Moments
+# Finding the Aha Moment: Test an Activation Event
 
-In 2025, the average SaaS product loses roughly two out of three new signups before those users ever experience the core value they signed up for. Fixing that single gap compounds across every downstream metric: retention, expansion revenue, referrals, and payback period.
+A photo editor records three milestones. Someone uploads an image, tries a filter and exports a finished photo. Which one means they got what they came for?
+
+## Challenge each candidate
+
+Ask recent users to show the last image they edited. A seller may say the moment came when the marketplace accepted the exported photo. An illustrator might value seeing the preview before deciding whether to buy.
+
+For a seller-focused product, compare early export with later use. Suppose 45 of 100 early exporters return the next month, compared with 15 of 100 other new users. The difference makes export worth investigating. Experienced sellers may already be more likely to do both.
+
+Offer a randomly selected group a preset for the marketplace’s dimensions. If exports rise but accepted listings and repeat use stay flat, check whether the preset encourages meaningless test exports.
+
+Write down what would make you abandon the candidate. Once you choose an event, specify exactly how a [rate](/learn/growth/activation-rate) will count it.
 
 ## Quick Summary
 
 - **Activation** is the first moment a new user completes a behavior that proves the product is worth returning to.
 - The **aha moment** is the emotional realization that comes with activation: "this actually works for me."
-- The average SaaS activation rate in 2025 is 37.5%, which means most growth budgets are filling a leaky bucket.
-- A 25% improvement in activation rate can increase revenue by 34%, outperforming an equivalent top-of-funnel investment.
-- Users who do not engage within the first three days have a 90% probability of churning permanently.
+- Check whether a proposed milestone predicts later value for different kinds of user. A frequent action can still be a poor signal.
 
 ## What It Actually Is
 
@@ -101,22 +109,22 @@ Activation curves drift. A pricing change that attracts a new segment shifts who
   title="Finding the activation moment"
   icon="ChartNoAxesCombined"
   nodes={{
-    "A": "User Signs Up",
-    "B": "Hits activation event?",
-    "C": "Activated User",
-    "D": "High churn risk: 90% likely to leave",
-    "E": "Day 7 active?",
-    "F": "Strong retention predictor: top 25% if DAU > 7%",
-    "G": "Lifecycle re-engagement window",
-    "H": "Month 1 retained: expansion and referral eligible",
-    "I": "Win-back sequence triggered off last action",
-    "J": "Urgent onboarding intervention needed"
+    "A": "Observe the first task",
+    "B": "Did the user get a result?",
+    "C": "Record the event",
+    "D": "Identify the obstacle",
+    "E": "Does it predict repeat use?",
+    "F": "Test a way to make the task easier",
+    "G": "Look for another signal",
+    "H": "Check the downstream outcome",
+    "I": "Interview users who stopped",
+    "J": "Watch a second attempt"
   }}
   decisions={["B","E"]}
   edges={[
     ["A","B"],
-    ["B","C","Yes, within 3 days"],
-    ["B","D","No, after 3+ days"],
+    ["B","C","Yes"],
+    ["B","D","No"],
     ["C","E"],
     ["E","F","Yes"],
     ["E","G","No"],
@@ -180,7 +188,7 @@ Amplitude's own 2025 data from their analytics platform shows a stark benchmark 
   { title: "Activation Playbook (June.so)", url: "https://www.june.so/blog/activation-playbook", type: "docs", free: true },
   { title: "Facebook's Aha Moment Was Simpler Than You Think (Mode Analytics)", url: "https://mode.com/blog/facebook-aha-moment-simpler-than-you-think/", type: "article", free: true },
   { title: "What Is SaaS Activation Rate? Metrics and Benchmarks (Userpilot)", url: "https://userpilot.com/blog/user-activation-benchmarks/", type: "article", free: true },
-  { title: "WsCube Tech, Activation & Aha Moments (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Activation+%26+Aha+Moments", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Finding the Aha Moment (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Finding+the+Aha+Moment", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Growth Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Growth+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Growth Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Growth+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

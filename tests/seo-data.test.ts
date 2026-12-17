@@ -26,6 +26,8 @@ import { getAllPosts } from "@/lib/blog";
 import { canonicalLessonId, CATEGORIES, flatLessons } from "@/lib/curriculum";
 import { projectCatalog } from "@/lib/project-catalog";
 import { TOOLS } from "@/lib/tools-directory";
+import { PROJECT_ASSIGNMENT } from "@/lib/projects-assignment";
+import { PROJECTS_INDEX } from "@/lib/projects-index";
 import { TRACKS } from "@/lib/tracks";
 import About from "@/app/about/page";
 import Blog from "@/app/blog/page";
@@ -257,6 +259,36 @@ describe("glossary", () => {
     const ids = new Set(mdxIds);
     const bad = GLOSSARY_TERMS.flatMap((t) => (t.lessons ?? []).filter((id) => !ids.has(id)).map((id) => `${t.slug} -> ${id}`));
     assert.deepEqual(bad, []);
+  });
+});
+
+describe("lesson titles", () => {
+  it("keeps the rendered lesson heading and its catalog labels in sync", () => {
+    const titles = new Map<string, string>();
+    for (const lesson of flatLessons()) {
+      const id = canonicalLessonId(lesson.categorySlug, lesson);
+      if (!titles.has(id)) {
+        // The reader uses the exported title. The MDX component map hides Markdown H1s.
+        const mdx = fs.readFileSync(path.join(CONTENT, id + ".mdx"), "utf8");
+        const title = mdx.match(/export const lessonMeta\s*=\s*\{[^}]*?\btitle:\s*("(?:[^"\\]|\\.)*")/);
+        assert.ok(title, "Missing lessonMeta.title in " + id);
+        titles.set(id, JSON.parse(title[1]));
+      }
+      assert.equal(lesson.title, titles.get(id), "Curriculum entry for " + id);
+    }
+
+    for (const track of TRACKS) {
+      for (const lesson of track.lessons) {
+        const id = lesson.category + "/" + lesson.slug;
+        assert.equal(lesson.title, titles.get(id), track.slug + " track entry for " + id);
+      }
+    }
+    for (const card of PROJECTS_INDEX) {
+      assert.equal(card.lessonTitle, titles.get(card.category + "/" + card.lessonSlug), card.id);
+    }
+    for (const [id, assignment] of Object.entries(PROJECT_ASSIGNMENT)) {
+      assert.equal(assignment.title, titles.get(id), "Project assignment for " + id);
+    }
   });
 });
 

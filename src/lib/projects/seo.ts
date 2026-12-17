@@ -7609,7 +7609,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               severity: "critical",
               whyItMatters:
                 "GPTBot powers both ChatGPT's training crawl and its live web-search retrieval; blocking it removes Slack from consideration in both stages the lesson describes.",
-              lessonRef: "step-1-open-your-doors-to-ai-crawlers",
+              lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
@@ -7631,7 +7631,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               severity: "moderate",
               whyItMatters:
                 "Slow discovery means Slack's newest comparison pages and updated stats sit uncrawled for weeks, missing the freshness window the lesson's Step 2 depends on.",
-              lessonRef: "step-1-open-your-doors-to-ai-crawlers",
+              lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
@@ -7949,7 +7949,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-freshness-specificity-gap",
           concept: "Freshness and Specificity",
-          lessonAnchor: "freshness-and-specificity",
+          lessonAnchor: "follow-one-claim-to-its-source",
           theoryRecap:
             "The lesson says a statistic from 2022 is almost never cited when a newer figure exists, and generic statements are invisible to retrieval systems, specific numbers with a source and year are the signal.",
           question:
@@ -8135,7 +8135,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               severity: "moderate",
               whyItMatters:
                 "The lesson's Freshness and Specificity section shows generic claims lose to specific, dated, sourced ones almost every time.",
-              lessonRef: "freshness-and-specificity",
+              lessonRef: "follow-one-claim-to-its-source",
               owner: "you",
             },
           ],
@@ -8866,7 +8866,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-audit-existing-archive",
           concept: "Auditing existing content for cluster candidates before writing anything new",
-          lessonAnchor: "step-2-audit-what-you-already-have",
+          lessonAnchor: "audit-a-four-page-cluster",
           theoryRecap:
             "The lesson's Step 2 says most sites already have the raw material for 2-3 clusters buried in old posts, and retrofitting existing content into clusters often delivers faster gains than publishing brand-new articles.",
           question:

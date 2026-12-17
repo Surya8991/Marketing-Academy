@@ -1,12 +1,22 @@
 export const lessonMeta = {
-  title: "The North Star Metric",
+  title: "North Star Metric: Count Product Value Delivered",
   level: "Beginner",
-  summary: "The one number that captures the value your product delivers, and why teams that track it grow faster than those that track everything.",
+  summary: "Define a qualifying product outcome, calculate it from events and check whether the count can be gamed.",
 };
 
-# The North Star Metric
+# North Star Metric: Count Product Value Delivered
 
-In 2025, the teams winning on growth are not tracking more metrics, they are tracking the right one. The North Star Metric (NSM) is a single number that captures the core value your product delivers to real customers, and research shows companies that define it see a 60% higher rate of product-market fit retention compared to those tracking generic revenue KPIs ([Mixpanel, 2024](https://mixpanel.com)).
+A tutoring marketplace reports 1,200 bookings in a week. A learner benefits when a lesson happens. How many successful lessons can the team actually claim?
+
+## Specify the counting rule
+
+Count one distinct session ID in the week the session ends, provided both parties attended and the session met the agreed duration. Exclude test accounts. Report disputes separately so unresolved cases remain visible.
+
+Suppose 100 bookings were cancelled, 60 more were no-shows and another 40 ended too early. The remaining **1,000 completed sessions** qualify. Duplicate completion events on a flaky connection cannot add another lesson.
+
+Now split the result into 400 learners averaging 2.5 qualifying sessions. If the count grows because a few learners book daily while everyone else disappears, the headline conceals a reach problem.
+
+Track repeat learners and complaints beside the total. Try dividing a standard session into two short bookings. If the metric doubles without more teaching, revisit the duration rule.
 
 ## Quick Summary
 
@@ -279,7 +289,7 @@ Spotify uses streaming hours listened, not paid subscribers, and Airbnb uses nig
   { title: "Simon-Kucher - How the North Star Metric Connects Growth to Business Performance", url: "https://www.simon-kucher.com/en/insights/how-north-star-metric-connects-growth-business-performance", type: "article", free: true, note: "2025 research connecting NSM adoption to NRR and SaaS growth rates" },
   { title: "UXCam - North Star Metric Framework Guide", url: "https://uxcam.com/blog/north-star-metric-framework/", type: "article", free: true, note: "Comprehensive framework guide with mobile product examples and failure mode analysis" },
   { title: "Finmark - 80+ North Star Metric Examples by Industry", url: "https://finmark.com/north-star-metric/", type: "article", free: true, note: "The most comprehensive free NSM example database - searchable by business model and industry" },
-  { title: "WsCube Tech, The North Star Metric (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=The+North+Star+Metric", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, North Star Metric (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=North+Star+Metric", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Growth Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Growth+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Growth Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Growth+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

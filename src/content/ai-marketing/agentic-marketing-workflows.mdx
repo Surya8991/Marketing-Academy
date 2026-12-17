@@ -1,12 +1,14 @@
 export const lessonMeta = {
-  title: "Agentic AI: Autonomous Marketing Workflows",
+  title: "Agentic Marketing Workflows: Approvals and Escalation",
   level: "Intermediate",
-  summary: "How autonomous AI agents are taking over end-to-end marketing tasks, and how to build your first agentic workflow without losing control of your brand.",
+  summary: "Decide which actions an agent can take, who approves exceptions and how to stop a faulty campaign.",
 };
 
-## The Chatbot Was Just the Beginning
+## Who can authorize a send?
 
-Most marketers first touched AI through a chatbot or a copilot, type a prompt, get a draft, edit it, ship it. That's assisted AI. It's useful, but you're still doing most of the work.
+A campaign assistant drafts a renewal offer for 80 accounts. Someone changes the audience to all customers after the copy is approved. Does that approval still count?
+
+Treat the copy, destination, offer and audience as one decision. Changing any of them sends the request back to its owner.
 
 An **[AI agent](/learn/ai-marketing/ai-agents-marketing)** is different. It receives a goal, breaks it into steps, uses tools to execute each step, checks its own output, and loops until the job is done. You're not in the loop for every action, only when it hits a decision you've marked as requiring human sign-off.
 
@@ -100,21 +102,31 @@ A 2026 Talkwalker report found that 45% of executives cite lack of visibility in
 
 ---
 
-## Building Your First Agentic Workflow
+## Draw the approval map
 
-Start with something repeatable, low-risk, and currently manual. Good first candidates: weekly competitor content summaries, first-draft generation for internal newsletters, or keyword ranking reports.
+Take a renewal email through three possible states. Give each state an owner and a way out. A calendar deadline never grants permission to send.
 
-<Callout type="tip">
-**The 3-step rule for your first agent:** (1) choose a task you do the same way every time, (2) write out every step as if explaining to a new hire, (3) identify exactly one place where a human review makes the output safe to ship. Build around that structure.
-</Callout>
+| Request | Allowed action | Who decides next? |
+|---|---|---|
+| Draft from an approved offer | Save a private preview | Campaign editor checks the claims |
+| Publish to a verified segment | Queue the exact approved version | Channel lead signs off on audience and time |
+| Missing consent record or new discount | Block delivery | Data owner checks eligibility or finance approves the discount |
 
-**Define inputs and outputs clearly before building anything.** Vague goals produce vague agents. 'Write a social post' is not a spec, 'Write a LinkedIn post under 200 words in our brand voice, based on this blog URL, ending with one question' is.
+### Rehearse a failure
 
-**Add a review step, then remove it only after 20 successful runs.** Run the agent in 'draft mode' where every output goes to a Slack channel or Google Doc for human review before publishing. Once it's consistently right, automate the final step.
+Suppose the send service times out after 32 recipients. A retry of the entire job risks duplicate emails. Pause the queue and reconcile delivery IDs with the provider before resuming.
 
-**Measure output quality, not just speed.** Track the percentage of outputs that need significant human edits. Above 30% means your system prompt needs work before you increase automation depth.
+If the provider cannot confirm an outcome, keep those addresses on hold. Log the request, version, person approving it and the reason for any override. A reviewer should be able to reconstruct the decision without reading a private inbox.
 
-The 76% of marketers who now use AI for basic content creation (HubSpot 2026) are mostly using copilots. The next wave is agentic, and the teams building repeatable, guarded workflows today are the ones who will run laps around their competition in 2027.
+### Decide whether to relax a control
+
+Track substantial rewrites per reviewed draft and unauthorized actions separately. Ten corrected headlines and one improper send need different responses. Revisit the brief for bad headlines. Revoke sending access while investigating the improper send.
+
+A streak of successful drafts demonstrates writing quality. It says little about what happens when an audience changes during approval. Test that failure deliberately before automating delivery.
+
+### Scope the first workflow
+
+Choose one repeated task, list the tools it actually needs and run it in preview. For a renewal notice, read-only access to the approved offer and a private draft folder are enough to test the copy. Sending permissions can wait until the approval path works.
 
 If an agent needs information from several tools, map [how to connect those tools through MCP](/learn/ai-marketing/mcp-marketing) before giving it access.
 
@@ -129,7 +141,7 @@ If an agent needs information from several tools, map [how to connect those tool
   { title: "CrewAI, Multi-Agent Framework for Marketers", url: "https://www.crewai.com/", type: "tool", free: true, note: "Open source; requires some Python knowledge" },
   { title: "Marketing Automation AI Agents: Make vs Zapier vs n8n (2026)", url: "https://www.digitalapplied.com/blog/marketing-automation-ai-agents-make-zapier-n8n-2026", type: "article", free: true },
   { title: "39 Agentic AI Statistics GTM Leaders Should Know (Landbase 2026)", url: "https://www.landbase.com/blog/agentic-ai-statistics", type: "article", free: true },
-  { title: "WsCube Tech, Agentic AI (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Agentic+AI", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Agentic Marketing Workflows (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Agentic+Marketing+Workflows", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, AI in Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=AI+in+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, AI in Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=AI+in+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

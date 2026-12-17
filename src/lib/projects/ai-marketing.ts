@@ -480,9 +480,9 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-trigger-scoring",
           concept: "Write With Citation Triggers",
-          lessonAnchor: "step-2-write-with-citation-triggers",
+          lessonAnchor: "check-the-evidence-behind-a-mention",
           theoryRecap:
-            "The study behind this lesson scored citation triggers: quotations from named experts +27.2, sourced statistics +25.4, primary research citations +25.0, defined technical terms +18.7, structured steps +15.3.",
+            "Use one point for each editorial check in this exercise. Look for an attributed quotation, a sourced statistic, a primary reference, a defined technical term and a clear sequence of steps.",
           question:
             "Two of the 5 priority pages score 0/5 on citation triggers and three score 2/5. Which page gets rewritten first if you can only brief one writer this sprint?",
           toolName: "Google Sheets",
@@ -503,7 +503,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Rewriting 'beyond meat nutrition facts' first because it's a familiar, easy topic, even though it already scores 2/5 and has less room to improve than the 0/5 page.",
           interpret:
-            "Trigger score times search volume is a rough proxy for citation upside per page, a 0/5 page with high volume is the biggest single lever available.",
+            "Multiply the number of missing checks by search volume to prioritize review. This is an exercise heuristic, not a forecast of search citations.",
           soWhat: [
             {
               symptom: "The content team has one open sprint slot and three candidate pages",
@@ -516,7 +516,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-freshness-check",
           concept: "Update Content Within 30 Days of Major Events",
-          lessonAnchor: "step-3-update-content-within-30-days-of-major-events",
+          lessonAnchor: "check-timing-after-a-product-change",
           theoryRecap:
             "The Whitehat SEO freshness analysis found an 82% citation rate for pages updated within 30 days versus 37% for pages older than 6 months.",
           question:
@@ -548,7 +548,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-4-monitor-share",
           concept: "Monitor Citation Share and Iterate",
-          lessonAnchor: "step-6-monitor-citation-share-and-iterate",
+          lessonAnchor: "score-a-practice-run",
           theoryRecap:
             "The lesson recommends tracking citation share weekly by querying AI assistants directly and logging competitor citations alongside your own, treating it as a KPI next to organic traffic.",
           question:
@@ -5342,7 +5342,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "agentic-marketing-workflows-mini-step-1",
           concept: "The 3-step rule for a first agentic workflow",
-          lessonAnchor: "building-your-first-agentic-workflow",
+          lessonAnchor: "scope-the-first-workflow",
           theoryRecap: "The lesson's 3-step rule: (1) choose a task you do the same way every time, (2) write out every step as if explaining to a new hire, (3) identify exactly one place where human review makes the output safe to ship.",
           question: "MVMT's weekly social captioning is repeatable, currently manual, and low-risk if a draft is wrong before it publishes. Where does the one required human checkpoint go in this workflow?",
           toolName: "n8n",

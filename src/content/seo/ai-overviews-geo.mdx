@@ -1,23 +1,23 @@
 export const lessonMeta = {
-  title: "AI Overviews & GEO",
+  title: "AI Overviews and GEO: Audit a Definition and Its Sources",
   level: "Advanced",
-  summary: "Optimizing for AI answers when search itself is changing.",
+  summary: "Check whether an AI Overview represents a definition accurately and whether each linked page supports the claim beside it.",
   category: "seo",
   slug: "ai-overviews-geo",
   relatedConcepts: ["eeat", "schema-structured-data", "content-clusters"],
 }
 
-# AI Overviews & GEO
+# AI Overviews and GEO: Audit a Definition and Its Sources
 
-Google search used to give you a list of links. Now, millions of searches return an AI-written paragraph at the very top of the page, a direct answer pulled from multiple websites, before a single link appears. That paragraph is called an AI Overview. Generative Engine Optimization (GEO) is the practice of writing and structuring your content so that AI search engines choose YOUR material when generating those answers.
+Search for a definition and an AI Overview may appear above the usual results. Look closely at the links. A page that explains a concept may have nothing to say about the benchmark in the next sentence.
 
 ## Quick Summary
 
-- AI Overviews appeared on about 47% of Google queries in Q1 2026, up from 32% a year earlier, and queries that trigger one see zero-click rates averaging 83% (rising to 93% inside Google's newer AI Mode).
+- Record whether an overview appears before measuring citation coverage.
 - GEO (Generative Engine Optimization) means making your content easy for AI to find, quote, and credit, not tricking it.
-- Structure beats length: a two-sentence definition followed by a numbered list beats a 500-word essay every time.
+- Give the reader a plain definition and an example with its assumptions.
 - Named authors and links to original research help readers check an answer.
-- Ahrefs' 2026 study of 75,000 brands found web mentions predict AI Overview citation roughly 3x better than backlinks, and cited sources still earn 35% more organic clicks and 91% more paid clicks than uncited ones on the same query.
+- Verify the passage behind each linked claim.
 
 ## What Changed in Search
 
@@ -56,28 +56,21 @@ Here is what the AI Overview process actually looks like under the hood:
 
 The model that powers AI Overviews is doing three things: retrieving pages, evaluating their trustworthiness, and synthesizing a clear answer. If your page fails at step two or makes step three hard, you are invisible, even if you rank on page one.
 
-## Why GEO Matters Right Now
+## Audit a definition one claim at a time
 
-<InAction
-  concept="Brand mentions over backlinks"
-  companyName="HubSpot"
-  where="Localized Reddit community campaigns in the French and German markets"
-  why="HubSpot's AEO team found off-site brand mentions correlate with AI citation far more than backlinks, so it recruited community advocates to discuss the product naturally on Reddit instead of building more links."
-  what="Launched market-specific Reddit engagement in France and Germany, tracking HubSpot's mention rate inside relevant threads."
-  benefit="French Reddit mentions of HubSpot went from 0% to 33.5% of relevant threads within one month; German mentions went from 0% to 17.1%. Platform-wide, Reddit citations of HubSpot grew from 178 to 146,000 between May and December 2025."
-  timeframe="May 2025 - December 2025"
-  date="2025"
-  source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
-/>
+Try the query “What is email click rate?” If an overview appears, save the wording, date, locale and linked pages. If none appears, record that outcome separately.
 
-The numbers make this urgent:
+Imagine a summary that defines the metric using delivered emails, then gives a typical rate for retail. Your glossary explains the formula but contains no retail study.
 
-- **AI Overviews reached about 47% of qualifying Google queries in Q1 2026**, up from 32% a year earlier, citation inside that box is quickly becoming the default battleground for informational search.
-- **Google's own AI Mode passed 1 billion monthly users by May 2026**, less than a year after launch, and its queries are still doubling roughly every quarter. These are not bots, these are your potential customers asking questions.
-- **Perplexity processes hundreds of millions of queries per month** and continues to grow fast. AI-native search is exploding.
-- **Pages ranked fifth in traditional search saw a 115% visibility increase** in AI responses after adding proper citations and structured formatting (Princeton/Georgia Tech research, 2024).
-- **Reddit accounted for roughly 44% of Google AI Overviews' social citations** in early 2026, proving that community-format content gets cited heavily.
-- **Web mentions predict AI Overview citation about 3x better than backlinks.** Ahrefs' 2026 analysis of 75,000 brands measured a 0.664 correlation for branded web mentions versus 0.218 for backlinks, the metric that matters most has shifted.
+| Claim | What the glossary supports | Editorial action |
+|---|---|---|
+| Meaning of click rate | Unique clickers divided by delivered messages | Make both units explicit |
+| Difference from click-to-open rate | Missing | Add a contrasting example |
+| Retail benchmark | No primary data | Leave out the number unless you can verify it |
+
+Suppose 30 recipients clicked, 300 opened and 1,000 messages reached inboxes. The click rate is 3% of delivered messages. Using openers as the denominator gives a 10% click-to-open rate. A useful definition prevents that mix-up even when read in isolation.
+
+For the off-site side of visibility, see the [localized community example](/learn/seo/llmo).
 
 ## How GEO Actually Works
 
@@ -111,7 +104,7 @@ GEO is not a replacement for SEO, it is an extension of it. Here is the core log
   where="A dedicated FAQ glossary answering awareness-stage definitional queries like 'what is marketing automation?'"
   why="Long, narrative glossary pages buried the actual definition; AI retrieval systems need the answer in the first sentence to extract and cite it."
   what="Rebuilt glossary entries as direct-answer blocks, each opening with a one-sentence definition before any elaboration."
-  benefit="Citation share for the glossary content rose 60%, and brand visibility for awareness-stage AI prompts increased by 35 percentage points."
+  benefit="HubSpot reported a 60% increase in citation share for related prompts and a 35 percentage point increase in awareness-stage visibility when the glossary was cited."
   timeframe="2025-2026"
   date="2026"
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"

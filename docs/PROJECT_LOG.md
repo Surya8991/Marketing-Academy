@@ -1,5 +1,9 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-17 for Session 117. [Heading follow-up](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#heading-follow-up) resolved all 68 catalog and lesson title discrepancies.
+
+> Last audited on 2026-12-17 for Session 116. [Duplicate lesson revisions](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) give 62 lessons distinct exercises across 32 flagged pairs. The catalog still has 642 canonical lessons.
+
 > Last audited on 2026-12-17 for Session 115. Technical SEO pass from the live Search Console coverage audit ([TECHNICAL_SEO_AUDIT_2026-12-17.md](TECHNICAL_SEO_AUDIT_2026-12-17.md)): canonicals/index tags were already correct; fixed the two real crawlability defects. Track-quiz pages are now `noindex` and out of the sitemap; the `/projects` hub server-renders all 807 project links (was 9); five near-duplicate lessons were differentiated by title/intro/cross-link. Also streamlined the homepage and delayed the onboarding popup. `tsc`, ESLint and 149 tests pass.
 
 > Last audited on 2026-12-16 for Session 114. The [release review](SEO_GEO_AUDIT_2026-12-16.md#release-verification) covers links across 642 lessons, shared sitemaps, navigation, diagrams and the lesson reader.
@@ -935,6 +939,8 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
+| 117 | 2026-12-17 | Aligned [68 lesson titles](lesson-duplicates-2026-12-17/heading-changes.csv) and synchronized track and project labels. Added a regression check in `tests/seo-data.test.ts`. Verified TypeScript, ESLint, 150 tests, a production build and 655 rendered lesson routes. |
+| 116 | 2026-12-17 | Completed the [duplicate audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) and [revised all 62 P1 and P2 lessons](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). Updated 64 quiz questions, project links and catalog labels. Verified TypeScript, ESLint, 149 tests and the production build. |
 | 115 | 2026-12-17 | Technical SEO pass from the live Search Console coverage audit ([TECHNICAL_SEO_AUDIT_2026-12-17.md](TECHNICAL_SEO_AUDIT_2026-12-17.md)). Confirmed canonicals and index tags are already correct site-wide. Fixed two crawlability defects: `/tracks/[slug]/quiz` pages are now `noindex, follow` and removed from the sitemap directory; the `/projects` hub now server-renders a crawlable index of all 807 project links (was 9), closing the orphan-inlink gap behind much of the "crawled – currently not indexed" set. Differentiated five near-duplicate lessons (`social/content-calendar` retitled to "Building a Social Media Content Calendar"; `tools/seo-tools`, `content/repurposing`, `ai-marketing/ai-crm-automation` sharpened with distinguishing intros/cross-links; `press-release-writing` already cross-linked). Updated `tests/seo-data.test.ts` assertions. TypeScript, ESLint and 149 tests pass; production build verified. |
 | 114 | 2026-12-16 | Prepared the site release with 1,163 new contextual links, a searchable sitemap, refreshed menus and footer, 517 diagram replacements and separate practice and graded questions. Corrected the GEO audit article’s provider description. npm 10 clean install, TypeScript, ESLint, 149 tests and 1,000 static generation tasks passed. Chrome confirmed 1,753 matching sitemap paths, all 642 lesson dates and the quiz gate. See the [audit](SEO_GEO_AUDIT_2026-12-16.md) for evidence and outstanding external checks. |
 | 112 | 2026-12-16 | Implemented seven reader improvements. Kept all prior pass records and moved seven inline questions into practice. TypeScript, focused ESLint, 151 tests and 1,000 static generation tasks passed. |

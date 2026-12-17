@@ -1,12 +1,30 @@
 export const lessonMeta = {
-  title: "Webinar Strategy: Filling Seats and Turning Them Into Pipeline",
+  title: "Webinar Conversion: From Registrations to Revenue",
   level: "Intermediate",
-  summary: "How to pick the right webinar format, promote it so people actually show up, and convert attendees into real pipeline instead of vanity registration numbers.",
+  summary: "Calculate conversion at each event stage, route buying questions to sales and reconcile closed deals with registrations.",
 };
 
-Most teams treat "we ran a webinar" as a success metric. It isn't. A webinar with 800 registrants and 40 attendees who never hear from you again is a worse outcome than 150 registrants, 90 attendees, and 12 real sales conversations.
+A webinar attracted 400 registrations and two customers. Was the problem turnout, follow-up or closing? Rebuild the path before spending more on promotion.
 
-The gap between registration and attendance is where most webinar programs quietly fail, and it's the first thing worth fixing.
+## Reconcile the event with the sales pipeline
+
+Use this practice funnel. Count unique registrants and assume one person per buying account. Each stage is a subset of the previous one.
+
+| Stage | People | Conversion from previous stage |
+|---|---:|---:|
+| Registered | 400 | — |
+| Attended live | 160 | 40% |
+| Requested a consultation | 24 | 15% |
+| Held the meeting | 12 | 50% |
+| Became customers | 2 | 16.7% |
+
+At $3,000 per first contract, the two wins represent $6,000 in booked sales and a 0.5% registration-to-customer rate. This is associated revenue. You still need a comparison group to estimate how many would have purchased anyway.
+
+### Choose the follow-up
+
+Assign each request to a named rep with the question and promised response time. Half of the requested meetings never happened. Try letting attendees choose a time during the session, then compare completed meetings per request.
+
+Give replay viewers their own follow-up window. When two colleagues from one company attend, keep both attendance records but count the contract once. Use the [production run sheet](/learn/content/webinars) to reserve time for booking.
 
 ## Pick the format before you pick the topic
 
@@ -43,7 +61,7 @@ The webinar itself is not the conversion event, what happens in the 48 hours aft
   blocks={[
     {
       routes: [
-        [["Attended live", "Asked a question or answered a poll"], "Sales follow-up within 24 hours"],
+        [["Attended live", "Requested a sales conversation"], "Sales follow-up within 24 hours"],
         [["Attended live", "Watched passively"], "Send the on-demand link and related content"],
         ["Registered but missed it", "Send the on-demand link and related content"],
       ],
@@ -66,7 +84,7 @@ The teams that treat webinars as a pipeline channel, not a content checkbox, are
   { title: "Webinar Statistics 2026: Attendance and Conversion Data", url: "https://www.digitalapplied.com/blog/webinar-statistics-2026-attendance-conversion-data", type: "article", free: true },
   { title: "HubSpot Academy: Webinar Marketing", url: "https://academy.hubspot.com/", type: "course", free: true },
   { title: "Wistia: How to Repurpose a Webinar", url: "https://wistia.com/learn/marketing", type: "article", free: true },
-  { title: "WsCube Tech, Webinar Strategy (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Webinar+Strategy", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Webinar Conversion (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Webinar+Conversion", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Events & Experiential Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Events+%26+Experiential+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Events & Experiential Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Events+%26+Experiential+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />
