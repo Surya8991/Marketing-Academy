@@ -224,7 +224,7 @@ export const CATEGORIES: Category[] = [
     lessons: [
       { slug: "social-strategy-basics", title: "Social Strategy Basics", level: "Beginner", summary: "Pick platforms by where your audience actually spends time." },
       { slug: "organic-vs-paid", title: "Organic vs. Paid Social", level: "Beginner", summary: "The collapse of organic reach and what to do about it." },
-      { slug: "content-calendar", title: "Building a Content Calendar", level: "Beginner", summary: "A repeatable system beats sporadic inspiration." },
+      { slug: "content-calendar", title: "Building a Social Media Content Calendar", level: "Beginner", summary: "A per-platform posting rhythm for social channels." },
       { slug: "social-commerce", title: "Social Commerce: Selling Inside TikTok, Instagram and Pinterest", level: "Beginner", summary: "The full purchase journey inside social apps: TikTok Shop, Instagram Checkout, creator partnerships, and GMV metrics." },
       { slug: "instagram", title: "Instagram Playbook", level: "Intermediate", summary: "Reels, carousels, Stories: what works in 2025." },
       { slug: "instagram-algorithm-2026", title: "Instagram Algorithm & Content Strategy in 2026", level: "Intermediate", summary: "Instagram optimizes for sends and watch time, not comments, and designing for the wrong signal is the most common cross-platform mistake." },
