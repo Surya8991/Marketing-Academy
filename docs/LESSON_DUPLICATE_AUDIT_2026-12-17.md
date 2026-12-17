@@ -1,6 +1,6 @@
 # Duplicate lesson audit
 
-> **Follow-up on 17 December 2026.** All 62 P1 and P2 lessons have been revised on local main. See the [revisions and verification](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). The findings, links and line numbers below refer to the original baseline.
+> **Follow-up on 17 December 2026.** All 62 P1 and P2 lessons were revised in [4b9ce61](https://github.com/Surya8991/Marketing-Academy/commit/4b9ce61). See the [revisions and verification](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). The findings, links and line numbers below refer to the original baseline.
 
 17 December 2026 · Marketing Academy · Local `main` at [ecf58c0](https://github.com/Surya8991/Marketing-Academy/commit/ecf58c0d97e5fb1206352a7dd3a6c7d06e5be2a3)
 

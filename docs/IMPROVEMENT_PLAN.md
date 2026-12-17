@@ -11,7 +11,10 @@ the `CATEGORY_INDEX` bundle regression, no `llms.txt`, no monetization/lead-capt
 
 ---
 
-## Priorities updated 2026-12-16
+## Priorities updated 2026-12-17
+
+- [x] [Differentiate the 62 lessons in the 32 priority pairs](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) and align 68 catalog headings. Local checks covered the built pages, quiz behavior and project links.
+- [ ] Revisit the flagged URLs in Search Console after recrawling. Compare selected canonicals with the [technical audit](TECHNICAL_SEO_AUDIT_2026-12-17.md).
 
 All 642 lessons now link to relevant explanations in the teaching text. The [SEO and GEO audit](SEO_GEO_AUDIT_2026-12-16.md) distinguishes local checks from external validation. Search rankings, indexing and AI citations remain unverified.
 

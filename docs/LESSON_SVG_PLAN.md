@@ -4,6 +4,8 @@
 
 **Status** — The [migration checklist](./LESSON_SVG_CHECKLIST.md) covers all 517 original diagrams across 420 canonical lessons. The eight pilots, 104 horizontal flows, 387 vertical flows, 12 mind maps and six sequences are complete locally. The reference illustration is separate.
 
+The [17 December lesson review](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) replaced three vertical flows and one mind map with worked examples. The 517 checked items describe the original migration. The revised lessons retain 384 vertical flows, 104 horizontal flows, 11 mind maps, six sequences and eight pilot figures.
+
 ## Phase 4 results and authoring
 
 The 12 maps reuse the [technical SEO pilot’s tree](../src/components/diagrams/SearchDiagrams.tsx). The 50 branches retain 148 leaves. The six [sequences](../src/components/diagrams/LessonSequence.tsx) retain 46 actions and three notes in order. Both original captions remain. A scan of 642 canonical MDX files found zero Mermaid components or Mermaid fences. The legacy renderer remains registered for compatibility.

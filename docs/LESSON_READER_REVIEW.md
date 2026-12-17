@@ -2,6 +2,10 @@
 
 16 December 2026 · Phase 5 implemented and [checked in the production build](SEO_GEO_AUDIT_2026-12-16.md#release-verification)
 
+## Quiz verification on 17 December
+
+The [lesson revisions](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification) changed 64 graded questions. In the browser, a failed submission left completion locked. Passing the retry unlocked **Mark as complete**. The learner still needed to select it to record progress. Reloading preserved completion.
+
 ## Phase 5 changes
 
 The findings below describe the original reader. The following changes address the seven findings.

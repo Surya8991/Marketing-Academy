@@ -1,6 +1,8 @@
 # Marketing Academy, Master Project Log
 
-> Last audited on 2026-12-17 for Session 117. [Heading follow-up](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#heading-follow-up) resolved all 68 catalog and lesson title discrepancies.
+> Last audited on 2026-12-17 for Session 118. The [release checks](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification) cover 62 revised lessons, 68 aligned headings, 64 rewritten questions and the quiz completion flow. The 642 canonical lesson URLs are unchanged.
+
+> Previously audited on 2026-12-17 for Session 117. [Heading follow-up](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#heading-follow-up) resolved all 68 catalog and lesson title discrepancies.
 
 > Last audited on 2026-12-17 for Session 116. [Duplicate lesson revisions](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) give 62 lessons distinct exercises across 32 flagged pairs. The catalog still has 642 canonical lessons.
 
@@ -105,7 +107,7 @@ Lesson diagrams · 517 of 517 replacements complete in the [checklist](LESSON_SV
 ```
 1. Open the Marketing-Academy repository root.
 2. Count MDX files: (Get-ChildItem src/content -Recurse -Filter *.mdx).Count   [PowerShell]
-3. Current: 642 lessons · 158 glossary terms · 160 tool listings (157 names) · 26 tracks · 21 categories · 1,753 local sitemap URLs
+3. Current: 642 lessons · 158 glossary terms · 160 tool listings (157 names) · 26 tracks · 21 categories · 1,727 local sitemap URLs
 4. XP/Streak/Achievements system LIVE (Session 41). Cmd+K palette, skill-map, onboarding, settings page all shipped.
 5. Stats are dynamic everywhere: flatLessons().length, CATEGORIES.length, GLOSSARY_TERMS.length, TOOLS.length.
 6. Key constants: COMPLETED_KEY exported from progress.ts, COMMAND_PALETTE_EVENT from src/lib/events.ts.
@@ -668,6 +670,11 @@ Next.js App Router forbids it. Split into a server page.tsx (with generateStatic
 
 ## Complete File Inventory
 
+Sessions 116–118 additions
+
+- [Duplicate lesson audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) and [revision report](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). The [evidence folder](lesson-duplicates-2026-12-17/) contains the baseline inventory, pair decisions, matching passages, before-and-after comparison and heading changes.
+- `tests/seo-data.test.ts` checks titles across the reader, curriculum, tracks and project listings.
+
 Session 112 additions
 
 - `src/components/PracticeCheck.tsx` and `PracticeCheck.module.css` provide ungraded practice with local feedback. `src/components/LessonExamples.tsx` and `LessonExamples.module.css` provide table, code and tracking link controls. `tests/lesson-reader.test.ts` checks quiz ownership, question preservation and section aliases.
@@ -935,10 +942,11 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 ## Session History
 
-### Local work awaiting publication
+### Release history and local verification
 
 | Session | Date | Local verification |
 |---|---|---|
+| 118 | 2026-12-17 | Prepared the [lesson release](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification). Regenerated 82 lesson dates from Git history, checked 1,727 sitemap URLs, ran 150 tests and verified the quiz gate, linked lessons, project title and phone layouts in Chrome. |
 | 117 | 2026-12-17 | Aligned [68 lesson titles](lesson-duplicates-2026-12-17/heading-changes.csv) and synchronized track and project labels. Added a regression check in `tests/seo-data.test.ts`. Verified TypeScript, ESLint, 150 tests, a production build and 655 rendered lesson routes. |
 | 116 | 2026-12-17 | Completed the [duplicate audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) and [revised all 62 P1 and P2 lessons](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). Updated 64 quiz questions, project links and catalog labels. Verified TypeScript, ESLint, 149 tests and the production build. |
 | 115 | 2026-12-17 | Technical SEO pass from the live Search Console coverage audit ([TECHNICAL_SEO_AUDIT_2026-12-17.md](TECHNICAL_SEO_AUDIT_2026-12-17.md)). Confirmed canonicals and index tags are already correct site-wide. Fixed two crawlability defects: `/tracks/[slug]/quiz` pages are now `noindex, follow` and removed from the sitemap directory; the `/projects` hub now server-renders a crawlable index of all 807 project links (was 9), closing the orphan-inlink gap behind much of the "crawled – currently not indexed" set. Differentiated five near-duplicate lessons (`social/content-calendar` retitled to "Building a Social Media Content Calendar"; `tools/seo-tools`, `content/repurposing`, `ai-marketing/ai-crm-automation` sharpened with distinguishing intros/cross-links; `press-release-writing` already cross-linked). Updated `tests/seo-data.test.ts` assertions. TypeScript, ESLint and 149 tests pass; production build verified. |

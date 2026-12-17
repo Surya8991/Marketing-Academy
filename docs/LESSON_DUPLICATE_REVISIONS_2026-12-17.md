@@ -1,6 +1,6 @@
 # Duplicate lesson revisions
 
-17 December 2026 · Local main · [Original audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) · [Before and after measurements](lesson-duplicates-2026-12-17/comparison.csv)
+17 December 2026 · [Lesson revision commit](https://github.com/Surya8991/Marketing-Academy/commit/4b9ce61) · [Original audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) · [Before and after measurements](lesson-duplicates-2026-12-17/comparison.csv)
 
 All **62 lessons** in the 9 P1 and 23 P2 pairs now have a distinct task, example or decision. Two lessons each appear in two pairs. The initial revision covered only those 62 lessons. No lesson URL, quiz key or saved progress identifier changed.
 
@@ -14,7 +14,7 @@ All **62 lessons** in the 9 P1 and 23 P2 pairs now have a distinct task, example
 | Quiz prompts | 64 rewritten. All 62 lessons have five graded questions. No identical normalized prompt involving a revised lesson. |
 | Internal links | 179 lesson links in the revised MDX files resolve. All project and track milestone anchors passed the repository tests. |
 | Titles outside the lessons | Synchronized 58 track entries, 110 project cards and 62 project assignment records. |
-| Repository checks | TypeScript, ESLint, 149 tests and the 1,000-page production build passed. |
+| Repository checks | TypeScript, ESLint, 150 tests and the 1,000-page production build passed. |
 | Rendered pages | All 642 canonical lesson URLs matched the XML sitemap. Each revised H1 and description matched its catalog entry, and every revised page contained its quiz section. |
 
 ## Heading follow-up
@@ -24,6 +24,14 @@ The original audit also identified 68 lessons whose page heading differed from t
 The production build showed one matching H1 on each of the 642 canonical pages and 13 cross-listed pages. All 642 canonical page headings and document titles were distinct. The XML sitemap still listed each canonical lesson once.
 
 The [regression test](../tests/seo-data.test.ts) compares each exported lesson title with the curriculum, track entries, project cards and project assignments. The reader renders the title from `lessonMeta` and suppresses Markdown H1 elements.
+
+## Release verification
+
+The npm 10 clean-install dry run, TypeScript, ESLint, all 150 tests and the production build passed locally. The XML sitemap had 1,727 distinct URLs, including 642 lessons. The 13 alternate lesson routes pointed to their source lessons.
+
+In a fresh Chrome profile, a failed quiz kept the trial onboarding lesson locked. Passing a retry enabled **Mark as complete**. Clicking it dispatched the progress event and completion survived a reload. The link to automation flows opened the correct lesson. Seven representative lesson pages fit a 375 px viewport. The content strategy track opened the revised topic cluster lesson, and the email permissions project displayed its updated title.
+
+These checks cover the local release. Search rankings and Google’s choice of canonical URL still require a later Search Console review.
 
 ## What the similarity scores mean
 

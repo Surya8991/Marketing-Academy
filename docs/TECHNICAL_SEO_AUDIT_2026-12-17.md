@@ -92,7 +92,7 @@ Likely causes, in order:
    category page (a 2–3 sentence intro that isn't a list) reduces this.
 
 **Fix (content, not code):**
-- Open each of the 5 flagged lessons next to its nearest sibling and differentiate the intro, headings, and examples so they don't read as the same article.
+- [Reviewed all five flagged lessons](LESSON_DUPLICATE_AUDIT_2026-12-17.md#recheck-of-the-five-previously-flagged-lessons). Four had been revised in d964a33. Press Release Writing already had its own purpose and linked to Media Relations.
 - Give `/learn` and each `/learn/[category]` a short unique prose intro above the lesson list.
 - Re-request indexing in GSC after the content diverges. This resolves over crawls; there is no tag that forces it.
 
@@ -180,12 +180,10 @@ No defects found at the per-page tag level.
 |---|---|---|---|
 | 1 | `noindex` + de-sitemap the 26 track-quiz pages | Code | ✅ Done |
 | 2 | Server-render all 807 project links on the `/projects` hub (was 9) | Code | ✅ Done |
-| 3 | Differentiate the 5 near-duplicate lessons + unique intros on `/learn`/category pages | Content | ⬜ Needs lesson rewrites (research per Rule 11) |
+| 3 | Review the five flagged lessons and the introductions on course directories | Content | Lesson review complete. Directory introductions remain a separate follow-up. See the [library-wide revisions](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). |
 | 4 | Submit sitemap + "Validate fix" in GSC after this deploys | Off-site | ⬜ Owner action in GSC |
 | 5 | Earn a few backlinks to lift domain authority | Off-site | ⬜ Ongoing |
 
 **All code-level technical SEO issues are now fixed.** Canonicals and index
 tags were already correct; the two real code defects (thin track-quiz pages in
-the index, and 798 project pages with no hub inlink) are resolved. The remainder
-is content differentiation (5 lessons) and off-site authority — neither is a
-technical/code fix, and both resolve over crawls rather than via any tag.
+the index, and 798 project pages with no hub inlink) are resolved. The five flagged lessons have been reviewed. Recheck indexing and canonical selection after Google recrawls the affected routes.

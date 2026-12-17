@@ -4,6 +4,10 @@
 
 This report covers [the live site](https://academy.suryalokesh.com), the codebase and the local production build. Live observations describe the site before this release. See [release verification](#release-verification) for the final local checks. The [brief](SEO_GEO_AUDIT_BRIEF.md) defines scope. The [initial fixes and validator reports](SEO_GEO_TASKS_2026-12-16.md), [page inventory](SEO_GEO_ONPAGE_2026-12-16.md), [resource register](SEO_GEO_LINKS_2026-12-16.md) and [persona evidence](SEO_GEO_PERSONAS_2026-12-16.md) provide the supporting detail.
 
+## Follow-up on 17 December
+
+The [technical SEO pass](TECHNICAL_SEO_AUDIT_2026-12-17.md) removed 26 track quizzes from the sitemap and kept them available to learners. The sitemap now has 1,727 distinct entries. The [lesson audit](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) documents the 62 content revisions and 68 heading corrections. The counts below describe the 16 December snapshot.
+
 ## P0 · Sitewide blockers
 
 None observed in the sampled HTTP responses or local indexable inventory. The [live sitemap](https://academy.suryalokesh.com/sitemap.xml) contained 1,726 distinct URLs, including 807 project details and 642 canonical lessons. Sampled public pages served HTML with a single H1 and no blocking X-Robots-Tag. This does not establish actual index coverage.
