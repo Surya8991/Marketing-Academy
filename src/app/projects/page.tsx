@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { pageShare, SITE_URL } from "@/lib/site";
 import { HubBreadcrumb, ItemList } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { projectCatalog } from "@/lib/project-catalog";
+import { getCategory } from "@/lib/curriculum";
 import ProjectsClient from "./ProjectsClient";
 import PageMasthead from "@/components/PageMasthead";
 
@@ -16,6 +18,21 @@ export default function ProjectsPage() {
   const categories = new Set(projectCatalog.filter(p => !p.track).map(p => p.category));
   const companies = new Set(projectCatalog.map((p) => p.companyName));
   const totalMinutes = projectCatalog.reduce((sum, p) => sum + p.timeMinutes, 0);
+
+  // Crawlable index of every project, grouped by category. The interactive
+  // client body above only server-renders the first 9 cards, so without this
+  // the other ~800 project pages have no inlink from this hub and are left to
+  // be discovered via the sitemap alone (TECHNICAL_SEO_AUDIT_2026-12-17 §5,
+  // internal linking — the lever against "crawled, currently not indexed").
+  const projectGroups = Array.from(new Set(projectCatalog.map((p) => p.category)))
+    .map((slug) => ({
+      slug,
+      title: getCategory(slug)?.title ?? slug,
+      rows: projectCatalog
+        .filter((p) => p.category === slug)
+        .sort((a, b) => a.title.localeCompare(b.title, "en")),
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title, "en"));
 
   const stats = [
     { code: "01", value: String(totalProjects), label: `Project${totalProjects === 1 ? "" : "s"}` },
@@ -71,6 +88,37 @@ export default function ProjectsPage() {
           modes={Array.from(new Set(projectCatalog.map(p => p.mode))).sort()}
           tiers={Array.from(new Set(projectCatalog.map(p => p.tier)))}
         />
+      </section>
+
+      {/* Server-rendered crawlable index — every project gets an inlink from the
+          hub, not just the 9 in the client body above. See projectGroups note. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 border-t border-[var(--border)]">
+        <h2 className="font-display font-semibold text-2xl sm:text-3xl mt-12 mb-8">
+          Browse all {totalProjects} projects
+        </h2>
+        <div className="space-y-10">
+          {projectGroups.map((g) => (
+            <div key={g.slug}>
+              <h3 className="font-data text-xs text-[var(--muted-foreground)] mb-3 pb-2 border-b border-[var(--border)]">
+                {g.title} · {g.rows.length}
+              </h3>
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5">
+                {g.rows.map((p) => (
+                  <li key={`${p.category}/${p.id}`}>
+                    <Link
+                      href={`/projects/${p.category}/${p.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[var(--foreground)] hover:text-[var(--accent)] hover:underline leading-snug"
+                    >
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     </>
   );

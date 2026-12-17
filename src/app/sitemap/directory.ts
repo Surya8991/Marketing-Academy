@@ -51,7 +51,9 @@ export function directory() {
       ],
     },
     section("tracks", "Learning tracks", TRACKS.map(t => page("/tracks/" + t.slug, t.title, 0.7))),
-    section("quizzes", "Track quizzes", TRACKS.map(t => page("/tracks/" + t.slug + "/quiz", t.title + " quiz"))),
+    // Track-quiz pages (/tracks/[slug]/quiz) are intentionally omitted: they are
+    // thin gate pages marked noindex (TECHNICAL_SEO_AUDIT_2026-12-17 §5.1), so
+    // advertising them in the sitemap would contradict the noindex directive.
     {
       id: "glossary", title: "Glossary",
       groups: [...new Set(terms.map(t => t.category))].sort().map(name => ({

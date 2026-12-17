@@ -20,6 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fitTitle(`${track.title} Quiz`),
     ...pageShare(`/tracks/${slug}/quiz`, `Test your knowledge across all ${track.lessons.length} lessons in the ${track.title}.`, `${track.title} Quiz`, "Track quiz"),
+    // Thin, utility gate page with no search value — keep it out of the index so
+    // crawl budget flows to the lessons (TECHNICAL_SEO_AUDIT_2026-12-17 §5.1).
+    // `follow: true` keeps its internal links crawlable; it stays reachable from
+    // the track page. Also dropped from the sitemap (see sitemap/directory.ts).
+    robots: { index: false, follow: true },
   };
 }
 
