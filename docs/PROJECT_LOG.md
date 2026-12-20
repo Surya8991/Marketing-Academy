@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-21 for Session 120. Worked through the [fix plan](FIX_PLAN_2026-12-21.md): blog posts got Key takeaways boxes, the audit's wording fixes and two diagrams; each post now has two incoming lesson links; `/learn` and `/learn/seo` have distinct intro copy (new optional `intro` field on categories); README points to the live domain. Search-only titles and descriptions now cover 264 lessons (233 added in wave B). TypeScript, ESLint, tests and the production build pass.
+
 > Last audited on 2026-12-21 for Session 119. [Lesson fact-check pilot](fact-check/PILOT_SUMMARY.md): 60 lessons, 589 claims, 241 problems (41%; 4.0 per lesson), all fixed with 109 matching quiz, catalog and project edits. Added search-only titles and descriptions for 31 lessons and two categories (`src/lib/lesson-seo.ts`). New reports: [blog audit](BLOG_AUDIT_2026-12-20.md), [Search Console review](SEARCH_CONSOLE_REVIEW_2026-12-20.md), [content improvement plan](SITE_CONTENT_IMPROVEMENT_PLAN_2026-12-20.md). TypeScript, ESLint, 154 tests and the production build pass.
 
 > Last audited on 2026-12-17 for Session 118. The [release checks](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification) cover 62 revised lessons, 68 aligned headings, 64 rewritten questions and the quiz completion flow. The 642 canonical lesson URLs are unchanged.

@@ -22,6 +22,8 @@ export type Category = {
   metaDescription?: string;
   /** Search-result title for the category page; defaults to "<title> Course: N Free Lessons". */
   seoTitle?: string;
+  /** Optional paragraph under the category description explaining how its lessons are organised. */
+  intro?: string;
   emoji: string;
   color: string;
   lessons: LessonRef[];
@@ -86,6 +88,8 @@ export const CATEGORIES: Category[] = [
     tagline: "Earn traffic from search, for free, forever.",
     description:
       "Search engine optimization is content + technical excellence + earned authority. We'll go from 'what is a keyword' to schema, Core Web Vitals, and the new AI-Overview era.",
+    intro:
+      "Start with the beginner lessons on how search engines crawl and rank pages, keyword research and search intent. The intermediate lessons cover technical SEO, Core Web Vitals, structured data, internal linking and link building. The advanced lessons deal with E-E-A-T, entities, local and international SEO, and the AI search era: AI Overviews, answer engines, zero-click searches and ways to measure your visibility in AI answers.",
     emoji: "🔎",
     color: "from-emerald-500/15 to-teal-500/10",
     lessons: [

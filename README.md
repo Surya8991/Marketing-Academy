@@ -2,7 +2,7 @@
 
 A free, structured marketing education site — from complete beginner to advanced practitioner across every major discipline. No paywalls, no sign-up, no email required.
 
-**Live:** https://marketing-academy-roan.vercel.app
+**Live:** https://academy.suryalokesh.com
 
 ## Quick start
 
