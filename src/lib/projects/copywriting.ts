@@ -2096,7 +2096,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Generic 'Order Now' doesn't preview what happens next or name any specific deliverable.",
               severity: "moderate",
-              whyItMatters: "VWO's Consolidated Label test showed a specific price-quote CTA beat 'Order Now' by 62%; genericness reads as a trap and creates hesitation.",
+              whyItMatters: "In VWO's Consolidated Label test, adding a specific 'Instant Online Quote' CTA to a page with no CTA lifted conversions 62%; genericness reads as a trap and creates hesitation.",
               lessonRef: "s-specificity",
               owner: "you",
             },

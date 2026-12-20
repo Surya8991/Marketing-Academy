@@ -26,7 +26,7 @@ If your GA4 conversions look 20-40% lower than your ad platforms claim, you are 
   what="Moved event collection to a first-party server-side GTM container and forwarded events via Meta's Conversions API and server-side Google Ads tags"
   benefit="88% more conversions measured via Meta Conversions API than the browser pixel alone, and backend-to-GA4 discrepancy dropped from 20% to 6%"
   timeframe="Measured after full server-side migration"
-  date="2025"
+  date="2023"
   source="https://stape.io/blog/case-study-on-increase-in-conversion-campaigns-for-farmasave"
 />
 
@@ -46,37 +46,30 @@ A "first-party subdomain" means a URL on your own domain, like `metrics.yourbran
 
 The browser is becoming a hostile environment for measurement. Three forces are killing your tracking:
 
-1. **Safari's Intelligent Tracking Prevention (ITP):** Safari caps JavaScript-set cookies at 7 days (sometimes 24 hours for known trackers). Server-set cookies on a first-party domain can last up to 400 days. Since Safari has around 20% global browser share, you are losing a fifth of your audience to cookie expiry.
+1. **Safari's Intelligent Tracking Prevention (ITP):** Safari, with [about 16% of global browser share](https://gs.statcounter.com/browser-market-share) (StatCounter, Nov 2026), [deletes cookies created in JavaScript after 7 days without user interaction](https://webkit.org/tracking-prevention/), and after 24 hours when a visitor lands via a tracker-decorated link. Cookies set by your own first-party server are not subject to that script cap, unless the server is a cloaked third party on a different IP, which ITP also caps at 7 days.
 
-2. **Ad blockers:** Ad blocker adoption grew roughly 22% in 2025. Privacy-first browsers like Brave surpassed 100 million monthly active users by late 2025, with tracking prevention enabled by default. Firefox blocks known tracking scripts out of the box.
+2. **Ad blockers:** Ad blockers and privacy-first browsers keep spreading. [Brave surpassed 100 million monthly active users](https://brave.com/blog/100m-mau/) by late 2025, with tracking prevention enabled by default. Firefox blocks known tracking scripts out of the box.
 
-3. **iOS App Tracking Transparency (ATT):** Apple's ATT prompt suppresses in-app browser signals and has led to opt-out rates above 70% in many markets.
+3. **iOS App Tracking Transparency (ATT):** Apple's ATT prompt suppresses in-app browser signals, and many users who see it decline tracking.
 
 The combined effect: marketing teams routinely find 20-40% more conversions exist than their tools report. That missing data is not gone from reality, it is just gone from your [attribution model](/learn/analytics/attribution-models). So your algorithms under-bid, your ROAS looks worse than it is, and you cut budgets on campaigns that are actually working.
 
 <Callout type="example">
-**ROI Assist (Digital Marketing Agency), 2024:** After implementing server-side tracking, Facebook Ads [conversion tracking](/learn/analytics/conversion-tracking) accuracy jumped from 60% to 93.65%. Google Ads accuracy improved to 95%. They closed a 30% data gap that had been suppressing campaign performance for months.
+**ROI Assist (Digital Marketing Agency), 2024:** After implementing server-side tracking, [Facebook Ads conversion tracking accuracy jumped from 60% to 93.65%](https://stape.io/case-studies/roi-assist-achieves-a-thirty-three-percent-increase-in-facebook-ads-tracking-accuracy) and Google Ads [conversion tracking](/learn/analytics/conversion-tracking) accuracy improved to 95%. That closed a 40% Facebook gap and a 30% Google Ads/GA4 gap.
 
-**Skincare E-Commerce Brand, 2024:** Before server-side tracking, GA4 recorded 1,724 purchases per month. After implementing sGTM with Meta CAPI, measured purchases jumped to 4,512, a 162% increase in tracked conversions from the same actual sales. Their Meta event match quality score rose from 0-5 to consistently above 9 out of 10. Google Ads cost-per-purchase dropped 39% in the first month because the algorithm had better data to optimize with.
-
-**Square (payments company):** Reported a 46% increase in conversions reported from Google Ads after moving to server-side tagging, according to Stape's published case studies.
+**Square (payments company):** [Improved its ability to track conversions by 46% after adopting server-side tagging](https://marketingplatform.google.com/about/resources/square-improves-conversion-measurement-securely-with-server-side-tagging/), according to a Google Marketing Platform case study.
 </Callout>
 
 ## How Server-Side Tracking Works: A Visual
 
 <TrackingDiagram />
-    S->>G: Forward to GA4 Measurement Protocol
-    S->>M: Forward to Meta Conversions API
-    S->>T: Forward to TikTok Events API
-    Note over B: Ad blockers see nothing
-`} />
 
 ## The Setup: Step-by-Step
 
 Here is the minimum viable implementation. These steps assume you already use Google Tag Manager on your site.
 
 **Step 1, Pick your tagging server host.**
-Google Tag Manager Server-Side is the standard. You can host it yourself on Google Cloud Run (roughly $40-120/month for typical SMB traffic) or use a managed provider: Stape, Taggrs, and Addingwell all cost less and handle the infrastructure. For most teams, a managed host is the right call, it removes the DevOps overhead.
+Google Tag Manager Server-Side is the standard. You can host it yourself on Google Cloud Run ([about $50 per server instance per month](https://developers.google.com/tag-platform/learn/sst-fundamentals/7-planning-infrastructure), per Google, so typically $100-150+ for a multi-instance production setup) or use a managed provider: Stape, Taggrs, and Addingwell all cost less and handle the infrastructure. For most teams, a managed host is the right call, it removes the DevOps overhead.
 
 **Step 2, Set up a first-party subdomain.**
 Create a subdomain on your own domain: `metrics.yourbrand.com`, `data.yourbrand.com`, or similar. Point it at your tagging server via a CNAME DNS record. This single step is what makes cookies first-party and what bypasses ad blockers.
@@ -124,7 +117,7 @@ Server-side tracking does not exempt you from GDPR, the ePrivacy Directive, or C
 
 The right approach: pass consent state from your CMP (consent management platform) into the sGTM server container and gate server tags accordingly. If a user declines analytics cookies, your server should not fire GA4. If they decline ad targeting, do not fire CAPI.
 
-MecShopping (an Italian retailer) actually used server-side tagging to improve their consent-based tracking. By running sGTM through Stape, they doubled their consent-based tracking coverage from 24% to 50%. Why? Because the server-set first-party cookies survived Safari ITP where the old JavaScript pixels had expired. More users who had given consent were actually being tracked.
+MecShopping (an Italian retailer) shows that consent design matters as much as the server. Alongside a server-side setup through Stape, [it doubled tracking-consent acceptance from 24% to 50% by redesigning its cookie banner](https://stape.io/case-studies/mecshopping-doubled-results-with-user-tracking-consent).
 
 <VerticalFlow
   title="How consent shapes server-side tracking"

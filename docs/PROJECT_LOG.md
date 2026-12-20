@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-21 for Session 119. [Lesson fact-check pilot](fact-check/PILOT_SUMMARY.md): 60 lessons, 589 claims, 241 problems (41%; 4.0 per lesson), all fixed with 109 matching quiz, catalog and project edits. Added search-only titles and descriptions for 31 lessons and two categories (`src/lib/lesson-seo.ts`). New reports: [blog audit](BLOG_AUDIT_2026-12-20.md), [Search Console review](SEARCH_CONSOLE_REVIEW_2026-12-20.md), [content improvement plan](SITE_CONTENT_IMPROVEMENT_PLAN_2026-12-20.md). TypeScript, ESLint, 154 tests and the production build pass.
+
 > Last audited on 2026-12-17 for Session 118. The [release checks](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification) cover 62 revised lessons, 68 aligned headings, 64 rewritten questions and the quiz completion flow. The 642 canonical lesson URLs are unchanged.
 
 > Previously audited on 2026-12-17 for Session 117. [Heading follow-up](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#heading-follow-up) resolved all 68 catalog and lesson title discrepancies.
@@ -946,6 +948,7 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
+| 119 | 2026-12-21 | Fact-checked 60 lessons (every cited source fetched, exact passage quoted) and fixed all [241 problems](fact-check/PILOT_SUMMARY.md), with logs in `docs/fact-check/fixes-B*.md`. Applied 109 shared edits (quizzes, catalog summaries, two project texts) without changing any `correct` index. Removed stray Mermaid text from `analytics/server-side-tracking`. Added `src/lib/lesson-seo.ts` and category `seoTitle` with `tests/lesson-seo.test.ts`. Verified TypeScript, ESLint, 154 tests and a production build. |
 | 118 | 2026-12-17 | Prepared the [lesson release](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification). Regenerated 82 lesson dates from Git history, checked 1,727 sitemap URLs, ran 150 tests and verified the quiz gate, linked lessons, project title and phone layouts in Chrome. |
 | 117 | 2026-12-17 | Aligned [68 lesson titles](lesson-duplicates-2026-12-17/heading-changes.csv) and synchronized track and project labels. Added a regression check in `tests/seo-data.test.ts`. Verified TypeScript, ESLint, 150 tests, a production build and 655 rendered lesson routes. |
 | 116 | 2026-12-17 | Completed the [duplicate audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) and [revised all 62 P1 and P2 lessons](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). Updated 64 quiz questions, project links and catalog labels. Verified TypeScript, ESLint, 149 tests and the production build. |

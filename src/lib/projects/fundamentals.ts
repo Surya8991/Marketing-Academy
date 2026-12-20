@@ -3448,7 +3448,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           concept: "Competitors: who else is fighting for the same buyer",
           lessonAnchor: "why-it-matters",
           theoryRecap:
-            "The lesson cites Crayon's 2025 finding that 44% of companies have zero visibility into what competitors are doing, while sales teams with strong competitive intelligence are 108% more likely to report positive revenue impact — Competitors is not a step to skip.",
+            "The lesson cites Crayon's 2025 finding that 44% of companies lack competitor visibility in their CRM — Competitors is not a step to skip.",
           question: "Who is actually competing for MVMT's style-first buyer in this category, and where are the gaps?",
           toolName: "Google Docs",
           where: "Same doc, Competitors section.",

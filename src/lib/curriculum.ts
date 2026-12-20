@@ -20,6 +20,8 @@ export type Category = {
   tagline: string;
   description: string;
   metaDescription?: string;
+  /** Search-result title for the category page; defaults to "<title> Course: N Free Lessons". */
+  seoTitle?: string;
   emoji: string;
   color: string;
   lessons: LessonRef[];
@@ -112,7 +114,7 @@ export const CATEGORIES: Category[] = [
       { slug: "llmo", title: "LLM Optimization: Check Brand Facts Across Languages", level: "Advanced", summary: "Trace a product claim across owned pages and community sources, then investigate language-specific differences in AI answers." },
       { slug: "entity-seo", title: "Entity SEO & Knowledge Graph", level: "Advanced", summary: "Why Google ranks entities, not just keywords, and how to become one." },
       { slug: "programmatic-seo", title: "Programmatic SEO", level: "Advanced", summary: "Database-driven pages at scale: the Zapier, Webflow, and Zillow playbook." },
-      { slug: "zero-click-search", title: "Zero-Click Search", level: "Advanced", summary: "Half of Google searches end without a click. Here's how to still win." },
+      { slug: "zero-click-search", title: "Zero-Click Search", level: "Advanced", summary: "Most Google searches now end without a click. Here's how to still win." },
       { slug: "voice-search-seo", title: "Voice Search SEO", level: "Advanced", summary: "Alexa, Siri, Google Assistant: optimizing for spoken queries." },
       { slug: "saas-seo-strategy", title: "SaaS Product Comparison Page Strategy", level: "Advanced", summary: "Designing and ranking Alternative to and competitor comparison pages to capture bottom-of-funnel search intent." },
       { slug: "reddit-forum-seo", title: "Reddit and Forum SEO: Why Google Loves Communities in 2026", level: "Advanced", summary: "Reddit visibility jumped 1,328% in Google SERPs, so learn how to build legitimate presence in forums that now outrank your own site." },
@@ -162,7 +164,7 @@ export const CATEGORIES: Category[] = [
       { slug: "demand-gen-campaigns", title: "Google Demand Gen Campaigns: The Mid-Funnel Performance Play", level: "Intermediate", summary: "The successor to Discovery Ads: YouTube, Gmail, Discover placements for mid-funnel intent targeting." },
       { slug: "amazon-advertising", title: "Amazon Advertising: The Third Giant in Paid Ads", level: "Intermediate", summary: "Sponsored Products, Sponsored Brands, DSP: the #3 ad platform with the highest purchase intent traffic on earth." },
       { slug: "first-party-data-activation", title: "First-Party Data Activation: Customer Match, CAPI, and Enhanced Conversions", level: "Advanced", summary: "Use your own data to improve paid ad targeting and recover signal lost to iOS and cookie deprecation." },
-      { slug: "creator-ugc-ads", title: "Creator-Led Ads and UGC Creative: Why Authentic Beats Polished", level: "Intermediate", summary: "User-generated content (UGC) and creator-shot ads deliver 2–4x higher click-through rates than studio creative. Learn when to use UGC vs influencer marketing, how to source content at scale, and how to build a testing framework that works." },
+      { slug: "creator-ugc-ads", title: "Creator-Led Ads and UGC Creative: Why Authentic Beats Polished", level: "Intermediate", summary: "User-generated content (UGC) and creator-shot ads often outperform polished studio creative. Learn when to use UGC vs influencer marketing, how to source content at scale, and how to build a testing framework that works." },
       { slug: "snapchat-pinterest-ads", title: "Advertising on Snapchat and Pinterest: The Visual Discovery Platforms", level: "Intermediate", summary: "Master two underrated ad platforms with lower costs, younger audiences, and intent-driven users ready to buy." },
       { slug: "ai-max-broad-match", title: "Google AI Max and the New Broad Match Era", level: "Advanced", summary: "In 2025, Google shifted from keyword-level control to AI-driven intent matching. AI Max campaigns, Smart Bidding, and broad match fundamentally changed how search works. Learn the new structure, how to avoid common pitfalls, and when to use AI Max vs traditional Search." },
       { slug: "ad-fraud-invalid-traffic", title: "Ad Fraud & Invalid Traffic (IVT) Prevention", level: "Advanced", summary: "GIVT vs SIVT, bot traffic, spoofed apps: how much of your spend is fraud, how to detect it, and the red flags to watch for." },
@@ -215,6 +217,8 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "social",
+    seoTitle: "Free Social Media Marketing Course and Training",
+    metaDescription: "Free social media marketing training: choose the right platforms, plan content, build a community and grow on Instagram, LinkedIn, TikTok, YouTube and more.",
     title: "Social Media Marketing",
     tagline: "Be where attention is, and earn it.",
     description:
@@ -729,7 +733,8 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "pr-communications",
-    metaDescription: "Learn how to write press releases, pitch journalists, respond to a crisis and measure what media coverage achieves for your brand.",
+    seoTitle: "Learn Public Relations: Free PR and Communications Course",
+    metaDescription: "Learn public relations step by step: write press releases, pitch journalists, respond to a crisis and measure what media coverage achieves. A free PR course.",
     title: "PR & Communications",
     tagline: "Earn trust and coverage through someone else's voice.",
     description:

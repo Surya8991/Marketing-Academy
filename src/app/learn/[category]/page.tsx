@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getCategory(category);
   if (!cat) return {};
   const description = clip(cat.metaDescription ?? cat.description);
-  const title = `${cat.title} Course: ${cat.lessons.length} Free Lessons`;
+  const title = cat.seoTitle ?? `${cat.title} Course: ${cat.lessons.length} Free Lessons`;
   const { images, twitter } = shareImage(title, "Course");
   return {
     title: fitTitle(title),

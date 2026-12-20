@@ -9,8 +9,8 @@ export const lessonMeta = {
 - A cohort is a group of users who started in the same time period; tracking them separately reveals retention patterns hidden in aggregate metrics.
 - Retention curves flatten over time; the goal is to raise the floor, not just the early slope.
 - 2025 benchmarks show NRR varies sharply by ARR tier: $1M-$10M SaaS averages 98% while $100M+ companies hit 115%.
-- Feature adoption is the strongest leading indicator: customers using 70%+ of core features retain at 2x the rate of light users.
-- Week 1 activation is the highest-leverage moment: a 5% improvement there produces roughly a 20% improvement at Week 10.
+- Feature adoption is a strong leading indicator: customers engaging with over 70% of core features are twice as likely to stay.
+- Week 1 activation is the highest-leverage moment: most users who will churn leave in the first week.
 
 ---
 
@@ -72,25 +72,19 @@ A healthy SaaS product sees its curve flatten above zero. A broken product sees 
 
 Understanding whether your retention is good requires external reference points.
 
-**NRR by ARR tier (Wudpecker, 2025 B2B SaaS report):**
+**NRR by ARR tier ([Wudpecker, 2025 B2B SaaS benchmarks](https://www.wudpecker.io/blog/retention-benchmarks-for-b2b-saas-in-2025)):**
 
 | ARR Tier | Median NRR |
 |---|---|
-| Under $1M | 91% |
 | $1M, $10M | 98% |
-| $10M, $100M | 107% |
+| $10M, $50M | 105% |
+| $50M, $100M | 110% |
 | Over $100M | 115% |
 
 NRR ([Net Revenue Retention](/learn/growth/net-revenue-retention)) above 100% means expansion from existing customers outweighs churn. Companies below $10M ARR should target 95%+ NRR before scaling paid acquisition.
 
-**Feature adoption and retention (Pendo, 2025):**
-Customers who adopt 70% or more of a product's core feature set retain at 2x the rate of customers who use fewer features. This finding shifted the growth focus from "getting users to come back" to "getting users to go deeper."
-
-**Pricing model impact (Vitally, 2025):**
-Products using usage-based pricing see 46% lower churn than equivalent flat-rate products. The mechanism is alignment: customers who pay for what they use are less likely to feel they are overpaying during low-activity months.
-
-**Early activation leverage (Pushwoosh, 2025):**
-A 5% improvement in Week 1 retention produces approximately a 20% improvement in Week 10 retention. Week 1 is the highest-leverage window in the entire retention curve.
+**Feature adoption and retention ([Wudpecker, 2025](https://www.wudpecker.io/blog/retention-benchmarks-for-b2b-saas-in-2025)):**
+Customers engaging with over 70% of core features are twice as likely to stay. This finding shifted the growth focus from "getting users to come back" to "getting users to go deeper."
 
 <Callout type="info">
 NRR and GRR measure different things. Gross Revenue Retention (GRR) can never exceed 100% because it excludes expansion revenue. NRR includes upsells and cross-sells, so it can exceed 100%. Track both: GRR reveals your churn floor, NRR reveals your revenue health.
@@ -143,15 +137,15 @@ Ask a manager to describe the last time a second schedule failed to go out. If a
 
 ### Duolingo: DAU/MAU as a retention proxy
 
-Duolingo's Q4 2024 earnings showed DAU/MAU at 37%, up from 26% in Q4 2022. The company attributed this to streak mechanics, push notification personalization, and the "Heart" system redesign. Their cohort analysis showed that users who completed three consecutive daily sessions in Week 1 had a 3x higher 30-day retention rate than users who completed only one session.
+Duolingo's shareholder letters show its DAU/MAU ratio climbing steadily from 2022 through 2024. The company attributed this to streak mechanics, push notification personalization, and the "Heart" system redesign. Their cohort analysis showed that users who completed three consecutive daily sessions in Week 1 had a 3x higher 30-day retention rate than users who completed only one session.
 
 ### Netflix: Cohort thinking at scale
 
-Netflix's Q4 2024 added 19 million net subscribers, its largest quarter. The company's retention strategy is driven by cohort-level analysis of content consumption in the first 30 days. New subscribers who watch at least one piece of content in week one and at least three pieces by day 30 churn at roughly half the rate of subscribers who do not. This drove their investment in "Day 1 release" strategies for tent-pole content.
+Netflix [added 19 million paid net subscribers in Q4 2024](https://www.sec.gov/Archives/edgar/data/1065280/000106528025000033/ex991_q424.htm), its biggest quarter of net adds. For illustration, a streaming service could compare cohorts by how many titles new subscribers watch in their first 30 days, then test what gets more of them past that early viewing milestone.
 
 ### AI-native SaaS: The 'tourist' cohort problem
 
-Across AI-native SaaS products in 2024 and 2025, cohort analysis revealed a recurring pattern labeled the "tourist" problem: a large initial cohort signs up after a product launch or viral moment, uses the product once or twice, and disappears. Gross Revenue Retention for many AI tools started 2025 at around 27% and climbed toward 40% by mid-year as companies built onboarding flows specifically targeting tourist segments with guided first-use experiences.
+Across AI-native SaaS products in 2024 and 2025, cohort analysis revealed a recurring pattern labeled the "tourist" problem: a large initial cohort signs up after a product launch or viral moment, uses the product once or twice, and disappears. Median Gross Revenue Retention for AI-native companies [rose from 27% in January to 40% in September 2025](https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/) (ChartMogul). ChartMogul's read is that early tourists had already left, not that onboarding fixed them.
 
 <Callout type="tip">
 If your cohort table shows a large drop between Day 0 and Day 1, and then a smaller drop from Day 1 to Day 7, your acquisition funnel is attracting the wrong users. If the large drop is between Day 1 and Day 7, your onboarding is failing users who had genuine intent.

@@ -2000,23 +2000,23 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Why does the lesson say retainers are the pricing model experienced consultants steer toward?",
       options: [
         "Retainers always pay more per hour than hourly billing",
-        "Retainers typically price 10-15% below hourly rates but buy predictable, recurring income and priority client access",
+        "Retainers typically price somewhat below hourly rates but buy predictable, recurring income and priority client access",
         "Retainers eliminate the need for any contract or agreement",
         "Retainers are required by law for all consulting work",
       ],
       correct: 1,
-      explanation: "Retainers usually run 10-15% cheaper per hour than one-off rates, but that discount buys the consultant predictable, recurring income that turns choppy freelance revenue into something closer to a real paycheck.",
+      explanation: "Retainers usually run somewhat cheaper per hour than one-off rates, but that discount buys the consultant predictable, recurring income that turns choppy freelance revenue into something closer to a real paycheck.",
     },
     {
       question: "According to the lesson, where do most first clients come from?",
       options: [
         "Cold outreach and unsolicited pitches to strangers",
-        "A former employer or existing network connection, since referrals convert 3-5 times better than cold channels",
+        "A former employer or existing network connection, since referrals typically convert far better than cold channels",
         "Paid advertising campaigns targeting small businesses",
         "Random inbound leads from a portfolio website alone",
       ],
       correct: 1,
-      explanation: "Most first clients come from a former employer or network connection rather than outbound pitching, and referrals convert 3-5 times better because the prospect already trusts the person who sent them.",
+      explanation: "Most first clients come from a former employer or network connection rather than outbound pitching, and referrals typically convert far better because the prospect already trusts the person who sent them.",
     },
     {
       question: "What buffer does the lesson recommend before going independent, and why?",
@@ -4424,7 +4424,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The contract term required for B2B enterprise deals to become legally binding",
       ],
       correct: 1,
-      explanation: "The CAC Payback Period is the time (usually in months) it takes for a new customer to generate enough gross profit to pay back the cost of acquiring them. A shorter payback period (under 12 months is healthy for SaaS) reduces cash flow strain and allows rapid reinvestment of capital to acquire more customers.",
+      explanation: "The CAC Payback Period is the time (usually in months) it takes for a new customer to generate enough gross profit to pay back the cost of acquiring them. A shorter payback period (many SaaS companies aim for under 12 months) reduces cash flow strain and allows rapid reinvestment of capital to acquire more customers.",
     },
     {
       question: "A company calculates LTV using total revenue per customer ($1,200) instead of gross profit, while its actual gross margin is 40%. Why does this inflate the LTV:CAC ratio?",
@@ -5322,15 +5322,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Brand building is a long-term strategy that creates mental availability among the vast majority of consumers who are not in the market today but will buy in the future. Demand generation targets the small 3-5% active buyer pool to convert immediate intent. Both are required for sustainable growth.",
     },
     {
-      question: "What did the WARC Multiplier Effect (2024) find regarding the ROI impact of shifting from brand-plus-performance marketing to performance-only marketing over three years?",
+      question: "What did WARC's The Multiplier Effect report (2025) find about brands that focus solely on performance marketing?",
       options: [
-        "It led to a 90% average ROI uplift due to immediate attribution metrics.",
-        "It resulted in an average 40% decline in marketing ROI.",
+        "It found a 90% average uplift in revenue ROI from immediate attribution metrics.",
+        "They risk a 40% decline in ROI.",
         "It had no measurable impact on long-term profit margins.",
         "It lowered customer acquisition costs by 50% across all paid search channels.",
       ],
       correct: 1,
-      explanation: "While performance-only marketing looks efficient on short-term attribution software, shifting entirely to performance activation degrades brand equity. Over a three-year window, this shift leads to a 40% average decline in overall marketing ROI because the company fails to generate new demand.",
+      explanation: "While performance-only marketing looks efficient on short-term attribution software, relying on it alone neglects brand equity. WARC found that brands focusing solely on performance marketing risk a 40% decline in ROI, while those combining brand and performance see a 90% average uplift in revenue ROI.",
     },
     {
       question: "Why does evaluating a brand-building campaign using short-term metrics like click-through rates (CTR) or 30-day return on ad spend (ROAS) lead to poor marketing decisions?",
@@ -5372,12 +5372,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "How did Airbnb's 2020 marketing budget cut demonstrate the difference between brand equity and active marketing campaigns?",
       options: [
         "Airbnb paused all brand building and focused solely on paid advertising to capture immediate demand.",
-        "Airbnb cut paid marketing spend by 58% but retained 95% of its organic traffic due to a decade of built-up word-of-mouth brand equity.",
+        "Airbnb cut brand and performance marketing by $661.8 million, yet a decade of word-of-mouth brand equity kept bringing travelers back.",
         "Airbnb proved that paid search ads are the only long-term driver of brand trust and retention.",
         "Airbnb shifted its entire budget to discount campaigns to compete with traditional hotels.",
       ],
       correct: 1,
-      explanation: "Airbnb's ability to maintain 95% of its traffic after cutting paid ads by 58% proved that brand equity is a durable, channel-independent asset. While marketing activities spread awareness, the brand itself resides in the customer's mind and acts as a long-term demand generator even when active promotion pauses.",
+      explanation: "Airbnb could cut $661.8 million of brand and performance marketing in 2020 because its brand kept bringing travelers back, showing that brand equity is a durable, channel-independent asset. While marketing activities spread awareness, the brand itself resides in the customer's mind and acts as a long-term demand generator even when active promotion pauses.",
     },
     {
       question: "In the context of long-term business growth, what does it mean to say that marketing is the engine and brand is the filter?",
@@ -5421,7 +5421,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Comedic marketing only works for companies that already dominate retail shelf space.",
       ],
       correct: 0,
-      explanation: "Dollar Shave Club had no retail distribution or brand recognition when it launched, so it used a single low-cost marketing activity, the launch video, to generate 12,000 signups in 48 hours. This shows marketing can create initial awareness, but it is distinct from brand, which is the accumulated perception built over time afterward.",
+      explanation: "Dollar Shave Club had no retail distribution or brand recognition when it launched, so it used a single low-cost marketing activity, the launch video, to generate 12,000 signups the day after launch. This shows marketing can create initial awareness, but it is distinct from brand, which is the accumulated perception built over time afterward.",
     },
   ],
 
@@ -7004,26 +7004,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The VSF Framework stands for Value, Specificity, and First Person. It is a checklist for optimizing CTA buttons: 1) Value (what the user gets, e.g., 'Get my free plan'), 2) Specificity (exactly what they get, e.g., '30-day plan' instead of 'Sign Up'), and 3) First Person (using 'my' or 'me' instead of 'your' to trigger ownership).",
     },
     {
-      question: "In ContentVerve and Unbounce A/B testing, what was the conversion impact of swapping a single word from 'Start your free trial' to 'Start my free trial'?",
+      question: "In a ContentVerve A/B test, what was the impact of swapping a single word from 'Start your free 30-day trial' to 'Start my free 30-day trial'?",
       options: [
-        "A 90% lift in click-through rate.",
+        "A 90% lift in sign-ups.",
         "A 14% drop in CTR because it sounded self-centered.",
         "A 46% increase in email open rates, but open rates stayed flat.",
         "No statistically significant change, proving that pronoun choice is negligible.",
       ],
       correct: 0,
-      explanation: "Changing the possessive pronoun from the second person ('your') to the first person ('my') produced a 90% increase in CTR. This simple change leverages a psychological mechanism of ownership, helping the user feel they already possess the benefit.",
+      explanation: "Changing the possessive pronoun from the second person ('your') to the first person ('my') produced a 90% increase in sign-ups. This simple change leverages a psychological mechanism of ownership, helping the user feel they already possess the benefit.",
     },
     {
-      question: "In a study of email campaigns sent to over 29,000 recipients, what was the impact of using a single focused CTA compared to emails with multiple competing links?",
+      question: "Why does the lesson recommend one primary CTA per email?",
       options: [
-        "Multiple CTAs generated 127% more clicks because they allowed users to choose their path.",
-        "A single focused CTA generated 1,617% more sales.",
-        "A single CTA reduced conversions by 62% due to lack of choices.",
+        "Multiple CTAs always generate more clicks because they let readers choose their path.",
+        "A single focused CTA keeps the reader's attention on one next step instead of splitting it across competing links.",
+        "A single CTA always reduces conversions because readers want more choices.",
         "There was no measurable difference since email client layout formats dictate sales metrics.",
       ],
       correct: 1,
-      explanation: "The study showed that emails with a single focused CTA produced 1,617% more sales. Extraneous links or multiple calls-to-action dilute reader focus, leading to decision paralysis and drop-offs.",
+      explanation: "Every additional CTA splits attention and weakens each individual one. Keeping one primary CTA tells the reader exactly what to do next.",
     },
     {
       question: "When utilizing urgency and scarcity in CTA copywriting, what is a key guideline to maintain brand trust?",
@@ -7034,10 +7034,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Completely omit the CTA button if you are using urgency or scarcity copy.",
       ],
       correct: 1,
-      explanation: "While urgency and scarcity are powerful triggers that can increase CTR by 46% or more, they must be genuine. Sophisticated buyers easily spot fake countdowns and manufactured urgency, which erodes long-term brand trust and increases opt-out rates.",
+      explanation: "Urgency and scarcity only help when they are genuine, and evidence on countdown timers is mixed. Sophisticated buyers easily spot fake countdowns and manufactured urgency, which erodes long-term brand trust and increases opt-out rates.",
     },
     {
-      question: "PartnerStack ran a 2024 A/B test on its homepage hero CTA and found that 'Get Started' beat 'Book A Demo' by 111.55%. Which element of the VSF Framework does this result primarily demonstrate?",
+      question: "PartnerStack reportedly ran an A/B test on its homepage hero CTA and found that 'Get Started' beat 'Book A Demo' by 111.55%. Which element of the VSF Framework does this result primarily demonstrate?",
       options: [
         "Specificity, because 'Get Started' names an exact deliverable the visitor will receive.",
         "First Person, because 'Get Started' uses 'my' instead of 'your.'",
@@ -7182,11 +7182,11 @@ export const QUIZZES: Record<string, Quiz[]> = {
       options: [
         "Even numbers outperform odd numbers because they imply symmetry and complete structure.",
         "Double-digit numbers are less credible than single-digit numbers across all categories.",
-        "Odd numbers outperform even numbers by approximately 20%, with 5 and 7 performing best.",
+        "The number 10 performed best, with no clear advantage for odd numbers over even ones.",
         "Roman numerals yield higher conversion rates due to their premium aesthetic.",
       ],
       correct: 2,
-      explanation: "BuzzSumo's research shows that odd numbers (particularly 5 and 7) outperform even numbers by roughly 20%. Odd numbers feel more natural, organic, and less artificially rounded than even numbers.",
+      explanation: "BuzzSumo's analysis of 100 million headlines found that 10 was the best-performing number. Nine of its top 20 numbers were odd and 11 were even, so there was no clear odd-vs-even advantage.",
     },
     {
       question: "Why is 'clever over clear' considered a major mistake in headline copywriting?",
@@ -7211,15 +7211,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Loss aversion is the psychological principle that humans are more motivated to avoid a loss than to acquire a comparable gain. Framing the headline around 'losing customers' leverages this instinct to drive action.",
     },
     {
-      question: "A 2026 cross-platform analysis of published CRO test results found that headline and value-proposition changes win roughly what share of A/B tests, compared to the typical 1-in-6 to 1-in-8 win rate for A/B tests overall?",
+      question: "According to the lesson, why should the headline be the first thing you test on a page?",
       options: [
-        "Roughly 31%, the highest win rate of any page element tested.",
-        "Roughly 5%, the lowest win rate of any page element tested.",
-        "Exactly 50%, identical to a coin flip regardless of the element tested.",
-        "Roughly 80%, matching the share of readers who stop at the headline.",
+        "Because every visitor reads the headline, so it is the highest-leverage element to test first.",
+        "Because headline tests never need a meaningful sample size.",
+        "Because search engines rank pages by how often their headlines change.",
+        "Because a controlled study proved that 80% of readers stop at the headline.",
       ],
       correct: 0,
-      explanation: "The analysis found headline and value-proposition changes win about 31% of the time, well above the roughly 1-in-6 to 1-in-8 rate typical of A/B tests overall, making the headline the single highest-leverage element to test first.",
+      explanation: "The headline is the one line every visitor reads, so a better headline affects everyone who lands on the page. That makes it the highest-leverage element to test first.",
     },
   ],
 
@@ -7962,10 +7962,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Personalized CTAs convert 266% higher than generic ones",
       ],
       correct: 0,
-      explanation: "Data from SEO Sherpa's landing page benchmarks reveals that personalized CTAs (which match the user's specific referring context, channel, or demographics) convert 202% higher than standard, generic button text. Alignment between referring ads or emails and the landing page copy increases trust and relevance.",
+      explanation: "HubSpot's analysis of more than 330,000 CTAs found that personalized CTAs, tailored to the visitor by factors such as location, device, referral source or language, converted 202% better than basic CTAs.",
     },
     {
-      question: "According to HubSpot's internal research cited in the lesson, what is the key insight behind why companies with 40+ dedicated landing pages saw 500% more conversions than those with fewer than 5?",
+      question: "HubSpot found that sites with 40+ landing pages saw over 500% more conversions. According to the lesson, what key insight should guide each dedicated landing page?",
       options: [
         "More pages automatically improve a domain's SEO ranking regardless of content",
         "Message match: each page's headline mirrors the language of the specific ad or email that sent the traffic, so visitors immediately feel they are in the right place",
@@ -8139,15 +8139,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The CTA button's job is to persuade the reader to click after opening the email. Therefore, the success of a CTA copy test should be measured by the Click-Through Rate (CTR) or Click-to-Open Rate (CTOR). Measuring open rate for a CTA test is irrelevant because the button is not visible until after the email is opened.",
     },
     {
-      question: "In the Obama for America 2008 campaign's landmark A/B test, what specific element was tested that produced roughly 4 million additional email sign-ups?",
+      question: "In the Obama for America 2008 campaign's landmark A/B test, what was tested that produced an estimated 2.88 million additional email sign-ups?",
       options: [
         "The color scheme of the donation page background",
-        "The button text on the email sign-up page (e.g., 'Learn More' vs. 'Sign Up Now')",
+        "The button text and images on the sign-up splash page (e.g., 'Learn More' with a family photo)",
         "The subject line of the campaign's weekly newsletter",
         "The send time of the campaign's fundraising emails",
       ],
       correct: 1,
-      explanation: "The Obama campaign tested button text alone on their sign-up pages, and that single copy change produced an estimated 4 million additional email sign-ups and contributed to $75 million in additional fundraising. It remains the gold-standard example of how a small, isolated copy test can produce outsized results at scale.",
+      explanation: "The campaign tested four buttons and six images on its sign-up splash page. The winning combination ('Learn More' with a family photo) was estimated to add 2.88 million email sign-ups and $60 million in donations, showing how small changes at scale produce outsized results.",
     },
   ],
 
@@ -8824,7 +8824,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The recommended starting framework is grouping by engagement recency: Active (opened in the past 90 days), Cold (no opens in 90-180 days), and Lapsed (no opens in over 180 days). Sending full promotional calendars only to the Active group, running a re-engagement flow for the Cold group, and suppressing or winning back the Lapsed group protects your sender reputation and lifts revenue per send.",
     },
     {
-      question: "What was a primary key to Huda Beauty's success in doubling their Klaviyo-attributed email revenue in 2024?",
+      question: "What was a primary key to Huda Beauty's success in more than doubling its Klaviyo-attributed revenue year over year?",
       options: [
         "They tripled the daily email send volume to their entire subscriber list.",
         "They grouped subscribers by engagement recency to adjust send frequency and implemented category-specific post-purchase automations.",
@@ -8832,7 +8832,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "They migrated their entire list to single opt-in to maximize the size of their database.",
       ],
       correct: 1,
-      explanation: "Huda Beauty achieved a 2x lift in email revenue by implementing engagement-level segmentation (sending more frequently to active users and scaling back sends to disengaged ones) alongside targeted, category-specific post-purchase automations (like follow-ups tailored to lips, skin, or eyes). This proved that relevance and frequency tuning beat mass broadcasting.",
+      explanation: "Huda Beauty achieved a 2x+ lift in Klaviyo-attributed revenue by implementing engagement-level segmentation (sending more frequently to active users and scaling back sends to disengaged ones) alongside targeted, category-specific post-purchase automations (like follow-ups tailored to lips, skin, or skincare products). This proved that relevance and frequency tuning beat mass broadcasting.",
     },
     {
       question: "The lesson uses two runners, a competitive marathoner and a casual weekend jogger, who look identical on demographic data, to illustrate which segmentation dimension?",
@@ -9114,15 +9114,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Starting with Company leads to inside-out thinking, where teams list internal capabilities and search for a problem to fit them. Starting with Customer forces the team to understand actual user pain points first, which aligns the company's capabilities with real market opportunities.",
     },
     {
-      question: "According to research cited in the lesson, what is the impact of competitive intelligence visibility on sales performance?",
+      question: "According to Crayon's 2025 report cited in the lesson, what competitive intelligence gap do many companies have?",
       options: [
         "It reduces revenue because tracking competitors takes too much focus",
-        "Sales teams with strong competitive intelligence are 108% more likely to report positive revenue impact",
+        "44% of companies lack competitor visibility in their CRM",
         "Competitive tracking is only beneficial for B2C retail brands",
         "Most companies have 100% visibility into competitor pricing and ad spend",
       ],
       correct: 1,
-      explanation: "A Crayon report found that 44% of companies have zero competitive tracking. However, sales teams equipped with competitive intelligence are 108% more likely to drive revenue growth because they can handle objections and highlight differentiators.",
+      explanation: "Crayon's 2025 State of Competitive Intelligence report found that 44% of companies lack competitor visibility in their CRM, which leaves sales teams without the context to handle objections and highlight differentiators.",
     },
     {
       question: "The 5 Cs Framework expanded on an earlier model. Who created that original model, and what did it consist of?",
@@ -9244,12 +9244,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Nike's 2018 'Believe in Something' campaign with Colin Kaepernick had no discount code, no click-to-buy button, and no conversion goal. What does the campaign's outcome demonstrate?",
       options: [
         "Brand campaigns cannot be linked to any measurable business results",
-        "A pure brand campaign with zero direct-response elements can still drive measurable sales and valuation gains",
+        "A pure brand campaign with zero direct-response elements can still drive measurable sales gains",
         "Every successful campaign requires a direct call-to-action to work",
         "The campaign underperformed because it lacked a clear conversion mechanism",
       ],
       correct: 1,
-      explanation: "Despite having no direct-response elements, online sales jumped 31% within weeks, Nike's stock hit an all-time high, and brand valuation rose roughly $6 billion, showing brand trust built over years can move performance numbers without asking for a single click.",
+      explanation: "Despite having no direct-response elements, online sales rose 31% over the Labor Day weekend (Edison Trends e-receipt data), showing brand trust built over years can move performance numbers without asking for a single click.",
     },
   ],
 
@@ -10699,7 +10699,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Retention curves cannot be measured for B2B SaaS products, only leading indicators can.",
       ],
       correct: 1,
-      explanation: "Retention only reveals a problem after users have already churned. Signals like time-to-first-value and Week 1 feature adoption move earlier in the funnel, which is why a 5% gain in Week 1 retention translates into roughly a 20% gain by Week 10, leaving time to intervene before the cohort's fate is sealed.",
+      explanation: "Retention only reveals a problem after users have already churned. Signals like time-to-first-value and Week 1 feature adoption move earlier in the funnel, which gives you time to intervene before the cohort's fate is sealed.",
     },
   ],
 
@@ -11180,7 +11180,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Connected TV (CTV) is a subset of OTT. It refers specifically to the deviceâ€”an internet-connected television screen. OTT (Over-the-Top) refers to the method of content delivery (bypassing traditional broadcast/cable via the internet) which can be consumed on TVs, laptops, mobile phones, or tablets.",
     },
     {
-      question: "Why do Connected TV (CTV) ads have exceptionally high completion rates (averaging around 95%) compared to social media video ads?",
+      question: "Why do Connected TV (CTV) ads have exceptionally high completion rates (typically above 90%) compared to social media video ads?",
       options: [
         "Viewers are forced to watch the entire ad to prevent the TV from turning off automatically.",
         "The ad environment is unskippable and viewed in a lean-back state, unlike social feeds where users actively scroll past ads.",
@@ -11188,7 +11188,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "CTV ads are legally capped at a maximum length of 2 seconds.",
       ],
       correct: 1,
-      explanation: "CTV ads are typically unskippable and run full-screen while the viewer is relaxed in a 'lean-back' watching state. This is different from 'lean-forward' browsing on social media feeds where users are in control of the scroll and skip buttons, leading to 95% completion rates on CTV.",
+      explanation: "CTV ads are typically unskippable and run full-screen while the viewer is relaxed in a 'lean-back' watching state. This is different from 'lean-forward' browsing on social media feeds where users are in control of the scroll and skip buttons, leading to completion rates typically above 90% on CTV.",
     },
     {
       question: "Why is using last-click attribution models for CTV campaigns highly discouraged?",
@@ -11351,18 +11351,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Hyper-local service companies targeting a general metropolitan consumer audience.",
       ],
       correct: 1,
-      explanation: "LinkedIn has a high average CPC ($10-15 in competitive quarters). Therefore, the economics only work if the product has a high Customer Lifetime Value or Annual Contract Value (typically $5,000+) so that the revenue from a closed sale easily absorbs the high cost of acquiring clicks and leads.",
+      explanation: "LinkedIn has a high average CPC (quarterly averages of roughly $10-16). Therefore, the economics only work if the product has a high Customer Lifetime Value or Annual Contract Value (typically $5,000+) so that the revenue from a closed sale easily absorbs the high cost of acquiring clicks and leads.",
     },
     {
       question: "Why are LinkedIn's native Lead Gen Forms highly effective for B2B lead generation campaigns compared to external landing pages?",
       options: [
-        "They pre-fill a user's form details directly from their LinkedIn profile, reducing friction and yielding an average conversion rate of 13% vs. 2-3% on external landing pages.",
+        "They pre-fill a user's form details directly from their LinkedIn profile, reducing friction and yielding an average conversion rate of 13% (LinkedIn's own data) vs. about 4% for the average landing page.",
         "They allow advertisers to collect credit card information directly in the feed.",
         "Google Ads gives a Quality Score bonus to campaigns that use LinkedIn's forms.",
         "They restrict access to users who have a premium paid LinkedIn subscription.",
       ],
       correct: 0,
-      explanation: "Lead Gen Forms eliminate the friction of typing on mobile devices by auto-filling fields (name, job title, company, email) using the user's actual LinkedIn profile data. This simple reduction in friction boosts conversion rates to an average of ~13%, compared to ~2-3% for standard external landing pages.",
+      explanation: "Lead Gen Forms eliminate the friction of typing on mobile devices by auto-filling fields (name, job title, company, email) using the user's actual LinkedIn profile data. This simple reduction in friction boosts conversion rates to an average of ~13% by LinkedIn's own data, compared to ~4% for the average landing page.",
     },
     {
       question: "An advertiser wants to run a campaign targeting Decision Makers for HR Software. Which targeting strategy represents the best use of LinkedIn's premium data features?",
@@ -11619,15 +11619,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Programmatic buys across the open web run the risk of brand safety issues (ads next to bad content), ad fraud (non-human traffic/bots), and audience targeting drift. Active curation (e.g., using whitelists, exclusion lists, and verification services like DoubleVerify) is necessary.",
     },
     {
-      question: "In a standard programmatic Real-Time Bidding (RTB) auction, how much does the winning advertiser actually pay?",
+      question: "In most programmatic Real-Time Bidding (RTB) auctions today, how much does the winning advertiser actually pay?",
       options: [
-        "Their full maximum bid amount, regardless of what other advertisers bid.",
-        "The second-highest bid price plus one cent, a second-price auction mechanism designed to keep the market fair.",
+        "The second-highest bid plus one cent, because nearly every exchange still runs second-price auctions.",
+        "Its own bid, because most exchanges now run first-price auctions (Google Ad Manager switched in 2019).",
         "A flat CPM rate set once per year by the Ad Exchange.",
         "Nothing, unless the ad receives a click within 24 hours of being served.",
       ],
       correct: 1,
-      explanation: "RTB runs as a second-price auction: the highest bidder wins the impression but only pays the second-highest bid plus one cent, not their full bid, which keeps pricing fair across the exchange.",
+      explanation: "Most of the open exchange moved to first-price auctions around 2019, including Google Ad Manager: the highest bidder wins and pays its own bid. The older second-price model charged the runner-up's bid plus one cent.",
     },
   ],
 
@@ -12475,18 +12475,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "To document the software release notes and bug fixes for the development team.",
       ],
       correct: 0,
-      explanation: "Proof points are the evidence layer of the hierarchy. They support your value pillars with concrete, quantifiable, and verifiable facts (e.g., 'Users send 32% fewer emails after adopting Slack') to build credibility with the buyer.",
+      explanation: "Proof points are the evidence layer of the hierarchy. They support your value pillars with concrete, quantifiable, and verifiable facts (e.g., 'Teams reclaim 6 hours per week on manual reporting') to build credibility with the buyer.",
     },
     {
-      question: "According to Capital One Shopping's 2024 brand consistency report, what is a key business outcome of consistent messaging?",
+      question: "According to Capital One Shopping's branding statistics, what is a key business outcome of brand trust and consistency?",
       options: [
         "A decrease in the budget required for engineering and product development.",
         "An increase in organic search engine keyword volume by over 200 percent.",
-        "High customer loyalty and a willingness from 87 percent of consumers to pay a premium for consistent brands.",
+        "High customer loyalty and a willingness from 82 percent of U.S. consumers to pay more for brands they trust.",
         "An automatic reduction in the tax rate for technology companies.",
       ],
       correct: 2,
-      explanation: "Consistency builds trust, which translates directly to pricing power and customer retention. The report found that 87% of consumers are willing to pay a premium for brands with consistent messaging, and 79% report higher brand loyalty.",
+      explanation: "Consistency builds trust, which translates directly to pricing power and customer retention. The research found that 82% of U.S. consumers will pay more for a brand they trust, and 79% are more loyal to brands with consistent communication.",
     },
     {
       question: "According to the lesson, what three tests must every proof point pass before it belongs in a messaging hierarchy?",
@@ -13790,7 +13790,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The social proof norm ('75% of guests in this room reused their towels') outperformed the standard environmental message by 33%. Humans look to the behavior of similar others (in this case, past occupants of the same room) to guide their own actions.",
     },
     {
-      question: "Why do products with a perfect 5.0 star rating often convert worse than products in the 4.2 to 4.5 star range, according to the Spiegel Research Center?",
+      question: "Why do products with a perfect 5.0 star rating often convert worse than products in the 4.0 to 4.7 star range, according to the Spiegel Research Center?",
       options: [
         "Search engines penalize perfect 5.0 ratings in organic search.",
         "Buyers recognize that absolute perfection is statistically unlikely and suspect the reviews are fake or manipulated.",
@@ -13798,7 +13798,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Customers prefer products that have resolved complaints over flawless ones.",
       ],
       correct: 1,
-      explanation: "Absolute perfection triggers skepticism in modern consumers. A rating in the 4.2-4.5 range feels more authentic and believable. Letting authentic negative reviews show actually builds trust, provided the overall rating remains strong.",
+      explanation: "Absolute perfection triggers skepticism in modern consumers. A rating in the 4.0-4.7 range feels more authentic and believable. Letting authentic negative reviews show actually builds trust, provided the overall rating remains strong.",
     },
     {
       question: "Which of the following is an example of the 'negative social proof trap'?",
@@ -14055,7 +14055,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Splitting the price allows the automatic System 1 to focus on the smaller, less painful figure ($50) at the point of decision. This lowers the initial barrier to entry, while the logical System 2 rationalizes the decision based on affordability over time.",
     },
     {
-      question: "Under the EU Digital Services Act and the FTC's 'Click-to-Cancel' rule, what specifically distinguishes legitimate System 1 marketing from an illegal dark pattern?",
+      question: "According to the lesson's ethical test, what distinguishes legitimate System 1 marketing from a dark pattern?",
       options: [
         "Whether the marketing message uses color and imagery instead of plain text.",
         "Whether the tactic suppresses or hides information that System 2 would need to make a fair decision, such as a fake countdown timer or hidden fees revealed only at the final step.",
@@ -14063,7 +14063,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Whether the purchase price is above or below $100.",
       ],
       correct: 1,
-      explanation: "The lesson's ethical test is: if you removed the urgency, hidden fee, or dark pattern, would the customer still buy? Persuading System 1 with color or emotion is fine; denying System 2 a fair shot at real information (fake timers, drip pricing, confirm-shaming) is what regulators now target directly.",
+      explanation: "The lesson's ethical test is: if you removed the urgency, hidden fee, or dark pattern, would the customer still buy? Persuading System 1 with color or emotion is fine; denying System 2 a fair shot at real information (fake timers, drip pricing, confirm-shaming) is what regulators such as the EU (under the Digital Services Act) and the US FTC target.",
     },
   ],
 
@@ -15562,7 +15562,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "seo/zero-click-search": [
     {
-      question: "What is a 'zero-click search' on Google, and what trend was documented by 2025?",
+      question: "What is a 'zero-click search' on Google, and what trend was documented by 2026?",
       options: [
         "A search query that has zero monthly search volume; it became the most popular search type by 2025.",
         "A session where the user gets their answer directly from the search results page (SERP) features and never clicks a link; this became the dominant outcome (~68% of searches).",
@@ -15570,7 +15570,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A search conducted using voice commands where the screen is locked.",
       ],
       correct: 1,
-      explanation: "A zero-click search occurs when the search results page provides the answer directly (e.g., via Featured Snippets, Knowledge Panels, or AI Overviews), allowing the user to satisfy their intent without clicking through to a website. By 2025, this became the dominant search behavior.",
+      explanation: "A zero-click search occurs when the search results page provides the answer directly (e.g., via Featured Snippets, Knowledge Panels, or AI Overviews), allowing the user to satisfy their intent without clicking through to a website. By early 2026, this had become the dominant search behavior.",
     },
     {
       question: "How does the presence of an AI Overview in search results affect traditional organic click-through rates (CTR)?",
@@ -16849,15 +16849,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Consensus among operators is that your core CRM dictates your stack choice. If you have an established Salesforce CRM, Salesforce Marketing Cloud integrates best. If you have a fragmented data setup, HubSpot's all-in-one model simplifies operations.",
     },
     {
-      question: "Why has HubSpot successfully captured a significant market share (approx. 29.36% in 2025) compared to Marketo Engage (5.46%)?",
+      question: "Why has HubSpot pulled ahead of Marketo Engage with many mid-market teams?",
       options: [
         "HubSpot is completely free for all enterprise tiers.",
-        "HubSpot rewards generalist marketing teams and offers faster time-to-value and easier setup (8.1/10 rating vs. Marketo's 6.7/10).",
+        "HubSpot rewards generalist marketing teams and offers faster time-to-value and easier setup than Marketo.",
         "HubSpot does not charge onboarding fees or support costs.",
         "HubSpot is the only platform that offers email marketing.",
       ],
       correct: 1,
-      explanation: "G2 ratings show that HubSpot is significantly easier to implement and run. Marketo requires a dedicated, specialized marketing operations team to manage campaigns, whereas HubSpot allows generalist marketers to execute workflows quickly.",
+      explanation: "G2 reviewers tend to rate HubSpot easier to implement and run. Marketo requires a dedicated, specialized marketing operations team to manage campaigns, whereas HubSpot allows generalist marketers to execute workflows quickly.",
     },
     {
       question: "What represents the most significant hidden cost when calculating the 3-year Total Cost of Ownership (TCO) for enterprise platforms like Salesforce Marketing Cloud or Marketo?",
@@ -17078,7 +17078,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Failing to connect mobile applications to the desktop system.",
       ],
       correct: 1,
-      explanation: "Less than 40% of companies fully implement their CRMs. This is rarely a software issue; rather, it is because teams skip initial training and import messy spreadsheet data without cleaning it first.",
+      explanation: "Many companies never fully implement their CRMs. This is rarely a software issue; rather, it is because teams skip initial training and import messy spreadsheet data without cleaning it first.",
     },
     {
       question: "What are the three core jobs of a Customer Relationship Management (CRM) system?",
@@ -17095,7 +17095,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "How does sales call management with tools like Close CRM or HubSpot CRM help improve sales rep productivity?",
       options: [
         "By automatically generating new leads using cold web-scraping scripts.",
-        "By automating call dialing and tracking, allowing reps to double call volume and cut management time.",
+        "By automating call dialing and tracking, allowing reps to double their productivity and cut management time.",
         "By replacing the need for human reps to conduct sales presentations.",
         "By automatically updating payment processing and inventory systems.",
       ],
@@ -17266,7 +17266,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Klaviyo is the industry standard for Shopify stores with significant revenue because of its deep e-commerce data model, which allows for precise targeting, predictive customer lifetime value (CLV), and automated flows based on purchase behavior.",
     },
     {
-      question: "Which email marketing platform is recognized as an affordable, high-value alternative that offers generous free plans and won 'Best Email Marketing Tool' from EmailToolTester in 2026?",
+      question: "Which email marketing platform does the lesson call the cheapest serious option, charging by email volume and including SMS and a basic CRM?",
       options: [
         "MailerLite",
         "Brevo (formerly Sendinblue)",
@@ -17274,7 +17274,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "HubSpot",
       ],
       correct: 1,
-      explanation: "Brevo (formerly Sendinblue) won the 'Best Email Marketing Tool' award in 2026 for its pricing model (charging based on email volume, not contact list size), generous free plan, and inclusion of a basic CRM and SMS features.",
+      explanation: "Brevo (formerly Sendinblue) is the lesson's budget pick: it charges based on email volume rather than contact list size and includes SMS and a basic CRM.",
     },
     {
       question: "What is a common mistake when choosing an email platform like Mailchimp by default?",
@@ -17752,15 +17752,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Klaviyo's high pricing is only justified if you utilize its advanced automation (flows) and dynamic grouping (segments). Using Klaviyo just to send broad broadcast newsletters means you are paying a premium for features you aren't using.",
     },
     {
-      question: "According to the independent deliverability testing cited in this lesson, how do Mailchimp and Klaviyo compare on inbox placement?",
+      question: "What does Mailchimp's free plan include, according to this lesson?",
       options: [
-        "Mailchimp reaches the inbox 97% of the time, slightly ahead of Klaviyo's 96%.",
-        "Klaviyo reaches the inbox about 97% of the time, slightly ahead of Mailchimp's roughly 96%.",
-        "Both tools have identical deliverability because they use the same sending infrastructure.",
-        "Deliverability cannot be measured for either platform without a paid plan.",
+        "Up to 2,500 contacts and unlimited sends.",
+        "Up to 250 contacts and 500 emails per month.",
+        "Unlimited contacts, but no automation features.",
+        "A 30-day trial, after which a paid plan is required.",
       ],
       correct: 1,
-      explanation: "The lesson cites independent testing showing Klaviyo at roughly 97% inbox delivery versus Mailchimp's roughly 96%, a small but real edge that matters at scale for ecommerce senders.",
+      explanation: "Mailchimp's free plan covers up to 250 contacts and 500 emails per month, enough to get started but not to grow on.",
     },
   ],
 
@@ -17942,8 +17942,8 @@ export const QUIZZES: Record<string, Quiz[]> = {
     {
       question: "How does VWO distinguish itself from Optimizely in terms of pricing and target market?",
       options: [
-        "VWO is built for enterprise teams with a $36K/year starting fee, while Optimizely is free.",
-        "VWO targets mid-market teams with plans starting around $198/month, while Optimizely targets large enterprises with custom contracts starting around $36,000/year.",
+        "VWO is built for enterprise teams with six-figure contracts, while Optimizely is free.",
+        "VWO targets mid-market teams with lower-cost, quote-based plans, while Optimizely targets large enterprises with custom contracts that often run five to six figures a year.",
         "Optimizely is a visual no-code tool, while VWO requires a dedicated engineering team for all tests.",
         "VWO is only for mobile apps, while Optimizely is only for desktop websites.",
       ],
@@ -18117,12 +18117,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "For a sub-10-person marketing team on a tight budget, why is Buffer often preferred over Sprout Social or Hootsuite?",
       options: [
         "Buffer includes advanced sentiment analysis and automated brand listening tools on its free tier.",
-        "Buffer starts at a much lower cost ($6/month per channel) compared to Sprout's high annual per-user pricing.",
+        "Buffer starts at a much lower cost ($5/month per channel, billed annually) compared to Sprout's high annual per-user pricing.",
         "Buffer has a direct partnership with ByteDance that bypasses native TikTok API limitations.",
         "Buffer allows unlimited channels and scheduled posts for free.",
       ],
       correct: 1,
-      explanation: "Buffer is highly cost-effective for small teams, starting at $6/month per channel and offering a free tier for 3 channels. In contrast, Sprout Social and Hootsuite target mid-market or enterprise teams with pricing that can run thousands of dollars per user annually.",
+      explanation: "Buffer is highly cost-effective for small teams, starting at $5/month per channel (billed annually) and offering a free tier for 3 channels. In contrast, Sprout Social and Hootsuite target mid-market or enterprise teams with pricing that can run thousands of dollars per user annually.",
     },
     {
       question: "What is a common mistake that teams make when selecting enterprise social listening tools like Brandwatch?",
@@ -18133,7 +18133,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Using the tool's built-in AI models to schedule daily posting queues.",
       ],
       correct: 0,
-      explanation: "Enterprise listening tools like Brandwatch are expensive (often starting at $1,000+/month). If a team pays for the tool but has no dedicated resource to review and act on the insights, the investment is wasted.",
+      explanation: "Enterprise listening tools like Brandwatch are expensive and sold on custom quotes. If a team pays for the tool but has no dedicated resource to review and act on the insights, the investment is wasted.",
     },
     {
       question: "If a social media team wants a visual grid planner specifically optimized for designing, previewing, and scheduling Instagram and TikTok content, which tool is best suited?",
@@ -18647,26 +18647,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "ContentOps represents the people, processes, and tools that keep your content production running. Governance is the framework of rules, roles, and guidelines that ensure the content remains accurate, compliant, and aligned with the brand's voice.",
     },
     {
-      question: "According to data from the Content Marketing Institute in 2025, what percentage of enterprises using AI enforce a human-in-the-loop review step before publishing content?",
+      question: "What review step does the lesson's human-in-the-loop model require before AI-generated content is published?",
       options: [
-        "Only 15% of enterprises review drafts manually",
-        "Approximately 35% of companies require an editor check",
-        "Exactly 50% of brands use AI and manual review",
-        "73% of enterprises enforce a mandatory human review step before publication",
+        "None, raw AI drafts can be published directly if the prompt was good",
+        "A spell-check pass only",
+        "A review only after a reader reports an error",
+        "Humans oversee, edit, and approve the AI output before publication",
       ],
       correct: 3,
-      explanation: "Data from late 2024 and 2025 reveals that 73% of enterprise content teams have implemented a mandatory human review step (human-in-the-loop) for AI-generated drafts to prevent issues like inaccuracies and brand voice drift.",
+      explanation: "In the human-in-the-loop (HITL) model, people oversee, edit, and approve AI-generated drafts before publication, which prevents issues like inaccuracies and brand voice drift.",
     },
     {
-      question: "How did Mastercard scale its marketing AI programs securely during 2024 and 2025?",
+      question: "How did Mastercard scale its AI governance as AI use cases grew in 2024?",
       options: [
         "By allowing all teams to download open-source models on local laptops",
-        "By creating a cross-functional AI Council and integrating risk assessments directly into existing enterprise workflows",
+        "By growing a centralized AI governance team from one employee to five specialists who assess AI systems before deployment",
         "By outsourcing 100% of copywriting to external agencies using AI tools",
         "By banning the use of AI in marketing campaigns globally",
       ],
       correct: 1,
-      explanation: "Mastercard built a cross-functional AI Council consisting of legal, security, privacy, and marketing experts. By embedding AI risk assessment into their existing enterprise workflows, they enabled fast, secure deployment of AI tools.",
+      explanation: "Mastercard's centralized AI governance function grew from a single employee to five specialists, absorbing a 60% jump in AI systems needing assessment in 2024.",
     },
     {
       question: "What is a common mistake when deploying AI for brand content writing?",
@@ -18680,15 +18680,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Publishing raw AI drafts is a major mistake. LLMs can hallucinate statistics and write in a sterile, generic tone that lacks the original research and unique brand voice needed to build customer trust and rank in search engines.",
     },
     {
-      question: "What outcome did HubSpot report after adopting its 'AI plus editor' framework across its global blogs in 2024-2025?",
+      question: "What did HubSpot report after its blog team switched to an AI-first writing model in June 2025?",
       options: [
-        "Content output increased by 40% while search rankings and bounce rate held steady",
-        "Content output decreased by 40% as editorial review slowed the publishing pace",
+        "Fact-checking became a separate phase and a QA checker a required step, while post count stayed about the same",
+        "Writers were removed from the process and posts were published straight from AI",
         "HubSpot eliminated its editorial team entirely and relied solely on AI drafts",
         "HubSpot's organic traffic dropped due to AI-generated content penalties",
       ],
       correct: 0,
-      explanation: "Under HubSpot's model, writers built drafts from internal research and interviews using AI, and professional editors verified sources and aligned tone before publishing. This increased content output by 40% while search rankings and bounce rate remained steady, showing editorial control was preserved at scale.",
+      explanation: "HubSpot kept writers at the center when it went AI-first: fact-checking became its own phase (adding 30 to 60 minutes per post) and a QA checker became a required step. Post count stayed about the same while posts got longer, showing AI changed how the team works more than how much it publishes.",
     },
   ],
 
@@ -23662,7 +23662,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "There is no constraint",
       ],
       correct: 1,
-      explanation: "Signup-to-activated shows the steepest drop and is the leverage point. Doubling traffic yields ~200 more paid customers; fixing activation from 20% to 40% at current traffic yields ~300 more, with no extra spend.",
+      explanation: "Signup-to-activated shows the steepest drop and is the leverage point. Doubling traffic yields ~150 more paid customers but needs double the spend; fixing activation from 20% to 40% at current traffic also yields ~150 more, with no extra spend.",
     },
     {
       question: "Goldratt's five focusing steps include: identify the constraint, exploit it, subordinate everything else to it, elevate it, and then what?",
@@ -24805,7 +24805,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A fair creative test isolates only the visual creative while holding all other variables constant, same budget, same duration, same ad copy, same product offer. Changing multiple variables makes it impossible to know what actually caused any performance difference.",
     },
     {
-      question: "Why does whitelisting (running ads through a creator's account) often improve click rates by 20-40%?",
+      question: "Why does whitelisting (running ads through a creator's account) often improve click rates?",
       options: [
         "Creator accounts get lower CPMs due to Meta's algorithm preference for small accounts",
         "The creator's account has existing social proof and engagement history, making the ad appear like an organic post",
@@ -24843,12 +24843,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What happened to Discovery Ads and Video Action Campaigns when Google launched Demand Gen?",
       options: [
         "They were deprecated and deleted with no migration path",
-        "Discovery Ads were replaced in March 2024; Video Action Campaigns were absorbed in July 2025",
+        "Discovery campaigns were auto-upgraded by March 2024; Video Action Campaigns began upgrading in July 2025",
         "They were merged into Performance Max campaigns",
         "They continued running alongside Demand Gen as separate campaign types",
       ],
       correct: 1,
-      explanation: "Discovery Ads were officially replaced by Demand Gen in March 2024, and Video Action Campaigns were absorbed into Demand Gen in July 2025, existing campaigns were auto-migrated.",
+      explanation: "Google auto-upgraded the remaining Discovery campaigns to Demand Gen between January and March 2024, and began upgrading Video Action Campaigns to Demand Gen in July 2025, with the final upgrades by April 2026.",
     },
     {
       question: "Which bidding strategy should you use when launching a new Demand Gen campaign with limited conversion data?",
@@ -28912,12 +28912,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What is the '60/40 rule' referenced in the lesson, and where does it come from?",
       options: [
         "60% digital ads, 40% traditional media, based on a Nielsen study",
-        "Roughly 60% brand, 40% performance marketing, based on Binet and Field's analysis of 996 IPA case studies",
+        "Roughly 60% brand, 40% performance marketing, based on Binet and Field's analysis of hundreds of IPA case studies",
         "60% of budget to email, 40% to social media",
         "A rule requiring 60% of spend go to experiments",
       ],
       correct: 1,
-      explanation: "Les Binet and Peter Field's analysis of 996 IPA case studies found roughly 60% brand / 40% performance maximizes combined short-term and long-term profit, and it remains the most cited effectiveness benchmark.",
+      explanation: "Les Binet and Peter Field's analysis of hundreds of IPA case studies found roughly 60% brand / 40% performance maximizes combined short-term and long-term profit, and it remains the most cited effectiveness benchmark.",
     },
     {
       question: "In the lesson's three-tier budgeting framework, what is Tier 3 ('Experiments') meant to fund?",
@@ -28934,12 +28934,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "According to Gartner's 2026 findings cited in the lesson, how does AI readiness affect a company's marketing spend as a percent of revenue?",
       options: [
         "AI readiness has no measurable effect on marketing budget size",
-        "Organizations with mature AI capabilities allocate 8.9% of revenue to marketing, above the 7.8% average, and the top 9% with fully optimized AI averaged 11%",
+        "Organizations with mature AI capabilities allocate 8.9% of revenue to marketing, above the 7.8% average",
         "AI-mature companies cut marketing budgets in half because AI replaces most marketing labor",
         "AI readiness only affects the brand-versus-performance split, not total spend",
       ],
       correct: 1,
-      explanation: "The lesson's Callout notes AI-mature organizations allocate 8.9% of revenue to marketing versus the 7.8% average, and the top 9% with fully optimized AI averaged 11%, showing teams that prove AI-driven efficiency win bigger budgets, not smaller ones.",
+      explanation: "The lesson's Callout notes AI-mature organizations allocate 8.9% of revenue to marketing versus the 7.8% average, showing teams that prove AI-driven efficiency win bigger budgets, not smaller ones.",
     },
   ],
   "fundamentals/marketing-org-chart": [
@@ -30743,23 +30743,23 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say about the gap between virtual event registration and actual attendance?",
       options: [
         "Registration and attendance are essentially the same number",
-        "Roughly half of virtual registrants never watch the live stream, so registration counts should not be reported as attendance",
+        "Many virtual registrants never watch the live stream, so registration counts should not be reported as attendance",
         "Virtual attendance always exceeds registration due to shared links",
         "Attendance data cannot be tracked for virtual events",
       ],
       correct: 1,
-      explanation: "The lesson warns against reporting registration counts to leadership as attendance, since the gap between 'signed up' and 'showed up and stayed' is often 50%.",
+      explanation: "The lesson warns against reporting registration counts to leadership as attendance, since the gap between 'signed up' and 'showed up and stayed' can be large.",
     },
     {
-      question: "How long does the lesson say the average remote viewer stays engaged before disengaging?",
+      question: "What does Bizzabo's platform data, cited in the lesson, show about average virtual viewing time?",
       options: [
         "2-3 hours",
-        "25-30 minutes",
+        "About 46 minutes per session, completing about 71% of it",
         "5 minutes",
         "The entire session, virtual viewers rarely disengage",
       ],
       correct: 1,
-      explanation: "The lesson states the average remote viewer disengages within 25-30 minutes, meaning a 45-minute keynote loses most of its audience before it ends.",
+      explanation: "Bizzabo's platform data shows virtual viewers watch about 46 minutes per session and complete 71% of it on average, so part of every session goes unwatched.",
     },
     {
       question: "What trait do formats that hold virtual attention share, per the lesson?",
@@ -30784,15 +30784,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson recommends designing both experiences in parallel from the brief stage, with the virtual track getting its own moderator and screen-specific content, not a camera pointed at the stage.",
     },
     {
-      question: "Per the lesson's Salesforce Dreamforce example, what specifically did adding a virtual layer let attendees do that in-person attendance alone could not?",
+      question: "Per the lesson's HubSpot INBOUND example, how did the virtual audience compare with in-person attendance by 2024?",
       options: [
-        "Vote on which sessions would run live on the main stage",
-        "Access 400+ sessions on-demand through Salesforce+, consuming more total content and keeping the library available for months after the live event",
-        "Attend the event completely free while in-person attendees paid full price",
-        "Skip registration entirely and join sessions anonymously",
+        "Virtual attendance replaced the in-person event entirely",
+        "Roughly 12,000 attended in person while over 100,000 joined virtually, without reducing in-person turnout",
+        "Virtual and in-person audiences were about the same size",
+        "In-person attendance fell by half once the virtual track launched",
       ],
       correct: 1,
-      explanation: "The lesson notes virtual attendees got on-demand access to 400+ sessions via Salesforce+, letting them consume more content than someone walking the show floor, and the library stayed available for months, turning a 3-day event into months of ongoing reach.",
+      explanation: "INBOUND designed separate in-person and virtual experiences from the brief stage. By 2024 it drew roughly 12,000 in person and over 100,000 virtually, growing the virtual audience without cannibalizing in-person turnout.",
     },
   ],
 
@@ -30867,10 +30867,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson gives the example of a $15,000 booth fee routinely becoming a $45,000 event once hidden categories like drayage, staffing travel, and lead retrieval tech are included.",
     },
     {
-      question: "Why does the lesson say cost-per-lead ($112 average) is 'close to meaningless on its own'?",
+      question: "Why does the lesson say raw cost-per-lead is 'close to meaningless on its own'?",
       options: [
         "Because it's calculated incorrectly by most organizers",
-        "Because cost per qualified lead ($150-$500) is the number that's actually comparable against other pipeline channels",
+        "Because cost per qualified lead is the number that's actually comparable against other pipeline channels",
         "Because cost-per-lead never changes across industries",
         "Because leads captured at events are always low quality",
       ],
@@ -30929,20 +30929,20 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "events-experiential/pop-up-retail-experiences": [
-    { question: "What was the approximate size of the global pop-up retail market in 2024?", options: ["$12 billion", "$48 billion", "$132 billion", "$500 billion"], correct: 2, explanation: "The global pop-up retail market reached roughly $132 billion in 2024, growing more than 15% annually." },
+    { question: "In EventTrack's 2018 survey cited in the lesson, what share of consumers said they were likely to buy after participating in events and experiences?", options: ["15%", "40%", "85%", "100%"], correct: 2, explanation: "EventTrack 2018 found 85% of consumers said they were likely to purchase after participating in events and experiences. That is a share of consumers, not a lift in purchase likelihood." },
     { question: "Per the lesson, what should a pop-up prioritize in site selection over raw foot traffic?", options: ["Lease cost per square foot", "Cultural fit and audience density", "Parking availability", "Proximity to competitors"], correct: 1, explanation: "A smaller, audience-dense location that matches the target customer often outperforms a bigger, generic high-traffic space." },
-    { question: "How much higher is fashion pop-ups' return on marketing investment (ROMI) compared to online-only ads?", options: ["1.5x", "2x", "4.5x", "10x"], correct: 2, explanation: "Fashion pop-ups generate roughly 4.5 times higher ROMI than online-only advertising, with average ROI around 135%." },
+    { question: "Per the lesson, what is a pop-up judged on, unlike a permanent store?", options: ["Revenue per square foot", "Lease cost per unit sold", "Brand lift and content generation", "Number of products stocked"], correct: 2, explanation: "A permanent store is judged on revenue per square foot; a pop-up is judged on brand lift and the content and word-of-mouth it generates." },
     { question: "Why does the lesson argue that revenue alone undercounts a pop-up's value?", options: ["Pop-ups never make money", "Brand lift, dwell time, and social mentions capture the marketing value revenue misses", "Retail leases are too expensive", "Pop-ups only work for luxury brands"], correct: 1, explanation: "Metrics like foot traffic, dwell time, social mentions, and pre/post brand surveys capture the awareness and favorability lift that a register total doesn't reflect." },
     {
-      question: "Per the lesson, what percentage of consumers say experiential marketing makes them feel more positively about a brand?",
+      question: "Per EventTrack's 2018 survey cited in the lesson, what share of consumers said they felt more positively about brands after attending events?",
       options: [
         "51%",
         "65%",
-        "91%",
+        "Over 90%",
         "30%",
       ],
       correct: 2,
-      explanation: "The lesson cites that 91% of consumers say experiential marketing makes them feel more positively about a brand, distinct from the separate 85% figure for increased purchase likelihood after attending.",
+      explanation: "EventTrack's 2018 survey found over 90% of consumers felt more positively about brands after attending events, separate from the 85% who said they were likely to buy after taking part.",
     },
   ],
   "events-experiential/conference-speaking-thought-leadership": [
@@ -31134,7 +31134,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson explains the FTC treats 'unfair or deceptive' claims the same whether the marketer meant to mislead or was simply careless, because the harm to the consumer is identical either way.",
     },
     {
-      question: "What did the FTC's late-2025 enforcement wave against companies like Instacart, Match Group, and MediaAlpha total in consumer refunds?",
+      question: "What did the FTC's 2025 cases against Instacart, Match Group, and MediaAlpha total?",
       options: [
         "Under $10,000",
         "Around $1 million",
@@ -31142,7 +31142,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Roughly $500,000",
       ],
       correct: 2,
-      explanation: "The lesson cites the late-2025 enforcement wave as totaling well over $100 million in consumer refunds, none of which stemmed from practices the companies deliberately set out to violate the law with.",
+      explanation: "The lesson cites the FTC's 2025 cases against Instacart ($60 million), Match Group ($14 million) and MediaAlpha ($45 million) as totaling well over $100 million, each turning on practices the FTC alleged were deceptive.",
     },
     {
       question: "What practical fix does the lesson recommend for catching legal risk before a campaign ships?",
@@ -32575,7 +32575,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "events-experiential/event-staffing-training": [
     { question: "Who is a good fit for greeting and qualifying booth visitors?", options: ["Only the most senior executive","Someone able to open conversations and identify the next step","Only the product developer","Whoever has the most followers"], correct: 1, explanation: "Match staffing to the job rather than rank." },
-    { question: "What does the lesson identify as the single most common booth failure?", options: ["A weak pitch script", "Body language: staff facing each other, phones out, or sitting behind a table like a barrier", "Wrong swag choices", "Poor lighting"], correct: 1, explanation: "The single most common booth failure isn't a bad pitch, it's body language, staff clustered facing each other instead of the aisle, which reads as a closed circle attendees won't interrupt." },
+    { question: "What does the lesson flag as a frequent booth failure?", options: ["A weak pitch script", "Body language: staff facing each other, phones out, or sitting behind a table like a barrier", "Wrong swag choices", "Poor lighting"], correct: 1, explanation: "A frequent booth failure isn't a bad pitch, it's body language, staff clustered facing each other instead of the aisle, which reads as a closed circle attendees won't interrupt." },
     { question: "Why check the customer record before starting follow-up?", options: ["To count everyone as a new lead","To route current customers and active opportunities correctly","To remove notes","To avoid speaking with visitors"], correct: 1, explanation: "Existing relationships need coordinated follow-up." },
     { question: "Which measure helps compare booth training across similar events?", options: ["Total venue area","Qualified conversations per staffed hour","Number of chairs","Badge colour"], correct: 1, explanation: "Compare time and visitor mix before drawing conclusions about training." },
     {

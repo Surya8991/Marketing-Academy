@@ -1080,3 +1080,12 @@ From a Search Console coverage audit (2026-12-17, `docs/TECHNICAL_SEO_AUDIT_2026
 The lesson reader displays `lessonMeta.title`. The MDX component map hides Markdown H1s. A change to the Markdown heading alone will leave the visible title unchanged. Keep the export, any authored H1, curriculum entries, tracks and project labels consistent. An alternate listing uses the source lesson’s title.
 
 Run `node --import tsx --test tests/seo-data.test.ts tests/projects-data.test.ts` after a rename. The first checks titles. The second checks the actual heading IDs used by practice projects and track milestones. If a section moves, verify that its replacement still teaches the referenced task. Refresh lesson dates from Git history after committing MDX changes.
+
+### Rule 99 — Fact-check claims against the fetched source, and fix every copy of a figure
+
+The December pilot fact-checked 60 lessons and found 241 problems in 589 claims (41%): wrong figures, statistics credited to sources that never published them and case studies whose outcomes their own source contradicts. A source link proves only that a page exists. Verify a claim only after fetching the page in the same run and quoting the matching passage. Treat search snippets, memory and secondary stat roundups as unverified.
+
+A lesson figure often reappears in `src/lib/quizzes.ts`, the catalog summary in `src/lib/curriculum.ts`, `ResourceList` notes and `src/lib/projects/<category>.ts`. Fix every copy. Change quiz text only; never reorder options or change `correct` (Rule 40). When agents work in parallel, let each edit only its own lessons and apply shared-file edits centrally. Reports and fix logs live in `docs/fact-check/`.
+
+Put search-result wording in `src/lib/lesson-seo.ts`, not in `lessonMeta`. A snippet change is not a content update and should not change `dateModified` (Rule 83). Visible titles stay matched to the catalog (Rule 98).
+

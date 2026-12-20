@@ -14,8 +14,8 @@ export const lessonMeta = {
   where="The Trade Desk's OpenPath, a direct SSP-side integration connecting VIZIO's CTV ad inventory straight into DSP demand"
   why="VIZIO wanted advertisers buying through The Trade Desk to reach its 300+ connected-TV channels more directly, without losing yield to extra exchange hops"
   what="VIZIO connected its inventory to The Trade Desk's buy side through OpenPath, giving DSP-side advertisers a more direct path to bid on its connected-TV ad slots"
-  benefit="A 39% increase in programmatic CTV revenue and an 8x increase in win rate, comparing February-August 2024 to the prior six-month period"
-  timeframe="February 1, 2024 - August 31, 2024, vs. the preceding 6 months"
+  benefit="A 39% increase in programmatic CTV revenue and an 8x increase in win rate, compared with a prior period"
+  timeframe="Compared with a prior period (dates not published)"
   date="2024-08"
   source="https://www.thetradedesk.com/case-studies/vizio-boosts-programmatic-connected-tv-revenue-with-open-path-case-study"
 />
@@ -24,14 +24,14 @@ Programmatic advertising is the automated buying and selling of digital ad space
 
 The ecosystem has three main players. Advertisers use a DSP (Demand-Side Platform) to buy ad space. Publishers use an SSP (Supply-Side Platform) to sell it. In the middle sits an Ad Exchange, which runs the auction.
 
-When a user loads a webpage, all of this happens before the page finishes rendering. This approach now dominates digital display advertising. More than 85% of digital display ads globally are transacted through programmatic platforms (SNS Insider, 2024), and over 2.3 trillion programmatic impressions were recorded in 2024 alone.
+When a user loads a webpage, all of this happens before the page finishes rendering. This approach now handles a large share of digital display advertising, trading huge volumes of impressions every day.
 
 ## Real-World Example
 
-In 2023, The Economist ran a programmatic campaign targeting readers who had visited competitor news sites but not subscribed to The Economist. Using audience data from their DSP, they served tailored ads only to that specific segment across thousands of publisher sites, without negotiating each placement individually. The campaign reduced their cost per subscription by 30% compared to direct buys, because they stopped wasting spend on unqualified audiences.
+The Economist's agency, Matterkind, moved the publisher's subscription ads from direct buying to programmatic buying through the Taboola DSP. A tracking pixel measured what people did on the site after clicking, so bids could follow real engagement.
 
-<Callout type="example" title="The Economist: Precision Audience Targeting">
-By using programmatic targeting to reach lapsed readers and competitor-site visitors, The Economist avoided broad, expensive placements. Their DSP matched first-party subscriber data against third-party browsing signals to find the right people. The result was a 30% lower cost per acquisition versus traditional direct media buys. The entire campaign ran across hundreds of sites with zero manual negotiation.
+<Callout type="example" title="The Economist: From Direct Buys to Programmatic">
+According to [the published Matterkind and Taboola case study](https://realize.com/case-studies/the-economist-matterkind/), the switch cut The Economist's subscription CPA by 55%. Viewable click-through rate rose 28% at the same time.
 </Callout>
 
 ## Why It Matters
@@ -49,16 +49,16 @@ It is less useful for hyper-local or niche B2B campaigns where your audience is 
 ## How It Works
 
 <InAction
-  concept="Hyperlocal Real-Time Bidding & Dynamic Creative Optimization"
+  concept="DSP-Driven Acquisition and Remarketing"
   companyName="Swiggy"
   companyId="swiggy"
-  where="Mobile app and web programmatic inventory across Indian metros and Tier-2 cities"
-  why="Broad display advertising failed to convert hungry app users who required instant, hyper-localized restaurant and delivery discounts."
-  what="Integrated DSP-driven automated bidding with dynamic creative optimization (DCO) to serve city-specific offers (e.g., Tier-1 percentage discounts vs Tier-2 flat vouchers) triggered by meal times and weather signals."
-  benefit="Lowered customer acquisition cost (CAC) by 50%, cut cost per order (CPO) by 12%, and boosted monthly transaction volume by 10–15%."
-  timeframe="Multi-quarter rollout"
+  where="In-app display and video inventory bought through InMobi's DSP, plus the Glance lock screen, across the Indian cities Swiggy serves"
+  why="Swiggy wanted to win first orders from new iOS users and bring recently acquired and dormant Android users back to order again."
+  what="Ran an always-on iOS acquisition campaign with lookalike audiences and a SKAN-optimized bidder, plus Android remarketing with city-tier offers (60% off in Tier-1 cities, a flat ₹150 off in Tier-2 cities) timed for weekends and holidays."
+  benefit="A 30% lower cost per order and an 8x increase in first orders on Swiggy Food from Android in-app ads over two quarters; first orders on Instamart from SKAN rose 373%."
+  timeframe="Two to three quarters (exact dates not published)"
   date="2024"
-  source="https://www.inmobi.com/case-studies"
+  source="https://advertising.inmobi.com/case-study/swiggy-aces-user-acquisition-and-remarketing-with-inmobi-advertising-and-appsflyer"
 />
 
 The entire RTB (Real-Time Bidding) process runs in under 100 milliseconds, faster than a human blink. Here is the sequence:
@@ -89,7 +89,7 @@ The entire RTB (Real-Time Bidding) process runs in under 100 milliseconds, faste
 
 1. **Bid request**, When a user loads a page, the publisher's SSP sends a bid request to the Ad Exchange. It includes anonymous data: device type, location, browsing context, and any audience segments the user belongs to.
 2. **Auction**, The Ad Exchange sends that request to multiple DSPs simultaneously. Each DSP checks whether the impression matches any active campaigns and calculates a bid price based on audience value.
-3. **Winning bid**, The highest bid wins. The winner pays the second-highest bid price plus one cent (second-price auction), keeping the market fair.
+3. **Winning bid**, The highest bid wins. Most exchanges now run first-price auctions, where the winner pays its own bid; [Google Ad Manager moved to first-price in 2019](https://blog.google/products/admanager/rolling-out-first-price-auctions-google-ad-manager-partners/), replacing the older second-price model that charged the runner-up's bid plus one cent.
 4. **Ad delivery**, The winning creative loads in the ad slot, usually within 50-100ms of the original page request.
 5. **Reporting**, The impression, any click, and eventual conversion are tracked back through the DSP for campaign optimization.
 
