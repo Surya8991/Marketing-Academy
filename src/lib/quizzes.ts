@@ -13083,26 +13083,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "psychology/cialdini-6-principles": [
     {
-      question: "In Robert Cialdini's research, what key factor caused a waiter's tip to increase from 14% to 23% when giving mints to customers?",
+      question: "In the restaurant candy study the lesson cites, what affected tips besides how much candy the server gave?",
       options: [
         "Leaving three mints on the tray instead of two.",
-        "Providing the mints with a personalized, unexpected gesture ('for you nice people, an extra mint').",
+        "The way the candy was offered, such as a gesture that felt personal.",
         "Charging the customers a small fee for the mints.",
         "Explaining the nutritional benefits of the mints to the table.",
       ],
       correct: 1,
-      explanation: "Reciprocity is triggered most powerfully when the gift feels personalized and unexpected. The waiter's phrase made the gesture personal, which dramatically amplified the customer's subconscious urge to return the favor with a higher tip.",
+      explanation: "The 2002 study found that tips varied with both the amount of candy and the manner in which it was offered. A gift that feels personal is a stronger reciprocity signal than the same gift given as routine.",
     },
     {
       question: "According to the Northwestern Spiegel Research Center study cited in the lesson, what is the impact of displaying reviews on product pages?",
       options: [
         "Reviews have zero impact on high-priced products.",
-        "Displaying reviews can lift the purchase likelihood of higher-priced products by up to 270%.",
+        "A product with five reviews had a 270% higher purchase likelihood than one with no reviews.",
         "Negative reviews always decrease conversions, regardless of the overall rating.",
         "Reviews only influence younger buyers on social media platforms.",
       ],
       correct: 1,
-      explanation: "Displaying reviews builds immediate social proof. The Spiegel Research Center study found that showing reviews can lift conversion rates by up to 270%, particularly for high-priced or high-risk items where buyers seek validation from others.",
+      explanation: "Displaying reviews builds immediate social proof. The Spiegel Research Center study found that a product with five reviews had a 270% higher purchase likelihood than a product with no reviews.",
     },
     {
       question: "Why does Duolingo ask onboarding users to select a daily learning goal before they create an account?",
@@ -13127,7 +13127,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "If your scarcity claim is honest (e.g., 'Only 2 tickets left' matches real inventory), you would have no issue showing the customer the backend database query. If the claim is hardcoded or randomized, it is a deceptive dark pattern that destroys brand trust once discovered.",
     },
     {
-      question: "What did Robert Cialdini add to his original six principles of influence when he published Pre-Suasion in 2016?",
+      question: "What did Robert Cialdini add to his original six principles of influence in 2016?",
       options: [
         "A seventh principle called 'unity,' based on shared identity rather than shared liking.",
         "A replacement for 'scarcity,' arguing it no longer applied to digital products.",
@@ -13135,7 +13135,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A rule requiring all six original principles to be used together or not at all.",
       ],
       correct: 0,
-      explanation: "The original six, reciprocity, commitment and consistency, social proof, authority, liking, and scarcity, remained the canonical core, but Cialdini added 'unity' in the 2016 edition of Pre-Suasion to describe influence based on a shared group identity ('we,' not just 'I like you').",
+      explanation: "The original six, reciprocity, commitment and consistency, social proof, authority, liking, and scarcity, remained the canonical core, but Cialdini introduced 'unity' in 2016, later added to the 2021 expanded edition of Influence, to describe influence based on a shared group identity ('we,' not just 'I like you').",
     },
   ],
 
@@ -31184,11 +31184,11 @@ export const QUIZZES: Record<string, Quiz[]> = {
       options: [
         "A good-faith belief that the claim is probably true",
         "Positive customer reviews mentioning the claim",
-        "Competent, reliable evidence gathered before the claim ships, matched to the strength of the claim",
+        "A reasonable basis gathered before the claim ships, matched to the strength of the claim",
         "A disclaimer added after the ad has already run",
       ],
       correct: 2,
-      explanation: "The lesson is explicit that substantiation means competent, reliable evidence gathered before the ad runs, not a good-faith belief or evidence scrambled together after a regulator asks.",
+      explanation: "The FTC's substantiation policy requires a reasonable basis for objective claims before the ad runs (competent and reliable scientific evidence for health and safety claims), not a good-faith belief or evidence scrambled together after a regulator asks.",
     },
     {
       question: "What does the FTC's 'net impression' test evaluate?",

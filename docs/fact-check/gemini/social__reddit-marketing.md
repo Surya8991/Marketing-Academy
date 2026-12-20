@@ -1,0 +1,23 @@
+# social/reddit-marketing: Reddit Marketing
+
+Checked: 2026-12-21 · Model: Gemini Helium (Medium)
+Claims: 11 · Verified 8 · Paraphrase 0 · Wrong 2 · Not found 0 · Stale 0 · Unsourced 0 · Unverified 1 · Dead 0
+
+| # | Claim (short quote from lesson) | Lesson section | Cited source | Status | Evidence: exact quote + URL opened | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | "Rise Vision: 6x increase in ROAS... cost-per-signup down 63% (from $185.71 to $68.99), and cost-per-lead down 77%" | Why It Matters (with data) | https://www.interteammarketing.com/case-study/reddit-ads-for-b2b-saas | VERIFIED | "6x Increase in ROAS... 63% Lower cost per sign-up... 77% Lower cost per lead" / "$68.99 compared to the previous $185.71" (https://www.interteammarketing.com/case-study/reddit-ads-for-b2b-saas) | none |
+| 2 | "116 million daily active unique users in Q3 2025, up 19% year-over-year, with international DAU growth of 32%... grew 84% in Q2 2025 to $465 million" | Why It Matters (with data) | https://www.mediapost.com/publications/article/407896/reddit-q2-ad-buys-surge-84-active-users-not-so-m.html | UNVERIFIED | Direct fetch returned HTTP 403 Forbidden. | Verify manually in a browser. |
+| 3 | "93% of active Reddit users trust peer recommendations... 81% say Reddit directly influences their purchasing decisions" | Why It Matters (with data) | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "trusting Reddit for product discovery 93%" / "Users influenced in purchasing decisions 81%" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+| 4 | "88% of Gen Z use Reddit for brand research, ahead of TikTok at 61% and YouTube at 74%." | Why It Matters (with data) | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "Gen Z using Reddit for brand research 88%... Beats TikTok 61%" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+| 5 | "71% of Redditors say brands that comment in threads feel more human" | Why It Matters (with data) | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "Redditors who feel brands commenting are human 71%" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+| 6 | "CPC averages $0.71 versus Facebook's $1.86" | Why It Matters (with data) | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "$0.71 Avg. CPC vs $1.86 on Facebook" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+| 7 | "CPM averages $4.10 versus LinkedIn's $14.00" | Why It Matters (with data) | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "Average CPM across all ad formats $4.10 vs $14 LinkedIn" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+| 8 | "bringing full-year 2025 revenue to $1.5 billion" | Intro / Why It Matters | https://www.adexchanger.com/platforms/reddit-reports-a-75-boost-in-q1-ad-revenue-as-it-reaches-for-100-million-daily-us-users/ | WRONG | On `adexchanger.com`, "$1.5 billion" belongs to an unrelated headline ("AppLovin To Acquire Criteo For $1.5 Billion"), not Reddit's full-year 2025 revenue. | Link Reddit's Q4 2025 earnings release directly. |
+| 9 | "The active advertiser count grew 75% year-over-year in Q1 2025" | Intro / Why It Matters | https://www.adexchanger.com/platforms/reddit-reports-a-75-boost-in-q1-ad-revenue-as-it-reaches-for-100-million-daily-us-users/ | WRONG | On `adexchanger.com`, "75%" is the "75% Boost In Q1 Ad Revenue", not active advertiser count growth. | Correct to "Q1 2025 ad revenue grew 75% year-over-year" or cite the advertiser count source. |
+| 10 | "Storytel: 3.4x lift in ad awareness versus EMEA benchmarks and a 266% higher video completion rate" | Phase 3: Scaling | https://business.reddit.com/success-stories/advertisers/storytel | VERIFIED | "3.4X Higher lift in Ad Awareness vs. Reddit Brand Lift EMEA benchmark 266% Higher video completion rate" (https://business.reddit.com/success-stories/advertisers/storytel) | none |
+| 11 | "Reddit has 1.3 billion registered accounts, with 21% DAU growth year-over-year." | Quick Summary | https://www.amraandelma.com/reddit-marketing-statistics/ | VERIFIED | "1.3B Registered Accounts (2026)... 21% DAU Growth Rate Q1 2026" (https://www.amraandelma.com/reddit-marketing-statistics/) | none |
+
+## Most serious problems
+1. Both claims cited to `adexchanger.com` are wrong/mismatched: "$1.5 billion" is an unrelated AppLovin/Criteo headline on the page, and "75%" is Q1 ad revenue growth rather than active advertiser growth.
+
+<!-- totals: {"claims":11,"verified":8,"paraphrase":0,"weak":0,"wrong":2,"not_found":0,"stale":0,"unsourced":0,"unverified":1,"dead":0} -->

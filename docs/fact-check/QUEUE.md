@@ -7,41 +7,41 @@ Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. Save each Gemini rep
 
 - [x] `events-experiential/hybrid-event-production-tech`
 - [x] `legal-compliance/email-unsubscribe-mechanics-law`
-- [ ] `legal-compliance/ftc-advertising-law`
-- [ ] `psychology/cialdini-6-principles`
-- [ ] `marketing-leadership/marketing-org-design`
+- [x] `legal-compliance/ftc-advertising-law`
+- [x] `psychology/cialdini-6-principles`
+- [x] `marketing-leadership/marketing-org-design`
 - [ ] `mental-models/survivorship-bias-marketing`
-- [ ] `product-marketing/pmm-101`
-- [ ] `seo/internal-linking`
+- [x] `product-marketing/pmm-101`
+- [x] `seo/internal-linking`
 - [ ] `legal-compliance/drip-pricing-junk-fees`
-- [ ] `copywriting/ogilvy-halbert-sugarman`
-- [ ] `affiliate-marketing/affiliate-vs-paid-media-mix`
-- [ ] `events-experiential/event-registration-pricing`
-- [ ] `psychology/trust-and-credibility-signals`
-- [ ] `fundamentals/flywheel`
-- [ ] `events-experiential/account-based-events-abm`
-- [ ] `legal-compliance/global-privacy-law-marketers`
-- [ ] `social/ugc`
-- [ ] `affiliate-marketing/affiliate-program-negotiation`
-- [ ] `ai-marketing/rag-for-marketers`
-- [ ] `events-experiential/event-pr-media-relations`
-- [ ] `psychology/parasocial-relationships-marketing`
-- [ ] `psychology/curiosity-gap-zeigarnik-effect`
-- [ ] `marketing-leadership/cmo-role-today`
-- [ ] `pr-communications/earned-owned-paid-media`
-- [ ] `product-marketing/pmm-vs-marketing`
-- [ ] `legal-compliance/dark-patterns-ftc-enforcement`
-- [ ] `affiliate-marketing/sub-affiliate-networks`
-- [ ] `copywriting/conversational-copy`
-- [ ] `ai-marketing/ai-personalization`
-- [ ] `content/gated-content`
-- [ ] `events-experiential/field-marketing`
-- [ ] `psychology/sunk-cost-fallacy`
-- [ ] `events-experiential/event-sustainability-carbon`
-- [ ] `brand-strategy/co-branding`
-- [ ] `social/reddit-marketing`
-- [ ] `events-experiential/trade-show-strategy`
-- [ ] `affiliate-marketing/affiliate-attribution-multi-touch`
+- [x] `copywriting/ogilvy-halbert-sugarman`
+- [x] `affiliate-marketing/affiliate-vs-paid-media-mix`
+- [x] `events-experiential/event-registration-pricing`
+- [x] `psychology/trust-and-credibility-signals`
+- [x] `fundamentals/flywheel`
+- [x] `events-experiential/account-based-events-abm`
+- [x] `legal-compliance/global-privacy-law-marketers`
+- [x] `social/ugc`
+- [x] `affiliate-marketing/affiliate-program-negotiation`
+- [x] `ai-marketing/rag-for-marketers`
+- [x] `events-experiential/event-pr-media-relations`
+- [x] `psychology/parasocial-relationships-marketing`
+- [x] `psychology/curiosity-gap-zeigarnik-effect`
+- [x] `marketing-leadership/cmo-role-today`
+- [x] `pr-communications/earned-owned-paid-media`
+- [x] `product-marketing/pmm-vs-marketing`
+- [x] `legal-compliance/dark-patterns-ftc-enforcement`
+- [x] `affiliate-marketing/sub-affiliate-networks`
+- [x] `copywriting/conversational-copy`
+- [x] `ai-marketing/ai-personalization`
+- [x] `content/gated-content`
+- [x] `events-experiential/field-marketing`
+- [x] `psychology/sunk-cost-fallacy`
+- [x] `events-experiential/event-sustainability-carbon`
+- [x] `brand-strategy/co-branding`
+- [x] `social/reddit-marketing`
+- [x] `events-experiential/trade-show-strategy`
+- [x] `affiliate-marketing/affiliate-attribution-multi-touch`
 - [ ] `legal-compliance/ai-generated-content-ftc`
 - [ ] `content/serialized-content-strategy`
 - [ ] `content/interactive-content`
