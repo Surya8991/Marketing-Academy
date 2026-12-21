@@ -22,6 +22,7 @@ navigation and code blocks.
 - every statistic or figure (%, $, multipliers like "3x", counts, dates, rankings)
 - every named case study or "real example" and its numbers (company X did Y and got Z)
 - every claim attributed to a source ("according to HubSpot", "(Gartner, 2025)")
+- repeated claims in the summary, diagrams, callouts, case studies and FAQ answers
 - platform, product, pricing, legal or policy statements that could be wrong or outdated
   (e.g. a free-plan limit, a feature, a law "in force")
 
@@ -38,9 +39,15 @@ Skip numbers the lesson clearly labels as hypothetical, illustrative or "for exa
 - **Never answer from memory or from a search snippet.** If you can't open a page
   (paywall, blocked, 404), say so. Don't guess what it says.
 
+For each comparison check who was counted, the unit, denominator, time window and
+comparison group. A case study alone cannot establish a general lift. Distinguish a
+page update from an event date. Check later court decisions and regulator updates
+before describing a rule as binding. Record the retrieval date alongside the passage.
+
 **Step 3: give each claim one status:**
 - VERIFIED: the exact figure or statement is on the source page, in the same context
-- PARAPHRASE: supported, but the wording, rounding, year or scope differs (say how)
+- PARAPHRASE: different wording or reasonable rounding preserves the same meaning.
+  If the year, population or measure changes, flag the mismatch explicitly.
 - WRONG: the source contradicts it or gives a different number (give the correct one)
 - NOT FOUND: the cited page doesn't contain it
 - STALE: correct once, but out of date (prices, plans, laws, fast-moving stats)

@@ -1089,3 +1089,11 @@ A lesson figure often reappears in `src/lib/quizzes.ts`, the catalog summary in 
 
 Put search-result wording in `src/lib/lesson-seo.ts`, not in `lessonMeta`. A snippet change is not a content update and should not change `dateModified` (Rule 83). Visible titles stay matched to the catalog (Rule 98).
 
+### Rule 100 — Preserve the population, unit and date behind a claim
+
+For lesson reviews use the [project fact-check skill](.agents/skills/lesson-fact-check/SKILL.md) with Rule 99. Check who was counted, what was measured, the period, the denominator and the comparison group. A registration count per asset does not establish a visitor conversion rate. A survey of people with a strategy cannot describe everyone. A publication update does not date a campaign. For policy claims check the actual scope, effective date and subsequent decisions.
+
+Check callouts, diagrams, FAQs, narration inputs and quiz explanations for the same error. Write FAQs after the factual corrections. Recalculate worked examples and label hypothetical results. Do not infer that a claim is false merely because the source could not be reached.
+
+For the December queue, save the evidence before ticking a lesson. Run `node --import tsx --test tests/fact-check.test.ts` to check the queue against saved reports and validate the Claude Blog evidence tables. The test cannot tell whether the cited passage supports the claim. Read it in context.
+

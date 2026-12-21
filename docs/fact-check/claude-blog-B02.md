@@ -53,6 +53,8 @@ Read the source ID against the evidence table below. A dash means no usable prim
 | 103 | 2011 Black Friday ad | V | 1.0 | 59 | Brand retrospective confirms the campaign and date. |
 | 109 | two descriptions | P | 0.8 | 60 | Dove describes the drawing exercise. No audience-wide effect claimed. |
 
+Cross-lesson check. In a separate interview (55b), Dubin described subscriber count the next day. Keep those units and time windows tied to their respective interviews. The Entrepreneur link in `copywriting/aida-pas-frameworks` could not be fetched. Check the paid-subscriber qualifier and outage timing when that lesson reaches the queue. This comparison does not count as another completed lesson.
+
 ## content/what-is-content-marketing
 
 | Lines | Claim | Status | Score | Source | Scope and action |
@@ -89,6 +91,7 @@ Fetched 2026-12-21. T1 covers official documents and first-party records. T2 cov
 | 49 | T4 | [whitepapersonline.com](https://whitepapersonline.com/en/news/post/2025-lead-generation-trends-whats-out-whats-in-and-whats-next-for-b2b-tech) | “89% of marketers use it, with 20-40% ROI gains, per Only-B2B” |
 | sales | T2 | [www.salesforce.com](https://www.salesforce.com/news/stories/sales-ai-statistics-2024/) | “5,500 sales professionals across 27 countries” … “from March 8 through April 18, 2024” |
 | 55 | T2 | [www.inc.com](https://www.inc.com/magazine/201707/lindsay-blakely/how-i-did-it-michael-dubin-dollar-shave-club.html) | “I wrote the script for that first video spot” … “$4,500” … “our site crashed” … “within 48 hours, we received 12,000 orders.” |
+| 55b | T2 | [www.inc.com](https://www.inc.com/magazine/201507/diana-ransom/how-youtube-crashed-our-website.html) | “The next day the site was back up, we had 12,000 new subscribers” |
 | 56 | T2 | [link.springer.com](https://link.springer.com/article/10.3758/s13423-020-01853-1) | “Published: 06 January 2021” … “more than 33,000 participants” … “stories were more easily understood and better recalled than essays” |
 | 57 | T1 | [significantobjects.com](https://significantobjects.com/2009/11/20/and-then-there-were-none/) | “the auction for our 100th item” … “of 2009” … “$128.74” … “$3,612.51” |
 | 58 | T3 | [www.dandad.org](https://www.dandad.org/insights/awards/old-spice-case-study-insights) | “In February 2010” … “by the end of July 2010 sales were up 125 percent year on year” … “number one selling brand” |
