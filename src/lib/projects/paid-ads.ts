@@ -2689,7 +2689,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "Setting a frequency cap to prevent ad fatigue",
           lessonAnchor: "frequency-management-avoiding-ad-stalking",
           theoryRecap:
-            "The lesson caps frequency at 5-10 impressions per person per week; beyond that, users stop noticing the ad and start resenting the brand ('ad stalking').",
+            "Check delivered frequency alongside campaign response. This exercise uses 10 impressions per week as its review threshold. Real thresholds depend on the campaign and settings.",
           question:
             "The export includes a 'Frequency (7d)' column. Which ad set is at risk of ad fatigue, and what should change?",
           toolName: "Google Sheets",
@@ -2702,15 +2702,15 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           outputSample:
             "Ad Set              Frequency (7d)   Frequency Cap Set?\nAll Visitors        18.4             No\nCart Abandoners     6.2              Yes (8/week)\nProduct Viewers     7.9              Yes (10/week)",
           healthy:
-            "Every ad set has a frequency cap between 5-10 impressions/week, and actual delivered frequency stays inside that cap.",
+            "In this exercise, capped ad sets stay within their stated limits. Compare performance before recommending a different limit.",
           unhealthy:
-            "The 'All Visitors' ad set shows 18.4 impressions per person in one week with no cap set, well past the point where the same message stops converting and starts annoying people.",
+            "The All Visitors ad set shows 18.4 impressions per person in one week and exceeds the exercise threshold. Investigate whether response is falling.",
           interpret:
-            "An uncapped ad set spends the most impressions on the people least likely to respond to another repeat, which is the fastest way to burn budget without moving CPA.",
+            "An audience with high repeat exposure and declining response may need a new creative, a broader eligible audience, or a cap where supported.",
           soWhat: [
             {
               symptom: "Frequency (7d) exceeds 10 and no cap is set",
-              action: "Set a frequency cap of 5-10 impressions per week in the ad set's delivery settings",
+              action: "Check campaign support and test a lower cap or rotate creative while monitoring response",
               effort: "5 min",
             },
           ],
@@ -2769,7 +2769,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "Setting a frequency cap before launch",
           lessonAnchor: "frequency-management-avoiding-ad-stalking",
           situation:
-            "You're building the first ad set in Meta Ads Manager: 'All Site Visitors, 30 days.' The frequency cap field is optional and defaults to no cap.",
+            "The simulator gives this All Site Visitors ad set an optional frequency cap. In a live account, cap availability depends on the objective and campaign settings.",
           dashboard:
             "New Ad Set: Cart Recovery — Baby Gear\n\n  Audience size (est.)   14,200\n  Budget                  ₹2,000/day\n  Frequency cap           [not set]\n  Placements               Automatic",
           spendToDate: "₹0 of ₹28,000",
@@ -2782,8 +2782,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Set a frequency cap of 8 impressions per person per week before launching",
                 verdict: "optimal",
                 outcome: "The campaign launches with delivery bounded to a sane range from day one.",
-                why: "The lesson's frequency guidance (5-10/week) is meant to be set at launch, not patched after a spike, since Meta's default delivery has no built-in ceiling.",
-                lessonRef: "Frequency Management: 'Frequency cap... is essential. Most practitioners cap at 5-10 impressions per person per week.'",
+                why: "The simulated campaign uses 8 impressions per person per week as its starting limit. Review actual delivery and response before keeping it.",
+                lessonRef: "Frequency Management: Check which frequency controls the campaign provides.",
                 nextStageId: "day4-segmentation-check",
               },
               {
@@ -2791,8 +2791,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Launch without a cap — Meta's algorithm should self-regulate delivery",
                 verdict: "costly",
                 outcome: "By day 4, the algorithm concentrates delivery on a small responsive slice of the audience, and frequency climbs past 15/week for that group.",
-                why: "Meta optimizes for conversions, not for comfortable frequency; without an explicit cap it will happily over-serve the same eager segment.",
-                lessonRef: "Frequency Management: 'If someone sees your ad 20 times in a week... they'll start to resent your brand.'",
+                why: "In this simulation, delivery concentrates on a small audience. Check actual repeat exposure in a live campaign.",
+                lessonRef: "Frequency Management: Review frequency and reach even when the setting is unavailable.",
                 nextStageId: "day4-fatigue-recovery",
               },
               {
@@ -2800,14 +2800,14 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Set an aggressive cap of 2 impressions per week to be extra safe",
                 verdict: "acceptable",
                 outcome: "Delivery is safely bounded, but the campaign under-delivers against budget because the cap is tighter than the audience can absorb.",
-                why: "A cap this low is not wrong, it avoids fatigue, but it leaves budget unspent and slows how fast the campaign can prove itself.",
-                lessonRef: "Frequency Management: 'Most practitioners cap at 5-10 impressions per person per week.'",
+                why: "In this scenario the tighter cap slows delivery. Adjust the limit against the campaign goal and observed response.",
+                lessonRef: "Frequency Management: Review frequency and reach alongside campaign performance.",
                 nextStageId: "day4-segmentation-check",
               },
             ],
           },
           liveVariant:
-            "If running for real: set the cap inside the ad set's Delivery settings before publishing, and re-check delivered frequency in Ads Manager after 48 hours.",
+            "If running for real: check where your platform offers a cap for this campaign. Compare delivered frequency, reach, and performance after launch.",
         },
         {
           stageId: "day4-segmentation-check",
@@ -3571,7 +3571,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           budgetRemaining: "£3,520",
           decision: {
             prompt:
-              "CPV is running above the £0.02-0.03 benchmark and CTR is slightly under the 0.65% average. Three days in, what do you do?",
+              "CPV is above the scenario’s planning range of £0.02–£0.03 and CTR is slightly below its 0.65% planning estimate. Three days in, what do you do?",
             options: [
               {
                 id: "wait-and-log",
@@ -3579,8 +3579,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 verdict: "optimal",
                 outcome: "The campaign gets time to accumulate real signal before any judgment is made.",
                 why:
-                  "The lesson's benchmark table is a 2024-2025 average across $14.32B in spend, not a day-3 pass/fail line. A handful of days of auction data is too small a sample to separate a slow start from a real problem.",
-                lessonRef: "How the Auction Works: 2024-2025 benchmark numbers table (Average CPV $0.02-$0.03, Average CTR ~0.65%)",
+                  "These figures are assumptions for this campaign scenario. Check spend, view volume and tracking before using the early CPV and CTR figures to decide whether to change the campaign.",
+                lessonRef: "How the Auction Works",
                 nextStageId: "day10-creative-check",
               },
               {
@@ -3591,7 +3591,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                   "CPV climbs further above benchmark with no more evidence the extra spend buys better performance, and £3,520 in remaining budget now funds an unproven fix.",
                 why:
                   "Changing the bid on day 3 answers a question the data can't ask yet: three days of impressions isn't enough to know if the current bid is actually the problem.",
-                lessonRef: "How the Auction Works: benchmark numbers are drawn from full-flight averages, not early-day snapshots",
+                lessonRef: "How the Auction Works",
                 nextStageId: "day10-creative-check-costly",
               },
               {
@@ -3602,7 +3602,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                   "The campaign loses its accumulated auction data and restarts cold, spending the first £480 for nothing.",
                 why:
                   "A CPV slightly above benchmark on day 3 is not evidence the targeting itself is wrong; pausing throws away the only data collected so far.",
-                lessonRef: "How the Auction Works: benchmark table",
+                lessonRef: "How the Auction Works",
                 nextStageId: "day10-creative-check-costly",
               },
             ],

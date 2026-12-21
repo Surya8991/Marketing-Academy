@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Goodhart's Law: When Metrics Become Targets
 
-Goodhart’s law grew out of monetary policy. Its practical warning is that when people optimize a measure, the measure can become a weaker guide to the outcome it was meant to represent.
+Goodhart’s law grew out of monetary policy. Charles Goodhart formulated it in the 1970s, and anthropologist Marilyn Strathern published the familiar restatement in 1997. Its practical warning is that when people optimize a measure, it can become a weaker guide to the outcome it was meant to represent. [Oxford research archive](https://ora.ox.ac.uk/objects/uuid%3Ae5fe165e-18aa-4d38-b4b3-a24287be19e1/files/sqf85nb34z#page=5)
 
 ## Quick Summary
 
@@ -90,7 +90,7 @@ Three design rules make metrics more resistant to Goodhart:
 Amazon's marketing organization is famous for tracking many small metrics but escalating on very few. The reason: the smaller metrics are diagnostic (they help teams debug what is happening), but only the escalated few are targets. Diagnostic metrics do not trigger Goodhart because no one is optimizing them.
 </Callout>
 
-## A Real Example
+## A Fictional Sales Quota
 
 In a fictional B2B team, a quota of 400 sales-qualified leads starts from 200 per month and a 22% close rate, or 44 expected wins.
 
@@ -98,7 +98,7 @@ Six months later the team logs 380 qualified leads and an 11% close rate, or abo
 
 After revising the criteria and adding a 20% minimum close-rate guardrail, the team records 290 qualified leads and a 24% close rate, or about 70 expected wins. Compare revenue separately using actual contract values.
 
-The lesson: not "SQLs are bad" but "SQLs alone are gameable." The paired metric survived Goodhart.
+Track both lead volume and close rate. If the team changes who qualifies, check whether the new definition still predicts sales.
 
 ## Common Marketing Goodhart Failures
 

@@ -2617,10 +2617,10 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Given ThredUp's current stage conversion rates, traffic volume, and average order value, forecast the revenue impact of closing the gap between the worst-performing stage and a realistic industry benchmark, and build the business case for prioritizing that fix.",
+        "Use the simulated funnel to forecast the value of a checkout improvement. Compare current results with a prior period, then explain what must hold true for the forecast to be useful.",
       companyId: "thredup",
       scenario:
-        "You're a growth analyst at ThredUp building the Q3 roadmap pitch. Three teams each want dev resources for a different funnel fix, and you have to make the revenue case for the one that matters most.",
+        "In this ThredUp simulation, start with a site-wide snapshot. Then study the subset of customers who use the cart. The site-wide order count also includes orders from other purchase paths.",
       brief:
         "Calculate the overall funnel conversion rate, compare the worst stage to a realistic benchmark, then translate the gap into a dollar forecast.",
       mode: "diagnostic",
@@ -2698,9 +2698,9 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Translating a conversion-rate fix into a revenue forecast",
           lessonAnchor: "the-one-line-takeaway",
           theoryRecap:
-            "The lesson's one-line takeaway is to find the single step where most people leave, fix that one thing first. The revenue case is what makes that priority visible to non-analytics stakeholders.",
+            "Estimate how many extra orders a change could generate. Keep the starting volume, later conversion rate and average order value visible so the team can challenge those assumptions.",
           question:
-            "If cart-to-checkout moves from 22% to a practice target of 40%, estimate the added monthly orders and revenue using the following stage\u2019s conversion rate and the $65 average order value.",
+            "For the segment with 28,000 monthly cart starts, model checkout start rates of 30% and 40% against a baseline of 22%. Use a 71% checkout completion rate and a $65 average order value.",
           toolName: "Google Sheets",
           where: "The same sheet, model the forecast with a before/after column.",
           procedure: [
@@ -2709,7 +2709,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
             "Present the forecast as a monthly revenue range, not a single overstated point estimate",
           ],
           outputSample:
-            "Cart starts: 28,000 per month\nAdditional checkout starts: 28,000 \u00d7 (40% \u2212 22%) = 5,040\nEstimated additional orders: 5,040 \u00d7 71% \u2248 3,578\nEstimated additional revenue: approximately $232,596",
+            "At 30%, the extra 2,240 checkout starts yield an estimated 1,590.4 orders. At 40%, the extra 5,040 starts yield 3,578.4 orders. Multiply the unrounded estimates by $65 for a monthly revenue range of $103,376 to $232,596.",
           healthy:
             "The forecast ships as a range with the calculation shown, so finance can sanity-check the assumption instead of taking the number on faith.",
           unhealthy:
@@ -2757,10 +2757,10 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page revenue forecast memo with a before/after funnel model, a shown-math dollar estimate, and a prioritization recommendation for the Q3 roadmap.",
       sampleOutput:
-        "Instacart, revenue forecast memo (excerpt)\n\nTARGET STAGE: browse -> item page, 41% vs a realistic 55-60% benchmark\nFORECAST: closing the gap at current traffic volume adds an estimated $184,000-$210,000 in monthly order value\nRECOMMENDATION: prioritize this over the checkout-page redesign, which has a smaller benchmark gap",
+        "Sample Q3 memo. For 28,000 monthly cart starts, moving from 22% to 30–40% would add 2,240–5,040 checkout starts. At 71% completion and $65 per order, that represents $103,376–$232,596 in additional monthly revenue. Test the change before treating the forecast as realized revenue.",
       successCriteria: [
-        "Correctly calculates overall funnel conversion rate and compares it to the cited industry benchmark",
-        "Identifies the stage with the largest benchmark-relative gap, not just the largest raw drop",
+        "Calculates the site-wide order rate and compares it with the stated earlier period.",
+        "Explains why a gap in cart progression matters using the number of additional orders it could produce.",
         "Produces a shown-math revenue forecast, not an unexplained point estimate",
       ],
       portfolioReady: true,

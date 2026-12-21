@@ -216,18 +216,18 @@ export const TRACK_QUIZZES: Record<string, Quiz[]> = {
       explanation: "Since Google indexes based on the mobile version under mobile-first indexing, any content, links, or schema missing from mobile is simply not seen, no matter how complete the desktop version is. This is a parity problem, not a speed or markup issue.",
     },
     {
-      question: "A technical SEO audit finds: robots.txt blocking GPTBot, no HSTS header configured, and 40 near-identical thin partner pages. Which fix sequence has the highest leverage-to-effort ratio first?",
+      question: "A page should be available in ChatGPT Search, but robots.txt blocks OAI-SearchBot. The team wants to keep GPTBot blocked for training. Which change addresses this search-access issue?",
       options: [
-        "Consolidate the thin pages first, since content always matters most.",
-        "Fix robots.txt to unblock AI crawlers first, it's the fastest, cheapest, most reversible action, and a blocked crawler means zero visibility potential regardless of anything else.",
-        "Add HSTS first, since security always takes priority.",
-        "Do all three simultaneously with no particular order.",
+        "Allow GPTBot and leave the OAI-SearchBot block in place.",
+        "Allow OAI-SearchBot on the intended public pages and keep GPTBot governed by the separate training policy.",
+        "Block ChatGPT-User and leave the search crawler blocked.",
+        "Add the page to the sitemap while keeping the same crawl block.",
       ],
       correct: 1,
-      explanation: "A blocked crawler structurally prevents any citation or indexing regardless of content quality, making it the highest-leverage fix. Consolidating thin pages and adding HSTS still matter, but neither compounds if the crawler can't reach the site in the first place.",
+      explanation: "OpenAI lets sites control OAI-SearchBot and GPTBot independently. Search crawler access addresses this crawl block, but indexing and citations are separate outcomes.",
     },
     {
-      question: "Log file analysis shows GPTBot and PerplexityBot are reaching a site's key pages, but AI Overview citations are still flat. Schema markup was validated as correct. What should the audit check next?",
+      question: "Googlebot can reach the key pages and the markup is valid. Which audit step would tell you whether the pages add useful evidence for a reader?",
       options: [
         "Nothing else, if crawlers can reach the pages, the job is done.",
         "Whether the content itself is 'commodity' (generic, easily replicated) versus offering genuine original data or expertise, since crawl access alone doesn't guarantee citation.",
@@ -235,7 +235,7 @@ export const TRACK_QUIZZES: Record<string, Quiz[]> = {
         "Whether the site uses HTTPS.",
       ],
       correct: 1,
-      explanation: "Crawl access is necessary but not sufficient. If AI crawlers can reach the content but it's generic and easily found elsewhere, it won't be preferred for citation. The next diagnostic step is content differentiation, not more technical access work.",
+      explanation: "Crawl access and valid markup alone cannot predict citations. Compare the page with existing answers and check whether the reader can verify its added evidence.",
     },
     {
       question: "An enterprise site is migrating to a new domain and consolidating three subdomains. Which sequencing mistake most commonly causes both ranking AND AI citation loss?",
@@ -3311,7 +3311,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "It limits tests to a single segment of users to protect database security",
       ],
       correct: 1,
-      explanation: "Traditional A/B testing splits traffic equally (50/50) and holds it constant until statistical significance is reached, which loses potential conversions on the underperforming variant. Multi-armed bandit algorithms dynamically route more traffic to the winning variant as data accumulates, optimizing conversion rates during the test itself.",
+      explanation: "In a planned fixed-horizon A/B test, traffic allocation stays fixed through the agreed analysis point. Bandits adapt allocation as outcomes accumulate to balance exploration and potential reward.",
     },
     {
       question: "What is the 'cold-start trap' in AI recommendation systems, and how can marketers mitigate it?",
@@ -8244,15 +8244,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Payment settles this cart. A later unrelated cart may still qualify.",
     },
     {
-      question: "What timing change did Klaviyo describe in the Every Man Jack case?",
+      question: "What change did Klaviyo’s Every Man Jack case describe for planned reorder reminders?",
       options: [
         "Replacing fixed-delay reorder messages with predictions of a customer’s next order date.",
-        "By replacing all text-based emails with high-resolution, image-only campaigns.",
-        "By acquiring third-party customer lists to triple the size of their automation database.",
-        "By offering a permanent 50% discount to all subscribers in their welcome flows.",
+        "Replacing all text-based emails with high-resolution, image-only campaigns.",
+        "Acquiring third-party customer lists to triple the size of their automation database.",
+        "Offering a permanent 50% discount to all subscribers in their welcome flows.",
       ],
       correct: 0,
-      explanation: "Klaviyo reports 25% year-over-year growth in flow revenue. Its case does not isolate the timing change’s contribution.",
+      explanation: "Klaviyo reported that predictive segments generated 12.4% of Klaviyo-attributed revenue in 90 days. It described predicted reorder reminders separately as planned work.",
     },
     {
       question: "What triggered loyalty messages in the Callie’s Hot Little Biscuit case?",
@@ -15454,7 +15454,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "robots.txt guarantees a page is removed from search results, while noindex only suggests it.",
       ],
       correct: 0,
-      explanation: "robots.txt is a crawl directive; it instructs search engines where they are not allowed to crawl on your server. A noindex meta tag is an indexing directive; it must be parsed in the HTML, instructing the search engine not to include the page in its index. If a page is blocked in robots.txt, Googlebot cannot crawl it to see a noindex tag.",
+      explanation: "robots.txt controls crawler access. A disallowed URL can still appear in search results if Google discovers it elsewhere. To use a noindex tag, allow Googlebot to crawl the URL and read it.",
     },
     {
       question: "What is the main purpose of a canonical tag (rel='canonical') in technical SEO?",
@@ -16559,26 +16559,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Compare measurable outcomes for similar posts. An overall benchmark does not isolate format effects on your account.",
     },
     {
-      question: "Where should you put a link when the purpose of a post is a site visit?",
+      question: "How should you test where to put a link when the goal is a site visit?",
       options: [
-        "It deletes the post automatically; links must be sent via direct message only",
-        "Put it where a reader can find it and measure the clicks",
-        "It boosts organic reach by 2.5x to encourage outbound traffic",
-        "It requires a verification badge to display the link",
+        "Send the link only by direct message",
+        "Compare easy-to-find placements on similar posts and measure clicks and qualified visits",
+        "Choose the placement based only on impressions",
+        "Assume one placement works the same way for every audience",
       ],
       correct: 1,
-      explanation: "Make the destination easy to use and track actual visits instead of assuming a ranking penalty.",
+      explanation: "Use comparable topics and posting windows. Measure visits that serve the goal alongside impressions and clicks.",
     },
     {
-      question: "What is the 'reply game' and how can it be used as a free growth lever on X?",
+      question: "How can a brand contribute to relevant conversations on X?",
       options: [
-        "Using automated bots to comment on trending political hashtags",
-        "Replying substantively to posts from larger accounts in your niche to drive profile visits",
-        "Sending direct messages to every follower requesting a retweet",
-        "Leaving comments on your own posts every 5 minutes to artificial inflate metrics",
+        "Use automated bots to comment on trending political hashtags",
+        "Reply with a useful example or answer in a thread your audience reads",
+        "Send direct messages to every follower requesting a retweet",
+        "Leave comments on your own posts every 5 minutes to artificially inflate metrics",
       ],
       correct: 1,
-      explanation: "The reply game involves commenting with genuine value on posts of larger accounts (50k-500k followers) in your target niche. High-value replies build visibility, trigger profile visits, and drive follower growth organically.",
+      explanation: "Contribute something relevant and track useful follow-up or resolved questions. Account size alone does not tell you whether a reply will help.",
     },
     {
       question: "What should you compare when testing X and Meta ads?",
@@ -16592,15 +16592,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Use a pilot with comparable goals before inferring that one platform is cheaper for your campaign.",
     },
     {
-      question: "What is the recommended content mix ratio (the 70/20/10 rule) for a brand building an X presence?",
+      question: "What starting split does the lesson use in its sample 10-post pilot?",
       options: [
         "70% multimedia video, 20% text posts, 10% quote-posts and replies",
-        "70% text-only posts, 20% multimedia, 10% quote-posts and replies as original content",
+        "Seven text-led posts, two multimedia posts and one quote-post or reply",
         "70% link posts to drive traffic, 20% text, 10% video",
         "70% replies to larger accounts, 20% original text, 10% paid promotion",
       ],
       correct: 1,
-      explanation: "The lesson's 70/20/10 rule allocates 70% to text-only posts (the highest-engagement format), 20% to short vertical video and visuals, and 10% to quote-posts/replies with a strong added POV.",
+      explanation: "The 70/20/10 split is a sample planning mix. Record link placement separately and adjust the mix based on results for your goals.",
     },
   ],
 
@@ -19742,9 +19742,9 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
     {
       question: "Why should CLV - not just first-purchase revenue - guide how much a company spends to acquire a customer?",
-      options: ["Because first-purchase revenue is hard to measure accurately", "Because a customer's total future value justifies higher acquisition investment than the initial transaction alone suggests", "Because CLV is easier to calculate than CPA", "Because regulators require CLV-based budgeting"],
+      options: ["Because first-purchase revenue is hard to measure accurately", "Because expected profit from later purchases can change how much the company can afford to spend", "Because CLV is easier to calculate than CPA", "Because regulators require CLV-based budgeting"],
       correct: 1,
-      explanation: "If you only value customers by their first purchase, you chronically underinvest in acquisition. CLV reveals that spending more to acquire high-retention customers is often the correct economic decision.",
+      explanation: "Estimate future customer gross profit by cohort, then compare it with acquisition cost and payback time before setting a spending ceiling.",
     },
     {
       question: "Which email strategy is a reasonable candidate for a test aimed at increasing repeat purchases?",
@@ -19767,7 +19767,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The customer with higher revenue always has higher CLV regardless of margin",
       ],
       correct: 1,
-      explanation: "Running CLV on revenue alone without the gross margin multiplier inflates the numbers and can make you optimize toward high-revenue, low-margin outcomes while believing you're optimizing profitability.",
+      explanation: "Revenue CLV estimates sales. Multiplying by gross margin approximates gross profit and shows why the two customers contribute different amounts before acquisition and other costs.",
     },
   ],
 
@@ -21425,7 +21425,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "AI that supports multiple human languages in a single response",
       ],
       correct: 1,
-      explanation: "Multimodal AI processes and generates across modalities. For marketing, this means briefing an AI with text and receiving a visual concept, analysing the emotional content of a competitor's video, or generating social media image variations at scale - tasks impossible for text-only models.",
+      explanation: "A multimodal model accepts or produces more than one type of data. Check the selected model’s supported input and output formats before planning your workflow.",
     },
     {
       question: "A brand wants to use AI-generated images in an advertising campaign. Which concern should the legal and marketing teams address first?",
@@ -23770,10 +23770,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
     {
       question: "A hypothetical button test starts with a 30% prior and has a likelihood ratio of two. What is the posterior probability?",
       options: [
-        "The developers refused",
+        "About 30%, because the prior always stays fixed",
         "About 46%, because prior odds of 3:7 become 6:7",
-        "The p-value was above 0.05",
-        "Blue was aesthetically preferred",
+        "About 60%, because the likelihood ratio doubles the prior probability",
+        "About 67%, because the likelihood ratio alone determines the posterior",
       ],
       correct: 1,
       explanation: "A 30% prior corresponds to odds of 3:7. Multiplying by two gives 6:7, so posterior probability is 6/13.",
@@ -23825,15 +23825,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A targeted measure can lose its relationship with the intended outcome. Check whether the target and outcome still move together.",
     },
     {
-      question: "The B2B SaaS SQL example (200 -> 380 SQLs, close rate 22% -> 11%) illustrates what?",
+      question: "In the fictional sales example, qualified leads rise from 200 to 380 while the close rate falls from 22% to 11%. What should the team learn?",
       options: [
         "That SDR training was inadequate",
-        "That the SQL count target was a classic Goodhart failure; the fix was pairing it with a close-rate guardrail",
+        "Lead volume alone can reward weaker qualification. Track close rate alongside it.",
         "That B2B SaaS should not use SQL metrics",
         "That the sales team should have been fired",
       ],
       correct: 1,
-      explanation: "Not the team's fault; they responded rationally to the incentive. The redesigned metric (SQLs where close rate stays above 20%) was Goodhart-resistant because gaming it required lowering close rate, now the guardrail.",
+      explanation: "The team expects about 42 wins, down from 44. A minimum close rate flags the decline so the team can investigate what changed.",
     },
     {
       question: "Which is NOT one of the three Goodhart-resistance design rules?",
@@ -26471,7 +26471,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
     {
       question: "How should a marketer find decaying pages in Google Search Console, per the lesson?",
       options: [
-        "Compare the last six months to the previous six months, sorted by clicks lost",
+        "Compare similar periods, using year-over-year dates for seasonal topics, then sort by clicks lost",
         "Look only at pages with a bounce rate above 70%",
         "Filter for pages older than five years",
         "Sort all pages by keyword count",
@@ -29609,7 +29609,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "In the lesson's before-and-after example, what specifically made the 'after' version usable by a reporter?",
       options: [
         "It used more exciting adjectives like 'revolutionary' and 'game-changing'",
-        "It named the who, what, when, and scale (Acme Corp, Version 4.0, July 22 2026, 10,000 SKUs) in two sentences with almost no editing needed",
+        "It named the company, product change, rollout date, and intended audience in two sentences",
         "It was twice as long as the original draft",
         "It removed the company name to stay neutral",
       ],
@@ -29620,12 +29620,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say the boilerplate section of a press release is for, and how should it be handled across releases?",
       options: [
         "It should be rewritten for every release to match that release's specific news",
-        "It is a fixed, one-paragraph 'About [Company]' description reused verbatim across every release, placed just before the media contact line",
+        "It gives readers a short description of the company near the end, before the media contact",
         "It should be placed at the very top of the release, before the headline",
         "It is optional and can be skipped if the release is already long enough",
       ],
       correct: 1,
-      explanation: "The lesson defines the boilerplate as a fixed paragraph reused verbatim release after release, sitting at the end just before the media contact, and notes that skipping any structural section, boilerplate included, makes a release read as unfinished to a scanning editor.",
+      explanation: "A boilerplate gives readers reusable company background. A predictable order helps them find the background and media contact quickly.",
     },
   ],
 

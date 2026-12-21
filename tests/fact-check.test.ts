@@ -82,3 +82,47 @@ for (const file of batches) {
     }
   });
 }
+
+// Preserve the first pass as a historical record. U numbers count only the
+// unverified rows in a report, in reading order across its lessons.
+test("second review accounts for each original unverified group in B06–B137", () => {
+  const expected = new Map<string, { lesson: string; claim: string }>();
+  for (let n = 6; n <= 137; n++) {
+    const batch = "B" + String(n).padStart(2, "0");
+    let ordinal = 0;
+    let lesson = "";
+    for (const line of read("claude-blog-" + batch + ".md").split(/\r?\n/)) {
+      const heading = line.match(/^## ([\w-]+\/[\w-]+)\s*$/);
+      if (heading) lesson = heading[1];
+      const match = line.match(/^\| [\d,]+ \| ([^|]+) \| U \| N\/A \|/);
+      if (!match) continue;
+      assert.ok(lesson, batch);
+      expected.set(batch + "-U" + String(++ordinal).padStart(2, "0"), { lesson, claim: match[1].trim() });
+    }
+  }
+  assert.equal(expected.size, 1165);
+  const files = readdirSync(root + "/rechecks").filter(f => /^part\d+\.jsonl$/.test(f));
+  const owners = new Map<string, string>();
+  for (const file of files) {
+    for (const line of read("rechecks/" + file).trim().split(/\r?\n/)) {
+      const row = JSON.parse(line);
+      const { id, lesson, claim, status, evidence } = row;
+      assert.deepEqual(expected.get(id), { lesson, claim }, file + " unknown, duplicate or mismatched " + id);
+      expected.delete(id);
+      assert.equal(owners.get(lesson) ?? file, file, lesson);
+      owners.set(lesson, file);
+      assert.ok(["V", "P", "C", "D", "U"].includes(status), id);
+      assert.ok([row.search, row.finding, row.action].every(s => typeof s === "string" && s.trim()), id);
+      assert.equal(typeof row.edited, "boolean", id);
+      assert.match(row.reviewedOn, /^\d{4}-\d{2}-\d{2}$/, id);
+      assert.ok(Array.isArray(evidence), id);
+      if (["V", "P", "C"].includes(status)) assert.ok(evidence.length, id);
+      for (const source of evidence) {
+        assert.ok(["http:", "https:"].includes(new URL(source.url).protocol), id);
+        assert.ok([1, 2, 3].includes(source.tier), id);
+        assert.ok(source.quote.trim() && source.quote.trim().split(/\s+/).length <= 25, id);
+      }
+    }
+  }
+  assert.equal(expected.size, 0, "missing rechecks: " + [...expected.keys()].slice(0, 5).join(", "));
+});

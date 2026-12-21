@@ -11,11 +11,11 @@ export const lessonMeta = {
 
 Technical SEO is the work you do so search engines can actually find, read, and store your pages, before any content writing or link-building even starts. Think of it as the plumbing of your website.
 
-Even if you have the best content in your industry, Google cannot rank a page it cannot access. Technical SEO removes the invisible barriers that stop search engines from doing their job.
+Google can discover a URL through links even when it cannot read the page. Check what Googlebot can retrieve before you rewrite the content.
 
 ## Quick Summary
 
-- Google sends automated programs called "crawlers" to visit your site. If they hit a wall, your pages never get indexed, and you never rank.
+- Google sends automated programs called crawlers to retrieve pages. Check crawl access and indexing separately when a page is missing from search.
 - Six pillars cover most of technical SEO: crawlability, indexability, sitemaps, robots.txt, canonical tags, and JavaScript rendering.
 - Use Core Web Vitals to diagnose loading, responsiveness, and layout stability.
 - Check whether search crawlers can reach and render important content.
@@ -23,9 +23,9 @@ Even if you have the best content in your industry, Google cannot rank a page it
 
 ## Why Technical SEO Is the Foundation
 
-Every other SEO effort, writing great content, earning backlinks, optimizing titles, only works if Google can crawl and index your pages in the first place.
+Start with the URL you want people to find. Can Googlebot fetch it, and has Google indexed the content?
 
-Here is the chain: if Googlebot cannot reach a page, it is never crawled. If it is crawled but blocked from indexing, it never appears in search results. If it appears in search results but loads slowly on mobile, users bounce before they read anything.
+Googlebot needs crawl access to retrieve a page's content. As [Google's robots.txt guide](https://developers.google.com/search/docs/crawling-indexing/robots/intro) explains, a URL blocked from crawling can still appear in search results when other pages link to it. Check mobile performance separately to see how quickly visitors can use the page.
 
 Technical SEO fixes problems at each stage of that chain.
 
@@ -65,7 +65,8 @@ A page can be crawled but still excluded from Google's index. Common causes:
 - A `noindex` meta tag in the page's HTML tells Google: "crawl this, but do not store it"
 - A `noindex` directive in the HTTP response header does the same thing
 - A canonical tag can signal a preferred version of a duplicate URL
-- The page is blocked by robots.txt (though Google may still index it if other sites link to it)
+
+For [Google to see a `noindex` rule](https://developers.google.com/search/docs/crawling-indexing/block-indexing), the crawler needs access to the page. Blocking the same URL in robots.txt can hide that rule from Googlebot.
 
 ### 3. Sitemaps
 
@@ -133,17 +134,17 @@ The fix: use server-side rendering (SSR) or static site generation (SSG) for any
   nodes={{
     "A": "Googlebot arrives",
     "B": "robots.txt allows?",
-    "Z": "Page skipped",
+    "Z": "Fetch skipped, URL may still appear",
     "C": "Page crawled",
     "D": "JavaScript page?",
-    "E": "Second-wave JS render",
-    "F": "HTML parsed immediately",
+    "E": "JavaScript rendering",
+    "F": "Check page directives",
     "G": "noindex tag?",
     "Y": "Crawled but not indexed",
     "H": "Canonical present?",
-    "I": "Signals sent to canonical URL",
-    "J": "Page added to index",
-    "K": "Page eligible to rank"
+    "I": "Google evaluates the preference",
+    "J": "Google decides whether to index",
+    "K": "If indexed, page may rank"
   }}
   decisions={["B","D","G","H"]}
   edges={[

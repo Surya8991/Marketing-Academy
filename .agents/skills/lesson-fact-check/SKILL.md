@@ -5,7 +5,7 @@ description: Verify Marketing Academy lesson claims, document evidence and recon
 
 # Marketing Academy lesson review
 
-Read AGENTS.md Rules 11, 40, 83, 98–100 and the current phase in docs/FIX_PLAN_2026-12-21.md. Use local MDX and canonical category/slug keys. For a queue batch take the first four unchecked keys in docs/fact-check/QUEUE.md unless the user specifies another scope.
+Read AGENTS.md Rules 11, 40, 83, 98–101 and the current phase in docs/FIX_PLAN_2026-12-21.md. Use local MDX and canonical category/slug keys. For a queue batch take the first four unchecked keys in docs/fact-check/QUEUE.md unless the user specifies another scope.
 
 ## Inspect the evidence
 
@@ -34,3 +34,10 @@ Run node --import tsx --test tests/fact-check.test.ts tests/seo-data.test.ts tes
 3. After an edit, read the remaining headings, diagrams, example answers, quizzes, resource notes and project scoring criteria. Search for the old number, words and unit across the project. A study of personalized calls to action cannot establish the effect of changing the wording alone. A before-and-after change does not establish incremental impact. Label any classroom benchmark as an assumption and recalculate the answer.
 4. Keep useful teaching depth when removing claims. Replace a weak anecdote with a sourced example or a clearly labeled exercise. Use strict JSON inside VerticalFlow nodes, decisions and edges. Run the vertical-flow test alongside the fact-check, SEO and project tests. Recheck original answer positions and read every revised option against the question.
 5. Check generated heading IDs after changing a heading. Match the lesson's real heading in each project step. Inspect a production build for body links, FAQ answers, structured data, quiz and player availability. Regenerate dates after committing substantive lesson batches. The date generator treats changes to more than 100 lessons in one commit as a site-wide sweep.
+
+## Revisit an unverified group
+
+1. Preserve the original report. Assign IDs by counting U rows within each batch, across all lesson headings. Read the named claim and the section at the original revision. Record any mismatch between the original lines and the claim label.
+2. Follow the verdict definitions in [the second review](../../../docs/fact-check/rechecks/README.md). Verify each element of a compound claim. Identify the precise contradiction for C, the unsupported remainder for P and the remaining evidence gap for U. Use D for exercises whose assumptions or logic you checked. Keep mixed real and hypothetical groups separate from pure exercises.
+3. Trace the conclusion through worked examples, project scoring, track questions and incorrect choices as well as the correct answer. Keep training permissions distinct from search access, gross benefits distinct from net returns, and an observed association distinct from a causal claim. Check every renamed heading with the project test, even if a legacy HTML ID remains.
+4. Reconcile all review IDs against the original reports in `tests/fact-check.test.ts`. Check the rendered body, FAQ, narration script and player. Compare each recorded source hash and any paused queue entries with the current MDX, including resource notes. Preserve unrelated jobs.

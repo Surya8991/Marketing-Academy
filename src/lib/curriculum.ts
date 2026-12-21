@@ -240,7 +240,7 @@ export const CATEGORIES: Category[] = [
       { slug: "linkedin", title: "LinkedIn Marketing: Profiles and Company Pages", level: "Intermediate", summary: "Set up a credible company Page, connect it to employee profiles and test the path from a LinkedIn visit to a qualified enquiry." },
       { slug: "linkedin-algorithm-2026", title: "LinkedIn Algorithm & Content Strategy in 2026", level: "Intermediate", summary: "The platform got wordier, hashtags stopped mattering, and semantic ranking changed what actually earns reach." },
       { slug: "linkedin-post-anatomy", title: "The LinkedIn Post Anatomy Framework", level: "Intermediate", summary: "Hook, proof of pain, credibility line, framework, analogy, reframe, then a question worth answering." },
-      { slug: "youtube", title: "YouTube Playbook", level: "Intermediate", summary: "The only social platform where content compounds for years." },
+      { slug: "youtube", title: "YouTube Playbook", level: "Intermediate", summary: "Build a video library that can continue attracting viewers through YouTube search and recommendations." },
       { slug: "x-twitter", title: "X (Twitter) Playbook", level: "Intermediate", summary: "Real-time conversation, niche audiences, and how to use it well." },
       { slug: "pinterest", title: "Pinterest Marketing", level: "Intermediate", summary: "The visual search engine the rest of the internet forgets." },
       { slug: "threads", title: "Threads Playbook", level: "Intermediate", summary: "Meta's Twitter, and how it actually rewards content very differently." },

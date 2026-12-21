@@ -3414,48 +3414,48 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "x-twitter-cadence-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The Cadence Audit: Scoring a Week of Posts Against the 70/20/10 Rule",
+      title: "The Cadence Audit: Compare a Sample Week With a 70/20/10 Mix",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real week's posting log for a B2B SaaS X account, classify every post by format, calculate the actual content mix against the 70/20/10 rule, and flag every post that breaks the no-link-in-the-main-post rule.",
+        "Use a fictional posting log to calculate the mix and design a test of link placement.",
       companyId: "mailchimp",
       scenario:
-        "You're auditing the X account for a secondary product line at Mailchimp before next week's content calendar gets locked in.",
+        "Imagine you are planning next week’s posts for a Mailchimp product team. The log is fictional.",
       brief:
-        "Classify each of the 12 posts by format (text-only, multimedia, quote/reply), calculate the real mix, and find the fastest single fix.",
+        "Classify all 12 posts, calculate the mix, and design a link placement test for posts meant to drive visits.",
       mode: "diagnostic",
       conceptsCovered: [
-        "The 70/20/10 content mix",
-        "Links in the main post suppress reach",
+        "A sample 70/20/10 format mix",
+        "Testing link placement",
       ],
       steps: [
         {
           stepId: "step-1-classify-and-calculate-mix",
-          concept: "The 70/20/10 content mix",
-          lessonAnchor: "step-2-content-mix-the-702010-rule-for-x",
+          concept: "A sample 70/20/10 format mix",
+          lessonAnchor: "step-2-test-a-sample-content-mix",
           theoryRecap:
-            "The lesson's Step 2 sets a target mix of 70% text-only posts, 20% multimedia (short video, charts, screenshots), and 10% quote-posts or replies as original content.",
+            "Step 2 gives one starting mix: 70% text-led, 20% multimedia, and 10% quote-posts or replies. Record link placement separately from format.",
           question:
-            "Of 12 posts logged this week (7 text-only, 1 short video, 1 screenshot, 2 link posts, 1 quote-post), what's the actual mix in percentages, and which category is furthest off target?",
+            "The sample week has 12 posts: seven text posts without links, two text posts with links, one short video, one screenshot and one quote-post. What was the mix, and which share differed most from the sample mix?",
           toolName: "Google Sheets",
           where: "Import the 12-row posting log, add a 'format' column",
           procedure: [
-            "Tag each row: text-only, multimedia, or quote/reply-as-content",
-            "Note that the 2 link posts don't fit any of the three categories at all, since link posts aren't part of the 70/20/10 mix",
-            "Calculate the percentage for each of the three legitimate categories out of the 10 posts that do fit the framework",
-            "Compare against the 70/20/10 target and flag the largest gap",
+            "Assign one format per row: quote/reply first, then multimedia, then text-led",
+            "Record whether a post has a link and where it appears in a separate column",
+            "Divide each format count by all 12 posts",
+            "Compare each share with the sample split and report the largest percentage-point difference",
           ],
           outputSample:
-            "10 posts fit the framework (2 link posts excluded, see Step 2):\nText-only: 7/10 = 70% (on target)\nMultimedia: 2/10 = 20% (on target)\nQuote/reply-as-content: 1/10 = 10% (on target)\n\nThe format mix is actually healthy. The real problem is the 2 posts that don't belong in any category.",
-          healthy: "The three legitimate categories land close to 70/20/10, and any posts outside the framework get flagged separately rather than folded into the mix.",
-          unhealthy: "Counting link posts as 'text-only' because they contain some text hides the real problem, that those posts shouldn't exist in this format at all.",
+            "Text-led: 9/12 = 75.0%\nMultimedia: 2/12 = 16.7%\nQuote/reply: 1/12 = 8.3%\nText-led differs most from the sample mix, by 5 percentage points. The two text-led posts with links are included in the denominator.",
+          healthy: "Each post has one format, the percentages use all 12 posts, and link placement is recorded separately.",
+          unhealthy: "Removing the two linked posts from the denominator changes the reported mix and hides what was actually published.",
           interpret:
-            "A healthy-looking content mix can still hide a structural problem if the wrong posts get folded into the wrong bucket during counting.",
+            "Compare the mix with the sample plan to see what differs. Check the results against your goals before changing formats.",
           soWhat: [
             {
-              symptom: "Content mix percentages look fine but engagement is still flat",
-              action: "Check whether posts outside the three legitimate formats are being miscounted into the mix instead of flagged separately",
+              symptom: "Format totals do not add up to the 12 posts in the log",
+              action: "Check for missing or duplicate format labels and record links in a separate column",
               effort: "5 min",
             },
           ],
@@ -3463,29 +3463,29 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-flag-link-posts",
-          concept: "Links in the main post suppress reach",
+          concept: "Testing link placement",
           lessonAnchor: "step-5-timing-and-cadence",
           theoryRecap:
-            "The lesson's Step 5 and Common Mistakes sections both name the same rule: never post a link in the main tweet, since external links suppress reach. The fix is to post the hook alone, then add the link in the first reply.",
+            "Step 5 compares a link in the main post with a link in a follow-up reply for posts designed to drive visits.",
           question:
-            "The 2 link posts both put the URL directly in the main post. What's the single fastest fix, and does it require rewriting the post copy at all?",
+            "How would you compare these placements using comparable product-update posts? Which metric would guide your decision?",
           toolName: "Google Sheets",
-          where: "Same sheet, filter to the 2 flagged link posts",
+          where: "In the same sheet, tag the two example URLs and add columns for the planned test",
           procedure: [
-            "Confirm both flagged posts have a URL inside the main post body, not in a reply",
-            "Note the fix requires no new copy, only moving the existing URL out of the main post and into a pinned first reply",
-            "Estimate the impression lift using the lesson's own framing (this one change alone can double impressions on the same content)",
+            "Record where the URL appeared in each of the two example posts",
+            "Draft matching versions for future posts with the URL either in the post or in a follow-up reply, using tagged URLs",
+            "Use comparable posting windows, then record impressions, outbound clicks and qualified visits after the same interval",
           ],
           outputSample:
-            "Post 4 (product update): URL in main post -> move to first reply, pin it, no copy change needed.\nPost 9 (blog link): URL in main post -> same fix.\nEstimated fix effort: under 5 minutes per post, zero new writing required.",
-          healthy: "Every post with a URL keeps the URL out of the main post entirely, in a pinned first reply instead.",
-          unhealthy: "A post reads fine and gets engagement, but its reach is quietly capped because the algorithm suppresses any post carrying an external link.",
+            "Posts 4 and 9 put their URLs in the post. Plan comparable future product updates with the URL in the post versus a clearly labeled reply. Compare qualified visits over the same window and retain impressions and clicks for context.",
+          healthy: "Both placements are easy to find and the test has a defined traffic metric and observation window.",
+          unhealthy: "Comparing raw impressions on unrelated posts can mistake a topic or timing difference for a placement effect.",
           interpret:
-            "This is the single highest-leverage fix in the whole audit: it costs no new writing time and the lesson itself calls out that it can double impressions on unchanged content.",
+            "Keep the placement that serves the traffic goal in your test. Treat a small or uneven comparison as provisional.",
           soWhat: [
             {
-              symptom: "Product-update posts consistently underperform text-only posts of similar quality",
-              action: "Check whether the underperforming posts carry a URL in the main post instead of the first reply",
+              symptom: "One placement has more impressions but fewer qualified visits",
+              action: "Use the traffic goal to interpret the result and repeat the comparison if the posts differed substantially",
               effort: "5 min",
             },
           ],
@@ -3496,7 +3496,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Import the posting log, tag formats, and calculate the real content mix",
+            role: "Classify the fictional log, calculate format shares and plan a link placement comparison",
             why: "Free, filtering and percentage formulas are all this audit needs",
             required: true,
             lastVerified: "2026-08",
@@ -3505,13 +3505,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A completed content-mix scorecard (percentages against the 70/20/10 target) plus a list of every post that breaks the no-link-in-main-post rule and its one-line fix.",
+        "A format scorecard with all 12 posts, a comparison with the sample mix, and a link placement test plan with a metric and observation window.",
       sampleOutput:
-        "MVMT posting log audit (excerpt)\n\nContent mix: 6/9 text-only (67%), 2/9 multimedia (22%), 1/9 quote-post (11%) -- close to target.\n\nFlagged: 3 posts carry a URL in the main post body.\nFix: move each URL to a pinned first reply, no copy rewrite needed, estimated to roughly double impressions on those 3 posts.",
+        "Fictional Mailchimp practice log\n\nText-led: 9/12 (75.0%). Multimedia: 2/12 (16.7%). Quote/reply: 1/12 (8.3%).\n\nTwo text-led posts carry links. Compare in-post links with links in clearly labeled replies on future posts about similar topics. Record qualified visits after the same observation window.",
       successCriteria: [
-        "Correctly separates link posts from the three legitimate 70/20/10 categories instead of folding them in",
-        "Calculates accurate percentages against the target mix",
-        "Identifies the link-in-main-post issue as the fastest, lowest-effort fix",
+        "Classifies all 12 posts by format and tracks links separately",
+        "Calculates the correct percentages and identifies the largest difference from the sample mix",
+        "Compares link placements with a traffic metric and a consistent observation window",
       ],
       portfolioReady: true,
     },
@@ -3523,12 +3523,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Given a content brief for a DTC watch brand's new product angle, write a complete 4-post X thread using the hook/body/payoff structure per post, staying inside the text-only sweet spot and obeying the link-in-first-reply rule.",
+        "Write a four-post X thread for a fictional watch campaign. Give each post a hook, body and payoff and place the product link in a follow-up reply for this brief.",
       companyId: "mvmt-watches",
       scenario:
-        "You're the freelance X ghostwriter for MVMT, briefed to launch a thread about why the brand skips traditional watch marketing entirely.",
+        "Imagine MVMT asks you to write a watch thread around helping customers compare fit before they buy. This is a fictional brief.",
       brief:
-        "Write 4 posts, each with its own hook/body/payoff, that also work as a connected thread. Keep the main posts text-only, no images or links, and put any URL in the first reply.",
+        "Write four connected text posts without images or links, then put the product link in a separate reply. These are creative constraints for this exercise.",
       mode: "build",
       conceptsCovered: [
         "Posting Structure: hook, body, payoff",
@@ -3540,27 +3540,27 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Lock In Your Niche and POV",
           lessonAnchor: "step-1-lock-in-your-niche-and-pov",
           theoryRecap:
-            "The lesson's Step 1 argues a specific, contrarian angle beats a broad topic, 'marketing tips' loses, a precise stance wins, because the For You algorithm improves targeting only with a consistent topical signal.",
+            "Step 1 suggests choosing a topic your audience cares about and stating a specific angle you can support.",
           question:
-            "Given the brief (MVMT skips celebrity ambassadors and traditional watch-industry marketing entirely), what's a specific, contrarian angle for post 1's hook, one sentence, no more than 280 characters?",
+            "For this fictional watch brief, write a hook about using case size and strap length to compare fit, in one sentence under 280 characters.",
           toolName: "Google Docs",
           where: "A blank Google Doc, four posts drafted as separate numbered blocks",
           procedure: [
-            "State the contrarian angle in one sentence: what MVMT does differently, not a generic brand statement",
-            "Write post 1's hook as a pattern-interrupt or bold claim, under 280 characters, no link, no image",
-            "Add 2-4 lines of body evidence directly under the hook",
-            "Close post 1 with a payoff, a question, contrarian conclusion, or 'save this' prompt, never a link",
+            "State the angle in one sentence and explain which question about fit the thread will answer",
+            "Write a specific hook under 280 characters. Keep the draft text-only as requested in the brief",
+            "Add two to four lines with a practical example or a verified product detail",
+            "Close with a takeaway or question that helps people compare fit",
           ],
           outputSample:
-            "POST 1:\nHook: We've never paid a celebrity to wear our watches. Not once, in over a decade.\nBody: Every competitor's margin math includes an ambassador fee. Ours includes better materials instead. That's the entire pricing story in one sentence.\nPayoff: What's a marketing line item your industry treats as mandatory that you think is actually optional?",
-          healthy: "The hook is a specific, contrarian claim, not a generic brand statement, and the whole post stays text-only with the payoff driving a reply, not a link click.",
-          unhealthy: "A hook like 'We believe in quality watches for everyone' names no stance and invites no reaction, it's marketing copy, not an X post.",
+            "POST 1:\nHook: Two watches with the same case width can fit differently.\nBody: Compare the distance between the ends of the case and check the strap’s adjustment range. Use the watch you already wear as a reference.\nPayoff: Which measurement would help you choose between two watches online?",
+          healthy: "The hook names a specific fit question, the body gives a useful comparison and the payoff invites a relevant response.",
+          unhealthy: "A hook such as “Quality watches for everyone” leaves the reader without a concrete question to consider.",
           interpret:
-            "A niche-specific contrarian claim gives the algorithm a clear topical signal and gives a stranger a real reason to reply; a generic brand statement gives it neither.",
+            "A specific angle helps readers decide whether the thread answers a question they have.",
           soWhat: [
             {
               symptom: "Thread opener reads like an About Us page",
-              action: "Rewrite the hook as a specific claim someone could disagree with",
+              action: "Open with a practical question about fit or a product detail you can support",
               effort: "5 min",
             },
           ],
@@ -3571,27 +3571,27 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Posting Structure: hook, body, payoff",
           lessonAnchor: "step-4-posting-structure",
           theoryRecap:
-            "The lesson's Step 4 requires every post in a thread to carry its own hook, body, and payoff, not just the first one. Any link belongs in the first reply of the thread, never the main posts.",
+            "Step 4 presents hook, body and payoff as a drafting structure. This practice brief also asks for the product link in a separate reply.",
           question:
             "Write posts 2 through 4, each with its own complete hook/body/payoff, continuing the angle from post 1, then draft the first-reply link post separately.",
           toolName: "Google Docs",
           where: "Same doc, continuing the numbered blocks below post 1",
           procedure: [
             "Write post 2's hook as a follow-on claim, not a recap of post 1",
-            "Write post 3 as the evidence post, one concrete number or comparison",
+            "Write post 3 with a verified comparison or a clearly labeled hypothetical example",
             "Write post 4 as the closing payoff post, the strongest single takeaway",
-            "Draft a separate first-reply post containing the product link, pinned to the thread",
+            "Draft a separate reply with the product link and tell readers what it opens",
           ],
           outputSample:
-            "POST 2:\nHook: The math is simple once you see it laid out.\nBody: A typical ambassador deal runs 8-15% of a watch brand's marketing budget. We put that into the movement and the strap hardware instead.\nPayoff: Would you rather pay for a name on a billboard or a part inside the watch?\n\nPOST 4:\nHook: Here's the actual tradeoff, stated plainly.\nBody: You're not getting a famous wrist in an ad. You're getting a better watch for the same price.\nPayoff: Save this thread if you're deciding between a hyped brand and a better-built one.\n\nFIRST REPLY: Full lineup here -> [link]",
-          healthy: "Every main post is self-contained with its own hook/body/payoff and zero links; the link lives only in the first reply.",
-          unhealthy: "Post 3 or 4 drops a link directly into the main post 'just this once' because it felt natural, which suppresses reach on the whole thread.",
+            "POST 2:\nHook: Case width is one of several fit measurements.\nBody: The distance between the ends of the case affects how much of your wrist the watch covers.\nPayoff: Measure a watch you already wear before comparing another size.\n\nPOST 4:\nHook: Take two measurements before opening a product page.\nBody: Write down the case length and the strap setting on a comfortable watch.\nPayoff: Compare those measurements with the product details.\n\nFOLLOW-UP REPLY: See the watch dimensions and strap details here: [link].",
+          healthy: "Every post follows the structure, and the reply makes the product details easy to find.",
+          unhealthy: "The link is easy to overlook because the reply gives no indication of what the reader will find.",
           interpret:
-            "One link inside any main post in the thread caps the reach of that post specifically, threads don't get a pass on the no-link rule just because they're already multi-post.",
+            "The separate reply is a choice for this exercise. If you publish, use qualified visits to compare it with a link in the post.",
           soWhat: [
             {
-              symptom: "Thread's later posts get noticeably less reach than the opener",
-              action: "Check every post in the thread individually for an embedded link, not just the first one",
+              symptom: "Readers ask where to find the dimensions",
+              action: "Label the link clearly and point readers to the product details",
               effort: "5 min",
             },
           ],
@@ -3611,28 +3611,28 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Buffer",
-            role: "Schedule the full thread to post in immediate sequence and queue the first reply",
-            why: "Ensures the thread posts back-to-back without manual timing, which matters since reply velocity in the first 30-60 minutes drives reach",
+            role: "Schedule the draft thread if your plan supports it",
+            why: "Scheduling can help coordinate when the team is ready to publish and answer questions",
             required: false,
-            fallback: "Post manually in sequence, then immediately add the link as the first reply and pin it",
+            fallback: "Publish manually in order and add the labeled product link in a separate reply",
             lastVerified: "2026-08",
           },
         ],
         paidUpgradeNote:
-          "The free path (drafting in Google Docs, posting and replying manually) works fine for one thread. Buffer's free tier caps scheduled posts; a paid tier only matters once you're threading multiple times a week.",
+          "Drafting in Google Docs and publishing manually is sufficient for this exercise. Compare scheduling options if you need to coordinate a calendar.",
       },
       deliverable:
-        "A complete 4-post thread, each post with its own hook/body/payoff, plus a separate first-reply post carrying the product link.",
+        "A complete four-post thread with a hook, body and payoff in each post, plus a separate reply with a labeled product link.",
       sampleOutput:
-        "ThredUp thread, sample (excerpt)\n\nPOST 1:\nHook: We list secondhand condition grades that most resale apps don't bother to define.\nBody: 'Good' means something different on every resale app. Ours means the same thing every single time, because we wrote the actual rubric down.\nPayoff: What's a term your industry uses constantly but never actually defines?\n\nFIRST REPLY: Full condition-grade rubric here -> [link]",
+        "Fictional watch-fit thread (excerpt)\n\nPOST 1:\nHook: Two watches with the same case width can fit differently.\nBody: Compare the distance between the ends of the case and the strap’s adjustment range.\nPayoff: Measure a watch you already wear before choosing a size online.\n\nFOLLOW-UP REPLY: Watch dimensions and strap details: [link].",
       successCriteria: [
         "All 4 posts have a distinct hook, body, and payoff, not a recap of the previous post",
-        "No main post contains a link, the link appears only in the first reply",
+        "The draft follows the creative brief and includes a separate reply that labels the linked product details",
         "The angle from post 1 stays consistent through post 4 rather than drifting topic",
       ],
       portfolioReady: true,
       stretch:
-        "Rewrite post 3 (the evidence post) as a short vertical video script instead of text, per the 20% multimedia slice of the content mix, and note what changes about the hook when it has to work as a video opener instead of a text line.",
+        "Rewrite post 3 as a short vertical video script. Identify which measurement is clearer on camera and how you would compare useful replies or qualified visits.",
     },
   ],
 
@@ -3861,7 +3861,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Designing posts for reply depth, not likes",
           lessonAnchor: "the-core-tactics",
           theoryRecap:
-            "The Core Tactics section ranks Threads signals as reply depth, time spent, follows generated, likes, then reposts. Every post should end with a specific, answerable question, and personal founder accounts pull 10-15x the reach of a corporate handle.",
+            "The lesson recommends testing posts that invite substantive replies. Compare a founder’s firsthand perspective with the brand’s official updates and measure how each format performs.",
           question:
             "For a 7-day Halo Top launch sprint, what does each day's post look like if it is designed to generate replies from a personal, founder-voiced account instead of a brand broadcast?",
           toolName: "Google Sheets",
@@ -3878,7 +3878,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "All 7 posts end in a specific question and run mostly from the personal account.",
           unhealthy: "Posts written as product announcements from @HaloTop with no question.",
           interpret:
-            "A launch week built for replies establishes the account's baseline reach before the algorithm has any history to judge it on.",
+            "A reply-focused launch week gives you a baseline for comparing topics, prompts, and subsequent posts.",
           soWhat: [
             {
               symptom: "3 of 7 draft posts are announcements with no question",
@@ -3924,7 +3924,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "threads-posting-cadence-audit",
       tier: "core",
       archetype: "audit",
-      title: "The Cadence Audit: Diagnosing a Throttled Threads Account",
+      title: "The Cadence Audit: Reviewing a Threads Posting Plan",
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
@@ -3936,16 +3936,16 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         "Categorize 30 days of posts by account type and format, diagnose which of the lesson's Common Mistakes are present, and rebuild the next 30 days.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Ranking signal order: reply depth, time spent, follows, likes, reposts",
-        "Corporate account throttling versus personal accounts",
+        "Evaluating posts that invite replies",
+        "Comparing brand and personal accounts",
       ],
       steps: [
         {
           stepId: "threads-cadence-audit-step-1",
-          concept: "Ranking signal order: reply depth, time spent, follows, likes, reposts",
+          concept: "Evaluating posts that invite replies",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's ranking model weights reply depth, time spent reading the post, follows generated, likes, then reposts, with recency only as a tiebreaker. A post's first 30 minutes of reply activity determines whether the algorithm boosts it into the For You feed at all.",
+            "Threads recommendations consider several predicted actions, including replies and time spent. Track replies by post format and account type to learn what works for your audience.",
           question:
             "Of Winc's 30 logged posts, how many end in a question versus how many are one-way product announcements with no reply prompt?",
           toolName: "Google Sheets",
@@ -3961,7 +3961,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "Question-ending, personal-account posts show a clear reply advantage over brand broadcasts.",
           unhealthy: "24 of 30 posts are one-way brand announcements with zero self-replies.",
           interpret:
-            "The account isn't underperforming randomly, it's structurally mismatched to every signal the algorithm actually weights.",
+            "Post format and account type changed together. Try similar posts from both account types to see which difference might explain the reply gap.",
           soWhat: [
             {
               symptom: "80% of posts are brand-handle announcements with no question",
@@ -3973,10 +3973,10 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "threads-cadence-audit-step-2",
-          concept: "Corporate account throttling versus personal accounts",
+          concept: "Comparing brand and personal accounts",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Common Mistake in the lesson: running only the brand account caps the ceiling before content quality even matters, since corporate accounts are demonstrably throttled relative to personal accounts.",
+            "Test firsthand perspectives from team members alongside official brand updates. Compare posts with similar topics and formats.",
           question: "What would the next 30 days look like if posting volume shifted from the brand handle to 2-3 personal accounts in the wine niche?",
           toolName: "Google Sheets",
           where: "A rebuild tab in the same sheet.",
@@ -3991,7 +3991,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "Majority of posting volume moved to personal accounts, brand handle repositioned to amplify.",
           unhealthy: "No change to account mix; brand handle still carries the majority of posts.",
           interpret:
-            "Restructuring who posts, not just what gets posted, is the actual fix for a throttled account.",
+            "The new account mix gives you a way to test whether firsthand perspectives earn more replies for similar posts.",
           soWhat: [
             {
               symptom: "Brand handle still posting daily announcements",

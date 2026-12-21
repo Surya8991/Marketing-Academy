@@ -2907,7 +2907,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Mailchimp",
             role: "Confirm current free-tier feature limits before ruling it out",
-            why: "Free plan (500 contacts) lets you check Premium's $350/mo segmentation gate firsthand",
+            why: "The pricing comparison lists current free-plan contact and send limits and shows which segmentation features need a paid plan.",
             required: false,
             lastVerified: "2026-08",
           },
@@ -5339,10 +5339,10 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "List the required categories: website, CRM, email, analytics, outbound, automation.",
             "For each category, pick the cheapest tool that covers under 1,000 contacts, favoring free tiers.",
             "Total the monthly cost column.",
-            "Compare the total against the Stage 1 ceiling (~$200/mo) versus the Stage 2 range ($1,500-$4,000/mo) to confirm which template actually fits.",
+            "Compare the total against the pilot’s available budget and the ongoing cost of managing the stack.",
           ],
           outputSample:
-            "category      tool                monthly cost\nCRM           HubSpot CRM Free     $0\nEmail         Mailchimp Free       $0\nAnalytics     GA4                  $0\nDocs/ops      Notion Free          $0\nTOTAL                              $0/mo  -> fits Stage 1, not Stage 2",
+            "Category | Example tool | Assumed monthly cost\nCRM | Free CRM plan | $0\nEmail | Free email plan | $0\nAnalytics | GA4 | $0\nDocumentation | Free docs plan | $0\nExample total: $0 in subscriptions. Verify limits and maintenance time.",
           healthy:
             "Total stays near or under the Stage 1 ceiling, matching a 2-person, pre-revenue, sub-1,000-contact pilot.",
           unhealthy:
@@ -5351,7 +5351,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "A stack sized for the parent company's revenue stage, not the pilot's actual stage, wastes budget the pilot doesn't have and won't get approved for.",
           soWhat: [
             {
-              symptom: "Proposed stack cost exceeds $200/mo for a pre-revenue, 2-person team",
+              symptom: "Proposed subscription costs exceed the pilot’s budget",
               action: "Cut down to free-tier tools per category and revisit paid upgrades at 1,000+ contacts",
               effort: "30 min",
             },
@@ -5363,7 +5363,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Applying the Contact Sales rule to filter out premature tools",
           lessonAnchor: "what-it-actually-is",
           theoryRecap:
-            "The lesson's rule: if a tool has a 'Contact Sales' button, you are not the customer yet at this stage.",
+            "A sales-only price is a reason to request a quote and check fit against the pilot’s needs and budget.",
           question:
             "A teammate wants to add a six-figure ABM platform to the pilot's stack. What's the fast filter?",
           toolName: "Notion",
@@ -5376,7 +5376,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "File the decision under 'revisit at Series B' instead of buying now.",
           ],
           outputSample:
-            "TOOL REQUEST: 6sense ABM platform\nPricing page: 'Contact Sales' only, no listed price\nDECISION: Reject for now\nREVISIT WHEN: pilot reaches $5M ARR or 8+ marketers (Stage 3 threshold)",
+            "TOOL REQUEST: 6sense ABM platform\nPricing: request a quote\nDECISION: Defer while the pilot lacks an ABM use case and an owner. Revisit when both are in place.",
           healthy:
             "Every rejected tool has a documented revenue/headcount trigger for when to revisit it.",
           unhealthy:
@@ -5413,9 +5413,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A one-page stack plan with total monthly cost against the Stage 1 ceiling, plus a documented reject-or-approve decision for any premature tool request.",
+        "A one-page stack plan with total monthly cost against the pilot’s budget and a documented decision on any tool request.",
       sampleOutput:
-        "TBO Tek internal pilot pod, stack plan (excerpt)\n\nCRM: HubSpot CRM Free ($0)\nEmail: Mailchimp Free ($0)\nAnalytics: GA4 + Plausible ($9/mo)\nTOTAL: $9/mo -> fits Stage 1\n\nREJECTED: 6sense ABM platform (Contact Sales only). Revisit at $5M ARR.",
+        "Hypothetical pilot stack\nCRM, email and analytics: free tiers for this exercise. Verify account limits and estimate maintenance time.\nABM platform: defer until there is a clear use case and an owner.",
       successCriteria: [
         "Stack total is compared explicitly against the correct stage's cost ceiling",
         "At least one 'Contact Sales' tool request is correctly rejected with a documented revisit trigger",
@@ -5447,9 +5447,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Counting tool sprawl versus active usage",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson cites Brinker's 2024 data: enterprise teams run an average of 120 tools, but core integrated stacks average only 8 to 12. Tool count is vanity, active usage is the real metric.",
+            "Compare the tool inventory with actual usage and workflow coverage. Check which disconnected tools serve a distinct purpose before labeling them redundant.",
           question:
-            "The inventory lists 35 tools for this business unit. How many are actually integrated and used weekly, versus redundant or dormant?",
+            "Of the 35 tools in this exercise, how many are active and connected to the CRM? Which others still have a clear purpose?",
           toolName: "Google Sheets",
           where:
             "The provided 35-row tool inventory: columns tool_name, category, last_login_date, connected_to_crm.",
@@ -5460,17 +5460,17 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Count the tools that pass both the active-login and connected-to-CRM filters.",
           ],
           outputSample:
-            "35 tools total\n14 dormant (no login in 30+ days)\n11 not connected to CRM\nOnly 9 tools pass both filters -> matches the 8-12 active-core benchmark, not the 35-tool inventory count",
+            "35 tools total\n14 dormant in the last 30 days\n11 not connected to the CRM\n9 pass both checks\nSome tools can fall in both flagged groups. Confirm each tool’s purpose before deciding what to keep.",
           healthy:
-            "8 to 12 core tools pass both the active-usage and CRM-connection filters, matching the lesson's benchmark.",
+            "Distinguish duplicated capabilities from specialist tools that serve an active workflow without connecting to the CRM.",
           unhealthy:
-            "Fewer than half the inventoried tools are actually active and connected, meaning the real spend problem is redundant, disconnected shelfware, not a genuine capability gap.",
+            "Treating the counts as sufficient to decide what to cancel, without inspecting usage, owners and dependencies.",
           interpret:
-            "A 35-tool inventory doesn't mean 35 tools are needed, it means nobody has audited usage since the team scaled, and the fix is subtraction, not more integration work.",
+            "The inventory flags tools for follow-up. Confirm recurring tasks, integration needs and contract terms before changing the stack.",
           soWhat: [
             {
-              symptom: "Fewer than 12 tools pass the active-usage and CRM-connection filters out of a much larger inventory",
-              action: "Cancel dormant/disconnected tools at next renewal and consolidate redundant categories",
+              symptom: "Several tools appear inactive, disconnected or redundant",
+              action: "Check purpose and dependencies with each owner before consolidating or canceling tools",
               effort: "half day",
             },
           ],

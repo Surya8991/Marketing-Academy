@@ -428,7 +428,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "Segmentation",
     slug: "segmentation",
     definition:
-      "Dividing an audience into smaller groups based on shared characteristics such as behavior, demographics, purchase history, or engagement level. Segmented email campaigns generate 30-760% more revenue than unsegmented broadcasts, according to DMA research.",
+      "Dividing an audience into smaller groups based on shared characteristics such as behavior, demographics, purchase history, or engagement level. Compare each segment’s response against a suitable control to estimate its impact.",
     category: "Email",
     relatedTerms: ["personalization", "drip-campaign", "open-rate", "deliverability"],
     whyItMatters: "Sending the same message to everyone wastes attention and drives unsubscribes. Relevant messages to smaller groups usually beat a broad blast. Even two or three simple groups make a visible difference.",

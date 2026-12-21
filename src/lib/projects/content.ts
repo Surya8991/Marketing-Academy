@@ -749,7 +749,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Evaluate three research survey instruments and methodology notes against the lesson's credibility criteria (neutral question framing, minimum viable sample sizes, explicit screening criteria, and margin-of-error transparency) to identify why two specimens fail editorial standards and why one produces citable data.",
+        "Evaluate three fictional research proposals for neutral wording, recruitment coverage, sample rationale and transparent reporting.",
       companyId: "freshworks",
       scenario:
         "You're the lead content strategist at Freshworks preparing to commission an annual customer-support industry benchmark. Before sending survey briefs to external research partners or approving internal draft questionnaires, you must audit three survey proposals to ensure the resulting data will withstand journalistic fact-checking.",
@@ -790,13 +790,13 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
                 "An opt-in sample of 120 from one professional network has limited coverage. The plan should explain who can be represented and why the sample meets the goals.",
               severity: "critical",
               whyItMatters:
-                "Journalists fact-check sample sizes. A B2B study with n=120 carries an unacceptable margin of error (>8.9%) and lacks statistical significance for industry-wide claims.",
+                "This opt-in sample from one professional network can describe the respondents. A conventional probability-based margin of sampling error would misrepresent its coverage.",
               lessonRef: "Designing a Survey That Produces Citable Stats",
               owner: "you",
             },
             {
               defect:
-                "Methodology description is opaque, omitting recruitment criteria, panel screening, collection dates, and margin of error.",
+                "The methodology omits recruitment criteria, screening and collection dates, leaving readers unable to assess the sample’s coverage.",
               severity: "moderate",
               whyItMatters:
                 "Transparency is a trust signal; vague methodology statements signal promotional vendor content rather than legitimate research.",
@@ -857,7 +857,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             "Target Panel: Verified CX Directors and VPs at B2B companies with 50–5,000 employees\n" +
             "Sample Size: n=520 qualified completes (screened from 780 initial responses; 260 disqualified for non-CX roles or company size)\n" +
             "Fielding Dates: November 12 – December 5, 2025\n" +
-            "Margin of Error: ±4.2% at a 95% confidence interval\n\n" +
+            "Sampling approach: screened opt-in panel. Describe the eligible respondents and recruitment limits. Do not claim a probability-based sampling margin of error.\n\n" +
             "Question Specimen:\n" +
             "'Which of the following best describes your organization's primary customer support channel by resolution volume in 2025?'\n" +
             "[ ] Email / Shared Inbox\n" +
@@ -902,7 +902,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         "- Critical Defect: Unscreened open-web poll; extreme outliers (e.g. 5,000 hr FRT) skewing arithmetic mean.\n" +
         "- Action: Enforce job-title screening filter and report median response times with interquartile range.\n\n" +
         "Specimen 3 (Enterprise Helpdesk Benchmark): APPROVED FOR FIELDING\n" +
-        "- Validated: n=620 verified IT leaders, neutral single-select question framing, explicit ±3.9% margin of error, full methodology disclosure.",
+        "- Reviewed: n=620 verified IT leaders, neutral single-select wording, documented recruitment and scope. Interpret the responses within the sample.",
       successCriteria: [
         "Identifies all leading and unbalanced question framing in Proposal A",
         "Checks sampling coverage and whether precision is supported for the planned comparisons",

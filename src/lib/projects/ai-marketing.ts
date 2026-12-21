@@ -6851,14 +6851,14 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Social ad copy: \"'Five-Star Finance got me my loan in 24 hours, no paperwork hassle at all!' - Rajesh K., Coimbatore\" (No disclosure that the testimonial was AI-generated based on aggregated customer feedback themes, not an actual quoted customer.)",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This testimonial ad is scheduled for a paid social campaign. What defect(s) does it have under Stage 4's disclosure rules?",
+            "What is misleading about presenting this synthetic composite as a named customer’s testimonial, and what should the reviewer do?",
           answerKey: [
             {
               defect:
-                "The testimonial is presented as a real customer quote with a name and location but was AI-synthesized from aggregated feedback themes, with no AI disclosure, this is precisely what the FTC's 2026 rules prohibit: AI-generated testimonials must be labeled as such even if the underlying sentiment reflects real feedback.",
+                "The quotation invents a named customer and a firsthand loan experience. Remove the fabricated testimonial and use a verified quote with permission or a substantiated summary of customer feedback.",
               severity: "critical",
               whyItMatters:
-                "Assess the disclosure rule and the actual placement. Do not infer a civil penalty from the impression count.",
+                "The FTC’s Consumer Reviews and Testimonials Rule addresses fake or false testimonials. A label alone does not turn this invented customer statement into a verified experience.",
               lessonRef: "stage-4-disclosure",
               owner: "developer",
             },
@@ -6912,7 +6912,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Go Digit General Insurance, AI-output review log (excerpt)\n\nSpecimen: Claims chatbot response guaranteeing a payout amount before adjuster review\nVerdict: FAIL, critical\nDefect: States a specific payout figure as guaranteed before assessment is complete, mirrors the Air Canada liability pattern\n\nSpecimen: AI-drafted policy-comparison blog post, disclosed AI-assistance byline, hedged claims\nVerdict: PASS\nNote: Disclosure present, claims appropriately hedged, no fabricated statistics",
       successCriteria: [
         "Correctly identifies the chatbot's guaranteed-rate claim as a critical liability defect",
-        "Correctly identifies the undisclosed AI testimonial as a disclosure violation",
+        "Identifies the fabricated customer experience and replaces it with a substantiated statement or a verified testimonial",
         "Correctly passes the third specimen instead of over-flagging appropriately hedged, disclosed content",
       ],
       portfolioReady: true,
@@ -7017,7 +7017,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A pillar-by-pillar audit table (Present/Vague/Missing) plus a rewritten review-gate clause with a named role, checklist reference, and risk tiering.",
       sampleOutput:
-        "Utkarsh Small Finance Bank, draft AI policy audit (excerpt)\n\nPillar 4, disclosure triggers: MISSING. Draft never states when or how AI-use must be disclosed to customers. Recommend adding: 'Any AI-generated testimonial, chatbot response, or synthetic media must carry a visible AI-use disclosure per FTC and EU AI Act Article 50 requirements.'\n\nReview gate: Original line 'content gets reviewed' rewritten to name a Compliance Marketing Lead as owner and reference the 5-item fact-audit checklist for all customer-facing claims.",
+        "Utkarsh Small Finance Bank, draft AI policy audit (excerpt)\n\nPillar 4, disclosure triggers: MISSING. Assign an owner to verify disclosure obligations for each use, audience and platform. Remove fabricated customer testimonials. Document which disclosures apply to chatbot interactions or synthetic media and where they must appear.\n\nReview gate: Assign the compliance lead to verify factual claims before customer-facing publication.",
       successCriteria: [
         "Correctly marks at least 2 of the 5 governance pillars as Vague or Missing with a specific reason",
         "Rewrites the review-gate clause to include a named role, the fact-audit checklist, and risk-tiered depth",
@@ -7535,7 +7535,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Formatting fine-tuning data as input/output pairs",
           lessonAnchor: "the-fine-tuning-data-pipeline",
           theoryRecap:
-            "The lesson specifies fine-tuning needs input/output pairs (a prompt paired with the exact on-brand response), 50-200 words per output, then a shuffle and a 10-20% eval reserve so you can test whether the model actually learned anything.",
+            "Pair each prompt with the response you want. Keep related examples together when you split the data, so the evaluation includes genuinely new requests. This eight-row exercise practices data preparation only.",
           question:
             "Turn the 8 kept samples into input/output pairs, then decide which samples go into the eval set instead of training.",
           toolName: "Google Sheets",
@@ -7544,7 +7544,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Write a realistic instruction prompt for each kept sample (e.g. 'Write a tasting note for a Shiraz release')",
             "Paste the approved copy as the output_text for that row",
             "Randomize row order (avoid grouping all tasting notes together, which would bias early training)",
-            "Assign 1 of the 8 rows (12.5%, inside the lesson's 10-20% range) to eval, the other 7 to train",
+            "For this exercise, reserve one independent example for evaluation and label the remaining seven as training candidates.",
           ],
           outputSample:
             "Sula fine-tuning pairs (excerpt, post-shuffle)\n\n" +
@@ -7560,14 +7560,14 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "EVAL (held out, 1 of 8)\n" +
             "  input: \"Write a landing page snippet for the wine club.\"\n" +
             "  output: \"Six bottles, four seasons, one story each. Join the club, skip the guesswork.\"",
-          healthy: "7 rows in train, 1 in eval, each row a complete input/output pair, order randomized.",
+          healthy: "Each prompt has a complete target response. The held-out row has no close duplicate among the seven candidates.",
           unhealthy: "Skipping the eval split entirely and training on all 8 rows, leaving no way to check afterward whether the fine-tune actually generalized.",
           interpret:
-            "The eval row is deliberately never shown to the model during training. If the fine-tuned model can write a convincing wine-club snippet on a topic it never saw, that's evidence the fine-tune learned Sula's voice, not just memorized 7 sentences.",
+            "One held-out row can reveal a failure, but it cannot establish that a model generalizes. Check the provider’s training requirements and prepare a larger evaluation covering different tasks before training.",
           soWhat: [
             {
               symptom: "No way to tell if the fine-tune actually worked after training finishes",
-              action: "Reserve 10-20% of pairs as an untouched eval set before training starts, never after",
+              action: "Set aside representative evaluation requests and their close variants before training.",
               effort: "5 min",
             },
           ],
@@ -7597,7 +7597,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Correctly separates approved, intentional samples from experiments/duplicates/unapproved drafts",
         "Every kept sample is reshaped into a complete input/output pair",
-        "An eval split is reserved and excluded from training, matching the lesson's 10-20% range",
+        "Keeps the held-out example separate and explains why one result cannot establish quality across tasks.",
       ],
       portfolioReady: true,
     },
@@ -8956,12 +8956,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a synthetic list of 10 active pricing rules from a mattress ecommerce pricing engine, classify each as aggregate-market signal or individual-profile signal, per the lesson's regulatory line, and apply the disclosure test.",
+        "Classify 10 fictional pricing rules by their data inputs and identify offers that need a disclosure or other compliance review before launch.",
       companyId: "casper-sleep",
       scenario:
-        "Casper Sleep's growth team is reviewing its AI pricing engine's active rule set ahead of a compliance review, after the Delta and Instacart headlines put legal on edge.",
+        "In a fictional Casper Sleep exercise, review inventory-based and shopper-specific pricing rules before a compliance review.",
       brief:
-        "Classify all 10 rules as aggregate or individual-profile signals, flag which would fail the lesson's disclosure test, and recommend which to keep, disclose, or kill.",
+        "For each rule, record whether it uses market conditions, individual data or both. Document any disclosure requirement and recommend whether to proceed, pause or redesign.",
       mode: "diagnostic",
       conceptsCovered: [
         "Classifying a pricing rule as aggregate market signal vs individual profile",
@@ -8972,7 +8972,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Classifying a pricing rule as aggregate market signal vs individual profile",
           lessonAnchor: "the-regulatory-and-backlash-risk",
           theoryRecap:
-            "The lesson draws one legal line: adjusting price on market-wide signals (inventory, competitor price, time of day) is standard and unrestricted; adjusting price on who the specific person is (device, browsing history, inferred income) is what the FTC calls surveillance pricing.",
+            "New York’s GBS § 349-a addresses certain personalized algorithmic price offers made to consumers in New York. It focuses on the use of personal data to set price and has specific statutory exceptions.",
           question:
             "Rule 4 raises price 8% when a shopper's device is flagged high-income by a third-party data broker. Rule 7 raises price 8% when warehouse inventory for that mattress model drops below 50 units. Same 8%, same trigger size, different legal risk. Why?",
           toolName: "Google Sheets",
@@ -8980,19 +8980,19 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "List all 10 active pricing rules with their plain-language trigger description.",
             "For each rule, ask: does the trigger depend on market conditions (inventory, competitor price, season) or on data about a specific shopper (device, location, browsing, inferred income)?",
-            "Classify each rule Aggregate or Individual-Profile based on that single test.",
-            "For every Individual-Profile rule, apply the disclosure test: would a visible 'this price was personalized' label change the offer's economics?",
-            "Recommend Keep for Aggregate rules, Disclose-or-Kill for any Individual-Profile rule that fails the disclosure test.",
+            "Record whether each rule uses only aggregate data or includes individual data. Flag mixed rules for review.",
+            "For each rule using individual data, document the audience, what sets the price and any applicable statutory exception. Check the required wording and placement for covered New York offers.",
+            "If the label is required, include it regardless of the predicted effect on conversion. Pause unreviewed offers and evaluate other obligations for all rules.",
           ],
           outputSample:
-            "Casper pricing rule audit (excerpt)\n\nRule 4: +8% when device flagged high-income by data broker\n  Classification: Individual-Profile\n  Disclosure test: FAILS, conversion drops if shopper sees why price is higher\n  Recommendation: KILL\n\nRule 7: +8% when warehouse inventory drops below 50 units\n  Classification: Aggregate\n  Disclosure test: N/A, no personal data used\n  Recommendation: KEEP",
+            "Fictional Casper pricing-rule audit\n\nRule 4: +8% when a data broker flags the shopper’s device as high-income. Individual data. Pause for privacy, fairness and disclosure review.\n\nRule 7: +8% when inventory drops below 50 units. Aggregate inventory only. Review ordinary pricing requirements before launch.",
           healthy: "Two rules with an identical 8% price move classified differently, correctly, because the trigger data source differs.",
           unhealthy: "Classifying by price-change size instead of by what data triggers the change.",
-          interpret: "The legal line is about the input signal, not the output price or its size.",
+          interpret: "The two rules change price by the same amount. Their inputs differ, which matters when checking whether personalized-pricing disclosure rules apply.",
           soWhat: [
             {
               symptom: "A rule using device or location data is left active because 'the increase is small'",
-              action: "Reclassify by trigger type, not by the size of the price change, then apply the disclosure test",
+              action: "Document the data used and the affected audience, then check the applicable disclosure requirements before launch",
               effort: "30 min",
             },
           ],
@@ -9004,7 +9004,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Google Sheets",
             role: "Classify and score all 10 rules",
-            why: "Free, tabular, sufficient for a 10-row legal classification exercise",
+            why: "Free, tabular, and sufficient to document a review of ten fictional pricing rules",
             required: true,
             lastVerified: "2026-08",
           },
@@ -9012,13 +9012,13 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A pricing rule audit memo classifying all 10 rules as Aggregate or Individual-Profile, with a Keep/Disclose/Kill recommendation for each.",
+        "A memo classifying all ten rules, recording disclosure requirements where established, and recommending whether to proceed, pause or redesign.",
       sampleOutput:
-        "Robinhood, Gold subscription pricing rule audit (excerpt)\n\nRule 2: 20% discount shown after 3rd cart abandonment on Gold signup\n  Classification: Individual-Profile (based on this user's own behavior history)\n  Disclosure test: PASSES, a visible 'loyalty discount' label doesn't hurt conversion\n  Recommendation: KEEP, discounting down from a public price is the safe direction\n\nRule 9: Price shown 6% higher for users on iOS vs Android\n  Classification: Individual-Profile (device-based)\n  Disclosure test: FAILS\n  Recommendation: KILL",
+        "Fictional pricing audit\n\nRule 2: A 20% discount is triggered by a shopper’s cart history. Individual data. Pause to verify disclosure requirements and whether an exception applies.\n\nRule 9: A 6% price increase is triggered by the shopper’s device. Individual data. Pause for privacy, fairness and disclosure review.",
       successCriteria: [
         "Classifies all 10 rules correctly as Aggregate or Individual-Profile based on trigger data, not price size",
-        "Applies the disclosure test to every Individual-Profile rule",
-        "Reaches a Keep/Disclose/Kill call for each",
+        "Separately assesses disclosure requirements and the commercial effect of displaying a label",
+        "Recommends proceeding, pausing or redesigning each fictional offer and explains the reason",
       ],
       portfolioReady: true,
     },
@@ -9035,7 +9035,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "Robinhood's growth team has built a model that predicts which free-tier users are most price-sensitive and can serve them a personalized Robinhood Gold trial discount. Legal, growth, and comms all have a stake in how it ships.",
       brief:
-        "At each stage, pick the option that best balances conversion lift against the lesson's aggregate-vs-individual line and disclosure test, not the option with the highest modeled lift.",
+        "At each stage, assess applicable requirements before weighing modeled conversion lift. Treat scenario figures as assumptions.",
       mode: "simulation",
       conceptsCovered: [
         "Choosing aggregate vs individual signals to feed a personalized pricing model",
@@ -9100,7 +9100,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           situation:
             "The chosen model is built. Comms asks: if the discount showed a visible 'this offer was personalized for you' label, would conversion hold?",
           dashboard:
-            "A/B test with the label present: conversion lift drops to roughly half the modeled figure. Without the label: full modeled lift, no disclosure.",
+            "The model estimates half as much lift with a visible label. Use the unlabeled estimate only as a scenario comparison. Confirm the required wording and placement before any live test.",
           spendToDate: "$65,000 of the $180,000 engineering budget",
           budgetRemaining: "$115,000",
           decision: {
@@ -9111,8 +9111,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Ship without the disclosure label to protect full lift",
                 verdict: "costly",
                 outcome:
-                  "Full lift short-term, but this is precisely the lesson's disclosure-test failure condition, the offer depends on the customer not knowing.",
-                why: "If the honest explanation would embarrass the company in a Senate letter, that is the letter waiting to happen.",
+                  "If the offer requires a disclosure, omitting it creates a compliance problem even if the model predicts more conversions.",
+                why: "Commercial projections do not determine whether the statutory disclosure applies.",
                 lessonRef: "A Practical Line for Marketers to Hold, the disclosure test",
                 nextStageId: "stage-3-launch-decision",
               },
@@ -9121,8 +9121,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Ship with the disclosure label and accept the lower lift",
                 verdict: "optimal",
                 outcome:
-                  "Half the modeled lift, but the offer is now legally and reputationally defensible, and New York's disclosure law already requires this label for New York users regardless.",
-                why: "Building compliance in from the start avoids a costlier retrofit once more states pass similar laws.",
+                  "For a covered New York offer, use the mandated wording and placement. The modeled lift is lower, and the offer still needs review for other applicable requirements.",
+                why: "Verify the disclosure and data handling before publishing or testing with consumers.",
                 lessonRef: "A Practical Line for Marketers to Hold, New York's Algorithmic Pricing Disclosure Act",
                 nextStageId: "stage-3-launch-decision",
               },
@@ -9131,9 +9131,9 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Redesign as a plain loyalty-tier discount instead of a modeled personalized offer",
                 verdict: "acceptable",
                 outcome:
-                  "Sacrifices most of the personalization lift, but converts the whole feature into an ordinary loyalty discount that never needed a disclosure label in the first place.",
-                why: "Removes the regulatory question entirely, at the cost of most of the original business case for building the model.",
-                lessonRef: "A Practical Line for Marketers to Hold, discounting down from a public price",
+                  "A public offer that uses no shopper-specific data to set price changes the analysis. Check the data use and applicable rules before calling any loyalty offer exempt.",
+                why: "A redesign can simplify how prices are set. Recheck the revised offer before launch.",
+                lessonRef: "The Regulatory and Backlash Risk, check the disclosure scope and exceptions",
                 nextStageId: "stage-3-launch-decision",
               },
             ],
@@ -9179,8 +9179,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Delay launch pending outside legal review of the New York disclosure requirements",
                 verdict: "costly",
                 outcome:
-                  "Zero risk, zero revenue impact, and after already following the lesson's own framework (aggregate-leaning signals, disclosed label), further delay has diminishing legal value.",
-                why: "The framework was already applied correctly at stages 1 and 2; an indefinite delay past that point is caution without a specific open question to resolve.",
+                  "The launch waits while counsel resolves the specific questions about the audience, data use, exceptions and disclosure placement.",
+                why: "Define which issues are open and what would allow a pilot after review.",
                 lessonRef: "The Regulatory and Backlash Risk, New York's Algorithmic Pricing Disclosure Act",
                 nextStageId: "end",
               },
@@ -9212,11 +9212,11 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 3-stage decision log recording the chosen option, verdict, and reasoning at each stage, ending in a specific launch recommendation (scale, percentage, and monitoring window).",
       sampleOutput:
-        "Casper Sleep, personalized-offer launch decision log (excerpt)\n\nStage 1: Signal selection -> Chose loyalty tier + engagement (+6% modeled lift), rejected device/location/browsing despite higher lift\nStage 2: Disclosure test -> Ship with visible label, accepted lift drop to roughly half\nStage 3: Launch call -> 10% rollout, 4-week monitoring window before scaling\n\nRecommendation to leadership: Launch limited, disclosed, and monitored. Full-scale undisclosed launch was rejected at every stage it was offered.",
+        "Fictional launch decision log\n\nStage 1: Compare aggregate and individual signals.\nStage 2: Check whether New York’s rule applies and use the prescribed disclosure for a covered offer.\nStage 3: Run a limited pilot only after review and monitor support and conversion.",
       successCriteria: [
         "Chooses the optimal-verdict option at least twice across the 3 stages",
         "Final recommendation includes a specific rollout percentage and monitoring window, not just 'launch' or 'don't launch'",
-        "Reasoning at each stage references the lesson's aggregate-vs-individual line or disclosure test by name",
+        "Documents the data inputs, disclosure decision and conditions for a limited launch",
       ],
       portfolioReady: true,
       stretch: "Rewrite Stage 3's leadership briefing as a one-page memo a comms team could actually publish if the feature is later reported on by a journalist.",

@@ -64,7 +64,7 @@ Measuring citation rate is only useful if you can tell what actually moved it. A
 | How much of the SERP do I own vs. competitors? | Share of impressions | How much of the conversation do I own vs. competitors? | Share of voice |
 | How many clicks did this page get? | Organic CTR | How many attributable sessions came from an AI platform? | AI-referral sessions (GA4) |
 | Is my listing accurate and appealing? | SERP snippet / rich result | Is the AI's summary of me accurate and favorable? | Sentiment score |
-| Is my page indexed and crawlable? | Search Console coverage | Can AI crawlers even reach the page? | Bot-access log audit (GPTBot, ClaudeBot, PerplexityBot) |
+| Is my page indexed and crawlable? | Search Console coverage | Can the relevant search crawler reach the page? | Bot-access log audit (OAI-SearchBot, Claude-SearchBot, PerplexityBot) |
 
 ## AI-Referral Traffic in GA4
 
@@ -99,7 +99,7 @@ Dedicated AI-visibility platforms (Profound, Peec AI, Otterly.AI, Semrush's AI t
 
 - **[Branded search](/learn/seo/brand-serp-control) volume trend** in Search Console or GA4, as separate context. This measure does not identify the discovery channel.
 - **Direct and unattributed traffic upticks** correlated with a specific content publish date, a diagnostic signal that could have many causes.
-- **Server log audits** confirming GPTBot, PerplexityBot, ClaudeBot, and Google-Extended can actually reach your key pages, when investigating discoverability. Bot visits do not establish citation.
+- **Server log audits** showing whether the relevant search crawler reached key pages. Check [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) or [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) for the matching search agent. Google-Extended is a separate product token, so a dedicated visit does not appear in logs.
 - **A manual weekly prompt panel**, the same 20 to 30 question spreadsheet from earlier, run by hand, free but genuinely time-boxed. [How to measure your brand's visibility in AI search](/blog/measure-ai-search-visibility) shows how to set one up and report the results.
 
 <Callout type="success">

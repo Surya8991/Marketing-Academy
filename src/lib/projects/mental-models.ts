@@ -342,10 +342,10 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
           answerKey: [
             {
               defect:
-                "Claim 1 ('20% price cut to drive 45% surge and clear inventory') ignores that existing buyers who purchased at full price last month will demand refunds or flood social media with price-drop complaints, while future buyers learn to delay vehicle purchases until festive discount windows.",
+                "Claim 1 assumes recent buyers and future prospects will respond only as forecast. Recent buyers might request price adjustments, and some prospects might delay buying in anticipation of future discounts.",
               severity: "critical",
               whyItMatters:
-                "This is the exact discounting trap highlighted in the lesson: first-order revenue rises today, but second-order effect trains buyers to wait for sales, structurally destroying full-price demand and crushing secondary resale value.",
+                "Check refund requests, order volume, margin and subsequent full-price purchases before deciding whether the price cut helped overall.",
               lessonRef: "Applying It to Common Marketing Traps: Discounting",
               owner: "you",
             },
@@ -360,10 +360,10 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
             },
             {
               defect:
-                "Claim 4 ('Flash-sale urgency clock with zero impact on next year's launch') ignores customer psychology: heavy discounting on a premium tech product anchors reference price permanently downward, making next year's full-price S2 launch feel overpriced by comparison.",
+                "Claim 4 assumes the flash sale has no effect on what buyers expect to pay at the next launch.",
               severity: "moderate",
               whyItMatters:
-                "The lesson emphasizes that first-order gains are not free: artificial discount urgency burns brand prestige and erodes consumer trust that the product was ever worth its original retail price.",
+                "A temporary discount can affect what repeat shoppers expect to pay. Compare later responses among exposed and unexposed buyers before calling the effect lasting.",
               lessonRef: "What It Actually Is: the consequences of the first-order effect are delayed and invisible until they land",
               owner: "you",
             },
@@ -742,11 +742,11 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
       id: "bayesian-priors-calibration-drill",
       tier: "mini",
       archetype: "reverse-engineer",
-      title: "Name Your Prior: A Calibration Drill on a Real Test Result",
+      title: "Name Your Prior: A Bayesian Update Drill",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a real A/B test result with sample size and p-value, state a numeric prior before seeing the outcome framing, then apply the lesson's three-step update process to land on a calibrated new belief.",
+        "Use an assumed likelihood ratio in a fictional A/B test to calculate a new probability and explain how the decision depends on the model.",
       companyId: "klaviyo",
       scenario:
         "You're a lifecycle marketing analyst at Klaviyo evaluating whether a new abandoned-cart email subject line should become the default template offered to every client account.",
@@ -771,21 +771,21 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
             "Open the shared 'Q3 Email Tests' sheet, tab 'abandoned-cart-subject-line'.",
           procedure: [
             "Write your prior probability (e.g. 55%) in cell B2 before opening the results tab",
-            "Open the results tab: control 21.4% open rate (n=8,200), variant 23.1% open rate (n=8,150), p=0.09",
+            "Open the fictional results tab. Control opens: 21.4%. Variant opens: 23.1%. The supplied likelihood ratio is 1.15 in favor of the variant.",
             "Note that 'conversational' subject line rewrites have a mixed track record in the company's own test archive: 6 wins, 9 losses over two years",
           ],
           outputSample:
-            "PRIOR (before results): 55% confident new line wins\n\nRESULT\n  Control:  21.4% open rate, n=8,200\n  Variant:  23.1% open rate, n=8,150\n  p-value:  0.09 (not significant at p<0.05)\n\nHOUSE TRACK RECORD\n  Conversational rewrites: 6 wins / 15 tested (40%) over 2 years",
+            "PRIOR: 55% confident the new subject line is better\nFICTIONAL RESULT: control 21.4%, variant 23.1%\nASSUMED LIKELIHOOD RATIO: 1.15 in favor of the variant\nBACKGROUND: 6 wins in 15 previous rewrites",
           healthy:
-            "Recognizing that a p=0.09 result on a subject line category with a 40% historical win rate is weak evidence against a roughly 50/50 prior, and holding off on a full rollout.",
+            "Recognize the observed increase and the modest evidence supplied in the exercise. Review the practical effect and rollout risk before changing the default.",
           unhealthy:
             "Treating the 1.7-point open-rate lift as a confirmed win because it 'felt right' to the copywriters, and rolling it out to every client account.",
           interpret:
-            "A non-significant result on a category with a below-50% historical win rate should nudge your prior only slightly, not flip it.",
+            "The observed rates alone do not determine the likelihood ratio. The exercise supplies that ratio as a model assumption.",
           soWhat: [
             {
-              symptom: "A test result with p>0.05 gets shipped as 'the new default' anyway",
-              action: "Require p<0.05 or a second confirming test before any subject-line default changes",
+              symptom: "A test is shipped without checking whether its effect is persistent or useful",
+              action: "Record the practical effect, uncertainty and risks before changing the default",
               effort: "5 min",
             },
           ],
@@ -796,28 +796,28 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
           concept: "Weighing evidence strength before updating",
           lessonAnchor: "the-playbook-three-explicit-steps",
           theoryRecap:
-            "Step 2 and 3 of the lesson: rate how much the evidence actually tells you, then move your belief proportionally, not to 0% or 100%.",
+            "Multiply the prior odds by the likelihood ratio, then convert the updated odds back to probability.",
           question:
-            "Given the prior you stated, the p=0.09 result, and the 40% historical win rate for this style of rewrite, what is your updated probability that the new subject line is genuinely better? Propose a next action.",
+            "Given your prior and an assumed likelihood ratio of 1.15 in favor of the variant, what is your updated probability? Propose a next action.",
           toolName: "Google Sheets",
           where: "Same sheet, tab 'abandoned-cart-subject-line', cell B3.",
           procedure: [
-            "Rate the evidence strength as weak, moderate, or strong given n≈8,200 per arm and p=0.09",
-            "Write your updated probability in cell B3, showing the move from your Step 1 prior",
-            "Recommend either: ship now, re-run at 3x sample size, or discard, with a one-sentence reason",
+            "Convert your prior probability to odds and multiply by 1.15.",
+            "Convert those odds to probability and record the result in cell B3.",
+            "Recommend whether to test again or adjust the rollout, using the decision’s costs and risks.",
           ],
           outputSample:
-            "UPDATE\n  Prior: 55%\n  Evidence strength: weak-to-moderate (p=0.09, in-line with historical base rate)\n  Updated belief: 58%\n\nRECOMMENDATION: Re-run at ~25,000 sessions per arm before touching the default template.\nReason: the move from 55% to 58% is too small to justify rolling out to every client account.",
+            "Prior: 55%, or 11:9 odds. Multiply by 1.15 to get 12.65:9 odds. Posterior: 12.65 ÷ 21.65 = about 58.4%.\nDecision: Review the expected benefit and uncertainty before considering a limited follow-up test.",
           healthy:
-            "An 8,200-session test with p=0.09 moves the prior by single digits, and the team re-tests at scale before touching a shared default.",
+            "Show the calculation, label the likelihood ratio as assumed, and explain which facts or assumptions would change the rollout decision.",
           unhealthy:
             "The same result gets summarized in a Slack message as 'new subject line wins' and shipped as the default that day.",
           interpret:
-            "Small proportional updates are the correct output of weak evidence, not a failure of the test.",
+            "A weak likelihood ratio usually moves the probability only a little. The expected benefits and risks still determine what to do.",
           soWhat: [
             {
               symptom: "Team debates feel like 'my opinion vs. your opinion' with no shared number",
-              action: "Require every test readout to state prior%, evidence strength, and updated% in writing",
+              action: "Record the prior probability, likelihood-model assumptions and posterior in the readout",
               effort: "30 min",
             },
           ],
@@ -839,11 +839,11 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page calibration memo: stated prior, evidence-strength rating, updated probability, and a ship / re-test / discard decision.",
       sampleOutput:
-        "Warby Parker, homepage hero-image test, calibration memo (excerpt)\n\nPrior: 40% confident the lifestyle photo beats the product-on-white shot\nEvidence: n=14,000/arm, +2.1pp add-to-cart rate, p=0.03\nEvidence strength: moderate (significant, but a single test)\nUpdated belief: 62%\nDecision: Ship to 50% of traffic for one more cycle before full rollout, given only one confirming test exists.",
+        "Hypothetical homepage image test\nPrior: 40% in favor of lifestyle imagery.\nAssumed likelihood ratio: 2.5 in favor of the lifestyle image.\nPosterior: prior odds of 2:3 become 5:3, equivalent to 62.5%.\nDecision: Retest before full rollout.",
       successCriteria: [
         "States a numeric prior before citing the result",
-        "Rates evidence strength using sample size and p-value, not p-value alone",
-        "Updated probability moves proportionally, not to 0% or 100%",
+        "Explains how the supplied likelihood ratio relates to the update",
+        "Converts prior probability to odds, multiplies by the likelihood ratio and converts back to probability",
         "Recommendation matches the size of the update (small update -> no full rollout)",
       ],
       portfolioReady: true,
@@ -856,7 +856,7 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a portfolio of 6 completed A/B tests with sample sizes, p-values, and effect sizes, forecast which results will replicate at national scale and which are noise, using proportional Bayesian updating instead of ranking by p-value alone.",
+        "Review six hypothetical A/B tests and choose a next step for each based on prior evidence, study design and the uncertainty in the observed results.",
       companyId: "zomato",
       scenario:
         "You're a growth analyst at Zomato reviewing a quarter's worth of completed onboarding-flow experiments before recommending which changes get rolled out from a 3-city pilot to the entire country.",
@@ -864,7 +864,7 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
         "Score each test's prior plausibility and evidence strength, then forecast which changes will hold up when traffic scales roughly 10x.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Rating evidence strength by sample size and p-value together",
+        "Reviewing test design, effect sizes and uncertainty",
         "Distinguishing a plausible prior from a familiar-but-untested assumption",
         "Forecasting replication before a national rollout",
       ],
@@ -891,7 +891,7 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "All 6 tests get equal trust because 'we ran a proper A/B test,' ignoring that most priors were pure guesses.",
           interpret:
-            "A test built on an assumption-only prior needs stronger evidence to earn the same updated confidence as one built on real prior data.",
+            "Document the assumptions behind each prior. Recheck the decision under plausible alternative priors if evidence is thin.",
           soWhat: [
             {
               symptom: "Every winning test gets rolled out at the same speed regardless of how it was set up",
@@ -903,27 +903,27 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-weigh-portfolio-evidence",
-          concept: "Rating evidence strength by sample size and p-value together",
+          concept: "Reviewing test design, effect sizes and uncertainty",
           lessonAnchor: "the-playbook-three-explicit-steps",
           theoryRecap:
-            "Step 2 of the lesson: a test with 500 visitors is much weaker evidence than one with 50,000, regardless of the p-value it produced.",
+            "Sample size can affect precision. It does not rank evidence by itself, and a p-value does not give the probability that the result is real.",
           question:
-            "Given the results below, rate each test's evidence strength as weak, moderate, or strong, factoring in BOTH sample size and p-value, not p-value alone.",
+            "What can these six summaries tell you, and what extra information would you need to choose a rollout candidate?",
           toolName: "Google Sheets",
           where: "Same sheet, columns G-I.",
           procedure: [
-            "Record each test's sample size per arm and p-value from the results tab",
-            "Rate evidence strength: weak (n<2,000 or p>0.05), moderate (n=2,000-10,000 and p<0.05), strong (n>10,000 and p<0.01)",
-            "Cross-reference against Step 1's prior basis to find tests where weak evidence met an assumption-only prior",
+            "Record sample sizes, outcomes and p-values from the table. Look for effect estimates, intervals, design details and changes in audience.",
+            "Mark gaps that prevent comparing or scaling the results. Avoid assigning strength by fixed cutoffs for sample size or p-value.",
+            "Use the prior evidence to decide which assumptions need a sensitivity check.",
           ],
           outputSample:
-            "TEST                          N/ARM   P-VALUE   STRENGTH\nOTP-vs-social login            1,400   0.04      weak (small n)\nSingle-page signup             22,000  0.001     strong\nPhoto-first browse               980   0.03      weak (small n)\nLocation-permission timing     18,500  0.02      strong\nReferral-code placement        3,200   0.06      weak (not sig.)\nWelcome-offer banner copy      15,200  0.15      weak (not sig.)",
+            "The photo-first and OTP tests are candidates for follow-up. Both rely on assumption-only priors. Request effect estimates, uncertainty intervals and randomization checks before comparing them.",
           healthy:
-            "Photo-first browse (weak evidence, assumption-only prior) is flagged as the riskiest 'win' to scale, even though its p-value looks significant.",
+            "Distinguish a test worth investigating from a result already strong enough for rollout.",
           unhealthy:
             "Photo-first browse gets rolled out nationally first because its p=0.03 looked cleaner than the 'strong' tests' more complex readouts.",
           interpret:
-            "A statistically significant result from 980 users on an assumption-only prior deserves a small update and a re-test, not a national rollout.",
+            "A small p-value can coexist with uncertainty about the size or business value of the effect. Check the design and estimate before acting.",
           soWhat: [
             {
               symptom: "Rollout order is decided by whichever test 'felt' most convincing in the readout meeting",
@@ -938,20 +938,20 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting replication before a national rollout",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Mistake 2: treating p<0.05 as truth ignores that running 20 tests should produce roughly one false positive by chance alone, exactly what a 6-test portfolio risks.",
+            "At a 5% significance level, each valid test of a true null has at most a 5% chance of a false positive. This is about tests under the null, rather than a percentage of results that cleared the threshold.",
           question:
-            "With 6 tests run this quarter and 4 showing p<0.05, roughly how many of those 4 'wins' would you expect to be false positives by chance alone, and which specific test is the most likely candidate to not replicate at 10x traffic?",
+            "If all six null hypotheses are true and each valid test uses a 5% threshold, how many false positives do you expect on average? What information would help decide what to retest?",
           toolName: "Google Sheets",
           where: "Same sheet, summary row at the bottom.",
           procedure: [
-            "Apply the 1-in-20 false-positive base rate to the 4 significant results to estimate expected false positives",
-            "Cross-reference the false-positive risk against Step 1's assumption-only priors and Step 2's weak-evidence flags",
-            "Name the single test most likely to fail to replicate, and propose a confirming re-test before national rollout",
+            "Under the all-null assumption, multiply the six tests by 0.05 to get an upper bound of 0.30 expected false positives.",
+            "Explain why the expected count under the all-null assumption does not identify how many of the four significant findings were false.",
+            "Pick a test to confirm using decision risk, prior evidence and uncertainty.",
           ],
           outputSample:
-            "4 of 6 tests hit p<0.05. At a 1-in-20 base rate, roughly 0.2-0.3 of these could be chance, but 'photo-first browse' carries the compounded risk: assumption-only prior AND small sample (n=980) AND is the only 'weak' test that still cleared p<0.05.\n\nFORECAST: Single-page signup and location-permission timing (both strong evidence, prior-data-backed) are safe to roll out nationally now.\nPhoto-first browse needs a confirming re-test at 10,000+ sessions per arm before national rollout, it is the most likely false positive in this batch.",
+            "Under the all-null assumption, six tests at 5% produce at most 0.30 expected false positives across repeated portfolios. The observed four significant results cannot tell us which are false. Prioritize a follow-up where the decision matters and the supporting evidence is incomplete.",
           healthy:
-            "The team ships the 2 strong-evidence tests immediately and holds the weak-evidence 'win' for a confirming test before it touches the whole country.",
+            "Reserve rollout decisions until you have checked effect size, uncertainty and operational risk.",
           unhealthy:
             "All 4 significant tests roll out to 100% of national traffic simultaneously because each individually cleared p<0.05.",
           interpret:
@@ -988,12 +988,12 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A portfolio forecast table ranking all 6 tests by prior basis + evidence strength, with an explicit national-rollout recommendation per test.",
       sampleOutput:
-        "Squarespace, Q2 onboarding test portfolio, forecast excerpt\n\nTest: 'Free trial length: 14 vs. 30 days'\nPrior: 65% (prior data from 2023 pricing test)\nEvidence: n=19,000/arm, p=0.008, strong\nForecast: High confidence this replicates at scale. Roll out nationally.\n\nTest: 'Template gallery sort order'\nPrior: 50% (assumption only)\nEvidence: n=1,100/arm, p=0.04, weak (small n)\nForecast: Likely a false positive. Re-test at 10x sample before touching the default.",
+        "Hypothetical onboarding portfolio\nA trial-length test has relevant prior evidence. Check the effect and its uncertainty before rollout.\nA gallery sort-order test has little prior evidence. Confirm the result before changing the default.",
       successCriteria: [
         "Every test gets a prior-basis tag (prior data vs. assumption only)",
-        "Evidence strength rating uses both sample size and p-value",
-        "Applies the 1-in-20 false-positive base rate to the set of significant results",
-        "Names a specific highest-risk test with a reasoned justification, not just the lowest p-value",
+        "Evaluates effect size, design and uncertainty where the data allow",
+        "Calculates the expected false-positive count under the all-null assumption across all six tests",
+        "Justifies a follow-up test using the evidence and stakes of the decision",
       ],
       portfolioReady: true,
     },
@@ -1137,9 +1137,9 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-model-gaming-risk",
           concept: "Modeling the gaming risk of a raw volume target",
-          lessonAnchor: "a-real-example",
+          lessonAnchor: "a-fictional-sales-quota",
           theoryRecap:
-            "The lesson's real example: a team told to double SQLs hit the number by loosening qualification, and close rate fell from 22% to 11%, with net revenue actually dropping.",
+            "The fictional team goes from 200 sales-qualified leads at a 22% close rate to 380 at 11%. That gives about 42 expected wins instead of 44. To compare revenue, you also need contract values.",
           question:
             "Given the historical data below (240 MQLs/month, 35% MQL-to-SQL rate, 20% SQL-to-close rate), what is the most likely way the team hits 480 MQLs/month if the qualification bar is the only lever available, and what happens to downstream conversion if they use it?",
           toolName: "Google Sheets",

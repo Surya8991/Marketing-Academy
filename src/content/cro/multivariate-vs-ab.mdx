@@ -173,7 +173,7 @@ The most common error. If your combinations do not get enough traffic, results a
 Extra combinations can increase the sample and QA workload. Keep only factors and levels that inform a real decision.
 
 **Mistake 3: Stopping tests early**
-Both A/B and MVT tests need to run to their pre-set sample size. Peeking at results and stopping when you see a lift is a common source of false positives. Decide on your end condition before you start.
+For a fixed-horizon test, commit to the planned sample and avoid stopping early when you see a lift. If you need to make interim decisions, use a [sequential design with a suitable stopping rule](https://www.optimizely.com/optimization-glossary/statistical-significance/) and set the decision rule before launch.
 
 **Mistake 4: Ignoring interaction effects**
 MVT reveals interactions between elements. A headline that performs well with one image might underperform with another. Analyse the combination data, not just the element-level data in isolation.

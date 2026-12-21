@@ -3447,11 +3447,11 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Maintaining a regular briefing cadence ahead of evaluation windows",
           lessonAnchor: "step-3-review-each-quarter",
           theoryRecap:
-            "One briefing per year is not a relationship. Top AR programs brief key analysts every quarter, and relationships built over 12-18 months produce more accurate research representation than a single pre-evaluation sprint.",
+            "Check the evaluation's own dates and briefing policies. Schedule updates when you have relevant product changes or customer evidence to share.",
           question:
             "The submission window opens in 6 months. Should the first Tier 1 briefing happen now, or 6 weeks before the window opens?",
           toolName: "Google Docs",
-          where: "Build the calendar: 4 quarterly touchpoints for Tier 1, spaced across the next 6 months and beyond.",
+          where: "Build a calendar of candidate touchpoints for this exercise’s six-month runway.",
           procedure: [
             "Schedule the first Tier 1 briefing now, not near the window",
             "Space 2 more Tier 1 touchpoints across the 6-month runway, each with a product-update angle",

@@ -4076,7 +4076,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Basic spreadsheet skills for sorting and sampling",
       ],
       terminology: [
-        { term: "Crawled, currently not indexed", definition: "Google's indexing status for a page it has read but chosen not to add to the index, often an early content-quality signal." },
+        { term: "Crawled, currently not indexed", definition: "An indexing status for a crawled URL that is not currently indexed. Inspect the URL before diagnosing the cause." },
         { term: "Duplicate, no user-selected canonical", definition: "an indexing status meaning Google found multiple similar URLs and no canonical tag told it which one to prefer." },
       ],
       steps: [
@@ -4085,32 +4085,32 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Watch for 'Crawled, currently not indexed'",
           lessonAnchor: "auditing-your-own-site",
           theoryRecap:
-            "The lesson flags a rising 'Crawled, currently not indexed' count in Search Console's Coverage report as an increasingly reliable early warning sign of a thin or duplicate content problem, since Google's Helpful Content system is now fully built into core ranking and evaluates continuously rather than in periodic waves.",
+            "The Pages report tells you which URLs Google crawled without indexing and which it identified as duplicates. The status alone does not explain why a URL was excluded or diagnose content quality.",
           question:
-            "Of the six exclusion reasons in this export, which two are actually driven by content quality rather than a routine crawl or server issue, and how many pages does each represent?",
+            "Which two statuses should you sample in this audit, and how many URLs does each represent?",
           toolName: "Google Search Console",
           where: "Search Console > Indexing > Pages report, or the exported gsc-indexing-export.csv opened in a spreadsheet.",
           procedure: [
             "Open gsc-indexing-export.csv in a spreadsheet",
             "Sort the reason column by page count, descending",
-            "Isolate 'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' as the two content-quality-driven reasons",
+            "Group 'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' separately for manual sampling",
             "Set aside 'Blocked by robots.txt', 'Not found (404)', and 'Server error (5xx)' as separate technical issues outside this audit's scope",
           ],
           outputSample:
             "Google Search Console Indexing Export - HelloFresh\n" +
             "-----------------------------------------------\n" +
             "Indexed:                                       3,891 pages\n" +
-            "Crawled, currently not indexed:                   690 pages  <- content-quality signal\n" +
+            "Crawled, currently not indexed:                   690 pages  (sample before diagnosing)\n" +
             "Blocked by robots.txt:                            412 pages  (technical, out of scope)\n" +
-            "Duplicate, no user-selected canonical:            182 pages  <- content-quality signal\n" +
+            "Duplicate, no user-selected canonical:            182 pages  (inspect duplicate URLs)\n" +
             "Not found (404):                                   94 pages  (technical, out of scope)\n" +
             "Server error (5xx):                                11 pages  (technical, out of scope)",
           healthy:
             "'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' together represent a small, stable fraction of total pages, tracked quarter over quarter.",
           unhealthy:
-            "690 pages sit in 'Crawled, currently not indexed', more than double the site's server errors and 404s combined, meaning Google is actively choosing not to index nearly 700 recipe and meal-plan pages it has already read.",
+            "No one has sampled the 690 crawled URLs to see whether any important pages lack indexing and why they might be excluded.",
           interpret:
-            "The lesson is explicit that this specific reason is Google's own quality system quietly flagging pages it doesn't think are worth indexing, which makes 690 the number that actually needs a content decision, not just a technical fix.",
+            "Use the count to prioritize a sample. Inspect the intended indexable URLs, their content and technical signals before proposing changes.",
           soWhat: [
             {
               symptom: "690 pages sit in 'Crawled, currently not indexed' with no plan to address them",
@@ -4119,7 +4119,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
             {
               symptom: "The team has been treating all six Coverage reasons as one undifferentiated 'indexing problem'",
-              action: "Split the Coverage report into content-quality reasons and technical reasons before assigning any fix",
+              action: "Separate exclusion categories to guide inspection, then choose a fix based on findings for each sampled URL",
               effort: "5 min",
             },
           ],
@@ -4130,9 +4130,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Fixing It: Canonicalize, Noindex, or Consolidate",
           lessonAnchor: "fixing-it-canonicalize-noindex-or-consolidate",
           theoryRecap:
-            "The lesson's framework: use a canonical tag for legitimate technical duplicates, noindex for pages needed by users but not search, and consolidation when several thin or overlapping pages could genuinely become one comprehensive resource, the fix Google's Helpful Content system rewards most directly.",
+            "Use canonical signals for confirmed duplicates, noindex for pages intentionally kept out of Search, and consolidation where overlapping pages can serve users better together.",
           question:
-            "182 pages are flagged as duplicate with no canonical, and 690 are crawled but not indexed. Which fix applies to which group, and why isn't it the same fix for both?",
+            "For each group, what would you check before assigning a fix? Use the sample to explain how the appropriate action may vary.",
           toolName: "Google Search Console",
           where: "Same spreadsheet, cross-referenced against a manual sample check of URLs from each group.",
           procedure: [
@@ -4154,7 +4154,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Noindexing all 872 pages in one bulk operation because it's the fastest fix, including the near-duplicate recipe pages that would have made a genuinely stronger consolidated page.",
           interpret:
-            "The lesson's framework exists precisely because these two groups need different fixes: the 182 are a canonical-tag problem, cheap and mechanical, while a meaningful share of the 690 are a content-strategy problem that a canonical tag alone can't solve.",
+            "The sample supports different fixes for the URLs inspected. Verify that other URLs share the same issue before applying a fix to a group.",
           soWhat: [
             {
               symptom: "182 pages lack a canonical tag on legitimate sort/filter duplicates",
@@ -4239,7 +4239,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         { mistake: "Treating all six Coverage exclusion reasons as one undifferentiated 'indexing problem'", explanation: "robots.txt blocks, 404s, and server errors are technical issues, distinct from the content-quality signal 'Crawled, currently not indexed' actually represents." },
         { mistake: "Applying one fix to an entire flagged group without sampling", explanation: "the 690 'not indexed' pages contained two genuinely different sub-groups, seasonal duplicates and internal test pages, that needed opposite fixes." },
         { mistake: "Defaulting to noindex as the fast universal fix", explanation: "noindexing near-duplicate seasonal recipes throws away pages that could have been consolidated into one stronger, more valuable resource." },
-        { mistake: "Ignoring 'Crawled, currently not indexed' because it isn't a hard error", explanation: "the lesson treats this specific status as an early content-quality warning sign, not a benign technicality to deprioritize." },
+        { mistake: "Treating an indexing status as a diagnosis", explanation: "Sample important URLs and check their content and technical signals before choosing a fix." },
       ],
       keyTakeaway:
         "A Search Console Coverage report mixes technical issues and content-quality signals under one list, and treating them the same wastes effort. Sampling real URLs from each flagged group, rather than acting on the reason label and count alone, is what reveals whether a canonical tag, a noindex, or a genuine consolidation is the right fix.",
@@ -5116,7 +5116,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       terminology: [
         {
           term: "Training Bot vs Retrieval Bot",
-          definition: "a training bot (e.g. GPTBot) collects content to train a model on; a retrieval bot (e.g. OAI-SearchBot) fetches a page live to answer a specific user question. The same AI company runs both under different user-agent names, and blocking one does not block the other.",
+          definition: "A training crawler such as GPTBot requests content for possible model training. A search crawler such as OAI-SearchBot supports search discovery. User-initiated fetchers are a separate class, with controls documented by each provider.",
         },
         {
           term: "llms.txt",
@@ -5136,7 +5136,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "User-agent: ChatGPT-User\n" +
             "Disallow: /research/\n\n" +
             "User-agent: ClaudeBot\n" +
-            "User-agent: Claude-User\n" +
+            "User-agent: Claude-SearchBot\n" +
             "Disallow: /research/\n\n" +
             "User-agent: PerplexityBot\n" +
             "Disallow: /\n\n" +
@@ -5144,10 +5144,10 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Allow: /",
           answerKey: [
             {
-              defect: "GPTBot, OAI-SearchBot, and ChatGPT-User are grouped under one shared Disallow rule for /research/",
+              defect: "The shared /research/ rules block both training crawlers and the OpenAI and Claude search crawlers",
               severity: "critical",
               whyItMatters:
-                "OAI-SearchBot and ChatGPT-User are live retrieval agents, not training crawlers. Grouping them with GPTBot means /research/ can never be cited when a user asks ChatGPT a live question about it, the opposite of what a training-block-only policy is meant to achieve.",
+                "OAI-SearchBot and Claude-SearchBot provide search discovery, unlike GPTBot and ClaudeBot. Separate these rule groups. ChatGPT-User is a user-initiated fetcher and does not determine Search eligibility.",
               lessonRef: "robots.txt: Where Real Control Lives, training bots and retrieval bots are different user-agents",
               owner: "developer",
             },
@@ -5155,7 +5155,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "PerplexityBot is disallowed site-wide ('Disallow: /'), including /learn/, the exact hub the team wants cited",
               severity: "critical",
               whyItMatters:
-                "This directly blocks the pages meant to build citation visibility. Combined with the lesson's caveat that Perplexity has been caught ignoring declared user-agents anyway, this rule both fails its own stated goal and can't be fully trusted to hold in the first place.",
+                "PerplexityBot supports Perplexity search discovery and does not collect content for foundation model training. A sitewide block removes its crawler access to the /learn/ pages.",
               lessonRef: "robots.txt: Where Real Control Lives",
               owner: "developer",
             },
@@ -5248,17 +5248,17 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Coinbase's robots.txt groups GPTBot, OAI-SearchBot, and ChatGPT-User under one shared Disallow rule for /research/. The stated goal is: block AI training, stay citable when a user asks a live question. What's the correct fix?",
         options: [
           { id: "a", label: "Leave the rule as-is, since blocking all three is the safest way to protect proprietary research content", correct: false },
-          { id: "b", label: "Split the rule: Disallow GPTBot (training) for /research/, but Allow OAI-SearchBot and ChatGPT-User (retrieval) so live citation still works", correct: true },
+          { id: "b", label: "Split GPTBot from OAI-SearchBot. Disallow GPTBot for /research/ and allow OAI-SearchBot there so the search crawler can access it.", correct: true },
           { id: "c", label: "Remove the Disallow rule entirely so all three bots can access /research/", correct: false },
           { id: "d", label: "Move the rule from /research/ to /learn/ instead, since /learn/ is the hub the team wants cited", correct: false },
         ],
         explanation:
-          "The lesson's core distinction is that training bots and retrieval bots from the same AI company are different user-agents that can be controlled independently. Grouping all three under one Disallow rule blocks live citation along with training, the opposite of the stated goal. Leaving the rule as-is or removing it entirely both fail to serve both goals at once; only naming each bot separately achieves 'block training, stay citable.'",
+          "Separate GPTBot training access from OAI-SearchBot search access. ChatGPT-User handles some user-initiated visits and has no role in determining Search eligibility. Apply the same training/search distinction to ClaudeBot and Claude-SearchBot. Crawl access cannot guarantee citation.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Split the robots.txt rule for /research/ so GPTBot remains disallowed for training while OAI-SearchBot and ChatGPT-User are explicitly allowed for retrieval, and remove the site-wide PerplexityBot block since it currently disallows the very /learn/ pages the team wants cited. Separately, fix the dead link in llms.txt and add the #1-traffic 2FA setup page, which is currently missing entirely. Both files currently work against the stated AI-visibility goal rather than for it.",
+          "Keep /research/ disallowed for GPTBot and ClaudeBot, and make that path accessible to OAI-SearchBot and Claude-SearchBot. Allow PerplexityBot to reach the public /learn/ hub. Review user-initiated fetches separately. Then repair the dead link and add the missing 2FA page to the optional llms.txt file.",
       },
       commonMistakes: [
         { mistake: "Grouping all bots from one AI company under a single rule", explanation: "training and retrieval crawlers serve different purposes and can be controlled independently; grouping them collapses a nuanced policy into an all-or-nothing block." },
@@ -5300,16 +5300,16 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Training bots and retrieval bots from the same AI company are different user-agents, you can allow one and block the other",
           lessonAnchor: "robotstxt-where-real-control-lives",
           theoryRecap:
-            "The lesson's own robots.txt example splits GPTBot/ClaudeBot/PerplexityBot/Google-Extended (training) from OAI-SearchBot/Claude-User/ChatGPT-User (retrieval), naming each bot individually rather than using a wildcard rule.",
+            "The lesson separates crawler controls by purpose and notes that providers handle user-initiated requests separately. Google-Extended is a use-control token for certain training and non-Search grounding.",
           question:
             "Robinhood's live robots.txt currently has zero AI-bot-specific rules. Following the lesson's 'decide your training-data stance first' step, which bots get Disallowed for training and which get Allowed for retrieval on the investing-education blog?",
           toolName: "Screaming Frog SEO Spider",
           where: "The site's live robots.txt at robinhood.com/robots.txt, or Configuration > robots.txt > Custom in Screaming Frog.",
           procedure: [
             "Fetch the live robots.txt and confirm it currently has no AI-bot-specific rules",
-            "List the 8 named bots from the lesson's checklist: GPTBot, ClaudeBot, PerplexityBot, Google-Extended (training) and OAI-SearchBot, Claude-User, ChatGPT-User, Perplexity-User (retrieval)",
-            "Decide the training-data stance first, block all four training bots, matching the goal of not feeding proprietary investing-education content into model training",
-            "Explicitly Allow the four retrieval bots so citation and live answers stay possible",
+            "Identify training crawlers GPTBot and ClaudeBot, search crawlers OAI-SearchBot, Claude-SearchBot and PerplexityBot, and the separate Google-Extended token and user fetchers.",
+            "Apply the site's training policy to GPTBot and ClaudeBot. Set Google-Extended separately after considering its non-Search grounding effect.",
+            "Keep the three search crawlers able to access eligible public pages. Review the three user-initiated fetchers according to each provider's documented controls.",
           ],
           outputSample:
             "robots.txt, before (no AI-bot rules exist)\n" +
@@ -5323,7 +5323,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  User-agent: ChatGPT-User\n" +
             "  Allow: /\n\n" +
             "  User-agent: ClaudeBot\n" +
-            "  Disallow: /\n\n" +
+            "  Disallow: /\n\n  User-agent: Claude-SearchBot\n  Allow: /\n\n" +
             "  User-agent: Claude-User\n" +
             "  Allow: /\n\n" +
             "  User-agent: PerplexityBot\n" +
@@ -5331,13 +5331,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  User-agent: Google-Extended\n" +
             "  Disallow: /",
           healthy: "A robots.txt file that names each bot individually and matches every rule to a stated training-vs-retrieval decision.",
-          unhealthy: "Leaving the file with no AI-bot rules at all, which defaults to every bot, training and retrieval alike, being fully allowed by omission.",
+          unhealthy: "Assuming that no named AI-bot rules means either full access or no access without checking the wildcard fallback and other controls.",
           interpret:
             "Silence in robots.txt is itself a decision, it just isn't an intentional one. Naming each bot explicitly turns an accidental default into a policy someone can actually defend to legal or leadership.",
           soWhat: [
             {
               symptom: "robots.txt has no AI-bot rules and nobody remembers deciding that on purpose",
-              action: "Publish the 8-bot split above, scoped to the education blog section specifically",
+              action: "Apply the provider-specific controls above to the education blog and retain the site's existing rules for other sections.",
               effort: "30 min",
             },
             {
@@ -5381,7 +5381,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
             {
               symptom: "A new AI bot user-agent shows up in logs with no matching robots.txt rule",
-              action: "Add an explicit Allow/Disallow rule for it within the week, following the same training-vs-retrieval logic as Step 1",
+              action: "Check the provider's documentation and decide whether an explicit rule is warranted for the documented role.",
               effort: "30 min",
             },
           ],
@@ -5410,18 +5410,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A dated robots.txt training/retrieval split for the education blog, plus a recurring quarterly-recheck log template.",
       sampleOutput:
-        "The same 8-bot split applied to a different fintech's blog (illustrative, TBO Tek's agent-training resources hub): the Q2 recheck caught 'Applebot-Extended' showing up in logs with no matching rule, closing the gap within the week instead of letting it sit uncovered for another quarter.",
+        "An illustrative quarterly review identifies a new user-agent in logs. Check its documented role before changing any permission, and remember that product tokens such as Google-Extended need not appear as distinct crawlers in logs.",
       successCriteria: [
-        "Names all 8 bots individually rather than using a wildcard rule",
-        "Correctly pairs each training bot with its own separate retrieval-bot counterpart from the same AI company",
+        "Documents each relevant crawler separately wherever the provider offers separate controls",
+        "Classifies training crawlers, search crawlers, user-requested fetchers and product tokens by their distinct roles",
         "Defines a concrete quarterly recheck procedure, not just 'check it sometimes'",
         "Includes a plan for handling a newly discovered AI bot user-agent found in logs",
       ],
       portfolioReady: true,
-      stretch: "Check your own site's real robots.txt against the 8-bot list and note which ones are currently uncovered.",
+      stretch: "Check your own site's robots.txt against the provider documentation and note any mismatch with the intended policy.",
       whatToLookFor: [
-        { label: "Individual bot naming", detail: "Does the policy name each of the 8 bots explicitly, or rely on a wildcard that can't distinguish training from retrieval?" },
-        { label: "Stance consistency", detail: "Does every training bot get the same Disallow decision, and every retrieval bot get the same Allow decision, based on one clear stance?" },
+        { label: "Individual bot naming", detail: "Does the policy separate documented training and search roles where the provider supports distinct controls?" },
+        { label: "Stance consistency", detail: "Are Google-Extended and user-initiated requests considered separately from search and training crawlers?" },
         { label: "Silence as a default", detail: "Is the absence of AI-bot rules being treated as a real decision, or as an accident nobody noticed?" },
         { label: "Recheck evidence", detail: "Does the quarterly process check actual log traffic for new bot user-agents, or just re-read the same static file?" },
       ],
@@ -5430,20 +5430,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Robinhood's robots.txt currently has zero AI-bot-specific rules. What does that silence actually mean for AI training access to the investing-education blog?",
         options: [
           { id: "a", label: "It means AI bots are blocked by default until an explicit Allow rule is added", correct: false },
-          { id: "b", label: "It means every bot, training and retrieval alike, is fully allowed by default, an unintentional decision rather than a deliberate one", correct: true },
+          { id: "b", label: "Without a named group, a conforming crawler uses the wildcard group if one exists. Check which paths it allows.", correct: true },
           { id: "c", label: "It has no effect either way since robots.txt only applies to Googlebot", correct: false },
           { id: "d", label: "It means the site is automatically opted out of AI training under current industry norms", correct: false },
         ],
         explanation:
-          "robots.txt works on an opt-out basis: without an explicit Disallow rule, a bot is free to crawl. Robinhood's empty AI-bot section means every training and retrieval bot currently has full access by omission, not by choice. That's the gap the 8-bot split closes, turning an accidental default into a documented, defensible policy.",
+          "Without a matching named group, a conforming crawler applies the wildcard group when available. If neither group exists, robots.txt adds no restriction for that crawler. Check other access controls and each provider's documented policy separately.",
       },
       professionalRecommendation: {
         priority: "Medium",
         text:
-          "Publish the 8-bot training-vs-retrieval split (Disallow GPTBot, ClaudeBot, PerplexityBot, and Google-Extended; Allow OAI-SearchBot, Claude-User, Perplexity-User, and ChatGPT-User) scoped to the education blog, so the current silent-allow-by-default state becomes a documented, defensible policy. Pair it with a recurring quarterly calendar reminder to check server logs for new, uncovered AI-bot user-agents, since this space adds new bots and sub-agents faster than a policy written once can track.",
+          "Apply the education-blog policy by restricting GPTBot and ClaudeBot for training, keeping OAI-SearchBot, Claude-SearchBot and PerplexityBot able to reach the public pages, and deciding Google-Extended separately. Document how each provider treats its user-initiated fetcher. Recheck the rules and crawler logs quarterly.",
       },
       commonMistakes: [
-        { mistake: "Assuming no AI-bot rules means AI bots are already blocked", explanation: "robots.txt is opt-out, not opt-in; an empty AI-bot section means full access by default, not protection." },
+        { mistake: "Assuming an absent named group fully permits or blocks an AI crawler", explanation: "Check the wildcard fallback and any server-side access controls separately." },
         { mistake: "Using a single wildcard rule instead of naming each bot", explanation: "a wildcard can't express 'block training but allow retrieval' from the same company; only naming each user-agent individually can." },
         { mistake: "Publishing the policy once and treating it as permanent", explanation: "new AI bots and sub-agents appear regularly; a policy that isn't rechecked quarterly against real log traffic goes stale within months." },
       ],
@@ -5713,33 +5713,33 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-validate-demand",
-          concept: "Validate demand first: check Google Search Console for organic impressions from target countries before building anything",
+          concept: "Compare Search Console impressions from target countries and validate local keyword demand before committing budget",
           lessonAnchor: "the-international-seo-workflow",
           theoryRecap:
-            "Step 1 of the lesson's workflow: check Search Console for organic impressions from target countries on existing English pages first. 5,000+ monthly impressions from a country with zero localized content is proof of latent demand worth investing in.",
+            "Compare impressions on existing pages across candidate countries. Impressions show where your pages already appear in search results. Check the queries and local keyword demand before treating that visibility as evidence for a launch.",
           question:
-            "A Search Console country-impressions export (illustrative, unmeasured) shows Poland at 6,400 monthly impressions with zero Polish content, versus Portugal at 900 monthly impressions with zero Portuguese content. Which market does the lesson's demand-validation step say to prioritize this quarter?",
+            "An illustrative Search Console export shows Poland at 6,400 monthly impressions and Portugal at 900, with no localized pages in either market. Which market would you investigate first, and what would you check before committing funds?",
           toolName: "Google Search Console",
           where: "Performance report, filtered by Country, compared against Pages carrying zero /pl/ or /pt/ content.",
           procedure: [
             "Open Search Console Performance, filter by Country",
-            "Compare monthly impressions for candidate markets against existing localized content (should be zero for a true demand-validation test)",
-            "Apply the lesson's 5,000+ impressions threshold as the 'worth investing in' signal",
-            "Prioritize the market clearing that threshold over the one that doesn't",
+            "Compare monthly impressions on comparable pages over the same period in each candidate country",
+            "Inspect the queries that drove the impressions for relevance and commercial intent",
+            "Investigate the stronger candidate first and corroborate the signal with native-language keyword research",
           ],
           outputSample:
             "Search Console, Performance by Country (illustrative, unmeasured)\n" +
             "  Poland    6,400 monthly impressions   0 Polish-language pages\n" +
             "  Portugal    900 monthly impressions   0 Portuguese-language pages\n\n" +
-            "Poland clears the lesson's 5,000+ impressions latent-demand threshold; Portugal does not.",
-          healthy: "Poland gets this quarter's localization budget; Portugal gets logged as a market to re-check once Poland's impressions data updates.",
+            "Poland has higher existing visibility in this example, making it the first market to investigate.",
+          healthy: "Investigate Poland first and check relevant local queries before committing to localization. Keep Portugal as a candidate for later comparison.",
           unhealthy: "Splitting the budget evenly across both markets because 'we should expand into Europe broadly', without checking which one already shows demand.",
           interpret:
-            "6,400 impressions with zero localized content means people are already searching and finding an English page that isn't built for them. That's a stronger signal than any competitor analysis or market-size report for where this quarter's content budget goes first.",
+            "The Polish audience saw the existing pages more often in this example. Check whether those impressions came from queries the localized pages would serve before deciding whether to invest.",
           soWhat: [
             {
               symptom: "Two markets are both 'on the roadmap' with no clear sequencing",
-              action: "Sequence Poland first based on the impressions data; revisit Portugal once it clears a similar threshold",
+              action: "Investigate Poland first and revisit Portugal when comparable impression and local keyword data are available",
               effort: "30 min",
             },
             {
@@ -5875,32 +5875,32 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A go/no-go launch memo: the chosen URL structure with justification, the higher-priority market by demand evidence, the correct native commercial keyword, and whether hreflang coverage clears the bar for launch.",
       sampleOutput:
-        "Applying the same four-step lens to a different Southeast Asian superapp's European test market (illustrative, Grab): the demand-validation step showed France clearing the impressions threshold while Belgium didn't, and a native keyword check found 'livraison gratuite' outperforming a literal translation by nearly 2x, the same shape of finding as Shopee's Poland case, different market.",
+        "In a hypothetical Grab expansion exercise, France shows more impressions on comparable pages than Belgium. The team investigates France first and checks relevant native-language phrases before recommending a launch.",
       successCriteria: [
         "Chooses subfolder over ccTLD or subdomain with an explicit budget/team justification, not a default preference",
-        "Prioritizes Poland over Portugal using the 5,000+ impressions threshold, not a subjective market-size argument",
+        "Prioritizes Poland for research using the comparable impressions data and names the native keyword checks needed before investment",
         "Selects 'wysyłka gratis' over the literal translation based on the volume comparison, not assumption",
         "Recommends holding or narrowing launch given 11.8% hreflang coverage, rather than shipping all 340 pages on schedule",
       ],
       portfolioReady: true,
-      stretch: "Pull your own site's real Search Console country-impressions data and apply the same demand-validation threshold to a market you're considering.",
+      stretch: "Pull your site's Search Console impressions by country and use relevant local query data to assess a market you are considering.",
       whatToLookFor: [
         { label: "Fit to constraint, not abstract best option", detail: "Does the recommended URL structure actually fit this quarter's budget and team, not just theoretically outperform the alternatives?" },
-        { label: "Real demand evidence", detail: "Is the market prioritized because of a measured impressions threshold, or a subjective sense of which market 'feels' bigger?" },
+        { label: "Search demand evidence", detail: "Does the recommendation combine comparable impressions with a check of the local queries and their relevance?" },
         { label: "Native vs. literal", detail: "Was the core commercial keyword validated against native search volume, or just translated?" },
         { label: "Coverage percentage vs. plan", detail: "Does the staging hreflang coverage match the full launch scope, or only a fraction of it?" },
       ],
       decision: {
         prompt:
-          "Poland shows 6,400 monthly impressions with zero Polish content (clearing the 5,000+ threshold); Portugal shows 900. The team has budget for one market this quarter. Which market should get it, and why?",
+          "In this exercise, Poland shows 6,400 monthly impressions and Portugal shows 900 on comparable pages, with no localized content in either market. Which should the team investigate first before committing its one-market budget?",
         options: [
           { id: "a", label: "Portugal, because launching in a smaller market first reduces risk", correct: false },
-          { id: "b", label: "Poland, because it clears the lesson's 5,000+ impressions latent-demand threshold while Portugal does not", correct: true },
+          { id: "b", label: "Poland, because it has higher existing visibility in the comparison. Confirm demand with relevant local queries before committing.", correct: true },
           { id: "c", label: "Split the budget evenly across both markets to hedge the bet", correct: false },
           { id: "d", label: "Neither, since impressions on English-language pages don't indicate real demand for localized content", correct: false },
         ],
         explanation:
-          "The lesson's demand-validation step treats organic impressions from a target country on existing (unlocalized) pages as the clearest signal of latent demand, and sets 5,000+ as the threshold worth investing in. Poland's 6,400 clears it; Portugal's 900 does not. Splitting the budget ignores the evidence in favor of hedging, and dismissing impressions data entirely throws away the strongest signal available before any content exists.",
+          "Poland has more existing visibility in the scenario. Check the queries behind the impressions and validate demand for relevant local phrases before allocating budget.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -5909,7 +5909,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       commonMistakes: [
         { mistake: "Choosing a URL structure based on what looks most 'official' rather than what fits the budget", explanation: "a ccTLD sends the strongest geo signal in theory, but starting from zero authority without a dedicated team is a cost this quarter's budget doesn't support." },
-        { mistake: "Prioritizing a market by gut feel about its size or importance", explanation: "the lesson's impressions threshold is a measurable, evidence-based test; skipping it in favor of intuition risks investing in the market with weaker latent demand." },
+        { mistake: "Prioritizing a market by gut feel about its size or importance", explanation: "compare existing visibility and relevant native-language queries before deciding where to invest." },
         { mistake: "Trusting a literal translation for the core commercial keyword", explanation: "as the 2.6x volume gap between 'darmowa wysyłka' and 'wysyłka gratis' shows, translation and native usage frequently diverge on exactly the highest-value commercial phrase." },
         { mistake: "Treating 11.8% hreflang coverage as 'in progress, close enough'", explanation: "the lesson is explicit that a partial rollout is worse than none at all; launching with most pages untagged risks sending conflicting signals rather than a clean absence of signals." },
       ],
@@ -7575,7 +7575,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a real-style robots.txt snippet with a mix of AI-crawler directives, correctly identify which rules block LLM citation, which merely throttle it, and which are already fine, before recommending fixes.",
+        "Given a synthetic robots.txt excerpt, identify search crawler access blocks and supported rate limits, then propose changes that fit the site's stated policy.",
       companyId: "slack",
       scenario:
         "You're a growth marketer at Slack. ChatGPT and Perplexity almost never mention Slack when users ask for the best team-chat tool, even though Slack ranks on page one of Google for the same query. Your first hypothesis: something in robots.txt is blocking the AI crawlers that would otherwise find and cite Slack's help center and comparison pages.",
@@ -7583,54 +7583,54 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Read each robots.txt block, decide whether it's a critical defect, a moderate defect, or fine as-is, referencing the lesson's Step 1 checklist.",
       mode: "teardown",
       conceptsCovered: [
-        "Step 1, Open your doors to AI crawlers",
+        "Step 1, Check access for the service you are evaluating",
         'Step 2, Build a "machine-readable answer block" at the top of every page',
       ],
       skills: ["robots.txt auditing", "AI crawler access diagnosis", "Directive precedence reasoning"],
-      keyQuestion: "Which robots.txt rules actually block AI crawlers from citing the site, which merely slow them down, and which are unrelated and fine as-is?",
+      keyQuestion: "Which rules block search crawler access, which can slow fetching and which have no effect on the crawler under review?",
       prerequisites: [
         "Basic familiarity with robots.txt syntax (User-agent, Disallow, Allow, Crawl-delay)",
-        "Understanding that named-crawler rules and wildcard rules can interact",
+        "Understanding that a matching named user-agent group takes precedence over the wildcard fallback",
       ],
       terminology: [
         { term: "robots.txt", definition: "a text file at a site's root that tells web crawlers, including AI crawlers like GPTBot and ClaudeBot, which paths they may or may not access." },
-        { term: "Crawl-delay", definition: "a directive that limits how often a crawler may request pages, slowing discovery of new or updated content without fully blocking it." },
+        { term: "Crawl-delay", definition: "a non-standard extension that can slow fetching for crawlers that support it, including Anthropic's documented bots." },
       ],
       teardownItems: [
         {
           itemId: "item-1-gptbot-block",
-          specimen: "User-agent: GPTBot\nDisallow: /",
+          specimen: "User-agent: OAI-SearchBot\nDisallow: /",
           specimenSource: "synthetic-realistic",
           prompt:
             "Slack's robots.txt has this block. What does it mean for LLMO, and is it a defect?",
           answerKey: [
             {
-              defect: "GPTBot is disallowed sitewide",
+              defect: "OAI-SearchBot is disallowed sitewide",
               severity: "critical",
               whyItMatters:
-                "GPTBot powers both ChatGPT's training crawl and its live web-search retrieval; blocking it removes Slack from consideration in both stages the lesson describes.",
+                "This blocks OpenAI's automated search crawler. Confirm that the block is intentional given the visibility goal. GPTBot has a separate training control, and search crawl access does not guarantee citation.",
               lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
           distractors: [
-            "The 'User-agent: GPTBot' line itself, correct syntax naming the bot",
+            "The 'User-agent: OAI-SearchBot' line itself, correct syntax naming the bot",
             "Using 'Disallow' as the directive keyword, valid robots.txt syntax",
           ],
           partialCredit: true,
         },
         {
           itemId: "item-2-claudebot-crawl-delay",
-          specimen: "User-agent: ClaudeBot\nCrawl-delay: 300\nAllow: /",
+          specimen: "User-agent: Claude-SearchBot\nCrawl-delay: 300\nAllow: /",
           specimenSource: "synthetic-realistic",
-          prompt: "ClaudeBot is technically allowed here. Is there still a problem?",
+          prompt: "Claude-SearchBot is allowed here. What effect could the crawl delay have?",
           answerKey: [
             {
               defect:
-                "Crawl-delay of 300 seconds limits ClaudeBot to one request every 5 minutes, so new or updated pages take far longer to be discovered",
+                "The 300-second crawl delay can slow fetching by Claude-SearchBot, which supports Anthropic's documented Crawl-delay extension.",
               severity: "moderate",
               whyItMatters:
-                "Slow discovery means Slack's newest comparison pages and updated stats sit uncrawled for weeks, missing the freshness window the lesson's Step 2 depends on.",
+                "A slower fetch rate can delay discovery. Check logs and server load before changing the limit, and avoid treating the setting as a promise about discovery time.",
               lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
@@ -7646,20 +7646,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           specimen: "User-agent: *\nDisallow: /blog/\nDisallow: /customer-stories/",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This wildcard rule applies to every crawler, including every AI bot not listed by name above. Is it a defect?",
+            "Which crawlers fall back to this wildcard group, and what is the effect on the two paths?",
           answerKey: [
             {
               defect:
                 "A wildcard Disallow blocks /blog/ and /customer-stories/ from every AI crawler that isn't explicitly named elsewhere in the file, exactly the pages most likely to carry the stats and quotes the lesson's Step 2 and Step 6 rely on",
               severity: "critical",
               whyItMatters:
-                "Named allow-rules for GPTBot, ClaudeBot, or PerplexityBot do not override a wildcard Disallow for those same paths under standard robots.txt precedence, so citation-worthy content stays invisible.",
-              lessonRef: "step-2-build-a-machine-readable-answer-block-at-the-top-of-every-page",
+                "The wildcard group is a fallback for crawlers without a matching named group. Check whether each search crawler has its own group before deciding which rules apply.",
+              lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
           distractors: [
-            "Disallow: /admin/ elsewhere in the file, correctly protects an internal path",
+            "Disallow: /admin/, a valid crawl restriction for an internal path that does not provide access control",
             "User-agent: * as a fallback rule, standard and expected",
           ],
           partialCredit: true,
@@ -7687,7 +7687,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A corrected robots.txt file with every AI-crawler block resolved or justified, plus a one-page severity-ranked defect log for the dev handoff.",
       sampleOutput:
-        "Mailchimp robots.txt audit\n\nCRITICAL\n  User-agent: GPTBot / Disallow: / -> fix: change to Allow: /\n  User-agent: * / Disallow: /blog/ -> fix: scope wildcard disallow to /blog/drafts/ only, keep published posts open\n\nMODERATE\n  User-agent: ClaudeBot / Crawl-delay: 300 -> fix: lower to Crawl-delay: 10 or remove\n\nNOT A DEFECT\n  User-agent: * / Disallow: /admin/ -> leave as-is",
+        "Example robots.txt audit\n\nCRITICAL\n  OAI-SearchBot blocked sitewide: allow access to intended public search pages.\n  Wildcard blocks published content for crawlers without a matching group: narrow to drafts if consistent with site policy.\n\nMODERATE\n  Claude-SearchBot crawl delay: review logs and server load before adjusting.\n\nOUT OF SCOPE\n  Preserve the separately approved GPTBot training policy.",
       successCriteria: [
         "Correctly assigns severity to all 3 defects",
         "Does not flag either distractor line as a defect in any item",
@@ -7704,23 +7704,23 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         prompt: "The file has a named 'Allow: /' rule for GPTBot, but also a separate 'User-agent: *' block with 'Disallow: /blog/'. Does GPTBot get to crawl /blog/?",
         options: [
           { id: "a", label: "Yes, the named GPTBot Allow rule overrides the wildcard block for all bots including GPTBot", correct: false },
-          { id: "b", label: "It depends on whether GPTBot has its own explicit rule for /blog/ specifically, otherwise standard precedence still applies per-bot per-path", correct: true },
+          { id: "b", label: "Yes. The matching GPTBot group applies, and its Allow: / covers /blog/. Other crawlers can still fall back to the wildcard group.", correct: true },
           { id: "c", label: "No, GPTBot is always blocked from every path if any wildcard Disallow exists anywhere in the file", correct: false },
           { id: "d", label: "Yes, because 'Allow: /' was declared first in the file", correct: false },
         ],
         explanation:
-          "As item 3 establishes, a named allow-rule for one crawler does not automatically override a separate wildcard Disallow for that same path, since robots.txt directives are evaluated per user-agent block, not merged across blocks. Rule order in the file doesn't determine precedence either, and a single wildcard rule doesn't blanket-block a bot from every unrelated path.",
+          "Under the Robots Exclusion Protocol, a crawler uses its matching named group and falls back to the wildcard group only if no named group matches. GPTBot can therefore crawl /blog/ in this example. Its training access is independent of OAI-SearchBot search access.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Fix all three defects before the next deploy: change the sitewide GPTBot Disallow to Allow, lower or remove the 300-second ClaudeBot crawl-delay, and scope the wildcard Disallow so it no longer silently blocks /blog/ and /customer-stories/ from every AI crawler not named elsewhere in the file. The wildcard fix is the most urgent since it affects the widest set of citation-worthy content.",
+          "Confirm that OAI-SearchBot can access paths intended for ChatGPT Search and keep the training policy separate. Review the Claude-SearchBot delay against crawl logs and server capacity. Narrow wildcard blocks where they prevent unmatched search crawlers from reaching intended public pages.",
       },
       commonMistakes: [
-        { mistake: "Assuming a named Allow rule for one bot cancels a wildcard Disallow elsewhere in the file", explanation: "robots.txt directives don't merge across separate user-agent blocks this way; the wildcard rule still applies to any crawler without its own explicit exception." },
+        { mistake: "Combining named and wildcard groups when evaluating one crawler", explanation: "The wildcard group applies only when there is no matching named group. Use the most specific path rule within the applicable group." },
         { mistake: "Treating a crawl-delay as harmless since the bot is technically 'allowed'", explanation: "a long crawl-delay can functionally block fresh content from being discovered in any useful timeframe, even without a literal Disallow." },
         { mistake: "Flagging correct, standard syntax as a defect", explanation: "the distractors (a correctly spelled bot name, a valid Allow: / line) exist specifically to test this; only flag lines that actually change crawler behavior for the worse." },
-        { mistake: "Fixing only the sitewide GPTBot block and missing the wildcard rule", explanation: "the wildcard Disallow is easy to miss since it doesn't name any AI crawler directly, but it blocks the widest range of citation-worthy paths." },
+        { mistake: "Changing GPTBot when diagnosing ChatGPT Search visibility", explanation: "Inspect OAI-SearchBot for search access and leave GPTBot aligned with the separately approved training policy." },
       ],
       keyTakeaway:
         "A robots.txt file can look mostly fine at a glance while still blocking AI crawlers through indirect means: a wildcard rule with no named exception, or a crawl-delay so long it functionally prevents fresh content discovery. Reading each rule for its actual effect on each specific crawler, not just scanning for an obvious sitewide block, is what a real audit requires.",
@@ -7951,7 +7951,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Freshness and Specificity",
           lessonAnchor: "follow-one-claim-to-its-source",
           theoryRecap:
-            "The lesson says a statistic from 2022 is almost never cited when a newer figure exists, and generic statements are invisible to retrieval systems, specific numbers with a source and year are the signal.",
+            "Use a dated source for time-sensitive comparisons and make your evidence easy to find. Test whether the changes affect visibility in the queries you monitor.",
           question:
             "Beyond Meat's page says 'plant-based meat has a smaller environmental footprint than beef.' One cited competitor blog says 'producing a plant-based burger patty generates 90% fewer greenhouse gas emissions than a beef patty, per a peer-reviewed 2024 lifecycle assessment.' Which sentence wins the citation, and why exactly?",
           toolName: "Perplexity",
@@ -8055,7 +8055,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "Move the claim earlier in the article without changing its wording", correct: false },
         ],
         explanation:
-          "The defect isn't the claim's position or tone, it's that it has no number, source, or year attached, which makes it unverifiable to a retrieval system. Rewording with more confident adjectives or simply relocating the same vague sentence doesn't fix the underlying specificity gap; only swapping in a real dated figure does.",
+          "Clarify the comparison and link to the evidence supporting it. Use a measurement when available and make the scope and date clear.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -8065,7 +8065,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       commonMistakes: [
         { mistake: "Assuming Google page-one ranking guarantees AI citation", explanation: "traditional ranking and AI citation depend on different signals; a page can rank well and still be skipped by retrieval systems." },
         { mistake: "Treating brand-voice headers as acceptable because they read well", explanation: "a header that doesn't match how users phrase the question is functionally invisible to passage extraction, regardless of writing quality." },
-        { mistake: "Leaving a true claim unsourced because it 'sounds' credible", explanation: "retrieval systems can't verify comparative adjectives like 'smaller' or 'better'; only claims with a number, source, and year get cited." },
+        { mistake: "Leaving a comparative claim unsupported", explanation: "Name the basis for the comparison and cite a reliable source where available." },
       ],
       keyTakeaway:
         "AI answer engines cite specific, verifiable, well-labeled content, not confident-sounding prose. Closing the gap between Beyond Meat's page and its cited competitors took exactly two fixes: attach real numbers to claims, and phrase headers as the questions users actually ask.",
@@ -8213,7 +8213,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "The article's use of the phrase 'D2C brands' throughout", correct: false },
         ],
         explanation:
-          "All three specimens are real defects, but only the interstitial is a hard access blocker: if a crawler's headless renderer can't dismiss it, the crawler may never read the article content at all, regardless of how well the opening or claims are written. The buried lead and the generic claim both reduce citation-worthiness, but they assume the crawler can reach the content in the first place.",
+          "An interstitial can block access if a crawler cannot reach the article body. Move the answer into a clear passage and substantiate claims to help readers and make the information easier to extract.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -12703,7 +12703,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Sorting only by percentage lost and missing that 'car-insurance-renewal-guide' lost more raw clicks (5,600) than three slow-bleed rows combined, because percentage loss hides the highest-value page in the list.",
           interpret:
-            "Cliff decay usually points to a SERP feature change or algorithm update and needs investigation before rewriting; position drift with flat impressions means Google still shows the page but users don't click it, which is a freshness or snippet problem, not a ranking problem.",
+            "A sharp drop is a reason to check indexing, site changes and search update timing. For falling position with steady impressions, segment by query and device before deciding what to fix.",
           soWhat: [
             {
               symptom: "A page suddenly loses clicks after a long stable period.",
@@ -12808,13 +12808,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Diagnosing the decay pattern before choosing a fix",
           lessonAnchor: "how-to-systematically-find-decaying-pages",
           theoryRecap:
-            "Cliff decay, slow bleed, and position drift each point to a different root cause, and treating all three the same way wastes the fix.",
+            "Cliff decay, slow bleed and position drift describe patterns in the data. Use the pattern to choose the next check before deciding on a fix.",
           question:
             "The page held position 4 for two years, dropped steadily to position 11 over 5 months, and impressions barely moved. Which decay pattern is this, and does that change whether a full rewrite is even the right first move?",
           toolName: "Google Search Console",
-          where: "Performance report, filtered to this URL, comparing the last six months to the prior six.",
+          where: "Performance report filtered to this URL, with comparable date ranges or the same months year over year for seasonal topics.",
           procedure: [
-            "Pull the URL's six-month clicks, impressions, and average position trend from Search Console",
+            "Pull clicks, impressions and average position for the URL over comparable periods, checking the same months a year earlier if demand is seasonal",
             "Confirm impressions stayed flat while position and clicks fell, matching position drift, not cliff decay",
             "Note that position drift usually means the page is still relevant to Google but reads as thinner or staler than competitors now, which justifies content rewrite over a technical fix",
           ],
@@ -12941,7 +12941,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Track this page's position and clicks for 60 days after the real refresh ships, and compare recovery against the lesson's 40-60% benchmark.",
+        "Track position and clicks after the refresh. Compare clicks regained with clicks originally lost using comparable periods, and use year-over-year dates when demand is seasonal.",
     },
   ],
 

@@ -4,6 +4,8 @@ All 582 queued lessons have reports. The [pilot](PILOT_SUMMARY.md) covered 60 mo
 
 The first 35 reports are in [gemini](gemini/). The [Claude Blog report index](#claude-blog-report-index) covers the other 547 lessons. Follow the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) when revisiting a claim.
 
+[Second review of all 1,165 unverified groups](rechecks/README.md) covers 504 lessons. Original reports retain the first-pass verdicts.
+
 ## Tier 1: Google already shows these (146)
 
 - [x] `events-experiential/hybrid-event-production-tech`

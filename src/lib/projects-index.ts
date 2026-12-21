@@ -11435,12 +11435,12 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "tier": "core",
     "archetype": "audit",
     "mode": "diagnostic",
-    "title": "The Cadence Audit: Diagnosing a Throttled Threads Account",
+    "title": "The Cadence Audit: Reviewing a Threads Posting Plan",
     "timeMinutes": 45,
     "companyId": "winc-club-w",
     "conceptsCovered": [
-      "Ranking signal order: reply depth, time spent, follows, likes, reposts",
-      "Corporate account throttling versus personal accounts"
+      "Evaluating posts that invite replies",
+      "Comparing brand and personal accounts"
     ]
   },
   {
