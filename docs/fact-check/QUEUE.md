@@ -3,7 +3,7 @@
 Lessons still to fact-check, in priority order. The 60 pilot lessons are done (see PILOT_SUMMARY.md).
 Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. A check means a report exists. It does not mean every claim was verified. Save each Gemini report as `docs/fact-check/gemini/<category>__<slug>.md`, then tick the box.
 
-Claude Blog reports cover groups of four in [B01](claude-blog-B01.md) and [B02](claude-blog-B02.md). Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next batch. Start with the first unchecked row and skip any intervening checked rows.
+Claude Blog reports cover groups of four in [B01](claude-blog-B01.md), [B02](claude-blog-B02.md), [B03](claude-blog-B03.md), [B04](claude-blog-B04.md) and [B05](claude-blog-B05.md). Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next batch. Start with the first unchecked row and skip any intervening checked rows.
 
 ## Tier 1: Google already shows these (146)
 
@@ -50,18 +50,18 @@ Claude Blog reports cover groups of four in [B01](claude-blog-B01.md) and [B02](
 - [x] `content/ebooks-whitepapers`
 - [x] `copywriting/storytelling-copy`
 - [x] `content/what-is-content-marketing`
-- [ ] `events-experiential/conference-sponsorship-roi`
-- [ ] `psychology/scarcity-urgency`
-- [ ] `growth/north-star-metric`
-- [ ] `events-experiential/event-swag-branded-merch`
-- [ ] `cro/urgency-design`
-- [ ] `seo/how-search-works`
-- [ ] `growth/plg`
-- [ ] `content/content-distribution`
-- [ ] `psychology/ikea-effect`
-- [ ] `fundamentals/what-is-marketing`
-- [ ] `cro/exit-intent`
-- [ ] `paid-ads/ad-copy-frameworks`
+- [x] `events-experiential/conference-sponsorship-roi`
+- [x] `psychology/scarcity-urgency`
+- [x] `growth/north-star-metric`
+- [x] `events-experiential/event-swag-branded-merch`
+- [x] `cro/urgency-design`
+- [x] `seo/how-search-works`
+- [x] `growth/plg`
+- [x] `content/content-distribution`
+- [x] `psychology/ikea-effect`
+- [x] `fundamentals/what-is-marketing`
+- [x] `cro/exit-intent`
+- [x] `paid-ads/ad-copy-frameworks`
 - [ ] `psychology/peak-end-rule`
 - [ ] `psychology/choice-architecture`
 - [ ] `psychology/halo-effect`

@@ -1890,7 +1890,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 label: "Keep it running as-is, citing the 18% conversion lift to leadership",
                 verdict: "costly",
                 outcome:
-                  "A consumer-protection complaint gets filed within the month, echoing the same 'made-up scarcity claims' language regulators used against Booking.com's EUR 413 million fine.",
+                  "A customer files a complaint after seeing the same supposedly final deadline reset on a second visit.",
                 why: "Optimizing for conversion alone while refund rate and public complaints both climb is the exact failure mode the lesson's funnel-testing section warns against.",
                 lessonRef: "Where It Backfires",
                 nextStageId: "end",

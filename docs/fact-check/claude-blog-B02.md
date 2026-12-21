@@ -62,11 +62,11 @@ Cross-lesson check. In a separate interview (55b), Dubin described subscriber co
 | 9,45 | 81% using AI to produce content | W | 0.4 | 67 | CMI and MarketingProfs asked about tool use. Preserved the narrower description. Dropped the daily adoption and trust comparisons. |
 | 16,69,135,144,160 | month six and 18 months | U | N/A | - | No failure distribution or universal payoff horizon found. Corrected the chart and FAQ too. |
 | 17,135,143 | 29% highly effective | P | 0.8 | 67 | Among respondents with a strategy. Included 58% moderately effective and dropped the channel-switching inference. |
-| 31 | 76% with dedicated teams | W | 0.4 | 67 | Includes a person working alone. Removed unsupported budget and video projections. The report is an outlook for 2025. |
+| 31 | 76% with dedicated teams | W | 0.4 | 67 | Includes a person working alone. B04 recheck located the projections later in the report. The 46% budget figure applies to respondents familiar with budgets. The 61% video figure concerns expected investment. Neither measures actual spending. |
 | 35,36,37,38 | $3 versus $1.80, 748%, $36–42 and 30% uplift | R | 0.0 | 68 | Mixed channels, time frames and measures from a roundup. Replaced quiz and lesson with survey interpretation and a hypothetical break-even example. |
 | 40 | 36% measuring and 83% prioritizing ROI | R | 0.0 | 68 | No comparable instrument established. Replaced with a measurement exercise. |
 | 42 | 55% and 54% challenges | W | 0.4 | 67 | Separate survey questions about creation and other challenges cannot establish a change in overall rank. Removed. |
-| 65,73 | 89%, 84% and 90% of beginners | U | N/A | 67 | No matching support for these distribution shares or beginner behavior. Reframed time allocation as a trial in body and FAQ. |
+| 65,73 | 90% of beginners | U | N/A | 67 | No matching support for beginner behavior. Reframed time allocation as a trial in body and FAQ. B04 recheck confirmed the separate 89% organic social and 84% corporate blog figures in the distribution section. See [B04](claude-blog-B04.md) for evidence and scope. |
 | 80 | 63% using paid channels | R | 0.0 | 69 | The supplied statistics roundup is dated 2026. Removed the unsubstantiated benchmark. |
 | 115,117 | zero paid advertising | N | 0.0 | ah | The company reported podcast advertising spend in 2018. Used the specific paid test without inferring current spend. |
 | 117 | revenue, subscriber count and majority of trials | U | N/A | - | The general blog link does not substantiate those figures. Removed. |

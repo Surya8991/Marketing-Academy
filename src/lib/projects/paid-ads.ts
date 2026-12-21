@@ -1967,7 +1967,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 "Description lists features ('insulated tumblers in many colors') instead of a benefit or outcome.",
               severity: "moderate",
               whyItMatters:
-                "Benefit-focused copy converts 20-40% better than feature-focused copy; this ad never states what the reader gets.",
+                "The ad lists features. Give the reader a concrete way to picture using one of them.",
               lessonRef: "real-company-examples",
               owner: "you",
             },
@@ -2010,7 +2010,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 "Opening line is a flat announcement, not a scroll-stopping Attention hook (no bold claim, stat, or question).",
               severity: "moderate",
               whyItMatters:
-                "8 out of 10 people only read the headline/opening line; a weak opener means the rest of the copy never gets read.",
+                "The opener gives readers little reason to continue. Test a question about a problem they recognize.",
               lessonRef: "2-aida-attention-interest-desire-action",
               owner: "you",
             },
@@ -2162,12 +2162,12 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           where: "Same drafting sheet, a new tab labeled AIDA with one row per stage.",
           procedure: [
             "Attention: open with a surprising stat or direct question about hot sleeping",
-            "Interest: add one sentence of context on why normal toppers fail to fix it",
-            "Desire: describe the specific outcome, waking up rested instead of drenched",
+            "Interest. Connect the problem to one feature shoppers can check.",
+            "Desire. Help readers picture a more comfortable night.",
             "Action: end with a single CTA and remove any competing links or asks",
           ],
           outputSample:
-            "Attention: 67% of hot sleepers say they wake up at least once a night to flip their pillow.\nInterest: Most 'cooling' toppers trap heat within a week.\nDesire: Casper's topper actively pulls heat away, so you fall back asleep in minutes, not hours.\nAction: Try it for 100 nights, free returns. Shop now.",
+            "Attention. Flipping the pillow again to find a cool spot?\nInterest. Have you checked which materials are in your mattress topper?\nDesire. Picture settling into a bed that feels comfortable to you.\nAction. Explore the Casper topper.",
           healthy:
             "Each sentence maps cleanly to one AIDA stage in order, and there's exactly one CTA at the end.",
           unhealthy:

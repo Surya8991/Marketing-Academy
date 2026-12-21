@@ -20,17 +20,16 @@ Track repeat learners and complaints beside the total. Try dividing a standard s
 
 ## Quick Summary
 
-- A North Star Metric is ONE number that measures the value customers get from your product, not revenue, not signups.
-- It must be a leading indicator: it predicts future revenue rather than just reporting past results.
-- Every team in the company should be able to influence it with their daily work.
-- Break it into 3-5 input metrics so individual teams have something concrete to act on each sprint.
-- Revisit your NSM at least once a year, the right metric for your current stage often changes as you scale.
+- Choose a North Star Metric (NSM) that represents value delivered to customers.
+- Treat its ability to predict future revenue or retention as a hypothesis you can test.
+- Identify inputs that different teams can influence and check for changes that inflate the count without helping customers.
+- Revisit the definition when the product or business model changes.
 
 ## What It Actually Is
 
-The North Star Metric is the one metric that best predicts long-term, sustainable growth. It sits between vanity metrics (too early, too shallow) and revenue (too late, too downstream). Think of it as the proof that a customer received real value, not that they clicked a button.
+A North Star Metric gives teams a shared way to count a valuable outcome. You want a number that moves early enough to guide a decision.
 
-The analogy that makes it click: a restaurant's NSM is not "tables booked" (vanity) or "monthly revenue" (lagging). It is "meals enjoyed", the moment value is actually delivered. Revenue follows when people enjoy meals repeatedly and tell friends. Signups are irrelevant if no one eats.
+A restaurant could count meals served and track complaints alongside that number. Calling the result “meals enjoyed” would assume something the order system cannot tell you.
 
 Here is how the spectrum works:
 
@@ -38,34 +37,33 @@ Here is how the spectrum works:
 - **Too upstream (vanity):** App downloads, registered users, email signups, pageviews
 - **Just right (the NSM):** The moment a customer gets the core value your product promises
 
-Spotify's NSM is streaming hours listened, not paid subscribers. Users who listen more churn less and upgrade more. Move listening time up and revenue follows automatically.
+Imagine a music service using listening hours as a candidate metric. If autoplay runs overnight, the count can rise without anyone enjoying another song.
 
 <Callout type="info">
-The North Star Metric concept was popularized by Sean Ellis around 2010 and codified into a full operating framework by Amplitude's North Star Playbook, first published in 2017. Amplitude's framework, built from studying hundreds of product teams, defines three requirements an effective NSM must satisfy simultaneously: it must express customer value, act as a leading indicator of revenue, and be actionable by multiple teams. Lagging metrics like quarterly revenue fail the third test, by the time the number moves, the work that caused it is months old.
+[Amplitude’s North Star guide](https://info.amplitude.com/rs/138-CDN-550/images/North-Star_how-to-Guide_2024.pdf) asks whether a proposed metric is a leading indicator of success. That means it should give you an early signal about a later result you care about.
 </Callout>
 
 ## Why It Matters (With Data)
 
-The case for using an NSM is not theoretical, it is backed by measurable outcomes:
+In a [2024 account of Anghami’s onboarding work](https://amplitude.com/blog/north-star-journey), the team examined how soon new listeners played a song. It found that people who left without playing one in the first 30 minutes were unlikely to return.
 
-- Companies tracking a defined NSM see **60% higher product-market fit retention** compared to those tracking generic revenue KPIs ([Mixpanel, 2024](https://mixpanel.com)).
-- Increasing customer retention by just 5% through value-based tracking can increase profits by **25% to 95%** ([Bain and Company](https://www.bain.com/insights/retaining-customers-is-the-real-challenge/)).
-- In 2025, leading SaaS firms are embedding usage and lifecycle metrics into their operating rhythms, with top performers achieving [Net Revenue Retention](/learn/growth/net-revenue-retention) (NRR) above 120%, growing at twice the rate of peers who fall below that threshold ([2025 Software Study via Simon-Kucher](https://www.simon-kucher.com/en/insights/how-north-star-metric-connects-growth-business-performance)).
-- The shift in 2025 is clear: companies are moving from acquisition-first metrics toward retention and value-delivery metrics as their primary growth focus.
+That gave the team something specific to try. It simplified the opening screens and removed requests for information, then reported improvements in early plays and monthly retention.
 
-The core logic is simple. When you optimize for the moment value is delivered, retention improves. When retention improves, revenue compounds. Revenue-first thinking skips the cause and optimizes for the effect.
+Can you expect the same change in profit? [Bain’s discussion of retention](https://www.bain.com/contentassets/29f74ec417fa4e36a1d7d7e7479badc5/loyalty_rules_chapter_one.pdf) describes a historical estimate that a 5% increase in retention could increase profit by 25% to 95%. The calculation concerns customer economics. It doesn’t estimate the effect of adopting a North Star Metric.
+
+If your business depends on subscriptions, compare usage with renewals and [net revenue retention](/learn/growth/net-revenue-retention), which tracks changes in revenue from existing customers.
 
 ## The Three Games Your Product Can Play
 
-Every product fits one of three engagement models. Knowing which game you play points you directly toward the right NSM type.
+[Amplitude’s workshop guide](https://info.amplitude.com/rs/138-CDN-550/images/North-Star_how-to-Guide_2024.pdf) suggests three ways to think about value. Use these as starting points, especially when one product supports several different tasks.
 
 | Game | What It Measures | Examples |
 |---|---|---|
-| Attention Game | Time spent in product | Spotify, Netflix, TikTok, YouTube |
-| Transaction Game | Frequency of completed transactions | Airbnb, Uber, Amazon, Stripe |
-| Productivity Game | Work output or efficiency created | Slack, Notion, Figma, Salesforce |
+| Attention Game | Time users choose to spend | A music or video service |
+| Transaction Game | Completed transactions | A booking marketplace |
+| Productivity Game | Useful work completed | A project management tool |
 
-Pick the game that matches how your product creates value. A productivity tool measuring "time spent" is measuring the wrong thing entirely, you want users to complete work fast, not linger.
+A productivity tool might help people finish faster. If you reward the team for increasing time spent, you could accidentally reward a slower workflow.
 
 ## How the NSM Fits into Your Metrics Stack
 
@@ -101,13 +99,13 @@ The NSM sits at the center of your metrics stack. Above it is the company's ulti
 
 ### Step 1, Write the Value Statement
 
-Finish this sentence: "Our product is valuable when a customer ______."
+Finish the sentence “Our product is valuable when a customer…” for a few hypothetical products.
 
-- Airbnb: "...books and stays in a place."
-- Slack: "...sends messages inside a team."
-- Dropbox: "...stores and retrieves files from any device."
-- Duolingo: "...completes a language lesson daily."
-- Netflix: "...watches content that satisfies them."
+- A lodging marketplace helps a guest complete a stay.
+- A messaging tool helps a team resolve a question.
+- A storage service helps someone recover a file.
+- A language app helps a learner finish a lesson.
+- A streaming service helps a viewer find a program they enjoy.
 
 The verb in your answer usually points directly to your NSM.
 
@@ -115,10 +113,10 @@ The verb in your answer usually points directly to your NSM.
 
 Take the action from your value statement and make it measurable and countable:
 
-- "books and stays" becomes "nights booked"
-- "sends messages" becomes "messages sent per team"
-- "completes a lesson daily" becomes "daily active learners"
-- "watches content" becomes "median hours watched per subscriber per month"
+- Count completed stays after checkout, excluding cancellations.
+- Count questions marked resolved by the person who asked.
+- Count distinct learners who finish at least one lesson each day.
+- Ask viewers to rate a recommendation and track how many respond.
 
 ### Step 3, Test Against Three Criteria
 
@@ -130,7 +128,7 @@ Ask these three questions. If any answer is "no," go back to step 2 and iterate:
 
 ### Step 4, Decompose into Input Metrics
 
-An NSM that only the CEO can influence is useless. Break it into 3-5 input metrics that individual teams own. Amplitude's framework names four categories of inputs:
+Start with a few inputs that teams can influence. [Amplitude’s guide](https://info.amplitude.com/rs/138-CDN-550/images/North-Star_how-to-Guide_2024.pdf) suggests looking at breadth, depth, frequency and efficiency.
 
 - **Breadth:** How many users reach the core value moment? (new user activation rate, first-week completion rate)
 - **Depth:** How deeply are they using the product? (features adopted per user, integrations connected)
@@ -173,11 +171,11 @@ An NSM that only the CEO can influence is useless. Break it into 3-5 input metri
 
 Step 1, Value statement: "Our product is valuable when a team completes a project on time using our tool."
 
-Step 2, Metric: "Number of projects marked complete per team per month."
+Step 2, Metric: "Number of projects completed by their original due date per active team per month."
 
 Step 3, Three-criteria test:
-- Does it reflect customer value? Yes, completing projects is the core job to be done.
-- Does it lead revenue? Yes, teams completing projects stay subscribed and expand seats.
+- Does it reflect customer value? Check that work was delivered before counting a project marked complete.
+- Does it lead revenue? Compare later renewals for teams with similar starting workloads and different on-time completion rates.
 - Can multiple teams move it? Yes, product, onboarding, and customer success all have levers.
 
 Step 4, Input decomposition:
@@ -191,36 +189,27 @@ That is your NSM stack. Individual teams own the inputs. Leadership watches the 
 
 ## Real Company Examples
 
-### Airbnb, "Nights Booked" (2012 to Present)
+### Slack and the 2,000-message milestone
 
-Airbnb moved from tracking signups to nights booked as its core operating metric. In its S-1 IPO filing for its 2020 stock market listing, "Nights and Experiences Booked" was the headline operating metric, totaling 251 million in 2019. The shift mattered because signups told Airbnb almost nothing about whether hosts and guests were actually getting value. Nights booked measured value delivered on both sides of the marketplace simultaneously. A night booked means a guest found a place they wanted, and a host earned money, both sides won.
+In a [First Round interview](https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/), Slack cofounder Stewart Butterfield described 2,000 messages as a sign that a team had really tried the product. He reported that 93% of those customers were still using Slack at the time.
 
-### Slack, "Teams That Have Sent 2,000+ Messages"
+That is a historical observation about continued use. You would need billing records to calculate the percentage that upgraded to a paid plan.
 
-Slack's internal growth team identified that teams reaching 2,000 messages sent had an extremely high probability of converting to paid plans and staying long-term. This specific threshold became their proxy for "a team that has genuinely adopted the product." It is a precise NSM because it measures actual value delivered (teams communicating effectively at scale), not just account creation or logins. The number 2,000 was not guessed, it was discovered through cohort analysis comparing conversion rates across message-count segments.
+### Netflix and a public engagement measure
 
-### Netflix, "Median View Hours Per Subscriber Per Month"
+[Netflix’s report for the second half of 2024](https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2024) defines views as hours viewed divided by runtime. For example, 200 hours of viewing for a two-hour film would count as 100 views.
 
-Netflix reports subscriber count publicly, but internally the team tracks engagement depth. Their shareholder communications from 2023 and 2024 consistently emphasize that members who engage consistently have dramatically lower churn rates. The internal metric ensures Netflix optimizes for genuine viewing satisfaction, not just subscriber acquisition. This distinction drove their shift to investing in must-watch originals over volume content.
-
-### Facebook, "Users Who Add 7 Friends in 10 Days"
-
-Facebook's early growth team, led by Chamath Palihapitiya, discovered through data analysis that users who added at least 7 friends within their first 10 days had dramatically higher long-term retention. Their public NSM was Monthly Active Users (MAU), but internally the 7-friends-in-10-days activation event was what the growth team optimized for. This finding reshaped Facebook's entire [onboarding experience](/learn/growth/onboarding) and is widely credited with driving explosive growth from 2008 to 2012.
-
-### Anghami, Streaming Sessions per Active User (2024)
-
-Anghami, a legal music streaming platform serving over 70 million users across the Middle East and North Africa, aligned their product and marketing teams behind a single NSM to create clarity across their distributed organization. As documented in Amplitude's 2025 case studies, the shift to a shared metric reduced internal conflict over priorities and improved their ability to run coordinated growth experiments across product and marketing.
+That calculation doesn’t identify distinct viewers. It also can’t tell you which metric Netflix uses internally to make a renewal decision.
 
 ## NSM Patterns by Business Model
 
-| Business Type | Common NSM | Companies |
+| Business type | Candidate metric | Check for |
 |---|---|---|
-| Marketplace | Completed transactions | Airbnb (nights booked), Uber (rides completed) |
-| Social and Content | Time spent or sessions | Facebook (DAU), Netflix (view hours), Spotify (listening time) |
-| SaaS and Collaboration | Active teams doing the core action | Slack (teams at 2k messages), Asana (tasks completed) |
-| Storage and Utility | Files or actions completed | Dropbox (files saved), Google Drive (docs created) |
-| E-commerce | Gross Merchandise Volume | Amazon (orders shipped), Shopify (merchant revenue processed) |
-| Freemium B2B | Weekly paid active seats | Airtable (weekly paid users), Notion (paid workspaces active) |
+| Marketplace | Completed stays | Refunds or disputed bookings |
+| Streaming | Hours of active listening | Unattended playback |
+| Collaboration | Teams finishing a project on time | Teams moving due dates |
+| File storage | Successful file recoveries | Repeat attempts after failures |
+| Online shop | Orders delivered | Returns and replacements |
 
 ## Common Mistakes
 
@@ -231,7 +220,7 @@ Anghami, a legal music streaming platform serving over 70 million users across t
 
 2. **Picking a vanity metric.** Signups, pageviews, app downloads, and raw Monthly Active Users (MAU) often rise while the actual product experience worsens. If your NSM climbs but churn also climbs, your NSM is wrong, it is measuring noise, not value.
 
-3. **Never revisiting it.** Your NSM is not permanent. LinkedIn's early metrics around endorsements made sense in the connection-building era but would be a poor fit today. Reassess your NSM whenever you change your core product motion, move upmarket, or shift your primary acquisition channel.
+3. **Never revisiting it.** Review the definition when the product changes. A metric for individual use may miss important work once teams share accounts.
 
 4. **Letting every team have its own NSM.** The whole point is alignment. If marketing tracks one number and product tracks another, you do not have a North Star, you have two compasses pointing different directions. One metric. One company.
 
@@ -245,23 +234,19 @@ If your product is early-stage and you are not sure yet whether people genuinely
 Trying to optimize an NSM before product-market fit is like tuning the engine of a car that has no steering wheel. Fix the steering first.
 
 <Callout type="example">
-**Before vs. After NSM: A Real Comparison**
+**Practice with a hypothetical onboarding team**
 
-A B2B SaaS onboarding team tracked "users who completed account setup" as their success metric. Setup completion was high. Churn at month 3 was also high. The metric looked healthy but the business was bleeding.
+Suppose 100 teams finish account setup and only 60 complete a workflow in their first 14 days. The team can investigate what happened to the other 40.
 
-After switching to "teams that complete their first workflow within 14 days," setup completion became irrelevant. The team discovered that 40% of users who completed setup never ran a single workflow, they were being counted as activated without ever experiencing value.
-
-Reorienting around the value moment cut 3-month churn by 28% within two quarters. The metric changed before the product changed, it pointed the team at the right problem.
+Try simplifying the first workflow for a randomly chosen group of new teams. Compare workflow completion and later renewals in both groups before crediting the design change.
 </Callout>
 
 ## Key Takeaways
 
 - Your NSM is not what you build, it is the value customers get when they use what you built.
-- Revenue is an outcome. Your NSM is the cause. Optimize the cause.
-- If your NSM goes up but churn also goes up, you have the wrong NSM.
-- The input metrics are where teams do their real work, the NSM is just the scoreboard.
-- One company, one North Star. Fragmented metrics produce fragmented teams.
-- The right NSM for an early-stage product is often wrong for a scaled product, schedule a review at least once a year.
+- Check whether the metric predicts a later business outcome.
+- If usage and retention diverge, inspect the definition, time window and mix of customers.
+- Choose inputs the teams can change and track complaints or other signs of harm.
 
 ## Frequently Asked Questions
 
@@ -275,11 +260,11 @@ Finish the sentence: our product is valuable when a customer does something, the
 
 ### Why should revenue not be my North Star Metric?
 
-Revenue is a lagging result, not a leading indicator. You can boost it short term with discounts while destroying long-term retention, and by the time revenue drops, the damage to the product experience is already months old.
+Revenue can change because of a new price or a discount. Counting a useful outcome alongside revenue helps you see whether customers received more value.
 
 ### What is an example of a North Star Metric?
 
-Spotify uses streaming hours listened, not paid subscribers, and Airbnb uses nights booked. Slack uses teams that have sent 2,000 messages. Each one captures the moment a customer actually gets value from the product.
+A tutoring marketplace could count distinct completed sessions in a week. Exclude cancellations, no-shows and sessions that fall short of the agreed duration, then check repeat use and complaints.
 
 <ResourceList resources={[
   { title: "Amplitude - The North Star Playbook (Free Book)", url: "https://amplitude.com/books/north-star/about-north-star-framework", type: "docs", free: true, note: "The definitive free guide from the team that codified the framework - covers all three engagement games and input metric decomposition" },

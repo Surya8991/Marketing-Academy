@@ -1753,12 +1753,12 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given real traffic and abandonment numbers plus the lesson's published conversion benchmarks, forecast the revenue difference between a generic exit popup and a segmented, cart-specific one, and recommend which to build first.",
+        "Forecast incremental orders from hypothetical purchase rates and design a test to check your assumptions.",
       companyId: "rent-the-runway",
       scenario:
-        "Rent the Runway's growth team is deciding whether to invest engineering time in segmented exit-intent popups or ship a single generic popup this quarter. You've been asked to model the revenue difference before the roadmap gets locked.",
+        "In this fictional Rent the Runway exercise, compare a generic popup, a cart reminder and a no-popup control. All figures are practice inputs.",
       brief:
-        "Use the lesson's benchmark conversion rates for generic versus cart-specific exit popups to forecast monthly recovered revenue under both scenarios, then recommend one.",
+        "Estimate the extra revenue in each scenario over 30 days and recommend how to measure the effect of the form.",
       mode: "diagnostic",
       conceptsCovered: ["Detection", "Capture"],
       steps: [
@@ -1767,24 +1767,24 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Detection",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson's data section reports a general exit-intent conversion rate of 2.81% to 3.94%, while cart-specific exit popups convert at 17.12% (OptiMonk, 2025), more than six times higher.",
+            "A display, a lead and a paid order are different outcomes. Use purchase rates for revenue forecasts.",
           question:
-            "Rent the Runway has 4,000 daily visitors who add an item to cart and then show exit-intent signals, with an average order value of $95. What is the monthly revenue difference between a generic popup and a cart-specific one, using the lesson's benchmark rates?",
+            "Assume 4,000 eligible visitors per day and $95 average order value. Assume purchase rates of 2% without a popup, 2.1% with a generic message and 2.3% with a cart reminder.",
           toolName: "Google Sheets",
-          where: "Build a simple forecast model: daily exit-intent visitors x conversion rate x AOV x 30 days.",
+          where: "For each rollout scenario, multiply daily eligible visitors by the difference from the control purchase rate, then by $95 and 30 days.",
           procedure: [
-            "Generic scenario: 4,000 x 2.81% = 112 recovered/day x $95 AOV x 30 days",
-            "Cart-specific scenario: 4,000 x 17.12% = 685 recovered/day x $95 AOV x 30 days",
-            "Calculate the monthly revenue for each scenario and the delta between them",
+            "Calculate daily orders for the control and the generic message. Subtract the control orders.",
+            "Repeat for the cart reminder using the same traffic and control.",
+            "Compare additional monthly gross revenue and identify costs you would need to estimate profit.",
           ],
           outputSample:
-            "Generic exit popup:      112/day  x $95 x 30 = $319,200/month\nCart-specific popup:      685/day  x $95 x 30 = $1,952,250/month\nMonthly delta:                                  $1,633,050",
+            "Control = 80 orders/day\nGeneric = 84 orders/day, 4 extra × $95 × 30 = $11,400\nCart reminder = 92 orders/day, 12 extra × $95 × 30 = $34,200\nDifference = $22,800 over 30 days",
           healthy:
-            "The forecast shows a large enough delta that the recommendation is to build the cart-specific, segmented version even though it takes more engineering time.",
+            "The cart reminder has the larger projected gain. Check the assumed purchase rates in a randomized test before rollout.",
           unhealthy:
-            "Recommending the generic popup because it ships one sprint faster, without ever running the revenue math to see what that speed costs.",
+            "Treating every signup as a sale, or counting purchases that would have happened anyway.",
           interpret:
-            "A conversion-rate gap this large compounds fast at scale. The forecast turns an abstract 'segmentation is better' claim into a specific dollar number leadership can weigh against engineering cost.",
+            "The difference depends on assumed purchase rates. Discounts, returns and operating costs can change the decision.",
           soWhat: [
             {
               symptom: "The roadmap defaults to the fastest-to-ship popup version",
@@ -1799,28 +1799,28 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Capture",
           lessonAnchor: "how-it-works-the-playbook",
           theoryRecap:
-            "The lesson's Stage 4 cites Popupsmart's 2025 benchmark: 2-field forms convert at 5.1% while 4-field forms convert at 8.6%, with conversion dropping sharply past 6 fields.",
+            "Decide which details you need to deliver the offer and how to measure the effect of an extra field.",
           question:
-            "The proposed cart-specific popup currently asks for name, email, phone, and a marketing-consent checkbox, 4 fields. Does the benchmark data support keeping all 4, or cutting to 2?",
+            "The proposal asks for name, email, phone and optional marketing permission. The shopper requested a code by email.",
           toolName: "Google Sheets",
-          where: "Add a second forecast row comparing the 2-field and 4-field capture-rate benchmarks.",
+          where: "Document the purpose of each field and plan a randomized comparison of the two forms.",
           procedure: [
-            "Note that 4-field forms outperform 2-field forms in the cited benchmark (8.6% vs 5.1%)",
+            "Start with email and separate optional marketing permission. Test adding an optional first name if you intend to personalize the email.",
             "Cross-check whether phone number is actually needed for the immediate use case (email confirmation of the discount)",
-            "Recommend keeping the fields that both match the benchmark's better-performing configuration and serve a real downstream need",
+            "Track completed forms and orders per eligible visitor over the same period.",
           ],
           outputSample:
-            "2-field (email, consent):   5.1% capture rate\n4-field (name, email, phone, consent): 8.6% capture rate\nRecommendation: keep 4 fields, the benchmark favors it and phone enables SMS follow-up",
+            "Base form = email and optional marketing permission\nVariant = base form plus optional first name\nOmit phone because the offer is delivered by email. Compare signups and paid orders separately.",
           healthy:
-            "The team keeps 4 fields because the data, not an assumption that 'shorter is always better,' supports it.",
+            "The team can explain each field and has a plan to compare completed forms and orders.",
           unhealthy:
-            "Cutting the form to 2 fields by default because 'fewer fields' sounds like standard CRO wisdom, without checking what the benchmark for this specific case actually shows.",
+            "Requesting phone numbers for an email offer without a defined purpose.",
           interpret:
-            "Form length isn't a universal rule, it depends on what the extra fields unlock. The lesson's own benchmark shows 4 fields outperforming 2 here.",
+            "Use the experiment to decide if the extra field adds value. A benchmark from different campaigns cannot isolate the effect of form length.",
           soWhat: [
             {
-              symptom: "A 'shorten every form' policy is being applied without checking benchmark data for the specific case",
-              action: "Check the relevant conversion benchmark before defaulting to the shortest possible form",
+              symptom: "Someone proposes adding a field without explaining how it will be used",
+              action: "Identify the purpose and test whether the field affects signups and purchases",
               effort: "5 min",
             },
           ],
@@ -1840,22 +1840,22 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "VWO",
-            role: "Run the actual A/B test between generic and segmented popups once the forecast justifies building both",
+            role: "Compare both popup designs against a no-popup control",
             why: "Full-stack experimentation platform with built-in significance calculation for validating the forecast against real results",
             required: false,
-            fallback: "Google Sheets can track a manual before/after comparison if a dedicated testing tool isn't available yet",
+            fallback: "Use a spreadsheet to analyze results from randomly assigned groups. Without random assignment, label the forecast untested.",
             lastVerified: "2026-08",
           },
         ],
       },
       deliverable:
-        "A monthly revenue forecast comparing generic versus cart-specific exit popups, plus a form-length recommendation, with a final build recommendation for the roadmap.",
+        "A 30-day incremental revenue forecast and a test plan for the form.",
       sampleOutput:
-        "MVMT, exit-intent revenue forecast (excerpt)\n\nGeneric popup: 2,000 visitors/day x 2.81% x $70 AOV x 30 = $118,020/month\nCart-specific: 2,000 visitors/day x 17.12% x $70 AOV x 30 = $718,720/month\nRecommendation: build the cart-specific version first, delta justifies the extra sprint",
+        "Rent the Runway practice scenario\n4,000 eligible visitors/day at $95 per order. Control 2%, generic 2.1%, cart reminder 2.3%.\nGeneric adds $11,400 over 30 days. The cart reminder adds $34,200, a $22,800 advantage before costs.\nTest the reminder against a control. Request email, keep marketing permission optional and test whether adding a first name affects orders.",
       successCriteria: [
-        "Correctly calculates monthly recovered revenue for both scenarios using the lesson's benchmark rates",
-        "Recommendation is backed by the calculated dollar delta, not a general preference",
-        "Form-length recommendation cites the specific benchmark numbers rather than a generic 'shorter is better' rule",
+        "Calculates both 30-day gross revenue gains above the 2% baseline",
+        "Explains the $22,800 difference and labels purchase rates as assumptions",
+        "Justifies each field and separates signups from paid orders",
       ],
       portfolioReady: true,
     },
