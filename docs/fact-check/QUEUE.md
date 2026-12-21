@@ -1,5 +1,7 @@
 # Fact-check queue (2026-12-21)
 
+[Latest follow-up](rechecks/README.md#follow-up-on-the-930-open-groups) covers all 930 previously partial or unverified groups. The checklist tracks lesson review coverage.
+
 All 582 queued lessons have reports. The [pilot](PILOT_SUMMARY.md) covered 60 more, for a total of 642 unique lessons. Each check marks a completed review. Individual reports identify unsupported claims and source limitations.
 
 The first 35 reports are in [gemini](gemini/). The [Claude Blog report index](#claude-blog-report-index) covers the other 547 lessons. Follow the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) when revisiting a claim.

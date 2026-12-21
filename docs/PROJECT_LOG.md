@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-21 for Session 121. All local branches were integrated into local `main` at `da44609`. The [fix plan](FIX_PLAN_2026-12-21.md) separates completed work from pending evidence and release checks. Nothing was pushed or deployed.
+
 > Last audited on 2026-12-21 for Session 120. Worked through the [fix plan](FIX_PLAN_2026-12-21.md): blog posts got Key takeaways boxes, the audit's wording fixes and two diagrams; each post now has two incoming lesson links; `/learn` and `/learn/seo` have distinct intro copy (new optional `intro` field on categories); README points to the live domain. Search-only titles and descriptions now cover 264 lessons (233 added in wave B). TypeScript, ESLint, tests and the production build pass.
 
 > Last audited on 2026-12-21 for Session 119. [Lesson fact-check pilot](fact-check/PILOT_SUMMARY.md): 60 lessons, 589 claims, 241 problems (41%; 4.0 per lesson), all fixed with 109 matching quiz, catalog and project edits. Added search-only titles and descriptions for 31 lessons and two categories (`src/lib/lesson-seo.ts`). New reports: [blog audit](BLOG_AUDIT_2026-12-20.md), [Search Console review](SEARCH_CONSOLE_REVIEW_2026-12-20.md), [content improvement plan](SITE_CONTENT_IMPROVEMENT_PLAN_2026-12-20.md). TypeScript, ESLint, 154 tests and the production build pass.
@@ -14,7 +16,7 @@
 
 > Last audited on 2026-12-16 for Session 114. The [release review](SEO_GEO_AUDIT_2026-12-16.md#release-verification) covers links across 642 lessons, shared sitemaps, navigation, diagrams and the lesson reader.
 
-> Last audited on 2026-12-16 for Session 113. The [local lesson narration queue](LESSON_AUDIO.md) is running for the 38 SEO lessons only. See the local progress file for the live count.
+> Last audited on 2026-12-16 for Session 113. The [local lesson narration queue](LESSON_AUDIO.md) was limited to the 38 SEO lessons. See Session 121 for the current state.
 
 > Last audited on 2026-12-16 for Session 112. [Phase 5](LESSON_READER_REVIEW.md) addresses the seven lesson reader findings. The route owns grading and inline practice is ungraded.
 
@@ -109,6 +111,10 @@
 ---
 
 ## 60-Second Resume
+
+All five blog posts and 642 canonical lessons have been reviewed locally. The [latest evidence review](fact-check/rechecks/README.md) leaves 631 groups partially supported and 233 unverified. These are historical claims, many already removed or qualified. Consult each action before restoring a figure.
+
+The five blog tracks are in Git. Nine [lesson recordings](LESSON_AUDIO.md) are local, with both queues paused. The [original audit](../reports/blog-audit-2026-12-21.md) describes the earlier baseline.
 
 Lesson diagrams · 517 of 517 replacements complete in the [checklist](LESSON_SVG_CHECKLIST.md). No Mermaid components or fences remain in the 642 canonical lesson files.
 
@@ -735,7 +741,7 @@ Session 99 additions on `codex/blog-articles-hub`
 
 - `src/lib/blog.ts` reads the five launch articles under `src/content/blog/`. The lesson date generator and SEO checks exclude the blog directory. See `tests/blog.test.ts` and `tests/search.test.ts`.
 - `src/app/blog/` contains the index, reader and tag archives. `ArticleIndex` and `PostList` handle topic selection, search and pagination. `RoadmapCover` illustrates the 30-day calendar. `ArticleMeta` formats dates, reading times and topics.
-- `scripts/narrate-blog.py` generates Kokoro narration locally. `public/audio/blog/` holds mastered MP3s. `src/lib/article-audio.ts` checks the source hash in `src/lib/blog-audio.json`. The reader mounts `src/app/blog/ArticleAudio.tsx` only for matching posts. `tests/blog-audio.test.ts` checks the recording index, MP3s and player markup.
+- `scripts/narrate-blog.py` generates Kokoro narration locally. `public/audio/blog/` holds mastered MP3s. `src/lib/article-audio.ts` checks the source hash in `src/lib/blog-audio.json`. The reader mounts `src/components/NarrationPlayer.tsx` only for matching posts. `tests/blog-audio.test.ts` checks the recording index, MP3s and player markup.
 - Session 113 moved the shared controls to `src/components/NarrationPlayer.tsx`. `src/lib/lesson-audio.ts` reads local lesson metadata. `scripts/prepare-lesson-audio.mjs`, `scripts/lesson-speech.mjs` and `scripts/narrate-lessons.py` prepare, render and verify the queue. See `tests/lesson-audio.test.ts` and [the workflow](LESSON_AUDIO.md).
 - `LatestArticles` shows the latest three on the homepage. Nav and Footer link to the hub under Resources. The search page and command palette include articles. The sitemap, RSS and llms.txt expose the new content.
 - Local Chrome checks covered mobile and desktop reading, theme changes, topic filters, empty searches, canonical links, structured data, unknown routes and all 647 RSS items. All seven topic archives and the articles’ internal destinations returned HTTP 200. A separate test with 25 synthetic posts verified pagination and search reset. Publication dates are provisional. See [the four-phase roadmap](ACADEMY_ROADMAP.md).
@@ -956,6 +962,8 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
+| 121 | 2026-12-21 | Merged local narration, content, audits and project fixes into main. [Evidence records](fact-check/rechecks/README.md) cover 1,165 original groups and a further 930 follow-ups. TypeScript, lint, 301 tests and the 1,001-page build passed. Checked 1,976 FAQ answers, 2,263 body citation links, nine lesson players and 3,285 graded answer positions. |
+| 120 | 2026-12-21 | Updated all five blog posts, added incoming lesson links, distinguished the learning hub introductions and expanded search metadata to 264 lessons. |
 | 119 | 2026-12-21 | Fact-checked 60 lessons (every cited source fetched, exact passage quoted) and fixed all [241 problems](fact-check/PILOT_SUMMARY.md), with logs in `docs/fact-check/fixes-B*.md`. Applied 109 shared edits (quizzes, catalog summaries, two project texts) without changing any `correct` index. Removed stray Mermaid text from `analytics/server-side-tracking`. Added `src/lib/lesson-seo.ts` and category `seoTitle` with `tests/lesson-seo.test.ts`. Verified TypeScript, ESLint, 154 tests and a production build. |
 | 118 | 2026-12-17 | Prepared the [lesson release](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification). Regenerated 82 lesson dates from Git history, checked 1,727 sitemap URLs, ran 150 tests and verified the quiz gate, linked lessons, project title and phone layouts in Chrome. |
 | 117 | 2026-12-17 | Aligned [68 lesson titles](lesson-duplicates-2026-12-17/heading-changes.csv) and synchronized track and project labels. Added a regression check in `tests/seo-data.test.ts`. Verified TypeScript, ESLint, 150 tests, a production build and 655 rendered lesson routes. |

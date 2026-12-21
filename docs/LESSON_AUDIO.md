@@ -1,6 +1,8 @@
 # Lesson narration
 
-The current batch covers only the 38 SEO lessons. Both commands below use `--category seo`. The renderer rejects a queue containing another category and stops when this queue finishes. Earlier recordings and cached clips from other categories stay on disk.
+**Local status on 21 December 2026.** Both queues are paused. Nine recordings are available in both local worktrees, eight SEO lessons and one Fundamentals lesson. The remaining 633 lessons have no local MP3. All 642 library jobs and 38 SEO jobs match their sources. The worker files and models remain in the original workspace. Run the commands there and check the process before trusting an old progress timestamp.
+
+The resumable SEO batch covers only the 38 SEO lessons. Both commands below use `--category seo`. The renderer rejects a queue containing another category and stops when this queue finishes. Earlier recordings and cached clips from other categories stay on disk.
 
 The local worker uses the same American English Kokoro Heart voice as the blog. It runs on the CPU at 0.95 speed for body passages and 0.92 for titles and headings. It needs no API key or network connection after setup. Keep the computer awake during a run. Sleep suspends work. A shutdown or restart requires resuming the queue.
 

@@ -1,5 +1,7 @@
 # Marketing Academy: Improvement Plan (Multi-Perspective Audit)
 
+**21 December 2026.** For the latest local content, search, narration and evidence work, see the [current fix plan](FIX_PLAN_2026-12-21.md) and [Session 121](PROJECT_LOG.md#session-history). The earlier product backlog follows.
+
 > Compiled 2026-09-17 (Session 88). A full audit across 8 stakeholder perspectives,
 > learner, SEO/growth, performance, accessibility, privacy/security, business,
 > maintainer, and AEO/GEO. Items are prioritized P0 (do first) → P2 (nice to have).

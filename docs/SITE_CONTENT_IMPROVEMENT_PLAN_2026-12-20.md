@@ -1,5 +1,7 @@
 # Site content improvement plan (2026-12-20)
 
+**21 December update.** The original scope and estimates below are the audit baseline. Use the [current fix plan](FIX_PLAN_2026-12-21.md) and [review outcomes](fact-check/rechecks/README.md) for progress on local main.
+
 Scope: every URL in the live sitemap, `https://academy.suryalokesh.com/sitemap.xml`
 (1,727 URLs, fetched 2026-12-20). This covers the 5 blog posts **and** the 642
 lessons, 807 projects and the reference pages.
@@ -229,18 +231,14 @@ included). The 60-lesson pilot is done and fixed. Continue in the step-2 priorit
 
 ---
 
-## 5. Order and effort at a glance
+## 5. Status on local main
 
-| Phase | Effort | Impact | Start |
-|---|---|---|---|
-| 0. GSC actions | 1 hour (owner) | Unblocks recrawl | Now |
-| 1. Titles and descriptions | 1 small code change + ~235 content edits | High: direct CTR | Now |
-| 2. Fact-check and sources | ~130 small agent batches (pilot 60 lessons) | High: trust, AI citation, accuracy | After Phase 1 wave A |
-| 3. FAQ / takeaways / InAction | ~600 mechanical edits (parallel) | Medium-high: AEO/GEO | Alongside Phase 2 |
-| 4. Hubs, glossary, duplicates | ~180 pages | Medium: indexing | After the first re-export |
-| 5. Blog and links | 1–2 sessions | Medium | Any time |
-| 6. Measure | Recurring | Keeps work aimed at real data | Ongoing |
-
-Docs to update as phases land (Rule 23): `PROJECT_LOG.md` session row,
-`IMPROVEMENT_PLAN.md` priorities, AGENTS.md rules for any new field (`seoTitle`,
-`metaDescription`) or script.
+| Phase | Current state | Next check |
+|---|---|---|
+| 0. Search Console | Owner actions pending | Inspect the live URLs after release. |
+| 1. Metadata | Search overrides for 264 lessons and two categories | Compare click-through rates after a recrawl. |
+| 2. Evidence | Reviewed all 642 lessons. The latest 930 groups include 55 contradictions and 233 unverified groups. | Check original sources before restoring omitted statements. |
+| 3. Lesson structure | All 642 FAQs verified locally. 344 lessons lack an InAction block. | Prioritize documented cases and review freshness. |
+| 4. Hubs and duplicates | Learning and SEO introductions updated | Use the next export to prioritize any additional changes. |
+| 5. Blog | Five posts corrected, linked and narrated. Editorial policy added. | Verify the published versions after release. |
+| 6. Measurement | No release or indexing submission in this merge | Target the next export for 25 January 2027. |

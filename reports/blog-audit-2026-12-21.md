@@ -1,5 +1,7 @@
 # Marketing Academy content audit
 
+**Historical snapshot.** The 22 flagged reports have since been reviewed. See the [fix plan](../docs/FIX_PLAN_2026-12-21.md) and [evidence follow-up](../docs/fact-check/rechecks/README.md) for current local results.
+
 21 December 2026 · Claude Blog 2.4.1 · Local merge 09aabd1 with restored narration edits
 
 [Browse the 647 pages](blog-audit-2026-12-21.html) · [Download the review queue](blog-audit-2026-12-21.csv) · [Inspect per-page evidence](blog-audit-2026-12-21.json)

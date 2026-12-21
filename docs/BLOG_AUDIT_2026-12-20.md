@@ -1,5 +1,7 @@
 # Blog audit: fact-check and quality issues (2026-12-20)
 
+**Local follow-up, 21 December.** The [blog fixes](FIX_PLAN_2026-12-21.md) and all five narration tracks are on local main. The findings below describe the audit baseline. Verify the public copies after release.
+
 Scope: the five articles in `src/content/blog/`. Two checks were run with the
 claude-blog plugin (v2.4.1):
 
