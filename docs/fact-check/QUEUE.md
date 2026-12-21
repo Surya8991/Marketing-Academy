@@ -1,7 +1,9 @@
 # Fact-check queue (2026-12-21)
 
 Lessons still to fact-check, in priority order. The 60 pilot lessons are done (see PILOT_SUMMARY.md).
-Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. Save each Gemini report as `docs/fact-check/gemini/<category>__<slug>.md`, then tick the box.
+Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. A check means a report exists. It does not mean every claim was verified. Save each Gemini report as `docs/fact-check/gemini/<category>__<slug>.md`, then tick the box.
+
+Claude Blog reports cover groups of four in [B01](claude-blog-B01.md) and [B02](claude-blog-B02.md). Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next batch. Start with the first unchecked row and skip any intervening checked rows.
 
 ## Tier 1: Google already shows these (146)
 
@@ -10,10 +12,10 @@ Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. Save each Gemini rep
 - [x] `legal-compliance/ftc-advertising-law`
 - [x] `psychology/cialdini-6-principles`
 - [x] `marketing-leadership/marketing-org-design`
-- [ ] `mental-models/survivorship-bias-marketing`
+- [x] `mental-models/survivorship-bias-marketing`
 - [x] `product-marketing/pmm-101`
 - [x] `seo/internal-linking`
-- [ ] `legal-compliance/drip-pricing-junk-fees`
+- [x] `legal-compliance/drip-pricing-junk-fees`
 - [x] `copywriting/ogilvy-halbert-sugarman`
 - [x] `affiliate-marketing/affiliate-vs-paid-media-mix`
 - [x] `events-experiential/event-registration-pricing`
@@ -42,12 +44,12 @@ Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. Save each Gemini rep
 - [x] `social/reddit-marketing`
 - [x] `events-experiential/trade-show-strategy`
 - [x] `affiliate-marketing/affiliate-attribution-multi-touch`
-- [ ] `legal-compliance/ai-generated-content-ftc`
-- [ ] `content/serialized-content-strategy`
-- [ ] `content/interactive-content`
-- [ ] `content/ebooks-whitepapers`
-- [ ] `copywriting/storytelling-copy`
-- [ ] `content/what-is-content-marketing`
+- [x] `legal-compliance/ai-generated-content-ftc`
+- [x] `content/serialized-content-strategy`
+- [x] `content/interactive-content`
+- [x] `content/ebooks-whitepapers`
+- [x] `copywriting/storytelling-copy`
+- [x] `content/what-is-content-marketing`
 - [ ] `events-experiential/conference-sponsorship-roi`
 - [ ] `psychology/scarcity-urgency`
 - [ ] `growth/north-star-metric`

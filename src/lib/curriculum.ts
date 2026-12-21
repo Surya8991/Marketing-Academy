@@ -272,7 +272,7 @@ export const CATEGORIES: Category[] = [
     emoji: "✍️",
     color: "from-sky-500/15 to-blue-500/10",
     lessons: [
-      { slug: "what-is-content-marketing", title: "What Content Marketing Really Is", level: "Beginner", summary: "Distribution, not production, is the hard part." },
+      { slug: "what-is-content-marketing", title: "What Content Marketing Really Is", level: "Beginner", summary: "Choose a reader, teach something useful and plan how to reach that reader and measure what happens next." },
       { slug: "content-demand-research", title: "Content Demand Research: Finding What to Actually Write About", level: "Intermediate", summary: "A structured, repeatable routine for finding real demand signals instead of guessing what to publish next." },
       { slug: "content-strategy", title: "Content Strategy", level: "Beginner", summary: "The doc that keeps you from publishing things that don't matter." },
       { slug: "editorial-calendar", title: "Editorial Calendar", level: "Beginner", summary: "A planning rhythm that survives contact with reality." },
@@ -292,7 +292,7 @@ export const CATEGORIES: Category[] = [
       { slug: "thought-leadership", title: "Thought Leadership", level: "Advanced", summary: "Earning a point of view people actually want to hear." },
       { slug: "content-moats", title: "Content Moats", level: "Advanced", summary: "Proprietary data, original research, surveys: content competitors literally can't copy." },
       { slug: "original-research-content", title: "Original Research as Content: The Link Magnet Strategy", level: "Advanced", summary: "Surveys, data studies, and benchmark reports: content that earns backlinks, press citations, and authority that AI can't replicate." },
-      { slug: "interactive-content", title: "Interactive Content", level: "Advanced", summary: "Calculators, quizzes, configurators: the highest-engagement format most companies never invest in." },
+      { slug: "interactive-content", title: "Interactive Content", level: "Advanced", summary: "Choose a quiz, calculator or configurator for a buyer’s question and measure how many visitors reach a useful result." },
       { slug: "ai-contentops-workflows", title: "AI Content Operations & Governance", level: "Intermediate", summary: "Humans-in-the-loop workflows to scale content drafts while maintaining brand voice, editor reviews, and E-E-A-T." },
       { slug: "content-velocity-with-ai", title: "Scaling Content Velocity with AI: 10x Output, Not 10x Noise", level: "Intermediate", summary: "How to build a human-AI content workflow that multiplies output without killing quality, covering team roles, quality gates, brief templates, repurposing pipelines, and governance." },
       { slug: "community-driven-content", title: "Community-Driven Content: Turning Your Audience into Your Content Team", level: "Intermediate", summary: "How to turn your audience into collaborators and scale content production through community models like UGC, co-creation, and crowdsourced research." },
