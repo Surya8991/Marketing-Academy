@@ -15562,15 +15562,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "seo/zero-click-search": [
     {
-      question: "What is a 'zero-click search' on Google, and what trend was documented by 2026?",
+      question: "How does the SparkToro study classify a Google search as zero-click?",
       options: [
         "A search query that has zero monthly search volume; it became the most popular search type by 2025.",
-        "A session where the user gets their answer directly from the search results page (SERP) features and never clicks a link; this became the dominant outcome (~68% of searches).",
+        "The searcher clicks none of the results, even if they immediately try a different query.",
         "A search where the user gets redirected to a competitor's app automatically.",
         "A search conducted using voice commands where the screen is locked.",
       ],
       correct: 1,
-      explanation: "A zero-click search occurs when the search results page provides the answer directly (e.g., via Featured Snippets, Knowledge Panels, or AI Overviews), allowing the user to satisfy their intent without clicking through to a website. By early 2026, this had become the dominant search behavior.",
+      explanation: "The measure records whether a result was clicked. It cannot distinguish a satisfied reader from one who abandoned or reformulated the search.",
     },
     {
       question: "How does the presence of an AI Overview in search results affect traditional organic click-through rates (CTR)?",
@@ -21326,7 +21326,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What is 'zero-click search' and why is it a strategic concern for content marketers in the AI search era?",
       options: [
         "A paid search feature where advertisers only pay when users click the ad",
-        "Searches where users get their answer directly from the search results page without visiting any website - reducing organic traffic even when your content is the source",
+        "Searches with no result click, which can leave a publisher with visibility but no referral visit",
         "A technical term for search queries with no matching results",
         "A Google algorithm update that removed links from search results entirely",
       ],

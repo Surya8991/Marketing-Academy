@@ -164,6 +164,20 @@ If you are spending under $5k/month on paid ads and have no in-house technical r
 
 **Server-side tracking is not a tool upgrade, it is reclaiming the conversion data you are already generating but currently losing.**
 
+## Frequently Asked Questions
+
+### What changes when tracking moves server-side?
+
+Your server receives events and forwards them to the selected analytics or advertising platforms. That gives the team control over what it passes along.
+
+### Why can one purchase show up twice in an ad report?
+
+A browser pixel and a server integration can both send the same purchase. The platform needs a way to recognise the pair.
+
+### How do I match browser and server copies of a conversion?
+
+Send the same event identifier for both copies of that action. Use a different identifier for a separate purchase.
+
 <ResourceList resources={[
   { title: "Stape: Server-Side Tagging Benefits and Case Studies", url: "https://stape.io/blog/benefits-server-side-tagging", type: "article", free: true, note: "Real case studies with actual numbers from Square, MecShopping, WoodUpp" },
   { title: "Google Tag Manager Server-Side Official Docs", url: "https://developers.google.com/tag-platform/tag-manager/server-side", type: "docs", free: true, note: "Official Google documentation for sGTM setup" },
