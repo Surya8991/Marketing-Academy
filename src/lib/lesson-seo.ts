@@ -71,7 +71,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
   },
   "psychology/curiosity-gap-zeigarnik-effect": {
     title: "Curiosity Gap and the Zeigarnik Effect in Marketing",
-    description: "Why an unanswered question pulls readers in, the 1927 Zeigarnik study behind it, and how to use curiosity in headlines and subject lines without clickbait.",
+    description: "Learn how the curiosity gap works, how recall differs from returning to a task and how to use curiosity in headlines without clickbait.",
   },
   "marketing-leadership/cmo-role-today": {
     title: "What Does a CMO Do? The CMO Role Today",
@@ -79,7 +79,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
   },
   "pr-communications/earned-owned-paid-media": {
     title: "Earned, Owned and Paid Media Explained for PR",
-    description: "The difference between earned, owned and paid media, why earned coverage carries more trust than ads, and how PR teams measure it and combine all three.",
+    description: "Compare earned, owned and paid media, see how independent coverage can build trust and learn how PR teams measure results across all three.",
   },
   "product-marketing/pmm-vs-marketing": {
     title: "Product Marketing vs Marketing: What's the Difference?",

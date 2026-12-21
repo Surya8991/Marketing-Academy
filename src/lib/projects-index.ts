@@ -4368,7 +4368,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "zendesk",
     "conceptsCovered": [
       "Negotiation levers: pilot tiers, data-timing clauses, and multi-event bundles",
-      "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+      "Choosing a revenue review date using the sales cycle for similar deals",
       "Comparing sponsorship options and deciding renew, renegotiate, or walk"
     ]
   },
@@ -9633,7 +9633,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "tier": "core",
     "archetype": "audit",
     "mode": "diagnostic",
-    "title": "The Prioritization Call: Auditing a Real Keyword Export",
+    "title": "The Prioritization Call: Auditing a Sample Keyword Export",
     "timeMinutes": 40,
     "companyId": "freshworks",
     "conceptsCovered": [
@@ -9655,8 +9655,8 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "timeMinutes": 20,
     "companyId": "policybazaar",
     "conceptsCovered": [
-      "Comparing a head term against a long-tail cluster using the lesson's own realistic-target framework",
-      "Applying the Airbnb long-tail case to justify the cluster strategy"
+      "Comparing search volume, difficulty and relevance",
+      "Choosing one page or separate pages by search intent"
     ]
   },
   {

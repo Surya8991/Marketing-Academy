@@ -398,7 +398,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "Visitor stops jump to roughly 9/hour within 30 minutes as passersby stop to try the AR feature before deciding whether to talk to staff.",
                 why:
-                  "Matches the lesson's documented pattern: interactive elements like AR try-on gave booths a 45% lift in lead capture over static displays.",
+                  "The hands-on demo gives passersby a reason to stop. Check how many of those conversations produce qualified leads.",
                 lessonRef: "booth-design-that-actually-pulls-foot-traffic",
                 nextStageId: "stage-2-midday-staffing",
               },
@@ -717,7 +717,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
       mode: "simulation",
       conceptsCovered: [
         "Negotiation levers: pilot tiers, data-timing clauses, and multi-event bundles",
-        "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+        "Choosing a revenue review date using the sales cycle for similar deals",
         "Comparing sponsorship options and deciding renew, renegotiate, or walk",
       ],
       stages: [
@@ -773,10 +773,10 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           stageId: "day30",
           label: "The 30-Day Report",
           elapsed: "Day 30",
-          concept: "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+          concept: "Choosing a revenue review date using the sales cycle for similar deals",
           lessonAnchor: "the-roi-framework-cost-per-qualified-meeting",
           situation:
-            "Finance wants a sponsorship ROI number for the monthly close. The CRM dashboard shows only 3 qualified meetings booked so far and zero closed-won revenue attributed.",
+            "Finance wants a sponsorship ROI number for the monthly close. Similar deals here usually take six months. The CRM shows three qualified meetings and no closed revenue yet.",
           dashboard: "Qualified meetings booked: 3 | Opportunities created: 1 | Closed-won revenue: $0",
           spendToDate: "$25,000 (pilot) or $60,000 (full price)",
           budgetRemaining: "Pilot: $35,000 uncommitted this quarter | Full price: $0 uncommitted this quarter",
@@ -785,13 +785,13 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             options: [
               {
                 id: "wait-for-window",
-                label: "Report that ROI won't be reliable until the 60-180 day window, per how B2B deal cycles actually move",
+                label: "Report meetings and open pipeline now, then review revenue at day 180 based on past deals",
                 verdict: "optimal",
                 outcome:
                   "Finance agrees to hold judgment. Over the following weeks, 2 more qualified meetings convert to opportunities as sales continues working the pipeline quietly in the background.",
-                why: "A 30-day snapshot makes every sponsorship look like a failure because the in-person-to-closed-won gap averages 60-180 days.",
+                why: "This team usually needs six months to close similar deals. The opportunity is still open.",
                 lessonRef:
-                  "\"Never report sponsorship ROI at the 30-day mark and call it final. The gap between an in-person conversation and a closed-won deal averages 60 to 180 days for B2B.\"",
+                  "Choose your review date using the sales cycle for similar deals.",
                 nextStageId: "day180",
               },
               {
@@ -800,9 +800,9 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 verdict: "costly",
                 outcome:
                   "Finance flags the line item for cancellation next year before the pipeline that was already in motion has a chance to close. Two deals that eventually would have closed get written off as 'unattributed.'",
-                why: "A 30-day snapshot is a lagging-indicator trap for a channel whose whole value shows up 2-6 months later.",
+                why: "One opportunity is still open and this team’s usual sales cycle is six months.",
                 lessonRef:
-                  "\"A 30-day snapshot will make every sponsorship look like it failed.\"",
+                  "Report early meetings separately from closed revenue.",
                 nextStageId: "end",
               },
             ],
@@ -812,10 +812,10 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           stageId: "day30-overpaid",
           label: "The 30-Day Report, No Leverage",
           elapsed: "Day 30",
-          concept: "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+          concept: "Choosing a revenue review date using the sales cycle for similar deals",
           lessonAnchor: "the-roi-framework-cost-per-qualified-meeting",
           situation:
-            "You paid the full $60,000 upfront with no pilot upgrade path. The dashboard shows the same 3 qualified meetings, but the entire budget is already spent with zero flexibility left this quarter.",
+            "You paid the full $60,000 upfront with no pilot upgrade path. Similar deals here usually take six months. The dashboard shows the same 3 qualified meetings, but the entire budget is already spent with zero flexibility left this quarter.",
           dashboard: "Qualified meetings booked: 3 | Opportunities created: 1 | Closed-won revenue: $0",
           spendToDate: "$60,000",
           budgetRemaining: "$0 uncommitted this quarter",
@@ -824,12 +824,12 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             options: [
               {
                 id: "wait-anyway",
-                label: "Still report that ROI needs the 60-180 day window, even without pilot flexibility to fall back on",
+                label: "Report the open pipeline now and review revenue at day 180, even without a pilot",
                 verdict: "acceptable",
                 outcome:
                   "Finance reluctantly agrees to wait, but flags the full-price, no-upgrade structure as a concern for next year's renewal conversation.",
                 why: "The measurement timeline argument still holds regardless of how the deal was structured, but overpaying upfront removes your negotiating room for the follow-up conversation.",
-                lessonRef: "\"Never report sponsorship ROI at the 30-day mark and call it final.\"",
+                lessonRef: "Set the revenue review date using the time similar opportunities take to close.",
                 nextStageId: "day180",
               },
               {
@@ -839,7 +839,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "The 3 qualified meetings already booked get abandoned mid-cycle. Sales confirms two of them were close to scheduling a second call when the account team pulled back.",
                 why: "Cutting a channel before its deal cycle completes throws away pipeline that was already paid for.",
-                lessonRef: "\"The gap between an in-person conversation and a closed-won deal averages 60 to 180 days for B2B.\"",
+                lessonRef: "Report early meetings separately from closed revenue.",
                 nextStageId: "end",
               },
             ],

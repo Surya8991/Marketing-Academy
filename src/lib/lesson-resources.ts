@@ -10625,7 +10625,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Obviously Awesome by April Dunford", url: "https://www.aprildunford.com/obviously-awesome" },
-      { title: "Segment8 State of Product Marketing 2025", url: "https://www.segment8.io/state-of-product-marketing-2025" },
+      { title: "Product Marketing Alliance, State of Product Marketing 2025", url: "https://www.productmarketingalliance.com/state-of-product-marketing-report-2025/" },
       { title: "Lenny", url: "https://www.lennysnewsletter.com/" },
       { title: "First Round Review - Positioning Guides", url: "https://review.firstround.com/" },
       { title: "Product Marketing Alliance - PMM Core", url: "https://productmarketingalliance.com/product-marketing-core/" },
@@ -11410,7 +11410,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Horton & Wohl, Mass Communication and Para-Social Interaction (1956)", url: "https://www.jstor.org/stable/41419001" },
+      { title: "Horton and Wohl, Mass Communication and Para-Social Interaction", url: "https://doi.org/10.1080/00332747.1956.11023049" },
       { title: "Trust in the Scroll: Parasocial Interaction in Influencer Marketing (2025)", url: "https://journal.idscipub.com/index.php/communica/article/view/781" },
       { title: "Parasocial Influence in 2025", url: "https://www.influencers-time.com/unveiling-parasocial-influence-in-2025s-influencer-marketing/" },
       { title: "FTC Influencer Disclosure Rules 2025, AWISEE Guide", url: "https://awisee.com/blog/ftc-influencer-guidelines/" },
@@ -11750,13 +11750,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "McCullough, D. (2020), Trust: The Three Dimensions of Competence, Integrity, Benevolence", url: "https://www.apa.org/science/about/psa/trust" },
-      { title: "University of Chicago (2018), Specificity Increases Credibility Perception", url: "https://www.journals.uchicago.edu/doi/10.1086/694498" },
-      { title: "Kellogg School (2020), Vulnerability Paradox: Admitting Weakness Increases Trust", url: "https://www.kellogg.northwestern.edu/research/twc-institute" },
-      { title: "Buffer Security Incident (2013), Transparency Case Study", url: "https://blog.bufferapp.com/security-incident-update" },
-      { title: "Forrester (2022), Social Proof Hierarchy & Trust Impact", url: "https://www.forrester.com/report/The+Power+Of+Customer+Advocacy/" },
-      { title: "Stanford Credibility (2019), Superlatives vs. Specific Metrics", url: "https://credibility.stanford.edu/guidelines/index.html" },
-      { title: "Google (2021), Mobile Page Speed & Conversion Impact", url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed/" },
+      { title: "Stanford Guidelines for Web Credibility", url: "https://credibility.stanford.edu/guidelines/index.html" },
+      { title: "FTC, Bringing Dark Patterns to Light", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+      { title: "Vodafone performance experiment", url: "https://web.dev/case-studies/vodafone?hl=en" },
     ],
     docs: [],
     tools: [],
@@ -13704,9 +13700,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "50 UGC Statistics + Strategic Implications (inBeat Agency, 2025)", url: "https://inbeat.agency/blog/ugc-statistics" },
-      { title: "UGC Drives 6.7x Higher Conversions - New Data (PR Newswire, 2026)", url: "https://www.morningstar.com/news/pr-newswire/20260429cl45459/user-generated-content-drives-67x-higher-conversions-for-brands-new-data-shows" },
+      { title: "GoPro, 2023 Million Dollar Challenge results", url: "https://investor.gopro.com/press-releases/press-release-details/2023/GoPros-5th-Million-Dollar-Challenge-Breaks-Records-Awards-1-Million-to-HERO11-Black--Mini-Camera-Customers-Globally/" },
       { title: "UGC Has Lapped TikTok in Influencer Marketing (eMarketer, 2025)", url: "https://www.emarketer.com/content/ugc-has-lapped-tiktok-influencer-marketing--instagram-next" },
-      { title: "From TikTok to UGC: Social Media Trends 2025 for E-Commerce (Stack Influence)", url: "https://stackinfluence.com/from-tiktok-to-ugc-social-media-trends-2025/" },
+
       { title: "GoPro Awards - the UGC engine, in practice", url: "https://gopro.com/en/us/awards" },
       { title: "Is UGC a Double-Edged Sword? (Berkeley CMR, 2024)", url: "https://cmr.berkeley.edu/2024/11/is-user-generated-content-ugc-a-double-edged-sword-for-marketers/" },
     ],

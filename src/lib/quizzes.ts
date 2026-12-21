@@ -1701,29 +1701,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "marketing-leadership/cmo-role-today": [
     {
-      question: "What is the average CMO tenure at S&P 500 companies, and how does it compare to other C-suite roles?",
+      question: "How did average S&P 500 CMO tenure compare with other executive roles in Spencer Stuart’s 2026 analysis?",
       options: [
-        "4.1 years, the shortest of any C-suite role, roughly half a CEO's average tenure",
+        "4.1 years, below the 5.0-year executive average but above the 3.3-year COO average",
         "10 years, the longest of any C-suite role",
-        "4.1 years, but longer than both CFO and CEO tenure",
+        "4.1 years, shorter than every other executive role",
         "There is no meaningful difference in tenure across C-suite roles",
       ],
       correct: 0,
-      explanation: "CMO tenure averages 4.1 years, the shortest in the C-suite, compared to 4.7 years for CFOs and 7.6 years for CEOs.",
+      explanation: "CMOs averaged 4.1 years. The executive average was 5.0 years, and chief operating officers averaged 3.3 years.",
     },
     {
-      question: "What happened to CMO scope over time, according to the lesson?",
+      question: "What should a CMO clarify before accepting a target for repeat purchases?",
       options: [
-        "It has stayed completely static since the 1990s",
-        "It shrank in the 2010s as performance marketing and brand got carved out, then expanded again as boards began demanding ownership of eCommerce, data, and product decisions",
-        "It has only ever expanded, with no contraction period",
-        "It has only ever contracted, with the role now purely tactical",
+        "Whether every company uses the same job title",
+        "Who controls the online store, loyalty programme and customer acquisition decisions",
+        "Which advertising platform has the most followers",
+        "How many reports the board received last year",
       ],
       correct: 1,
-      explanation: "CMO scope shrank in the 2010s as performance marketing moved to a VP of Growth and brand was questioned as unmeasurable, then expanded again as boards demanded broader ownership of growth-adjacent functions.",
+      explanation: "The target depends on decisions that other teams may control. Clarify who can change each part of the customer experience.",
     },
     {
-      question: "What three questions does the lesson say 2026 boards evaluate CMOs against?",
+      question: "Which three topics does the lesson suggest preparing for a board discussion?",
       options: [
         "Can you tie spend to revenue/retention in board-legible language, are you building something durable versus just buying this quarter's number, and do you have a credible AI point of view",
         "How many campaigns did you launch, how big is your team, and how much budget do you control",
@@ -1731,18 +1731,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "What social media platforms do you use, how many followers does the brand have, and what is your content calendar",
       ],
       correct: 0,
-      explanation: "Boards score CMOs on revenue-legible proof, whether growth is durable rather than borrowed (e.g., via discounting), and a credible operating stance on AI.",
+      explanation: "Bring evidence of financial results, explain whether the gains will last and show where AI needs human review.",
     },
     {
-      question: "What does the lesson say about what happens to most departing CMOs?",
+      question: "What did Spencer Stuart count in the 62% figure for 218 CMO exits?",
       options: [
-        "62% move into an equal or larger role elsewhere, suggesting short tenure is often structural rather than a personal failure",
+        "Internal promotions and moves to a similar or larger role elsewhere",
         "Most departing CMOs leave the marketing profession entirely",
         "Most departing CMOs are demoted to smaller roles",
         "Departing CMOs rarely find new employment within a year",
       ],
       correct: 0,
-      explanation: "62% of departing CMOs move into an equal or larger role elsewhere, which the lesson uses to argue that short tenure is often a structural feature of the job rather than a verdict on the individual.",
+      explanation: "A departure from the CMO role can be an internal promotion. The 62% figure also includes comparable or larger roles at other companies.",
     },
     {
       question: "According to the lesson, why is the CMO job title fragmenting into names like Chief Growth Officer or Chief Customer Officer?",
@@ -2060,7 +2060,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "marketing-leadership/marketing-org-design": [
     { question: "In a hybrid marketing org structure, what typically stays centralized while execution is embedded in business units?", options: ["Payroll and HR", "Brand, marketing operations, and strategic direction", "Individual contributor hiring", "Sales commission structure"], correct: 1, explanation: "Hybrid structures centralize core functions like brand, operations, and strategy while pushing execution roles into the business units they serve." },
-    { question: "What percentage of mature B2B organizations now run hybrid marketing structures, per the industry survey cited?", options: ["12%", "28%", "37%", "51%"], correct: 2, explanation: "37% of mature B2B organizations now use hybrid structures, ahead of pod-based (35%) and fully centralized (28%) models." },
+    { question: "The central team sets brand standards and regional leads choose their offers and channels. Which structure does this illustrate?", options: ["Fully centralized", "Fully decentralized", "Hybrid", "No assigned decision owners"], correct: 2, explanation: "A hybrid team shares some decisions across markets while keeping others local." },
     { question: "What is the main hidden cost of a decentralized (pod-based) marketing org?", options: ["Slower campaign approval times", "Brand fragmentation across pods", "Higher software licensing costs", "Inability to hire specialists"], correct: 1, explanation: "Decentralized orgs pay in brand fragmentation, different pods often invent different messaging and visual standards over time." },
     { question: "Why do org redesigns most often fail, according to the lesson?", options: ["Leaders change reporting lines and decision rights simultaneously", "Teams resist any change at all", "Budgets are cut during the redesign", "HR is not involved early enough"], correct: 0, explanation: "The lesson advises sequencing changes: clarify decision rights first, let it settle, then adjust reporting lines, rather than changing both at once." },
     {
@@ -9520,15 +9520,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The goal of the flywheel is to turn happy customers into marketing advocates. Measuring what percentage of new pipeline comes from referrals (referral-sourced pipeline) directly indicates how much growth is powered by the customer engine rather than paid ads.",
     },
     {
-      question: "According to research cited in the lesson, what is the profit impact of increasing customer retention by just 5%?",
+      question: "An onboarding test keeps five extra customers for one more month. Each contributes $40 that month. After $150 in extra onboarding costs, what is the gain?",
       options: [
-        "It has no impact because acquisition is the only driver of profit",
-        "It can increase company profits by 25% to 95%",
-        "It reduces net revenue retention by 10%",
-        "It decreases margins by increasing support costs",
+        "$200",
+        "$50",
+        "$150",
+        "$350",
       ],
       correct: 1,
-      explanation: "McKinsey research shows that retaining existing customers is highly profitable. A small 5% increase in customer retention can lift profits by 25% to 95% because repeat customers spend more, buy higher-margin add-ons, and cost near-zero to acquire compared to new leads.",
+      explanation: "Five additional renewals contribute $200. Subtracting the $150 cost leaves $50 for that month.",
     },
     {
       question: "In late 2025, HubSpot replaced its 15-year-old Attract, Engage, Delight flywheel with a new framework built for an AI-mediated buyer journey. What is that framework called, and what does it add?",
@@ -15081,7 +15081,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Googlebot only crawls a website up to three times per month if it has low Domain Authority.",
       ],
       correct: 2,
-      explanation: "The three-click rule suggests that any page on a site should be accessible within three clicks from the homepage. Pages buried deeper (high crawl depth) are crawled much less frequently by search engines and receive very little internal link equity (PageRank).",
+      explanation: "Use three clicks as a navigation check. A longer path is a reason to inspect the links, not a fixed crawling cutoff.",
     },
     {
       question: "According to John Mueller, what problem occurs when a single page contains hundreds of internal links?",
@@ -16164,15 +16164,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Reddit is highly skeptical of advertising. To avoid being flagged or banned by AutoModerator and human mods, marketers must build authority (minimum 90-day age and 1,000+ comment karma) and post 9 helpful comments for every 1 brand mention.",
     },
     {
-      question: "How do paid advertising costs (CPC and CPM) on Reddit compare to Facebook and LinkedIn according to 2025 data?",
+      question: "How can a team compare Reddit with another channel for qualified lead generation?",
       options: [
-        "Reddit ads are twice as expensive on both CPC and CPM metrics",
-        "Reddit CPC averages $0.71 (62% cheaper than Facebook) and CPM averages $4.10 (70% cheaper than LinkedIn)",
-        "Reddit ads charge only on a cost-per-conversion basis with no CPC option",
-        "Reddit ads charge a flat monthly subscription fee rather than CPM",
+        "Compare Reddit’s annual revenue with the other platform’s active users",
+        "Use the same offer, qualification rules and attribution window, then compare cost per qualified lead",
+        "Pick the platform with the largest total audience",
+        "Compare only the number of clicks",
       ],
       correct: 1,
-      explanation: "For performance marketers, Reddit offers significant cost efficiencies. According to 2025 reports, Reddit CPC averages $0.71 (compared to Facebook's $1.86) and CPM averages $4.10 (compared to LinkedIn's $14.00), making it highly cost-effective for targeting niche research-stage buyers.",
+      explanation: "Using consistent conversion rules makes costs comparable. Platform revenue and advertiser growth cannot tell you what a qualified lead will cost.",
     },
     {
       question: "What is a common mistake that leads to a brand's website domain being blacklisted site-wide on Reddit?",
@@ -16490,18 +16490,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/ugc": [
     {
-      question: "According to 2026 data reported by Morningstar/PR Newswire, how much higher are conversion rates for UGC-driven content compared to non-UGC content?",
+      question: "A customer video brings in $400 in additional contribution before campaign costs. The campaign costs $100. What is the net ROI?",
       options: [
-        "Conversions are 2.5x higher",
-        "Conversions are up to 6.7x higher",
-        "Conversions are exactly 10x higher",
-        "There is no difference in conversion rate, but CPC is 50% lower",
+        "400%",
+        "300%",
+        "25%",
+        "75%",
       ],
       correct: 1,
-      explanation: "UGC-driven conversions increased from 4.27x in Q4 2025 to 6.73x in Q1 2026. Real user content significantly outperforms branded content on trust and conversion.",
+      explanation: "Subtract the $100 cost from $400 and divide the $300 gain by $100. The gross multiple is 4× and the net ROI is 300%.",
     },
     {
-      question: "Where is the highest-ROI location to place User-Generated Content (UGC) within an e-commerce funnel?",
+      question: "Where would you test a packing video to answer a shopper’s question beside the backpack dimensions?",
       options: [
         "On the brand's Instagram grid feed",
         "In the footer of email newsletters",
@@ -16509,7 +16509,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "In local newspaper print ads",
       ],
       correct: 2,
-      explanation: "Placing a gallery of real customer photos on the product detail page (PDP) at the point of buy decision drives a 161% increase in conversion rates, making it the highest-ROI placement in any UGC program.",
+      explanation: "The product detail page gallery can show the bag in use next to its specifications. Compare orders per visitor to evaluate the placement.",
     },
     {
       question: "What is a common legal mistake brands make when using customer photos or videos in paid social campaigns?",
@@ -16520,7 +16520,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Featuring the product clearly in the thumbnail",
       ],
       correct: 1,
-      explanation: "A tag, repost, or hashtag is not a license. Running customer content in paid advertising without explicit, written permission is a copyright violation. Brands must use rights-clearance workflows (e.g. TINT, Bazaarvoice, or approval hashtags) to avoid legal liability.",
+      explanation: "A tag identifies your brand but does not tell you which uses the creator has agreed to. Record permission for the campaign before running the ad.",
     },
     {
       question: "Why is it a mistake to edit or polish customer-generated vertical video clips to match corporate brand guidelines?",
@@ -20765,15 +20765,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Co-branding only creates value when consumers intuitively understand why the two brands belong together. Misaligned values or audiences produce confusion rather than combined equity.",
     },
     {
-      question: "In the GoPro x Red Bull partnership, including the 2012 Stratos space jump that drew over 340 million YouTube views, what made the deal structure distinctive?",
+      question: "Which terms did GoPro announce in its 2016 partnership with Red Bull?",
       options: [
         "Red Bull paid GoPro a flat licensing fee for using its cameras at events",
-        "It was a non-cash asset exchange: GoPro supplied camera and editing capability, Red Bull supplied athlete access and event infrastructure, with no payments between the parties",
+        "Red Bull would receive equity in GoPro, and the partners would combine event access with camera technology and cross-promotion",
         "GoPro acquired a minority stake in Red Bull in exchange for exclusive footage rights",
         "The two brands merged their marketing departments into a single joint venture",
       ],
       correct: 1,
-      explanation: "The GoPro x Red Bull deal avoided cash payments entirely: each brand contributed a capability the other lacked (production hardware versus athlete and event access), creating content and distribution neither could have produced alone.",
+      explanation: "GoPro paired its cameras with access to Red Bull events. Red Bull would receive equity in GoPro, and both companies would help produce and promote the content.",
     },
   ],
 
@@ -21522,12 +21522,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Per the lesson, why is hybrid retrieval (combining keyword and semantic search) especially useful for a marketing knowledge base compared to semantic search alone?",
       options: [
         "It eliminates the need for a vector database entirely",
-        "It boosts retrieval precision and cuts irrelevant results because marketing knowledge bases mix exact product names with conceptual brand language",
+        "It can match an exact product name by keyword and a paraphrased customer need by meaning",
         "It automatically translates retrieved content into the customer's language",
         "It removes the need for document versioning or a knowledge base owner",
       ],
       correct: 1,
-      explanation: "The lesson cites a 2026 hybrid-retrieval benchmark showing combined keyword and semantic search boosts precision by 30% and cuts irrelevant results by 40%, because marketing content mixes exact product names (better matched by keyword) with conceptual brand language (better matched by semantic search).",
+      explanation: "Keyword search can find an exact product code while semantic search can find a related idea expressed in different words. Test the combination on real questions before relying on it.",
     },
   ],
 
@@ -25467,18 +25467,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "psychology/trust-and-credibility-signals": [
     {
-      question: "A marketing page says 'Our algorithm improves open rates by 23% for B2B tech companies in the 500-employee range.' Why does this specific claim build more trust than 'Our product is the best'?",
+      question: "What is the advantage of giving the measured checkout time, comparison group and test method instead of just claiming a checkout is fast?",
       options: [
         "It uses larger sample sizes that users can verify",
-        "Specificity signals the claim is falsifiable, you would not pick a precise number you could not defend",
+        "It lets readers check the comparison and judge whether the test applies to them",
         "It avoids jargon that confuses users",
         "Specific numbers are easier for users to remember",
       ],
       correct: 1,
-      explanation: "Specificity is expensive, it requires real data and constrains your claim to something that can be proven false. That voluntary constraint is why specific, falsifiable claims trigger a credibility circuit while vague superlatives trigger skepticism.",
+      explanation: "Readers can check how the comparison was made and decide whether the test applies to them. A precise number still needs supporting evidence.",
     },
     {
-      question: "According to the Forrester social proof hierarchy, which type of social proof carries the highest trust impact?",
+      question: "A buyer wants to know whether a product fits a team with their own size and workflow. Which source most directly answers that question?",
       options: [
         "Celebrity endorsements from well-known athletes",
         "Volume metrics such as '10 million users'",
@@ -25486,21 +25486,21 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Peer reviews from people similar to the target user",
       ],
       correct: 3,
-      explanation: "Peer reviews rank highest because the reviewer has no financial stake in the brand and shares the reader's background, making their incentives clear and trustworthy. Volume metrics rank lowest because they are the easiest to fake.",
+      explanation: "A review from a similar team can explain how the product worked in the buyer’s situation. Different questions call for different evidence.",
     },
     {
-      question: "The 'vulnerability paradox' in trust psychology means that brands admitting product limitations are perceived as MORE trustworthy. What best explains this effect?",
+      question: "Why should a reporting tool show that its dashboard refreshes overnight when customers may want hourly results?",
       options: [
-        "Admissions of weakness lower user expectations, making it easier to exceed them",
-        "Honesty about flaws proves integrity, it signals the brand prioritises truth over perfection",
-        "Limitations reduce the product's scope, making competence claims easier to verify",
-        "Admitting weaknesses triggers benevolence trust by showing the brand cares about users",
+        "It makes the dashboard refresh more often",
+        "It helps buyers judge whether the tool meets their timing needs",
+        "It guarantees users will stay longer",
+        "It eliminates the need for accurate data",
       ],
       correct: 1,
-      explanation: "The Kellogg School study showed that reviews admitting a flaw were 2.7x more trusted than flawless reviews. Honesty that costs something, like admitting a product crashes on import, proves integrity because the brand sacrifices the appearance of perfection for truth.",
+      explanation: "The refresh time explains a limitation before a customer acts on incomplete information.",
     },
     {
-      question: "A website has 50 milliseconds before a user forms a trust impression. Which set of signals dominates that window?",
+      question: "Which group of visual design features would you inspect first when a mobile page looks cluttered and is hard to scan?",
       options: [
         "Headline copy, testimonials, and call-to-action button text",
         "Colour palette, typography, spacing, image quality, and layout consistency",
@@ -25508,18 +25508,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Named expert credentials and external source citations",
       ],
       correct: 1,
-      explanation: "In the first 50 milliseconds users are not reading, they are scanning visual cues like fonts, colours, whitespace, and layout for signals of competence. No copy, however persuasive, can recover a trust deficit created by poor visual design.",
+      explanation: "Spacing, typography, contrast and layout determine how easily someone can scan the page. Test whether readers can locate the information they need.",
     },
     {
-      question: "Per McCullough's three-dimension model, why can Apple be described as having high competence trust but lower integrity trust?",
+      question: "A tool performs exactly as promised but hides renewal fees. How could a buyer evaluate its competence and integrity?",
       options: [
-        "Apple's products frequently fail to meet advertised specifications",
-        "Apple is skilled at what it does but opaque about pricing, so competence and honesty-about-costs are independent judgments users make separately",
-        "Apple has low competence trust because its products are seen as unreliable",
+        "The hidden fees show the tool cannot perform its task",
+        "The tool demonstrates competence, while hidden costs undermine confidence in the seller’s honesty",
+        "The accurate performance proves the pricing is transparent",
         "Integrity trust and competence trust always move together, so this example is not possible",
       ],
       correct: 1,
-      explanation: "The lesson uses Apple explicitly to show competence trust (skill, execution) and integrity trust (transparency, honesty) are independent dimensions, a brand can score high on one and lower on the other, which is why the model treats them as three separate axes rather than a single 'trust' score.",
+      explanation: "Providing the promised functionality shows skill. Being upfront about costs is a separate question of integrity.",
     },
   ],
   "seo/ai-mode-search-optimization": [
@@ -27962,15 +27962,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The reader should be able to find a clear answer to the question raised by the title.",
     },
     {
-      question: "Who first noticed the unfinished-task memory pattern in a Berlin cafe, and who turned it into formal published research?",
+      question: "Which observation measures resumption of an interrupted task?",
       options: [
-        "Bluma Zeigarnik noticed it while George Loewenstein ran the experiments",
-        "Kurt Lewin noticed waiters recalling unpaid orders, then handed the observation to his student Bluma Zeigarnik, who built and published the formal 1927 experiments",
-        "Daniel Kahneman noticed it, and Richard Thaler published the 1927 study",
-        "Edward Thorndike noticed it while studying U.S. Army officers",
+        "A reader remembers a headline",
+        "A reader returns to finish a partly completed exercise",
+        "A reader recognises the page layout",
+        "A reader can name the author",
       ],
       correct: 1,
-      explanation: "The lesson credits Gestalt psychologist Kurt Lewin with the original cafe observation about waiters recalling unpaid orders in detail; he handed it to his student Bluma Zeigarnik, who designed the formal interrupted-task experiments and published the results in 1927.",
+      explanation: "Finishing a paused exercise shows resumption. Remembering the title measures recall.",
     },
   ],
   "psychology/endowment-effect": [
@@ -29805,15 +29805,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "pr-communications/earned-owned-paid-media": [
     {
-      question: "What consumer trust gap does the lesson open with?",
+      question: "Which conclusion fits Nielsen’s 2021 finding about recommendations?",
       options: [
-        "92% trust earned media (reviews, press coverage) versus 41% who trust paid ads",
-        "50% trust earned media versus 50% who trust paid ads",
-        "Consumers trust paid ads more than earned media by a 2:1 margin",
-        "Trust levels are roughly equal across all media types",
+        "88% of respondents trusted recommendations from people they knew most",
+        "88% of respondents trusted every newspaper article most",
+        "88% of paid ads led to a recommendation",
+        "All forms of earned media received the same trust rating",
       ],
       correct: 0,
-      explanation: "The lesson opens with this exact trust gap and calls it the entire reason PR exists as a discipline separate from advertising.",
+      explanation: "The survey result applies to recommendations from people the respondents knew. Press coverage and anonymous reviews are different sources.",
     },
     {
       question: "How does the lesson define the three media types?",
@@ -29827,15 +29827,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson defines earned media as coverage or mentions you did not pay for, owned media as anything you fully control (website, blog, email), and paid media as anything you buy placement for.",
     },
     {
-      question: "What surprising 2026 correlation does the lesson highlight about earned media and AI?",
+      question: "What can the Ahrefs analysis tell a PR team about AI visibility?",
       options: [
         "AI answer engines ignore earned media entirely and only cite paid content",
-        "Brand mentions in independent, third-party coverage correlate roughly 3x more strongly with appearing in AI answer engines than backlinks do",
+        "Branded web mentions correlated with visibility in AI answers, but that does not isolate the effect of independent coverage",
         "Paid ads are the primary source AI systems cite when naming brands",
         "Owned content correlates most strongly with AI Overview citations",
       ],
       correct: 1,
-      explanation: "The lesson cites 2025-2026 analyses showing earned coverage correlates roughly 3x more strongly with AI answer engine visibility than backlinks, meaning AI answers disproportionately draw on earned coverage.",
+      explanation: "The study measured branded web mentions across sources. Other factors could influence both mentions and visibility.",
     },
     {
       question: "What sequencing does the lesson recommend for combining the three media types in a launch?",
@@ -30508,15 +30508,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "events-experiential/trade-show-strategy": [
     {
-      question: "What lift in lead capture did interactive booth elements (touchscreens, AR/VR, live demos) drive, per the lesson?",
+      question: "How could you check whether a hands-on booth demo helps you capture qualified leads?",
       options: [
-        "A 45% increase compared to static displays",
-        "A 5% increase, barely noticeable",
-        "No measurable difference",
-        "A 200% increase",
+        "Compare qualified leads per passerby during comparable periods with and without the demo",
+        "Count how many people watched the demo without tracking leads",
+        "Use the total number of conference registrations as the booth result",
+        "Ask staff which display looks better",
       ],
       correct: 0,
-      explanation: "The lesson cites this 45% lift, explaining that a hands-on activity gives a passerby a reason to stop that a banner never will.",
+      explanation: "A comparison with similar foot traffic, staffing and qualification rules helps separate the effect of the demo from how busy the aisle was.",
     },
     {
       question: "What staffing rule does the lesson recommend for booth conversations?",
@@ -30588,15 +30588,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson argues this single number lets you compare a cheap booth against an expensive keynote slot on equal footing, unlike cost-per-lead or cost-per-attendee.",
     },
     {
-      question: "Why does the lesson warn against reporting sponsorship ROI at the 30-day mark?",
+      question: "Why might it be premature to call sponsorship ROI final after 30 days?",
       options: [
         "Because 30 days is too long and results should be reported within a week",
-        "Because B2B deal cycles run 60-180 days after the event, so a 30-day snapshot will make every sponsorship look like it failed",
+        "Some qualified opportunities may still be open at that point",
         "Because sponsorship contracts legally require a 90-day reporting delay",
         "Because attendee data isn't available until 30 days have passed",
       ],
       correct: 1,
-      explanation: "The lesson explicitly warns against calling ROI final at 30 days, since the gap between an in-person conversation and a closed-won deal averages 60 to 180 days for B2B.",
+      explanation: "Report early meetings and opportunities, then review revenue on a timeline that reflects how long comparable deals take to close.",
     },
     {
       question: "What does the lesson say is the real 2026 negotiation lever for sponsorship deals, beyond logo size?",
