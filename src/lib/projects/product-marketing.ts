@@ -1816,7 +1816,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-positioning-questions",
           concept: "Answering the four positioning questions before writing any external copy",
-          lessonAnchor: "how-it-works-the-pmm-playbook",
+          lessonAnchor: "assign-the-positioning-work",
           theoryRecap:
             "The lesson's Stage 2 defines positioning as an internal document answering: for whom, against what alternatives, does this product deliver what unique benefit, and why should they believe us.",
           question:
@@ -1849,7 +1849,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-message-hierarchy",
           concept: "Building a message hierarchy for two different audiences from one positioning doc",
-          lessonAnchor: "how-it-works-the-pmm-playbook",
+          lessonAnchor: "assign-the-positioning-work",
           theoryRecap:
             "The lesson's Stage 3 explains that one positioning doc must translate into different messages for different audiences and channels, e.g. a technical message for one buyer and a business-outcome message for another.",
           question:
@@ -2928,7 +2928,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-leading-question-calibration",
           concept: "Distinguishing open questions from leading questions in a research script",
-          lessonAnchor: "step-3-run-the-interview",
+          lessonAnchor: "step-3-reconstruct-one-occasion",
           theoryRecap:
             "Do not ask leading questions like 'Did our pricing seem competitive?' Ask instead: 'How did you think about the pricing across the options you evaluated?' Open questions surface the real answer; closed questions confirm assumptions.",
           question:
@@ -3000,7 +3000,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-reverse-engineer-real-objection",
           concept: "Reverse-engineering the real objection from stated vs. revealed reasons",
-          lessonAnchor: "step-3-run-the-interview",
+          lessonAnchor: "step-3-reconstruct-one-occasion",
           theoryRecap:
             "According to Clozd's 2025 Win-Loss Report, CRM closed-lost reasons are inaccurate 85% of the time. Listen for the language buyers use about their problem, not just their first answer.",
           question:
@@ -3416,7 +3416,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-book-briefing",
           concept: "Booking and preparing a 20-minute analyst briefing",
-          lessonAnchor: "step-2-book-analyst-briefings",
+          lessonAnchor: "step-2-verify-claims",
           theoryRecap:
             "A briefing is a no-cost interaction: a crisp 20-minute overview covering target customer, differentiators, and traction, leaving the last 10 minutes for analyst questions.",
           question:
@@ -3445,7 +3445,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-quarterly-cadence",
           concept: "Maintaining a regular briefing cadence ahead of evaluation windows",
-          lessonAnchor: "step-3-maintain-a-regular-cadence",
+          lessonAnchor: "step-3-review-each-quarter",
           theoryRecap:
             "One briefing per year is not a relationship. Top AR programs brief key analysts every quarter, and relationships built over 12-18 months produce more accurate research representation than a single pre-evaluation sprint.",
           question:
@@ -3518,7 +3518,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-name-and-pov-opening",
           concept: "Passing the three-part category name test",
-          lessonAnchor: "phase-2-name-the-category",
+          lessonAnchor: "check-the-name",
           theoryRecap:
             "The lesson's Phase 2 says a category name must describe the problem (not the product), travel in one sentence of word of mouth, and not already be owned by a competitor or a dying technology.",
           question:

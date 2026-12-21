@@ -2,7 +2,11 @@
 
 **The most widespread reader problem was broken learning material.** We confirmed 330 failed destinations across 206 lessons. The local fixes removed or replaced them without losing any existing resource tabs. We also made 26 public track quizzes discoverable, fixed course markup Google rejected, and repaired keyboard access to the resource menu.
 
-This report covers [the live site](https://academy.suryalokesh.com), the codebase and the local production build. Changes are local. The live host still serves the earlier release. The [brief](SEO_GEO_AUDIT_BRIEF.md) defines scope. The [initial fixes and validator reports](SEO_GEO_TASKS_2026-12-16.md), [page inventory](SEO_GEO_ONPAGE_2026-12-16.md), [resource register](SEO_GEO_LINKS_2026-12-16.md) and [persona evidence](SEO_GEO_PERSONAS_2026-12-16.md) provide the supporting detail.
+This report covers [the live site](https://academy.suryalokesh.com), the codebase and the local production build. Live observations describe the site before this release. See [release verification](#release-verification) for the final local checks. The [brief](SEO_GEO_AUDIT_BRIEF.md) defines scope. The [initial fixes and validator reports](SEO_GEO_TASKS_2026-12-16.md), [page inventory](SEO_GEO_ONPAGE_2026-12-16.md), [resource register](SEO_GEO_LINKS_2026-12-16.md) and [persona evidence](SEO_GEO_PERSONAS_2026-12-16.md) provide the supporting detail.
+
+## Follow-up on 17 December
+
+The [technical SEO pass](TECHNICAL_SEO_AUDIT_2026-12-17.md) removed 26 track quizzes from the sitemap and kept them available to learners. The sitemap now has 1,727 distinct entries. The [lesson audit](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) documents the 62 content revisions and 68 heading corrections. The counts below describe the 16 December snapshot.
 
 ## P0 · Sitewide blockers
 
@@ -102,4 +106,16 @@ The [persona appendix](SEO_GEO_PERSONAS_2026-12-16.md) covers discovery, landing
 
 **Review batches.** Keep metadata and crawl paths, structured data, navigation and accessibility, resource maintenance, interlinking, and factual edits with their assessments separately reviewable. The interlinking pass overlaps the original 103 modified lessons. Separate the substantive lesson edits from the broad link changes during review. [The date generator](../scripts/lesson-dates.mjs) ignores updates in commits touching over 100 lessons. Run `node scripts/lesson-dates.mjs` against the committed history and verify the resulting sitemap and article dates before release. The working tree preserves the existing Git-derived dates.
 
-No deployment, push, Search Console submission or crawler policy change for training was made. Before shipping, complete the remaining Google check and the [pre-push checklist](../PRE_PUSH_CHECKLIST.md), then repeat the live URL checks after deployment. Field Core Web Vitals, rankings, backlinks, Search Console coverage and analytics setup remain outside this audit.
+## Release verification
+
+The 16 December release passed the [pre-push checks](../PRE_PUSH_CHECKLIST.md) locally. The browser checks used a fresh Chrome profile against the production build.
+
+| Check | Result |
+|---|---|
+| Dependency and build checks | npm 10 dry run and clean install passed. TypeScript and ESLint passed, all 149 tests passed, and the build completed 1,000 static generation tasks. |
+| Lesson links and dates | All 642 canonical lessons had a valid link to another lesson. Regenerating dates left the file unchanged. The 24 editorial updates retained their December 16 dates. |
+| Sitemaps | HTML and XML exposed identical sets of 1,753 unique paths. All 642 XML lesson dates matched the generated dates. Search, no results and clearing the query worked. |
+| Reader and navigation | At 1,366 pixels, all three desktop menus opened and closed with Escape. Both brand marks and the footer links were present. At 375 pixels, the mobile menu, sitemap, two lesson examples, Projects and the GEO article fit the viewport. |
+| Progress | Practice left the lesson locked. The completion shortcut focused the quiz. Passing after review saved progress and triggered the sync event. A retake preserved the pass. Chrome reported no console or page errors. |
+
+The release changes no schema, API route, mail workflow or dependency manifest. External rich-result retests described above, real sign-in, Search Console coverage, field Core Web Vitals, rankings, backlinks and analytics remain unverified. No Search Console submission or training crawler policy change was part of this audit.

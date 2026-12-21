@@ -1,24 +1,18 @@
 export const lessonMeta = {
-  title: "Marketing Attribution",
+  title: "Marketing Attribution: Set Up Reliable Campaign Tracking",
   level: "Advanced",
-  summary: "Learn how to give credit to the right marketing channels so you stop guessing where your budget should go.",
+  summary: "Define a conversion, tag campaign links and trace test orders from the landing page to the sales ledger.",
 };
 
-# Marketing Attribution
+# Marketing Attribution: Set Up Reliable Campaign Tracking
 
-Imagine a customer sees your Instagram ad on Monday, reads your blog post on Wednesday, gets a retargeting ad on Friday, and finally buys after clicking your email on Sunday. Which of those four steps actually "caused" the sale?
+Two newsletters point to the same checkout. Sales recorded 40 orders. The campaign dashboard claims 51. Before you choose a credit rule, follow one order from click to payment.
 
-That question, which marketing touchpoints deserve credit for a conversion, is the entire problem that **marketing attribution** solves. Attribution is the practice of assigning credit to the channels, campaigns, and content that influenced a customer's decision to buy.
+## Write a measurement plan
 
-Get it right, and you know exactly where to put your budget. Get it wrong, and you silently waste up to 30% of your marketing spend on things that do not work (Digital Marketing Institute, 2024).
-
-## Quick Summary
-
-- Attribution means deciding which marketing touchpoints get credit for a sale or conversion.
-- There are seven common attribution models, from simple (last-click) to sophisticated (data-driven).
-- 76% of marketers still struggle to determine which channels deserve credit (McKinsey, 2024).
-- Companies without proper attribution misallocate up to 30% of their marketing budget.
-- The modern best practice is to combine attribution with incrementality testing and marketing mix modeling.
+- Count one completed payment per order ID. Record cancellations and refunds separately.
+- Choose a reporting time zone and a window for eligible interactions. Document what happens when consent or identifiers are missing.
+- Agree on a single source of truth for the amount paid. Analytics can describe the path while the order system confirms the transaction.
 
 ---
 
@@ -84,11 +78,13 @@ Each answer leads to a different budget decision. Only one answer is close to th
 
 ---
 
-## The 7 Attribution Models Explained
+## Follow a campaign link all the way through
 
-Think of attribution models as different "rules" for splitting the credit pie. Each rule makes different assumptions about what matters most in a customer journey.
+Build a test link with `utm_source=weekly`, `utm_medium=email` and `utm_campaign=spring_launch`. Put the creative variation in `utm_content` so a button and a text link can share the same campaign.
 
-### 1. Last-Click Attribution
+Save the expected values before opening the link. Check the initial request, any redirect and the recorded session. If the redirect drops the query string, fix it before comparing channels.
+
+### Why missing observations matter
 
 <InAction
   concept="Last-Click Attribution"
@@ -102,75 +98,25 @@ Think of attribution models as different "rules" for splitting the credit pie. E
   source="https://www.rockerbox.com/case-studies/gorjana"
 />
 
-**What it does:** Gives 100% of the credit to the very last touchpoint before the conversion.
+### Reconcile a practice order
 
-**Best for:** Simple campaigns where discovery equals conversion (like a single Google Search ad).
+Suppose the checkout produces the following records. Treat each row as a clue about a different part of the implementation.
 
-**The problem:** It completely ignores every touchpoint that came before. In the email example above, YouTube, the blog, Instagram, and Facebook all get zero credit, even though they did real work building awareness and trust.
+| Event | Order | Amount | Interpretation |
+|---|---|---:|---|
+| Paid | A17 | $80 | Confirm against the order ledger |
+| Receipt page reload | A17 | $80 | Same payment, suppress the repeat |
+| Paid | A18 | $50 | Paid order with no matched campaign |
 
-### 2. First-Click Attribution
+The ledger should show two sales worth $130. A raw sum of the rows would report $210. If A17 carries the newsletter tag, report $80 associated with that path and $50 unmatched. Assigning the unmatched revenue to the newsletter would hide the gap.
 
-**What it does:** Gives 100% of the credit to the very first touchpoint.
+### Test the edge cases
 
-**Best for:** Brands focused on measuring awareness and top-of-funnel reach.
+1. Open the campaign URL on a phone and finish on a laptop without signing in. Record whether the path can actually be joined.
+2. Try an internal banner. Give it a separate click event so its label cannot replace the acquisition campaign.
+3. Send one test order through the refund path. Verify both gross and net reporting.
 
-**The problem:** It ignores everything that nudged the customer over the finish line.
-
-### 3. Linear Attribution
-
-**What it does:** Splits credit equally across every touchpoint. If there are 5 touchpoints, each gets 20%.
-
-**Best for:** Teams that want a balanced view without picking favorites.
-
-**The problem:** It treats a 5-second YouTube ad skip the same as a 10-minute blog post read. Not all touchpoints are equal.
-
-### 4. Time-Decay Attribution
-
-**What it does:** Gives more credit to touchpoints that happened closer to the conversion. The email you clicked right before buying gets more credit than the ad you saw two weeks ago.
-
-**Best for:** Short sales cycles where recent intent matters most.
-
-**The problem:** Research shows interactions within the final 30 days before purchase can have up to 3x the impact of earlier ones (B2B Marketing Institute), but time-decay can over-apply this logic and completely bury important early touchpoints.
-
-### 5. Position-Based (U-Shaped) Attribution
-
-**What it does:** Gives 40% of credit to the first touchpoint, 40% to the last touchpoint, and splits the remaining 20% across everything in between.
-
-**Best for:** Teams that value both discovery and conversion equally.
-
-**The problem:** The 40/20/40 split is arbitrary. It is a guess dressed up as a formula.
-
-### 6. W-Shaped Attribution
-
-**What it does:** A variation of position-based. Gives 30% to the first touch, 30% to the "lead creation" touch (when a visitor becomes a known contact), 30% to the final touch before close, and splits 10% across the rest.
-
-**Best for:** B2B companies with long sales cycles where lead generation is a distinct milestone.
-
-### 7. Data-Driven Attribution
-
-**What it does:** Uses machine learning (an algorithm that learns from patterns in data) to figure out how much each touchpoint actually influenced the final decision. It does not use a preset rule; it analyzes thousands of conversion paths to find what truly moves the needle.
-
-**Best for:** Any account with enough data (Google Ads requires a minimum of 3,000 conversions per month for its data-driven model to work).
-
-**The catch:** It is a "black box", you cannot always see why the model assigned credit the way it did.
-
-<Callout type="example">
-**Real Example, Skincare Brand Discovery:**
-A direct-to-consumer skincare brand ran a test comparing first-touch vs. last-click attribution. Last-click gave almost all credit to email campaigns (the final step before purchase). But first-touch attribution revealed that educational blog content was actually introducing 40% of their highest-value customers, customers who would have never found the brand without it. By shifting budget toward content production, they improved overall customer acquisition quality while keeping email as a conversion driver.
-</Callout>
-
----
-
-## Attribution Model Comparison at a Glance
-
-<MindMap
-  title="Attribution Models"
-  branches={[
-    ["MousePointerClick","Single-Touch",["Last-Click","First-Click"]],
-    ["Workflow","Rule-Based Multi-Touch",["Linear","Time-Decay","U-Shaped","W-Shaped"]],
-    ["Brain","Algorithmic",["Data-Driven","Shapley Value"]]
-  ]}
-/>
+Save the sample IDs, expected totals and observed totals with the campaign definition. Repeat after changes to checkout or consent settings.
 
 ---
 
@@ -229,16 +175,15 @@ These are not small gains. For a company spending $1 million per year on marketi
 
 ---
 
-## How to Choose the Right Model
+## Hand the data to the analyst
 
-Here is a practical decision guide:
+Include the fraction of paid orders that could be matched to a path, the lookback window and your treatment of direct visits. Compare credit rules on the same set of matched orders. A model change and a tracking change in the same week are hard to untangle.
 
-- **Just getting started?** Use last-click for simplicity, but run a parallel comparison with linear attribution so you can see what you are missing.
-- **Short sales cycle (under 7 days)?** Time-decay attribution is a reasonable choice.
-- **Long sales cycle (weeks or months)?** Position-based or W-shaped models respect both early awareness and late-stage conversion.
-- **B2B with a CRM (like Salesforce or HubSpot)?** W-shaped attribution aligns with your sales funnel stages.
-- **High volume, data-mature team?** Move to data-driven attribution in Google Analytics 4 or a dedicated attribution platform.
-- **Want the truth, not a model?** Layer in incrementality testing alongside whatever attribution model you use.
+### Prepare the fields for a credit comparison
+
+Last-click needs the final eligible interaction while first-click needs the earliest. Linear credit needs every eligible touch, so test whether reloads create duplicates. For a W-shaped comparison, join the first interaction, lead creation and opportunity creation dates to the same account. A missing milestone makes the result hard to interpret.
+
+Use the [one-sale example](/learn/analytics/attribution-models) to compare allocations once the records reconcile.
 
 ---
 
@@ -271,7 +216,7 @@ When a customer shares a link in a private chat, consider [what dark social hide
   { title: "Attribution Meltdown: Navigating Measurement in 2025 - Direct Agents", url: "https://www.directagents.com/marketing-strategy/attribution-meltdown-how-to-navigate-marketing-measurement-in-2025/", type: "article", free: true, note: "Honest look at why attribution is breaking and what to do instead" },
   { title: "Northbeam - Multi-Touch Attribution Tool", url: "https://www.northbeam.io", type: "tool", free: false, note: "Leading MTA platform used by DTC brands; paid but widely referenced" },
   { title: "Triple Whale - Attribution for Shopify Brands", url: "https://www.triplewhale.com", type: "tool", free: false, note: "Popular attribution and analytics platform for e-commerce teams" },
-  { title: "WsCube Tech, Attribution Models (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Attribution+Models", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Marketing Attribution (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Marketing+Attribution", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Analytics & Attribution", url: "https://www.youtube.com/@ODMTtelugu/search?query=Analytics+%26+Attribution", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

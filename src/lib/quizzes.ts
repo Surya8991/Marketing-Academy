@@ -2000,23 +2000,23 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Why does the lesson say retainers are the pricing model experienced consultants steer toward?",
       options: [
         "Retainers always pay more per hour than hourly billing",
-        "Retainers typically price 10-15% below hourly rates but buy predictable, recurring income and priority client access",
+        "Retainers typically price somewhat below hourly rates but buy predictable, recurring income and priority client access",
         "Retainers eliminate the need for any contract or agreement",
         "Retainers are required by law for all consulting work",
       ],
       correct: 1,
-      explanation: "Retainers usually run 10-15% cheaper per hour than one-off rates, but that discount buys the consultant predictable, recurring income that turns choppy freelance revenue into something closer to a real paycheck.",
+      explanation: "Retainers usually run somewhat cheaper per hour than one-off rates, but that discount buys the consultant predictable, recurring income that turns choppy freelance revenue into something closer to a real paycheck.",
     },
     {
       question: "According to the lesson, where do most first clients come from?",
       options: [
         "Cold outreach and unsolicited pitches to strangers",
-        "A former employer or existing network connection, since referrals convert 3-5 times better than cold channels",
+        "A former employer or existing network connection, since referrals typically convert far better than cold channels",
         "Paid advertising campaigns targeting small businesses",
         "Random inbound leads from a portfolio website alone",
       ],
       correct: 1,
-      explanation: "Most first clients come from a former employer or network connection rather than outbound pitching, and referrals convert 3-5 times better because the prospect already trusts the person who sent them.",
+      explanation: "Most first clients come from a former employer or network connection rather than outbound pitching, and referrals typically convert far better because the prospect already trusts the person who sent them.",
     },
     {
       question: "What buffer does the lesson recommend before going independent, and why?",
@@ -3930,15 +3930,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Dark Social refers to peer-to-peer sharing through private, untrackable channels (such as WhatsApp, Slack, DMs, or email). Because these platforms strip or do not send HTTP 'Referer' headers, standard analytics platforms (like GA4) misclassify these visits as 'direct traffic' with no source.",
     },
     {
-      question: "According to research, approximately what percentage of all online content sharing occurs through Dark Social channels rather than public social feeds?",
+      question: "Twelve of 40 survey respondents cite a colleague among 240 unattributed visits. Which statement is supported?",
       options: [
-        "84%",
-        "12%",
-        "30%",
-        "58%",
+        "Exactly 72 visits came from colleagues",
+        "All 240 arrivals were private shares",
+        "Twelve respondents named a colleague",
+        "The remaining 228 came from bookmarks"
       ],
-      correct: 0,
-      explanation: "The original RadiumOne study and subsequent industry research indicate that roughly 84% of all online sharing happens through private, dark social channels, meaning that the vast majority of your digital word-of-mouth is invisible to standard dashboards.",
+      correct: 2,
+      explanation: "Voluntary answers describe respondents. Extending their rate to everyone requires additional assumptions.",
     },
     {
       question: "How do branded short links (e.g., using Bitly or custom short domains) help recover attribution for traffic shared via private messaging apps?",
@@ -4173,15 +4173,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The drop-off rate is calculated by subtracting the users who completed the stage from the users who entered, dividing by the users who entered, and multiplying by 100. Here, (1,000 - 400) / 1,000 * 100 = 600 / 1,000 * 100 = 60%.",
     },
     {
-      question: "According to research on e-commerce checkout funnels, what was a key finding from Converica's 2024 optimization study?",
+      question: "One fix recovers 100 views with a 5% purchase rate. Another recovers 20 checkout starts with a 40% purchase rate. With equal costs, which looks stronger?",
       options: [
-        "Changing the background color of the cart page from blue to green doubled mobile sales",
-        "Segmenting funnel data by device type revealed a shipping cost hesitation on desktop that did not affect mobile users",
-        "Closed checkout funnels consistently outperformed open checkouts by 15% across all regions",
-        "Removing email verification at signup resulted in a 40% bounce rate from repeat buyers",
+        "Checkout, with eight expected orders versus five",
+        "Product views, because 100 is larger",
+        "Both yield five orders",
+        "Both yield eight orders"
       ],
-      correct: 1,
-      explanation: "Converica's funnel analysis showed a device-specific problem: desktop users dropped off on the payment page due to shipping cost hesitation. By adding 'Free shipping on orders over $50' messaging to the desktop cart page, they increased order completion by 27% - a fix that had no effect on mobile, demonstrating the power of segmenting funnel analysis.",
+      correct: 0,
+      explanation: "Multiply the recovered volume at each stage by its downstream purchase rate.",
     },
     {
       question: "Why is it considered a mistake to build a closed funnel starting at the homepage if 40% of your website traffic lands directly on product pages?",
@@ -4424,7 +4424,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The contract term required for B2B enterprise deals to become legally binding",
       ],
       correct: 1,
-      explanation: "The CAC Payback Period is the time (usually in months) it takes for a new customer to generate enough gross profit to pay back the cost of acquiring them. A shorter payback period (under 12 months is healthy for SaaS) reduces cash flow strain and allows rapid reinvestment of capital to acquire more customers.",
+      explanation: "The CAC Payback Period is the time (usually in months) it takes for a new customer to generate enough gross profit to pay back the cost of acquiring them. A shorter payback period (many SaaS companies aim for under 12 months) reduces cash flow strain and allows rapid reinvestment of capital to acquire more customers.",
     },
     {
       question: "A company calculates LTV using total revenue per customer ($1,200) instead of gross profit, while its actual gross margin is 40%. Why does this inflate the LTV:CAC ratio?",
@@ -5322,15 +5322,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Brand building is a long-term strategy that creates mental availability among the vast majority of consumers who are not in the market today but will buy in the future. Demand generation targets the small 3-5% active buyer pool to convert immediate intent. Both are required for sustainable growth.",
     },
     {
-      question: "What did the WARC Multiplier Effect (2024) find regarding the ROI impact of shifting from brand-plus-performance marketing to performance-only marketing over three years?",
+      question: "What did WARC's The Multiplier Effect report (2025) find about brands that focus solely on performance marketing?",
       options: [
-        "It led to a 90% average ROI uplift due to immediate attribution metrics.",
-        "It resulted in an average 40% decline in marketing ROI.",
+        "It found a 90% average uplift in revenue ROI from immediate attribution metrics.",
+        "They risk a 40% decline in ROI.",
         "It had no measurable impact on long-term profit margins.",
         "It lowered customer acquisition costs by 50% across all paid search channels.",
       ],
       correct: 1,
-      explanation: "While performance-only marketing looks efficient on short-term attribution software, shifting entirely to performance activation degrades brand equity. Over a three-year window, this shift leads to a 40% average decline in overall marketing ROI because the company fails to generate new demand.",
+      explanation: "While performance-only marketing looks efficient on short-term attribution software, relying on it alone neglects brand equity. WARC found that brands focusing solely on performance marketing risk a 40% decline in ROI, while those combining brand and performance see a 90% average uplift in revenue ROI.",
     },
     {
       question: "Why does evaluating a brand-building campaign using short-term metrics like click-through rates (CTR) or 30-day return on ad spend (ROAS) lead to poor marketing decisions?",
@@ -5344,15 +5344,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Brand campaigns build memory structures that influence purchases weeks, months, or years later. Assessing them on 30-day conversion metrics produces a false negative, prompting companies to cut brand spend, which slowly erodes demand and raises CAC over time.",
     },
     {
-      question: "How does Binet and Field's recommended brand-to-demand budget allocation shift for B2B brands compared to consumer brands?",
+      question: "An extra opportunity costs $800, closes 15% of the time and contributes $4,000 if won. What does that imply?",
       options: [
-        "B2B brands should allocate 100% of their budget to demand generation.",
-        "B2B brands should shift toward a 46% brand / 54% demand split, because B2B purchase cycles are longer and have even fewer in-market buyers at any given moment.",
-        "B2B brands should spend 80% on brand and 20% on demand.",
-        "B2B brands should focus only on out-of-home advertising.",
+        "Expected contribution is $600 before the $800 cost",
+        "Expected contribution is $4,000 per opportunity",
+        "The average historic cost guarantees a profit",
+        "Every open sales slot should be filled"
       ],
-      correct: 1,
-      explanation: "In B2B, the percentage of in-market buyers at any moment is even smaller (often only 5%). Because of longer consideration periods and complex purchasing committees, Binet and Field recommend a slightly adjusted split of 46% brand and 54% demand to optimize B2B growth.",
+      correct: 0,
+      explanation: "Multiply the contribution by the probability of closing before comparing it with the next opportunity cost.",
     },
     {
       question: "What does Excess Share of Voice (ESOV) measure, and why is it one of the most robust predictors in the Binet and Field dataset?",
@@ -5372,12 +5372,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "How did Airbnb's 2020 marketing budget cut demonstrate the difference between brand equity and active marketing campaigns?",
       options: [
         "Airbnb paused all brand building and focused solely on paid advertising to capture immediate demand.",
-        "Airbnb cut paid marketing spend by 58% but retained 95% of its organic traffic due to a decade of built-up word-of-mouth brand equity.",
+        "Airbnb cut brand and performance marketing by $661.8 million, yet a decade of word-of-mouth brand equity kept bringing travelers back.",
         "Airbnb proved that paid search ads are the only long-term driver of brand trust and retention.",
         "Airbnb shifted its entire budget to discount campaigns to compete with traditional hotels.",
       ],
       correct: 1,
-      explanation: "Airbnb's ability to maintain 95% of its traffic after cutting paid ads by 58% proved that brand equity is a durable, channel-independent asset. While marketing activities spread awareness, the brand itself resides in the customer's mind and acts as a long-term demand generator even when active promotion pauses.",
+      explanation: "Airbnb could cut $661.8 million of brand and performance marketing in 2020 because its brand kept bringing travelers back, showing that brand equity is a durable, channel-independent asset. While marketing activities spread awareness, the brand itself resides in the customer's mind and acts as a long-term demand generator even when active promotion pauses.",
     },
     {
       question: "In the context of long-term business growth, what does it mean to say that marketing is the engine and brand is the filter?",
@@ -5421,7 +5421,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Comedic marketing only works for companies that already dominate retail shelf space.",
       ],
       correct: 0,
-      explanation: "Dollar Shave Club had no retail distribution or brand recognition when it launched, so it used a single low-cost marketing activity, the launch video, to generate 12,000 signups in 48 hours. This shows marketing can create initial awareness, but it is distinct from brand, which is the accumulated perception built over time afterward.",
+      explanation: "Dollar Shave Club had no retail distribution or brand recognition when it launched, so it used a single low-cost marketing activity, the launch video, to generate 12,000 signups the day after launch. This shows marketing can create initial awareness, but it is distinct from brand, which is the accumulated perception built over time afterward.",
     },
   ],
 
@@ -6656,15 +6656,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A topic cluster is defined by its architecture: a broad, comprehensive pillar page, detailed subtopic cluster pages, and bidirectional internal links connecting the pillar and each cluster page to distribute page authority.",
     },
     {
-      question: "According to Semrush data from early 2026, how does topic cluster structure affect a site's visibility in AI search environments?",
+      question: "Two pitches would both compare the same prices at 500 and 2,000 subscribers. What should the editor do first?",
       options: [
-        "AI search engines ignore internal link structures completely",
-        "Well-structured pillar pages are cited 3.2x more often in AI Overviews than standalone articles on the same topic",
-        "Clustered sites are filtered out of AI search results due to duplicate linking patterns",
-        "Pillar pages are only cited in AI search results if they are under 1,000 words",
+        "Publish both with different synonyms",
+        "Put each under a different pillar",
+        "Give the longer pitch a later date",
+        "Combine their price evidence in one comparison"
       ],
-      correct: 1,
-      explanation: "Well-structured topic clusters signal clear authority. In early 2026, Semrush reported that structured pillar pages receive 3.2x more AI Overview citations than standalone, unclustered articles, proving that topic clusters remain highly relevant in the AI search era.",
+      correct: 3,
+      explanation: "The two pitches support the same decision with the same evidence. One well-maintained comparison serves that job.",
     },
     {
       question: "How does PageRank distribution function within a topic cluster's internal linking architecture?",
@@ -6689,15 +6689,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Topic clusters should target the problems the audience is trying to solve. If you build a cluster around specific product features, you limit your reach to brand-aware users. Building around problem-solving keywords captures prospects who have the pain but don't yet know your brand.",
     },
     {
-      question: "What did the 2025 B2B SaaS study of 47 companies find happened within 90 days of restructuring content into a deliberate topic cluster architecture?",
+      question: "Which newsletter assignment has a distinct outcome from a cost comparison?",
       options: [
-        "A 63% increase in keyword rankings and a 41% increase in average time-on-page",
-        "A 63% decrease in bounce rate with no change in keyword rankings",
-        "No measurable change in rankings, only a reduction in publishing costs",
-        "A 90% drop in the number of pages needed to rank for a topic",
+        "A second ranking using the same prices",
+        "A shorter version of the price table",
+        "A checklist for exporting subscriber preferences during migration",
+        "A renamed guide to choosing the cheapest plan"
       ],
-      correct: 0,
-      explanation: "The lesson's '2025 Data' section reports that businesses using deliberate topic cluster architecture saw a 63% increase in keyword rankings within 90 days, with average time-on-page up 41% because users followed internal links to related cluster pages instead of bouncing back to search.",
+      correct: 2,
+      explanation: "Moving subscriber data requires a different procedure and evidence from choosing a price plan.",
     },
   ],
 
@@ -6794,15 +6794,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The live event is just the beginning. The majority of qualified pipeline is won or lost in the follow-up. Teams must send segmented follow-up emails within 24 hours based on attendee engagement (high, medium, or absent).",
     },
     {
-      question: "According to Goldcast 2025 data, what is the content output benefit of using AI tools to repurpose webinars?",
+      question: "Why check chapter markers after cutting the waiting room from a replay?",
       options: [
-        "They automate the presentation slides so a human speaker is not needed",
-        "They generate a 2,903% surge in video clips and an 11,464% increase in text assets (such as emails and social posts) from the webinar library",
-        "They increase live attendance rates by sending automated chat responses",
-        "They reduce the webinar length from 45 minutes to 90 seconds automatically",
+        "Markers automatically fix caption errors",
+        "Chapters identify qualified sales leads",
+        "Cuts shift the timestamps of later segments",
+        "Markers restore audio missing from the recording"
       ],
-      correct: 1,
-      explanation: "Repurposing webinars using AI allows teams to extract massive additional value. Goldcast's 2025 data showed a 2,903% increase in video clips and an 11,464% increase in text assets, predominantly used for social media posts and emails.",
+      correct: 2,
+      explanation: "Removing footage changes the position of later material.",
     },
     {
       question: "How does the cost per lead from webinars compare to the cost per lead from trade shows, according to ON24's 2025 Webinar Benchmark Report?",
@@ -7004,26 +7004,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The VSF Framework stands for Value, Specificity, and First Person. It is a checklist for optimizing CTA buttons: 1) Value (what the user gets, e.g., 'Get my free plan'), 2) Specificity (exactly what they get, e.g., '30-day plan' instead of 'Sign Up'), and 3) First Person (using 'my' or 'me' instead of 'your' to trigger ownership).",
     },
     {
-      question: "In ContentVerve and Unbounce A/B testing, what was the conversion impact of swapping a single word from 'Start your free trial' to 'Start my free trial'?",
+      question: "In a ContentVerve A/B test, what was the impact of swapping a single word from 'Start your free 30-day trial' to 'Start my free 30-day trial'?",
       options: [
-        "A 90% lift in click-through rate.",
+        "A 90% lift in sign-ups.",
         "A 14% drop in CTR because it sounded self-centered.",
         "A 46% increase in email open rates, but open rates stayed flat.",
         "No statistically significant change, proving that pronoun choice is negligible.",
       ],
       correct: 0,
-      explanation: "Changing the possessive pronoun from the second person ('your') to the first person ('my') produced a 90% increase in CTR. This simple change leverages a psychological mechanism of ownership, helping the user feel they already possess the benefit.",
+      explanation: "Changing the possessive pronoun from the second person ('your') to the first person ('my') produced a 90% increase in sign-ups. This simple change leverages a psychological mechanism of ownership, helping the user feel they already possess the benefit.",
     },
     {
-      question: "In a study of email campaigns sent to over 29,000 recipients, what was the impact of using a single focused CTA compared to emails with multiple competing links?",
+      question: "Why does the lesson recommend one primary CTA per email?",
       options: [
-        "Multiple CTAs generated 127% more clicks because they allowed users to choose their path.",
-        "A single focused CTA generated 1,617% more sales.",
-        "A single CTA reduced conversions by 62% due to lack of choices.",
+        "Multiple CTAs always generate more clicks because they let readers choose their path.",
+        "A single focused CTA keeps the reader's attention on one next step instead of splitting it across competing links.",
+        "A single CTA always reduces conversions because readers want more choices.",
         "There was no measurable difference since email client layout formats dictate sales metrics.",
       ],
       correct: 1,
-      explanation: "The study showed that emails with a single focused CTA produced 1,617% more sales. Extraneous links or multiple calls-to-action dilute reader focus, leading to decision paralysis and drop-offs.",
+      explanation: "Every additional CTA splits attention and weakens each individual one. Keeping one primary CTA tells the reader exactly what to do next.",
     },
     {
       question: "When utilizing urgency and scarcity in CTA copywriting, what is a key guideline to maintain brand trust?",
@@ -7034,10 +7034,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Completely omit the CTA button if you are using urgency or scarcity copy.",
       ],
       correct: 1,
-      explanation: "While urgency and scarcity are powerful triggers that can increase CTR by 46% or more, they must be genuine. Sophisticated buyers easily spot fake countdowns and manufactured urgency, which erodes long-term brand trust and increases opt-out rates.",
+      explanation: "Urgency and scarcity only help when they are genuine, and evidence on countdown timers is mixed. Sophisticated buyers easily spot fake countdowns and manufactured urgency, which erodes long-term brand trust and increases opt-out rates.",
     },
     {
-      question: "PartnerStack ran a 2024 A/B test on its homepage hero CTA and found that 'Get Started' beat 'Book A Demo' by 111.55%. Which element of the VSF Framework does this result primarily demonstrate?",
+      question: "PartnerStack reportedly ran an A/B test on its homepage hero CTA and found that 'Get Started' beat 'Book A Demo' by 111.55%. Which element of the VSF Framework does this result primarily demonstrate?",
       options: [
         "Specificity, because 'Get Started' names an exact deliverable the visitor will receive.",
         "First Person, because 'Get Started' uses 'my' instead of 'your.'",
@@ -7051,15 +7051,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "copywriting/email-copy": [
     {
-      question: "According to Moosend's benchmark data, what is the impact of utilizing a single Call to Action (CTA) in an email compared to multiple competing links?",
+      question: "An email invites readers to a repair workshop. The next page reserves a seat. Which button best describes that step?",
       options: [
-        "A single CTA generates 371% more clicks than emails with multiple competing links.",
-        "A single CTA reduces deliverability because it is flagged by Gmail's promotional filters.",
-        "A single CTA is only effective in B2B cold outreach but decreases CTR by 50% in B2C newsletters.",
-        "Multiple CTAs convert 127% better because they offer alternative choices to the reader.",
+        "Reserve a workshop place",
+        "Read more",
+        "Discover everything",
+        "Visit us"
       ],
       correct: 0,
-      explanation: "Moosend's research shows that emails with a single focused CTA receive 371% more clicks than those with multiple options. Providing a single path of action reduces decision paralysis (the paradox of choice).",
+      explanation: "Name the action available on the destination page so readers can predict what happens.",
     },
     {
       question: "When writing email subject lines and preview text (preheader), what strategy is recommended to optimize the curiosity gap?",
@@ -7182,11 +7182,11 @@ export const QUIZZES: Record<string, Quiz[]> = {
       options: [
         "Even numbers outperform odd numbers because they imply symmetry and complete structure.",
         "Double-digit numbers are less credible than single-digit numbers across all categories.",
-        "Odd numbers outperform even numbers by approximately 20%, with 5 and 7 performing best.",
+        "The number 10 performed best, with no clear advantage for odd numbers over even ones.",
         "Roman numerals yield higher conversion rates due to their premium aesthetic.",
       ],
       correct: 2,
-      explanation: "BuzzSumo's research shows that odd numbers (particularly 5 and 7) outperform even numbers by roughly 20%. Odd numbers feel more natural, organic, and less artificially rounded than even numbers.",
+      explanation: "BuzzSumo's analysis of 100 million headlines found that 10 was the best-performing number. Nine of its top 20 numbers were odd and 11 were even, so there was no clear odd-vs-even advantage.",
     },
     {
       question: "Why is 'clever over clear' considered a major mistake in headline copywriting?",
@@ -7211,15 +7211,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Loss aversion is the psychological principle that humans are more motivated to avoid a loss than to acquire a comparable gain. Framing the headline around 'losing customers' leverages this instinct to drive action.",
     },
     {
-      question: "A 2026 cross-platform analysis of published CRO test results found that headline and value-proposition changes win roughly what share of A/B tests, compared to the typical 1-in-6 to 1-in-8 win rate for A/B tests overall?",
+      question: "According to the lesson, why should the headline be the first thing you test on a page?",
       options: [
-        "Roughly 31%, the highest win rate of any page element tested.",
-        "Roughly 5%, the lowest win rate of any page element tested.",
-        "Exactly 50%, identical to a coin flip regardless of the element tested.",
-        "Roughly 80%, matching the share of readers who stop at the headline.",
+        "Because every visitor reads the headline, so it is the highest-leverage element to test first.",
+        "Because headline tests never need a meaningful sample size.",
+        "Because search engines rank pages by how often their headlines change.",
+        "Because a controlled study proved that 80% of readers stop at the headline.",
       ],
       correct: 0,
-      explanation: "The analysis found headline and value-proposition changes win about 31% of the time, well above the roughly 1-in-6 to 1-in-8 rate typical of A/B tests overall, making the headline the single highest-leverage element to test first.",
+      explanation: "The headline is the one line every visitor reads, so a better headline affects everyone who lands on the page. That makes it the highest-leverage element to test first.",
     },
   ],
 
@@ -7537,15 +7537,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Data from Lucidpress/Marq (cited by Omnibound) shows that maintaining a consistent brand presentation across platforms can increase revenue by 23-33%.",
     },
     {
-      question: "When defining a voice pillar in a brand style guide, why is it recommended to use a contrast statement (such as 'We are X, not Y')?",
+      question: "Which change turns a factual service update into an unsupported promise?",
       options: [
-        "It makes the guidelines easier to translate into non-English languages.",
-        "It prevents the pillar adjective from being vague or open to subjective interpretation by different writers.",
-        "It allows the legal team to easily audit copy for regulatory compliance.",
-        "It helps programmatic advertising platforms target the correct audience segments automatically.",
+        "Changing next update by 14:00 to fixed by 14:00",
+        "Removing the greeting from a banner",
+        "Acknowledging frustration in a reply",
+        "Adding a verified recovery step"
       ],
-      correct: 1,
-      explanation: "Simple adjectives like 'friendly' or 'professional' are highly subjective. A contrast statement like 'Friendly, not sycophantic' provides clear boundaries, helping writers understand exactly how to strike the right balance.",
+      correct: 0,
+      explanation: "An update time does not promise a resolution time.",
     },
     {
       question: "A customer service representative needs to reply to an angry customer whose shipment was lost. According to a standard channel tone map, how should the brand's tone adjust?",
@@ -7559,15 +7559,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "For customer support interactions (especially high-friction ones like handling complaints), the tone must adjust to be empathetic, calm, and reassuring, while maintaining the brand's underlying voice characteristics.",
     },
     {
-      question: "Beyond listing voice pillar adjectives, what must a complete voice guide document include according to the lesson's playbook?",
+      question: "What should a reader still understand after the service returns?",
       options: [
-        "Only a list of banned competitor names.",
-        "Do-and-don't examples, language style specs, a channel tone map, and sample copy blocks.",
-        "A legal disclaimer approved by the company's compliance team.",
-        "A list of every employee authorized to write marketing copy.",
+        "The exact number of voice pillars",
+        "The internal approval process",
+        "Whether they need to retry the failed upload",
+        "The writer’s preferred channel"
       ],
-      correct: 1,
-      explanation: "The lesson stresses that adjectives alone are useless without concrete rules: the guide needs do-and-don't examples, sentence-level style specs, a channel tone map, and full sample copy blocks so every writer interprets the voice the same way.",
+      correct: 2,
+      explanation: "A recovery message must explain the next action.",
     },
   ],
 
@@ -7962,10 +7962,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Personalized CTAs convert 266% higher than generic ones",
       ],
       correct: 0,
-      explanation: "Data from SEO Sherpa's landing page benchmarks reveals that personalized CTAs (which match the user's specific referring context, channel, or demographics) convert 202% higher than standard, generic button text. Alignment between referring ads or emails and the landing page copy increases trust and relevance.",
+      explanation: "HubSpot's analysis of more than 330,000 CTAs found that personalized CTAs, tailored to the visitor by factors such as location, device, referral source or language, converted 202% better than basic CTAs.",
     },
     {
-      question: "According to HubSpot's internal research cited in the lesson, what is the key insight behind why companies with 40+ dedicated landing pages saw 500% more conversions than those with fewer than 5?",
+      question: "HubSpot found that sites with 40+ landing pages saw over 500% more conversions. According to the lesson, what key insight should guide each dedicated landing page?",
       options: [
         "More pages automatically improve a domain's SEO ranking regardless of content",
         "Message match: each page's headline mirrors the language of the specific ad or email that sent the traffic, so visitors immediately feel they are in the right place",
@@ -8139,15 +8139,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The CTA button's job is to persuade the reader to click after opening the email. Therefore, the success of a CTA copy test should be measured by the Click-Through Rate (CTR) or Click-to-Open Rate (CTOR). Measuring open rate for a CTA test is irrelevant because the button is not visible until after the email is opened.",
     },
     {
-      question: "In the Obama for America 2008 campaign's landmark A/B test, what specific element was tested that produced roughly 4 million additional email sign-ups?",
+      question: "In the Obama for America 2008 campaign's landmark A/B test, what was tested that produced an estimated 2.88 million additional email sign-ups?",
       options: [
         "The color scheme of the donation page background",
-        "The button text on the email sign-up page (e.g., 'Learn More' vs. 'Sign Up Now')",
+        "The button text and images on the sign-up splash page (e.g., 'Learn More' with a family photo)",
         "The subject line of the campaign's weekly newsletter",
         "The send time of the campaign's fundraising emails",
       ],
       correct: 1,
-      explanation: "The Obama campaign tested button text alone on their sign-up pages, and that single copy change produced an estimated 4 million additional email sign-ups and contributed to $75 million in additional fundraising. It remains the gold-standard example of how a small, isolated copy test can produce outsized results at scale.",
+      explanation: "The campaign tested four buttons and six images on its sign-up splash page. The winning combination ('Learn More' with a family photo) was estimated to add 2.88 million email sign-ups and $60 million in donations, showing how small changes at scale produce outsized results.",
     },
   ],
 
@@ -8233,15 +8233,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Exit conditions determine when a contact should be immediately removed from an active flow. For example, in an abandoned cart flow, the exit condition is 'placed an order.' If a user completes checkout, they must stop receiving cart reminders immediately. Failing to set proper exit conditions leads to trust-damaging email collisions and irrelevant spam.",
     },
     {
-      question: "Why does the welcome series flow typically achieve the highest open rates (83%+) of any automated email sequence?",
+      question: "A customer buys on a phone while a desktop cart reminder waits. What should the send check do?",
       options: [
-        "Subscribers are at peak curiosity and interest immediately after choosing to sign up.",
-        "The first email in a welcome series is legally guaranteed to bypass Gmail's promotions tab.",
-        "The welcome flow is the only sequence that uses name-only personalization.",
-        "Welcome emails contain less code, which makes them load faster than promotional broadcasts.",
+        "Wait until the next daily list refresh",
+        "Send because the desktop session is still open",
+        "Block every future cart reminder for that buyer",
+        "Match the paid order to that cart and cancel the reminder"
       ],
-      correct: 0,
-      explanation: "The moment a user submits their email address, their interest in the brand, content, or product is at its absolute peak. Because of this high intent and immediate recall, welcome emails achieve open rates that are 4x higher than standard broadcast campaigns.",
+      correct: 3,
+      explanation: "Payment settles this cart. A later unrelated cart may still qualify.",
     },
     {
       question: "How did Every Man Jack achieve a 25% year-over-year increase in flows revenue in 2024?",
@@ -8454,15 +8454,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "In the inbox, the subject line and preview text appear together as the primary hook. If they are designed in isolation, they may repeat the same information, sound disjointed, or mismatch. Writing them as a single unit allows you to build a cohesive narrative (e.g., using the subject to present a hook and the preview to deliver the specific detail or incentive).",
     },
     {
-      question: "Which of the following subject lines is likely to achieve the highest open rate according to research on copywriting best practices?",
+      question: "Returning owners register at 12% with neutral copy and 11% with tailored copy. What is the observed result?",
       options: [
-        "!!! FREE GIFT INSIDE ACT NOW !!!",
-        "5 subject line mistakes (and how to fix them)",
-        "We are extremely excited to announce our brand new update",
-        "Read this email to find out what our company is doing next",
+        "The tailored message is up one point",
+        "The tailored message is down one percentage point in this segment",
+        "The difference is eleven percentage points",
+        "The test proves all personalization fails"
       ],
       correct: 1,
-      explanation: "Specificity, numbers, brackets, and a clear benefit outperform vague hooks or corporate-centric announcements. The use of numbers and parenthetical brackets provides structure and clear expectations. Avoid spam trigger words like 'FREE' in all caps, as well as excessive punctuation, which route emails directly to the junk folder.",
+      explanation: "Compare each variant against its own segment control, then check uncertainty before acting.",
     },
     {
       question: "In HubSpot's 2024 A/B tests on re-engaging cold contacts, why did plain-text style emails from a named representative outperform polished, designed HTML templates?",
@@ -8501,15 +8501,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "email/gdpr-can-spam": [
     {
-      question: "What is the fundamental difference in user consent requirements between the U.S. CAN-SPAM Act and the European Union's GDPR?",
+      question: "What additional distinction matters in an Irish consumer email review?",
       options: [
-        "CAN-SPAM requires a double opt-in before mailing, while GDPR allows unsolicited opt-out emailing.",
-        "GDPR is strictly opt-in, requiring explicit consent prior to sending any marketing email, whereas CAN-SPAM is an opt-out law that allows sending first but requires a working opt-out.",
-        "CAN-SPAM applies to personal email addresses, while GDPR applies only to corporate domains.",
-        "GDPR requires consent only for financial emails, while CAN-SPAM governs all communications.",
+        "A receipt automatically authorizes marketing",
+        "A postal address replaces permission",
+        "Permission to send and the basis for processing personal data are separate checks",
+        "The GDPR itself sets every national email rule"
       ],
-      correct: 1,
-      explanation: "The United States CAN-SPAM Act is an opt-out law: you can legally send marketing emails to individuals without their prior consent, provided you identify the message as an ad and offer an easy, free way to unsubscribe. In contrast, the European Union's GDPR requires unambiguous, affirmative opt-in consent prior to sending a single marketing message.",
+      correct: 2,
+      explanation: "The channel rules and the lawful basis for data use both matter.",
     },
     {
       question: "Under CAN-SPAM rules, what is the maximum time allowed to process an unsubscribe request, and what is the best practice?",
@@ -8534,26 +8534,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "GDPR requires consent to be unambiguous, freely given, specific, and informed. Pre-ticked boxes, bundled agreements (e.g., tying marketing opt-in to purchasing terms), or passive consent (silence) are illegal. The checkbox must be unticked by default, and the user must perform an active, positive action to opt in.",
     },
     {
-      question: "How is geographic applicability determined for GDPR and CAN-SPAM compliance?",
+      question: "An Irish shop collected an address during a sale but gave no chance to object at collection. What follows?",
       options: [
-        "It is based entirely on where your business entity is legally incorporated.",
-        "It is based on where the subscriber resides at the time of receiving the email.",
-        "It is determined by the location of the email service provider's servers.",
-        "It is based on the location of the domain registrar used for your sending domain.",
+        "Any purchase within a year is enough",
+        "It cannot rely on the described customer exception on those facts",
+        "Other brands may use the list",
+        "The footer alone fixes the missing checkout step"
       ],
       correct: 1,
-      explanation: "Compliance is determined by the geographic location of the recipient, not where the sending business is registered or where its servers are located. If a U.S.-based business sends a marketing email to a resident of the European Union, the sender must comply with GDPR. If they send to a U.S. resident, CAN-SPAM applies.",
+      explanation: "The exception has several conditions, including an opportunity to object when collecting the address.",
     },
     {
-      question: "Since February 2024, Google, Yahoo, and Microsoft have enforced their own bulk-sender requirements on top of CAN-SPAM and GDPR. What happens if a sender of 5,000+ daily emails violates these inbox provider rules?",
+      question: "What should happen when an old subscriber export is imported after an opt-out?",
       options: [
-        "The sender receives a formal FTC fine identical to a CAN-SPAM violation.",
-        "The email is blocked outright by the inbox provider, since these are technical gatekeeping rules, not laws, enforced independently of legal compliance.",
-        "The subscriber's GDPR erasure rights are automatically triggered.",
-        "Nothing happens unless the sender's spam complaint rate exceeds 5%.",
+        "Restore the older consent",
+        "Send a promotion to test delivery",
+        "Keep the newer suppression in effect",
+        "Discard the suppression list"
       ],
-      correct: 1,
-      explanation: "Google, Yahoo, and Microsoft's bulk-sender requirements (SPF/DKIM/DMARC authentication, a spam complaint rate under 0.3%, and one-click unsubscribe headers) are technical gatekeeping rules, not legal statutes. Violating them gets your email blocked at the inbox level, a separate and often faster consequence than any CAN-SPAM or GDPR legal enforcement action.",
+      correct: 2,
+      explanation: "Older data should not reverse a more recent refusal.",
     },
   ],
 
@@ -8719,15 +8719,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The sunset email is the final decision point. By giving disengaged users a clear ultimatum ('We are removing you unless you click here to stay'), you either win back a highly focused group of users or safely remove disengaged contacts. Pruning these non-responders is essential for maintaining excellent list hygiene and high inbox delivery rates.",
     },
     {
-      question: "According to Omnisend's 2024 research cited in the lesson, what happens when SMS is combined with email in a re-engagement effort, compared to using email alone?",
+      question: "Of 500 eligible readers, 40 save a preference and 20 unsubscribe. What is the confirmed-interest rate among entrants?",
       options: [
-        "SMS combined with email lifts conversion by 54%, with automated SMS generating 18% of orders from just 9% of sends.",
-        "Adding SMS has no measurable effect on conversion, only on open rates.",
-        "SMS combined with email reduces conversion because it overwhelms dormant subscribers.",
-        "SMS only helps when it fully replaces the email sequence rather than supplementing it.",
+        "4%",
+        "12%",
+        "88%",
+        "8%"
       ],
-      correct: 0,
-      explanation: "The lesson cites Omnisend 2024 research showing that layering SMS onto an email re-engagement sequence lifts conversion by 54% compared to email alone, with automated SMS punching above its weight, generating 18% of orders from only 9% of total sends.",
+      correct: 3,
+      explanation: "Only the 40 preference saves count toward this measure. Divide by all 500 entrants.",
     },
   ],
 
@@ -8824,7 +8824,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The recommended starting framework is grouping by engagement recency: Active (opened in the past 90 days), Cold (no opens in 90-180 days), and Lapsed (no opens in over 180 days). Sending full promotional calendars only to the Active group, running a re-engagement flow for the Cold group, and suppressing or winning back the Lapsed group protects your sender reputation and lifts revenue per send.",
     },
     {
-      question: "What was a primary key to Huda Beauty's success in doubling their Klaviyo-attributed email revenue in 2024?",
+      question: "What was a primary key to Huda Beauty's success in more than doubling its Klaviyo-attributed revenue year over year?",
       options: [
         "They tripled the daily email send volume to their entire subscriber list.",
         "They grouped subscribers by engagement recency to adjust send frequency and implemented category-specific post-purchase automations.",
@@ -8832,7 +8832,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "They migrated their entire list to single opt-in to maximize the size of their database.",
       ],
       correct: 1,
-      explanation: "Huda Beauty achieved a 2x lift in email revenue by implementing engagement-level segmentation (sending more frequently to active users and scaling back sends to disengaged ones) alongside targeted, category-specific post-purchase automations (like follow-ups tailored to lips, skin, or eyes). This proved that relevance and frequency tuning beat mass broadcasting.",
+      explanation: "Huda Beauty achieved a 2x+ lift in Klaviyo-attributed revenue by implementing engagement-level segmentation (sending more frequently to active users and scaling back sends to disengaged ones) alongside targeted, category-specific post-purchase automations (like follow-ups tailored to lips, skin, or skincare products). This proved that relevance and frequency tuning beat mass broadcasting.",
     },
     {
       question: "The lesson uses two runners, a competitive marathoner and a casual weekend jogger, who look identical on demographic data, to illustrate which segmentation dimension?",
@@ -9114,15 +9114,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Starting with Company leads to inside-out thinking, where teams list internal capabilities and search for a problem to fit them. Starting with Customer forces the team to understand actual user pain points first, which aligns the company's capabilities with real market opportunities.",
     },
     {
-      question: "According to research cited in the lesson, what is the impact of competitive intelligence visibility on sales performance?",
+      question: "According to Crayon's 2025 report cited in the lesson, what competitive intelligence gap do many companies have?",
       options: [
         "It reduces revenue because tracking competitors takes too much focus",
-        "Sales teams with strong competitive intelligence are 108% more likely to report positive revenue impact",
+        "44% of companies lack competitor visibility in their CRM",
         "Competitive tracking is only beneficial for B2C retail brands",
         "Most companies have 100% visibility into competitor pricing and ad spend",
       ],
       correct: 1,
-      explanation: "A Crayon report found that 44% of companies have zero competitive tracking. However, sales teams equipped with competitive intelligence are 108% more likely to drive revenue growth because they can handle objections and highlight differentiators.",
+      explanation: "Crayon's 2025 State of Competitive Intelligence report found that 44% of companies lack competitor visibility in their CRM, which leaves sales teams without the context to handle objections and highlight differentiators.",
     },
     {
       question: "The 5 Cs Framework expanded on an earlier model. Who created that original model, and what did it consist of?",
@@ -9244,12 +9244,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Nike's 2018 'Believe in Something' campaign with Colin Kaepernick had no discount code, no click-to-buy button, and no conversion goal. What does the campaign's outcome demonstrate?",
       options: [
         "Brand campaigns cannot be linked to any measurable business results",
-        "A pure brand campaign with zero direct-response elements can still drive measurable sales and valuation gains",
+        "A pure brand campaign with zero direct-response elements can still drive measurable sales gains",
         "Every successful campaign requires a direct call-to-action to work",
         "The campaign underperformed because it lacked a clear conversion mechanism",
       ],
       correct: 1,
-      explanation: "Despite having no direct-response elements, online sales jumped 31% within weeks, Nike's stock hit an all-time high, and brand valuation rose roughly $6 billion, showing brand trust built over years can move performance numbers without asking for a single click.",
+      explanation: "Despite having no direct-response elements, online sales rose 31% over the Labor Day weekend (Edison Trends e-receipt data), showing brand trust built over years can move performance numbers without asking for a single click.",
     },
   ],
 
@@ -10020,15 +10020,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Activation is the structured, analytical milestone (such as syncing a file on two devices in Dropbox), while the aha moment is the cognitive, emotional realization of the value by the user.",
     },
     {
-      question: "According to 2025 benchmarks, what is the average SaaS activation rate, and what does this imply for growth teams?",
+      question: "Early exporters return more often. Why test a preset before declaring export the cause?",
       options: [
-        "The average activation rate is 95%, meaning that almost all growth spend is highly efficient.",
-        "The average activation rate is 37.5%, meaning that nearly two-thirds of acquired users drop off before experiencing core value.",
-        "The average activation rate is 5.0%, meaning that B2B SaaS is generally a non-viable business model.",
-        "The average activation rate is 75%, indicating that onboarding flows are largely optimized across the industry.",
+        "Return rates never help evaluate an event",
+        "An export is always a purchase",
+        "Experienced sellers may already be more likely to export and return",
+        "All users share the same goal"
       ],
-      correct: 1,
-      explanation: "With a median/average SaaS activation rate of 37.5%, products lose roughly 63% of their new signups. This highlights why improving activation is a high-leverage growth activity: it plugs the leak in the acquisition bucket.",
+      correct: 2,
+      explanation: "A comparison can reveal a candidate event while user experience confounds the relationship.",
     },
     {
       question: "If a cohort analysis shows that users who perform a specific action within their first three days are far more likely to retain long-term, how should the growth team act?",
@@ -10078,15 +10078,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Activation Rate is the percentage of new users who complete a specific, value-revealing action (derived from cohort analysis) within a fixed time window (typically 3 to 7 days for B2B SaaS).",
     },
     {
-      question: "According to 2025 benchmarks, which vertical enjoys the highest activation rates, and which trails at the bottom?",
+      question: "You have 250 eligible users, 115 eligible exports and 100 distinct exporters. What is activation?",
       options: [
-        "HR Software leads; LegalTech trails at the bottom.",
-        "FinTech leads; MarTech trails at the bottom.",
-        "AI/Machine Learning leads; FinTech/Insurance trails at the bottom.",
-        "CRM and Sales leads; Healthcare trails at the bottom.",
+        "46%",
+        "87%",
+        "115%",
+        "40%"
       ],
-      correct: 2,
-      explanation: "AI and Machine Learning products activate at 54.8% due to immediate time-to-value, whereas FinTech and Insurance products sit at just 5.0% due to heavy regulatory compliance, verification steps, and setup friction.",
+      correct: 3,
+      explanation: "One hundred unique successes divided by 250 eligible users gives 40%.",
     },
     {
       question: "Why is a 7-day activation window generally preferred over a 30-day window for growth experimentation?",
@@ -10100,26 +10100,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A shorter window (like 7 days) allows growth teams to run weekly iterations. Waiting 30 days to see if a cohort activated slows down the feedback loop and makes rapid, iterative experimentation impossible.",
     },
     {
-      question: "What does the counterintuitive gap between product-led (PLG) and sales-led activation rates (34.6% vs 41.6%) demonstrate?",
+      question: "Five late records raise the rate from 40% to 42%. How should the report describe it?",
       options: [
-        "Self-serve onboarding is always superior and does not require any product guidance.",
-        "Sales-led onboarding walks users to the aha moment directly, highlighting the need for PLG products to build guided experiences into their code.",
-        "B2B buyers prefer reading lengthy PDF manuals over using interactive software.",
-        "Sales reps are more effective at using social media ads to target high-intent prospects.",
+        "A two percent relative lift from new copy",
+        "A two percentage point correction",
+        "Five percentage points of churn",
+        "An extra five eligible signups"
       ],
       correct: 1,
-      explanation: "Sales-led activation is higher because sales reps hand-hold the user to the value milestone. PLG products must replicate this high-touch guidance within the product interface (using onboarding, templates, and walkthroughs) to achieve similar activation rates self-serve.",
+      explanation: "The denominator is unchanged. Late successes revised a historical figure.",
     },
     {
-      question: "The lesson's Step 5 says to segment activation rate by acquisition channel. Why does this matter for deciding where to invest?",
+      question: "Two groups each have 50 successes but have 100 and 150 eligible users. Why report the groups separately?",
       options: [
-        "Paid social activation typically runs 30 to 60 percentage points below organic referral, so a blended average can hide channels that are quietly burning CAC.",
-        "Acquisition channel has no measurable effect on activation rate, so segmentation is only useful for finance reporting.",
-        "Segmenting by channel is required by law for any company running paid advertising campaigns.",
-        "Organic and paid channels always activate at the same rate once onboarding is optimized.",
+        "Equal success counts guarantee equal rates",
+        "Every channel has a fixed industry rate",
+        "Different denominators produce different rates",
+        "Combining the groups proves causation"
       ],
-      correct: 0,
-      explanation: "An average activation rate can mask a channel-level problem: low-intent paid traffic can drag the blended number down while organic referral performs well, so segmenting first tells you whether to fix the product or fix the channel mix.",
+      correct: 2,
+      explanation: "The rates are 50% and about 33.3%, which a single average obscures.",
     },
   ],
 
@@ -10542,15 +10542,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "PLG lets the product speak for itself. Users sign up, experience the core value milestone (the aha moment), and eventually convert or expand their usage self-serve, rather than going through a traditional sales-rep-led demo and negotiation process.",
     },
     {
-      question: "What is the main difference in Customer Acquisition Cost (CAC) between PLG and traditional Sales-Led Growth (SLG) models?",
+      question: "Twenty of 500 workspaces in each arm add paid seats. What changed in observed paid expansion?",
       options: [
-        "PLG CAC is typically $5,000 to $50,000, while SLG is under $500.",
-        "PLG CAC is typically $100 to $500, while SLG CAC runs $5,000 to $50,000+ due to sales commissions and long sales cycles.",
-        "There is no difference in CAC; both models cost exactly the same to acquire a customer.",
-        "PLG CAC is zero because self-serve products do not require any marketing spend.",
+        "The starter arm leads by ten points",
+        "Neither arm leads, both are at 4%",
+        "Paid expansion doubled",
+        "Expansion cannot be calculated from workspace counts"
       ],
       correct: 1,
-      explanation: "Because PLG relies on self-serve onboarding and viral word-of-mouth loops rather than high-touch sales representatives and lengthy negotiations, acquisition costs are orders of magnitude lower ($100-$500 vs. $5K-$50K+).",
+      explanation: "Divide paid expansions by the original assigned workspaces.",
     },
     {
       question: "What is a Product-Qualified Lead (PQL) and why does it convert better than a Marketing-Qualified Lead (MQL)?",
@@ -10699,7 +10699,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Retention curves cannot be measured for B2B SaaS products, only leading indicators can.",
       ],
       correct: 1,
-      explanation: "Retention only reveals a problem after users have already churned. Signals like time-to-first-value and Week 1 feature adoption move earlier in the funnel, which is why a 5% gain in Week 1 retention translates into roughly a 20% gain by Week 10, leaving time to intervene before the cohort's fate is sealed.",
+      explanation: "Retention only reveals a problem after users have already churned. Signals like time-to-first-value and Week 1 feature adoption move earlier in the funnel, which gives you time to intervene before the cohort's fate is sealed.",
     },
   ],
 
@@ -11180,7 +11180,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Connected TV (CTV) is a subset of OTT. It refers specifically to the deviceâ€”an internet-connected television screen. OTT (Over-the-Top) refers to the method of content delivery (bypassing traditional broadcast/cable via the internet) which can be consumed on TVs, laptops, mobile phones, or tablets.",
     },
     {
-      question: "Why do Connected TV (CTV) ads have exceptionally high completion rates (averaging around 95%) compared to social media video ads?",
+      question: "Why do Connected TV (CTV) ads have exceptionally high completion rates (typically above 90%) compared to social media video ads?",
       options: [
         "Viewers are forced to watch the entire ad to prevent the TV from turning off automatically.",
         "The ad environment is unskippable and viewed in a lean-back state, unlike social feeds where users actively scroll past ads.",
@@ -11188,7 +11188,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "CTV ads are legally capped at a maximum length of 2 seconds.",
       ],
       correct: 1,
-      explanation: "CTV ads are typically unskippable and run full-screen while the viewer is relaxed in a 'lean-back' watching state. This is different from 'lean-forward' browsing on social media feeds where users are in control of the scroll and skip buttons, leading to 95% completion rates on CTV.",
+      explanation: "CTV ads are typically unskippable and run full-screen while the viewer is relaxed in a 'lean-back' watching state. This is different from 'lean-forward' browsing on social media feeds where users are in control of the scroll and skip buttons, leading to completion rates typically above 90% on CTV.",
     },
     {
       question: "Why is using last-click attribution models for CTV campaigns highly discouraged?",
@@ -11351,18 +11351,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Hyper-local service companies targeting a general metropolitan consumer audience.",
       ],
       correct: 1,
-      explanation: "LinkedIn has a high average CPC ($10-15 in competitive quarters). Therefore, the economics only work if the product has a high Customer Lifetime Value or Annual Contract Value (typically $5,000+) so that the revenue from a closed sale easily absorbs the high cost of acquiring clicks and leads.",
+      explanation: "LinkedIn has a high average CPC (quarterly averages of roughly $10-16). Therefore, the economics only work if the product has a high Customer Lifetime Value or Annual Contract Value (typically $5,000+) so that the revenue from a closed sale easily absorbs the high cost of acquiring clicks and leads.",
     },
     {
       question: "Why are LinkedIn's native Lead Gen Forms highly effective for B2B lead generation campaigns compared to external landing pages?",
       options: [
-        "They pre-fill a user's form details directly from their LinkedIn profile, reducing friction and yielding an average conversion rate of 13% vs. 2-3% on external landing pages.",
+        "They pre-fill a user's form details directly from their LinkedIn profile, reducing friction and yielding an average conversion rate of 13% (LinkedIn's own data) vs. about 4% for the average landing page.",
         "They allow advertisers to collect credit card information directly in the feed.",
         "Google Ads gives a Quality Score bonus to campaigns that use LinkedIn's forms.",
         "They restrict access to users who have a premium paid LinkedIn subscription.",
       ],
       correct: 0,
-      explanation: "Lead Gen Forms eliminate the friction of typing on mobile devices by auto-filling fields (name, job title, company, email) using the user's actual LinkedIn profile data. This simple reduction in friction boosts conversion rates to an average of ~13%, compared to ~2-3% for standard external landing pages.",
+      explanation: "Lead Gen Forms eliminate the friction of typing on mobile devices by auto-filling fields (name, job title, company, email) using the user's actual LinkedIn profile data. This simple reduction in friction boosts conversion rates to an average of ~13% by LinkedIn's own data, compared to ~4% for the average landing page.",
     },
     {
       question: "An advertiser wants to run a campaign targeting Decision Makers for HR Software. Which targeting strategy represents the best use of LinkedIn's premium data features?",
@@ -11619,15 +11619,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Programmatic buys across the open web run the risk of brand safety issues (ads next to bad content), ad fraud (non-human traffic/bots), and audience targeting drift. Active curation (e.g., using whitelists, exclusion lists, and verification services like DoubleVerify) is necessary.",
     },
     {
-      question: "In a standard programmatic Real-Time Bidding (RTB) auction, how much does the winning advertiser actually pay?",
+      question: "In most programmatic Real-Time Bidding (RTB) auctions today, how much does the winning advertiser actually pay?",
       options: [
-        "Their full maximum bid amount, regardless of what other advertisers bid.",
-        "The second-highest bid price plus one cent, a second-price auction mechanism designed to keep the market fair.",
+        "The second-highest bid plus one cent, because nearly every exchange still runs second-price auctions.",
+        "Its own bid, because most exchanges now run first-price auctions (Google Ad Manager switched in 2019).",
         "A flat CPM rate set once per year by the Ad Exchange.",
         "Nothing, unless the ad receives a click within 24 hours of being served.",
       ],
       correct: 1,
-      explanation: "RTB runs as a second-price auction: the highest bidder wins the impression but only pays the second-highest bid plus one cent, not their full bid, which keeps pricing fair across the exchange.",
+      explanation: "Most of the open exchange moved to first-price auctions around 2019, including Google Ad Manager: the highest bidder wins and pays its own bid. The older second-price model charged the runner-up's bid plus one cent.",
     },
   ],
 
@@ -12003,15 +12003,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Analysts hold immense influence in enterprise deals, shaping 60% to 70% of purchase decisions. Favorable placement in reports like the Magic Quadrant or Wave is often required to even make a shortlist at large companies.",
     },
     {
-      question: "Why is booking regular quarterly briefings with key analysts more effective than only engaging during evaluation windows?",
+      question: "An influential report lists an outdated integration limit. What should the team do first?",
       options: [
-        "Quarterly briefings are free, while evaluation briefings require paid subscriptions.",
-        "It builds a trusted relationship and ensures the analyst has accurate, year-round context about your product momentum before formal evaluations begin.",
-        "It allows companies to change their pricing model every 90 days.",
-        "It automatically secures a 'Leader' placement in the next Magic Quadrant.",
+        "Book meetings with every analyst",
+        "Verify the release and collect dated documentation",
+        "Ask for a higher ranking",
+        "Remove the report from the register"
       ],
       correct: 1,
-      explanation: "Relationships built consistently over 12-18 months yield better results. Showing up only during evaluation season looks transactional, whereas quarterly updates ensure the analyst is fully aware of your traction and product updates beforehand.",
+      explanation: "Start with verifiable evidence about the relevant capability.",
     },
     {
       question: "What is a common mistake PMMs make when preparing presentation decks for analyst briefings?",
@@ -12271,59 +12271,59 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "product-marketing/customer-interviews": [
     {
-      question: "Why are customer interviews considered essential for product marketers, according to Clozd's 2025 research?",
+      question: "What does a discovery interview reconstruct?",
       options: [
-        "CRM closed-lost reasons are inaccurate 85 percent of the time, making direct interviews the only reliable way to uncover why deals are won or lost.",
-        "Interviews can replace the need for the product team to write software code.",
-        "They are the only research method that is legally allowed under GDPR guidelines.",
-        "They allow marketing teams to sell additional add-on products during the call.",
+        "A forecast of next quarter’s revenue",
+        "Only the reasons a sales deal closed",
+        "A real task and its obstacles",
+        "The preferred advertising channel of the whole market"
+      ],
+      correct: 2,
+      explanation: "Recent behavior reveals the steps, tools and workarounds involved.",
+    },
+    {
+      question: "Who might reveal a workaround missing from the manager’s account?",
+      options: [
+        "Only the budget owner",
+        "Only the account executive",
+        "A competitor’s spokesperson",
+        "The coordinator who prepared the report"
+      ],
+      correct: 3,
+      explanation: "The person doing the work sees steps that disappear from the finished report.",
+    },
+    {
+      question: "A participant asks for a better dashboard. What should you ask next?",
+      options: [
+        "How did your last report reach its reviewer?",
+        "Would a new dashboard be a good idea?",
+        "Should we make the chart blue?",
+        "Can we announce your endorsement?"
       ],
       correct: 0,
-      explanation: "Relying on CRM dropdown reasons (like 'pricing' or 'missing feature' entered by reps) is highly inaccurate. Customer interviews bypass rep bias and polite excuses, revealing the true drivers behind buying decisions.",
+      explanation: "A specific past episode gives the interviewer evidence before a solution is chosen.",
     },
     {
-      question: "What is a key difference between a 'Win interview' and a 'Loss interview' in terms of recruiting and setup?",
+      question: "Why record an alternative explanation beside an observation?",
       options: [
-        "Win interviews must be run by sales reps, while loss interviews must be run by the CEO.",
-        "Win interviews can rely on warm introductions and relationship value, while loss interviews should offer small incentives and be run by neutral interviewers.",
-        "Win interviews are conducted 6 months after sale, while loss interviews occur before the sales cycle ends.",
-        "Win interviews focus on pricing, while loss interviews focus on product engineering specs.",
+        "It proves the first assumption correct",
+        "It gives the next interview a way to challenge the hypothesis",
+        "It eliminates all sampling bias",
+        "It replaces permission to record"
       ],
       correct: 1,
-      explanation: "Prospects who chose a competitor (losses) have no incentive to talk to you and will not share honest objections with the sales rep who lost the deal. Offering a small incentive and using a neutral interviewer (like a PMM or researcher) ensures high response rates and objective feedback.",
+      explanation: "The same observed action can have different causes.",
     },
     {
-      question: "How did Clearbit utilize customer interviews to improve gross retention by 10% in two quarters?",
+      question: "A reviewer still retypes figures after receiving a shareable view. What should you investigate?",
       options: [
-        "By offering discounts to all customers who agreed to participate in a research study.",
-        "By identifying that churned customers prioritized data freshness over breadth of coverage, leading to updated onboarding and messaging.",
-        "By transitioning from a software product to a manual consulting service model.",
-        "By targeting only prospects who had never heard of their brand.",
+        "Whether to add decorative charts",
+        "Which sales rep closed the deal",
+        "The need for editable data or verification",
+        "Whether to stop interviewing users"
       ],
-      correct: 1,
-      explanation: "Through structured interviews, Clearbit found a mismatch: their positioning promoted breadth of coverage, but churned users left because of data freshness issues. Aligning onboarding and messaging around freshness directly resolved this and increased retention.",
-    },
-    {
-      question: "When conducting win-loss interviews, why should you avoid asking closed or leading questions like 'Did you choose the competitor because their pricing was lower?'",
-      options: [
-        "Closed questions require too much time for the transcription software to process.",
-        "Leading questions confirm your existing assumptions rather than surfacing the true, unprompted reasons behind the customer's decision.",
-        "They violate standard research agreements and lead to legal liability.",
-        "They cause the participant to request a higher gift card incentive.",
-      ],
-      correct: 1,
-      explanation: "Leading questions guide the participant toward a pre-determined answer. Open-ended questions (such as 'How did you evaluate pricing across the options?') encourage the buyer to explain their actual decision criteria in their own words.",
-    },
-    {
-      question: "What did Intercom's product marketing team discover through structured win-loss interviews that changed their marketing materials?",
-      options: [
-        "Buyers consistently cited a specific integration capability as the deciding factor, even though it had not been featured in any marketing materials.",
-        "Buyers wanted a lower price point than any competitor in the category offered.",
-        "Buyers were confused by Intercom's onboarding flow and abandoned signup within a week.",
-        "Buyers preferred a competitor's product entirely and could not be won back with new messaging.",
-      ],
-      correct: 0,
-      explanation: "The interviews surfaced a real deciding factor that Intercom's own team had never thought to promote. Repositioning marketing around that integration capability drove an 18% improvement in demo-to-close rate.",
+      correct: 2,
+      explanation: "Access alone did not remove the manual step.",
     },
   ],
 
@@ -12475,18 +12475,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "To document the software release notes and bug fixes for the development team.",
       ],
       correct: 0,
-      explanation: "Proof points are the evidence layer of the hierarchy. They support your value pillars with concrete, quantifiable, and verifiable facts (e.g., 'Users send 32% fewer emails after adopting Slack') to build credibility with the buyer.",
+      explanation: "Proof points are the evidence layer of the hierarchy. They support your value pillars with concrete, quantifiable, and verifiable facts (e.g., 'Teams reclaim 6 hours per week on manual reporting') to build credibility with the buyer.",
     },
     {
-      question: "According to Capital One Shopping's 2024 brand consistency report, what is a key business outcome of consistent messaging?",
+      question: "According to Capital One Shopping's branding statistics, what is a key business outcome of brand trust and consistency?",
       options: [
         "A decrease in the budget required for engineering and product development.",
         "An increase in organic search engine keyword volume by over 200 percent.",
-        "High customer loyalty and a willingness from 87 percent of consumers to pay a premium for consistent brands.",
+        "High customer loyalty and a willingness from 82 percent of U.S. consumers to pay more for brands they trust.",
         "An automatic reduction in the tax rate for technology companies.",
       ],
       correct: 2,
-      explanation: "Consistency builds trust, which translates directly to pricing power and customer retention. The report found that 87% of consumers are willing to pay a premium for brands with consistent messaging, and 79% report higher brand loyalty.",
+      explanation: "Consistency builds trust, which translates directly to pricing power and customer retention. The research found that 82% of U.S. consumers will pay more for a brand they trust, and 79% are more loyal to brands with consistent communication.",
     },
     {
       question: "According to the lesson, what three tests must every proof point pass before it belongs in a messaging hierarchy?",
@@ -12630,15 +12630,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "General marketing drives awareness and top-of-funnel pipeline (bringing people to the door). Product marketing focuses on positioning, translating product value to buyer segments, and enabling the commercial team (making sure the door is labeled correctly and visitors understand what is inside).",
     },
     {
-      question: "According to Segment8's 2025 research, which of the following areas has seen the fastest growth in ownership by PMM teams?",
+      question: "Product records contradict an ad’s setup-time claim. Which handoff best resolves it?",
       options: [
-        "Paid social media ads and search engine marketing (SEM)",
-        "Customer onboarding, pricing packaging, and post-sale expansion messaging",
-        "Front-end engineering, database architecture, and API documentation",
-        "Event management, trade show sponsorships, and PR campaigns",
+        "Sales promises a faster setup to everyone",
+        "Product verifies timing, PMM revises the promise and demand generation updates the ad",
+        "Demand generation changes the product record",
+        "Each channel owner invents a different claim"
       ],
       correct: 1,
-      explanation: "As go-to-market models become more complex, PMM scopes have expanded beyond launch and positioning. PMMs are increasingly owning customer onboarding (rising to 37.5% in 2025), pricing packaging, and post-sale expansion messaging to improve retention and value realization.",
+      explanation: "The evidence owner verifies the limit before the message owner and campaign owner act on it.",
     },
     {
       question: "How does Stripe's Terminal launch illustrate a successful Product Marketing strategy?",
@@ -12895,15 +12895,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Win-loss programs compound in value. Companies running them for 2+ years reported an 84% win-rate improvement (compared to 63% for first-year programs) because each cohort of interviews adds context that makes strategic and enablement responses more precise.",
     },
     {
-      question: "According to User Intuition's loss driver breakdown cited in the lesson, why is it a mistake for companies to over-index on product roadmap fixes after losing deals?",
+      question: "Three of four interviewed lost buyers mention migration risk. How should the report state this?",
       options: [
-        "Product gaps account for less than 5% of all losses, so roadmap changes rarely help.",
-        "Sales execution issues (21.3%) account for nearly as many losses as product gaps (23.8%), and a combined 25% comes from timing, trust, and credibility factors unrelated to features.",
-        "Product gaps only affect enterprise deals, never small or mid-market deals.",
-        "Loss driver data is too unreliable to use for any prioritization decisions.",
+        "Migration caused 75% of all losses",
+        "Every lost buyer had the same concern",
+        "Three of four interviewed losses raised it",
+        "Price never matters"
       ],
-      correct: 1,
-      explanation: "The lesson's loss driver breakdown shows product gaps are the largest single category but not dominant: sales execution is nearly as large, and non-product factors like timing, trust, and credibility combine to a comparable share, so a roadmap-only response misses most of the losses.",
+      correct: 2,
+      explanation: "The sample supports a specific observation, not a population estimate.",
     },
   ],
 
@@ -13083,26 +13083,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "psychology/cialdini-6-principles": [
     {
-      question: "In Robert Cialdini's research, what key factor caused a waiter's tip to increase from 14% to 23% when giving mints to customers?",
+      question: "In the restaurant candy study the lesson cites, what affected tips besides how much candy the server gave?",
       options: [
         "Leaving three mints on the tray instead of two.",
-        "Providing the mints with a personalized, unexpected gesture ('for you nice people, an extra mint').",
+        "The way the candy was offered, such as a gesture that felt personal.",
         "Charging the customers a small fee for the mints.",
         "Explaining the nutritional benefits of the mints to the table.",
       ],
       correct: 1,
-      explanation: "Reciprocity is triggered most powerfully when the gift feels personalized and unexpected. The waiter's phrase made the gesture personal, which dramatically amplified the customer's subconscious urge to return the favor with a higher tip.",
+      explanation: "The 2002 study found that tips varied with both the amount of candy and the manner in which it was offered. A gift that feels personal is a stronger reciprocity signal than the same gift given as routine.",
     },
     {
       question: "According to the Northwestern Spiegel Research Center study cited in the lesson, what is the impact of displaying reviews on product pages?",
       options: [
         "Reviews have zero impact on high-priced products.",
-        "Displaying reviews can lift the purchase likelihood of higher-priced products by up to 270%.",
+        "A product with five reviews had a 270% higher purchase likelihood than one with no reviews.",
         "Negative reviews always decrease conversions, regardless of the overall rating.",
         "Reviews only influence younger buyers on social media platforms.",
       ],
       correct: 1,
-      explanation: "Displaying reviews builds immediate social proof. The Spiegel Research Center study found that showing reviews can lift conversion rates by up to 270%, particularly for high-priced or high-risk items where buyers seek validation from others.",
+      explanation: "Displaying reviews builds immediate social proof. The Spiegel Research Center study found that a product with five reviews had a 270% higher purchase likelihood than a product with no reviews.",
     },
     {
       question: "Why does Duolingo ask onboarding users to select a daily learning goal before they create an account?",
@@ -13127,7 +13127,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "If your scarcity claim is honest (e.g., 'Only 2 tickets left' matches real inventory), you would have no issue showing the customer the backend database query. If the claim is hardcoded or randomized, it is a deceptive dark pattern that destroys brand trust once discovered.",
     },
     {
-      question: "What did Robert Cialdini add to his original six principles of influence when he published Pre-Suasion in 2016?",
+      question: "What did Robert Cialdini add to his original six principles of influence in 2016?",
       options: [
         "A seventh principle called 'unity,' based on shared identity rather than shared liking.",
         "A replacement for 'scarcity,' arguing it no longer applied to digital products.",
@@ -13135,7 +13135,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A rule requiring all six original principles to be used together or not at all.",
       ],
       correct: 0,
-      explanation: "The original six, reciprocity, commitment and consistency, social proof, authority, liking, and scarcity, remained the canonical core, but Cialdini added 'unity' in the 2016 edition of Pre-Suasion to describe influence based on a shared group identity ('we,' not just 'I like you').",
+      explanation: "The original six, reciprocity, commitment and consistency, social proof, authority, liking, and scarcity, remained the canonical core, but Cialdini introduced 'unity' in 2016, later added to the 2021 expanded edition of Influence, to describe influence based on a shared group identity ('we,' not just 'I like you').",
     },
   ],
 
@@ -13790,7 +13790,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The social proof norm ('75% of guests in this room reused their towels') outperformed the standard environmental message by 33%. Humans look to the behavior of similar others (in this case, past occupants of the same room) to guide their own actions.",
     },
     {
-      question: "Why do products with a perfect 5.0 star rating often convert worse than products in the 4.2 to 4.5 star range, according to the Spiegel Research Center?",
+      question: "Why do products with a perfect 5.0 star rating often convert worse than products in the 4.0 to 4.7 star range, according to the Spiegel Research Center?",
       options: [
         "Search engines penalize perfect 5.0 ratings in organic search.",
         "Buyers recognize that absolute perfection is statistically unlikely and suspect the reviews are fake or manipulated.",
@@ -13798,7 +13798,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Customers prefer products that have resolved complaints over flawless ones.",
       ],
       correct: 1,
-      explanation: "Absolute perfection triggers skepticism in modern consumers. A rating in the 4.2-4.5 range feels more authentic and believable. Letting authentic negative reviews show actually builds trust, provided the overall rating remains strong.",
+      explanation: "Absolute perfection triggers skepticism in modern consumers. A rating in the 4.0-4.7 range feels more authentic and believable. Letting authentic negative reviews show actually builds trust, provided the overall rating remains strong.",
     },
     {
       question: "Which of the following is an example of the 'negative social proof trap'?",
@@ -14055,7 +14055,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Splitting the price allows the automatic System 1 to focus on the smaller, less painful figure ($50) at the point of decision. This lowers the initial barrier to entry, while the logical System 2 rationalizes the decision based on affordability over time.",
     },
     {
-      question: "Under the EU Digital Services Act and the FTC's 'Click-to-Cancel' rule, what specifically distinguishes legitimate System 1 marketing from an illegal dark pattern?",
+      question: "According to the lesson's ethical test, what distinguishes legitimate System 1 marketing from a dark pattern?",
       options: [
         "Whether the marketing message uses color and imagery instead of plain text.",
         "Whether the tactic suppresses or hides information that System 2 would need to make a fair decision, such as a fake countdown timer or hidden fees revealed only at the final step.",
@@ -14063,7 +14063,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Whether the purchase price is above or below $100.",
       ],
       correct: 1,
-      explanation: "The lesson's ethical test is: if you removed the urgency, hidden fee, or dark pattern, would the customer still buy? Persuading System 1 with color or emotion is fine; denying System 2 a fair shot at real information (fake timers, drip pricing, confirm-shaming) is what regulators now target directly.",
+      explanation: "The lesson's ethical test is: if you removed the urgency, hidden fee, or dark pattern, would the customer still buy? Persuading System 1 with color or emotion is fine; denying System 2 a fair shot at real information (fake timers, drip pricing, confirm-shaming) is what regulators such as the EU (under the Digital Services Act) and the US FTC target.",
     },
   ],
 
@@ -14138,15 +14138,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "GEO (Generative Engine Optimization) is an extension of SEO focused on structuring and formatting content so that LLMs and generative search engines (like Google's AI Overviews) can easily retrieve, extract, and cite your page as a source in their summaries.",
     },
     {
-      question: "According to GEO research, how does an 'answer-first' content structure improve your chances of being cited by AI search engines?",
+      question: "A glossary supports a formula but has no industry data. What should you do about a benchmark linked to it?",
       options: [
-        "AI models only index pages that have a summary length of exactly 500 words.",
-        "It places a concise, direct answer at the beginning of each section, making it easy for retrieval models to extract and credit.",
-        "It hides the actual content behind a paywall, forcing AI models to guess.",
-        "It causes the page to load 50% faster, improving crawl frequency.",
+        "Treat the glossary as proof of the benchmark",
+        "Look for a primary study before using the number",
+        "Replace the formula with the benchmark",
+        "Assume an overview verifies every claim"
       ],
       correct: 1,
-      explanation: "AI search models retrieve passages to answer queries. An 'answer-first' structure (leading with a concise direct answer of under 20 words at the top of a section) is easy for AI systems to parse and excerpt, compared to answers buried deep in long narrative paragraphs.",
+      explanation: "A source can support one claim without supporting the next.",
     },
     {
       question: "In AI-driven search, what shift has occurred regarding the value of backlinks versus branded mentions?",
@@ -14196,15 +14196,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A pillar page acts as a comprehensive hub page that covers a broad topic (e.g., 'Digital Marketing') and links out to cluster articles that go deep into specific subtopics (e.g., 'How to run LinkedIn Ads').",
     },
     {
-      question: "What is the primary SEO benefit of linking all subtopic cluster articles back to the central pillar page?",
+      question: "An import tutorial is in the sitemap but absent from a crawl starting at the pillar. What should you inspect first?",
       options: [
-        "It forces Google to crawl the cluster articles and ignore the pillar page.",
-        "It automatically resolves any duplicate content issues on the website.",
-        "It concentrates link equity (PageRank) to help the pillar page rank for highly competitive, broad keywords.",
-        "It converts informational search intent into transactional search intent.",
+        "Whether it has a longer description than the pillar",
+        "Whether its slug contains the pillar keyword",
+        "Whether any reachable page has a crawlable link to it",
+        "Whether it was published on the same day"
       ],
       correct: 2,
-      explanation: "Linking cluster articles back to the pillar page distributes authority throughout the cluster. When individual subtopic posts earn external backlinks, authority flows back to the pillar page, helping it rank for competitive broad head terms.",
+      explanation: "The inventory records existence. Starting from the pillar tests discoverability through actual links.",
     },
     {
       question: "When designing a content cluster, what is a common mistake regarding topic selection for the pillar page?",
@@ -15167,15 +15167,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "LLMO focuses on brand mentions and recommendations within LLM-powered assistant outputs. When a user asks an AI tool for product recommendations or definitions, LLMO is the practice of positioning your brand to be cited as a top choice.",
     },
     {
-      question: "What is the first, non-negotiable step a website must take to be optimized for LLMs?",
+      question: "What is the first step when an assistant gives the wrong support schedule in one language?",
       options: [
-        "Pay for a premium API license from OpenAI and Anthropic.",
-        "Unblock AI crawlers (like GPTBot, ClaudeBot, and PerplexityBot) in the site's robots.txt file.",
-        "Convert the entire website content into PDF documents.",
-        "Remove all images and CSS styles from the website.",
+        "Allow every crawler to train on every page",
+        "Publish identical promotional posts across forums",
+        "Delete the correct translated page",
+        "Verify the market, plan and cited sources"
       ],
-      correct: 1,
-      explanation: "If your robots.txt file blocks AI user-agents (like GPTBot or ClaudeBot), those systems cannot crawl your pages for live-retrieval (inference) or training purposes, making it impossible for the models to discover and cite your content.",
+      correct: 3,
+      explanation: "The discrepancy may come from an old announcement or a real difference between plans.",
     },
     {
       question: "According to LLMO research, what kind of content optimization leads to a 40% lift in visibility inside AI-generated chatbot answers?",
@@ -15562,7 +15562,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "seo/zero-click-search": [
     {
-      question: "What is a 'zero-click search' on Google, and what trend was documented by 2025?",
+      question: "What is a 'zero-click search' on Google, and what trend was documented by 2026?",
       options: [
         "A search query that has zero monthly search volume; it became the most popular search type by 2025.",
         "A session where the user gets their answer directly from the search results page (SERP) features and never clicks a link; this became the dominant outcome (~68% of searches).",
@@ -15570,7 +15570,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A search conducted using voice commands where the screen is locked.",
       ],
       correct: 1,
-      explanation: "A zero-click search occurs when the search results page provides the answer directly (e.g., via Featured Snippets, Knowledge Panels, or AI Overviews), allowing the user to satisfy their intent without clicking through to a website. By 2025, this became the dominant search behavior.",
+      explanation: "A zero-click search occurs when the search results page provides the answer directly (e.g., via Featured Snippets, Knowledge Panels, or AI Overviews), allowing the user to satisfy their intent without clicking through to a website. By early 2026, this had become the dominant search behavior.",
     },
     {
       question: "How does the presence of an AI Overview in search results affect traditional organic click-through rates (CTR)?",
@@ -15968,48 +15968,48 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/linkedin": [
     {
-      question: "What is the approximate engagement rate gap between personal profiles and company pages on LinkedIn, and what does this imply for B2B brands?",
+      question: "Where should a company keep a current, official description of its services?",
       options: [
-        "Personal profiles have a 2x engagement advantage; company pages should still lead",
-        "Personal profiles average an 8x higher engagement rate (10.7% vs 1.3%); organic strategies should prioritize personal branding over company pages",
-        "Company pages average a 3x higher engagement rate; personal profiles should only be used for direct outreach",
-        "There is no engagement rate gap, but company pages get 8x more reach",
+        "Only the founder’s latest post",
+        "An employee’s personal comments",
+        "A private draft shared with recruiters",
+        "The maintained company Page and linked service page"
       ],
-      correct: 1,
-      explanation: "A 2025 analysis of 1.8 million posts by Shield Analytics found that personal profiles average a 10.7% engagement rate, compared to just 1.3% for company pages. Because the algorithm prioritizes human-to-human interactions, organic reach should flow primarily through personal profiles.",
+      correct: 3,
+      explanation: "A company-controlled route can stay current even as employees change roles.",
     },
     {
-      question: "How does placing an external link directly in the body of a LinkedIn post affect its algorithmic distribution?",
+      question: "A profile attracts visits but its demo link goes to a generic homepage. Which change addresses that break?",
       options: [
-        "It triggers an immediate spam block that hides the post entirely",
-        "It has no impact on reach, but improves click-through rate",
-        "It cuts the post's organic reach by approximately 40%",
-        "It boosts organic reach by 2.9x due to resource indexing",
-      ],
-      correct: 2,
-      explanation: "LinkedIn's algorithm penalizes posts containing external links in the body because they direct users away from the platform. Marketers can avoid this 40% reach penalty by publishing the post with no external links and adding the link as the first comment instead.",
-    },
-    {
-      question: "Within the first 60 minutes after posting on LinkedIn, what engagement signal is most critical for unlocking the algorithm's distribution boost?",
-      options: [
-        "Getting at least 3 distinct commenters",
-        "Receiving at least 50 thumbs-up reactions",
-        "Getting the post reshared by another company page",
-        "Having a connection send a direct message quoting the post",
+        "Link directly to the relevant demonstration page",
+        "Increase post volume",
+        "Remove the service from the profile",
+        "Switch every post to a poll"
       ],
       correct: 0,
-      explanation: "The first 60 minutes are a critical test. Comments from distinct users are the strongest engagement velocity signals on LinkedIn. Getting 3 or more commenters in this first hour triggers a 3.5x boost in algorithmic reach.",
+      explanation: "The buyer needs a clear next step after finding the service.",
     },
     {
-      question: "Why do LinkedIn Newsletters achieve high open rates (averaging 42% in 2025/2026 reports) compared to traditional email campaigns?",
+      question: "Four qualified enquiries come from 80 profile visits. What is the visitor-to-enquiry rate?",
       options: [
-        "LinkedIn filters out all competitor emails automatically",
-        "Subscribers receive both a direct email notification and an in-app notification every time a newsletter is published",
-        "The newsletter format prevents users from unsubscribing",
-        "They are automatically translated into 10 languages using AI",
+        "4%",
+        "5%",
+        "20%",
+        "8%"
       ],
       correct: 1,
-      explanation: "LinkedIn Newsletters benefit from double distribution. Whenever a new issue goes out, subscribers receive an email notification as well as an in-app notification, resulting in average open rates of around 42%.",
+      explanation: "Divide four qualified enquiries by 80 visits.",
+    },
+    {
+      question: "An implementation lead wants to describe a difficult customer rollout. What is the most useful contribution?",
+      options: [
+        "A copy of the corporate description",
+        "A list of unrelated job openings",
+        "A first-hand lesson shared with permission and without private details",
+        "An unsupported claim about typical results"
+      ],
+      correct: 2,
+      explanation: "Practitioners add value by showing decisions they can explain.",
     },
     {
       question: "Why do Thought Leader Ads on LinkedIn outperform standard sponsored content on cost and click-through rate?",
@@ -16849,15 +16849,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Consensus among operators is that your core CRM dictates your stack choice. If you have an established Salesforce CRM, Salesforce Marketing Cloud integrates best. If you have a fragmented data setup, HubSpot's all-in-one model simplifies operations.",
     },
     {
-      question: "Why has HubSpot successfully captured a significant market share (approx. 29.36% in 2025) compared to Marketo Engage (5.46%)?",
+      question: "Why has HubSpot pulled ahead of Marketo Engage with many mid-market teams?",
       options: [
         "HubSpot is completely free for all enterprise tiers.",
-        "HubSpot rewards generalist marketing teams and offers faster time-to-value and easier setup (8.1/10 rating vs. Marketo's 6.7/10).",
+        "HubSpot rewards generalist marketing teams and offers faster time-to-value and easier setup than Marketo.",
         "HubSpot does not charge onboarding fees or support costs.",
         "HubSpot is the only platform that offers email marketing.",
       ],
       correct: 1,
-      explanation: "G2 ratings show that HubSpot is significantly easier to implement and run. Marketo requires a dedicated, specialized marketing operations team to manage campaigns, whereas HubSpot allows generalist marketers to execute workflows quickly.",
+      explanation: "G2 reviewers tend to rate HubSpot easier to implement and run. Marketo requires a dedicated, specialized marketing operations team to manage campaigns, whereas HubSpot allows generalist marketers to execute workflows quickly.",
     },
     {
       question: "What represents the most significant hidden cost when calculating the 3-year Total Cost of Ownership (TCO) for enterprise platforms like Salesforce Marketing Cloud or Marketo?",
@@ -17078,7 +17078,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Failing to connect mobile applications to the desktop system.",
       ],
       correct: 1,
-      explanation: "Less than 40% of companies fully implement their CRMs. This is rarely a software issue; rather, it is because teams skip initial training and import messy spreadsheet data without cleaning it first.",
+      explanation: "Many companies never fully implement their CRMs. This is rarely a software issue; rather, it is because teams skip initial training and import messy spreadsheet data without cleaning it first.",
     },
     {
       question: "What are the three core jobs of a Customer Relationship Management (CRM) system?",
@@ -17095,7 +17095,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "How does sales call management with tools like Close CRM or HubSpot CRM help improve sales rep productivity?",
       options: [
         "By automatically generating new leads using cold web-scraping scripts.",
-        "By automating call dialing and tracking, allowing reps to double call volume and cut management time.",
+        "By automating call dialing and tracking, allowing reps to double their productivity and cut management time.",
         "By replacing the need for human reps to conduct sales presentations.",
         "By automatically updating payment processing and inventory systems.",
       ],
@@ -17266,7 +17266,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Klaviyo is the industry standard for Shopify stores with significant revenue because of its deep e-commerce data model, which allows for precise targeting, predictive customer lifetime value (CLV), and automated flows based on purchase behavior.",
     },
     {
-      question: "Which email marketing platform is recognized as an affordable, high-value alternative that offers generous free plans and won 'Best Email Marketing Tool' from EmailToolTester in 2026?",
+      question: "Which email marketing platform does the lesson call the cheapest serious option, charging by email volume and including SMS and a basic CRM?",
       options: [
         "MailerLite",
         "Brevo (formerly Sendinblue)",
@@ -17274,7 +17274,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "HubSpot",
       ],
       correct: 1,
-      explanation: "Brevo (formerly Sendinblue) won the 'Best Email Marketing Tool' award in 2026 for its pricing model (charging based on email volume, not contact list size), generous free plan, and inclusion of a basic CRM and SMS features.",
+      explanation: "Brevo (formerly Sendinblue) is the lesson's budget pick: it charges based on email volume rather than contact list size and includes SMS and a basic CRM.",
     },
     {
       question: "What is a common mistake when choosing an email platform like Mailchimp by default?",
@@ -17752,15 +17752,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Klaviyo's high pricing is only justified if you utilize its advanced automation (flows) and dynamic grouping (segments). Using Klaviyo just to send broad broadcast newsletters means you are paying a premium for features you aren't using.",
     },
     {
-      question: "According to the independent deliverability testing cited in this lesson, how do Mailchimp and Klaviyo compare on inbox placement?",
+      question: "What does Mailchimp's free plan include, according to this lesson?",
       options: [
-        "Mailchimp reaches the inbox 97% of the time, slightly ahead of Klaviyo's 96%.",
-        "Klaviyo reaches the inbox about 97% of the time, slightly ahead of Mailchimp's roughly 96%.",
-        "Both tools have identical deliverability because they use the same sending infrastructure.",
-        "Deliverability cannot be measured for either platform without a paid plan.",
+        "Up to 2,500 contacts and unlimited sends.",
+        "Up to 250 contacts and 500 emails per month.",
+        "Unlimited contacts, but no automation features.",
+        "A 30-day trial, after which a paid plan is required.",
       ],
       correct: 1,
-      explanation: "The lesson cites independent testing showing Klaviyo at roughly 97% inbox delivery versus Mailchimp's roughly 96%, a small but real edge that matters at scale for ecommerce senders.",
+      explanation: "Mailchimp's free plan covers up to 250 contacts and 500 emails per month, enough to get started but not to grow on.",
     },
   ],
 
@@ -17942,8 +17942,8 @@ export const QUIZZES: Record<string, Quiz[]> = {
     {
       question: "How does VWO distinguish itself from Optimizely in terms of pricing and target market?",
       options: [
-        "VWO is built for enterprise teams with a $36K/year starting fee, while Optimizely is free.",
-        "VWO targets mid-market teams with plans starting around $198/month, while Optimizely targets large enterprises with custom contracts starting around $36,000/year.",
+        "VWO is built for enterprise teams with six-figure contracts, while Optimizely is free.",
+        "VWO targets mid-market teams with lower-cost, quote-based plans, while Optimizely targets large enterprises with custom contracts that often run five to six figures a year.",
         "Optimizely is a visual no-code tool, while VWO requires a dedicated engineering team for all tests.",
         "VWO is only for mobile apps, while Optimizely is only for desktop websites.",
       ],
@@ -18117,12 +18117,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "For a sub-10-person marketing team on a tight budget, why is Buffer often preferred over Sprout Social or Hootsuite?",
       options: [
         "Buffer includes advanced sentiment analysis and automated brand listening tools on its free tier.",
-        "Buffer starts at a much lower cost ($6/month per channel) compared to Sprout's high annual per-user pricing.",
+        "Buffer starts at a much lower cost ($5/month per channel, billed annually) compared to Sprout's high annual per-user pricing.",
         "Buffer has a direct partnership with ByteDance that bypasses native TikTok API limitations.",
         "Buffer allows unlimited channels and scheduled posts for free.",
       ],
       correct: 1,
-      explanation: "Buffer is highly cost-effective for small teams, starting at $6/month per channel and offering a free tier for 3 channels. In contrast, Sprout Social and Hootsuite target mid-market or enterprise teams with pricing that can run thousands of dollars per user annually.",
+      explanation: "Buffer is highly cost-effective for small teams, starting at $5/month per channel (billed annually) and offering a free tier for 3 channels. In contrast, Sprout Social and Hootsuite target mid-market or enterprise teams with pricing that can run thousands of dollars per user annually.",
     },
     {
       question: "What is a common mistake that teams make when selecting enterprise social listening tools like Brandwatch?",
@@ -18133,7 +18133,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Using the tool's built-in AI models to schedule daily posting queues.",
       ],
       correct: 0,
-      explanation: "Enterprise listening tools like Brandwatch are expensive (often starting at $1,000+/month). If a team pays for the tool but has no dedicated resource to review and act on the insights, the investment is wasted.",
+      explanation: "Enterprise listening tools like Brandwatch are expensive and sold on custom quotes. If a team pays for the tool but has no dedicated resource to review and act on the insights, the investment is wasted.",
     },
     {
       question: "If a social media team wants a visual grid planner specifically optimized for designing, previewing, and scheduling Instagram and TikTok content, which tool is best suited?",
@@ -18520,26 +18520,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "growth/reverse-trials-monetization": [
     {
-      question: "How does a 'reverse trial' differ from a standard free trial model?",
+      question: "At $30 monthly, how much revenue do 65 remaining subscribers generate in month three?",
       options: [
-        "It requires users to enter credit card details before signing up",
-        "It gives users full access to premium features immediately, then downgrades them to a free tier upon expiration instead of locking them out",
-        "It starts users on the free tier and automatically upgrades them to paid after 14 days",
-        "It is only available to existing enterprise clients seeking account expansion"
+        "$1,950",
+        "$3,000",
+        "$2,160",
+        "$650"
       ],
-      correct: 1,
-      explanation: "A reverse trial starts users on a premium trial plan without upfront payment. If they do not upgrade by the end of the trial, they are gracefully downgraded to a limited free tier, maintaining them in the ecosystem."
+      correct: 0,
+      explanation: "Use the remaining customers, not the original upgrades.",
     },
     {
-      question: "What psychological principle is the main driver of conversion in a reverse trial model?",
+      question: "Why keep a one-time $500 trial expense separate from monthly recurring revenue?",
       options: [
-        "Social proof from user reviews",
-        "Loss aversion, where users want to avoid losing premium features they have integrated into their workflow",
-        "Reciprocity, because the company gave them a free gift",
-        "Scarcity, where the product is advertised as having limited stock"
+        "It recurs every month by definition",
+        "It belongs in cumulative cost and contribution calculations",
+        "It increases the subscription price",
+        "It changes how many users signed up"
       ],
       correct: 1,
-      explanation: "Loss aversion is a cognitive bias where the pain of losing something is twice as powerful as the pleasure of gaining it. Experiencing premium features and then having them removed triggers upgrades."
+      explanation: "A one-time expense and a recurring revenue snapshot describe different periods.",
     },
     {
       question: "In the Toggl case study, what was the financial result of implementing a reverse trial model?",
@@ -18553,26 +18553,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Toggl moved from standard freemium to a 30-day reverse trial. This allowed users to experience advanced features but restricted features later, successfully doubling premium plan revenue."
     },
     {
-      question: "Elena Verna and other PLG experts cite which of the following as typical free-to-paid conversion rates for optimized reverse trials?",
+      question: "A group starts with 65 paying customers, loses six, regains three and adds nine. How many finish the month paying?",
       options: [
-        "Less than 1%",
-        "2% to 5%",
-        "15% to 25%",
-        "50% to 75%"
+        "77",
+        "74",
+        "59",
+        "71"
       ],
-      correct: 2,
-      explanation: "While standard freemium models convert at 2-5% of signups, optimized reverse trials frequently achieve free-to-paid conversion rates of 15% to 25% (and up to 32% for top performers) due to increased activation and loss aversion."
+      correct: 3,
+      explanation: "Subtract departures before adding returning and first-time customers.",
     },
     {
-      question: "In the 2025 project management SaaS example, what distinguished the users who converted to paid at 34% from those who converted at just 6%?",
+      question: "What would 60 paying customers at $34 contribute in monthly recurring revenue?",
       options: [
-        "The 34% group paid via annual billing while the 6% group paid monthly.",
-        "The 34% group engaged with the automation feature at least three times during the trial, while the 6% group never touched it.",
-        "The 34% group was on a 30-day reverse trial while the 6% group was on a 14-day trial.",
-        "The 34% group received a personal onboarding call from sales.",
+        "$2,040",
+        "$2,160",
+        "$2,210",
+        "$1,950"
       ],
-      correct: 1,
-      explanation: "The case study shows that actual feature adoption during the trial window, not merely being granted access, is what drives conversion: users who engaged with automation three or more times converted at 34%, versus 6% for users who never used it.",
+      correct: 0,
+      explanation: "Multiply the current price by the number still paying.",
     },
   ],
 
@@ -18647,26 +18647,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "ContentOps represents the people, processes, and tools that keep your content production running. Governance is the framework of rules, roles, and guidelines that ensure the content remains accurate, compliant, and aligned with the brand's voice.",
     },
     {
-      question: "According to data from the Content Marketing Institute in 2025, what percentage of enterprises using AI enforce a human-in-the-loop review step before publishing content?",
+      question: "What review step does the lesson's human-in-the-loop model require before AI-generated content is published?",
       options: [
-        "Only 15% of enterprises review drafts manually",
-        "Approximately 35% of companies require an editor check",
-        "Exactly 50% of brands use AI and manual review",
-        "73% of enterprises enforce a mandatory human review step before publication",
+        "None, raw AI drafts can be published directly if the prompt was good",
+        "A spell-check pass only",
+        "A review only after a reader reports an error",
+        "Humans oversee, edit, and approve the AI output before publication",
       ],
       correct: 3,
-      explanation: "Data from late 2024 and 2025 reveals that 73% of enterprise content teams have implemented a mandatory human review step (human-in-the-loop) for AI-generated drafts to prevent issues like inaccuracies and brand voice drift.",
+      explanation: "In the human-in-the-loop (HITL) model, people oversee, edit, and approve AI-generated drafts before publication, which prevents issues like inaccuracies and brand voice drift.",
     },
     {
-      question: "How did Mastercard scale its marketing AI programs securely during 2024 and 2025?",
+      question: "How did Mastercard scale its AI governance as AI use cases grew in 2024?",
       options: [
         "By allowing all teams to download open-source models on local laptops",
-        "By creating a cross-functional AI Council and integrating risk assessments directly into existing enterprise workflows",
+        "By growing a centralized AI governance team from one employee to five specialists who assess AI systems before deployment",
         "By outsourcing 100% of copywriting to external agencies using AI tools",
         "By banning the use of AI in marketing campaigns globally",
       ],
       correct: 1,
-      explanation: "Mastercard built a cross-functional AI Council consisting of legal, security, privacy, and marketing experts. By embedding AI risk assessment into their existing enterprise workflows, they enabled fast, secure deployment of AI tools.",
+      explanation: "Mastercard's centralized AI governance function grew from a single employee to five specialists, absorbing a 60% jump in AI systems needing assessment in 2024.",
     },
     {
       question: "What is a common mistake when deploying AI for brand content writing?",
@@ -18680,15 +18680,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Publishing raw AI drafts is a major mistake. LLMs can hallucinate statistics and write in a sterile, generic tone that lacks the original research and unique brand voice needed to build customer trust and rank in search engines.",
     },
     {
-      question: "What outcome did HubSpot report after adopting its 'AI plus editor' framework across its global blogs in 2024-2025?",
+      question: "What did HubSpot report after its blog team switched to an AI-first writing model in June 2025?",
       options: [
-        "Content output increased by 40% while search rankings and bounce rate held steady",
-        "Content output decreased by 40% as editorial review slowed the publishing pace",
+        "Fact-checking became a separate phase and a QA checker a required step, while post count stayed about the same",
+        "Writers were removed from the process and posts were published straight from AI",
         "HubSpot eliminated its editorial team entirely and relied solely on AI drafts",
         "HubSpot's organic traffic dropped due to AI-generated content penalties",
       ],
       correct: 0,
-      explanation: "Under HubSpot's model, writers built drafts from internal research and interviews using AI, and professional editors verified sources and aligned tone before publishing. This increased content output by 40% while search rankings and bounce rate remained steady, showing editorial control was preserved at scale.",
+      explanation: "HubSpot kept writers at the center when it went AI-first: fact-checking became its own phase (adding 30 to 60 minutes per post) and a QA checker became a required step. Post count stayed about the same while posts got longer, showing AI changed how the team works more than how much it publishes.",
     },
   ],
 
@@ -18854,15 +18854,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "When activating data via Reverse ETL, you must ensure that users who have opted out of marketing or data sharing are excluded from the sync. Pushing sensitive PII (Personally Identifiable Information) to ad platforms without proper consent management can violate privacy regulations.",
     },
     {
-      question: "In the Nando's 2024 loyalty personalization case study, what specific operational outcome resulted from adopting Segment plus a reverse ETL pipeline?",
+      question: "The source has 1,200 eligible IDs. The destination has 1,260. Thirty source IDs are missing there. How many destination IDs are extra?",
       options: [
-        "They eliminated their CRM entirely and ran loyalty purely through email",
-        "Their data integration timeline was reduced by 80%, letting them launch personalized loyalty campaigns in hours instead of weeks",
-        "They cut customer acquisition costs by 60% through lookalike audiences",
-        "They replaced their data warehouse with a packaged, bundled CDP",
+        "60",
+        "90",
+        "30",
+        "1,170"
       ],
       correct: 1,
-      explanation: "The lesson attributes the 60%/doubled-match-rate outcome to Gorgias; Nando's distinct result was an 80% reduction in data integration timeline, enabling personalized loyalty offers to launch in hours rather than weeks by syncing purchase history through their warehouse-centric stack.",
+      explanation: "The shared set is 1,170. Subtract that from 1,260 to find the 90 extra destination IDs.",
     },
   ],
 
@@ -19482,10 +19482,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "email/email-marketing-101": [
     {
-      question: "Which metric divides unique clickers by recorded unique opens?",
-      options: ["List size", "Click-to-open rate (CTOR)", "Total emails sent", "Unsubscribe rate on individual campaigns"],
+      question: "Three extra bookings contribute $30 each before a $60 campaign cost. What is the estimated return on that cost?",
+      options: [
+        "150%",
+        "50%",
+        "30%",
+        "90%"
+      ],
       correct: 1,
-      explanation: "CTOR depends on recorded opens, so privacy-related preloading can lower it.",
+      explanation: "The $90 contribution leaves $30 after costs. Dividing $30 by $60 gives 50%.",
     },
     {
       question: "What does 'list hygiene' mean in email marketing?",
@@ -19532,10 +19537,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Activation-focused drips target users who signed up but haven't reached the 'aha moment'. Helping them complete the key action reduces churn before it starts.",
     },
     {
-      question: "In a lead nurture drip sequence, what should the primary goal of the early emails be?",
-      options: ["Closing the sale as quickly as possible", "Building trust and educating the prospect before making a commercial ask", "Collecting more data about the subscriber", "Encouraging referrals"],
-      correct: 1,
-      explanation: "Early nurture emails should deliver value and build credibility. Selling too early in a sequence breaks trust - leads need to understand and believe in the solution first.",
+      question: "A user accepts another invite to the same trial workspace on day two. What should the scheduler check?",
+      options: [
+        "Whether to send all seven days at once",
+        "Whether to erase the existing report",
+        "Whether a sequence already exists for this person and workspace",
+        "Whether the teammate opened a newsletter"
+      ],
+      correct: 2,
+      explanation: "A duplicate invitation should not restart a running sequence.",
     },
     {
       question: "What does it mean to 'suppress' a contact in a drip sequence?",
@@ -19614,10 +19624,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Consent can be express or implied when the applicable conditions are met. The message also needs sender identification and an unsubscribe mechanism.",
     },
     {
-      question: "Which of the following is a required element in every commercial email under CAN-SPAM?",
-      options: ["The sender's social media handles", "A physical mailing address for the sending organisation", "The subscriber's opt-in date and source", "An unsubscribe link that works for 60 days"],
+      question: "A 300-row list contains 18 suppressed contacts and 22 other records on hold. How many advance to message review?",
+      options: [
+        "278",
+        "260",
+        "282",
+        "300"
+      ],
       correct: 1,
-      explanation: "CAN-SPAM mandates a valid physical postal address in every commercial email. This, along with a clear unsubscribe mechanism and honest subject lines, are core compliance requirements.",
+      explanation: "Remove both disjoint groups before the final review.",
     },
     {
       question: "A company collected a customer's email through a purchase 30 months ago in Canada and never obtained express consent. Can they still legally email that customer under CASL's implied consent rule?",
@@ -19672,10 +19687,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "email/winback": [
     {
-      question: "At what point should a subscriber typically be entered into a win-back sequence?",
-      options: ["After one missed open", "After a defined period of inactivity appropriate to your sending frequency - commonly 90-180 days of no engagement", "After they click unsubscribe", "After a hard bounce"],
-      correct: 1,
-      explanation: "Win-back timing should be calibrated to your typical email frequency. A subscriber inactive for 90-180 days (for weekly senders) signals genuine disengagement worth addressing.",
+      question: "Which coffee buyer best fits a replenishment test?",
+      options: [
+        "An eligible repeat buyer well past the usual refill window",
+        "A grinder owner who last opened an email last week",
+        "A regular subscriber with a shipment already scheduled",
+        "A new buyer with an unresolved delivery complaint"
+      ],
+      correct: 0,
+      explanation: "A missed repeat order is meaningful only against a relevant purchase cycle and a current eligibility check.",
     },
     {
       question: "A win-back email's subject line reads 'We miss you - here's 20% off.' What risk does this approach carry?",
@@ -19684,10 +19704,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Leading win-back sequences with discounts can incentivise deliberate disengagement. A better approach is to re-establish value first, with discounts as a last resort for the most disengaged segment.",
     },
     {
-      question: "A subscriber receives a 3-email win-back series and does not re-engage with any of them. What is the recommended next step?",
-      options: ["Continue sending regular campaigns and hope they re-engage naturally", "Remove or suppress them from active marketing to protect sender reputation and list health", "Increase send frequency to get their attention", "Send a final aggressive discount offer"],
-      correct: 1,
-      explanation: "Continuing to mail unresponsive contacts harms deliverability. Removing or suppressing them protects inbox placement and ensures metrics reflect genuinely engaged subscribers.",
+      question: "Two equal groups record 120 and 100 returning buyers. How many additional buyers does the difference suggest?",
+      options: [
+        "100",
+        "120",
+        "20",
+        "220"
+      ],
+      correct: 2,
+      explanation: "Subtract the holdout count from the reminder count because the two groups have the same size.",
     },
     {
       question: "Which of the following is the most effective hook for the first email in a win-back series?",
@@ -19696,15 +19721,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Acknowledging the gap honestly and quickly re-establishing relevance ('here's what you missed') is more likely to rekindle interest than a threat or an overwhelming product dump.",
     },
     {
-      question: "A marketer wants to define 'dormant' using only email opens as the signal before triggering a win-back sequence. Why does the lesson say this is an unreliable approach on its own?",
+      question: "A reminder yields an estimated $240 extra contribution before a $40 campaign cost. All 120 returning buyers redeem $3. What remains?",
       options: [
-        "Open rates are always 100% accurate for every subscriber and cannot be improved on",
-        "Apple Mail Privacy Protection inflates open rates for roughly half of iOS users, so opens alone give a misleading picture of true engagement",
-        "Opens are only tracked for subscribers who have unsubscribed already",
-        "Email opens are not measurable by any ESP, so they cannot be used as a trigger at all",
+        "A $160 loss",
+        "A $140 gain",
+        "A $200 gain",
+        "A $120 loss"
       ],
-      correct: 1,
-      explanation: "The lesson recommends combining 'no click AND no purchase AND no site visit' rather than relying on opens alone, because Apple Mail Privacy Protection artificially inflates open rates for about half of iOS users, making opens an unreliable solo signal for defining dormancy.",
+      correct: 0,
+      explanation: "Redemptions cost $360, including discounts given to people who might have returned anyway. Subtract $360 and $40 from $240.",
     },
   ],
 
@@ -20348,15 +20373,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "analytics/attribution": [
     {
-      question: "A customer sees a Facebook ad, clicks a Google search ad three days later, then converts via a direct visit. Which touchpoint gets credit in a 'last-click' attribution model?",
+      question: "A checkout receipt reloads twice for the same paid order. What should the conversion table contain?",
       options: [
-        "The Facebook ad, because it initiated awareness",
-        "The Google search ad, because it showed intent",
-        "The direct visit, because it was the final touchpoint before conversion",
-        "All three touchpoints equally",
+        "One sale per page load",
+        "One sale per campaign click",
+        "One payment keyed by order ID",
+        "No payment unless the user returns"
       ],
       correct: 2,
-      explanation: "Last-click attribution assigns 100% of conversion credit to the final touchpoint before conversion - in this case the direct visit - ignoring the awareness and consideration stages.",
+      explanation: "A receipt view can repeat without a new transaction.",
     },
     {
       question: "Why is attribution described as fundamentally a 'data problem' rather than just a tracking problem?",
@@ -20450,29 +20475,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Data-driven attribution (used in GA4 and Google Ads) uses algorithmic modelling on your actual data. The catch: Google requires hundreds or thousands of conversions per month before the model is statistically reliable.",
     },
     {
-      question: "Per the lesson's playbook, if linear attribution and last-click attribution disagree on a channel's credit by more than 25 percent, what should that disagreement tell you?",
+      question: "A $120 sale follows one podcast click, two email clicks and one search click. What does email earn under linear credit per interaction?",
       options: [
-        "One of the two models has a tracking bug and should be discarded",
-        "The channel is either a discovery engine or a closer, and should be treated differently in budget decisions",
-        "The channel should be paused immediately until DDA data is available",
-        "The disagreement is meaningless because all attribution models are equally arbitrary",
+        "$24",
+        "$40",
+        "$120",
+        "$60"
       ],
-      correct: 1,
-      explanation: "The lesson's playbook treats a large delta between models as real signal: a channel that scores much higher under first/linear models is doing discovery work, while one that scores higher under last-click is closing deals, so each deserves a different budget conversation.",
+      correct: 3,
+      explanation: "Email owns two of four equal shares.",
     },
   ],
 
   "analytics/funnel-analytics": [
     {
-      question: "An e-commerce funnel shows: 10,000 visits â†’ 3,000 product views â†’ 800 add-to-carts â†’ 200 purchases. At which stage is drop-off most severe in absolute terms?",
+      question: "A paid receipt reloads twice. Which identifier should prevent the same payment being counted three times?",
       options: [
-        "Visit to product view (7,000 drop-off)",
-        "Product view to add-to-cart (2,200 drop-off)",
-        "Add-to-cart to purchase (600 drop-off)",
-        "All stages are equal in severity",
+        "Page view ID",
+        "Browser tab ID",
+        "Campaign name",
+        "Order ID"
       ],
-      correct: 0,
-      explanation: "The largest absolute drop-off (7,000 users) happens between visits and product views. Even though cart abandonment may be more strategically important, the biggest numeric leak is at the top of the funnel.",
+      correct: 3,
+      explanation: "The order identifier persists through receipt reloads. Count the confirmed order once.",
     },
     {
       question: "What is the primary purpose of a 'micro-conversion' in funnel analytics?",
@@ -20486,26 +20511,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Micro-conversions (e.g., newsletter sign-up, video play, wishlist add) signal intent and progress. Tracking them reveals which intermediate steps correlate with eventual purchase, guiding optimisation priorities.",
     },
     {
-      question: "A checkout funnel has a 65% drop-off on the payment page. Which analytical step should come FIRST before making any changes?",
+      question: "A buyer pays 24 hours and one minute after starting a 24-hour funnel. Where does this purchase belong?",
       options: [
-        "Immediately redesign the payment page based on best practices",
-        "Qualify the problem - use session recordings and heatmaps to understand what users are doing before they leave",
-        "Add more payment options, as this is always the cause of checkout abandonment",
-        "Reduce the product price to lower purchase resistance",
+        "In neither the ledger nor the funnel",
+        "In the order ledger but outside this funnel conversion",
+        "In the funnel twice because it spans two dates",
+        "In the funnel only if the receipt reloads"
       ],
       correct: 1,
-      explanation: "Analytics shows WHAT is happening; qualitative tools (heatmaps, recordings, surveys) reveal WHY. Jumping to solutions before diagnosing the cause wastes resources and may not address the real friction.",
+      explanation: "Elapsed time exceeded the specified window, but the payment is still real.",
     },
     {
-      question: "Why is it a mistake to optimise only the bottom of the funnel (e.g., checkout page) while ignoring the top?",
+      question: "A buyer pays in hour 23 but the payment event arrives in hour 26. How should a 24-hour event-time funnel handle it after refresh?",
       options: [
-        "Bottom-funnel optimisation always costs more money",
-        "A leaky top of funnel means you are feeding fewer and lower-quality prospects into the stages below, limiting how much bottom-funnel gains can achieve",
-        "Google Analytics does not track bottom-funnel events accurately",
-        "Checkout optimisation violates PCI compliance standards",
+        "Discard it using ingestion time",
+        "Create a second order",
+        "Include the conversion using the payment timestamp",
+        "Count only the page view"
       ],
-      correct: 1,
-      explanation: "Funnel stages are multiplicative. If only 1% of visitors reach the checkout, even a 50% improvement in checkout conversion yields modest gains. Fixing top-of-funnel leaks amplifies every downstream improvement.",
+      correct: 2,
+      explanation: "The payment happened inside the agreed window even though the record arrived later.",
     },
     {
       question: "Why does the lesson recommend defining a funnel using event names like `signup_completed` and `activation_event` instead of pageviews?",
@@ -21320,15 +21345,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "AI search rewards expertise and genuine utility. Shallow content that existed purely to rank for keywords is increasingly irrelevant. Deep, original, experience-backed content is both more likely to be cited and more likely to build trust that survives algorithm changes.",
     },
     {
-      question: "Per the 2024 Princeton/Georgia Tech/IIT Delhi study cited in the lesson, which content element scored the highest boost to AI citation rates?",
+      question: "Out of 20 answers, ten mention the brand and six link to it. Four do both. How many do either or both?",
       options: [
-        "Step-by-step structured content, at +15.3 points",
-        "Quotations from named experts, at +27.2 points",
-        "Defined technical terms, at +18.7 points",
-        "Generic prose and opinion without evidence, near zero impact",
+        "16",
+        "10",
+        "6",
+        "12"
       ],
-      correct: 1,
-      explanation: "The study ranked quotations from named experts as the top citation trigger at +27.2 points, ahead of statistics with sources (+25.4), primary research citations (+25.0), defined terms (+18.7), and structured content (+15.3).",
+      correct: 3,
+      explanation: "Add ten and six, then subtract the four answers counted twice.",
     },
   ],
 
@@ -21645,26 +21670,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "McKinsey's 2025 research found hybrid models, machines handling execution, humans focusing on strategy, outperform fully automated approaches by 40%.",
     },
     {
-      question: "When should you automate the final publishing step after initially running your agent in 'draft mode'?",
+      question: "A segment changes after the copy gets approved. What should the workflow do?",
       options: [
-        "After 5 successful runs without any human edits",
-        "After 20 successful runs with consistently correct output",
-        "As soon as the agent produces one perfect output",
-        "Only after a developer reviews the workflow code",
+        "Keep the old approval because the subject is unchanged",
+        "Send only to the new addresses",
+        "Let the scheduler decide based on the deadline",
+        "Pause and ask for approval of the revised package"
       ],
-      correct: 1,
-      explanation: "The lesson recommends running the agent in draft mode where every output is reviewed by a human before publishing, and only automating the final step after 20 consistently successful runs.",
+      correct: 3,
+      explanation: "Approval applies to the specified audience as well as the text.",
     },
     {
-      question: "What does a measurement of over 30% of agent outputs requiring significant human edits indicate?",
+      question: "A delivery request times out after a partial send. Which action prevents accidental repeats?",
       options: [
-        "The agent is working correctly and learning from feedback",
-        "The workflow is ready to increase automation depth",
-        "The system prompt needs improvement before deepening automation",
-        "Human reviewers are being too strict with quality standards",
+        "Reconcile delivery IDs before retrying",
+        "Resend the entire audience immediately",
+        "Change the subject and send again",
+        "Clear the log and rerun the schedule"
       ],
-      correct: 2,
-      explanation: "If more than 30% of agent outputs need significant human edits, the system prompt lacks sufficient guidance and must be improved before increasing the level of automation.",
+      correct: 0,
+      explanation: "The provider may have accepted some messages before the timeout.",
     },
     {
       question: "Per the lesson, what is the key difference between a 'fully autonomous' operating mode and an 'approval-gated' one for an agentic marketing workflow?",
@@ -23637,7 +23662,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "There is no constraint",
       ],
       correct: 1,
-      explanation: "Signup-to-activated shows the steepest drop and is the leverage point. Doubling traffic yields ~200 more paid customers; fixing activation from 20% to 40% at current traffic yields ~300 more, with no extra spend.",
+      explanation: "Signup-to-activated shows the steepest drop and is the leverage point. Doubling traffic yields ~150 more paid customers but needs double the spend; fixing activation from 20% to 40% at current traffic also yields ~150 more, with no extra spend.",
     },
     {
       question: "Goldratt's five focusing steps include: identify the constraint, exploit it, subordinate everything else to it, elevate it, and then what?",
@@ -24780,7 +24805,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A fair creative test isolates only the visual creative while holding all other variables constant, same budget, same duration, same ad copy, same product offer. Changing multiple variables makes it impossible to know what actually caused any performance difference.",
     },
     {
-      question: "Why does whitelisting (running ads through a creator's account) often improve click rates by 20-40%?",
+      question: "Why does whitelisting (running ads through a creator's account) often improve click rates?",
       options: [
         "Creator accounts get lower CPMs due to Meta's algorithm preference for small accounts",
         "The creator's account has existing social proof and engagement history, making the ad appear like an organic post",
@@ -24818,12 +24843,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What happened to Discovery Ads and Video Action Campaigns when Google launched Demand Gen?",
       options: [
         "They were deprecated and deleted with no migration path",
-        "Discovery Ads were replaced in March 2024; Video Action Campaigns were absorbed in July 2025",
+        "Discovery campaigns were auto-upgraded by March 2024; Video Action Campaigns began upgrading in July 2025",
         "They were merged into Performance Max campaigns",
         "They continued running alongside Demand Gen as separate campaign types",
       ],
       correct: 1,
-      explanation: "Discovery Ads were officially replaced by Demand Gen in March 2024, and Video Action Campaigns were absorbed into Demand Gen in July 2025, existing campaigns were auto-migrated.",
+      explanation: "Google auto-upgraded the remaining Discovery campaigns to Demand Gen between January and March 2024, and began upgrading Video Action Campaigns to Demand Gen in July 2025, with the final upgrades by April 2026.",
     },
     {
       question: "Which bidding strategy should you use when launching a new Demand Gen campaign with limited conversion data?",
@@ -25681,37 +25706,37 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Generative Engine Optimisation (GEO) is the specific discipline of optimising content to be cited by AI answer engines. It sits on top of traditional SEO rather than replacing it.",
     },
     {
-      question: "Why does ChatGPT Browse favour pages that already rank well in traditional organic search?",
+      question: "Which condition does Google identify for a page to support its generative search features?",
       options: [
-        "Because ChatGPT has a direct partnership with Google",
-        "Because ChatGPT Browse essentially queries Bing when web search is on",
-        "Because ChatGPT only indexes pages with high domain authority scores",
-        "Because ChatGPT uses the same embedding model as Perplexity",
+        "The page is indexed and eligible for a search snippet",
+        "The site has an AI-only sitemap",
+        "The page includes exactly five FAQs",
+        "The domain has a paid search campaign"
+      ],
+      correct: 0,
+      explanation: "Indexing and snippet eligibility are prerequisites. They cannot guarantee inclusion.",
+    },
+    {
+      question: "An answer links to your guide but the user stays in the answer interface. What can you verify?",
+      options: [
+        "The user visited the page twice",
+        "A citation occurred, but there is no evidence of a referral visit",
+        "An organic conversion occurred",
+        "The link is broken"
       ],
       correct: 1,
-      explanation: "ChatGPT Browse queries Bing under the hood when web search is enabled, so pages with strong traditional SEO that rank well on Bing are automatically more visible to ChatGPT.",
+      explanation: "Displaying a source and navigating to it are separate events.",
     },
     {
-      question: "Which tool is described as an exception among AI platforms because every citation it produces is a clickable link that shows up in GA4 referral traffic?",
+      question: "A public help page and a pricing table disagree about seat limits. What is the most useful repair?",
       options: [
-        "ChatGPT",
-        "Claude",
-        "Perplexity",
-        "Gemini",
+        "Add a second conflicting comparison table",
+        "Update only the date on the help page",
+        "Confirm the effective plan rules and reconcile both sources",
+        "Hide the support link from the navigation"
       ],
       correct: 2,
-      explanation: "Perplexity is the exception, every citation it generates is a clickable link, making it the only major AI platform whose citations appear cleanly as referral traffic in Google Analytics.",
-    },
-    {
-      question: "According to the GEO vs Traditional SEO comparison in the lesson, which content format best serves Generative Engine Optimisation?",
-      options: [
-        "Long-form, keyword-dense articles",
-        "Visual-first content with embedded infographics",
-        "Structured, passage-extractable content",
-        "Short-form content under 300 words",
-      ],
-      correct: 2,
-      explanation: "GEO favours structured, passage-extractable content because AI retrieval systems extract specific passages rather than reading full articles, answers must be easy to isolate and quote directly.",
+      explanation: "Clear plan scope and dates let a reader verify which rule applies.",
     },
     {
       question: "Ahrefs compared 1,885 pages adding JSON-LD with 4,000 matched controls. What did it find for AI Mode?",
@@ -25795,15 +25820,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Whitelisted creator ads deliver 1.5–2x higher ROAS than standard brand creative on Meta and TikTok because the content looks native rather than corporate, improving audience trust and conversion rates.",
     },
     {
-      question: "A brand is writing a creator brief and debates how much creative direction to give. What does strong creator brief strategy recommend including?",
+      question: "A and C need eleven of twelve available hours. What should the team verify before adding a third creator?",
       options: [
-        "Exact script, visual direction, and approved hashtags",
-        "One core message, mandatory disclosures, and a hard no-list, nothing else",
-        "Detailed shot list, brand voice guide, and caption template",
-        "Platform-specific formatting rules and a required call-to-action phrase",
+        "Only the third creator’s follower count",
+        "Actual review time and audience overlap",
+        "Whether all partners use identical scripts",
+        "How many unrelated audiences can be added"
       ],
       correct: 1,
-      explanation: "A loose brief covering only the core message, FTC/ASA compliance disclosures, and hard no-list outperforms tight scripts because creators know their audience's tone, over-directing forces corporate content through a trusted channel, killing engagement.",
+      explanation: "Production capacity and incremental audience both constrain the roster.",
     },
     {
       question: "When vetting a creator with 200K Instagram followers showing 1% engagement, what does this signal?",
@@ -25841,15 +25866,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "social/dark-social-strategy": [
     {
-      question: "According to RadiumOne research, what percentage of all online sharing happens via dark social?",
+      question: "A new copy button produces more clicks but fewer tagged visits. What can you conclude?",
       options: [
-        "40%",
-        "60%",
-        "84%",
-        "92%",
+        "More recipients read the page",
+        "More readers copied the content, while fewer tagged arrivals were observed",
+        "The new version doubled private messages",
+        "All direct traffic belongs to the test"
       ],
-      correct: 2,
-      explanation: "RadiumOne's research found that dark social accounts for 84% of all online sharing, meaning referral and public social metrics only capture the remaining 16%.",
+      correct: 1,
+      explanation: "A copy action cannot confirm delivery or a visit.",
     },
     {
       question: "Why does dark social traffic appear as 'direct traffic' in analytics tools?",
@@ -25898,48 +25923,48 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "social/linkedin-thought-leadership": [
     {
-      question: "Which two signals dominate the 2026 LinkedIn algorithm when determining how widely to distribute a post?",
+      question: "Which interview prompt is most likely to reveal a useful trade-off?",
       options: [
-        "Follower count and post frequency",
-        "Dwell time and early engagement velocity",
-        "Profile completeness and connection count",
-        "Hashtag usage and post length",
+        "Walk me through the last setup session that failed",
+        "Do you agree onboarding matters?",
+        "Which slogan should we repeat?",
+        "How many posts should we publish?"
+      ],
+      correct: 0,
+      explanation: "A specific past incident exposes decisions, constraints and consequences.",
+    },
+    {
+      question: "Three of five observed users skipped the tour. Which claim is supported?",
+      options: [
+        "Most customers always skip tours",
+        "Three people in those five sessions skipped it",
+        "Removing all guidance will increase sales",
+        "Sixty percent of all prospects dislike tours"
       ],
       correct: 1,
-      explanation: "LinkedIn's 2026 algorithm prioritizes dwell time (how long readers stay on a post) and early engagement velocity (comment and reaction speed in the first 60 minutes) over vanity metrics like follower count.",
+      explanation: "The observation describes that sample. Larger claims need more evidence.",
     },
     {
-      question: "Document carousels generate 278% more engagement than which other content format on LinkedIn?",
+      question: "Why include an administrator who still needs setup help in the series?",
       options: [
-        "Text-only posts",
-        "LinkedIn newsletters",
-        "Native video",
-        "Polls",
+        "To remove the need for evidence",
+        "To prove all customers prefer tours",
+        "To show where the original recommendation stops working",
+        "To repeat the first post in a new format"
       ],
       correct: 2,
-      explanation: "Document carousels (PDF-based swipeable posts) outperform native video by 278% because each swipe registers additional dwell time, which is a primary algorithmic signal.",
+      explanation: "An exception gives readers the boundary conditions of the advice.",
     },
     {
-      question: "Why should URLs never appear in a LinkedIn post body?",
+      question: "Which response supplies the best lead for a follow-up interview?",
       options: [
-        "External links get flagged as spam by LinkedIn moderators",
-        "LinkedIn throttles posts with external links to keep users on-platform",
-        "Links break the formatting of document carousels",
-        "The algorithm penalizes posts longer than 300 characters",
+        "A single emoji",
+        "An unrelated job request",
+        "An unqualified repost count",
+        "A practitioner describes a different result and their conditions"
       ],
-      correct: 1,
-      explanation: "LinkedIn deliberately suppresses reach for posts containing external links because those posts push users off-platform. Moving URLs to the first comment bypasses this throttling.",
-    },
-    {
-      question: "Personal profiles outperform company pages on LinkedIn by approximately what multiple in organic reach?",
-      options: [
-        "2x",
-        "4x",
-        "8x",
-        "12x",
-      ],
-      correct: 2,
-      explanation: "Personal profiles outperform company pages by 8x in reach because LinkedIn algorithmically suppresses brand pages, making executive or founder posting far more valuable for B2B pipeline generation than a corporate content calendar.",
+      correct: 3,
+      explanation: "Contrasting conditions give the next post a concrete question to investigate.",
     },
     {
       question: "Per the lesson, what is the core function of a LinkedIn newsletter that makes it different from a standard feed post?",
@@ -28887,12 +28912,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What is the '60/40 rule' referenced in the lesson, and where does it come from?",
       options: [
         "60% digital ads, 40% traditional media, based on a Nielsen study",
-        "Roughly 60% brand, 40% performance marketing, based on Binet and Field's analysis of 996 IPA case studies",
+        "Roughly 60% brand, 40% performance marketing, based on Binet and Field's analysis of hundreds of IPA case studies",
         "60% of budget to email, 40% to social media",
         "A rule requiring 60% of spend go to experiments",
       ],
       correct: 1,
-      explanation: "Les Binet and Peter Field's analysis of 996 IPA case studies found roughly 60% brand / 40% performance maximizes combined short-term and long-term profit, and it remains the most cited effectiveness benchmark.",
+      explanation: "Les Binet and Peter Field's analysis of hundreds of IPA case studies found roughly 60% brand / 40% performance maximizes combined short-term and long-term profit, and it remains the most cited effectiveness benchmark.",
     },
     {
       question: "In the lesson's three-tier budgeting framework, what is Tier 3 ('Experiments') meant to fund?",
@@ -28909,12 +28934,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "According to Gartner's 2026 findings cited in the lesson, how does AI readiness affect a company's marketing spend as a percent of revenue?",
       options: [
         "AI readiness has no measurable effect on marketing budget size",
-        "Organizations with mature AI capabilities allocate 8.9% of revenue to marketing, above the 7.8% average, and the top 9% with fully optimized AI averaged 11%",
+        "Organizations with mature AI capabilities allocate 8.9% of revenue to marketing, above the 7.8% average",
         "AI-mature companies cut marketing budgets in half because AI replaces most marketing labor",
         "AI readiness only affects the brand-versus-performance split, not total spend",
       ],
       correct: 1,
-      explanation: "The lesson's Callout notes AI-mature organizations allocate 8.9% of revenue to marketing versus the 7.8% average, and the top 9% with fully optimized AI averaged 11%, showing teams that prove AI-driven efficiency win bigger budgets, not smaller ones.",
+      explanation: "The lesson's Callout notes AI-mature organizations allocate 8.9% of revenue to marketing versus the 7.8% average, showing teams that prove AI-driven efficiency win bigger budgets, not smaller ones.",
     },
   ],
   "fundamentals/marketing-org-chart": [
@@ -30718,23 +30743,23 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say about the gap between virtual event registration and actual attendance?",
       options: [
         "Registration and attendance are essentially the same number",
-        "Roughly half of virtual registrants never watch the live stream, so registration counts should not be reported as attendance",
+        "Many virtual registrants never watch the live stream, so registration counts should not be reported as attendance",
         "Virtual attendance always exceeds registration due to shared links",
         "Attendance data cannot be tracked for virtual events",
       ],
       correct: 1,
-      explanation: "The lesson warns against reporting registration counts to leadership as attendance, since the gap between 'signed up' and 'showed up and stayed' is often 50%.",
+      explanation: "The lesson warns against reporting registration counts to leadership as attendance, since the gap between 'signed up' and 'showed up and stayed' can be large.",
     },
     {
-      question: "How long does the lesson say the average remote viewer stays engaged before disengaging?",
+      question: "What does Bizzabo's platform data, cited in the lesson, show about average virtual viewing time?",
       options: [
         "2-3 hours",
-        "25-30 minutes",
+        "About 46 minutes per session, completing about 71% of it",
         "5 minutes",
         "The entire session, virtual viewers rarely disengage",
       ],
       correct: 1,
-      explanation: "The lesson states the average remote viewer disengages within 25-30 minutes, meaning a 45-minute keynote loses most of its audience before it ends.",
+      explanation: "Bizzabo's platform data shows virtual viewers watch about 46 minutes per session and complete 71% of it on average, so part of every session goes unwatched.",
     },
     {
       question: "What trait do formats that hold virtual attention share, per the lesson?",
@@ -30759,15 +30784,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson recommends designing both experiences in parallel from the brief stage, with the virtual track getting its own moderator and screen-specific content, not a camera pointed at the stage.",
     },
     {
-      question: "Per the lesson's Salesforce Dreamforce example, what specifically did adding a virtual layer let attendees do that in-person attendance alone could not?",
+      question: "Per the lesson's HubSpot INBOUND example, how did the virtual audience compare with in-person attendance by 2024?",
       options: [
-        "Vote on which sessions would run live on the main stage",
-        "Access 400+ sessions on-demand through Salesforce+, consuming more total content and keeping the library available for months after the live event",
-        "Attend the event completely free while in-person attendees paid full price",
-        "Skip registration entirely and join sessions anonymously",
+        "Virtual attendance replaced the in-person event entirely",
+        "Roughly 12,000 attended in person while over 100,000 joined virtually, without reducing in-person turnout",
+        "Virtual and in-person audiences were about the same size",
+        "In-person attendance fell by half once the virtual track launched",
       ],
       correct: 1,
-      explanation: "The lesson notes virtual attendees got on-demand access to 400+ sessions via Salesforce+, letting them consume more content than someone walking the show floor, and the library stayed available for months, turning a 3-day event into months of ongoing reach.",
+      explanation: "INBOUND designed separate in-person and virtual experiences from the brief stage. By 2024 it drew roughly 12,000 in person and over 100,000 virtually, growing the virtual audience without cannibalizing in-person turnout.",
     },
   ],
 
@@ -30842,10 +30867,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson gives the example of a $15,000 booth fee routinely becoming a $45,000 event once hidden categories like drayage, staffing travel, and lead retrieval tech are included.",
     },
     {
-      question: "Why does the lesson say cost-per-lead ($112 average) is 'close to meaningless on its own'?",
+      question: "Why does the lesson say raw cost-per-lead is 'close to meaningless on its own'?",
       options: [
         "Because it's calculated incorrectly by most organizers",
-        "Because cost per qualified lead ($150-$500) is the number that's actually comparable against other pipeline channels",
+        "Because cost per qualified lead is the number that's actually comparable against other pipeline channels",
         "Because cost-per-lead never changes across industries",
         "Because leads captured at events are always low quality",
       ],
@@ -30904,20 +30929,20 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "events-experiential/pop-up-retail-experiences": [
-    { question: "What was the approximate size of the global pop-up retail market in 2024?", options: ["$12 billion", "$48 billion", "$132 billion", "$500 billion"], correct: 2, explanation: "The global pop-up retail market reached roughly $132 billion in 2024, growing more than 15% annually." },
+    { question: "In EventTrack's 2018 survey cited in the lesson, what share of consumers said they were likely to buy after participating in events and experiences?", options: ["15%", "40%", "85%", "100%"], correct: 2, explanation: "EventTrack 2018 found 85% of consumers said they were likely to purchase after participating in events and experiences. That is a share of consumers, not a lift in purchase likelihood." },
     { question: "Per the lesson, what should a pop-up prioritize in site selection over raw foot traffic?", options: ["Lease cost per square foot", "Cultural fit and audience density", "Parking availability", "Proximity to competitors"], correct: 1, explanation: "A smaller, audience-dense location that matches the target customer often outperforms a bigger, generic high-traffic space." },
-    { question: "How much higher is fashion pop-ups' return on marketing investment (ROMI) compared to online-only ads?", options: ["1.5x", "2x", "4.5x", "10x"], correct: 2, explanation: "Fashion pop-ups generate roughly 4.5 times higher ROMI than online-only advertising, with average ROI around 135%." },
+    { question: "Per the lesson, what is a pop-up judged on, unlike a permanent store?", options: ["Revenue per square foot", "Lease cost per unit sold", "Brand lift and content generation", "Number of products stocked"], correct: 2, explanation: "A permanent store is judged on revenue per square foot; a pop-up is judged on brand lift and the content and word-of-mouth it generates." },
     { question: "Why does the lesson argue that revenue alone undercounts a pop-up's value?", options: ["Pop-ups never make money", "Brand lift, dwell time, and social mentions capture the marketing value revenue misses", "Retail leases are too expensive", "Pop-ups only work for luxury brands"], correct: 1, explanation: "Metrics like foot traffic, dwell time, social mentions, and pre/post brand surveys capture the awareness and favorability lift that a register total doesn't reflect." },
     {
-      question: "Per the lesson, what percentage of consumers say experiential marketing makes them feel more positively about a brand?",
+      question: "Per EventTrack's 2018 survey cited in the lesson, what share of consumers said they felt more positively about brands after attending events?",
       options: [
         "51%",
         "65%",
-        "91%",
+        "Over 90%",
         "30%",
       ],
       correct: 2,
-      explanation: "The lesson cites that 91% of consumers say experiential marketing makes them feel more positively about a brand, distinct from the separate 85% figure for increased purchase likelihood after attending.",
+      explanation: "EventTrack's 2018 survey found over 90% of consumers felt more positively about brands after attending events, separate from the 85% who said they were likely to buy after taking part.",
     },
   ],
   "events-experiential/conference-speaking-thought-leadership": [
@@ -31109,7 +31134,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson explains the FTC treats 'unfair or deceptive' claims the same whether the marketer meant to mislead or was simply careless, because the harm to the consumer is identical either way.",
     },
     {
-      question: "What did the FTC's late-2025 enforcement wave against companies like Instacart, Match Group, and MediaAlpha total in consumer refunds?",
+      question: "What did the FTC's 2025 cases against Instacart, Match Group, and MediaAlpha total?",
       options: [
         "Under $10,000",
         "Around $1 million",
@@ -31117,7 +31142,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Roughly $500,000",
       ],
       correct: 2,
-      explanation: "The lesson cites the late-2025 enforcement wave as totaling well over $100 million in consumer refunds, none of which stemmed from practices the companies deliberately set out to violate the law with.",
+      explanation: "The lesson cites the FTC's 2025 cases against Instacart ($60 million), Match Group ($14 million) and MediaAlpha ($45 million) as totaling well over $100 million, each turning on practices the FTC alleged were deceptive.",
     },
     {
       question: "What practical fix does the lesson recommend for catching legal risk before a campaign ships?",
@@ -31159,11 +31184,11 @@ export const QUIZZES: Record<string, Quiz[]> = {
       options: [
         "A good-faith belief that the claim is probably true",
         "Positive customer reviews mentioning the claim",
-        "Competent, reliable evidence gathered before the claim ships, matched to the strength of the claim",
+        "A reasonable basis gathered before the claim ships, matched to the strength of the claim",
         "A disclaimer added after the ad has already run",
       ],
       correct: 2,
-      explanation: "The lesson is explicit that substantiation means competent, reliable evidence gathered before the ad runs, not a good-faith belief or evidence scrambled together after a regulator asks.",
+      explanation: "The FTC's substantiation policy requires a reasonable basis for objective claims before the ad runs (competent and reliable scientific evidence for health and safety claims), not a good-faith belief or evidence scrambled together after a regulator asks.",
     },
     {
       question: "What does the FTC's 'net impression' test evaluate?",
@@ -32550,7 +32575,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "events-experiential/event-staffing-training": [
     { question: "Who is a good fit for greeting and qualifying booth visitors?", options: ["Only the most senior executive","Someone able to open conversations and identify the next step","Only the product developer","Whoever has the most followers"], correct: 1, explanation: "Match staffing to the job rather than rank." },
-    { question: "What does the lesson identify as the single most common booth failure?", options: ["A weak pitch script", "Body language: staff facing each other, phones out, or sitting behind a table like a barrier", "Wrong swag choices", "Poor lighting"], correct: 1, explanation: "The single most common booth failure isn't a bad pitch, it's body language, staff clustered facing each other instead of the aisle, which reads as a closed circle attendees won't interrupt." },
+    { question: "What does the lesson flag as a frequent booth failure?", options: ["A weak pitch script", "Body language: staff facing each other, phones out, or sitting behind a table like a barrier", "Wrong swag choices", "Poor lighting"], correct: 1, explanation: "A frequent booth failure isn't a bad pitch, it's body language, staff clustered facing each other instead of the aisle, which reads as a closed circle attendees won't interrupt." },
     { question: "Why check the customer record before starting follow-up?", options: ["To count everyone as a new lead","To route current customers and active opportunities correctly","To remove notes","To avoid speaking with visitors"], correct: 1, explanation: "Existing relationships need coordinated follow-up." },
     { question: "Which measure helps compare booth training across similar events?", options: ["Total venue area","Qualified conversations per staffed hour","Number of chairs","Badge colour"], correct: 1, explanation: "Compare time and visitor mix before drawing conclusions about training." },
     {
@@ -33068,7 +33093,17 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "ai-marketing/automating-marketing-reports": [
-    { question: "Per Nerve Central's 2026 analysis cited in the lesson, roughly how much does a three-person marketing team waste per year on tasks automation eliminates?", options: ["$8,300", "$83,200", "$830,000", "$3,400"], correct: 1, explanation: "The lesson opens with Nerve Central's figure that a three-person marketing team wastes roughly $83,200 a year, mostly on copying data between spreadsheets and manually sending emails." },
+    {
+      question: "The ads feed covers Sunday but orders stop on Saturday. How should the weekly automation respond?",
+      options: [
+        "Enter zero Sunday orders",
+        "Hold the return calculation and notify the feed owner",
+        "Use the previous Sunday as actual revenue",
+        "Ask the narrative model to explain the decline"
+      ],
+      correct: 1,
+      explanation: "The numerator and denominator cover different periods.",
+    },
     { question: "What are the four stages of the automated reporting pipeline described in the lesson?", options: ["Design, build, test, launch", "API pulls, a data warehouse or sheet, an AI narrative step, and auto-delivery", "Collect, clean, visualize, archive", "Plan, draft, review, publish"], correct: 1, explanation: "The lesson describes the pipeline as four dominoes: API pulls, a data warehouse or spreadsheet landing zone, an AI narrative step, and auto-delivery to Slack or email." },
     { question: "What does the lesson identify as the real bottleneck in marketing reporting, even with dashboards everywhere?", options: ["Pulling the data from ad platforms", "Writing the 'what changed and why' narrative, since dashboards don't tell stories on their own", "Formatting the spreadsheet correctly", "Getting API access approved by IT"], correct: 1, explanation: "The lesson states plainly that dashboards do not tell stories and data pipes do not write summaries on their own, so the AI narrative step has to be deliberately built in." },
     { question: "In the lesson's worked example, what did the LLM's narrative say caused paid search conversions to rise 18% week over week?", options: ["A holiday sale", "The new brand-term campaign launched Thursday", "A drop in ad spend", "A competitor going out of business"], correct: 1, explanation: "The worked example's LLM-generated narrative attributed the 18% rise in paid search conversions to the new brand-term campaign launched Thursday." },

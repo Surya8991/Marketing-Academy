@@ -2,7 +2,7 @@ export const postMeta = {
   "title": "How to Run a GEO Audit",
   "description": "Audit one public page for AI search. Check what the tool can read, trace a claim to its source and rewrite an answer a customer could actually use.",
   "publishedAt": "2026-12-14",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-21",
   "author": "Surya Lokesh",
   "tags": ["ai-search", "seo"]
 };
@@ -14,6 +14,35 @@ Picture a meeting room page with beautiful photos, an enthusiastic description a
 You could spend an afternoon improving that page's score. You could also start by answering the question.
 
 A generative engine optimization (GEO) audit checks whether a search system can find, interpret and support an answer using your page. Start with one public URL and finish with an edit you can verify.
+
+<Callout type="tip" title="Key takeaways">
+
+- Write the answer a customer needs before you open any tool.
+- Confirm the page is public and indexable, then run it through the GEO Auditor.
+- Treat each score as a question to check on the page, and validate structured data separately.
+- Rewrite the passage that affects the customer's decision, then retest the published page.
+
+</Callout>
+
+<LessonFlow
+  title="The six steps of a one-page GEO audit"
+  icon="Search"
+  blocks={[
+    {
+      steps: [
+        ["Write the expected answer", "Confirm the facts before opening a tool"],
+        ["Check access", "Signed-out view, indexing and snippet eligibility"],
+        ["Run the GEO Auditor", "Note what the tool can and cannot read"],
+        ["Question each score", "Look for the passage on the page yourself"],
+        ["Rewrite the decision passage", "Put price, capacity and rules beside the action"],
+        ["Retest and record", "Run the audit again on the published URL"],
+      ],
+      symbols: ["Lightbulb", "Globe", "Gauge", "ListChecks", "FileText", "RefreshCw"],
+      loopTo: 3,
+    },
+  ]}
+  caption="Retesting sends you back to the auditor with the published page."
+/>
 
 ## 1. Write the answer you expect to find
 
@@ -86,7 +115,7 @@ Now cover the rest of the page. Can someone tell what they will pay, whether the
 
 Run the audit again on the published URL. Compare the passages the tool can now read and check whether its summary still misses the two-hour minimum.
 
-Keep the grade in perspective. The [GEO research paper accepted at KDD 2024](https://arxiv.org/abs/2311.09735) reported visibility gains of up to 40% in its benchmark experiments, with results varying by subject.
+Keep the grade in perspective. The [GEO research paper accepted at KDD 2024](https://arxiv.org/abs/2311.09735) reported visibility gains of up to 40% in its benchmark experiments, with results varying by domain.
 
 That percentage describes the researchers' experiments. It gives you no conversion between a change in this auditor's score and your odds of appearing in a live search answer.
 

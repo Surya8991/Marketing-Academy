@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Zero-Click Search",
   level: "Advanced",
-  summary: "Half of Google searches end without a click. Here's how to still win.",
+  summary: "Most Google searches now end without a click. Here's how to still win.",
   category: "seo",
   slug: "zero-click-search",
   relatedConcepts: ["aeo", "ai-overviews-geo", "schema-structured-data"],
@@ -11,13 +11,13 @@ export const lessonMeta = {
 
 A zero-click search is when someone types a question into Google, reads the answer directly on the results page, and never clicks a single link. They find out the weather, convert currencies, or learn a definition, all without visiting any website. The session ends right there.
 
-This used to be rare. Now it is the dominant outcome of search. According to SparkToro and Datos' July 2024 clickstream study, **58.5% of US Google searches** and **59.7% of EU searches** ended without a click to the open web. By the first four months of 2026, that number had climbed to **68.01% of US Google searches** (SparkToro, using Similarweb clickstream data), up 7.56 points in two years, with mobile running even higher. For every 1,000 US searches, only about 320 clicks now reach an independent website.
+This used to be rare. Now it is the dominant outcome of search. According to SparkToro and Datos' July 2024 clickstream study, **58.5% of US Google searches** and **59.7% of EU searches** ended without a click to the open web. By the first four months of 2026, that number had climbed to [**68.01% of US Google searches**](https://www.techwyse.com/news/reports-data/google-zero-click-searches-68-percent-2026) (SparkToro, using Similarweb clickstream data), up from 60.45% in 2024 on the same Similarweb panel.
 
 ## Quick Summary
 
-- Around 60-70% of Google searches end without a click, depending on query type and device, with mobile running as high as 77%
-- AI Overviews (Google's AI-generated answer summaries) now appear on roughly 48% of Google queries as of early 2026, up from around 31% in early 2025
-- When an AI Overview appears, organic click-through rates drop by roughly 60%
+- Around 60-70% of Google searches end without a click, depending on query type and device
+- AI Overviews (Google's AI-generated answer summaries) appeared on [about 48% of the keywords BrightEdge tracks](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing) in February 2026, up from about 31% a year earlier
+- [Seer Interactive measured a 61% drop](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update) in organic click-through rate on informational queries with AI Overviews (June 2024 to September 2025)
 - Rankings still matter, but SERP visibility (impressions) is now the primary metric that predicts brand value
 - The fix is not to fight zero-click, it is to become the answer Google shows
 
@@ -48,19 +48,9 @@ Each of these features intercepts the user before they reach the blue links belo
 
 ## The Numbers (So You Can Make the Case Internally)
 
-These are real figures from named research organisations, not estimates:
+Zero-click rates vary by SERP feature. Instant answers, like a calculation or a conversion, settle the query on the page, while a plain list of blue links still sends far more clicks.
 
-| Feature | Zero-click rate | Source |
-|---|---|---|
-| Direct answer boxes | ~100% | Similarweb 2025 |
-| Knowledge panels | ~90% | Similarweb 2025 |
-| AI Overviews | ~83% | Similarweb 2025 |
-| Local packs | 70-85% | Similarweb 2025 |
-| People Also Ask | 70-80% | Similarweb 2025 |
-| Featured snippets | ~60% | Similarweb 2025 |
-| Traditional results (no feature) | ~40% | Similarweb 2025 |
-
-**On mobile, the problem is much worse.** Clickstream data shows a 77% zero-click rate on mobile versus 46.5% on desktop, because mobile screens show one SERP feature before the user even scrolls.
+**On mobile, the problem has historically been worse.** Earlier clickstream studies found mobile zero-click rates well above desktop, because mobile screens show one SERP feature before the user even scrolls.
 
 ---
 
@@ -68,7 +58,7 @@ These are real figures from named research organisations, not estimates:
 
 ### 1. Traffic is decoupling from rankings
 
-A site can rank number one and still lose traffic. Why? Because a featured snippet or AI Overview sits above position one and absorbs the click. In one documented case tracked by Semrush, impressions more than doubled for a website between May 2024 and September 2025, while click-through rate fell from 1.5% to under 0.5%. More visible. Less traffic. Both at the same time.
+A site can rank number one and still lose traffic. Why? Because a featured snippet or AI Overview sits above position one and absorbs the click. [Seer Interactive found](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update) organic CTR on informational queries with AI Overviews fell from 1.76% to 0.61% between June 2024 and September 2025. More visible. Less traffic. Both at the same time.
 
 ### 2. AI Overviews are accelerating, not stabilising
 
@@ -79,11 +69,11 @@ Semrush data shows AI Overviews went from appearing on 6.49% of US desktop queri
 <InAction
   concept="Comparison content engineered for AI citation"
   companyName="HubSpot"
-  where="HubSpot's software comparison articles, head-to-head posts like 'HubSpot vs. Salesforce' rewritten for direct extraction by answer engines"
+  where="HubSpot's industry-specific software comparison articles, such as '5 best CRMs for construction businesses', rewritten for direct extraction by answer engines"
   why="Comparison searches still convert, but only when an answer engine cites your comparison instead of a competitor's."
   what="Restructured comparison posts with explicit verdict statements and clear product-vs-product criteria that AI answer engines could lift directly into a cited answer."
   benefit="AI citations for HubSpot's industry-specific comparison articles rose 642%, with a 58% increase in overall brand mentions across answer engines."
-  timeframe="June 2025 - December 2025"
+  timeframe="2025"
   date="2026"
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
 />
@@ -98,13 +88,13 @@ Not all queries are equal. Transactional searches like "buy running shoes size 1
   where="Zapier's blog and comparison content, revamped with its content agency Siege Media as AI Overviews began eroding top-of-funnel search traffic"
   why="When top-funnel blog clicks started falling to AI Overviews, chasing raw traffic alone was a losing strategy, so Zapier prioritised being the cited, visible answer instead."
   what="Rebuilt bottom-funnel comparison and how-to content for machine extraction, then paired it with digital-PR placements to stay visible across both traditional search and AI answers."
-  benefit="Zapier earned 47,200 citations in Google AI Overviews, reached 96% visibility in LLM answers for its industry queries, and generated an estimated $7.2M in traffic value, even as raw top-funnel clicks declined."
+  benefit="Zapier earned 47,200 citations in Google AI Overviews, reached 96% visibility in LLM answers for its industry queries, and saw a $7.2M increase in traffic value, even as raw top-funnel clicks declined."
   timeframe="2025-2026"
   date="2026"
   source="https://www.siegemedia.com/services/saas-geo-agency"
 />
 
-If 75-80% of searches end on the SERP, the SERP is where your brand lives. Every time Google shows your content in a featured snippet, the user reads your brand name, even without clicking. This is free brand awareness at scale. But only if you are the source Google picks.
+If around two-thirds of searches end on the SERP, the SERP is where your brand lives. Every time Google shows your content in a featured snippet, the user reads your brand name, even without clicking. This is free brand awareness at scale. But only if you are the source Google picks.
 
 ---
 
@@ -159,7 +149,7 @@ The key insight from this diagram: zero-click does not mean zero-value. When you
 <Callout type="example">
 **HubSpot, featured snippets as a brand moat (2024)**
 
-HubSpot's content team built thousands of definitional articles explicitly structured to win featured snippets. They front-loaded every article with a concise 40-60 word answer, used clear H2 question headings, and structured how-to content as numbered lists. Ahrefs' 2024 organic study showed HubSpot's blog ranking for over 1.2 million keywords and capturing featured snippets on high-intent queries like "what is a CRM" and "how to write a sales email." Even when users do not click, HubSpot's brand name appears at the top of the answer card. Their own earnings reports through 2024 showed marketing-sourced signups growing double digits, even as raw blog traffic declined. Brand visibility in zero-click results was doing the work that traffic used to do.
+HubSpot's content team built thousands of definitional articles explicitly structured to win featured snippets. They front-loaded every article with a concise 40-60 word answer, used clear H2 question headings, and structured how-to content as numbered lists. When one of those pages wins a featured snippet for a query like "what is a CRM", HubSpot's brand name appears at the top of the answer card, even when users do not click.
 </Callout>
 
 <Callout type="example">
@@ -255,7 +245,7 @@ You do not need a 20-metric dashboard. You need four numbers:
 3. **Branded search trend** (Google Trends), is your brand name being searched more over time?
 4. **Assisted conversion rate**, are zero-click impressions leading to later conversions via other channels?
 
-If impressions are rising while sessions are falling, you are not failing. The search landscape changed. The question is whether your brand is in the room when users are forming opinions, even without clicking.
+If impressions are rising while sessions are falling, you are not failing. The search landscape changed. For a worked example of choosing which page to fix first, see [what zero-click search means for your content strategy](/blog/zero-click-content-strategy). The question is whether your brand is in the room when users are forming opinions, even without clicking.
 
 <Callout type="tip">
 **Pro tip: run an entity coverage audit.**

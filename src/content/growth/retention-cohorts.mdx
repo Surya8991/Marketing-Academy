@@ -1,7 +1,7 @@
 export const lessonMeta = {
-  title: "Retention Cohorts: Measuring and Improving User Retention",
+  title: "Retention Cohorts: Diagnose Drop-Off and Test a Remedy",
   level: "Intermediate",
-  summary: "Learn how to build cohort analyses, read retention curves, and use 2025 benchmark data to improve product stickiness and reduce churn.",
+  summary: "Read the shape of a retention curve, isolate a plausible cause and design a test for the week users leave.",
 };
 
 ## Quick Summary
@@ -9,8 +9,8 @@ export const lessonMeta = {
 - A cohort is a group of users who started in the same time period; tracking them separately reveals retention patterns hidden in aggregate metrics.
 - Retention curves flatten over time; the goal is to raise the floor, not just the early slope.
 - 2025 benchmarks show NRR varies sharply by ARR tier: $1M-$10M SaaS averages 98% while $100M+ companies hit 115%.
-- Feature adoption is the strongest leading indicator: customers using 70%+ of core features retain at 2x the rate of light users.
-- Week 1 activation is the highest-leverage moment: a 5% improvement there produces roughly a 20% improvement at Week 10.
+- Feature adoption is a strong leading indicator: customers engaging with over 70% of core features are twice as likely to stay.
+- Week 1 activation is the highest-leverage moment: most users who will churn leave in the first week.
 
 ---
 
@@ -72,25 +72,19 @@ A healthy SaaS product sees its curve flatten above zero. A broken product sees 
 
 Understanding whether your retention is good requires external reference points.
 
-**NRR by ARR tier (Wudpecker, 2025 B2B SaaS report):**
+**NRR by ARR tier ([Wudpecker, 2025 B2B SaaS benchmarks](https://www.wudpecker.io/blog/retention-benchmarks-for-b2b-saas-in-2025)):**
 
 | ARR Tier | Median NRR |
 |---|---|
-| Under $1M | 91% |
 | $1M, $10M | 98% |
-| $10M, $100M | 107% |
+| $10M, $50M | 105% |
+| $50M, $100M | 110% |
 | Over $100M | 115% |
 
 NRR ([Net Revenue Retention](/learn/growth/net-revenue-retention)) above 100% means expansion from existing customers outweighs churn. Companies below $10M ARR should target 95%+ NRR before scaling paid acquisition.
 
-**Feature adoption and retention (Pendo, 2025):**
-Customers who adopt 70% or more of a product's core feature set retain at 2x the rate of customers who use fewer features. This finding shifted the growth focus from "getting users to come back" to "getting users to go deeper."
-
-**Pricing model impact (Vitally, 2025):**
-Products using usage-based pricing see 46% lower churn than equivalent flat-rate products. The mechanism is alignment: customers who pay for what they use are less likely to feel they are overpaying during low-activity months.
-
-**Early activation leverage (Pushwoosh, 2025):**
-A 5% improvement in Week 1 retention produces approximately a 20% improvement in Week 10 retention. Week 1 is the highest-leverage window in the entire retention curve.
+**Feature adoption and retention ([Wudpecker, 2025](https://www.wudpecker.io/blog/retention-benchmarks-for-b2b-saas-in-2025)):**
+Customers engaging with over 70% of core features are twice as likely to stay. This finding shifted the growth focus from "getting users to come back" to "getting users to go deeper."
 
 <Callout type="info">
 NRR and GRR measure different things. Gross Revenue Retention (GRR) can never exceed 100% because it excludes expansion revenue. NRR includes upsells and cross-sells, so it can exceed 100%. Track both: GRR reveals your churn floor, NRR reveals your revenue health.
@@ -98,59 +92,44 @@ NRR and GRR measure different things. Gross Revenue Retention (GRR) can never ex
 
 ---
 
-## Building a Cohort Table
+## Find the first week that changed
 
-A cohort table is a matrix where:
-- Each row is a cohort (users who joined in a specific month or week)
-- Each column is a time period after joining (Week 1, Week 2, etc.)
-- Each cell contains the percentage of that cohort still active
+Suppose a scheduling product replaced its weekly planning reminder. Here are two groups of 500 new workspaces, each observed for four complete weeks. A return means publishing a schedule.
 
-**Example cohort table (weekly, by signup week):**
+| Signup group | Week 1 | Week 2 | Week 3 | Week 4 |
+|---|---:|---:|---:|---:|
+| Before change | 60% | 48% | 43% | 41% |
+| After change | 61% | 35% | 31% | 30% |
 
-| Cohort | Week 0 | Week 1 | Week 2 | Week 4 | Week 8 |
-|---|---|---|---|---|---|
-| Jan W1 | 100% | 42% | 31% | 24% | 21% |
-| Jan W2 | 100% | 45% | 33% | 26% | 23% |
-| Feb W1 | 100% | 51% | 39% | 31% | 28% |
-| Feb W2 | 100% | 53% | 41% | 33% | 30% |
+Week 1 looks healthy. The first gap opens in Week 2, when a manager needs a second schedule. Check whether the publishing event changed or more seasonal users signed up before blaming the reminder.
 
-Reading down each column tells you whether retention is improving over time. If Week 4 retention is rising across successive cohorts, your product improvements are working. If it is flat or declining, they are not.
+### Test a recovery
+
+Randomly assign new workspaces to the old reminder or a version that opens a copy of last week’s schedule. Keep the delivery time fixed. Count Week 2 publishers across all assigned workspaces, including managers who ignore the message.
+
+Watch opt-outs and Week 4 publishing too. A temporary lift followed by more opt-outs is a reason to investigate fatigue. If you still need to define the denominators, [build the cohort table](/learn/analytics/cohort-analysis) first.
 
 ---
 
-## How to Run a Cohort Analysis
+## Read three possible test results
 
-### Step 1: Define your cohort event
+Write the decision before the test ends. That makes it harder to pick the most flattering explanation later.
 
-The cohort-entry event should be meaningful. Options include:
-- Account creation (broad, includes tire-kickers)
-- First value action (first post published, first file uploaded, first report generated)
-- Payment completion (most meaningful for revenue cohorts)
+| Observed pattern | Explanation to check | Next action |
+|---|---|---|
+| Week 2 recovers, Week 4 falls back | The reminder only brought a task forward | Compare schedules published over the full month |
+| Both weeks improve, complaints rise | The nudge helps some managers and annoys others | Offer control over timing and check complaints by segment |
+| Neither week improves | Repeating a schedule may be the wrong job | Ask managers who stopped what changed in the second week |
 
-For most SaaS products, "first meaningful action" produces more actionable cohorts than raw signups.
+### Trace a change in customer mix
 
-### Step 2: Define your retention event
+Imagine long-term teams return at 60% and seasonal teams at 20%. A group with equal numbers of both returns at 40%. A new group with only a quarter long-term teams returns at 30% even if neither group got worse.
 
-What counts as "retained"? This must match how your product creates value:
-- A messaging app: sent a message
-- A project tool: created or updated a task
-- An analytics product: viewed or exported a report
+Reweight the new rates using the old audience proportions. If that removes the drop, start with the acquisition mix. Rewriting the reminder for everyone would address the wrong problem.
 
-Avoid using login as the retention event. Login does not confirm value delivery.
+### Look for the missing action
 
-### Step 3: Choose your time grain
-
-- Consumer apps: daily or weekly cohorts
-- B2B SaaS: weekly or monthly cohorts
-- E-commerce: monthly or quarterly cohorts
-
-### Step 4: Segment cohorts by acquisition source
-
-A cohort table that mixes organic signups with paid traffic hides important signals. Paid cohorts often show steeper early decay than organic. Segmenting by source lets you evaluate channel quality beyond CPA.
-
-### Step 5: Look for cohort-over-cohort improvement
-
-Compare the same period (e.g., Week 4) across successive cohorts. A rising number means your product is retaining better. A flat or falling number means changes you made between cohorts have not improved retention.
+Ask a manager to describe the last time a second schedule failed to go out. If a substitute never accepted an invitation, an earlier reminder to the manager may have little effect. Test a clearer invitation for substitutes and watch the original publishing outcome.
 
 ---
 
@@ -158,15 +137,15 @@ Compare the same period (e.g., Week 4) across successive cohorts. A rising numbe
 
 ### Duolingo: DAU/MAU as a retention proxy
 
-Duolingo's Q4 2024 earnings showed DAU/MAU at 37%, up from 26% in Q4 2022. The company attributed this to streak mechanics, push notification personalization, and the "Heart" system redesign. Their cohort analysis showed that users who completed three consecutive daily sessions in Week 1 had a 3x higher 30-day retention rate than users who completed only one session.
+Duolingo's shareholder letters show its DAU/MAU ratio climbing steadily from 2022 through 2024. The company attributed this to streak mechanics, push notification personalization, and the "Heart" system redesign. Their cohort analysis showed that users who completed three consecutive daily sessions in Week 1 had a 3x higher 30-day retention rate than users who completed only one session.
 
 ### Netflix: Cohort thinking at scale
 
-Netflix's Q4 2024 added 19 million net subscribers, its largest quarter. The company's retention strategy is driven by cohort-level analysis of content consumption in the first 30 days. New subscribers who watch at least one piece of content in week one and at least three pieces by day 30 churn at roughly half the rate of subscribers who do not. This drove their investment in "Day 1 release" strategies for tent-pole content.
+Netflix [added 19 million paid net subscribers in Q4 2024](https://www.sec.gov/Archives/edgar/data/1065280/000106528025000033/ex991_q424.htm), its biggest quarter of net adds. For illustration, a streaming service could compare cohorts by how many titles new subscribers watch in their first 30 days, then test what gets more of them past that early viewing milestone.
 
 ### AI-native SaaS: The 'tourist' cohort problem
 
-Across AI-native SaaS products in 2024 and 2025, cohort analysis revealed a recurring pattern labeled the "tourist" problem: a large initial cohort signs up after a product launch or viral moment, uses the product once or twice, and disappears. Gross Revenue Retention for many AI tools started 2025 at around 27% and climbed toward 40% by mid-year as companies built onboarding flows specifically targeting tourist segments with guided first-use experiences.
+Across AI-native SaaS products in 2024 and 2025, cohort analysis revealed a recurring pattern labeled the "tourist" problem: a large initial cohort signs up after a product launch or viral moment, uses the product once or twice, and disappears. Median Gross Revenue Retention for AI-native companies [rose from 27% in January to 40% in September 2025](https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/) (ChartMogul). ChartMogul's read is that early tourists had already left, not that onboarding fixed them.
 
 <Callout type="tip">
 If your cohort table shows a large drop between Day 0 and Day 1, and then a smaller drop from Day 1 to Day 7, your acquisition funnel is attracting the wrong users. If the large drop is between Day 1 and Day 7, your onboarding is failing users who had genuine intent.
@@ -252,7 +231,7 @@ For early-stage products, PostHog or Mixpanel's free tier is enough. Do not spen
   { title: "Andrew Chen: The Power of the Retention Curve", url: "https://andrewchen.com/retention-is-king/", type: "article", free: true, note: "Foundational essay on why retention predicts growth ceiling" },
   { title: "Pendo Product Benchmarks Report", url: "https://www.pendo.io/product-benchmarks/", type: "article", free: true, note: "Feature adoption and retention correlation data" },
   { title: "Y Combinator: Cohort Retention (Startup School)", url: "https://www.youtube.com/watch?v=URiIsrdplbo", type: "video", free: true, note: "Anu Hariharan explains cohort analysis for early-stage founders" },
-  { title: "WsCube Tech, Retention & Cohort Analysis (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Retention+%26+Cohort+Analysis", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Retention Cohorts (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Retention+Cohorts", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Growth Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Growth+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Growth Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Growth+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

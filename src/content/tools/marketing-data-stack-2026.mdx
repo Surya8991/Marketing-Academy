@@ -1,16 +1,25 @@
 export const lessonMeta = {
-  title: "The Modern Marketing Data Stack in 2026",
+  title: "The Marketing Data Stack: Six Layers Explained",
   level: "Advanced",
-  summary: "A composable architecture that connects data sources to a warehouse, transforms it with dbt, and activates insights back to your ad platforms and CRM, replacing siloed point solutions with a single source of truth.",
+  summary: "Trace one customer event through collection, loading, storage, transformation, activation and reporting to locate a broken handoff.",
 };
 
-## The Old Way vs. The Composable Stack
+A finance report shows a refund, the marketing dashboard counts the original sale and an ad still targets the buyer. All three systems can be looking at the same order at different points in its journey.
 
-Ten years ago, marketing data lived in silos. Google Analytics in one dashboard, Salesforce reports in another, ad performance in Facebook Ads Manager. You exported CSVs, merged them in Excel, and made decisions on stale data.
+## Trace a refund through six layers
 
-The modern [marketing data stack](/learn/tools/marketing-data-stack) (2026) is different. Data flows through one unified warehouse. You transform it once, activate it everywhere. A marketer never touches CSV again.
+Use a fictitious order, R17. It was paid on Monday and fully refunded on Tuesday. Before choosing a vendor, ask where each team would look for the following evidence.
 
-This shift happened because cloud warehouses got cheap, ETL tools automated data movement, and reverse-ETL pushed enriched data *back* to where it's used. The result: one source of truth, no duplicated effort, and real-time activation.
+| Layer | Evidence for R17 |
+|---|---|
+| Source | Payment service records the refund |
+| Ingestion | Tuesday’s refund reaches the raw event table |
+| Warehouse | Both the sale and refund remain available |
+| Transformation | Net revenue becomes zero |
+| Activation | Eligibility changes in the campaign destination |
+| Reporting | The dashboard shows the adjustment for the agreed period |
+
+Find the first place the expected evidence disappears. If the raw refund exists but the model still shows revenue, replacing the reporting tool will leave the error intact.
 
 ## Layer 1: Source Systems
 
@@ -96,23 +105,11 @@ Example use case: Your dbt model surfaces high-propensity leads. Hightouch syncs
 
 **Segment** (founded 2011, acquired by Twilio 2021) was the original reverse-ETL tool. It's now focused on customer data platforms (CDPs) more than pure activation, but it still works.
 
-### Why Reverse ETL Matters
+### Draw the boundary between modeling and delivery
 
-<InAction
-  concept="Reverse ETL syncing experiment and churn-score data straight to ad platforms"
-  companyName="IntelyCare"
-  where="Marketing and growth team running nurse-recruitment campaigns"
-  why="Needed to run rigorous incentive experiments and build precise audiences without waiting on engineering for a fresh export every time."
-  what="Used Hightouch to sync Snowflake-modeled churn scores, CLV, and experiment cohorts directly into Google Ads, Facebook Ads, and Marketo, then ran a controlled bonus-amount experiment on the synced audiences."
-  benefit="Saved $1M annually in marketing spend, including a $260K reduction on one bonus-amount experiment alone, while growing 360% year-over-year"
-  timeframe="2020-2021"
-  date="2021"
-  source="https://hightouch.com/customers/intelycare"
-/>
+The model decides which customers qualify. A connector carries that decision into a campaign tool. Record who owns the rule and who handles delivery errors.
 
-Without reverse ETL, your activation tools live in the dark. Your Facebook Ads account doesn't know which audiences are valuable because that analysis lives in your warehouse. You have to export a CSV, upload it manually every week, or it goes stale.
-
-Reverse ETL wires your insights directly to your activation channels. You build a model once ("high-intent accounts based on engagement + firmographic data"). Every 6 hours, that audience syncs to Google Ads, LinkedIn Ads, and your email tool. Stale audiences die. You sell based on real-time intent.
+If the warehouse correctly excludes R17 but the destination still includes it, use the [reverse ETL reconciliation exercise](/learn/tools/marketing-data-stack). Keep those operational details in the sync specification so the architecture diagram stays readable.
 
 ## Layer 6: Visualization
 

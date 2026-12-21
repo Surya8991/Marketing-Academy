@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getCategory(category);
   if (!cat) return {};
   const description = clip(cat.metaDescription ?? cat.description);
-  const title = `${cat.title} Course: ${cat.lessons.length} Free Lessons`;
+  const title = cat.seoTitle ?? `${cat.title} Course: ${cat.lessons.length} Free Lessons`;
   const { images, twitter } = shareImage(title, "Course");
   return {
     title: fitTitle(title),
@@ -135,6 +135,11 @@ export default async function CategoryPage({ params }: Props) {
         <p className="text-[var(--muted-foreground)] text-base sm:text-lg max-w-2xl leading-relaxed">
           {cat.description}
         </p>
+        {cat.intro && (
+          <p className="mt-3 text-[var(--muted-foreground)] text-base max-w-2xl leading-relaxed">
+            {cat.intro}
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap gap-3 text-sm text-[var(--muted-foreground)]">
           <span className="font-medium">{cat.lessons.length} lessons</span>
           {grouped.map(({ level, lessons }) => (

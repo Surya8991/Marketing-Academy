@@ -1,12 +1,27 @@
 export const lessonMeta = {
-  title: "Attribution Models",
+  title: "Attribution Models: Split One Sale Four Ways",
   level: "Advanced",
-  summary: "First, last, linear, time-decay, data-driven, and what each lies about.",
+  summary: "Calculate first-touch, last-touch, linear and position-based credit on one path and explain why the budget recommendation can change.",
 };
 
-# Attribution Models
+# Attribution Models: Split One Sale Four Ways
 
-Every attribution model is wrong. Some are useful. This lesson is for analysts, growth leads, and CMOs who have to defend a channel mix to a CFO and need to know exactly what each model exaggerates, hides, and silently kills in the budget.
+A buyer clicks a podcast link on Monday, an email on Thursday and a search ad on Friday before placing a $120 order. Keep the buyer and sale fixed. Change just the credit rule.
+
+## Where does the $120 go?
+
+| Model | Podcast | Email | Search | Total |
+|---|---:|---:|---:|---:|
+| First touch | $120 | $0 | $0 | $120 |
+| Last touch | $0 | $0 | $120 | $120 |
+| Linear | $40 | $40 | $40 | $120 |
+| Position based, 40/20/40 | $48 | $24 | $48 | $120 |
+
+For linear credit, divide $120 by three recorded interactions. For the position rule, reserve 40% for each endpoint and share the remaining 20% across the middle touches.
+
+Now add a second email click before search. Linear gives email two of four shares, or $60. Under the position rule, the two emails split $24. A channel that generates frequent repeat clicks benefits from one convention much more than the other.
+
+These are hand calculations. Check which rules your reporting tool supports. None of the rows tells you whether the buyer would have purchased without the ad.
 
 ## What It Actually Is
 
@@ -83,7 +98,7 @@ As a check on your interpretation, list [what the model leaves out](/learn/menta
   { title: "PPC Land: Google Analytics drops three major features", url: "https://ppc.land/google-analytics-drops-three-major-features-that-will-reshape-how-marketers-track-campaigns/", type: "article", free: true },
   { title: "Cometly: First Touch vs Last Touch Attribution", url: "https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5", type: "article", free: true },
   { title: "Airbnb Q4 2022 Shareholder Letter", url: "https://news.airbnb.com/airbnb-q4-2022-and-full-year-financial-results/", type: "article", free: true },
-  { title: "WsCube Tech, Attribution Model Deep Dive (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Attribution+Model+Deep+Dive", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
+  { title: "WsCube Tech, Attribution Models (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Attribution+Models", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Analytics & Attribution", url: "https://www.youtube.com/@ODMTtelugu/search?query=Analytics+%26+Attribution", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam" },
 ]} />

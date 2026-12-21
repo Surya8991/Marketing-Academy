@@ -4,6 +4,8 @@
 
 Check a row only after the content and layout checks in the plan pass. The number after the lesson slug is the original Mermaid occurrence in that file, excluding existing custom figures. Keep that ID when editing. Line links refer to the original snapshot and can shift. If several figures share a file, compare against the original before replacing any. “Caption” means the source supplied a caption to preserve or review.
 
+**17 December update.** The [17 December lesson review](LESSON_DUPLICATE_REVISIONS_2026-12-17.md) replaced three vertical flows and one mind map with worked examples. The 517 checked items describe the original migration. The revised lessons retain 384 vertical flows, 104 horizontal flows, 11 mind maps, six sequences and eight pilot figures. The retired items are analytics/attribution #2, email/gdpr-can-spam #1, growth/reverse-trials-monetization #1 and product-marketing/category-creation #1.
+
 ## Pilot (8 complete)
 
 ### Batch P01

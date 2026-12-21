@@ -1,23 +1,17 @@
 export const lessonMeta = {
-  title: "Content Clusters & Pillar Pages",
+  title: "SEO Content Clusters: Audit Internal Links",
   level: "Intermediate",
-  summary: "The topical-authority playbook for ranking on hard terms.",
+  summary: "Map a pillar’s incoming and outgoing links, find orphan pages and resolve competing search intents before you add another URL.",
   category: "seo",
   slug: "content-clusters",
   relatedConcepts: ["keyword-research", "internal-linking", "eeat"],
 }
 
-# Content Clusters & Pillar Pages
+# SEO Content Clusters: Audit Internal Links
 
-Imagine a library where every book on cooking is scattered randomly across different floors, with no signs pointing you to related titles. That is what most websites look like to Google. A content cluster strategy fixes that. Instead of publishing isolated articles, you organize your content into hubs: one broad "pillar" page covers a major topic at a high level, and a ring of related "cluster" articles each dig into a specific subtopic. Every piece links back to the pillar and to its siblings.
+A useful tutorial appears in your XML sitemap but no guide links to it. A second tutorial gets six links for nearly the same question. Which needs a link, and which needs an editorial decision?
 
-## Quick Summary
-
-- A **pillar page** is one long, comprehensive guide on a broad topic (think "Email Marketing"), typically 3,000-5,000 words.
-- **Cluster articles** are shorter, focused pieces each covering one subtopic (think "How to Write Subject Lines").
-- Every cluster article links back to the pillar, and the pillar links out to every cluster.
-- This tight internal linking proves to Google that your site *owns* a topic, not just mentions it.
-- Sites using this model see roughly 30% more organic traffic and hold rankings 2.5x longer than sites publishing isolated posts (HireGrowth, 2025).
+An **internal link audit** compares the pages you intend to connect with the links a crawler can actually follow. If the articles are still being planned, start with an [editorial cluster brief](/learn/content/topic-clusters).
 
 ---
 
@@ -27,18 +21,13 @@ Google does not just rank pages anymore. It ranks *domains with topical authorit
 
 Publishing one article about "Instagram marketing" tells Google you covered the topic once. Publishing a pillar page on Instagram marketing, plus 15 cluster articles on Stories, Reels, Instagram ads, analytics, hashtags, and influencer outreach, that tells Google you are the authority. The difference in rankings is huge.
 
-<Callout type="info">
-**The data is clear:** A 2025 study of 50 B2B SaaS websites found that pillar-cluster architectures led to 63% more keyword rankings within 90 days and an average domain authority increase of 8 points. Sites with clear topical authority gained an average 23% in organic visibility compared to those publishing unstructured content.
-</Callout>
-
-This model was popularized by HubSpot around 2017. It has since become the standard SEO architecture for any competitive industry. Google's core updates have continued rewarding sites that cover subjects thoroughly, consistently, and credibly, right through 2026.
+This model grew out of [HubSpot's 2015 'Topics Over Keywords' research](https://blog.hubspot.com/marketing/topic-clusters-seo). It has since become the standard SEO architecture for any competitive industry. Google's core updates have continued rewarding sites that cover subjects thoroughly, consistently, and credibly, right through 2026.
 
 | Dimension | Isolated articles | Content cluster |
 |---|---|---|
 | What Google reads | "Mentioned the topic once" | "Owns the topic" |
 | Backlink flow | Stays trapped on the one page that earned it | Flows to the pillar through internal links |
-| Ranking durability | Drops fast once a competitor publishes something bigger | Holds roughly 2.5x longer |
-| AI citation odds | Baseline | Rises from about 12% to 41% with strong internal linking |
+| Ranking durability | Drops fast once a competitor publishes something bigger | Tends to hold its rankings longer |
 
 ---
 
@@ -88,13 +77,17 @@ Every time a cluster article earns a backlink (a link from another website), som
 
 ## Real Company Results
 
-### HubSpot (2017-onward)
+### HubSpot
 
-HubSpot restructured their entire blog around the pillar-cluster model starting in 2017. They converted hundreds of standalone posts into organized topic clusters. One cluster alone, built around "Instagram marketing," included 20+ articles covering Stories, ads, analytics, and organic growth. Backlinko's analysis found that HubSpot's approach helped their pillar pages consistently rank on page one for head terms that had previously been out of reach for blog content. Their SEO traffic grew dramatically as the cluster structure compounded over time.
+HubSpot restructured their blog around the pillar-cluster model, which [grew out of their 2015 'Topics Over Keywords' research](https://blog.hubspot.com/marketing/topic-clusters-seo). They converted hundreds of standalone posts into organized topic clusters. Their SEO traffic grew dramatically as the cluster structure compounded over time.
 
 ### Drift's Chatbot Hub
 
-Drift (a B2B marketing software company) built a dedicated content hub around the topic "chatbots." The hub page linked to cluster articles on chatbot examples, chatbot software comparisons, and chatbot use cases. The result: the hub attracted over 500 [inbound links](/learn/seo/link-building) (links from other websites pointing at Drift) and generates an estimated 6,400 organic visits per month. That is the power of a well-built cluster pulling links toward a central hub.
+Drift (a B2B marketing software company) built a dedicated content hub around the topic "chatbots." The hub page linked to cluster articles on chatbot examples, chatbot software comparisons, and chatbot use cases.
+
+The result, [according to Ahrefs](https://ahrefs.com/blog/content-hub): the hub attracted over 500 [inbound links](/learn/seo/link-building) (links from other websites pointing at Drift) and grew to an estimated 6,400 organic visits per month when that older article was written.
+
+That is the power of a well-built cluster pulling links toward a central hub.
 
 ### Planable (2024-2025)
 
@@ -119,40 +112,40 @@ Each cluster article targets a specific long-tail keyword (a more specific, lowe
 
 ---
 
-## How to Build One: Step by Step
+## Audit a four-page cluster
 
-### Step 1, Pick your pillar topic
+Start from the canonical URL list and crawl from the pillar without seeding the crawl with the sitemap. Compare the discovered URLs with the inventory. Starting with every URL would conceal how a visitor reaches each page.
 
-Choose a broad topic that your target audience actively searches for. It should be wide enough to support 8-15 subtopics, but focused enough to stay coherent. "Marketing" is too broad. "Instagram Reels" is too narrow. "Instagram Marketing" is about right.
+| Page | Links out to | Links in from |
+|---|---|---|
+| A. Email guide | B and C | B |
+| B. First newsletter | A | A and C |
+| C. Newsletter launch | B | A |
+| D. Import contacts | None | None |
 
-Check search volume using a free tool like Google Keyword Planner or Ubersuggest. Aim for pillar topics with 5,000+ monthly searches.
+D has no incoming link in this example. Check the rest of the site before calling it a sitewide orphan. C is reachable but has no direct path back to the overview.
 
-### Step 2, Audit what you already have
+### Inspect the actual links
 
-Most sites already have the raw material for 2-3 clusters buried in old posts. Use Ahrefs (paid) or Google Search Console (free) to find which existing articles rank for related keywords. Group them into logical clusters first before writing anything new. Retrofitting existing content into clusters often delivers faster gains than publishing brand-new articles.
-
-### Step 3, Map your subtopics
+Check [Google’s guidance on crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). A label that looks clickable might only run a script. Verify the rendered anchor has a destination and that its final URL returns the intended page.
 
 <InAction
   concept="Topical mapping to plan a whole cluster at once"
   companyName="Planable"
   where="Planable's content team, mapping subtopics for its social media management blog using Surfer's Topical Map tool"
   why="Publishing one article at a time with no map meant new posts kept overlapping old ones and competing with themselves in search results."
-  what="Generated 852 article ideas segmented into topic clusters covering the buyer journey, then scaled output from 3 articles per quarter to 30+."
-  benefit="Organic traffic grew roughly 176% in six months as the mapped cluster plan went live, while keyword cannibalization between overlapping articles dropped sharply."
+  what="Generated 852 article ideas segmented into topic clusters covering the buyer journey, then scaled output from 3 articles per quarter to 30."
+  benefit="Organic traffic grew roughly 176% in six months as the mapped cluster plan went live, and clearer keyword separation reduced cannibalization."
   timeframe="July 2024 - January 2025"
   date="2025"
-  source="https://surferseo.com/blog/social-media-saas-seo-case-study"
+  source="https://surfer.ai/blog/social-media-saas-seo-case-study"
 />
 
-List every specific question your audience has about the pillar topic. Each question is a potential cluster article. Use tools like:
-- Google's "People Also Ask" box (free)
-- AnswerThePublic (free tier)
-- Reddit and Quora threads on your topic
+### Decide whether B and C compete
 
-Aim for 8-22 cluster articles per pillar. Fewer than 8 and you have not proven topical depth. More than 22 and you may be splitting topics too thin.
+Compare their search queries, reader tasks and destination pages. If both deliver the same launch checklist, evaluate consolidation after checking links and traffic. If B teaches writing and C tests delivery, keep both and give the links precise names.
 
-### Step 4, Write the pillar page first
+A link from B to D belongs next to the step about moving an existing list. A first-time writer without contacts can continue reading uninterrupted.
 
 <InAction
   concept="A single long-form pillar page anchoring a whole cluster"
@@ -160,26 +153,17 @@ Aim for 8-22 cluster articles per pillar. Fewer than 8 and you have not proven t
   where="Backlinko's SEO Hub, a pillar page linking out to dozens of cluster articles on link building, keyword research, and technical SEO"
   why="Brian Dean built one exhaustive 'Power Page' per major topic instead of many thin posts, so every cluster article would have one obvious page to link back to."
   what="Published one comprehensive pillar page per topic, then linked every related cluster article on that topic back to it."
-  benefit="The SEO Hub ranks for over 29,000 keywords, drives more than 158,000 monthly visitors, and has earned almost 165,000 backlinks."
+  benefit="The SEO Hub ranks for over 29,000 keywords, drives more than 158,000 visitors, and has earned almost 165,000 backlinks."
   timeframe="cumulative, measured 2025"
   date="2025"
   source="https://backlinko.com/topic-clusters"
 />
 
-The pillar page covers the entire topic at a moderate depth. It does NOT go deep on every subtopic, it introduces each one and links to the cluster article for the full detail. Length target: 3,000-5,000 words. Structure it with clear H2 headers, one per major subtopic.
+### Verify the repair
 
-### Step 5, Publish cluster articles and link them up
+Add a contextual link from B to D and a path from D back to A. Run the same crawl again. D should now be two clicks from A through B. Check whether a redirect or a canonical to a different page makes that apparent improvement misleading.
 
-Each cluster article goes deep on one subtopic. It must:
-- Link back to the pillar page (with anchor text using the pillar keyword)
-- Link to 2-3 sibling cluster articles where relevant
-- Be updated from the pillar page with a direct link
-
-Backlinko's analysis of 912 million blog posts found that long-form content (3,000+ words) generates 77.2% more backlinks than shorter pieces. For cluster articles, aim for 1,500-2,500 words, enough to be thorough without competing with the pillar.
-
-### Step 6, Update and expand quarterly
-
-Pillar pages should be reviewed every 3-6 months for fast-moving topics. As you publish new cluster articles, add them to the pillar. The cluster model is never "done", it grows as your audience's questions evolve.
+Save the before and after list of source URL, anchor, destination and final status. On a later crawl, compare the missing edges before commissioning any new pages.
 
 <LessonFlow
   title="Build and maintain a content cluster"
@@ -188,12 +172,12 @@ Pillar pages should be reviewed every 3-6 months for fast-moving topics. As you 
   blocks={[
     {
       steps: [
-        "Pick the pillar topic",
-        "Audit existing content",
-        "Map subtopics",
-        "Write the pillar page",
-        "Publish cluster pages and link them together",
-        "Update quarterly",
+        "Export canonical pages",
+        "Crawl from the pillar",
+        "Compare incoming links",
+        "Inspect competing URLs",
+        "Repair meaningful paths",
+        "Repeat the crawl",
       ],
       loopTo: 3,
     },
@@ -221,17 +205,11 @@ Do not try to build 5 clusters at once. Pick your most important topic, build th
 
 ---
 
-## The AI Search Angle (2025 and Beyond)
+## Check the result over time
 
-Here is a data point worth knowing: one 2025 study found that websites with interconnected cluster structures saw their AI citation rate increase from 12% to 41%. That means AI tools like ChatGPT, Perplexity, and Google's [AI Overviews](/learn/seo/ai-overviews-geo) are significantly more likely to cite your content as a source when it is organized into clear, authoritative clusters.
+Search visibility can change for reasons unrelated to a link edit. Record the repair date and monitor the affected queries and landing URLs separately. Use the [AI Overviews lesson](/learn/seo/ai-overviews-geo) if the question concerns how a result looks in search.
 
-The reason is logical: AI systems are trained to identify authoritative, comprehensive sources. A content cluster looks exactly like what an authoritative source looks like: deep coverage of a topic, well-organized, internally consistent. Building clusters is now a dual strategy, it wins in traditional search AND in AI-driven search.
-
----
-
-## The One-Line Takeaway
-
-**Prove you own a topic with a pillar page, then prove you understand every corner of it with cluster articles, Google has no choice but to rank you.**
+**A successful repair gives a reader a working path to a genuinely different answer.**
 
 <ResourceList resources={[
   {
@@ -291,7 +269,7 @@ The reason is logical: AI systems are trained to identify authoritative, compreh
     free: false,
   },
   {
-    title: "WsCube Tech, Content Clusters & Pillar Pages (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Content+Clusters+%26+Pillar+Pages", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+    title: "WsCube Tech, SEO Content Clusters (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=SEO+Content+Clusters", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, SEO", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=SEO", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, SEO", url: "https://www.youtube.com/@ODMTtelugu/search?query=SEO", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

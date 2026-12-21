@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -356,11 +356,11 @@ Every lesson page is locked behind a quiz. There is NO `LessonQuizGate.tsx` moda
 
 Architecture:
 - **`src/components/MarkComplete.tsx`**, `locked = !quizPassed && !done`. When locked, clicking the button calls `document.getElementById("quiz-section")?.scrollIntoView()`, it scrolls to the quiz, it does NOT open a modal.
-- **`src/components/Quiz.tsx`**, the quiz section at the bottom of each lesson. On ≥80% correct (4 of 5, since Stage 10.1 — was 3 of 4 before), dispatches `QUIZ_PASSED_EVENT` via `window.dispatchEvent`. `MarkComplete` listens to `QUIZ_PASSED_EVENT` and calls `setQuizPassed(category, slug)` then `handleComplete()`.
-  - **A "Retake quiz" button is shown on EVERY finished screen** (pass, fail, and the mount-restored "Already Passed!" screen), so a learner can re-attempt any time without resetting progress. `handleRetry()` never clears the persisted pass flag (`setQuizPassed`), so a retake can never re-lock a lesson already earned, it only reshuffles and resets the in-memory `alreadyPassed` flag for a genuine fresh attempt. Do NOT gate the retake button behind `!alreadyPassed` again; that was the original behavior and it left a passed learner with no way to retake short of a full progress reset.
+- **`src/components/Quiz.tsx`**, the quiz section at the bottom of each lesson. On ≥80% correct (4 of 5, since Stage 10.1 — was 3 of 4 before), dispatches `QUIZ_PASSED_EVENT` via `window.dispatchEvent`. `MarkComplete` listens to `QUIZ_PASSED_EVENT` and calls `setQuizPassed(category, slug)` to unlock the button. Only the learner’s **Mark as complete** click calls `handleComplete()`.
+  - **The retry action is available on every finished screen** (Try Again after failure, Retake quiz after a pass or a restored pass), so a learner can re-attempt any time without resetting progress. `handleRetry()` never clears the persisted pass flag (`setQuizPassed`), so a retake can never re-lock a lesson already earned, it only reshuffles and resets the in-memory `alreadyPassed` flag for a genuine fresh attempt. Do NOT gate the retake button behind `!alreadyPassed` again; that was the original behavior and it left a passed learner with no way to retake short of a full progress reset.
   - **The full per-question review (correct option + explanation for every question) renders on BOTH the pass and fail screens**, not just fail. It's gated on `!alreadyPassed && selections.length === totalQuestions` (a fresh attempt just completed), so the mount-restored "Already Passed!" screen, which has no per-question answers to show, correctly omits it. Answer-reveal-only-after-submission (Stage 1.2) is unchanged: the review still never appears mid-quiz.
 - **`src/lib/quizzes.ts`** exports `getQuizPassed`, `setQuizPassed`, `QUIZ_PASSED_EVENT` (re-exported from events.ts), `QUIZ_PASS_KEY_PREFIX`, `quizStorageKey`, and `QUIZZES`. `setQuizPassed` writes `ma_quiz_pass_{category}_{slug}` to localStorage.
-- All 516 lessons have entries in `QUIZZES`, never remove entries or make `QUIZZES[key]` return undefined for a registered lesson.
+- All 642 canonical lessons have entries in `QUIZZES`, never remove entries or make `QUIZZES[key]` return undefined for a registered lesson.
 - Do NOT add `hasQuiz` prop back to `MarkComplete`, it was removed because all lessons now have quizzes.
 - Do NOT create `LessonQuizGate.tsx`, `handleGatePass()`, or `onPass` callback, these do not exist.
 
@@ -1066,3 +1066,26 @@ Use `MindMap` for grouped concepts and `LessonSequence` for exchanges in lesson 
 ### Rule 96 — Only the route owns graded lesson quizzes
 
 Five lessons previously had a second quiz in MDX. A one-question pass could unlock completion and make the five-question quiz look passed after a reload. Author `<PracticeCheck questions={[...]} />` without category or slug for inline questions. Keep it independent of quiz storage, review, XP and completion events. Do not add `<Quiz>` or `id="quiz-section"` to lesson MDX. Use `node --import tsx --test tests/lesson-reader.test.ts` to check the lesson inventory and heading aliases.
+
+### Rule 97 — A client-filtered hub must still server-render every internal link, and a generic lesson title invites a Google canonical merge
+
+From a Search Console coverage audit (2026-12-17, `docs/TECHNICAL_SEO_AUDIT_2026-12-17.md`): canonicals and index tags were already correct across the site, but two real crawlability defects were feeding "crawled – currently not indexed" and "duplicate, Google chose different canonical."
+
+- **Hub pages that filter client-side still have to put every destination link in the server HTML.** The `/projects` hub server-rendered only the first 9 of 807 project links (the rest lived inside the `"use client"` `ProjectsClient`), so ~798 project pages had no inlink anywhere except the sitemap and sat un-indexed. The fix is a plain server-rendered index of all links on the hub itself (`src/app/projects/page.tsx`, "Browse all N projects"). `tests/seo-data.test.ts` now asserts the projects hub links every catalog project. When a hub renders a filtered/paginated subset client-side, add a crawlable full list in the server component. Glossary/interview/compare hubs already do this; tools links out externally so it has no internal pages to index.
+- **A near-synonym lesson title gets merged by Google even when the body is distinct.** `social/content-calendar` ("Building a Content Calendar") was merged against `content/editorial-calendar` purely on title/skeleton similarity, despite being a fully social-specific lesson. The fix is a distinct `lessonMeta.title` (retitled "Building a Social Media Content Calendar", kept in sync with `curriculum.ts`) plus an explicit cross-link framing the two as complementary. When two lessons share a near-synonym title and the shared Quick-Summary/Playbook skeleton, differentiate the title and opening and cross-link them — the title is the strongest de-duplication signal.
+- **Thin utility pages do not belong in the index.** `/tracks/[slug]/quiz` pages are `noindex, follow` and omitted from the sitemap directory, so crawl budget flows to the lessons. Keep thin gate pages out of the sitemap whenever you mark them noindex.
+
+### Rule 98 — Match the reader heading to the catalog and verify project anchors
+
+The lesson reader displays `lessonMeta.title`. The MDX component map hides Markdown H1s. A change to the Markdown heading alone will leave the visible title unchanged. Keep the export, any authored H1, curriculum entries, tracks and project labels consistent. An alternate listing uses the source lesson’s title.
+
+Run `node --import tsx --test tests/seo-data.test.ts tests/projects-data.test.ts` after a rename. The first checks titles. The second checks the actual heading IDs used by practice projects and track milestones. If a section moves, verify that its replacement still teaches the referenced task. Refresh lesson dates from Git history after committing MDX changes.
+
+### Rule 99 — Fact-check claims against the fetched source, and fix every copy of a figure
+
+The December pilot fact-checked 60 lessons and found 241 problems in 589 claims (41%): wrong figures, statistics credited to sources that never published them and case studies whose outcomes their own source contradicts. A source link proves only that a page exists. Verify a claim only after fetching the page in the same run and quoting the matching passage. Treat search snippets, memory and secondary stat roundups as unverified.
+
+A lesson figure often reappears in `src/lib/quizzes.ts`, the catalog summary in `src/lib/curriculum.ts`, `ResourceList` notes and `src/lib/projects/<category>.ts`. Fix every copy. Change quiz text only; never reorder options or change `correct` (Rule 40). When agents work in parallel, let each edit only its own lessons and apply shared-file edits centrally. Reports and fix logs live in `docs/fact-check/`.
+
+Put search-result wording in `src/lib/lesson-seo.ts`, not in `lessonMeta`. A snippet change is not a content update and should not change `dateModified` (Rule 83). Visible titles stay matched to the catalog (Rule 98).
+

@@ -1,17 +1,15 @@
 export const lessonMeta = {
-  title: "LLM Optimization (LLMO)",
+  title: "LLM Optimization: Check Brand Facts Across Languages",
   level: "Advanced",
-  summary: "Getting cited inside ChatGPT, Claude, Perplexity, and Gemini answers.",
+  summary: "Trace a product claim across owned pages and community sources, then investigate language-specific differences in AI answers.",
   category: "seo",
   slug: "llmo",
   relatedConcepts: ["ai-overviews-geo", "aeo", "ai-search-ranking"],
 }
 
-# LLM Optimization (LLMO)
+# LLM Optimization: Check Brand Facts Across Languages
 
-LLM Optimization is the practice of getting your brand, product, and content named inside the answers that ChatGPT, Claude, Perplexity, and Gemini write for users. When someone asks "what's the best email tool for a small SaaS?", the answer is no longer ten blue links. It's a paragraph that names three or four companies.
-
-LLMO is the work of becoming one of those companies.
+A French answer says your product offers weekend support. A German answer says it runs only on weekdays. Check what the sources actually promise before changing a page.
 
 ## Quick Summary
 
@@ -112,26 +110,9 @@ Investopedia ranks first on Google for "what is a Roth IRA" and is consistently 
 
 ## The 7-Step LLMO Checklist
 
-### Step 1, Open your doors to AI crawlers
+### Step 1, Check access for the service you are evaluating
 
-Check your robots.txt file right now. Many brands accidentally blocked [AI crawlers](/learn/seo/llms-txt-ai-crawler-management) in 2023 as a "protect our content" reflex. If GPTBot, ClaudeBot, PerplexityBot, and Google-Extended are disallowed, nothing else in this checklist matters.
-
-```
-# Allow AI crawlers - add to robots.txt
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-```
-
-The blocking side of this has real, measured cost. A 2025-2026 study by Rutgers Business School and The Wharton School found publishers who blocked AI crawlers via robots.txt lost about 7% of weekly human traffic within six weeks (23% monthly among the largest publishers), with no measurable drop in how often they were still cited elsewhere. Blocking mostly just hurts you.
+Review [AI crawler controls](/learn/seo/llms-txt-ai-crawler-management) with the site owner. Separate public search access from permissions for training and preserve deliberate restrictions. [Google’s AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) describes its own search features. Other services can use different controls.
 
 <Callout type="warning">
 Set your expectations on `llms.txt` correctly. Adoption is real, Stripe, Zapier, Anthropic, Cloudflare, and Vercel all publish one, but measured impact so far is close to zero: one 2026 audit found 97% of published `llms.txt` files receive zero AI requests, and a separate OtterlyAI test recorded only 0.1% of AI bot visits targeting the file directly. Publish it if it's cheap for your stack, a curated Markdown map of your key pages is harmless, but treat robots.txt access and on-page structure as the two levers that actually move citations, not this one.
@@ -160,21 +141,22 @@ Rewrite your headers as natural-language questions. Not "Email Marketing Feature
 
 Use AlsoAsked or AnswerThePublic to find the exact question forms people use.
 
-<InAction
-  concept="Answer question-shaped queries"
-  companyName="HubSpot"
-  where="HubSpot's own marketing blog, on a new FAQ glossary covering top-of-funnel terms like 'what is marketing automation?'"
-  why="Their AEO team noticed awareness-stage buyers phrase every query as a direct question, and generic feature pages weren't shaped to answer any of them."
-  what="Built a dedicated FAQ glossary with concise definitions, related questions, and links into relevant product features for each entry."
-  benefit="Citation share for these terms rose 60 percentage points and brand visibility for awareness-stage prompts increased 35 percentage points"
-  timeframe="June-December 2025"
-  date="2026-04-14"
-  source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
-/>
+### Run a two-language source check
+
+Use the same product, plan and buyer question in each language. Ask a fluent reviewer to confirm the prompts are equivalent. Record the exact answers and follow every source link.
+
+Suppose the current help center promises weekday support on Basic. An old French announcement describes a weekend pilot. The German page already lists the permanent schedule.
+
+- Verify the applicable market and plan with the product owner.
+- Date the pilot announcement and link to the current support policy.
+- Update the translated help page if it lacks the plan restriction.
+- Repeat the questions later and flag answers that still cite the pilot.
+
+Keep accuracy and visibility separate. A prominent mention with the wrong opening hours can send a buyer to an empty support queue. Look at the [definition audit](/learn/seo/ai-overviews-geo) for a different kind of source mismatch.
 
 ### Step 5, Seed authentic off-site conversation
 
-AI models trust Reddit threads, YouTube videos, and review sites more than brand websites. Encourage honest reviews on G2, Reddit, and Stack Overflow.
+Check public conversations for recurring questions or old claims. Participate transparently and follow each community’s disclosure rules.
 
 Build a YouTube presence or support creators who cover your category. Ahrefs' 2025 data found YouTube mentions correlate 0.737 with AI search appearances.
 
@@ -219,7 +201,7 @@ Track your LLM visibility with these methods:
 
 1. **Google Analytics 4 regex filter**, Set up a custom channel group using a regex formula to capture traffic from ChatGPT, Perplexity, and other AI referrers.
 2. **Dedicated tools**, Platforms like Profound, Otterly, and Ahrefs Brand Radar now report which prompts cite your brand versus a competitor.
-3. **Manual prompt testing**, Ask ChatGPT, Perplexity, Gemini, and Claude your 10 most important buyer questions monthly. Screenshot the answers. Track whether your brand appears.
+3. **Manual prompt testing**, Ask ChatGPT, Perplexity, Gemini, and Claude your 10 most important buyer questions monthly. Screenshot the answers. Track whether your brand appears. [How to measure your brand's visibility in AI search](/blog/measure-ai-search-visibility) shows a simple way to log and score those answers.
 
 <Callout type="warning">
 **The two most common LLMO mistakes:**

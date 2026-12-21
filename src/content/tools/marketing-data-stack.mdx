@@ -1,20 +1,20 @@
 export const lessonMeta = {
-  title: "The Modern Marketing Data Stack",
+  title: "Activating Warehouse Audiences with Reverse ETL",
   level: "Advanced",
-  summary: "Integrating data warehouses (BigQuery), CDPs (Segment), and Reverse ETL (Hightouch) for real-time customer data flows.",
+  summary: "Map warehouse records to CRM contacts, test removals and retries, and reconcile one audience sync before using it in a campaign.",
 };
 
-# The Modern Marketing Data Stack
+# Activating Warehouse Audiences with Reverse ETL
 
-Activating customer data across multiple channels requires a flexible, unified infrastructure. If you rely on manual CSV exports and disconnected marketing tools, your personalization efforts will stall, and your data will drift.
+The warehouse lists 1,200 eligible accounts. The CRM shows 1,260. Launching now could message people who left the audience yesterday.
 
-## Quick Summary
+**Reverse ETL** moves modeled data from a warehouse into operational tools. Your goal here is to prove that one audience arrives correctly and stays correct when records change.
 
-- The Modern Marketing Data Stack decouples data collection, storage, transformation, and activation.
-- Google BigQuery serves as the central data warehouse, acting as the single source of truth for customer data.
-- Customer Data Platforms (CDPs) like Segment collect real-time events and route them to your warehouse.
-- Reverse ETL (Extract, Transform, Load) is the process of copying data from a warehouse into marketing tools like ad networks.
-- A composable architecture keeps data in your control and avoids the limitations of traditional, packaged CDPs.
+## Define what one row means
+
+Suppose a team wants to contact trial administrators who created a project but have yet to invite a colleague. Start with one row per eligible contact and workspace. A person who manages two workspaces can appear twice.
+
+Decide whether the destination supports that relationship. If the CRM accepts only one record per contact, agree on an aggregation rule and store the relevant workspace separately. Dropping a duplicate row at random could send the wrong invitation.
 
 ## The Composable CDP Architecture
 
@@ -78,19 +78,26 @@ This setup ensures that every marketing tool works with the exact same customer 
   source="https://hightouch.com/customers/intelycare"
 />
 
-Collecting data in a warehouse is only useful if you can use it. Reverse ETL solves the activation problem.
+### Specify the sync
 
-Instead of writing custom scripts for every marketing API, you write a single SQL query in your warehouse. The reverse ETL tool read that query and writes the results to your destination tools.
+| Warehouse field | Destination | Failure rule |
+|---|---|---|
+| Stable contact ID | External ID | Quarantine missing or conflicting IDs |
+| Eligible workspace | Context for the invitation | Require exactly one selected workspace |
+| Invitation eligible | Campaign membership | Remove on exit |
+| Model timestamp | Last evaluated | Reject an older update |
 
-For example, you can query BigQuery for users who have spent over 1,000 dollars but have not purchased in 30 days. Hightouch then syncs this list directly to your Meta Ads account.
+[Customer.io’s reverse ETL documentation](https://docs.customer.io/integrations/data-in/connections/reverse-etl/about-reverse-etl/) illustrates how the destination action determines the data a sync needs. Updating a profile and recording a new event have different consequences on a retry.
+
+### Reconcile a test run
+
+Pause downstream sending and use a test audience. Add one eligible row, run the sync twice and check that it produces one membership. Invite the colleague and confirm the membership disappears. Some connections update existing rows but do nothing when a row vanishes from the source.
+
+Back to the 1,200 records. If 30 eligible IDs are missing, the two systems share 1,170. The destination therefore contains 90 extra IDs, even though the net difference was only 60. Compare IDs in both directions.
 
 <Callout type="tip">
-When setting up reverse ETL syncs, always enable consent filters. Ensure you exclude any users who have opted out of marketing cookies or data sharing.
+Keep a suppression in the destination even when the next warehouse snapshot shows an older eligible state. Test this before any replay and pause the campaign if permission data is stale.
 </Callout>
-
-This automation runs on a schedule or triggers in real-time. It eliminates the need for manual CSV exports and keeps your ad targeting fresh.
-
-It also improves ad network match rates. Pushing first-party data like hashed emails to ad platforms helps algorithms identify and target your users more accurately.
 
 ## Case Study 1: Gorgias (2024 Stack Modernization)
 
@@ -121,21 +128,16 @@ By utilizing a composable stack, they scaled customer lifetime value across mill
 - **Writing ad-hoc integrations.** Building custom API connections for every new marketing tool increases maintenance costs.
 - **Neglecting warehouse costs.** Running complex, unoptimized queries every hour in BigQuery can lead to high cloud bills.
 
-## Key Takeaways
+## Release the audience
 
-- Use a central data warehouse like BigQuery as your single source of truth for all customer records.
-- Deploy a composable CDP architecture to keep control of your data and reduce vendor lock-in.
-- Use reverse ETL to automate the sync of customer audiences from your warehouse to your ad managers.
-- Always implement consent management filters in your data flows to comply with privacy regulations.
-- Enrich your ad platform audiences with first-party data to improve match rates and lookalike performance.
-- Clean and model your data in the warehouse before activating it in your front-facing marketing tools.
+Save the expected set, the exceptions and the last successful run time. Start with a small test group. If you see a duplicate invitation, pause delivery before replaying the sync. Replaying the same event can send a second message even when the contact count stays unchanged.
 
 <ResourceList resources={[
   { title: "Google BigQuery Fundamentals Course", url: "https://cloud.google.com/training", type: "course", free: true },
   { title: "Segment Developer Documentation", url: "https://segment.com/docs", type: "docs", free: true },
   { title: "Hightouch Reverse ETL Playbook", url: "https://hightouch.com/playbooks", type: "article", free: true },
   { title: "Nando's Loyalty Integration Case Study", url: "https://hightouch.com/customers/nandos", type: "article", free: true },
-  { title: "WsCube Tech, The Modern Marketing Data Stack (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=The+Modern+Marketing+Data+Stack", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Activating Warehouse Audiences with Reverse ETL (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Activating+Warehouse+Audiences+with+Reverse+ETL", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Marketing Tools", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Marketing+Tools", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Marketing Tools", url: "https://www.youtube.com/@ODMTtelugu/search?query=Marketing+Tools", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

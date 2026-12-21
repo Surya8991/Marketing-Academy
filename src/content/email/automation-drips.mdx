@@ -1,118 +1,128 @@
 export const lessonMeta = {
-  title: "Automation and Drip Flows",
+  title: "Email Drip Campaigns for Trial Onboarding",
   level: "Intermediate",
-  summary: "The flows every business should have running to convert, onboard, and retain subscribers automatically.",
+  summary: "Write a seven-day onboarding sequence for a trial user, choose the right delay for each message and stop reminders when the user succeeds.",
   category: "email",
   slug: "automation-drips",
 };
 
-# Automation and Drip Flows
+# Email Drip Campaigns for Trial Onboarding
 
-## What It Is
+A new trial user has seven days to create a first report. What would you send on day three if the report is still blank?
 
-[Email automation](/learn/email/automation-flows) is the practice of sending pre-written messages to subscribers based on triggers, actions they take (or don't take), rather than on a fixed broadcast schedule. A drip flow is a sequence of those automated emails spaced out over time, designed to move someone from one stage of the customer journey to the next without any manual effort after the initial setup.
+A **drip campaign** is a sequence of messages scheduled relative to an event such as signup. A Monday signup and a Thursday signup can receive the same lessons three days apart.
 
-A regular campaign sends once to a selected audience. An automated flow can start separately for each eligible subscriber when they meet the entry condition.
-
-The underlying mechanism is a trigger-action model: a subscriber takes (or skips) a defined action, and the system fires a specific email after a set delay. Triggers can be behavioural (browsing a product page, completing a purchase, clicking a specific link), time-based (three days after signup), or property-based (subscription anniversary, birthday, plan tier change). The sophistication of your automation stack determines how granular these triggers can get, but even basic tools like Mailchimp, ConvertKit, or Klaviyo support the core flows that produce most of the revenue.
+Start with a single clock and one task. Once you need to choose between a cart reminder, a welcome offer and a post-purchase message, use [branching email flows](/learn/email/automation-flows).
 
 ## Real-World Example
 
 <Callout type="example">
-In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent.
+[Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) attributed 37% of 2024 email sales to automated messages. A reminder reaches people who have already taken an action, so that figure alone cannot tell you what a new drip will add.
 </Callout>
 
 ## Why It Matters
 
 - **Repeatability.** Build the welcome sequence once, then check its links and offers regularly.
 - **Timing.** A recent action tells you when a reminder could be relevant.
-- **Measurement.** Test the reminder against a group that receives no reminder to estimate extra purchases.
-- **Revenue without headcount**: Small teams can run sophisticated multi-touch nurture programs that would otherwise require a dedicated employee to manage manually.
-- **Subscriber experience**: Relevant, timely emails feel helpful rather than intrusive. Sending the right message at the right moment builds trust faster than any newsletter calendar can.
-- **Deliverability protection**: Suppressing inactive subscribers through win-back and sunset flows keeps your sender reputation strong, which benefits every email you send.
+- **Measurement.** Check whether the sequence helps more users share a report before their trial expires.
 
-## How It Works
+### Handle a second signup
 
-There are five flows that every business, regardless of size or industry, should have running. Build them in priority order to capture the highest-impact moments first.
+Suppose a teammate sends a second invitation while the original trial is running. Check the workspace ID before restarting the schedule. Restarting on every invitation could send the first lesson three times to the same person.
 
-**Flow 1: [Welcome Series](/learn/email/welcome-series)**
+If the user joins a second workspace, check what the message promises. A tip about the account may only be needed once. Instructions for sharing a specific report belong to the workspace that contains it.
 
-Start when someone joins the relevant list. Deliver the promised resource and tell the subscriber what comes next.
+## Write the sequence backwards
 
-**Flow 2: Abandoned Cart (e-commerce) or Lead Nurture (B2B/SaaS)**
+Imagine a reporting app for small agencies. A trial user has succeeded when they share a working report with a teammate. Opening your email is a poor substitute for that event.
 
-For a shop, test a reminder with a link to the saved cart and a follow-up the next day for eligible shoppers who still have not purchased. [Mailchimp’s abandoned cart guidance](https://mailchimp.com/help/create-abandoned-cart-customer-journey/) explains the trigger and setup.
+Write the final request first. “Send your teammate a report” needs a saved report, which needs a data source. That dependency gives you the order of the messages.
 
-For a software trial, send a setup tip first and follow up if the user still needs help completing the first task. Stop that reminder once they finish.
+| Time since signup | Subject | One action | Skip when |
+|---|---|---|---|
+| Immediately | See a report before connecting your accounts | Open a sample report | Already viewed |
+| Day 1 | Try your first chart with sample data | Save a chart | Chart saved |
+| Day 3 | Put your weekly numbers in one place | Save a report | Report saved |
+| Day 6 | Who needs this report on Monday? | Share a report | Report shared |
 
-**Flow 3: Post-Purchase Onboarding**
+This is a practice schedule. Choose the interval by watching how long real users take to complete each step. A team that meets weekly may need more time than someone working alone.
 
-Triggered on first purchase or first login. Goals: reduce buyer's remorse, accelerate time-to-value, and earn a review or referral. A typical sequence: order confirmation (immediate), shipping notification (on dispatch), delivery confirmation plus usage tips (on delivery), day-7 check-in with helpful resources, and day-14 review request. For SaaS, replace shipping steps with product activation milestones.
+### Draft the day-three email
 
-**Flow 4: Re-engagement (Win-back)**
+**Subject.** Put your weekly numbers in one place.
 
-Triggered when a subscriber has not opened or clicked in 90 days. Three-email sequence: a 'we miss you' email with a compelling reason to return, a second email offering a specific incentive, and a final 'last chance' email before suppression. Suppressing genuinely inactive contacts protects deliverability. Skipping this flow is one of the most common causes of list decay.
+> You saved a chart on Tuesday. Open it and choose **Add to report**. Give the report a name your teammate will recognize, such as “Friday signups.”
+>
+> **Open your saved chart**
 
-**Flow 5: Browse or Content Abandonment**
+Use that copy only if a chart exists. If the user has yet to create one, offer the sample chart instead. In the actual email the button should open the right workspace, even after sign-in.
 
-Triggered when a subscriber visits a specific product or content page but does not convert. One or two emails referencing what they looked at and answering the implied question or objection. This flow is often overlooked by businesses that only run cart abandonment, yet it targets an earlier and often larger pool of high-intent visitors.
+The [welcome series](/learn/email/welcome-series) may already deliver the sample report. Check the inbox of a test account and remove that step here if it would send twice.
 
 <VerticalFlow
   title="How a drip campaign adapts"
   icon="Mail"
   nodes={{
-    "A": "Subscriber Joins List",
-    "B": "Welcome Series\n5 emails over 12 days",
-    "C": "Converted?",
-    "D": "Post-Purchase Onboarding\n5 emails over 14 days",
-    "E": "Lead Nurture\n5-7 emails over 21 days",
-    "F": "Active after 90 days?",
-    "G": "Ongoing Broadcasts\nplus Behaviour Triggers",
-    "H": "Win-back Flow\n3 emails over 14 days",
-    "I": "Re-engaged?",
-    "J": "Suppress and Sunset",
-    "K": "Browse Abandonment\n1-2 emails on intent signal",
-    "L": "Cart Abandonment\n3 emails over 72 hours"
+    "A": "Trial starts",
+    "B": "Day 0 • Sample report",
+    "C": "Report already shared?",
+    "D": "End onboarding",
+    "E": "Day 1 • Save a chart",
+    "F": "Report saved?",
+    "G": "Day 6 • Invite a teammate",
+    "H": "Day 3 • Save a report",
+    "I": "Saved before day 6?",
+    "J": "Offer setup help and stop",
+    "K": "Check sharing status again",
+    "L": "End trial reminders"
   }}
-  decisions={["C","F","I"]}
+  decisions={["C","F","I","K"]}
   edges={[
     ["A","B"],
     ["B","C"],
     ["C","D","Yes"],
     ["C","E","No"],
-    ["D","F"],
     ["E","F"],
-    ["F","G","Yes"],
+    ["F","K","Yes"],
     ["F","H","No"],
     ["H","I"],
-    ["I","G","Yes"],
+    ["I","K","Yes"],
     ["I","J","No"],
-    ["G","K"],
+    ["K","G","Still unshared"],
+    ["K","L","Shared"],
     ["G","L"]
   ]}
 />
 
-## Common Mistakes
+## Test the clock before you turn it on
 
-<Callout type="warning">
-**Mistake 1, Triggering flows on time alone, not behaviour.** Sending Email 3 of a welcome series seven days after signup regardless of what the subscriber has done misses the point. If they already purchased on day two, they should exit the welcome flow and enter the post-purchase onboarding sequence. Most platforms support conditional branching and flow exits, use them, or you will email buyers like they are still prospects.
+Make three test accounts. Advance each through the schedule in a test environment and keep a log of the message due, the product event and the actual send.
 
-**Mistake 2, No suppression logic between flows.** Running a re-engagement flow against someone who bought last week, or firing a [cart abandonment](/learn/email/abandon-cart) email to someone who has already completed checkout on a different device, damages both deliverability and trust. Every flow must have clear exit conditions defining who leaves the sequence early and why. Failing to suppress active subscribers from re-engagement flows is one of the most common causes of list churn and spam complaints.
-</Callout>
+- **Maya** shares her report on day two. Her day-three and day-six messages should both disappear.
+- **Dev** signs up twice with the same account. The second signup should leave the original schedule intact.
+- **Jo** opts out while a message is waiting. Check permission again at delivery and suppress the queued marketing email.
+
+Test the boundary too. If Dev saves at 08:59 and the event arrives at 09:04, a 09:00 reminder can be wrong even when the rule looks correct. Compare event time with ingestion time before changing the copy.
 
 <Callout type="tip">
-Map your flows on paper before building them in your email platform. Draw the trigger, each email, the delay, and every branch condition. This takes 20 minutes and prevents the most expensive automation mistakes, flows that fire in the wrong order, conflict with each other, or leave subscribers stuck in loops. A visual map also makes it far easier to hand off to a team member or agency later without losing institutional knowledge.
+A stale reminder is often a data problem. Open the event log and compare the account ID on the saved report with the ID on the queued message.
 </Callout>
 
-## The One-Line Takeaway
+## Did the sequence help?
 
-**A useful flow has a trigger, a clear purpose and a reason to stop.**
+In a practice test, randomly assign 400 eligible trial accounts equally to onboarding emails or the usual in-app guidance alone. Both groups still receive essential account messages and the same in-app guidance.
+
+By day seven, 52 of the 200 emailed accounts have shared a report. In the other group, 44 of 200 have done so. The observed rates are 26% and 22%, a difference of four percentage points.
+
+That is eight additional shares in this sample. Check uncertainty and complaints before expanding the program. A click on the button tells you the link worked, while the share event tells you whether the customer got somewhere.
+
+**Before scheduling another email, name the unfinished task that would justify it.**
 
 <ResourceList resources={[
   { title: "Omnisend: Email Marketing Statistics 2025", url: "https://www.omnisend.com/blog/email-marketing-statistics/", type: "article", free: true, note: "Benchmark data on automation revenue share, open rates, and conversion by flow type" },
   { title: "Klaviyo: Abandoned Cart Email Best Practices", url: "https://www.klaviyo.com/blog/abandoned-cart-email", type: "article", free: true, note: "Data-backed guide to building the highest-converting e-commerce flow" },
   { title: "Mailchimp: Email Drip Campaign Examples and Best Practices", url: "https://mailchimp.com/resources/email-drip-campaign-examples/", type: "article", free: true, note: "Platform-agnostic overview of drip flow strategy with real examples" },
-  { title: "WsCube Tech, Drip Email Campaigns (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Drip+Email+Campaigns", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel (4M+ subscribers) - search for email automation tutorials" },
+  { title: "WsCube Tech, Email Drip Campaigns for Trial Onboarding (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Email+Drip+Campaigns+for+Trial+Onboarding", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel (4M+ subscribers) - search for email automation tutorials" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials - search for the lesson topic" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam" },
 ]} />

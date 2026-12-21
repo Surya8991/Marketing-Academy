@@ -626,7 +626,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
               severity: "moderate",
               whyItMatters:
                 "The lesson states only the first two lines show before See More, and scene-setting openers underperform questions, bold claims, or pattern interrupts.",
-              lessonRef: "the-posting-workflow-that-converts",
+              lessonRef: "prepare-a-page-post",
               owner: "you",
             },
           ],
@@ -671,7 +671,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
               severity: "cosmetic",
               whyItMatters:
                 "The post has a strong hook, no link in the body, short paragraphs, and hit 9 comments within 60 minutes, which the lesson identifies as the strongest signal for the algorithm's distribution boost (3+ commenters in 60 minutes).",
-              lessonRef: "how-the-algorithm-works-in-2025",
+              lessonRef: "prepare-a-page-post",
               owner: "you",
             },
           ],
@@ -730,7 +730,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-topic-selection",
           concept: "Topic selection using the problem-proof-prompt framework",
-          lessonAnchor: "the-posting-workflow-that-converts",
+          lessonAnchor: "prepare-a-page-post",
           theoryRecap:
             "The lesson's Step 1 framework: pick a problem your buyer has, share a counterintuitive or data-backed insight (the proof), end with a question or observation that invites a comment (the prompt).",
           question:
@@ -760,7 +760,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-hook",
           concept: "Writing a hook that earns the See more click",
-          lessonAnchor: "the-posting-workflow-that-converts",
+          lessonAnchor: "prepare-a-page-post",
           theoryRecap:
             "The lesson's Step 2 says only the first two lines show before 'See more,' and these lines need a gap, a reason to click, questions and bold claims outperform scene-setting.",
           question:
@@ -789,7 +789,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-3-no-link-body",
           concept: "Posting without links in the body",
-          lessonAnchor: "the-posting-workflow-that-converts",
+          lessonAnchor: "prepare-a-page-post",
           theoryRecap:
             "The lesson's Step 4 states posts with no external URL in the body avoid the roughly 40% reach penalty; the link goes in the first comment instead.",
           question:
@@ -818,9 +818,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-4-engagement-seeding",
           concept: "Seeding engagement in the first 60 minutes",
-          lessonAnchor: "how-the-algorithm-works-in-2025",
+          lessonAnchor: "prepare-a-page-post",
           theoryRecap:
-            "The lesson's algorithm stages show posts with 3+ commenters in the first 60 minutes get a 3.5x distribution boost; comments from distinct users are the strongest signal, stronger than reactions or shares.",
+            "Plan for useful questions and replies after publication. Treat the first hour as your response window, with no guaranteed distribution boost.",
           question:
             "Name 3 specific people (by role, not by name) who should be notified to comment within the first hour, and what you'll ask each one.",
           toolName: "LinkedIn Campaign Manager",
@@ -835,7 +835,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "3 specific, relevant people are notified within minutes of publishing, and every resulting comment gets a reply.",
           unhealthy: "The post is published and left alone, hoping the algorithm finds an audience on its own.",
           interpret:
-            "3+ distinct commenters in 60 minutes is the strongest single signal in the algorithm's Stage 3, and it does not happen by accident.",
+            "Inviting relevant perspectives can reveal objections. Count useful replies separately from total reactions.",
           soWhat: [
             {
               symptom: "No plan for who comments in the first hour",

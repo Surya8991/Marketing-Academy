@@ -1992,7 +1992,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-pillar-scoping",
           concept: "Choosing a pillar topic broad enough for 15-25 subtopics",
-          lessonAnchor: "step-1-choose-your-core-topics",
+          lessonAnchor: "decide-which-questions-deserve-a-page",
           theoryRecap:
             "Step 1 of the playbook says a good pillar topic is broad enough to spawn 15-25 subtopics but narrow enough that one site can realistically cover everything; 'marketing' is too broad, 'email marketing' is a pillar, 'email subject lines' is a cluster.",
           question:
@@ -2024,7 +2024,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-funnel-mapping",
           concept: "Segmenting cluster topics by funnel stage",
-          lessonAnchor: "step-3-segment-by-funnel-stage",
+          lessonAnchor: "map-the-readers-stage",
           theoryRecap:
             "Step 3 says every cluster topic gets tagged Awareness, Consideration, or Decision, and a healthy cluster has content at all three stages; an Awareness-only cluster gets traffic but not conversions.",
           question:

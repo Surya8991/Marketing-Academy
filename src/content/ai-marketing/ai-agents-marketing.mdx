@@ -1,12 +1,25 @@
 export const lessonMeta = {
-  title: "AI Agents for Marketing",
+  title: "Build an AI Marketing Agent: Tools, Memory and Stop Rules",
   level: "Advanced",
-  summary: "How autonomous AI agents plan, act, and iterate across multi-step marketing tasks, from campaign research to ad publishing, without a human approving every step.",
+  summary: "Design a read-only research agent, trace its tool calls and test what happens when evidence runs out.",
 };
 
-# AI Agents for Marketing
+# Build an AI Marketing Agent: Tools, Memory and Stop Rules
 
-In 2025, 79% of organizations report some level of [agentic AI](/learn/ai-marketing/agentic-marketing-workflows) adoption, and the global AI agents market hit $7.6 billion. The question is no longer whether agents will transform marketing, it is whether your team will be running them or competing against teams that are.
+Build a small research assistant that can answer one question. Which plans on a public pricing page include exports? A useful first version gives you a trace you can check against the page.
+
+## Trace a single run
+
+[Anthropic’s engineering guide](https://www.anthropic.com/engineering/building-effective-agents) distinguishes predefined workflows from agents that choose their own next steps. If a single lookup always answers the question, a fixed workflow will do.
+
+Try a harder case where pricing links to a separate feature matrix.
+
+1. Give the agent a reader restricted to the public pricing and feature pages. Keep the page address, retrieval date and exact evidence together in memory.
+2. Read the pricing page. Suppose it names three plans but says nothing about exports. Record the missing field for each plan.
+3. Follow the matrix link. If it confirms exports on Pro alone and leaves the other cells blank, return “confirmed on Pro, unknown on the others.”
+4. Stop after two reads. Test a missing matrix link and a contradictory plan name. In either case, the output should flag the gap.
+
+Once the trace works, decide [which actions need approval](/learn/ai-marketing/agentic-marketing-workflows) before giving the agent any way to publish.
 
 ## Quick Summary
 
@@ -191,7 +204,7 @@ When an agent makes a mistake, it will likely make the same mistake again unless
   { title: "AutoGen by Microsoft - Agent Orchestration Docs", url: "https://microsoft.github.io/autogen/", type: "docs", free: true, note: "Official docs for one of the leading multi-agent orchestration libraries" },
   { title: "AI Agents in LangGraph - DeepLearning.AI Short Course", url: "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/", type: "course", free: false, note: "Hands-on course on building agent workflows by Andrew Ng" },
   { title: "Top 10 AI Marketing Agents Transforming Campaigns in 2025", url: "https://superagi.com/top-10-ai-marketing-agents-transforming-campaigns-in-2025-real-world-use-cases/", type: "article", free: true, note: "SuperAGI overview of marketing agent use cases with real examples" },
-  { title: "WsCube Tech, AI Agents for Marketing (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AI+Agents+for+Marketing", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Build an AI Marketing Agent (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Build+an+AI+Marketing+Agent", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, AI in Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=AI+in+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, AI in Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=AI+in+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

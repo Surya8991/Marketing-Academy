@@ -1,7 +1,7 @@
 export const lessonMeta = {
-  title: "Optimizing for Google AI Mode",
+  title: "Google AI Mode: Test a Multi-Turn Search Journey",
   level: "Intermediate",
-  summary: "Learn how Google AI Mode selects and cites sources, and what to change in your content to get cited, not just ranked.",
+  summary: "Follow a buyer through successive search questions and verify whether linked pages support the changing constraints.",
   category: "seo",
   slug: "ai-mode-search-optimization",
   relatedConcepts: ["ai-overviews-geo", "eeat", "schema-structured-data"],
@@ -15,7 +15,7 @@ A buyer might start with “Which CRM works for a small team?” and then ask �
 
 ## The Zero-Click Reality You Can't Ignore
 
-[Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) studied browsing activity from 900 US adults in March 2025. Users clicked a traditional result on 8% of visits with a Google AI summary and 15% of visits without one.
+In March 2025, [Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) observed Google browsing by 900 US adults. Traditional links received clicks on 15% of visits without an AI summary, compared with 8% when a summary appeared.
 
 Those figures cover ordinary results pages with and without summaries. To measure AI Mode, record citations and traffic separately instead of applying the summary figures to a different interface.
 
@@ -38,19 +38,25 @@ Give readers a quick answer and enough evidence to check it. Try four edits.
 AI Mode can cite any section of your page independently. A strong FAQ section at the bottom of an article can earn a citation even if the article overall ranks on page 3.
 </Callout>
 
-## How to Structure Content for AI Mode Citations
+## Follow a buyer through three turns
 
-<InAction
-  concept="Direct declarative answers"
-  companyName="HubSpot"
-  where="A rebuilt FAQ glossary answering awareness-stage definitional queries like 'what is marketing automation?'"
-  why="AI Mode and AI Overviews both extract passages, not pages, so a glossary entry that opens with a direct one-sentence answer is far easier to lift and cite than one that opens with context."
-  what="Rewrote glossary entries so each began with a plain declarative definition before any elaboration, as part of a broader AEO push covering Google AI Overview, Gemini, ChatGPT, and Perplexity."
-  benefit="Citation share for the glossary content increased 60%, and brand visibility for awareness-stage AI prompts rose by 35 percentage points."
-  timeframe="2025-2026"
-  date="2026"
-  source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
-/>
+Imagine an office manager comparing meeting room systems. In a single AI Mode conversation, the buyer adds a constraint each time. Keep the full conversation so you can see when the answer loses an earlier requirement.
+
+| Turn | Buyer question | Evidence to look for |
+|---|---|---|
+| 1 | Which room displays work with shared calendars? | Compatibility documentation |
+| 2 | Which of those also run without a power socket nearby? | Supported network power and hardware requirements |
+| 3 | What would ten of them cost for a year? | Unit price, recurring license and any required accessories |
+
+### Verify the final recommendation
+
+Suppose the answer quotes $200 per display and $5 per month per room. Ten displays cost $2,000 and twelve months of licenses add $600. The first-year subtotal is $2,600 before installation or accessories.
+
+Open the linked pricing page. If the $5 license applies only to an unsupported model, flag the recommendation even when the arithmetic is right. Add a model-specific pricing note to the product documentation if that distinction is missing.
+
+Repeat the final question in a new conversation with all constraints spelled out. A different shortlist is worth recording. It cannot tell you by itself which page change caused the difference.
+
+## How to Structure Content for AI Mode Citations
 
 Structure is where most existing content fails. Long paragraphs bury citable facts. Vague headings like 'Things to Consider' give AI systems nothing to anchor a citation to.
 
@@ -137,7 +143,7 @@ Start with the pages that already receive impressions and retest the same questi
   { title: "Google Search Central, Schema Markup Docs", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data", type: "docs", free: true, note: "Official structured data implementation reference" },
   { title: "HubSpot AEO Case Study, How HubSpot Became the #1 CRM in AI Search", url: "https://blog.hubspot.com/marketing/hubspot-aeo-case-study", type: "article", free: true, note: "Real, quantified citation-rate results from restructuring FAQ and product pages for AI Mode and AI Overviews" },
   { title: "Ahrefs, We Tracked 1,885 Pages Adding Schema (2026)", url: "https://ahrefs.com/blog/schema-ai-citations/", type: "article", free: true, note: "Controlled study showing generic schema alone barely moves AI citations" },
-  { title: "WsCube Tech, Optimizing for Google AI Mode (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Optimizing+for+Google+AI+Mode", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Google AI Mode (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Google+AI+Mode", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, SEO", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=SEO", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, SEO", url: "https://www.youtube.com/@ODMTtelugu/search?query=SEO", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

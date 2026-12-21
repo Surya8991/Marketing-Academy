@@ -2,7 +2,7 @@
 
 A free, structured marketing education site — from complete beginner to advanced practitioner across every major discipline. No paywalls, no sign-up, no email required.
 
-**Live:** https://marketing-academy-roan.vercel.app
+**Live:** https://academy.suryalokesh.com
 
 ## Quick start
 
@@ -13,7 +13,7 @@ npm run dev     # http://localhost:3000
 
 ## What's inside
 
-642 lessons across 21 disciplines. Each lesson includes a short quiz and learning resources. Hindi, Tamil, and Telugu options include direct picks where available and labeled YouTube channel searches elsewhere.
+642 lessons across 21 disciplines. Each lesson links to related lessons in the text and includes a short quiz and learning resources. Practice questions give feedback without changing quiz progress. Hindi, Tamil, and Telugu options include direct picks where available and labeled YouTube channel searches elsewhere.
 
 Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email & Lifecycle, Analytics, Tools, Psychology, Copywriting, CRO, Brand Strategy, Product Marketing, AI in Marketing, Mental Models, PR & Communications, Events, Affiliate Marketing, Leadership & Career, and Legal & Compliance.
 
@@ -79,11 +79,15 @@ public/        Static assets, PWA manifest, service worker
 
 - [Sitemap](src/app/sitemap/page.tsx) at `/sitemap` provides a searchable directory with expandable lesson, project and glossary groups. It shares [one inventory](src/app/sitemap/directory.ts) with [`/sitemap.xml`](src/app/sitemap.ts). Update that inventory when adding public routes. The comparison hub and both sitemaps read `src/lib/comparisons.ts`.
 
-- The [SVG authoring guide](docs/LESSON_SVG_PLAN.md) and [checklist](docs/LESSON_SVG_CHECKLIST.md) cover all 517 migrated diagrams. In lesson MDX use `LessonFlow` for ordered blocks, `VerticalFlow` for connected nodes, `MindMap` for grouped concepts and `LessonSequence` for exchanges. The [diagram components](src/components/diagrams/) share an [icon registry](src/components/diagrams/diagram-icons.ts). The [graph layout](src/lib/vertical-flow.ts) tracks branches, joins and loops. Tests check [blocks](tests/lesson-flow.test.ts), [graphs](tests/vertical-flow.test.ts), [icons and participants](tests/lesson-diagrams.test.ts).
+- The [SVG authoring guide](docs/LESSON_SVG_PLAN.md) and [checklist](docs/LESSON_SVG_CHECKLIST.md) record the original 517 migrations. The December lesson revisions replaced four diagrams with worked examples. In lesson MDX use `LessonFlow` for ordered blocks, `VerticalFlow` for connected nodes, `MindMap` for grouped concepts and `LessonSequence` for exchanges. The [diagram components](src/components/diagrams/) share an [icon registry](src/components/diagrams/diagram-icons.ts). The [graph layout](src/lib/vertical-flow.ts) tracks branches, joins and loops. Tests check [blocks](tests/lesson-flow.test.ts), [graphs](tests/vertical-flow.test.ts), [icons and participants](tests/lesson-diagrams.test.ts).
 - The [lesson reader](docs/LESSON_READER_REVIEW.md) provides [ungraded practice](src/components/PracticeCheck.tsx), one graded quiz per lesson and article-based reading progress. The [lesson MDX overrides](src/components/LessonResources.tsx) apply [responsive tables and code controls](src/components/LessonExamples.tsx). Use `ExampleLink` for copyable URLs and `PracticeCheck` for inline questions. [Reader tests](tests/lesson-reader.test.ts) protect quiz ownership and saved fragments.
 
+- The [lesson revision report](docs/LESSON_DUPLICATE_REVISIONS_2026-12-17.md) maps 32 overlapping pairs to distinct exercises. The [title check](tests/seo-data.test.ts) compares each lesson’s exported title with the curriculum, tracks and project listings.
 - [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
+- [Technical SEO audit](docs/TECHNICAL_SEO_AUDIT_2026-12-17.md) reads the live Search Console coverage drilldowns: canonicals and index tags are already correct, so the fixes are crawlability — track-quiz pages are `noindex` and out of the sitemap, and the `/projects` hub server-renders all project links rather than only the first nine.
 - Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.
+- `src/lib/lesson-seo.ts` holds search-only titles and meta descriptions for lessons, keyed by canonical `category/slug`; categories use `seoTitle` and `metaDescription` in `src/lib/curriculum.ts`. Visible lesson titles stay unchanged. `tests/lesson-seo.test.ts` checks keys and lengths.
+- `docs/fact-check/` holds lesson fact-check reports and fix logs. [PILOT_SUMMARY.md](docs/fact-check/PILOT_SUMMARY.md) has the results, [QUEUE.md](docs/fact-check/QUEUE.md) the remaining lessons and [GEMINI_FACTCHECK_PROMPT.md](docs/fact-check/GEMINI_FACTCHECK_PROMPT.md) the prompt for external checks.
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
 - `scripts/narrate-blog.py` generates narration locally. `src/lib/article-audio.ts` checks each post against `src/lib/blog-audio.json` before `src/app/blog/ArticleAudio.tsx` offers its MP3. Regenerate edited posts using the [local audio workflow](docs/BLOG_AUDIO_RESEARCH.md#local-workflow).
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.

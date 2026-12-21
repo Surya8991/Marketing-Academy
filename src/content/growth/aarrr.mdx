@@ -9,7 +9,7 @@ export const lessonMeta = {
 
 # AARRR: Pirate Metrics
 
-In 2025, the average B2B SaaS product activates fewer than 4 in 10 new signups. The other 6 never experience the product's core value, then disappear forever. AARRR is the framework that makes that leak visible and tells you exactly where to plug it.
+In Userpilot's 2025 sample of 62 SaaS companies, the average activation rate was 37.5%. The other 6 in 10 signups never experience the product's core value, then disappear forever. AARRR is the framework that makes that leak visible and tells you exactly where to plug it.
 
 ## Quick Summary
 
@@ -17,7 +17,7 @@ In 2025, the average B2B SaaS product activates fewer than 4 in 10 new signups. 
 - [Userpilot found an average activation rate of 37.5%](https://userpilot.com/blog/user-activation-for-saas/) across 62 companies. Decide what counts as first value before comparing your product with that benchmark.
 - Fixing one mid-funnel stage (like Activation) compounds benefits to every stage below it at zero extra acquisition cost.
 - The correct order to fix stages is: Retention first, then Activation, then Referral, then Revenue, then Acquisition last.
-- 90% of startups fail within five years, and a broken customer lifecycle is the most common root cause. [Source: Purchasely 2025](https://www.purchasely.com/blog/aarrr-framework-pirate-metrics-complete-guide-for-2025)
+- Most startups fail within their first few years, and a leaking lifecycle stage is one problem AARRR helps you spot early.
 
 ## What It Actually Is
 
@@ -34,8 +34,8 @@ Think of it as a series of doors. Every new user starts outside and must walk th
 The data on broken funnels is stark:
 
 - [Userpilot’s SaaS sample](https://userpilot.com/blog/user-activation-for-saas/) ranged from **5%** activation for financial technology products to **54.8%** for AI and machine learning products. Two products can ask very different things of new users.
-- Amplitude's 2025 benchmark data (from 2,600+ companies) found that **over 98% of users who never hit a value milestone churn within two weeks.**
-- B2B SaaS companies report an average annual retention rate of 74%, with top performers achieving net revenue retention above 120%. [SaaS Metrics Benchmarks 2025](https://www.rockingweb.com.au/saas-metrics-benchmark-report-2025/)
+- [Amplitude's 2025 data](https://amplitude.com/blog/time-to-value-drives-user-retention) found that **for half of all products, more than 98% of new users are inactive two weeks after their first action.**
+- Median net revenue retention for SaaS companies is about 101% (Benchmarkit 2024), per this [SaaS metrics benchmark roundup](https://www.rockingweb.com.au/saas-metrics-benchmark-report-2025/).
 - CB Insights' 2024 analysis of 431 failed VC-backed startups found that **43% failed due to poor product-market fit**, which almost always shows up first as low Activation and Retention, not low Acquisition.
 - Teams that fix Activation before scaling Acquisition see compounding benefits: doubling activation rate from 20% to 40% effectively doubles the throughput of every downstream stage without spending a single extra dollar on ads.
 
@@ -75,8 +75,8 @@ Activation is the moment a new user first feels the core value of your product. 
 
 Every product has a distinct [activation event](/learn/growth/activation). You have to find yours through data:
 
-- **Facebook (early days):** adding 7 friends within the first 10 days dramatically increased long-term retention.
-- **Slack:** a team that sent 2,000 messages considered itself genuinely activated.
+- **Facebook (early days):** as described by former growth lead Chamath Palihapitiya, adding 7 friends within the first 10 days dramatically increased long-term retention.
+- **Slack:** [93% of teams that had exchanged 2,000 messages were still using Slack](https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy.md), so 2,000 messages became its activation marker.
 - **Duolingo:** completing the first lesson and setting a daily streak goal is the activation milestone.
 
 If you double activation and every later conversion rate holds steady, you double the number of people who reach the end of the funnel. Check that the additional users keep coming back.
@@ -101,7 +101,7 @@ Retention measures whether users return after their first session. It is tracked
 
 Apple Fitness+ engineers retention by running recurring programs: "Time to Walk" audio experiences and "Artist Spotlight" workout series create weekly touchpoints that keep users coming back. The goal is habit formation. Once a user has a habit, churn drops sharply.
 
-For subscription products, track churn rate monthly. B2B SaaS benchmarks show average annual retention at 74%, but top performers maintain well above 85% by investing in onboarding and in-app guidance before users drift away.
+For subscription products, track churn rate monthly. Median net revenue retention sits around 101% (Benchmarkit 2024), and the strongest teams protect it by investing in onboarding and in-app guidance before users drift away.
 
 **What to track:** Day 1, Day 7, Day 30 [retention rates](/learn/growth/retention-cohorts); monthly churn rate; average sessions per week.
 
@@ -112,7 +112,7 @@ For subscription products, track churn rate monthly. B2B SaaS benchmarks show av
   companyName="Airbnb"
   where="Airbnb's growth team, redesigning their existing but under-used referral program"
   why="A first referral program launched in 2011 sat almost unused for three years, hurt by poor UX, no mobile support, and manual sharing"
-  what="A full redesign, Referrals 2.0, with mobile-first frictionless sharing (WhatsApp, Messenger), personalized invites, a double-sided reward ($25 for the guest, $75 for the host), and fraud controls"
+  what="A full redesign, Referrals 2.0, with mobile-first frictionless sharing (WhatsApp, Messenger), personalized invites, a double-sided $25 travel-credit reward, and fraud controls"
   benefit="Daily bookings and signups increased 300%, and first-time bookings grew 900% year-on-year"
   timeframe="Following the Referrals 2.0 relaunch"
   date="2014"
@@ -169,12 +169,12 @@ Run this diagnostic every month. Your bottleneck shifts as the product matures, 
 <Callout type="example">
 **Dropbox: Engineering Every Stage Deliberately (2008-2009)**
 
-Dropbox grew from 100,000 users to nearly 4 million in 15 months, a 3,900% increase, by systematically optimizing each AARRR stage:
+[Dropbox grew from 100,000 users to nearly 4 million in 15 months](https://www.slideshare.net/slideshow/dropbox-startuplessonslearned/42432071), a 3,900% increase, by systematically optimizing each AARRR stage:
 
 - **Acquisition:** A pre-launch waitlist referral program built buzz before the product was publicly available.
-- **Activation:** A 2-minute demo video explaining how file sync worked increased signups by 10% overnight.
+- **Activation:** A short demo video explained how file sync worked before people signed up.
 - **Retention:** Seamless cross-device sync made Dropbox indispensable to daily work.
-- **Referral:** Both the referrer and new user received 500MB of free storage. This two-sided incentive drove 35% of all daily signups at its peak.
+- **Referral:** Both the referrer and new user received free extra storage. This two-sided incentive drove 35% of all daily signups at its peak.
 - **Revenue:** Freemium converted heavy users to paid plans when they hit storage limits.
 
 The referral program is now a textbook example of engineered virality precisely because it cost Dropbox almost nothing (storage was cheap) while providing high perceived value to both sides.
@@ -201,7 +201,7 @@ The lesson: Activation is not a single event. It is a sequence of small wins tha
 </Callout>
 
 <Callout type="warning">
-**Using a vanity activation metric.** Defining activation as 'signed up' or 'completed onboarding' instead of 'experienced the core value' leads to misleadingly high activation numbers that do not predict retention. Slack's 2,000-message threshold and Facebook's 7-friends benchmark both measure real engagement, not just presence.
+**Using a vanity activation metric.** Defining activation as 'signed up' or 'completed onboarding' instead of 'experienced the core value' leads to misleadingly high activation numbers that do not predict retention. Slack's 2,000-message threshold and Facebook's 7-friends benchmark (as described by Chamath Palihapitiya) both measure real engagement, not just presence.
 </Callout>
 
 <Callout type="warning">
@@ -215,7 +215,7 @@ The lesson: Activation is not a single event. It is a sequence of small wins tha
 ## Key Takeaways
 
 - Compare your activation rate against your own baseline. Userpilot’s sample average of 37.5% gives context, but the action you choose can change the rate dramatically.
-- 98% of users who never hit a value milestone churn within two weeks. Your onboarding sequence is a retention investment, not just a UX detail.
+- For half of all products, more than 98% of new users are inactive two weeks after their first action (Amplitude, 2025). Your onboarding sequence is a retention investment, not just a UX detail.
 - Fix stages in this order: Retention, then Activation, then Referral, then Revenue, then Acquisition. Working the funnel in reverse prevents you from scaling a leaky bucket.
 - Every great referral loop has three parts: a trigger, a mechanic, and an incentive. None of the three happens by accident.
 - LTV-to-CAC should be 3:1 or higher. Below that ratio, growth is shrinking your business, not building it.

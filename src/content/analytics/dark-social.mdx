@@ -1,17 +1,17 @@
 export const lessonMeta = {
-  title: "Dark Social",
+  title: "Dark Social Analytics: Investigate Unattributed Visits",
   level: "Intermediate",
-  summary: "The 84% of sharing your analytics never sees, and how to stop flying blind.",
+  summary: "Use landing pages, tagged links and optional survey responses to bound what you can infer about private sharing.",
 };
 
-# Dark Social
+# Dark Social Analytics: Investigate Unattributed Visits
 
 You launch a campaign. Sales tick up. You check your analytics and see mostly "direct traffic" with no referral source. You have no idea what drove those sales. That gap has a name: dark social. It is not a threat or a hack. It is just the way most real sharing actually happens, and it is invisible to standard analytics tools.
 
 ## Quick Summary
 
 - Dark social is content shared through private channels (WhatsApp, email, DMs, Slack) where no referral data passes to your analytics
-- It accounts for roughly 84% of all online sharing, so most of your word-of-mouth is already invisible to you
+- A missing referrer leaves several possible explanations. Report the size of the unknown group.
 - Your "direct traffic" bucket in GA4 is partly a dark social bucket in disguise
 - You can partially recover attribution using UTM parameters, branded short links, and referral programs
 - The strategic response is to make your content worth sharing privately, then create friction-free ways to do it
@@ -48,24 +48,15 @@ The term "dark social" was coined by journalist Alexis Madrigal in a 2012 articl
   source="https://sparktoro.com/blog/how-much-web-traffic-is-dark-social/"
 />
 
-These numbers come from multiple industry studies:
+### Investigate a spike in direct arrivals
 
-- **84% of all online sharing** happens through dark social channels, not public social networks (RadiumOne, 2016, the original study that kicked off industry awareness)
-- **58% of all web traffic** originates from dark social sources (HubSpot)
-- **Over 75% of dark social traffic** comes specifically from email (Shareaholic)
-- **65% of social sharing** happens through private messaging channels (GWI, 2023)
-- **70% of "direct traffic"** in analytics platforms is estimated to actually be dark social, particularly for mobile users
+Suppose an article gets 300 direct entrances after a newsletter goes out. Bookmarks, copied links, stripped campaign tags and private messages can all land in that bucket. [Google Analytics describes direct traffic](https://support.google.com/analytics/answer/11242870?hl=en) in terms of missing source information.
 
-The attribution breakdown by platform is striking. Research by analytics expert Steve Lamar published on SparkToro found:
+Start with the redirect chain. You discover that 60 visits passed through a broken campaign redirect. Fix the redirect and record the affected dates. The other 240 visits still lack an explanation.
 
-- TikTok: nearly 100% of profile clicks go unattributed
-- WhatsApp, Slack, Discord: 100% unattributed
-- Facebook Messenger: 75% unattributed
-- Instagram: only 30% of clicks pass accurate attribution
-- LinkedIn: 14% attribution accuracy
-- Pinterest: 12% attribution accuracy
+Now suppose 40 of those 240 visitors answer an optional question about discovery and 12 name a colleague. Report 12 of 40 respondents. Multiplying 30% by 240 assumes the silent visitors behaved like the volunteers.
 
-This is not a small rounding error. It is the majority of your traffic.
+Keep separate columns for measured visits, self-reported discovery and unresolved source. Someone may have heard about you from a colleague and later clicked a tagged ad. Both records can be true.
 
 ## Why It Happens: The Technical Reason
 
@@ -218,7 +209,7 @@ The 45% of marketers who struggle with measuring dark social (Data and Marketing
 
 ## The One-Line Takeaway
 
-**Most of your word-of-mouth is already happening in channels you cannot see, so build content worth forwarding, then make forwarding it easy.**
+**Preserve the unknown category.** Use a source investigation to improve tracking and report survey evidence with its own denominator.
 
 <ResourceList resources={[
   { title: "The Atlantic: Dark Social (Original 2012 Article by Alexis Madrigal)", url: "https://www.theatlantic.com/technology/archive/2012/10/dark-social-we-have-the-whole-history-of-the-web-wrong/263523/", type: "article", free: true, note: "The article that named the concept - still the best starting point" },
@@ -229,7 +220,7 @@ The 45% of marketers who struggle with measuring dark social (Data and Marketing
   { title: "Rebrandly: Branded Link Management", url: "https://www.rebrandly.com", type: "tool", free: true, note: "Branded short links with click analytics" },
   { title: "Brandwatch: Social Listening and Dark Social Monitoring", url: "https://www.brandwatch.com", type: "tool", free: false, note: "Enterprise tool for tracking brand mentions across private channels" },
   { title: "Saffron Edge: How to Find Hidden Marketing Opportunities with Dark Social", url: "https://www.saffronedge.com/blog/dark-social/", type: "article", free: true, note: "Detailed breakdown of tracking methods with 2025 examples" },
-  { title: "WsCube Tech, Dark Social (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Dark+Social", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
+  { title: "WsCube Tech, Dark Social Analytics (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Dark+Social+Analytics", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Analytics & Attribution", url: "https://www.youtube.com/@ODMTtelugu/search?query=Analytics+%26+Attribution", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },
 ]} />

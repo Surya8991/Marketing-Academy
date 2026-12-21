@@ -26,6 +26,8 @@ import { getAllPosts } from "@/lib/blog";
 import { canonicalLessonId, CATEGORIES, flatLessons } from "@/lib/curriculum";
 import { projectCatalog } from "@/lib/project-catalog";
 import { TOOLS } from "@/lib/tools-directory";
+import { PROJECT_ASSIGNMENT } from "@/lib/projects-assignment";
+import { PROJECTS_INDEX } from "@/lib/projects-index";
 import { TRACKS } from "@/lib/tracks";
 import About from "@/app/about/page";
 import Blog from "@/app/blog/page";
@@ -84,7 +86,14 @@ describe("server-rendered structured data", () => {
       const rows = list.itemListElement;
       assert.ok(rows.length > 0);
       assert.equal(list.numberOfItems, total ?? rows.length);
-      if (slug === "projects" || slug === "compare") {
+      if (slug === "projects") {
+        // The hub renders a full crawlable index of every project (the JSON-LD
+        // ItemList above is only the featured subset), so assert complete link
+        // coverage instead of a 1:1 match (TECHNICAL_SEO_AUDIT_2026-12-17 §5).
+        for (const p of projectCatalog) {
+          assert.ok(html.includes('href="/projects/' + p.category + '/' + p.id + '"'), p.id);
+        }
+      } else if (slug === "compare") {
         assert.equal(rows.length, html.split('href="/' + slug + '/').length - 1);
       } else {
         assert.equal(rows.length, total);
@@ -220,11 +229,13 @@ describe("crawl directives", () => {
     assert.ok(html.includes('href="/sitemap.xml"'));
   });
 
-  it("lists public track quizzes, projects and canonical lessons once, with editorial dates", async () => {
+  it("omits noindexed track quizzes, lists projects and canonical lessons once, with editorial dates", async () => {
     const entries = await sitemap();
     const urls = new Map(entries.map(row => [row.url, row.lastModified]));
     assert.equal(urls.size, entries.length);
-    for (const track of TRACKS) assert.ok(urls.has(SITE_URL + "/tracks/" + track.slug + "/quiz"));
+    // Track-quiz pages are noindexed thin gate pages — kept out of the sitemap
+    // (TECHNICAL_SEO_AUDIT_2026-12-17 §5.1, sitemap/directory.ts).
+    for (const track of TRACKS) assert.ok(!urls.has(SITE_URL + "/tracks/" + track.slug + "/quiz"));
     for (const row of projectCatalog) assert.ok(urls.has(SITE_URL + "/projects/" + row.category + "/" + row.id));
     for (const category of CATEGORIES) {
       for (const lesson of category.lessons) {
@@ -248,6 +259,36 @@ describe("glossary", () => {
     const ids = new Set(mdxIds);
     const bad = GLOSSARY_TERMS.flatMap((t) => (t.lessons ?? []).filter((id) => !ids.has(id)).map((id) => `${t.slug} -> ${id}`));
     assert.deepEqual(bad, []);
+  });
+});
+
+describe("lesson titles", () => {
+  it("keeps the rendered lesson heading and its catalog labels in sync", () => {
+    const titles = new Map<string, string>();
+    for (const lesson of flatLessons()) {
+      const id = canonicalLessonId(lesson.categorySlug, lesson);
+      if (!titles.has(id)) {
+        // The reader uses the exported title. The MDX component map hides Markdown H1s.
+        const mdx = fs.readFileSync(path.join(CONTENT, id + ".mdx"), "utf8");
+        const title = mdx.match(/export const lessonMeta\s*=\s*\{[^}]*?\btitle:\s*("(?:[^"\\]|\\.)*")/);
+        assert.ok(title, "Missing lessonMeta.title in " + id);
+        titles.set(id, JSON.parse(title[1]));
+      }
+      assert.equal(lesson.title, titles.get(id), "Curriculum entry for " + id);
+    }
+
+    for (const track of TRACKS) {
+      for (const lesson of track.lessons) {
+        const id = lesson.category + "/" + lesson.slug;
+        assert.equal(lesson.title, titles.get(id), track.slug + " track entry for " + id);
+      }
+    }
+    for (const card of PROJECTS_INDEX) {
+      assert.equal(card.lessonTitle, titles.get(card.category + "/" + card.lessonSlug), card.id);
+    }
+    for (const [id, assignment] of Object.entries(PROJECT_ASSIGNMENT)) {
+      assert.equal(assignment.title, titles.get(id), "Project assignment for " + id);
+    }
   });
 });
 

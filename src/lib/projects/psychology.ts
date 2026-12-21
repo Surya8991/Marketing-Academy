@@ -1160,7 +1160,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Social Proof and Authority",
           lessonAnchor: "why-marketers-care-20242025-examples",
           theoryRecap:
-            "The lesson cites a Northwestern Spiegel Research Center study showing reviews can lift purchase likelihood up to 270% on higher-priced products, and notes that real 2024 authority claims cite named experts and peer-reviewed studies, not stock-photo doctors.",
+            "The lesson cites a Northwestern Spiegel Research Center study finding that a product with five reviews had a 270% higher purchase likelihood than one with no reviews, and notes that real 2024 authority claims cite named experts and peer-reviewed studies, not stock-photo doctors.",
           question: "For every review count and every 'expert-backed' or 'dermatologist-tested' claim on your page, can you name the source?",
           toolName: "Google Sheets",
           where: "List every social-proof and authority claim on your top product page.",
@@ -1245,7 +1245,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
               defect: "Bonus countdown timer restarts if the user leaves and returns",
               severity: "critical",
               whyItMatters:
-                "The lesson's ethical-limits section names fake countdown timers that reset as the exact dark pattern the FTC's 2023 'Bringing Dark Patterns to Light' report and the DMCC Act both penalize.",
+                "The lesson's ethical-limits section names fake countdown timers that reset as the exact dark pattern the FTC's 2022 'Bringing Dark Patterns to Light' report and the DMCC Act both penalize.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },

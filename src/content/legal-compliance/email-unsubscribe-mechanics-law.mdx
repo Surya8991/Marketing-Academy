@@ -25,7 +25,7 @@ The [FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can
 
 Here's the part that trips people up: CAN-SPAM itself never mandated a literal "one click" unsubscribe, it required something reasonably easy. Mailbox providers filled that gap themselves.
 
-Under [Gmail’s bulk sender rules](https://support.google.com/a/answer/14229414?hl=en), sending close to 5,000 messages or more to personal Gmail accounts in 24 hours from the same primary domain can qualify you as a bulk sender. Marketing and subscribed messages then need one-click unsubscribe and a visible body link.
+Under [Gmail’s bulk sender rules](https://support.google.com/a/answer/14229414?hl=en), senders who send 5,000 or more messages a day to Gmail accounts count as bulk senders. Their marketing and promotional messages must support one-click unsubscribe.
 
 Check both headers in a delivered message. [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html) specifies an HTTPS address in `List-Unsubscribe` and `List-Unsubscribe=One-Click` in `List-Unsubscribe-Post`.
 
@@ -37,7 +37,7 @@ The one-click standard sets no universal six-month expiry. Test a previously del
 
 If your list includes EU or Canadian recipients, CAN-SPAM's floor isn't enough.
 
-- **GDPR.** Article 7 requires withdrawal to be as easy as giving consent. If signup took one click, check whether an unnecessary login makes withdrawal harder.
+- **GDPR.** [Article 7](https://gdpr-info.eu/art-7-gdpr/) requires withdrawal to be as easy as giving consent. If signup took one click, check whether an unnecessary login makes withdrawal harder.
 - **Canada** requires an unsubscribe route at no cost, valid for at least 60 days after sending. [CASL guidance](https://crtc.gc.ca/eng/com500/faq500.htm) gives senders up to 10 business days to act.
 - Both regimes expect the opt-out option to be **clearly and prominently displayed**, not buried in six-point grey font at the very bottom.
 
