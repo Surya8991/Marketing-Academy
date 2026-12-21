@@ -207,3 +207,11 @@ Retained the reported campaign share as a secondary observation and used the 202
 
 - [emarketer.com](https://www.emarketer.com/content/ugc-has-lapped-tiktok-influencer-marketing--instagram-next) “Platform-agnostic user-generated content (UGC) accounts for 35% of influencer marketing campaigns worldwide”
 - [investor.gopro.com](https://investor.gopro.com/press-releases/press-release-details/2023/GoPros-5th-Million-Dollar-Challenge-Breaks-Records-Awards-1-Million-to-HERO11-Black--Mini-Camera-Customers-Globally/) “55 Creators Were Selected Out of 42,446 Video Clip Submissions From 126 Countries”
+
+## Local verification
+
+The production build completed. Across 23 rendered lessons, all 72 distinct source links counted per page appeared in the article body after excluding resources and code. All 49 internal lesson links resolved to built pages. Titles, canonicals, resource sections and modification dates passed the same check. Headless Chrome displayed the revised UGC, CMO and Reddit examples and their quiz sections.
+
+TypeScript and ESLint passed with scratch files excluded from lint. All 3,285 answer indices matched the previous quiz file. Of 160 tests, 159 passed. The existing blog narration freshness test still failed. No narration files were changed.
+
+Regenerating the project index also picked up earlier keyword research corrections. The date generator covered these 23 lessons and three earlier edits to the unsubscribe, FTC advertising and Cialdini lessons.
