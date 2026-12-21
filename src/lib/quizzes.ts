@@ -1598,15 +1598,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "As an IC, value was measured in personal output like campaigns and copy. As a manager, value is measured in what the team produces without the manager personally doing it.",
     },
     {
-      question: "What is the lesson's test for whether a new manager is actually delegating or just hiding?",
+      question: "What can a manager check before taking time away to improve delegation?",
       options: [
         "Whether the manager has more direct reports than last year",
-        "Whether the manager could take a two-week vacation without the team's output dropping",
+        "Whether people know which routine decisions they can make and what to escalate",
         "Whether the manager still enjoys doing individual-contributor work",
         "Whether the team hits its quarterly numbers regardless of who did the work",
       ],
       correct: 1,
-      explanation: "The lesson's test is simple: if a two-week vacation would cause the team's output to drop, the manager is still doing the individual-contributor job with a manager's title attached.",
+      explanation: "Use a handover to identify decisions that still have no owner or escalation contact.",
     },
     {
       question: "According to the lesson, what should a new manager do in the first 30 days?",
@@ -1623,23 +1623,23 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say about how manager engagement affects team engagement?",
       options: [
         "Manager engagement has no measurable effect on team engagement",
-        "Roughly 70% of a team's engagement traces back to the manager",
+        "Gallup estimates managers account for about 70% of the variation in team engagement",
         "Team engagement is driven almost entirely by compensation, not management",
         "Manager engagement only matters in the first week of a new hire's tenure",
       ],
       correct: 1,
-      explanation: "The lesson cites that roughly 70% of a team's engagement traces back to the manager, meaning a manager's mood and habits are a multiplier on everyone under them.",
+      explanation: "The study describes differences across teams. It does not establish a percentage of engagement caused by one manager’s actions in a specific team.",
     },
     {
-      question: "According to the lesson, what is the measurable benefit of giving new managers actual training?",
+      question: "Who does Gallup’s active disengagement comparison describe?",
       options: [
-        "Trained managers have half as many actively disengaged reports as untrained managers",
+        "Managers with training compared with managers without training",
         "Trained managers close campaigns 50% faster than untrained ones",
         "Training eliminates the need for a 30/60/90-day plan",
         "Trained managers never need to have hard conversations with reports",
       ],
       correct: 0,
-      explanation: "The lesson cites that managers who receive training have half as many actively disengaged reports as untrained managers, showing the training gap is fixable rather than something time in the role fixes on its own.",
+      explanation: "Gallup reported about half as much active disengagement among managers who received training. This comparison is about managers themselves.",
     },
   ],
   "marketing-leadership/building-hiring-marketing-team": [
@@ -1815,7 +1815,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "marketing-leadership/managing-up-marketing": [
     {
-      question: "What three things does the lesson say executives actually care about, versus funnel metrics?",
+      question: "Which metrics can help leadership evaluate a marketing investment?",
       options: [
         "MQLs, CTR, and brand lift scores",
         "Revenue influenced, cost per outcome, and payback period",
@@ -1823,7 +1823,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Email open rates, click-through rates, and impressions",
       ],
       correct: 1,
-      explanation: "The lesson says a CFO wants revenue influenced, cost per outcome, and payback period, and every marketing metric should be translated into one of those three before it reaches the board.",
+      explanation: "Choose the metrics that fit the decision and show how you calculated costs and business outcomes.",
     },
     {
       question: "What four blocks make up the lesson's exec-ready report format?",
@@ -1837,15 +1837,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The working exec report format has four blocks in order: the outcome, the cost, the trend versus last period, and a single clear ask.",
     },
     {
-      question: "According to the lesson, what is 'marketing can't prove ROI' usually really about?",
+      question: "How should you respond when leadership asks why ROI is hard to establish?",
       options: [
         "A marketing-competence problem that requires firing the team",
-        "Usually a data-access or attribution problem, not a marketing-competence problem",
+        "Agree on what would count as proof and identify the missing evidence",
         "A sign that marketing budgets should be eliminated entirely",
         "Something that can only be solved by hiring more analysts",
       ],
       correct: 1,
-      explanation: "The lesson frames this objection as usually a data problem, such as sales and marketing systems not sharing attribution, and recommends naming the real constraint rather than getting defensive.",
+      explanation: "Check whether sales and marketing agree on attribution and whether enough time has passed to observe the outcome.",
     },
     {
       question: "What does the lesson say is the wrong way to respond to ROI skepticism?",
@@ -1856,18 +1856,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Proposing a plan with a date attached to fix the issue",
       ],
       correct: 0,
-      explanation: "The lesson explicitly warns never to respond to ROI skepticism with more metrics; a dated plan to close the specific measurement gap reframes the conversation from defensive to accountable.",
+      explanation: "Tie the response to the specific evidence the decision requires and name who will close the gap by when.",
     },
     {
-      question: "What does the lesson say AI is doing to help close the marketing ROI measurement gap?",
+      question: "What did the spring 2025 CMO Survey report about AI use?",
       options: [
-        "AI now powers roughly 17.2% of marketing efforts, expected to reach 44% within three years, mostly by automating attribution and measurement work",
+        "Respondents estimated AI use in 17.2% of marketing efforts and projected 44.2% within three years",
         "AI has already fully replaced the need for any ROI reporting to the board",
         "AI adoption in marketing has stalled and is expected to decline going forward",
         "AI is only useful for content creation, not for attribution or measurement",
       ],
       correct: 0,
-      explanation: "The lesson cites AI powering about 17.2% of marketing efforts today, double the 2022 rate, with leaders expecting that to reach 44% within three years, largely by automating attribution and measurement work that used to require a headcount ask.",
+      explanation: "The higher figure is a forecast. Neither figure measures the effect of AI on marketing ROI or attribution accuracy.",
     },
   ],
   "marketing-leadership/marketing-career-paths": [
@@ -2076,9 +2076,9 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "marketing-leadership/agency-vs-inhouse-decision": [
-    { question: "Why is comparing a monthly agency retainer directly to an annual salary misleading?", options: ["Retainers are always more expensive", "The retainer number often excludes ad spend fees and internal management hours the salary already bundles", "Salaries never include benefits", "Agencies don't charge retainers"], correct: 1, explanation: "A fair comparison requires the fully-loaded cost of each option, agency retainers often hide extra fees and management overhead that a salary figure already includes." },
+    { question: "Why compare fully loaded costs for an agency and an in-house hire?", options: ["Retainers are always higher", "Retainers and salaries can each exclude fees, tools or management time", "Only salaries are annual expenses", "An agency never requires onboarding"], correct: 1, explanation: "Calculate both options with the same scope and period, including the costs outside the headline figure." },
     { question: "Which factor most favors keeping work in-house rather than outsourcing to an agency, per the framework?", options: ["The work is a one-off project", "The work requires deep company or product knowledge that compounds over time", "The company has limited budget", "The need changes every quarter"], correct: 1, explanation: "Work requiring deep institutional knowledge, like positioning and messaging, compounds in value when kept in-house rather than handled by a rotating agency team." },
-    { question: "How does the agency-vs-in-house decision typically shift as a company scales past its early growth stage?", options: ["Companies always move fully to agencies", "The compounding advantage of in-house fluency starts to outweigh agency flexibility", "The decision becomes irrelevant", "Agencies become mandatory by law"], correct: 1, explanation: "As companies scale, an in-house team's deepening product knowledge tends to outweigh the flexibility advantage that made agencies attractive early on." },
+    { question: "What can change the agency-vs-in-house decision as a company grows?", options: ["All companies have to move to agencies", "Stable work can justify a dedicated owner while specialized projects still justify outside help", "Team growth makes the decision irrelevant", "An agency becomes a legal requirement"], correct: 1, explanation: "Assess which work is durable and knowledge-intensive. Review the split when the workload changes." },
     { question: "What does the lesson recommend doing with the agency-vs-in-house mix over time?", options: ["Deciding once and never revisiting it", "Reviewing the mix every budget cycle, not just at contract renewal", "Always defaulting to agencies", "Outsourcing everything after year one"], correct: 1, explanation: "The lesson stresses building a recurring review cadence into annual budget planning rather than treating the decision as permanent." },
     {
       question: "Per the lesson's framework, which type of marketing need is best suited to an agency rather than an in-house hire?",
@@ -2110,20 +2110,20 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "marketing-leadership/cross-functional-alignment-sales": [
-    { question: "According to 2025 research, what percentage of companies have a formal SLA between marketing and sales?", options: ["8%", "43%", "65%", "82%"], correct: 1, explanation: "Only about 43% of companies have any formal service-level agreement in place between marketing and sales, despite most claiming to be aligned." },
-    { question: "What is the biggest gap the alignment research reveals between leadership and frontline staff?", options: ["Leadership underestimates alignment", "Leadership and staff agree completely", "82% of executives say teams are aligned while 65% of frontline staff say alignment doesn't exist", "Frontline staff overestimate alignment"], correct: 2, explanation: "There's a major perception gap: executives believe alignment exists far more often than the people doing the work do." },
+    { question: "What belongs in a marketing-sales SLA?", options: ["Only an annual revenue target","Lead criteria, response expectations and ownership","A sales compensation plan","A new tool for each team"], correct: 1, explanation: "Write the agreement with both teams and choose definitions each can apply." },
+    { question: "How can the two teams find a disagreement in lead definitions?", options: ["Ask only the leader who wrote the existing definition","Wait for next quarter’s revenue","Label the same sample independently and compare decisions","Measure social media impressions"], correct: 2, explanation: "Review the same records together and agree which criteria should matter." },
     { question: "Why does a shared dashboard matter more than each team having its own reporting tool?", options: ["It looks better in board meetings", "It removes the need for an SLA", "It replaces the need for a weekly meeting", "It ensures both teams debug from the same numbers instead of arguing over whose data is right"], correct: 3, explanation: "A single source of truth turns disagreements into a shared debugging exercise instead of a dispute over conflicting data." },
     { question: "What is the recommended fix for misaligned incentives at the leadership level?", options: ["Measure sales purely on lead volume", "Have both leaders review each other's calendars", "Put at least one shared metric, like pipeline generated, in both leaders' scorecards", "Merge the two departments into one"], correct: 2, explanation: "Shared incentives at the leadership level make SLAs durable; without them, the SLA gets deprioritized when things get busy." },
     {
-      question: "According to the lesson, what response-time gap explains why lead speed is such a high-leverage fix?",
+      question: "What should a response-time commitment define?",
       options: [
-        "Teams responding within 5 minutes see 2.6x higher close rates, yet the 2025 average B2B response time was 47 hours",
+        "When the clock starts, how quickly to respond and who owns overdue follow-up",
         "There is no meaningful difference between fast and slow lead response",
         "Sales always responds within an hour regardless of SLA",
         "Response time only matters for inbound leads, not outbound",
       ],
       correct: 0,
-      explanation: "The lesson cites a 2.6x close-rate advantage for 5-minute responses against a 47-hour industry average, showing how much value a written SLA on response time can recover.",
+      explanation: "Agree on the starting event, the deadline and who responds when a commitment is missed.",
     },
   ],
   "marketing-leadership/hiring-marketing-generalists-specialists": [
@@ -2161,42 +2161,42 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "marketing-leadership/personal-brand-marketing-leader": [
-    { question: "According to a 2025 Sprout Social study cited in the lesson, what percentage of B2B decision-makers trust professionals with an active thought-leadership presence more than company marketing alone?", options: ["24%", "53%", "72%", "95%"], correct: 2, explanation: "72% of B2B decision-makers said they trust individuals with an active thought-leadership presence more than brand marketing alone." },
-    { question: "How much more does content shared by an individual executive get shared compared to the same content from a brand page?", options: ["2x more", "8x more", "24x more", "It performs the same"], correct: 2, explanation: "Executive-shared content is shared roughly 24x more than identical content posted from a brand account." },
+    { question: "What did the 2024 Edelman–LinkedIn thought leadership survey report?", options: ["A 24-fold lift in executive shares","A 53% increase in budgets","73% found company thought leadership a more trustworthy basis for judging capabilities than marketing materials or product sheets","A 95% rise in close rates"], correct: 2, explanation: "The seven-country survey compared judgments about types of company material." },
+    { question: "What did 91% of US hidden decision-makers flag as a sign of quality thought leadership?", options: ["It is shared by someone with a large audience","It lists every detail about a product","It helps uncover a challenge or need they had not recognized","It is shorter than a sales brochure"], correct: 2, explanation: "The survey asked respondents what they associate with above-average or top-quality thought leadership." },
     { question: "What does the lesson recommend as the main guardrail against personal branding becoming a second job?", options: ["Hiring a full-time ghostwriter", "Posting daily regardless of substance", "Setting a fixed weekly time block and skipping ideas that require new work just to have content", "Avoiding LinkedIn entirely"], correct: 2, explanation: "The lesson recommends a strict, limited time block and only posting about things already happening, not manufacturing new content work." },
-    { question: "What type of executive post does the lesson say performs best?", options: ["Generic industry advice", "Specific, real accounts like a failed campaign and what changed", "Reposted company press releases", "Motivational quotes"], correct: 1, explanation: "Specific, real posts (e.g., a failed campaign and the lesson learned) read as more authentic and perform better than generic advice." },
+    { question: "What could a leader share to show how they make decisions?", options: ["A generic list of tips","A specific approved example with the decision and what changed","An unrelated press release","A motivational quote with no context"], correct: 1, explanation: "Give the reader a decision and a concrete tradeoff to discuss." },
     {
       question: "What does the lesson say about follower count versus substance when it comes to influence?",
       options: [
-        "A leader with 3,000 relevant followers posting real substance will out-influence one with 30,000 generic followers",
+        "Check whether the intended audience brings the material into relevant conversations",
         "Follower count is the only metric that predicts influence",
         "Personal brand only matters once you cross 100,000 followers",
         "Generic, broadly appealing content always outperforms specific posts",
       ],
       correct: 0,
-      explanation: "The lesson argues relevance and substance beat raw audience size, which is also why it recommends surfacing real decisions rather than generic advice.",
+      explanation: "Track discussion in recruiting or sales and ask what people found useful. Follower counts do not show how well someone understood an idea.",
     },
   ],
   "marketing-leadership/marketing-leadership-layoffs-restructuring": [
-    { question: "According to the lesson, what type of marketing work is typically cut first during AI-driven restructuring?", options: ["Senior strategic roles", "Routine, repeatable execution like ad testing and templated email production", "Brand positioning work", "Sales-facing relationship roles"], correct: 1, explanation: "Routine, repeatable tasks are the easiest to automate or absorb, and the easiest for a CFO to question, so they are usually cut first." },
-    { question: "What is the recommended approach to deciding which roles to cut?", options: ["Cut the most senior, expensive people first to hit the number fast", "Rank roles by demonstrable revenue or pipeline impact and document the criteria in writing", "Cut based on tenure alone", "Let HR decide without leadership input"], correct: 1, explanation: "The lesson advises ranking by demonstrable output and writing down criteria before naming anyone, which protects objectivity and legal standing." },
+    { question: "Which workstream is a candidate for deferral when capacity falls?", options: ["A legally required customer notice", "A recurring report that has no readers or dependent decisions", "A regulatory review", "All customer support"], correct: 1, explanation: "Check what commitments and decisions depend on the work before deferring it." },
+    { question: "How should a leader prepare selection criteria?", options: ["Cut the most expensive roles first", "Document consistent job-related criteria with HR and review their impact", "Cut based on tenure alone", "Ask people to rank their coworkers"], correct: 1, explanation: "Identify the work needed and review the selection criteria before applying them." },
     { question: "Why should a leader explicitly reset scope expectations after a layoff?", options: ["Because a smaller team cannot realistically deliver the same output as before", "Because it is legally required", "Because it boosts morale regardless of workload", "Because it delays the need for further cuts"], correct: 0, explanation: "A team that lost a significant portion of headcount cannot deliver the full old roadmap, and pretending otherwise leads to burnout." },
-    { question: "What percentage of workers targeted for retraining after a cut successfully transitioned to a new role, per the lesson's data?", options: ["72%", "50%", "19%", "88%"], correct: 2, explanation: "Only 19% of retrained workers successfully transitioned into new roles, showing restructuring without a real reskilling plan often just delays the next round of cuts." },
+    { question: "The new team has 70 hours for a roadmap planned around 100 hours. What should the lead do?", options: ["Keep every commitment", "Assume automation covers the gap", "Defer at least 30 hours and review capacity", "Reduce every task by ten minutes"], correct: 2, explanation: "The difference is 30 hours. Also account for handovers and new duties." },
     {
-      question: "Per the lesson, what happened to agencies as companies adopted AI marketing tools?",
+      question: "What should a leader tell the continuing team after individual notifications are complete?",
       options: [
-        "Agencies were largely unaffected since they operate outside client headcount decisions",
-        "69% of firms terminated agency contracts within 18 months, representing $14.7 billion in reduced outsourced spend",
-        "Agency spend increased to cover the gap left by internal cuts",
-        "Only creative agencies were affected, not performance marketing agencies",
+        "How all individuals ranked during selection",
+        "Which work will continue, what is paused, who owns decisions and when to expect another update",
+        "That there will never be another staffing change",
+        "That every existing deadline must remain",
       ],
       correct: 1,
-      explanation: "The lesson notes agencies are not insulated from AI-driven restructuring, citing a $14.7 billion drop in outsourced spend as firms cut agency contracts alongside internal headcount.",
+      explanation: "Explain scope and ownership, commit to a follow-up and respect individual privacy.",
     },
   ],
   "marketing-leadership/marketing-mentorship-coaching": [
     { question: "What is the key difference between managing and coaching, according to the lesson?", options: ["Managing is only for senior staff, coaching is only for juniors", "Managing answers whether the task got done, coaching builds the person's independent judgment", "There is no meaningful difference", "Coaching means giving no feedback at all"], correct: 1, explanation: "Managing directs the current task, while coaching develops the person's ability to solve similar problems independently in the future." },
-    { question: "What retention gap did the lesson cite between mentored and non-mentored employees?", options: ["No measurable difference", "A 23-point gap (72% vs 49% retention)", "A 5-point gap", "Mentored employees had lower retention"], correct: 1, explanation: "Employees in mentoring programs showed 72% retention versus 49% for non-participants, a 23-point gap." },
+    { question: "How should you evaluate whether a mentoring program is associated with retention?", options: ["Count total participants only", "Compare similar cohorts over the same period and account for who chose to participate", "Compare participants to everyone hired in the previous decade", "Assume participation caused any observed difference"], correct: 1, explanation: "Compare similar groups and observe each for the same length of time. Report differences in who volunteers or is selected." },
     { question: "What should a stretch assignment be tied to, per the lesson?", options: ["Whatever project happens to be open at the time", "A specific skill gap already identified in 1:1s", "The employee's tenure", "Random rotation regardless of fit"], correct: 1, explanation: "Effective stretch assignments are matched to an identified skill gap, not just assigned based on availability." },
     { question: "What is the most important step to lock in learning after a stretch assignment, according to the lesson?", options: ["Giving a bonus", "A debrief covering what worked, what they'd change, and what surprised them", "Immediately assigning a bigger project", "Skipping feedback to avoid discouraging them"], correct: 1, explanation: "The debrief is where the actual learning gets locked in; skipping it turns the assignment into just extra work." },
     {
@@ -2611,7 +2611,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson says AI drafts should be treated like a junior analyst's first pass, useful but requiring a review pass from people who talk to customers weekly before it goes anywhere near a deck.",
     },
     {
-      question: "What example does the lesson give of a single detail that makes reps actually use an AI-drafted battlecard?",
+      question: "What can a PMM add to an AI-drafted battlecard before sharing it?",
       options: [
         "Adding more competitor logos to the slide",
         "The one specific customer quote that killed a competitor in a real deal last month",
@@ -2619,10 +2619,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Translating the battlecard into multiple languages",
       ],
       correct: 1,
-      explanation: "The lesson's example workflow has AI draft the battlecard from competitive intel, then a human adds the one real customer quote that beat a competitor in an actual deal, which is what makes reps trust and use it.",
+      explanation: "Check claims against sources and include approved proof, such as a relevant customer quote.",
     },
     {
-      question: "Per the lesson, what is the PMM skill shifting fastest because of AI tools?",
+      question: "Which practical AI skill does the lesson emphasize for PMMs?",
       options: [
         "Typing speed",
         "Prompting and editing AI output, not outsourcing the thinking behind it",
@@ -2630,7 +2630,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Cold outreach volume",
       ],
       correct: 1,
-      explanation: "The lesson's summary states the skill worth building is prompting and editing AI output, not outsourcing the thinking behind it, since AI is good at answering 'what changed,' not 'does this change matter.'",
+      explanation: "Direct the draft, verify the original material, and judge implications before sharing.",
     },
     {
       question: "The lesson draws a specific line about what AI is good and bad at when monitoring competitors. What is that line?",
@@ -2771,26 +2771,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson is explicit that resilience returns you to zero after a shock, while antifragility moves you into positive territory: the test is whether you finish ahead of where you started, not just intact.",
     },
     {
-      question: "What is the barbell strategy's recommended budget split, per the lesson?",
+      question: "How does the lesson apply a barbell strategy to marketing spend?",
       options: [
         "50% safe base, 50% speculative bets",
-        "Roughly 90% safe base, roughly 10% speculative edge, with nothing in the mediocre middle",
+        "Fund predictable work and reserve a smaller amount for experiments with capped losses",
         "100% safe base with no speculative spending at all",
         "70% speculative bets, 30% safe base",
       ],
       correct: 1,
-      explanation: "The lesson describes roughly 90% of budget on proven, compounding channels and 10% on capped-downside speculative bets, explicitly warning against the 'reasonable middle' of medium-risk, medium-budget campaigns.",
+      explanation: "A 90/10 allocation is one example. Choose the shares to fit your commitments and capacity to absorb losses.",
     },
     {
-      question: "What example does the lesson give of an antifragile campaign mechanism, and its result?",
+      question: "Which example shows how a surprise can help a team improve its campaign?",
       options: [
-        "Duolingo's 'Death of Duo' stunt, which generated 1.7 billion impressions by leaning into unpredictable audience reactions",
+        "An unexpected audience segment asks questions, and the team uses them to test a more useful version",
         "A single polished hero video campaign with no room for reaction",
         "A medium-budget campaign that avoided all risk",
         "A paid search campaign with a fixed, unchanging budget",
       ],
       correct: 0,
-      explanation: "The lesson cites Duolingo's mascot-death stunt hitting 1.7 billion impressions because the campaign absorbed unpredictable audience reactions as fuel rather than treating them as risk to control.",
+      explanation: "Unexpected feedback can improve a follow-up test when the team has budget and time to act on it.",
     },
     {
       question: "Why does the lesson say the 'reasonable middle' is the least antifragile place to put a marketing dollar?",
@@ -2804,15 +2804,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson calls the medium-budget, medium-risk middle the worst spot: unlike the safe base it can meaningfully hurt if it fails, and unlike the speculative edge it lacks the convex upside to pay off big if it succeeds.",
     },
     {
-      question: "Per the lesson, what does Taleb's own framing say makes information itself antifragile, and how does that apply to brand critics?",
+      question: "How can a team check whether a disruption made its marketing stronger?",
       options: [
         "Information should never be shared publicly to avoid scrutiny",
-        "Attempts to attack information often spread it further, so a defensible point of view can turn predictable backlash into predictable reach",
+        "Compare lasting capabilities or outcomes against a defined baseline",
         "Information becomes worthless once critics engage with it",
         "Antifragility only applies to budgets, never to messaging or point of view",
       ],
       correct: 1,
-      explanation: "The lesson states Taleb frames information as antifragile because attacks on it spread it further, so a brand with a real, defensible point of view can let critics amplify reach, provided the product can back up the claim being scrutinized.",
+      explanation: "A short spike in reach and a repeatable improvement describe different outcomes.",
     },
   ],
   "ai-marketing/ai-agents-marketing": [
@@ -3002,29 +3002,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The three primary pillars of AI in email marketing are Natural Language Generation (NLG) for writing copy and subject lines, Predictive Segmentation (using ML to forecast subscriber behavior like churn or purchase likelihood), and Send-Time Optimization (STO) to personalize delivery times.",
     },
     {
-      question: "Under what conditions do AI email personalization tools deliver their fastest and most cost-effective ROI?",
+      question: "What makes a strong case for expanding an AI email personalization pilot?",
       options: [
         "When the list has under 1,000 subscribers and campaigns are sent once a month",
         "When the sender has a low deliverability reputation and wants the AI to bypass spam filters",
-        "When the list exceeds 10,000 subscribers, sends occur multiple times per week, or open rates have plateaued",
+        "A controlled test improves relevant outcomes without harming unsubscribe or delivery measures",
         "When the company wants to fully automate campaigns and eliminate the A/B testing phase",
       ],
       correct: 2,
-      explanation: "AI personalization and predictive models rely on data density to train effectively. List sizes above 10,000 subscribers with frequent sending cadence provide the models with enough interaction signals to optimize segments and delivery times, whereas smaller lists can often be managed manually.",
+      explanation: "Compare similar groups using a controlled test and measure the cost of running and reviewing the process.",
     },
     {
-      question: "In the context of Hotel Chocolat's email optimization case study, what was the key mechanism that drove a 40% reduction in unsubscribe rates?",
+      question: "In the hypothetical email frequency example, which change does the team test?",
       options: [
         "They stopped sending marketing emails entirely and relied on transactional emails",
         "They used AI to automatically increase the discount value of every promotional email",
-        "They implemented AI to dynamically adjust sending frequency based on individual subscriber engagement signals",
+        "One fewer weekly message for less-engaged subscribers compared with the current cadence",
         "They restricted email opens to desktop users to prevent mobile list fatigue",
       ],
       correct: 2,
-      explanation: "Hotel Chocolat achieved a 40% drop in unsubscribes and a 25% increase in revenue by using AI to optimize send frequency and timing. The model automatically reduced frequency for low-engagement subscribers (preventing list burnout) and increased frequency for highly engaged subscribers.",
+      explanation: "Compare both sales and unsubscribes while holding the offer and audience criteria constant.",
     },
     {
-      question: "What is considered the lowest-effort, highest-return AI email feature to implement for an established brand?",
+      question: "Which technique tests a change to delivery time while keeping the content fixed?",
       options: [
         "Churn prediction modeling based on site browse history",
         "Send-time optimization (STO)",
@@ -3032,7 +3032,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Natural language generation for B2B cold emails",
       ],
       correct: 1,
-      explanation: "Send-time optimization is highly accessible because it requires no copy changes, creative briefs, or manual segment building. The marketer simply enables the feature in their ESP, which immediately calculates and shifts individual send times based on historical open data.",
+      explanation: "Send-time optimization changes when the message goes out. Use a controlled comparison to see whether the timing improves results.",
     },
     {
       question: "What specific mistake does the lesson warn against when marketers realize AI can write subject lines in seconds?",
@@ -4634,7 +4634,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Client-side storage arrays",
       ],
       correct: 1,
-      explanation: "CHIPS (partitioned third-party cookies) survived the retirement of the Sandbox APIs. It allows developers to partition cookies by top-level site, enabling legitimate third-party embed and iframe use cases while preventing cross-site user tracking.",
+      explanation: "CHIPS partitions a cookie by top-level site, allowing a widget to maintain state separately on each site.",
     },
     {
       question: "A widget uses CHIPS on two different travel sites. What can it infer from the partitioned cookies alone?",
@@ -4714,7 +4714,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Mapping database columns to matching custom fields in the destination tool",
       ],
       correct: 1,
-      explanation: "The biggest mistake in Reverse ETL is piping raw, untransformed, or unvalidated warehouse tables. If your warehouse contains duplicate profiles or garbage entries, Reverse ETL will push those errors directly into customer-facing platforms. Teams should only sync modeled, validated schemas (e.g., built via dbt).",
+      explanation: "Validate identifiers, audience rules and eligibility before syncing approved fields.",
     },
     {
       question: "In the Wyze case study, what did Reverse ETL let the smart-home company do with churn scores and LTV predictions it had computed inside its data warehouse?",
@@ -6587,15 +6587,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "content/thought-leadership": [
     {
-      question: "According to the 2025 Edelman-LinkedIn B2B Thought Leadership Impact Report, what percentage of executives have explored a vendor they were not previously considering after reading compelling thought leadership?",
+      question: "What did 95% of hidden decision-makers report?",
       options: [
-        "12% of executives",
-        "53% of executives",
-        "75% of executives",
-        "95% of executives",
+        "They approved every purchase.",
+        "They stopped considering vendors.",
+        "They were more receptive to outreach from strong thought leaders.",
+        "They only considered familiar vendors.",
       ],
       correct: 2,
-      explanation: "High-quality thought leadership can win over new prospects. The Edelman-LinkedIn report found that 75% of executives have explored products or services they were not previously considering after reading compelling thought leadership.",
+      explanation: "The 2025 Edelman\u2013LinkedIn result describes reported receptiveness among hidden decision-makers.",
     },
     {
       question: "According to the 2025 Edelman-LinkedIn report, what impact does strong thought leadership have on a vendor's proposal when evaluated by 'hidden buyers' (procurement, finance, legal, ops)?",
@@ -6620,26 +6620,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Real thought leadership contains a specific, opinionated, and falsifiable point of view. If a competitor can swap in their logo and publish the same content, it is just brand education or product marketing, not thought leadership.",
     },
     {
-      question: "In the context of B2B buying misalignment, how does thought leadership help progress deals, according to Column Content's 2026 data?",
+      question: "What can a researched guide give a buying committee?",
       options: [
-        "By providing detailed product manuals directly to the CFO",
-        "By reaching and aligning hidden buyers before the deal starts, yielding 1.8x higher pipeline conversion rates",
-        "By replacing the sales team with automated email bots",
-        "By offering discounts to procurement officers",
+        "A guarantee of approval",
+        "Evidence members can discuss while evaluating vendors",
+        "Automatic budget approval",
+        "An exact procurement timeline",
       ],
       correct: 1,
-      explanation: "B2B deals often stall due to misalignment among internal decision-makers. Effective thought leadership reaches hidden buyers (finance, operations, legal) early in their research, building trust that leads to 1.8x higher pipeline conversion rates.",
+      explanation: "A clear point of view and evidence give members something concrete to discuss.",
     },
     {
-      question: "Per the Edelman research on quality signals, what do buyers rate as the single biggest signal that content qualifies as strong thought leadership?",
+      question: "Which choice supports a defensible point of view?",
       options: [
-        "Publishing frequency, since more content signals more expertise",
-        "Strong research and data, followed by concrete guidance and case studies",
-        "The length of the article, since longer pieces are seen as more authoritative",
-        "The visual design and production polish of the piece",
+        "A slogan",
+        "An original analysis with the method and limits explained",
+        "Generic tips",
+        "An unattributed claim",
       ],
       correct: 1,
-      explanation: "Edelman's research shows buyers rate 'strong research and data' (55%) and 'concrete guidance and case studies' (43%) as the top quality signals, which is why the lesson's Step 2 tells companies to anchor their POV in proprietary data or lived experience rather than curated opinion.",
+      explanation: "Describe how the evidence was collected so readers can assess the finding.",
     },
   ],
 
@@ -9669,29 +9669,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A mission focuses on profit goals, while a vision focuses on social responsibility",
       ],
       correct: 1,
-      explanation: "A mission statement addresses the present ('Why do we exist right now?') by defining what the company does and who it serves today. A vision statement is forward-looking ('Where are we going?') and paints a picture of the future the company aspires to create over the next 5 to 10 years.",
+      explanation: "Mission describes current work and the people it serves. Vision describes a future the team aims to create.",
     },
     {
-      question: "According to the lesson, what was the strategic significance of Patagonia's 2022 ownership transfer to an environmental trust?",
+      question: "What makes Patagonia’s 2022 ownership change an example of applying a purpose?",
       options: [
         "It was a sudden PR stunt to recover from a product recall crisis",
-        "It was the ultimate alignment with a mission they had held and demonstrated since 1973",
+        "The company changed who holds its voting and nonvoting stock to support the stated purpose",
         "It allowed them to legally avoid disclosing their annual sales margins",
         "It was done to rebrand the company as a low-cost fashion vendor",
       ],
       correct: 1,
-      explanation: "Patagonia transferred its $3 billion value to an environmental trust to support climate action, proving that their mission ('We're in business to save our home planet') was not just marketing copy but their actual operating system. This consistency built deep customer trust.",
+      explanation: "Patagonia says its Purpose Trust holds voting shares and the Holdfast Collective holds nonvoting shares.",
     },
     {
-      question: "What is a key finding from Gallup research cited in the lesson regarding mission-driven employee engagement?",
+      question: "What does HelloFresh’s Great Place To Work comparison measure?",
       options: [
-        "Employees do not care about the mission as long as their salaries are high",
-        "Employees who find meaning in the company's mission are 68% more likely to be engaged, driving higher profitability",
-        "Mission statements only increase employee retention in B2C companies",
-        "Writing a mission statement has no statistical impact on company margins",
+        "The percentage of employees who support each individual policy",
+        "The share of surveyed employees who say it is a great place to work",
+        "The change in profitability attributable to the company mission",
+        "The effect of one survey response on employee retention",
       ],
       correct: 1,
-      explanation: "Gallup research shows employees who feel connected to the company mission are 68% more likely to be engaged at work. Highly engaged teams, in turn, deliver 21% greater profitability due to better performance, lower churn, and stronger advocacy.",
+      explanation: "The profile compares employee responses. The measure does not isolate the effect of a mission on performance.",
     },
     {
       question: "What is the recommended 'pressure test' to verify if a company's values are real rather than just wallpaper?",
@@ -10448,26 +10448,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Networked products require a critical mass of users to be valuable. Before reaching that critical mass, the product offers little utility, creating a classic chicken-and-egg acquisition dilemma (the cold start problem).",
     },
     {
-      question: "Why is geographic or category concentration (launching in a narrow niche) a proven tactic for escaping the cold start?",
+      question: "Why might a marketplace concentrate its initial launch in one neighborhood?",
       options: [
         "It allows the company to avoid paying sales taxes in non-launched regions.",
-        "It concentrates user density to cross the critical mass threshold locally, turning on organic network effects before expanding.",
+        "Users may find what they need more reliably when relevant buyers and sellers are concentrated locally.",
         "It reduces the amount of source code required to deploy the application.",
         "It prevents competitors from seeing the product during the early testing phases.",
       ],
       correct: 1,
-      explanation: "Spreading users too thin globally or across too many industries means they will never encounter each other, leaving the network value low. Concentrating on one city (like Uber in SF) or one niche ensures users interact frequently, tipping the local network effect.",
+      explanation: "Concentration can help users make matches. Check availability, wait time and repeat behavior before expanding.",
     },
     {
-      question: "Waze becoming more accurate as more drivers use it to report traffic and hazards is an example of which type of network effect?",
+      question: "A routing app uses driver reports to improve its recommendations. What type of network effect could this create?",
       options: [
         "Direct network effect, because every driver connects to every other driver directly.",
-        "Data network effect, because more usage generates more data that improves the product for everyone, though gains taper off at scale.",
+        "A data network effect, if added participation supplies information that improves routing.",
         "Social/tribal network effect, because drivers share a common identity as commuters.",
         "Protocol network effect, because Waze relies on a shared technical standard like Bitcoin's blockchain.",
       ],
       correct: 1,
-      explanation: "Waze's value grows as more drivers contribute reports, but each additional data point adds less than the last, which is the defining, asymptotic signature of a data network effect, distinct from direct effects like WhatsApp where value scales with connections squared.",
+      explanation: "More participation can improve a product when the added information changes decisions. Measure the improvement.",
     },
   ],
 
@@ -10771,7 +10771,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A software system that allows developers to write code for iOS and Android simultaneously.",
       ],
       correct: 1,
-      explanation: "A two-sided marketplace (such as Airbnb or Uber) acts as a middleman connecting supply (hosts/drivers) with demand (guests/riders). The platform does not own the inventory but facilitates transactions between both sides.",
+      explanation: "A marketplace brings different groups together for exchanges. An operator can offer marketplace services alongside its own inventory or services.",
     },
     {
       question: "Why are cross-side network effects a powerful competitive moat for marketplaces?",
@@ -10782,7 +10782,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "They eliminate the need for any customer support or dispute resolution teams.",
       ],
       correct: 1,
-      explanation: "Cross-side network effects mean more sellers attract more buyers, and more buyers attract more sellers. This mutual reinforcement creates high liquidity, which makes it extremely difficult for a new competitor to displace the incumbent platform.",
+      explanation: "When available supply is more useful to buyers, and buyer participation is more valuable to suppliers, each group can benefit from growth on the other side.",
     },
     {
       question: "What is the 'subsidy trap' in early-stage marketplace growth?",
@@ -10807,7 +10807,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Disintermediation bypasses the marketplace's take-rate. To prevent users from going off-platform, marketplaces build features that add ongoing value to the transaction itself (such as Airbnb's insurance, trust ratings, and secure escrow payments).",
     },
     {
-      question: "What is the 'Single-Player Mode Test' for a two-sided marketplace, as illustrated by Yelp and Notion?",
+      question: "What does the Single-Player Mode Test ask of a platform with two groups?",
       options: [
         "A requirement that new marketplaces launch in only one city before expanding nationally.",
         "Checking whether the product can deliver real value to just one side before both sides exist, which lowers the cost of acquiring your first side.",
@@ -10815,7 +10815,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A rule that only one founder should manage supply-side recruitment during the cold-start phase.",
       ],
       correct: 1,
-      explanation: "Yelp worked as a standalone review site before it became a restaurant marketplace, and Notion worked as a personal tool before it became team collaboration software. If a product has a strong single-player mode, it has a wedge for acquiring its first side without needing both sides to exist simultaneously.",
+      explanation: "A restaurant tool can help venues manage reservations before drawing bookings through a marketplace.",
     },
   ],
 
@@ -11061,21 +11061,21 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "It guarantees that users will complete a purchase within 5 seconds of hearing the sound.",
       ],
       correct: 1,
-      explanation: "Unlike screen-based ads that compete for visual attention, audio ads reach listeners during screen-free activities where visual ads cannot reach (such as running, driving, or cooking). This makes audio ads uniquely capable of capturing undivided auditory attention.",
+      explanation: "Audio can reach listeners when their eyes are occupied. Whether they pay attention depends on context and creative.",
     },
     {
       question: "What is the difference between host-read ads and programmatic audio ads in podcast advertising?",
       options: [
-        "Host-read ads are read by the podcast hosts in their own style and sound like a personal recommendation, while programmatic ads are served dynamically by ad networks.",
+        "Host-read describes who delivers the message. Programmatic describes how the spot can be bought and served",
         "Host-read ads are free, whereas programmatic ads require a monthly subscription.",
         "Programmatic ads can only play on desktop computers.",
         "Host-read ads are dynamically translated into different languages in real time.",
       ],
       correct: 0,
-      explanation: "Host-read ads are delivered by the show's host, leveraging the host's existing relationship and trust with their audience. Programmatic audio ads are pre-recorded spots injected dynamically into ad slots based on listener targeting (age, location, interests), allowing for rapid scaling.",
+      explanation: "These dimensions can overlap. A host-read recording can be served dynamically.",
     },
     {
-      question: "Which ad placement in a podcast episode historically achieves the highest brand recall and engagement rates?",
+      question: "What does a mid-roll placement describe?",
       options: [
         "Pre-roll (played before the episode starts).",
         "Post-roll (played after the episode finishes).",
@@ -11083,29 +11083,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Dynamic insertion overlays (played continuously over the host's voice for the entire duration).",
       ],
       correct: 2,
-      explanation: "Mid-roll placements perform best because the listener is already fully engaged in the content. Pre-roll ads are often skipped or ignored as listeners queue up episodes, and post-roll ads play when the listener has already finished and is turning off the audio.",
+      explanation: "A mid-roll ad is placed during the episode. Test performance for your audience.",
     },
     {
       question: "What is a common mistake when writing copy/script for audio advertising campaigns?",
       options: [
         "Writing conversational copy and allowing hosts to speak naturally.",
-        "Writing a stiff, over-produced script that reads like legal copy, and failing to rotate creative variants after six weeks.",
+        "Using a script with a hard-to-follow offer and several competing calls to action",
         "Running ads on Spotify's programmatic network.",
         "Providing hosts with talking points instead of a word-for-word script.",
       ],
       correct: 1,
-      explanation: "Stiff, over-promotional scripts are immediately tuned out by listeners who expect conversational audio. Ad fatigue also sets in if the same creative runs without rotation. The best practice is providing hosts with talking points to keep the delivery organic.",
+      explanation: "Read the script aloud and check that a listener can understand the main point and next action.",
     },
     {
-      question: "Per the lesson's recommended measurement setup, how should an advertiser track results from a podcast sponsorship campaign since listeners cannot click an audio ad?",
+      question: "How can an advertiser capture some responses to a podcast sponsorship?",
       options: [
         "Rely exclusively on the podcast host's self-reported download numbers.",
-        "Use a unique promo code or vanity URL per show, paired with a brand lift survey to capture awareness gains.",
+        "Use a distinct code or short URL for each show",
         "Install a tracking pixel inside the podcast's audio file to detect listener location.",
         "Wait for Nielsen to publish quarterly attribution reports before drawing conclusions.",
       ],
       correct: 1,
-      explanation: "Since audio ads have no clickable link, the lesson recommends per-show unique promo codes or vanity URLs for direct-response signal, combined with a brand lift survey (offered natively by Spotify) to capture awareness lift among listeners who don't immediately convert.",
+      explanation: "The code or URL measures the responses that use it. Other responses and incremental effects need additional measurement.",
     },
   ],
 
@@ -11426,12 +11426,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Under what circumstances might relying solely on a Multi-Touch Attribution (MTA) model lead to poor budget decisions?",
       options: [
         "It will systematically overvalue brand-building and offline channels like TV, billboards, and podcasts.",
-        "It will systematically undervalue offline channels, organic word of mouth, and upper-funnel brand building because these interactions lack a direct trackable digital click.",
+        "It can miss channels or touchpoints absent from the tracked path.",
         "It forces campaigns to run exclusively on Google Display networks.",
         "It requires the advertiser to increase bids by a minimum of 400%.",
       ],
       correct: 1,
-      explanation: "Because MTA models require digital touchpoint trails (such as clicks or pixel tracking), they cannot easily attribute conversions to offline media (TV, radio, out-of-home), podcasts, or organic word-of-mouth. This leads to understating their impact and defunding them.",
+      explanation: "Attribution assigns credit to the interactions that can be linked. Missing exposures can leave offline channels underrepresented.",
     },
     {
       question: "What is the industry best practice for combining MMM and MTA in a unified measurement strategy?",
@@ -11473,45 +11473,45 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "In the 2014 Netflix sponsored article 'Women Inmates: Why the Male Model Doesn't Work' in the New York Times, what made the campaign highly successful?",
       options: [
         "It offered a 50% discount code for Netflix subscriptions inside the article body.",
-        "It was a fully researched, editorial-quality piece that matched the Times' writing standards, capturing over 5 million page views.",
+        "The post used a publisher-style story with a visible paid label and identified Netflix as the sponsor.",
         "It redirected all readers to a sales checkout page after 5 seconds.",
         "It used popup ads to display trailers for Orange Is the New Black.",
       ],
       correct: 1,
-      explanation: "The campaign succeeded because it behaved like genuine journalism, offering value to the reader. It matched the NYT editorial style and addressed a real social issue connected to the series, leading to massive engagement.",
+      explanation: "The Times presentation shows the paid-post designation and sponsor alongside the article headline.",
     },
     {
-      question: "Why is the native advertising market experiencing massive growth (projected to reach $346 billion by 2033) compared to traditional display advertising?",
+      question: "How should you interpret a report estimating a $346.9 billion native advertising market in 2033?",
       options: [
-        "Banner blindness has trained users to ignore traditional ads, and ad blockers frequently remove display ads, while native ads remain visible and get read.",
+        "As a forecast across multiple native formats, with assumptions that can differ from the results of an individual campaign.",
         "Native advertising platforms do not charge CPC or CPM fees.",
         "Native ads are automatically translated into multiple languages by search engines.",
         "Display ads have been banned in the European Union under GDPR.",
       ],
       correct: 0,
-      explanation: "Banner blindness is a psychological phenomenon where users unconsciously ignore elements they identify as ads. Combined with the rise of ad blockers, display CTRs have dropped. Native ads bypass this by fitting in naturally and offering actual content value.",
+      explanation: "The report’s 2033 figure is a market projection. It cannot predict the lift from a specific native campaign.",
     },
     {
-      question: "What is the most common mistake made when creating content for native advertising campaigns?",
+      question: "Which native ad design makes its commercial purpose hard for readers to understand?",
       options: [
-        "Making the content too promotional or sales-pitchy, which breaks reader trust and violates the expectations of the format.",
+        "A publisher-style article that hides the ad label below the fold",
         "Including a clear 'Sponsored' or 'Paid Content' label.",
         "Writing long-form articles rather than short, 50-word summaries.",
         "Running the campaign on news sites like Taboola or Outbrain.",
       ],
       correct: 0,
-      explanation: "Native ads fail when they read like direct sales pitches. Readers who click on what looks like an editorial article expect content, not a sales brochure. If they get a pitch, they feel misled. Clear disclosure ('Sponsored') is also legally required.",
+      explanation: "FTC guidance explains that a native ad format can be deceptive if it materially misleads readers about the commercial source or nature of the content.",
     },
     {
-      question: "How do native ad click-through rates on content networks like Taboola and Outbrain typically compare to search ad CTRs?",
+      question: "A native campaign gets 300 clicks from 100,000 impressions. What is its click-through rate?",
       options: [
-        "Native ad CTRs (roughly 0.2%-0.4%) run lower than search ads because native reaches a colder audience that isn't actively searching, so the content itself has to do the persuading.",
-        "Native ad CTRs are always higher than search ads because the ad blends seamlessly with editorial content.",
-        "Native and search ad CTRs are functionally identical because both use the same real-time bidding auction.",
-        "Native ad CTR cannot be measured because native ads never include a trackable link.",
+        "0.3%",
+        "3%",
+        "0.03%",
+        "30%",
       ],
       correct: 0,
-      explanation: "The lesson notes native ad CTRs typically run 0.2% to 0.4% on content networks, lower than search ads, because the audience hasn't expressed active intent the way a searcher has; the content has to earn the click on its own merit.",
+      explanation: "Divide 300 by 100,000 and multiply by 100 to express the answer as a percentage.",
     },
   ],
 
@@ -12401,12 +12401,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Which of the following characteristics best describes a 'Tier 0' release?",
       options: [
         "A company-defining product launch requiring a 12-week runway and CEO alignment.",
-        "Minor updates like bug fixes and UI improvements that ship without a marketing campaign, representing the majority of product changes.",
+        "Minor updates like bug fixes and UI improvements documented without a marketing campaign",
         "A mid-level feature launch that requires segment-specific email campaigns and battlecards.",
         "A product launch that fails to generate any revenue within the first 90 days.",
       ],
       correct: 1,
-      explanation: "Tier 0 releases (or 'Ship and Note') represent 60-80% of all product changes. They include routine improvements, fixes, or tweaks that are documented in release notes or changelogs without requiring active promotional campaigns.",
+      explanation: "Tier 0 covers routine improvements, fixes, or tweaks documented in release notes or changelogs without active promotion.",
     },
     {
       question: "Under the launch tier framework, how should a product marketer evaluate whether a new feature qualifies as a Tier 3 (Company-Defining) launch?",
@@ -12423,7 +12423,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Why is treating launch day as the finish line considered a major mistake in go-to-market planning?",
       options: [
         "It prevents the engineering team from starting on the next sprint.",
-        "According to Gartner, 80 percent of launches require significant post-launch changes due to market dynamics, requiring a planned post-launch campaign.",
+        "Early adoption and support data can reveal actions the team should take after launch",
         "It violates search engine guidelines and reduces organic traffic immediately after launch.",
         "It causes the product's price to automatically drop by 25 percent.",
       ],
@@ -12746,15 +12746,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A value metric aligns the cost of the software to the value the customer receives (e.g., HubSpot charging per marketing contact, Figma per editor). Aligned value metrics drive natural expansion revenue and reduce churn.",
     },
     {
-      question: "According to the 2025 Monetizely SaaS Pricing Benchmark Study, which model has become the industry default?",
+      question: "What does value-based pricing research investigate?",
       options: [
-        "Cost-plus pricing, used by 90 percent of software platforms.",
-        "Value-based pricing, used by 78 percent of SaaS companies.",
-        "Flat-rate pricing with no usage or seat limits.",
-        "Free-only pricing models funded by display ads.",
+        "The longest competitor feature list",
+        "The buyer\u2019s expected outcomes, alternatives and willingness to pay",
+        "The supplier\u2019s costs alone",
+        "The universal price for all segments",
       ],
       correct: 1,
-      explanation: "Value-based pricing bases the product price on the customer's perception of value and willingness to pay rather than internal costs or competitor averages. 78% of SaaS companies now use it as their primary pricing model.",
+      explanation: "Research what a buyer values and compare it with their alternatives.",
     },
     {
       question: "What is a potential danger of feature-gating core capabilities in your lowest or free pricing tier?",
@@ -12768,26 +12768,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Tiers should gate features that amplify success, not features that enable it. Gating core features required for basic value realization frustrates users and leads to high churn before they have the opportunity to upgrade.",
     },
     {
-      question: "According to Hotjar's 2025 analysis, how can companies optimize their pricing page presentation to maximize conversions?",
+      question: "Which change makes a pricing offer easier to evaluate?",
       options: [
-        "By listing every single product feature in detail on each plan card to show value.",
-        "By highlighting the recommended plan, defaulting to annual billing, using social proof, and reducing cognitive load.",
-        "By hiding the actual price points and requiring a contact form for all tiers.",
-        "By changing the pricing structure daily based on user behavior.",
+        "Hiding the billing period",
+        "Showing what drives the bill and what each plan includes",
+        "Removing price examples",
+        "Using vague feature labels",
       ],
       correct: 1,
-      explanation: "Optimizing a pricing page for conversions means reducing cognitive overload. Highlighting a recommended plan guides users, defaulting to annual billing improves LTV, and social proof (logos, testimonials) reduces hesitation at the decision moment.",
+      explanation: "A buyer should understand what they pay now and how that changes as usage grows.",
     },
     {
-      question: "Why did Mailchimp switch its value metric from subscriber count to total contacts in 2019?",
+      question: "What should you check when changing a billing unit?",
       options: [
-        "Total contacts was easier for the engineering team to measure in the billing system.",
-        "Customers with large inactive or duplicate subscriber lists were paying more without seeing more value, which capped their willingness to upgrade.",
-        "Regulators required Mailchimp to stop pricing based on subscriber count for privacy reasons.",
-        "Competitors had already standardized on contacts as the industry-wide value metric.",
+        "Whether it adds a new section to the page",
+        "Whether customers can forecast bills and connect the unit to value",
+        "Whether a competitor uses exactly the same price",
+        "Whether it conceals usage charges",
       ],
       correct: 1,
-      explanation: "A value metric should scale with the customer's actual success. Charging on raw subscriber count broke that link, since inactive or duplicate contacts inflated cost without adding value, so Mailchimp moved to a metric that better reflected real usage.",
+      explanation: "Customers need to understand how the bill scales and why the unit makes sense.",
     },
   ],
 
@@ -13141,15 +13141,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "psychology/cognitive-biases": [
     {
-      question: "In the famous 'Economist subscription experiment,' how did adding a seemingly useless 'print-only' option at $125 (the same price as the 'print + web' combo) affect customer choice?",
+      question: "In the hypothetical subscription example, why is print-only at $125 a decoy alongside print and digital at $125?",
       options: [
         "It caused customers to abandon the page out of confusion over identical prices.",
-        "It served as a decoy that made the 'print + web' option look like an incredible value, shifting preference from 32% to 84% for the combo.",
+        "The bundle includes more for the same price, making the print-only choice less attractive",
         "It forced the company to lower the price of the web-only option to compete.",
         "It led most customers to purchase the print-only option because it felt more traditional.",
       ],
       correct: 1,
-      explanation: "Adding the 'print-only' option for $125 acted as a decoy. Because it was the same price as the 'print + web' option but offered less value, it anchored the value of print at $125 and made the combo feel like a free upgrade, nearly doubling revenue.",
+      explanation: "Compare the two-option and three-option lists using the same audience and track selection and revenue per visitor.",
     },
     {
       question: "Which marketing practice is a direct application of the 'Mere Exposure Effect'?",
@@ -13171,10 +13171,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A pricing strategy where prices decrease over time based on demand.",
       ],
       correct: 2,
-      explanation: "Heuristics are mental shortcuts the brain uses to make fast decisions without using high cognitive energy. Since System 1 handles 95% of daily choices using heuristics, marketers design cues (like social proof or scarcity) to align with these shortcuts.",
+      explanation: "A heuristic is a mental shortcut. Clear pricing and verified evidence can help someone make that judgment.",
     },
     {
-      question: "At the 2010 iPad launch, Steve Jobs displayed a price of $999 on screen before revealing the actual price of $499. What bias was he leveraging?",
+      question: "A buyer considers the annual plan price after seeing the equivalent cost of paying monthly. Which bias could affect the comparison?",
       options: [
         "Loss Aversion",
         "Decoy Effect",
@@ -13182,18 +13182,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Reciprocity Bias",
       ],
       correct: 2,
-      explanation: "Jobs set $999 as the initial mental anchor (reference point). Judgment is relative, not absolute, so the audience evaluated the actual price of $499 against the $999 anchor, making $499 feel like an exceptional bargain.",
+      explanation: "The first price can set a reference point for judging the second price.",
     },
     {
-      question: "According to Kahneman and Tversky's Prospect Theory, roughly how does the pain of a loss compare to the pleasure of an equivalent gain, and which 2024 campaign did the lesson cite as putting this to work?",
+      question: "What does loss aversion describe near a reference point?",
       options: [
-        "Losses feel about half as painful as an equivalent gain feels pleasurable; Spotify Wrapped used this to drive shares.",
-        "Losses and gains feel equally strong; HubSpot's free-tools strategy used this to drive signups.",
-        "Losses feel roughly twice as painful as an equivalent gain feels pleasurable; Amazon's Prime Day 2024 stacked loss-framed cues (struck-through prices, countdown timers, low-stock badges) to drive $14.2 billion in sales.",
-        "Losses feel three times as painful as gains, which is why Booking.com only uses gain-framed messaging.",
+        "Losses are always given less weight than gains",
+        "A loss and an equivalent gain always carry the same weight",
+        "A loss can carry more weight than an equivalent gain",
+        "A deadline guarantees a sale",
       ],
       correct: 2,
-      explanation: "Prospect Theory's core finding is that losses are weighted roughly 2x more heavily than equivalent gains. Amazon's Prime Day 2024 pages leaned on exactly this by framing inaction as a loss, contributing to an 11% year-over-year sales increase.",
+      explanation: "Loss aversion describes how a loss can weigh more than an equivalent gain. There is no universal marketing multiplier.",
     },
   ],
 
@@ -13663,26 +13663,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "psychology/psychology-101": [
     {
-      question: "Why does the study of human psychology outlast changes in digital marketing channels like TikTok or Google Ads?",
+      question: "Why is psychology useful across marketing channels?",
       options: [
         "Marketing psychology teaches marketers how to manipulate platform algorithms directly.",
-        "While digital channels and platforms shift constantly, the fundamental brain shortcuts and emotional drivers of human behavior remain stable.",
+        "It helps a team test how people notice, interpret, and act on different cues.",
         "Psychology-based ads are exempt from privacy regulations and tracking limitations.",
         "Platform algorithms are designed to ignore human psychology and prioritize pure technical optimization.",
       ],
       correct: 1,
-      explanation: "Marketing channels and software algorithms change every year, but the biological wiring behind human decision-making has evolved over millennia. Understanding psychology allows you to adapt to any new medium because the recipient's brain remains the same.",
+      explanation: "A principle gives you a hypothesis about behavior to test in the relevant channel.",
     },
     {
       question: "Which of the following best describes the relationship between System 1 and System 2 thinking in a typical buying decision?",
       options: [
         "System 2 makes the initial automatic choice, and System 1 reviews it logically.",
         "System 1 and System 2 work completely independently without ever sharing information.",
-        "System 1 makes a fast, emotional, automatic choice, and System 2 later rationalizes that decision.",
+        "System 1 describes fast intuition, and System 2 describes slower deliberation. Both can contribute to a decision.",
         "System 2 is responsible for 95% of daily decisions, leaving System 1 to handle complex logic.",
       ],
       correct: 2,
-      explanation: "Daniel Kahneman's research showed that System 1 is the fast, automatic brain that makes the initial choice, while System 2 is the slow, deliberate brain that justifies that choice after the fact. If your marketing fails to appeal to System 1, System 2 never gets the chance to rationalize the purchase.",
+      explanation: "A buyer can form an impression and evaluate specifications within the same decision.",
     },
     {
       question: "A language learning app encourages users to maintain a daily study streak. If a user quits, they feel like they have lost their progress. Which of Cialdini's principles is this gamification strategy leveraging?",
@@ -13693,29 +13693,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Liking",
       ],
       correct: 1,
-      explanation: "Duolingo's streak counter is a classic example of commitment and consistency. Once a user makes a small initial commitment and builds a streak, they feel compelled to continue acting in alignment with that established identity to avoid the psychological friction of quitting.",
+      explanation: "A voluntary study streak can reinforce a goal the learner has already chosen.",
     },
     {
-      question: "Under modern advertising ethics and regulations (like the EU's Digital Services Act), when does a persuasive psychology lever become an illegal dark pattern?",
+      question: "Which marketing design can mislead a buyer about an offer?",
       options: [
         "When it attempts to appeal to System 1 emotions rather than System 2 logic.",
         "When it uses authentic reviews that show negative ratings alongside positive ones.",
-        "When it uses deceptive design elements, like fake countdown timers or hidden fees, to trick the buyer's automatic decision-making system.",
+        "A countdown that resets while the offer remains available.",
         "When a brand runs more than one A/B test on a landing page at a time.",
       ],
       correct: 2,
-      explanation: "Persuasion becomes manipulation when the information presented is false or deceptive. Using fake countdown timers that reset on page refresh or hiding fees until the checkout screen deprives the customer's System 2 of a fair choice, which is increasingly regulated and fined.",
+      explanation: "Inaccurate urgency language obscures actual terms and availability.",
     },
     {
-      question: "Costco's in-store food sampling stations are a classic application of which Cialdini principle, and why does it work?",
+      question: "What principle might explain a shopper’s response to a complimentary product sample?",
       options: [
         "Authority, because Costco employees wear uniforms that signal expertise.",
-        "Reciprocity, because receiving a free sample from a person creates an unspoken obligation to give something back, unlike an equivalent price discount.",
+        "Reciprocity, because receiving something may encourage the person to respond in kind.",
         "Scarcity, because samples are only available for a limited number of minutes per hour.",
         "Commitment, because tasting a sample forces the shopper to publicly commit to purchasing.",
       ],
       correct: 1,
-      explanation: "Sampling triggers reciprocity because the gift comes from a person, not a price tag, creating a felt obligation to reciprocate. Costco's sampling program has been linked to sales increases exceeding 500% for featured items, far more than an equivalent-value coupon typically produces.",
+      explanation: "A sample can invite reciprocity. Its actual effect depends on the setting and offer.",
     },
   ],
 
@@ -14533,10 +14533,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "seo/https-security-seo": [
     {
-      question: "Since what year has HTTPS been a confirmed Google ranking signal?",
+      question: "When did Google announce HTTPS as a lightweight ranking signal?",
       options: ["2010", "2014", "2018", "2022"],
       correct: 1,
-      explanation: "Google confirmed HTTPS as a ranking signal in August 2014. By 2026 it's considered table stakes, not a bonus, and the real remaining opportunity is in security headers most sites still don't configure.",
+      explanation: "Google announced it in August 2014 and described it as lightweight at launch.",
     },
     {
       question: "What is 'mixed content' and why does it matter for an HTTPS migration?",
@@ -14547,18 +14547,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Duplicate content that exists on both the HTTP and HTTPS version of a URL.",
       ],
       correct: 1,
-      explanation: "Mixed content occurs when any asset on an HTTPS page still loads over plain HTTP. Browsers respond by breaking or hiding the padlock, sometimes with an explicit warning, which undermines user trust even though the page itself uses HTTPS.",
+      explanation: "A secure page may try loading a resource over HTTP. The browser may upgrade or block that request, and key page features can break.",
     },
     {
-      question: "According to John Mueller, do security headers like HSTS directly affect Google rankings?",
+      question: "Why configure browser security headers?",
       options: [
-        "Yes, HSTS is a confirmed direct ranking factor on its own.",
-        "No, but they enable faster protocols (HTTP/2, HTTP/3) that improve Core Web Vitals, which does affect rankings indirectly.",
-        "Only for e-commerce sites processing payments.",
-        "Security headers actively hurt rankings by slowing down page loads.",
+        "To force Google to index every page.",
+        "To help browsers enforce specific security policies for connections and resources.",
+        "Because they guarantee a higher conversion rate.",
+        "Because they substitute for an HTTPS certificate.",
       ],
       correct: 1,
-      explanation: "Mueller has clarified that headers like HSTS don't directly move rankings, but they enable faster protocol negotiation and reduce breach/downtime risk, both of which support the Core Web Vitals and trust signals that do factor into ranking.",
+      explanation: "Headers such as HSTS and CSP control browser behavior. Verify the security policy and measure page performance separately.",
     },
     {
       question: "A company adds includeSubDomains to their HSTS preload submission without checking every subdomain first. What's the risk?",
@@ -14924,37 +14924,37 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/instagram-algorithm-2026": [
     {
-      question: "What are Instagram's named ranking signals, and how do they differ from a platform that optimizes for comments?",
+      question: "Which metrics did Adam Mosseri highlight in his 2025 explanation of Instagram ranking?",
       options: [
         "Comments and shares, identical to LinkedIn.",
-        "Watch time, likes-per-reach, and sends-per-reach, meaning content designed to invite a comment (like a specific question) can still underperform if it isn't also forwardable.",
+        "Average watch time, likes per reach, and sends per reach.",
         "Follower count and post frequency only.",
         "Instagram has no publicly stated ranking signals.",
       ],
       correct: 1,
-      explanation: "Instagram's leadership has named watch time, likes-per-reach, and sends-per-reach as core signals, a genuinely different currency than a comment-optimized platform. A specific, answerable question that drives comments elsewhere doesn't necessarily drive sends here.",
+      explanation: "Mosseri highlighted watch time, likes, and sends, and described sends as somewhat more important for people who do not already follow an account.",
     },
     {
-      question: "Why are single-image posts considered the clearly losing format on Instagram in 2026?",
+      question: "What did Metricool find about single-image posts in its 2026 sample?",
       options: [
         "Instagram banned single images outright.",
-        "A large-sample analysis found single images down sharply year-over-year in reach, interactions, and engagement rate, with carousels and Reels dominating every measured metric instead.",
+        "Their average reach and interactions declined year over year.",
         "Single images require a paid subscription to post.",
         "Single images only work for business accounts, not creators.",
       ],
       correct: 1,
-      explanation: "Measured data shows single images declining across every metric checked (reach, interactions, engagement rate) while carousels and Reels have taken over the format landscape, making single images the weakest available choice in nearly every situation.",
+      explanation: "Metricool measured declines for single images in its sample. Choose a format based on what the asset has to do.",
     },
     {
-      question: "Why does slide 2 of an Instagram carousel need to function as a standalone 'second cover'?",
+      question: "Why should the second slide of a carousel be understandable on its own?",
       options: [
         "Instagram requires exactly 2 cover slides by policy.",
-        "The platform may re-serve unswiped remaining slides as new content later, meaning slide 2 is sometimes the very first slide a viewer ever sees, so it can't read as a continuation of slide 1.",
+        "Readers can recognize the point quickly when each slide supplies the context it needs.",
         "Slide 2 is always the least important slide.",
         "This only applies to carousels longer than 10 slides.",
       ],
       correct: 1,
-      explanation: "Because Instagram may treat unseen slides as new content and re-surface them later, some viewers encounter slide 2 as their first exposure to the carousel, requiring it to stand alone as its own cover rather than assuming continuity from slide 1.",
+      explanation: "Independent slides make the sequence easier to follow and individual points easier to share.",
     },
     {
       question: "A brand pastes a long, text-first LinkedIn post directly into an Instagram caption. What does this lesson say about that approach?",
@@ -14976,7 +14976,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The cap only applies to business accounts, not creator accounts.",
       ],
       correct: 1,
-      explanation: "The 5-hashtag cap is a genuine, current product constraint, not a stale guideline. The lesson flags that hashtag-heavy posting correlates with underperformance, more likely a marker of lower-quality accounts than a lever for reach.",
+      explanation: "Instagram announced it would roll out a five-hashtag limit in captions for posts and Reels. Pick tags that fit the topic.",
     },
   ],
 
@@ -15283,7 +15283,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Programmatic SEO is the practice of using database templates to automatically generate thousands of pages targeting specific, repeating keyword structures (like '[service] in [city]' or '[tool A] vs [tool B]'). It targets high-intent, long-tail queries.",
     },
     {
-      question: "Following Google's spam updates targeting 'scaled content abuse' in 2024-2025, what makes a programmatic page eligible to rank safely?",
+      question: "What should a programmatic page provide to satisfy the user need behind the query?",
       options: [
         "Having a page length of at least 5,000 words, regardless of duplication.",
         "Providing genuinely unique, valuable data (like real reviews, calculator outputs, or integration mappings) beyond simple word replacement.",
@@ -15291,7 +15291,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Publishing at least 50,000 pages in a single afternoon.",
       ],
       correct: 1,
-      explanation: "Google's spam policy penalizes mass-generated, low-value pages that swap out keywords (like city names) without adding unique content. To rank safely, each page must contain unique data points, listings, or reviews that offer distinct value to the user.",
+      explanation: "Google’s scaled content abuse policy addresses low-value mass production aimed at manipulating search. Build pages that answer a specific need.",
     },
     {
       question: "What is a 'Quality Gate' (minimum viable page filter) in programmatic SEO?",
@@ -15302,29 +15302,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A rule that limits sitemap submissions to 10 pages per day.",
       ],
       correct: 1,
-      explanation: "A Quality Gate prevents thin pages from indexation. If a row in the database lacks enough unique data (e.g., a city page with no active restaurant listings), the Quality Gate automatically applies a noindex tag or returns a 404, protecting the site's overall quality score.",
+      explanation: "A quality gate keeps generated rows with missing essential data from being published or indexed.",
     },
     {
       question: "Why is it a bad practice to index all generated pages on a site that contains 50,000 programmatic URLs if only 8,000 have complete data?",
       options: [
         "Having 50,000 pages triggers a Google hosting fee.",
-        "The 42,000 thin, incomplete pages drag down the overall quality signal of the domain, risking a sitewide core update penalty.",
+        "The 42,000 records lack necessary information and should be withheld until useful",
         "XML sitemaps are limited to exactly 1,000 total URLs.",
         "It is impossible for Googlebot to crawl more than 10,000 pages on a single domain.",
       ],
       correct: 1,
-      explanation: "Sitewide quality matters. If the majority of your indexed pages are thin or near-duplicate, Google's algorithms may flag the site for 'scaled content abuse,' dropping rankings across all pages. Thin programmatic pages should be excluded from indexation (using noindex).",
+      explanation: "Evaluate each template and withhold pages that lack the data users need. A simple URL count does not establish a penalty.",
     },
     {
-      question: "In the lesson's Zapier case study, why do Zapier's 'Connect [App A] to [App B]' pages avoid being flagged as scaled content abuse?",
+      question: "What is useful about Zapier’s Gmail and Google Sheets integration page?",
       options: [
         "Zapier submits each page manually for a Google spam-policy exemption before publishing.",
-        "Each page pulls real triggers, actions, and workflow templates from Zapier's own product database, making every page genuinely unique.",
+        "It lists actions and fields specific to connecting those two applications",
         "Zapier pages are excluded from spam policy because they target B2B software rather than consumer products.",
         "Zapier limits its programmatic pages to fewer than 100 total, staying under Google's scaled-content threshold.",
       ],
       correct: 1,
-      explanation: "The lesson explains that Zapier's pages work because the triggers, actions, and instructions are pulled from real product data per app pairing, so Google sees over a million genuinely distinct, useful pages rather than the same template with names swapped.",
+      explanation: "The example page shows supported actions, including how to create a spreadsheet row.",
     },
   ],
 
@@ -15418,29 +15418,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Blog posts cannot contain pricing tables or affiliate links.",
       ],
       correct: 1,
-      explanation: "'buy standing desk under $500' is a transactional search query. The user is ready to buy and expects product listings and pricing. If you provide a long informational article, they will bounce immediately, signaling to Google that your page does not satisfy their intent.",
+      explanation: "Someone searching to buy a desk under $500 needs products, prices and availability. A history article would make the task harder.",
     },
     {
-      question: "What is the primary SEO risk of 'pogo-sticking', where a user clicks your search result and immediately hits the back button to return to the search results?",
+      question: "What should you investigate if visitors from a target query leave without completing the page's intended task?",
       options: [
         "Googlebot immediately removes the page from its crawl queue for 28 days.",
         "It generates a browser rendering error that blocks future visitors.",
-        "It signals to Google that your page failed to satisfy the searcher's intent, leading to a ranking drop over time.",
+        "Whether the query, page promise and content actually match the visitor's goal.",
         "It causes the page's canonical tag to automatically redirect to a competitor's site.",
       ],
       correct: 2,
-      explanation: "When users quickly return to search results after clicking your page, it signals to Google that the page did not meet their search intent. This behavior, if persistent, leads to a decline in search rankings.",
+      explanation: "Review the query and landing page together. A quick exit alone does not establish why the person left.",
     },
     {
-      question: "Per the Semrush analysis of queries triggering AI Overviews cited in the lesson, what should this intent split change about a marketer's content prioritization?",
+      question: "What does Semrush's 88.1% AI Overview statistic describe?",
       options: [
         "Stop producing informational content entirely since AI Overviews answer it directly.",
-        "Since AI Overviews are dominated by informational queries (~88%) while commercial and transactional intent remain largely untouched, comparison and product-stage content is now the safer bet for organic clicks.",
+        "The proportion of tracked queries with AI Overviews that Semrush classified as informational.",
         "Since AI Overviews mostly cover transactional queries, product pages should be deprioritized in favor of blog content.",
         "The intent split has no bearing on content strategy since AI Overviews affect all four intent types equally.",
       ],
       correct: 1,
-      explanation: "The lesson explicitly frames this as a prioritization signal, not a reason to abandon informational content: AI Overviews absorb the click on most informational queries, but commercial investigation and transactional pages (built around the three Cs framework) still earn organic clicks that convert.",
+      explanation: "The denominator is queries that triggered AI Overviews in the sample. It is not the proportion of all informational queries that triggered them.",
     },
   ],
 
@@ -15465,18 +15465,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "To tell the browser how to render JavaScript dynamic elements.",
       ],
       correct: 2,
-      explanation: "A canonical tag tells search engines which URL is the 'master' or preferred version of a page. This consolidates ranking signals (like links and authority) to a single URL and prevents duplicate content issues.",
+      explanation: "A canonical tag is a strong signal of the preferred duplicate URL. Google ultimately chooses the canonical.",
     },
     {
       question: "If a website is built using a modern JavaScript framework (like React or Vue) and relies on client-side rendering (CSR), what rendering issue might it face with Googlebot?",
       options: [
         "Googlebot does not support HTTPS on JavaScript-heavy websites.",
-        "Googlebot may only see a blank HTML shell initially because it processes JavaScript in a delayed 'second wave' of rendering.",
+        "The initial HTML may omit content Google needs to render with JavaScript",
         "Googlebot will automatically replace client-side code with server-side code, causing layout shifts.",
         "Client-side rendering blocks all XML sitemap submissions.",
       ],
       correct: 1,
-      explanation: "Googlebot crawls and parses static HTML first. Rendering JavaScript client-side requires a 'second wave' of rendering that can be delayed by hours or days. During this delay, Googlebot sees an empty page, which can prevent it from indexing your content and links properly.",
+      explanation: "Google queues crawling and rendering separately. Inspect what is present in the rendered page and whether assets are blocked.",
     },
     {
       question: "Which of the following Core Web Vitals metrics was officially introduced in March 2024 to measure site interactivity and responsiveness throughout a session?",
@@ -15736,37 +15736,37 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/community-building": [
     {
-      question: "What is the '14/70 rule' in community management, and how should a community manager apply it?",
+      question: "How should a community manager identify and support active contributors?",
       options: [
         "14% of members should be moderators, who handle 70% of support tickets",
-        "14% of members generate 70% of all meaningful discussions; managers should identify, recognize, and empower these power members",
+        "Rank contribution in their own community and offer interested members a useful role.",
         "Only 14% of people who join a community remain active after 70 days",
         "14% of marketing budget should yield 70% of new community sign-ups",
       ],
       correct: 1,
-      explanation: "The 14/70 rule states that a small cohort of power members (roughly 14%) drives the vast majority of community discussions (70%). Nurturing these individuals with special status, early access, and direct team contact is critical for community health.",
+      explanation: "Observe members who answer questions, start useful discussions, or welcome others. Invite them to help with a role that fits their interests.",
     },
     {
-      question: "According to 2025/2026 data, how does the engagement rate of private communities compare to public ones?",
+      question: "When might a private community fit the members better?",
       options: [
-        "Private communities show 57% higher engagement than public ones",
+        "When participants benefit from controlled access to discuss sensitive or role-specific topics.",
         "Public communities show double the engagement because anyone can join",
         "There is no difference in engagement rates, but public communities cost less to moderate",
         "Private communities fail within 90 days due to lack of new member acquisition",
       ],
       correct: 0,
-      explanation: "Private communities (e.g., hosted on Slack, Discord, or Circle) achieve 57% higher average engagement than public groups. Members feel safer sharing insights and asking questions inside a closed space rather than broadcasting publicly.",
+      explanation: "Choose access based on the members' needs. Closed spaces can support controlled discussions, while public ones improve discoverability.",
     },
     {
-      question: "What is the '48-hour rule' regarding new member retention in a community?",
+      question: "What is a useful early signal to track when evaluating onboarding?",
       options: [
         "New members must be charged a subscription fee within 48 hours of joining",
         "A community manager has 48 hours to approve or decline a member's application",
-        "Members who do not engage within 48 hours of joining are 3x more likely to go permanently inactive",
+        "Whether new arrivals take the first meaningful action you designed for them.",
         "All toxic posts must be deleted within 48 hours to preserve community culture",
       ],
       correct: 2,
-      explanation: "Early activation is a key predictor of retention. If a new member does not post, comment, or react within 48 hours, they are 3x more likely to churn. Automated welcome DMs or onboarding prompts should trigger within the first 24 hours.",
+      explanation: "A welcome sequence should make the first action clear. Compare participation across cohorts and revise the step people miss.",
     },
     {
       question: "Why do companies frequently undercount the return on investment (ROI) of their community building programs?",
@@ -15777,18 +15777,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Members refuse to participate in surveys, so data collection is impossible",
       ],
       correct: 0,
-      explanation: "A healthy community returns an average of $6.40 for every $1 invested. However, brands often undercount ROI by ignoring indirect benefits: peer support deflecting tickets, word-of-mouth reducing customer acquisition cost (CAC), and community engagement raising customer retention and lifetime value (LTV).",
+      explanation: "Track incremental support savings and referral contribution alongside revenue. Subtract full costs and check for overlap between benefits.",
     },
     {
       question: "The lesson says to write your community's purpose as 'I join this community because ___' from the member's perspective. Why does this framing matter more than a brand-value description?",
       options: [
         "It's required for Discord's terms of service.",
-        "Research cited in the lesson found communities built around member outcomes rather than brand promotion have 2.3x longer average member lifespans.",
+        "It explains what members get out of participating and gives the team a way to test whether it delivers.",
         "It shortens the time needed to write community guidelines.",
         "It automatically qualifies the community for platform verification badges.",
       ],
       correct: 1,
-      explanation: "Communities that survive are built around member value, not brand value. The lesson cites 2025 research showing member-outcome-focused communities keep members 2.3x longer, since members who can articulate why they belong stay engaged.",
+      explanation: "A purpose expressed in member terms helps the team choose activities and evaluate whether those activities offer the intended value.",
     },
   ],
 
@@ -15910,18 +15910,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/instagram": [
     {
-      question: "According to 2025 format benchmarks from Socialinsider, which Instagram format yields the highest overall reach, and which yields the highest engagement rate?",
+      question: "Which format had the highest engagement rate by followers in Socialinsider's 2025 brand-account comparison?",
       options: [
-        "Reels yield the highest reach; Carousels yield the highest engagement rate",
-        "Carousels yield the highest reach; Reels yield the highest engagement rate",
-        "Static images yield the highest reach; Reels yield the highest engagement rate",
-        "Reels yield the highest reach; Stories yield the highest engagement rate",
+        "Carousels",
+        "Reels",
+        "Static images",
+        "Stories",
       ],
       correct: 0,
-      explanation: "Reels deliver 1.36x more reach than carousels, making them the ideal discovery format. However, carousels lead in engagement rate (averaging 0.55% in 2025) and saves, which helps convert discovery into followers.",
+      explanation: "Socialinsider reports 0.55% for carousel posts, 0.52% for Reels and 0.37% for images in its 2025 brand sample.",
     },
     {
-      question: "In January 2025, Instagram's Adam Mosseri identified three primary ranking signals. Which of the following is the most powerful signal for reaching non-followers?",
+      question: "Which metric directly measures how often reached viewers send the post to others?",
       options: [
         "Likes per reach",
         "Comments per view",
@@ -15929,40 +15929,40 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Story completion rate",
       ],
       correct: 2,
-      explanation: "Sends per reach (DM shares) is the strongest signal for discoverability. It signals to the algorithm that a user trusts the content enough to share it directly with a friend, unlocking Explore page and recommendation distribution.",
+      explanation: "Sends per reach helps compare sharing behavior over similar posts. It does not give the post's ranking weight.",
     },
     {
-      question: "How does the 'double exposure' mechanic benefit Instagram carousel posts?",
+      question: "What makes a carousel useful for an instructional post?",
       options: [
         "It automatically cross-posts the content to Facebook feeds",
-        "It surfaces the post to the same user a second time if they swiped past the cover slide, showing them slide 2 instead",
+        "It can walk readers through consecutive steps at their own pace.",
         "It duplicates the post's organic reach metrics in analytics reporting",
         "It runs the carousel both as an organic post and a paid ad simultaneously",
       ],
       correct: 1,
-      explanation: "Instagram's double exposure mechanic means if a user scrolls past a carousel without swiping, Instagram may surface the post in their feed a second time later, but showing them the second slide instead of the cover slide.",
+      explanation: "Use each slide for a step or example. Add a short recap when it helps readers apply the instructions.",
     },
     {
-      question: "Why is cross-posting TikTok videos directly to Instagram Reels with the visible TikTok watermark a mistake?",
+      question: "How can a marketer share a video on Instagram responsibly?",
       options: [
-        "Instagram's algorithm explicitly reduces the recommendation eligibility of watermarked videos",
+        "Publish original content or confirm that the team has the rights to share it.",
         "Watermarked videos are automatically deleted by Instagram's copyright bots",
         "Watermarks prevent the video from being played on mute",
         "Viewers cannot share watermarked Reels via direct message",
       ],
       correct: 0,
-      explanation: "Instagram's algorithm actively penalizes video uploads containing visible watermarks from competitor platforms (like TikTok). Brands should always upload the original, clean video file to preserve recommendation reach.",
+      explanation: "Use source files the team owns or has permission to use, and add captions when the video contains speech.",
     },
     {
-      question: "According to Buffer's 2025 Instagram guide, how many Stories per day produce the best engagement outcome for an account?",
+      question: "How should you choose a publishing cadence for Stories?",
       options: [
-        "1-2 Stories per day, since posting 5 or more does not improve engagement",
+        "Choose a sustainable cadence and compare replies, clicks or other relevant actions over the same observation window.",
         "10-15 Stories per day to maximize total impressions",
         "Exactly one Story per week, timed to a single peak hour",
         "As many Stories as possible, since Story volume directly drives Explore page placement",
       ],
       correct: 0,
-      explanation: "Buffer's 2025 data shows 1-2 daily Stories outperform 5 or more on engagement rate. Stories work by deepening the relationship with an existing audience through completion and sticker interaction, not by sheer posting volume.",
+      explanation: "Measure the cadence with your audience and the goal of the Story. One posting frequency does not fit all goals.",
     },
   ],
 
@@ -16548,26 +16548,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "social/x-twitter": [
     {
-      question: "What format of content achieves the highest average engagement rate on X (Twitter) in 2025/2026 reports?",
+      question: "How can you learn which format serves your audience on X?",
       options: [
         "Direct link posts that lead to product landing pages",
         "Short vertical video posts",
-        "Text-only posts (under 280 characters)",
+        "Test comparable messages in several formats using the same objective",
         "Static image posts with multiple hashtags",
       ],
       correct: 2,
-      explanation: "Sprout Social's 2025/2026 data shows text-only posts outperforming every other format on X, averaging a 0.48% engagement rate, compared to just 0.13% for posts containing external links.",
+      explanation: "Compare measurable outcomes for similar posts. An overall benchmark does not isolate format effects on your account.",
     },
     {
-      question: "How does the X algorithm treat posts containing external URLs in the main body, and what is the recommended workaround?",
+      question: "Where should you put a link when the purpose of a post is a site visit?",
       options: [
         "It deletes the post automatically; links must be sent via direct message only",
-        "It suppresses organic reach; links should be placed in the first reply instead",
+        "Put it where a reader can find it and measure the clicks",
         "It boosts organic reach by 2.5x to encourage outbound traffic",
         "It requires a verification badge to display the link",
       ],
       correct: 1,
-      explanation: "External links in the main post body suppress organic reach. To maximize impressions, marketers should post a hook with native text and put the external URL in the first reply.",
+      explanation: "Make the destination easy to use and track actual visits instead of assuming a ranking penalty.",
     },
     {
       question: "What is the 'reply game' and how can it be used as a free growth lever on X?",
@@ -16581,15 +16581,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The reply game involves commenting with genuine value on posts of larger accounts (50k-500k followers) in your target niche. High-value replies build visibility, trigger profile visits, and drive follower growth organically.",
     },
     {
-      question: "According to Hootsuite's 2025 data, how do advertising costs on X compare to Meta?",
+      question: "What should you compare when testing X and Meta ads?",
       options: [
         "X ads are twice as expensive on a CPC basis",
-        "X CPC is roughly half of Meta's ($0.74 on X vs $1.41 on Meta)",
+        "Cost per result for comparable objectives, audiences and dates",
         "There is no difference in costs, but X has higher conversion rates",
         "X ads require a monthly subscription fee before launching campaigns",
       ],
       correct: 1,
-      explanation: "According to Hootsuite's 2025 data, X ads are highly cost-efficient, with CPC averaging $0.74 compared to $1.41 on Meta. Furthermore, users click ads on X at a 45% higher rate.",
+      explanation: "Use a pilot with comparable goals before inferring that one platform is cheaper for your campaign.",
     },
     {
       question: "What is the recommended content mix ratio (the 70/20/10 rule) for a brand building an X presence?",
@@ -16995,7 +16995,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A strict policy requiring all visual assets to be designed in black and white only.",
       ],
       correct: 0,
-      explanation: "Having a centralized, digital Brand Kit in Canva and/or a shared Component Library in Figma allows all team members to access pre-approved logos, exact hex codes, and specific fonts, ensuring every asset remains on-brand automatically.",
+      explanation: "A shared Brand Kit or library lets users find approved colors, fonts and logos. Verify that templates and outputs use the current versions.",
     },
     {
       question: "In the Expedia Group example from the lesson, what specific Canva feature let the internal marketing team cut multi-format creative turnaround from a full 8-hour day to about 20 minutes?",
@@ -17302,18 +17302,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "tools/free-tools-stack": [
     {
-      question: "When choosing a free-tier email marketing tool in 2025/2026, why is defaulting to Mailchimp considered a mistake?",
+      question: "Why should you compare email tools using your own list and send volume?",
       options: [
         "Mailchimp does not support newsletters or forms on its free plan.",
-        "Mailchimp has reduced its free plan limits to 250 contacts and 500 sends/month while removing automations, whereas alternatives like Brevo and EmailOctopus offer far more generous limits with automations included.",
+        "Each free plan sets its own limits for contacts, sends, and automation.",
         "Mailchimp's deliverability rate on its free tier drops to zero after 30 days.",
         "Mailchimp requires a custom domain to send even a single test email on the free plan.",
       ],
       correct: 1,
-      explanation: "Mailchimp significantly reduced its free limits, making it less viable for growing lists. Alternative tools like Brevo offer 300 emails/day with marketing automation and CRM included, and EmailOctopus supports up to 2,500 subscribers free.",
+      explanation: "Compare current limits with your campaign volume and operations. Daily limits can matter even when your monthly total fits.",
     },
     {
-      question: "Which combination of free Google tools forms the non-negotiable foundation of a digital marketing operation?",
+      question: "Which group includes tools for site analytics, search, local listings, and reporting?",
       options: [
         "Google Ads, Google Merchant Center, and Google Workspace",
         "Google Analytics 4, Google Search Console, Google Business Profile, and Looker Studio",
@@ -17321,18 +17321,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Google Tag Manager, Google AdSense, and Google Domains",
       ],
       correct: 1,
-      explanation: "Google Analytics 4 (user behavior), Google Search Console (SEO metrics), Google Business Profile (local listing), and Looker Studio (reporting) are free, powerful, and integrate seamlessly to provide a robust data foundation.",
+      explanation: "These products cover four distinct jobs. Use the ones appropriate for your business.",
     },
     {
-      question: "If a marketer is choosing a free form builder and wants to avoid strict response limits (like Typeform's 10-response cap), which tool should they use?",
+      question: "What should you compare when evaluating free form builders?",
       options: [
-        "Tally",
-        "HubSpot Free CRM",
-        "Dub.co",
-        "Bitly",
+        "Submissions, conditional logic, retention, and export.",
+        "Only how many social posts it schedules.",
+        "Only which CRM logo appears on the site.",
+        "Only how short the invitation link is.",
       ],
       correct: 0,
-      explanation: "Tally is a popular free form builder that allows unlimited forms and unlimited submissions on its free tier, making it a budget-friendly option compared to competitors with tight caps.",
+      explanation: "Define your expected volume, data and export requirements, then verify them against the plan.",
     },
     {
       question: "What is the most critical process to establish before depending on a free-tier SaaS tool for your marketing funnel?",
@@ -17346,15 +17346,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Free tiers can change rules or limits overnight (as Mailchimp did). Having a clear export path for your data (like email contacts or analytics histories) prevents getting locked out or forced into high paid tiers.",
     },
     {
-      question: "In the zero-dollar stack, why would a solo marketer pick Buffer Free over Metricool Free for social scheduling?",
+      question: "How should a solo marketer choose between social schedulers?",
       options: [
         "Buffer Free supports unlimited brands, while Metricool Free supports only one.",
-        "Buffer Free covers 3 channels with 10 queued posts each, while Metricool Free covers 1 brand with 50 scheduled posts, so the choice depends on whether you need more channels or more scheduled volume.",
+        "Compare supported channels, scheduling capacity, account access, and expected volume.",
         "Metricool Free does not support any social platforms, only email.",
         "Buffer Free requires a paid Canva subscription to function.",
       ],
       correct: 1,
-      explanation: "The lesson lists the specific free-tier caps: Buffer Free gives 3 channels with 10 posts queued per channel, while Metricool Free gives 1 brand with 50 scheduled posts, so the right pick depends on whether channel spread or post volume matters more.",
+      explanation: "Check plan features against your real volume and permissions needs.",
     },
   ],
 
@@ -17418,26 +17418,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "tools/growth-tools": [
     {
-      question: "According to Nucleus Research, what average return on investment (ROI) do businesses see when implementing marketing automation?",
+      question: "How should a team estimate the return from an automation?",
       options: [
-        "A 100% return ($1.00 for every $1.00 spent)",
-        "A 544% return ($5.44 for every $1.00 spent)",
-        "A 50% return ($0.50 for every $1.00 spent)",
-        "A 1,000% return ($10.00 for every $1.00 spent)",
+        "Use the same percentage for every vendor.",
+        "Compare the baseline with measured time, errors, outcomes, and running costs.",
+        "Track implementation time and assume every future run is free.",
+        "Use customer case studies as guaranteed returns.",
       ],
       correct: 1,
-      explanation: "Marketing automation is a massive leverage point, delivering an average of 544% ROI over three years by cutting manual labor and keeping leads from slipping through the cracks.",
+      explanation: "Estimate return using actual savings or gains and the full costs of operating the workflow.",
     },
     {
-      question: "If a growth team has no developer or DevOps resource, which connector tool is the safest default choice?",
+      question: "Which example connector can link a trigger in one hosted app to an action in another?",
       options: [
-        "n8n",
+        "Google Docs",
         "Zapier",
-        "Make",
-        "Segment",
+        "Google Calendar",
+        "Google Slides",
       ],
       correct: 1,
-      explanation: "Zapier is the easiest and most user-friendly connector for non-technical teams. n8n is highly powerful but requires technical setup or self-hosting, which can consume developer resources.",
+      explanation: "Zapier is one example. Compare setup, error handling, permissions, and cost against other tools using a representative workflow.",
     },
     {
       question: "What is the main benefit of event-driven lifecycle messaging platforms like Customer.io compared to standard marketing CRMs like HubSpot?",
@@ -17448,7 +17448,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Customer.io integrates directly with local Google Business Profiles.",
       ],
       correct: 1,
-      explanation: "Product-led growth (PLG) teams use Customer.io because it allows them to trigger messaging flows immediately when a user takes specific actions inside a product, rather than relying on slower CRM property updates.",
+      explanation: "Customer.io can use product events to determine message eligibility and timing.",
     },
     {
       question: "What is the role of Clearbit (Breeze Intelligence) in a growth marketing stack?",
@@ -17459,10 +17459,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "It translates email copywriting into multiple languages.",
       ],
       correct: 1,
-      explanation: "Clearbit (now HubSpot Breeze Intelligence) identifies which companies are visiting your site anonymously and enriches form submissions with background data (like industry or company size) to help route leads correctly.",
+      explanation: "Enrichment can add business context. Verify coverage, permitted use, and the reliability of the fields.",
     },
     {
-      question: "A growth team's Zapier workflows are getting too complex with heavy branching logic, and they want to cut cost without taking on self-hosting. Which tool does the lesson recommend for this situation?",
+      question: "Which example tool uses a visual scenario builder for routing and transformations?",
       options: [
         "n8n, since it is open source and self-hostable.",
         "Make, since it offers a visual canvas with branching at roughly 60% of Zapier's cost.",
@@ -17470,7 +17470,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Drift, since it is built for conversational B2B sales motions.",
       ],
       correct: 1,
-      explanation: "The lesson specifically recommends Make for scenarios that outgrow Zapier's simplicity, since it handles complex branching logic on a visual canvas at roughly 60% of Zapier's cost, without requiring the DevOps overhead that n8n self-hosting demands.",
+      explanation: "Make supports routes and transformations. Compare its credits and operating cost on an actual test.",
     },
   ],
 
@@ -17669,40 +17669,40 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "When they want to generate AI scripts for blog posts.",
       ],
       correct: 1,
-      explanation: "While Loom is great for speed and internal communications, Vidyard is optimized specifically for sales pipelines, providing detailed viewing analytics (how much of the video was watched) and direct CRM tracking integrations.",
+      explanation: "Decide based on recording needs, privacy, verified CRM features, and total cost.",
     },
     {
-      question: "Which best practice is recommended to maximize the click-through and watch rate of an outreach video?",
+      question: "How should you choose a thumbnail for an outreach video?",
       options: [
-        "Write the prospect's name on a whiteboard and wave in the video preview to make a personalized thumbnail.",
+        "Choose a preview image that accurately shows what the video covers.",
         "Keep the video length between 3 and 5 minutes to explain all product features.",
         "Attach the raw video file directly to the email message.",
         "Avoid saying the customer's name to keep the video reusable for other leads.",
       ],
       correct: 0,
-      explanation: "A personalized thumbnail (like holding a whiteboard with the prospect's name) signals that the video was recorded specifically for them, raising watch rates. Keeping the video under 90 seconds and sharing it via a link is also critical.",
+      explanation: "An accurate thumbnail describes the content. Test plays and replies to see whether a variation helps.",
     },
     {
-      question: "How does video outreach perform compared to standard text email, according to industry benchmarks?",
+      question: "How should you compare video outreach with plain text?",
       options: [
         "It has the same reply rate but takes longer to record.",
-        "It consistently generates 3x more replies in cold outreach sequences and gets higher click-through rates.",
+        "Compare comparable audiences and offers, and measure replies or meetings alongside production time.",
         "It is only effective for B2C customer service, not B2B sales.",
         "It reduces email open rates due to spam filter blocks.",
       ],
       correct: 1,
-      explanation: "Because video emails stand out in crowded inboxes and establish human connection, they generate higher click-through rates and 3x more replies on average compared to generic text emails.",
+      explanation: "Use a controlled comparison to measure the outcome for your audience.",
     },
     {
-      question: "How did Snowflake's sales team use Vidyard's merge-tag feature to reach 420 target accounts?",
+      question: "What did Vidyard report for 1Huddle’s first year of using the tool?",
       options: [
-        "They recorded 420 separate personalized videos manually, one per account executive.",
-        "They auto-personalized a single base video with each recipient's name and company, avoiding the need to record hundreds of individual videos.",
-        "They used merge tags to combine multiple prospects' contact records into one shared CRM entry.",
-        "They merged their Loom and Vidyard accounts into a single enterprise login.",
+        "A 100% reply rate.",
+        "45,455 videos sent, a 68% open rate, and a 12% reply rate.",
+        "The campaign ended after one week.",
+        "It reports the same lift guaranteed for every company.",
       ],
       correct: 1,
-      explanation: "Vidyard's merge-tag feature auto-inserts each recipient's name and company into a shared video template, creating hundreds of personalized versions without recording each one from scratch, which is exactly what let Snowflake's 600 AEs scale outreach to 420 accounts.",
+      explanation: "These are aggregate rates from Vidyard’s customer case. They do not predict a future send cohort.",
     },
   ],
 
@@ -17766,7 +17766,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "tools/martech-stack": [
     {
-      question: "What is the defining reason why the majority of marketing technology stacks fail to deliver full value?",
+      question: "Which problem can create inconsistent lead reports across a marketing stack?",
       options: [
         "Individual tools are too weak to handle marketing campaigns.",
         "Fragmented data caused by poor integration between tools, leaving teams with conflicting numbers.",
@@ -17774,10 +17774,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Enterprise teams running more than five tools in total.",
       ],
       correct: 1,
-      explanation: "Martech stack failure is rarely due to single tools being weak. Rather, it is because tools do not sync data cleanly, causing fragmented data silos where marketing and sales see different figures for the same actions.",
+      explanation: "Check whether tools record the same definitions and whether the right data reaches each system. Test the connection with a sample record.",
     },
     {
-      question: "What are the six standard operational layers of a complete B2B marketing technology (martech) stack?",
+      question: "Which layers does the lesson use to map a marketing stack?",
       options: [
         "Domain, registrar, email host, web server, payment processor, and CDN",
         "Data/Audience, Campaign Execution/Automation, Content/Distribution, Adtech, Search/Visibility, and Analytics/Reporting",
@@ -17785,7 +17785,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "CRM database, landing pages, email lists, social channels, paid ads, and spreadsheets",
       ],
       correct: 1,
-      explanation: "A fully functional martech stack is structured across six key layers: Data/Audience (CRM/CDP), Campaign Execution (Automation/Email), Content/Distribution (CMS/Design), Adtech (Paid Media), Search/Visibility (SEO), and Analytics/Reporting.",
+      explanation: "The lesson maps data, campaign execution, content, adtech, search and analytics. Adapt the framework to the team's workflows.",
     },
     {
       question: "When auditing your current martech stack, what three categories should you look for to optimize efficiency?",
@@ -17807,7 +17807,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "What is the global market share rank of the tool's vendor?",
       ],
       correct: 1,
-      explanation: "Flexibility and integration are key. A tool that connects natively to your core CRM ensures data integrity and saves your team from executing manual CSV exports or dealing with broken custom webhooks.",
+      explanation: "Test whether the integration passes the right records and fields to your system. A listed native integration can still require configuration.",
     },
     {
       question: "Per the lesson's recommended phased build, what should a company set up first, in Month 1-3, before adding SEO tools, social scheduling, or a CDP?",
@@ -18020,15 +18020,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Post-iOS 14 privacy changes limited native tracking capabilities, making in-platform ROAS in Meta Ads Manager unreliable. Marketers often need post-attribution tools like Triple Whale or Northbeam (or GA4 with custom sheets) to stitch data together and get accurate attribution metrics like MER.",
     },
     {
-      question: "At what level of monthly ad spend does it typically make sense to introduce premium third-party automation tools like Optmyzr or attribution platforms?",
+      question: "When should you add a third-party advertising tool?",
       options: [
         "Between $1,000 and $5,000 per month",
         "Between $5,000 and $10,000 per month",
-        "Once ad spend exceeds $20,000 per month",
+        "When measured time or decision improvements justify total costs",
         "Only when ad spend crosses $100,000 per month",
       ],
       correct: 2,
-      explanation: "Automation tools like Optmyzr and advanced attribution platforms carry high base subscription fees (e.g. Optmyzr starts at $209/mo). They usually pay for themselves once a business or agency manages at least $20,000/month in ad spend.",
+      explanation: "Compare subscription, setup, and review costs against measured savings and decision improvements.",
     },
     {
       question: "How can a marketer utilize the TikTok Creative Center even if they do not run active paid campaigns on TikTok?",
@@ -18183,10 +18183,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Your stack must match your current scale. Over-tooling early leads to wasted budget and administrative bloat, while under-tooling at later stages causes data leakage and pipeline bottlenecks.",
     },
     {
-      question: "At what stage or contact volume does a startup typically need to upgrade from free CRM tiers to a paid marketing CRM with automated workflows?",
+      question: "What signals justify moving from a free CRM to paid lifecycle features?",
       options: [
         "From day one, regardless of traffic or database size.",
-        "When the company crosses the seed stage (approx. $500K-$5M ARR) and outgrows 1,000 contacts, requiring automated nurture sequences.",
+        "Current contact handling or manual follow-up is failing and the team has a clear workflow it can automate.",
         "Only when revenue exceeds $50 million annually.",
         "When the team hires its first full-time developer.",
       ],
@@ -18194,37 +18194,37 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Startups at the seed stage generally need to scale their outreach. Upgrading to paid CRM tiers (like HubSpot Pro) is justified when manual contact tracking becomes a bottleneck and automated list nurturing is needed.",
     },
     {
-      question: "What is the primary focus of the marketing stack rebuild that occurs during the Series B stage ($5M to $50M ARR)?",
+      question: "What data issue should a growing team solve before adopting more attribution tools?",
       options: [
         "Moving all blogs and websites to custom-coded HTML servers.",
-        "Establishing a central data warehouse (like BigQuery or Snowflake) as the single source of truth, and implementing multi-channel attribution layers.",
+        "Align event definitions and decide which system owns and reconciles data across channels.",
         "Replacing all email marketing tools with personal outreach sequences.",
         "Consolidating all operations onto a single free-tier CRM.",
       ],
       correct: 1,
-      explanation: "Series B is where data complexity peaks. Teams shift from CRM-centric tracking to a data warehouse model (Snowflake/BigQuery) combined with marketing intelligence/attribution platforms to measure multi-channel ROI.",
+      explanation: "A shared data model and clear ownership help the team compare outcomes consistently across tools.",
     },
     {
-      question: "What does the data show regarding tool utilization at large enterprises?",
+      question: "What is a useful way to audit enterprise tool usage?",
       options: [
         "Large enterprises actively use all 120+ tools in their stack daily.",
-        "Enterprises run an average of 120 tools, but their core integrated stack averages only 8 to 12 tools, with the rest representing administrative sprawl.",
+        "Map what is actually used to active workflows and flag overlap, idle seats, and maintenance costs.",
         "Enterprises have consolidated entirely onto single all-in-one suites, running zero point tools.",
         "Enterprise teams have completely replaced standard CRM software with spreadsheets.",
       ],
       correct: 1,
-      explanation: "Scott Brinker's data shows that while enterprises pay for a vast array of niche tools (120+), their day-to-day operations rely on a core stack of 8 to 12 integrated systems, highlighting the prevalence of tool sprawl.",
+      explanation: "A usage audit surfaces redundant spend and shows which handoffs need attention.",
     },
     {
-      question: "The lesson notes that 53.6% of SMBs rely on iPaaS tools like Zapier, Make, and n8n, compared to only 20% of enterprises. What does this inversion signal about stack strategy by stage?",
+      question: "How should a team compare a suite and several integrated point tools?",
       options: [
         "SMBs are technically more sophisticated than enterprise marketing teams",
-        "Startups stitch together point tools with automation platforms, while enterprises consolidate into fewer, integrated suites as they scale",
+        "Compare total cost, integration effort, workflow needs, and governance requirements.",
         "iPaaS tools stop working reliably once a company crosses $50M ARR",
         "Enterprises use iPaaS tools exclusively for HR and finance, never marketing",
       ],
       correct: 1,
-      explanation: "The lesson frames this as a deliberate pattern: at the startup stage, teams stitch together best-of-breed tools with iPaaS glue like Zapier because buying a full suite would be premature, while enterprises consolidate into governed, integrated platforms once scale and compliance needs outweigh flexibility.",
+      explanation: "A suite can reduce duplicated integrations while point tools may fit specific jobs. Evaluate the approach against actual operating needs.",
     },
   ],
 
@@ -19053,7 +19053,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Narrative transportation describes absorption. It can shape beliefs without guaranteeing persuasion.",
     },
     {
-      question: "Which of the following is NOT one of the three core pillars required for narrative transportation?",
+      question: "Which item is outside the story-draft checks described in the lesson?",
       options: [
         "Protagonist empathy",
         "Strong mental imagery",
@@ -19061,7 +19061,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Comparison tables of competitor features",
       ],
       correct: 3,
-      explanation: "Competitor comparisons break the narrative illusion. The pillars of transport are protagonist empathy, sensory mental imagery, and plot coherence.",
+      explanation: "The review checks whether viewers understand the character's goal, imagine the situation and follow the sequence.",
     },
     {
       question: "How did Chili's utilize narrative transportation in their 2024 'Big Smasher BurgerTime' campaign?",
@@ -19094,7 +19094,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "It ranks competitor brands by how often they appear in a consumer's purchase consideration set",
       ],
       correct: 1,
-      explanation: "The lesson describes adapting the Transportation Scale into a lightweight pre-test: show an early script or storyboard to a small sample audience and ask Transportation Scale-style questions on a 1-7 agreement scale, since a script rewrite costs an afternoon while a reshoot costs the whole campaign.",
+      explanation: "Green and Brock's scale measures absorption in a story. Use a formative pre-test to compare drafts and check brand recall separately.",
     },
   ],
 
@@ -20180,12 +20180,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "A Meta ad set that was performing well gets heavily edited on day 3 after launch because early cost-per-result looked high. What is the most likely consequence?",
       options: [
         "Meta automatically extends the campaign end date to compensate",
-        "The learning phase resets completely, so the algorithm never accumulates the 50 conversions in 7 days it needs to optimise delivery",
+        "Significant edits can disrupt learning and delivery may become less stable while the system adapts.",
         "Meta lowers the daily budget automatically to protect spend",
         "The ad set is permanently disqualified from Advantage+ automation",
       ],
       correct: 1,
-      explanation: "Meta's learning phase needs 50 conversion events within a 7-day window before delivery is optimised. Editing an ad set early resets that count to zero, which is why the lesson calls premature pausing or heavy edits the most expensive mistake in Meta Ads.",
+      explanation: "Meta's delivery system learns from the campaign data it collects. Avoid major changes without a reason and check status after any significant edit.",
     },
   ],
 
@@ -20605,15 +20605,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "brand-strategy/b2b-brand": [
     {
-      question: "Why is building a strong brand considered MORE important in B2B than in B2C, according to research by the IPA and LinkedIn B2B Institute?",
+      question: "What does the 95–5 planning example suggest about a category purchased infrequently?",
       options: [
         "B2B purchase cycles are shorter, so brand recall matters more in the moment",
-        "Most B2B buyers are not actively in-market at any given time, so brand building ensures you are remembered when they eventually need to buy",
+        "Only a small share of potential buyers may be in market during a period, so build familiarity between purchases",
         "B2B products are commodities, so brand is the only differentiator",
         "B2B companies have larger advertising budgets and can afford brand campaigns",
       ],
       correct: 1,
-      explanation: "Research shows only 5% of B2B buyers are in-market at any time. Brand building reaches the other 95% so that when they do enter the buying cycle, your brand is already in their mental shortlist.",
+      explanation: "Estimate the buying interval for your category. The 95–5 rule is an approximation for planning.",
     },
     {
       question: "A B2B software company creates highly technical whitepapers aimed only at current customers. From a brand strategy perspective, what is missing?",
@@ -20630,12 +20630,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does 'share of voice' mean in a B2B brand context, and why does it matter?",
       options: [
         "The percentage of your sales team that speaks at industry events",
-        "The proportion of category-level brand advertising spend or mentions your brand captures relative to competitors - which correlates with future market share",
+        "The share of a defined set of category mentions or advertising captured by the brand",
         "The number of customer testimonials on your website",
         "Your Net Promoter Score relative to direct competitors",
       ],
       correct: 1,
-      explanation: "Share of voice (SOV) tracks how prominent your brand is in category conversations. Research by Binet and Field shows brands with SOV exceeding market share tend to grow - making it a leading indicator of future revenue.",
+      explanation: "Measure the brand's share within a defined category, medium and time period.",
     },
     {
       question: "A B2B brand wants to build emotional resonance despite selling enterprise software. What approach is most effective?",
@@ -20646,7 +20646,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Outsource brand building to a PR agency and focus the internal team only on product",
       ],
       correct: 1,
-      explanation: "B2B decisions are made by humans who feel risk, ambition, and pressure. LinkedIn research shows emotionally resonant B2B ads outperform purely rational ones. Rational proof points validate a decision already made emotionally.",
+      explanation: "Pair a relatable account of the customer's situation with evidence that addresses the risks stakeholders care about.",
     },
     {
       question: "The lesson describes the 'dark funnel' problem in B2B buying. What does this term refer to, and why does it matter for brand strategy?",
@@ -20881,15 +20881,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "PAS works because humans are more motivated by pain relief than by gain. Agitating the problem raises the emotional stakes; the solution then arrives as genuine relief - a far more powerful persuasion sequence than leading with benefits.",
     },
     {
-      question: "Veeam Software changed a CTA from 'Buy Now' to 'Try Free for 30 Days' and saw a 167% increase in clicks. What does this result primarily demonstrate about copy's role?",
+      question: "What outcome did Going\u2019s test of \u201cTrial for free\u201d measure?",
       options: [
-        "That the word 'free' always outperforms any other CTA wording regardless of context",
-        "That copy controls how the reader feels about the risk of an action, not just what the action literally is",
-        "That shorter CTAs always convert better than longer ones",
-        "That B2B software buyers respond only to pricing-based CTAs",
+        "The annual price",
+        "The premium trial start rate",
+        "The page rendering time",
+        "The number of products",
       ],
       correct: 1,
-      explanation: "'Buy Now' signals commitment and cost, while 'Try Free for 30 Days' signals low risk and reversibility. The lift came from reducing perceived risk, showing that copy shapes the reader's emotional experience of the decision, not just the instruction itself.",
+      explanation: "Unbounce reported a rise in trial starts in Going\u2019s test. Track downstream purchases when conversion to paid is the goal.",
     },
   ],
 
@@ -21887,26 +21887,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Fine-tuning bakes your brand voice into the model's weights so it generates your style automatically, while prompting requires sending style instructions with every API call, making fine-tuning far more consistent and efficient at scale.",
     },
     {
-      question: "What is the recommended minimum number of brand-approved samples needed to fine-tune a model for brand voice?",
+      question: "How should you decide which examples to use for a brand voice fine-tune?",
       options: [
         "10 to 20 samples",
-        "50 to 500 samples",
+        "Use approved examples that cover the intended tasks, and keep a separate evaluation set",
         "1,000 to 5,000 samples",
         "At least 10,000 samples",
       ],
       correct: 1,
-      explanation: "Fewer than 50 samples causes the model to mostly memorize rather than generalize, while more than 500 samples hits diminishing returns for most brands, so 50-500 is the practical sweet spot.",
+      explanation: "The appropriate quantity depends on task variety and data quality. Keep related examples in the same split to avoid leaking them into evaluation.",
     },
     {
       question: "What does LoRA (Low-Rank Adaptation) do during fine-tuning?",
       options: [
         "It retrains all parameters of the base model from scratch for maximum accuracy",
-        "It trains only a small set of adapter layers while freezing the base model weights, reducing cost by 50-75%",
+        "It trains added low-rank matrices while freezing the pretrained weights",
         "It replaces the base model entirely with a brand-specific model",
         "It converts fine-tuning outputs into prompt templates for future use",
       ],
       correct: 1,
-      explanation: "LoRA trains roughly 1-10% of the model's parameters by adding small adapter layers while leaving the base weights frozen, making fine-tuning viable on smaller GPUs with minimal quality loss for brand voice tasks.",
+      explanation: "LoRA trains low-rank matrices while the pretrained weights stay fixed. Cost and quality depend on the setup.",
     },
     {
       question: "When a fine-tuned model starts repeating phrases from training data verbatim instead of generalizing your brand style, this is called:",
@@ -21920,15 +21920,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Overfitting means the model memorized training examples too literally instead of learning the underlying style patterns, it can be fixed by reducing training epochs, using more diverse examples, or increasing the LoRA rank.",
     },
     {
-      question: "Per the lesson, at what output volume does fine-tuning start to make more sense than prompt engineering for brand voice?",
+      question: "What evidence helps decide whether to fine-tune instead of using the current prompt?",
       options: [
         "Fewer than 100 outputs per month",
-        "1,000+ outputs per month, especially with a distinctive voice or multiple formats/languages",
+        "A held-out comparison shows better style and lower review effort after counting training and serving costs",
         "Only after a brand has fully exhausted its prompt engineering budget",
         "Fine-tuning is always better regardless of volume",
       ],
       correct: 1,
-      explanation: "The lesson draws the line at 1,000+ outputs monthly: below that, a detailed prompt works fine, but above it, fine-tuning's baked-in consistency and lower per-call cost outweigh the setup investment, especially for distinctive or multi-format voices.",
+      explanation: "Check performance on held-out work and compare total costs before changing the process.",
     },
   ],
   "ai-marketing/synthetic-audience-testing": [
@@ -22446,7 +22446,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "brand-strategy/personal-brand-vs-company-brand": [
     {
-      question: "What is 'trust transfer' in the context of founder-led branding?",
+      question: "What can a recognizable leader help a company do?",
       options: [
         "Legally transferring brand ownership from founder to the company",
         "The founder's personal credibility extending to make the company more trustworthy",
@@ -22454,10 +22454,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "A PR strategy where the company takes blame for founder mistakes",
       ],
       correct: 1,
-      explanation: "Trust transfer occurs because people trust people before institutions, a founder's personal credibility flows directly to the company, making customers and investors more likely to choose it over rivals.",
+      explanation: "Audiences may discover a company through one person's expertise. Check whether they remember the business as well as the leader.",
     },
     {
-      question: "Why are founder-led brands harder to sell in M&A deals compared to company-led brands?",
+      question: "Why might a buyer examine how much a company depends on its founder?",
       options: [
         "Founder-led companies are usually too profitable to sell",
         "Regulators require longer approval timelines for founder-led acquisitions",
@@ -22465,18 +22465,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Founders always retain veto rights under standard acquisition law",
       ],
       correct: 2,
-      explanation: "A buyer acquiring a founder-led company faces the risk that the brand's core value, the founder, will exit after the deal, making the premium paid essentially worthless. Company-led brands retain value because the brand survives any individual's departure.",
+      explanation: "A buyer may need to assess how the company would retain relationships and recognition if the leader left.",
     },
     {
-      question: "According to the lesson's transition plan, what should happen in Year 2 of moving from founder brand to institutional brand?",
+      question: "What should a team do when it begins sharing public communications with a successor?",
       options: [
         "The founder publicly announces retirement and hands over all communications",
         "The successor is identified for the first time in press releases",
-        "The founder shifts to an 'emeritus advisor' role as the successor takes speaking and writing opportunities",
+        "Let the successor take responsibility for recurring speaking and writing opportunities",
         "The company rebrands entirely to remove all founder association",
       ],
       correct: 2,
-      explanation: "Year 2 of the transition plan calls for shifting the founder to an 'emeritus advisor' role, reducing their speaking and writing while the successor takes those opportunities to build visibility.",
+      explanation: "Give other leaders opportunities to explain the strategy and verify that audiences recognize the company through them.",
     },
     {
       question: "When should a founder intentionally keep their personal brand SEPARATE from the company brand?",
@@ -22490,15 +22490,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "A founder with controversial or polarizing views can damage brands in trust-sensitive categories like banking or healthcare, which need to be perceived as neutral institutions rather than extensions of one individual's ideology.",
     },
     {
-      question: "How did HubSpot and Salesforce reduce key-person risk while still benefiting from personal brand credibility, per the lesson?",
+      question: "How can a team reduce dependence on a single public spokesperson?",
       options: [
         "By banning any employee from posting under their own name",
-        "By cultivating 5–10 internal voices, engineers, product leaders, and marketers, who collectively represent the company",
+        "Support multiple subject-matter experts who can represent the company",
         "By having only the CEO post publicly, with all other employees staying silent",
         "By outsourcing all thought leadership to paid outside influencers",
       ],
       correct: 1,
-      explanation: "The lesson describes distributing personal brand across trusted leaders instead of concentrating it in one founder, so multiple credible voices lower dependency on any single person while still capturing the trust benefits of a human face.",
+      explanation: "Give several credible people ownership of recurring public communications.",
     },
   ],
   "content/community-driven-content": [
@@ -23426,15 +23426,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Analogy borrows the answer from a similar situation; first-principles derives the answer from base truths independently. If the derived answer matches consensus, that is a valid outcome, not a failure.",
     },
     {
-      question: "Elon Musk's battery cost example works because he did what?",
+      question: "How can you build a channel cost estimate from basic inputs?",
       options: [
         "Argued with the industry benchmark until it changed",
-        "Broke the cost down to raw material prices from the London Metal Exchange",
+        "Estimate audience cost, conversion probability and contribution margin using available data",
         "Waited for battery technology to improve on its own",
         "Copied a lower-cost supplier",
       ],
       correct: 1,
-      explanation: "Musk questioned the fixed $600/kWh assumption by pricing the raw inputs (cobalt, nickel, aluminum, etc.) at ~$80/kWh, showing everything above that was assembly and margin, both negotiable. That is the first-principles method.",
+      explanation: "Build the estimate from measurable inputs and test any important unknowns.",
     },
     {
       question: "In the three-step method, what is Step 2?",
@@ -23459,15 +23459,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The method is expensive. Reserve it for high-stakes decisions (positioning, category strategy, big bets) where independent derivation pays for itself. Everyday choices should borrow from proven playbooks.",
     },
     {
-      question: "What base truths did Buffer derive to reach the guest-posting strategy that took them from zero to 100,000 users?",
+      question: "Which premise helps justify testing a guest post?",
       options: [
         "Paid ads convert faster than organic content for early-stage SaaS",
-        "Readers trust recognized bylines, existing blogs already have those audiences, and those blogs constantly need free content",
+        "The intended readers already use that publication and its editors accept articles on their questions",
         "SEO takes too long, so social media is the only viable channel for a new SaaS tool",
         "Product Hunt launches are the fastest way for a small SaaS company to get discovered",
       ],
       correct: 1,
-      explanation: "The lesson lists these three base truths as what Buffer derived instead of following the standard content-marketing-and-ads playbook, leading to 150 guest posts in nine months rather than a paid-ad budget.",
+      explanation: "Check audience fit and measure visits and signups from the article. A source can be promising without proving it was responsible for overall company growth.",
     },
   ],
   "mental-models/opportunity-cost-thinking": [
@@ -23623,22 +23623,22 @@ export const QUIZZES: Record<string, Quiz[]> = {
       options: [
         "Certainties, to prevent them",
         "Zero, so as not to overthink",
-        "Probabilities, but never as zero",
+        "Plausible outcomes to monitor, with likelihood and impact considered",
         "Verbal warnings only",
       ],
       correct: 2,
-      explanation: "Not every discount trains wait-for-sale behavior. Estimate the odds instead of assuming the worst, but never assume zero. Probabilistic thinking about second-order effects is more actionable than certainty in either direction.",
+      explanation: "Identify how the effect would occur, how likely it is and what evidence would confirm it.",
     },
     {
-      question: "In the Uber example cited in the lesson, what did asking 'and then what happens to organic downloads?' instead of trusting dashboard click-attribution reveal?",
+      question: "What can an ad holdout help an app team check?",
       options: [
         "Ad spend needed to double to sustain rider growth",
-        "$100 million in annual ad spend could be cut with zero decline in rider acquisition or app installs",
+        "Whether reducing spend changes total installs and paid accounts, including people who find another channel.",
         "Organic downloads were declining and needed more paid support",
         "Attribution reports were accurate and no changes were needed",
       ],
       correct: 1,
-      explanation: "The lesson's InAction example shows Uber ran systematic ad-network blackouts to test the second-order question of what organic installs would do without the spend, finding two-thirds of its mobile ad budget was paying for clicks that would have converted anyway.",
+      explanation: "Keep an eligible comparison group and measure total outcomes rather than changes in ad-attributed installs alone.",
     },
   ],
   "mental-models/pareto-and-constraints": [
@@ -23822,7 +23822,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Every dashboard has a Pareto distribution",
       ],
       correct: 1,
-      explanation: "Charles Goodhart, 1975. Once a metric is optimized as a goal, teams game the metric rather than the underlying outcome it was supposed to represent. The metric decorrelates from the thing you actually care about.",
+      explanation: "A targeted measure can lose its relationship with the intended outcome. Check whether the target and outcome still move together.",
     },
     {
       question: "The B2B SaaS SQL example (200 -> 380 SQLs, close rate 22% -> 11%) illustrates what?",
@@ -23858,7 +23858,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "That phrase means the team hit exactly what the metric asked for while the underlying goal did not budge. Do not blame the team; the metric was doing what it was designed to do. The design was the problem.",
     },
     {
-      question: "In the Wells Fargo cross-sell scandal, what turned the '8 products per customer' goal into a Goodhart failure?",
+      question: "How did Wells Fargo's cross-sell incentives undermine its sales measure?",
       options: [
         "The quota was mathematically impossible to hit under any conditions",
         "Branch-level quota pressure led employees to open millions of accounts without customer consent just to hit the number, since the metric itself became the target instead of genuine customer relationships",
@@ -23866,7 +23866,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Customers demanded more products than employees could sell",
       ],
       correct: 1,
-      explanation: "Once 'products sold per customer' became the enforced target, employees optimized the metric directly rather than the underlying goal of real cross-sell relationships, fabricating accounts. Wells Fargo was fined $185 million in 2016 and paid $3 billion more in 2020 once the fake accounts surfaced.",
+      explanation: "The Justice Department linked unrealistic sales pressure to unauthorized accounts and products. Wells Fargo agreed to pay $3 billion to resolve the 2020 matters.",
     },
   ],
   "mental-models/writing-to-think": [
@@ -24897,7 +24897,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "paid-ads/first-party-data-activation": [
     {
-      question: "What hashing algorithm must be applied to PII before sending data to Google Customer Match or Meta CAPI?",
+      question: "Which hash function does Google document for Enhanced Conversions?",
       options: [
         "MD5",
         "SHA-256",
@@ -24905,7 +24905,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Base64 encoding",
       ],
       correct: 1,
-      explanation: "SHA-256 is the required hashing standard for all three platforms (Customer Match, CAPI, Enhanced Conversions). Raw PII is never transmitted, SHA-256 produces a fixed-length, irreversible hash that platforms can match against their own hashed identity graphs.",
+      explanation: "Google documents SHA-256 for applicable customer matching data in Enhanced Conversions. Follow the input requirements of each separate integration.",
     },
     {
       question: "When running Meta Pixel and CAPI in parallel, what parameter prevents the same conversion from being counted twice?",
@@ -24916,7 +24916,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "dedup_key",
       ],
       correct: 2,
-      explanation: "Every event must carry an identical `event_id` in both the browser Pixel payload and the CAPI server payload. Meta uses this key to deduplicate on their end, without it, the same purchase is counted as two separate conversions, artificially lowering reported CPA.",
+      explanation: "A browser and server copy of the same action should have a matching event name and identifier.",
     },
     {
       question: "Which Customer Match use case directly reduces wasted acquisition spend?",
@@ -24927,18 +24927,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Seeding Performance Max audiences with purchase history",
       ],
       correct: 1,
-      explanation: "Uploading your existing subscriber list as an exclusion on lead-gen campaigns prevents paying to acquire someone you already have. This suppression tactic alone can drop wasted spend by 10-15%.",
+      explanation: "For supported campaigns, excluding a matched group can help avoid acquisition ads for those existing subscribers. Verify exclusion coverage.",
     },
     {
-      question: "What was the highest conversion volume recovery seen in Workshop Digital's Enhanced Conversions case studies?",
+      question: "Reported conversions rise after a measurement change. What should the team check next?",
       options: [
-        "+6%",
-        "+10%",
-        "+20%",
-        "+33%",
+        "Increase every campaign budget immediately.",
+        "Assume the new count is incremental sales.",
+        "Remove the original conversion action without checking its settings.",
+        "Compare the new report with recorded orders and check for duplicates.",
       ],
       correct: 3,
-      explanation: "Workshop Digital's case studies showed the highest-performing account recovered +33% more conversions after enabling Enhanced Conversions, with the average across accounts clustering around 6-10%. This extra signal feeds directly into Smart Bidding, lowering effective CPA.",
+      explanation: "A measurement improvement can change reported CPA without changing actual orders. Verify against first-party outcomes.",
     },
     {
       question: "Which of the three activation channels works by sending conversion events directly from your server to the ad platform, bypassing the browser entirely?",
@@ -24949,7 +24949,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Google Data Manager API",
       ],
       correct: 1,
-      explanation: "CAPI sends events server-to-server, bypassing the browser, which recovers iOS-blocked signals and fills ITP attribution gaps. Customer Match is a list-upload targeting mechanism and Enhanced Conversions augments the standard conversion tag with hashed data, neither replaces the browser-to-server pathway CAPI provides.",
+      explanation: "CAPI sends permitted events from your server to Meta. Customer Match activates an audience, and Enhanced Conversions supplements conversion measurement.",
     },
   ],
   "paid-ads/snapchat-pinterest-ads": [
@@ -25638,59 +25638,59 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "seo/reddit-forum-seo": [
     {
-      question: "By April 2025, what position did Reddit hold in U.S. Google search visibility?",
+      question: "How should you establish whether Reddit appears for an important keyword?",
       options: [
-        "First, ahead of all other websites",
-        "Second, behind only Wikipedia",
-        "Third, behind Google and Wikipedia",
-        "Fifth, behind major news sites",
+        "Assume all informational queries show Reddit.",
+        "Check and record actual results for the query and market.",
+        "Use the subreddit’s member count as the search ranking.",
+        "Rely on the results from a different category.",
       ],
       correct: 1,
-      explanation: "Reddit became the second most visible website in U.S. Google results by April 2025, surpassed only by Wikipedia, a result of Google's Helpful Content Updates rewarding authentic human discourse over thin AI-written content.",
+      explanation: "A query-specific check establishes what appeared when and where you tested.",
     },
     {
-      question: "What is the '9:1 rule' in Reddit community participation?",
+      question: "What should a team check before posting links to its product in a subreddit?",
       options: [
-        "Post 9 times per day and promote once per week",
-        "Make 9 genuine, non-promotional contributions for every 1 brand mention",
-        "Spend 9 weeks building karma before creating a subreddit",
-        "Target 9 subreddits before promoting on any single one",
+        "A measured page-one search ranking",
+        "The subreddit’s promotion rules and whether the link is useful and disclosed",
+        "How many promotional links a competitor posts",
+        "A fixed global posting quota",
       ],
       correct: 1,
-      explanation: "The 9:1 rule means nine genuine, non-promotional contributions for every one mention of your product or brand, the baseline for avoiding 'karma farming' accusations and mod bans.",
+      explanation: "Read community rules and Reddit’s platform guidance. Contribute authentically and disclose affiliations.",
     },
     {
-      question: "According to Discovered Labs research, what is the AI citation advantage for brands with millions of forum mentions?",
+      question: "What can you conclude if an AI search response cites a forum discussion?",
       options: [
-        "2x higher chance of being cited by AI systems",
-        "3x higher chance of being cited by AI systems",
-        "4x higher chance of being cited by AI systems",
-        "10x higher chance of being cited by AI systems",
+        "The provider used the discussion in training.",
+        "The provider will always cite the same thread.",
+        "That specific response surfaced the discussion as a source.",
+        "The brand will rank higher in Google.",
       ],
       correct: 2,
-      explanation: "Discovered Labs (2025) found that domains with millions of brand mentions on Quora and Reddit have roughly 4x higher chances of being cited by AI systems compared to brands with minimal community activity.",
+      explanation: "A response-level citation does not establish training data or future results.",
     },
     {
-      question: "Which forum platform is recommended for ranking on 'how do I' and 'what is' queries targeting B2C and educational content?",
+      question: "How should a brand decide which forum to monitor?",
       options: [
-        "Reddit",
-        "Hacker News",
-        "Quora",
-        "Stack Overflow",
+        "Pick the platform with the largest membership.",
+        "Monitor only communities featuring its own links.",
+        "Find communities discussing the audience’s actual questions and check observable results.",
+        "Focus on the same forum for every topic.",
       ],
       correct: 2,
-      explanation: "Quora ranks heavily for 'how do I' and 'what is' queries and is strong for B2C and educational content, while Reddit dominates review/comparison queries and Stack Overflow covers developer tools.",
+      explanation: "Audience relevance and the quality of discussions guide the choice.",
     },
     {
-      question: "What is the strategic significance of Google's $60 million/year deal with Reddit, disclosed in February 2024?",
+      question: "What did Reddit disclose about its expanded Google partnership in 2024?",
       options: [
         "It guarantees any brand that pays Reddit a fee gets boosted rankings",
         "It replaced Reddit's advertising revenue entirely, ending sponsored posts",
-        "It gave Google access to Reddit content to train AI models, meaning Reddit data now shapes what AI Overviews and Gemini say about brands",
+        "The partnership provided structured Data API access to public Reddit content and described potential product and training uses.",
         "It was a one-time payment with no ongoing content licensing relationship",
       ],
       correct: 2,
-      explanation: "The deal licenses Reddit content to train AI models like Gemini, so Reddit discussions are now baked into the models powering Google AI Overviews and other AI search tools, making brand mentions on Reddit a signal to AI systems, not just a referral-traffic play.",
+      explanation: "The announcement describes access and uses, not a guarantee of search placement or citations.",
     },
   ],
   "seo/seo-for-ai-platforms": [
@@ -25885,7 +25885,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "UTM parameters strip the source on mobile devices",
       ],
       correct: 1,
-      explanation: "When links are shared via WhatsApp, Slack, email, or DMs, no HTTP referrer header is sent to the destination site, so analytics platforms have no source to attribute and label it as direct.",
+      explanation: "Private-message and email apps may omit a referrer. When analytics has no usable source, the resulting visit can appear as direct traffic.",
     },
     {
       question: "Which type of content is most likely to travel far in dark social channels?",
@@ -25918,7 +25918,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Heatmap tools like Hotjar and Crazy Egg",
       ],
       correct: 1,
-      explanation: "The lesson states that custom messaging-app share buttons only capture clicks on those buttons themselves, giving a lower-bound estimate of dark social intent, not a full picture, since most dark social sharing happens via copy-paste outside any tracked button.",
+      explanation: "Messaging share buttons record actions taken on those controls. Private shares through other routes and resulting visits may go unobserved.",
     },
   ],
   "social/linkedin-thought-leadership": [
@@ -26265,26 +26265,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "tools/n8n-make-marketing-automation": [
     {
-      question: "What is the key pricing difference that makes n8n more cost-effective than Zapier for complex workflows?",
+      question: "How do the documented Zapier and n8n usage units differ?",
       options: [
         "n8n charges per node, while Zapier charges per workflow",
-        "n8n charges per execution, while Zapier charges per task (each action step counts separately)",
+        "n8n lists workflow executions. A standard successful action in a Classic Zap typically counts as one task.",
         "n8n is always free, while Zapier charges a monthly subscription",
         "n8n charges per integration, while Zapier charges per automation",
       ],
       correct: 1,
-      explanation: "Zapier counts every action inside a workflow as a separate billable task, so a 5-step workflow running 10,000 times burns 50,000 tasks. n8n charges per execution, so the same workflow costs only 10,000 executions regardless of step count.",
+      explanation: "The comparison depends on the number of billable actions per run and counted executions. Check applicable exceptions and charges.",
     },
     {
-      question: "How many native AI nodes did n8n ship in its 2.0 release, and what framework are they built on?",
+      question: "How does n8n let teams control consequential agent tool calls?",
       options: [
-        "20+ nodes built on OpenAI's API",
-        "70+ nodes built on LangChain",
-        "50+ nodes built on HuggingFace",
-        "100+ nodes built on a custom n8n AI framework",
+        "Turn off the workflow logs.",
+        "Require human review for the applicable tool calls.",
+        "Give the agent access to every integration.",
+        "Apply the same decision automatically whenever a model predicts it.",
       ],
       correct: 1,
-      explanation: "n8n shipped 70+ LangChain-native AI nodes in its 2.0 release, including a full AI Agent node, LLM chains, and vector store connectors, built on LangChain from the architecture up, not bolted on as an add-on.",
+      explanation: "n8n supports asking a human to approve or deny a designated tool call.",
     },
     {
       question: "What term does Make use for the individual building blocks of its automation workflows?",
@@ -26295,29 +26295,29 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Actions",
       ],
       correct: 2,
-      explanation: "Make calls its workflow building blocks 'modules' (equivalent to Zapier's 'zaps' and n8n's 'nodes'). Its visual interface uses a circular scenario builder where modules are connected together.",
+      explanation: "Make calls its workflow building blocks modules.",
     },
     {
-      question: "In n8n's AI Agent node, what does it mean that the node behaves like a 'ReAct agent'?",
+      question: "What can the n8n AI Agent node do within a workflow?",
       options: [
         "It reacts to webhooks in real time without polling",
-        "It receives a goal, decides which tools to call, calls them, reads results, and loops until the goal is complete",
+        "It can select configured tools in response to the request. Keep permissions and review controls in place.",
         "It reacts to user input via a chat interface built into the workflow",
         "It uses React.js as its frontend rendering engine",
       ],
       correct: 1,
-      explanation: "A ReAct agent reasons and acts iteratively, it receives a goal, selects which tools (downstream nodes) to invoke based on context, executes them, evaluates the results, and repeats the loop until the task is done, rather than following a hardcoded linear branch.",
+      explanation: "Grant only the tools the workflow needs and require review for consequential actions.",
     },
     {
-      question: "Why does self-hosting n8n matter specifically for data-sensitive marketing teams, according to the lesson?",
+      question: "What should a team consider when self-hosting an automation tool?",
       options: [
         "It unlocks exclusive AI nodes not available on n8n Cloud",
-        "Self-hosting means zero per-execution cost AND full data residency control, which matters for teams handling personal data under GDPR",
+        "Include hosting, upgrades, monitoring, backups, licensing, and data routes.",
         "Self-hosted n8n runs workflows faster than the cloud version",
         "It removes the need for any webhook or API integrations",
       ],
       correct: 1,
-      explanation: "The lesson notes that running n8n on your own server gives zero per-execution cost and full data residency control, which matters if your team handles personal data or operates under GDPR.",
+      explanation: "Self-hosting gives control of some infrastructure choices. External integrations and models can still process data elsewhere.",
     },
   ],
   "tools/revenue-intelligence-tools": [
@@ -26843,7 +26843,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "There is no meaningful difference between the two",
       ],
       correct: 0,
-      explanation: "Deterministic matching links records using exact, verifiable identifiers, high confidence but limited coverage. Probabilistic matching scores the likelihood of a match using signals like IP, fingerprint, and behavior, wider coverage but lower confidence.",
+      explanation: "Deterministic matching applies exact identifier rules. Probabilistic matching estimates whether records belong together; review uncertainty with labeled samples.",
     },
     {
       question: "How can a hybrid identity resolution workflow handle uncertain links?",
@@ -27017,26 +27017,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Geographic adaptation asks whether a promise translates across a border. Generational adaptation asks whether the promise still lands with an audience that grew up with different trust signals and a different relationship to advertising.",
     },
     {
-      question: "What does Gen Z brand-trust research show about influencer endorsements versus reviews?",
+      question: "What did YouGov report about very important brand traits in its US Gen Z research?",
       options: [
         "Gen Z trusts influencer endorsements more than customer reviews or independent research",
-        "Gen Z trusts customer reviews and independent research more than influencer endorsements",
+        "62% rated honesty very important, and 56% said the same about consistency",
         "Gen Z ignores both reviews and influencer content equally",
         "Influencer endorsements and reviews have identical trust levels for Gen Z",
       ],
       correct: 1,
-      explanation: "Gen Z trusts customer reviews and independent research more than influencer endorsements when evaluating a brand, because reviews and third-party data are harder to fake than paid promotion.",
+      explanation: "These figures refer to US survey respondents and the specific response category very important.",
     },
     {
-      question: "What early signal does the lesson highlight about Gen Alpha?",
+      question: "How should you interpret Numerator's finding about Gen Alpha store shopping?",
       options: [
         "Gen Alpha only forms brand preferences after they start earning income",
-        "Gen Alpha forms brand preferences years before purchasing power, often through gaming and 'phygital' experiences",
+        "It reflects parents' reports about what their children prefer",
         "Gen Alpha discovers brands primarily through print advertising",
         "Gen Alpha rejects all forms of brand marketing",
       ],
       correct: 1,
-      explanation: "Gen Alpha is still mostly too young to buy the core product, yet already influences household spending and forms brand preference through touchpoints like Roblox experiences years before they can purchase directly.",
+      explanation: "The survey measure is reported preference. Purchase behavior would require different data.",
     },
     {
       question: "What three things does the lesson say stay constant across generations, while proof format, channel, and tone shift?",
@@ -27050,15 +27050,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Purpose, product truth, and consistency between what a brand says and does have to survive every generational cohort; what shifts is the evidence format, the channel, and the tone of credibility.",
     },
     {
-      question: "What does the Coach 'Tabby bag ladder' example (digital Roblox bag, coffee shop drink, book charm, then the full bag) illustrate about Gen Alpha, per the lesson?",
+      question: "What can be adapted while keeping the product promise consistent?",
       options: [
         "Gen Alpha only responds to traditional print advertising",
-        "Brand preference forms years before purchasing power, through a series of real, affordable touchpoints rather than a toy version of the ad",
+        "The evidence format, distribution channel and tone",
         "Gen Alpha refuses to engage with any brand that has a paid product",
         "The ladder strategy failed and was discontinued by Coach",
       ],
       correct: 1,
-      explanation: "Coach built a deliberate ladder of genuine, affordable touchpoints, from a sub-dollar digital bag on Roblox up to the $400+ physical bag, showing how a brand can build preference with Gen Alpha long before they have the purchasing power for the core product.",
+      explanation: "Try a demonstration, a test result or a different channel and verify what the audience understands.",
     },
   ],
   "brand-strategy/sonic-branding-audio-identity": [
@@ -27177,15 +27177,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "content/content-partnerships-co-creation": [
     {
-      question: "What is the core mechanism that makes content partnerships work, per the lesson?",
+      question: "What is a practical reason to co-create content with a complementary partner?",
       options: [
         "Paid advertising placed on the partner's website",
-        "Trust transfer, where a brand your audience already trusts lends some of that trust to your co-created content",
+        "Both partners can distribute a useful resource through their own channels",
         "Legal contracts that force audience sharing",
         "SEO backlinks exchanged between two sites",
       ],
       correct: 1,
-      explanation: "The mechanism is trust transfer: when a brand your audience already trusts recommends or co-creates something with you, some of that trust carries over immediately, which is why a newsletter swap converts better than a cold ad.",
+      explanation: "Agree on why each audience would use the material and how you will track the results.",
     },
     {
       question: "Which format does the lesson recommend starting with before committing to a bigger effort?",
@@ -28203,7 +28203,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "social/ai-influencers-virtual-creators": [
     {
-      question: "How could Hyundai test whether adding Kenza Layli to an ad with Hicham Masrar helped generate more test drives?",
+      question: "How could a car brand test whether adding a virtual character helps generate more test drives?",
       options: [
         "Randomly show comparable audiences the same offer with the presenter alone or with both ambassadors, then compare completed test drives",
         "Compare the combined campaign's total views with the presenter's follower count",
@@ -28211,18 +28211,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Compare the launch with another country's campaign for a different car",
       ],
       correct: 0,
-      explanation: "The three videos featured both ambassadors. A controlled comparison with a presenter-only version helps isolate the virtual character's contribution.",
+      explanation: "Comparing like-for-like creative with comparable audiences helps isolate the contribution of the virtual character.",
     },
     {
-      question: "What trend does the lesson highlight in brand willingness to work with AI creators between October 2024 and August 2025?",
+      question: "What change did Collabstr report among brands on its platform that consented to using AI creators?",
       options: [
         "It rose from 60% to 86%",
-        "It fell from 86% to 60%, driven almost entirely by fear of backlash",
+        "Consent fell from 86% to 60% in the periods reported.",
         "It stayed flat at 100%",
         "It fell to 0% due to legal bans",
       ],
       correct: 1,
-      explanation: "Brand appetite is cooling fast, not rising: willingness to work with AI creators fell from 86% of brands in October 2024 to 60% by August 2025, driven mostly by fear of consumer backlash.",
+      explanation: "The cited figures describe campaigns processed by Collabstr and reported by Digiday.",
     },
     {
       question: "What does the lesson say about FTC disclosure rules for virtual influencers?",
@@ -28263,12 +28263,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What key structural difference does the lesson say separates Discord from feed-based platforms?",
       options: [
         "Discord has a stronger algorithm than other platforms",
-        "Discord has no feed and no algorithm; members choose a server and channel and see everything posted in order",
+        "Members join servers and participate in topic-specific channels.",
         "Discord only allows video content",
         "Discord requires a paid subscription to join any server",
       ],
       correct: 1,
-      explanation: "Unlike feed platforms, Discord membership is an intentional act (clicking 'join server'), and there's no algorithm ranking content, which filters for higher-intent fans from day one.",
+      explanation: "Channels organize server discussions, while eligible communities can opt into Discord discovery.",
     },
     {
       question: "How many channels does the lesson recommend starting with when launching a brand server?",
@@ -28282,15 +28282,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson recommends starting lean with six to ten channels; a server with three tight, active channels beats one with thirty channels and a dead general chat.",
     },
     {
-      question: "What are the three non-negotiable bots the lesson says every brand server needs?",
+      question: "What should a team set up before adding optional server bots?",
       options: [
         "A giveaway bot, a music bot, and a trivia bot",
-        "A verification bot, a role-assignment bot, and a moderation bot",
+        "Clear rules, role or channel onboarding, and moderation coverage.",
         "A welcome bot, a leaderboard bot, and an ads bot",
         "A translation bot, a currency bot, and a weather bot",
       ],
       correct: 1,
-      explanation: "The trio is a verification bot to gate access and cut spam, a role-assignment bot for self-selected interests, and a moderation bot to auto-flag banned words and raid patterns.",
+      explanation: "Discord has native onboarding and moderation tools. Add bots if there is a specific unmet need.",
     },
     {
       question: "What metric does the lesson say to track instead of total member count?",
@@ -28304,28 +28304,28 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson warns that a server with 5,000 members and 200 weekly regulars is healthier than one with 50,000 members and near-silent channels, so weekly active and returning members are the real health signal.",
     },
     {
-      question: "Why does the lesson describe Discord as working only as a 'second stage' rather than a first-touch discovery channel?",
+      question: "How can a brand help relevant customers find its Discord community?",
       options: [
         "Discord servers are too expensive for most brands to maintain",
-        "Discord has no feed or algorithm, so nobody stumbles onto a server the way they stumble onto a viral Reel",
+        "Share invitations through existing channels and consider Server Discovery if eligible.",
         "Discord only allows brands with over 10,000 followers to create servers",
         "Discord actively hides new servers from search results",
       ],
       correct: 1,
-      explanation: "Because Discord has no algorithmic feed pushing content to new users, joining a server is a deliberate act, so Discord only works after another channel (like TikTok or Instagram) has already earned someone's attention and interest.",
+      explanation: "Existing customers can join from invitations. Eligible Community Servers also have access to Server Discovery.",
     },
   ],
   "social/employee-advocacy-programs": [
     {
-      question: "According to the lesson, how much more often do employee-shared posts get re-shared compared to brand-account posts?",
+      question: "How can a team compare employee posts with brand-account posts?",
       options: [
         "2x more often",
-        "24x more often, with 8x higher engagement on the same content",
+        "Compare defined reach and engagement measures using comparable topics, audiences and time windows",
         "No measurable difference",
         "Employee shares perform worse than brand posts",
       ],
       correct: 1,
-      explanation: "Brand messages get re-shared 24x more often when employees distribute them versus the brand account alone, and engagement runs 8x higher on the exact same content just posted by a person instead of a page.",
+      explanation: "Matched comparisons help separate who posted from differences in audience and distribution. A fixed multiplier should not be assumed.",
     },
     {
       question: "What is the failure mode the lesson warns almost every company hits first with advocacy programs?",
@@ -28499,26 +28499,26 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Slack's Workflow Builder and Microsoft's Power Automate are native, no-code layers built for trigger-condition-action automations like approval chains, without needing a developer.",
     },
     {
-      question: "By roughly how much can automated social-listening-to-Slack alerts cut brand-mention response time, per the lesson?",
+      question: "What should you track before claiming a listening automation improved response times?",
       options: [
         "No measurable improvement",
-        "Roughly 5x, because detection, sentiment classification, and routing happen without a human checking a dashboard first",
+        "Compare time from detection to meaningful response under the old and new workflows.",
         "10% improvement",
         "It only helps with response time during business hours",
       ],
       correct: 1,
-      explanation: "Automated listening-to-response workflows have been shown to cut brand-mention response time by roughly 5x compared to someone checking a dashboard the next morning.",
+      explanation: "Use the same definition of detection and response and compare similar alert categories.",
     },
     {
-      question: "What combined daily interruption figure does the lesson cite for the average employee, and why does it matter for marketing bots?",
+      question: "What should a team check before routing another bot's alerts into a channel?",
       options: [
         "10 interruptions a day, so adding bots is harmless",
-        "270+ daily interruptions (117 emails plus 153 Teams messages), meaning new bot alerts risk becoming a firehose people mute",
+        "Whether each alert has an action, accountable recipient, and suitable delivery cadence.",
         "1,000 interruptions a day, an already-lost cause",
         "Zero interruptions if Slack is used instead of email",
       ],
       correct: 1,
-      explanation: "The average employee already receives 117 emails plus 153 Teams messages a day, 270+ interruptions before mentions or meetings, so adding several new marketing bots without guardrails builds a firehose, not a hub.",
+      explanation: "Filter actionable events and assign owners. Aggregate routine updates into a digest.",
     },
     {
       question: "What three guardrails does the lesson recommend to avoid notification fatigue?",
@@ -30128,13 +30128,13 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Per the lesson, what is the most effective step to take before pushing major news through official channels?",
       options: ["Skip managers entirely and email all employees directly", "Brief managers first with talking points since employees trust them most", "Wait until employees ask questions before responding", "Post it only on the intranet"],
       correct: 1,
-      explanation: "Manager communication enablement is a top priority because managers are the most trusted source of information, so briefing them first prevents them from being caught off guard.",
+      explanation: "An early briefing gives managers time to prepare and identify unanswered questions.",
     },
     {
       question: "What is the recommended approach to handling difficult topics like AI adoption or return-to-office mandates internally?",
       options: ["Stay silent until a final decision is made", "Share a short, honest update on what is known and not yet known", "Only address it if a journalist asks about it", "Delegate the topic entirely to HR without comms involvement"],
       correct: 1,
-      explanation: "The lesson argues silence gets filled with rumor, so a brief honest acknowledgment of uncertainty builds more trust than saying nothing.",
+      explanation: "Explain the decisions already made, the open questions and the timing of the next update.",
     },
     {
       question: "Which format gives a distributed team a routine written update delivered to their inbox?",
@@ -30190,22 +30190,22 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Newsjacking adds genuine insight or utility to an active news story, which is why it earns coverage; trend-chasing is lighter and mostly aims for engagement.",
     },
     {
-      question: "In the Omnisend example during the 2025 UK retailer cyberattacks, what made the newsjacking effective?",
-      options: ["Omnisend was the largest ecommerce platform in the UK", "Omnisend paid for placement in The Scotsman and Your Money", "Omnisend moved quickly with expert commentary while the story was still breaking", "Omnisend ran a paid ad campaign referencing the attacks"],
+      question: "How can a brand contribute to a breaking retail story?",
+      options: ["Claim the most market share", "Send a product pitch with no connection to the story", "Offer a relevant expert and a source the reporter can check", "Guarantee the reporter an exclusive before verifying the facts"],
       correct: 2,
-      explanation: "Speed and relevant expertise, not size or budget, got Omnisend quoted in the coverage.",
+      explanation: "Check the story's needs and provide useful, verifiable context.",
     },
     {
-      question: "What went wrong with Kenneth Cole's 2011 Arab Spring tweet?",
+      question: "What went wrong when DiGiorno used the hashtag about domestic violence?",
       options: ["It used a hashtag that was already trademarked", "It tied a product launch to a serious political crisis where people were risking their lives, trivializing the situation", "It was posted outside business hours", "It was factually inaccurate about the protests"],
       correct: 1,
-      explanation: "The tweet trivialized a serious, dangerous political event for promotional gain, which is the classic newsjacking failure pattern: attaching a brand to real human suffering.",
+      explanation: "The brand used a conversation about domestic violence to promote pizza without checking what the tag meant.",
     },
     {
       question: "According to the lesson's decision framework, what should a brand do if a trending story involves death, disaster, or serious human suffering?",
       options: ["Post quickly before competitors do", "Use humor to stand out from other brand reactions", "Stay silent; no newsjacking angle is worth exploiting a tragedy", "Donate publicly and tag the brand for visibility"],
       correct: 2,
-      explanation: "The lesson's sensitivity check is explicit: when real harm or loss is involved, the correct move is silence, not a clever tie-in.",
+      explanation: "Skip the promotional tie-in. Organizations can still share relevant service information for affected people.",
     },
     {
       question: "In the Oreo 'Dunk in the Dark' example, what made the newsjacking response effective?",
@@ -30216,7 +30216,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The tweet referenced a serious crisis to maximize emotional reach",
       ],
       correct: 1,
-      explanation: "The Oreo example is the textbook case of the 'cultural moment' lane: a real-time team turned a shared, low-stakes event (a stadium power outage during the Super Bowl) into a fast, witty, on-brand reaction, not a scripted or paid placement.",
+      explanation: "The team could make and approve a relevant response while the audience was following the event.",
     },
   ],
 
@@ -30237,7 +30237,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "Which signal most strongly points toward hiring a PR agency rather than building in-house?",
       options: ["Your product is highly technical and hard for outsiders to explain", "You need daily availability for fast crisis response", "Your PR needs are urgent, spiky, or tied to a big one-time launch", "You want maximum brand voice consistency"],
       correct: 2,
-      explanation: "Agencies excel at broad, urgent, or fluctuating needs like a funding announcement or launch, since they can mobilize existing media relationships quickly. Steady technical depth and daily crisis response favor in-house teams instead.",
+      explanation: "Check whether the proposed agency team can supply the staff and access needed for a specific deadline.",
     },
     {
       question: "Which division of work fits a hybrid PR model?",
@@ -30380,22 +30380,22 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The figures let judges assess effectiveness against the objective.",
     },
     {
-      question: "What is the main reason judges reject vague award submissions?",
+      question: "What helps judges assess the impact of a campaign entry?",
       options: ["They are too short", "They lack hard, measurable results tied to the category", "They use too many images", "They are submitted too early"],
       correct: 1,
       explanation: "Judges want clear objectives, bold ideas, and measurable impact; entries without concrete metrics blend into the pile of generic submissions.",
     },
     {
       question: "Why does the lesson caution against submitting the same generic write-up to five different awards?",
-      options: ["It costs more in fees", "Judges within the same industry sometimes see repurposed entries and it reads as ignoring category criteria", "It violates copyright law", "Awards only accept one submission per company ever"],
+      options: ["It costs more in fees", "It may fail to address the relevant scoring criteria and evidence requirements", "It violates copyright law", "Awards only accept one submission per company ever"],
       correct: 1,
-      explanation: "Judges in the same industry circle sometimes see reused entries, and ignoring specific category criteria makes a submission look lazy.",
+      explanation: "Adapt the evidence and context to the specific category.",
     },
     {
-      question: "What is the recommended first step after winning an award, according to the lesson's activation cycle?",
+      question: "How might a team share an award win after confirming permissions?",
       options: ["Delete the entry documents", "Wait a year before mentioning it", "Issue a press release and update sales/marketing assets like the website badge and deck", "Submit the same entry to a different award immediately"],
       correct: 2,
-      explanation: "The lesson's cycle shows a win should trigger a press release, social posts, a website badge, sales deck updates, and case study content, since recognition alone does not close deals without activation.",
+      explanation: "Pick the channels where the specific recognition is useful, and follow the award organizer's usage terms.",
     },
     {
       question: "Before writing an entry, the lesson recommends filtering award opportunities with three questions. Which of these is one of them?",
@@ -31362,37 +31362,37 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson explains disclosure must be clear and conspicuous; vague terms and hashtags stacked at the end of a caption fail both the plain-language and seen-before-scrolling requirements the FTC has called out by name.",
     },
     {
-      question: "Can a brand avoid liability by claiming it didn't know an influencer skipped disclosure?",
+      question: "Which statement describes potential advertiser liability under the FTC Endorsement Guides?",
       options: [
         "Yes, if the brand can show the influencer signed a contract",
-        "No, the revised Endorsement Guides make brands, agencies, and platforms jointly liable, and failing to train or monitor creators is itself a violation",
+        "An advertiser may be liable for a deceptive endorsement or an undisclosed unexpected material connection.",
         "Yes, liability falls entirely on the influencer alone",
         "No, but only if the brand paid more than $50,000 to the influencer",
       ],
       correct: 1,
-      explanation: "The lesson is direct: brands, agencies, and influencer platforms share joint liability, and 'we didn't know' stopped being a defense once the FTC began treating creator education as the brand's responsibility.",
+      explanation: "Advertisers should guide endorsers, monitor posts and act on problems. Liability depends on the facts.",
     },
     {
-      question: "What roughly is the maximum penalty per violation cited in the lesson, and how is it counted?",
+      question: "What did the FTC allege was missing in Lord & Taylor’s influencer campaign?",
       options: [
-        "Around $5,000, counted once per campaign",
-        "Over $53,088, counted per post rather than per campaign",
-        "A flat $1,000 no matter how many posts",
-        "There is no maximum, penalties are unlimited by law",
+        "A list of the influencers’ followers",
+        "Disclosure that the retailer gave the influencers a dress and paid them",
+        "Instructions for buying a different brand’s dress",
+        "An agreement to post during the same weekend",
       ],
       correct: 1,
-      explanation: "The lesson cites penalties that can exceed $53,088 per violation, counted per individual post rather than per overall campaign, which multiplies exposure quickly across a creator relationship.",
+      explanation: "The FTC alleged that the retailer preapproved the posts without requiring creators to disclose compensation.",
     },
     {
       question: "How does the lesson say long-term ambassador deals and affiliate-heavy creator programs should be treated for disclosure purposes?",
       options: [
-        "As an ongoing material connection, meaning every post in the relationship needs its own disclosure, not just the first one",
+        "Disclose the connection with each endorsement where the audience would not reasonably expect it.",
         "As a one-time disclosure requirement satisfied by the very first sponsored post",
         "As exempt from disclosure since the relationship is long-term and well known",
         "As requiring disclosure only when the creator posts about a discount code",
       ],
       correct: 0,
-      explanation: "The lesson is explicit that long-term ambassador and affiliate relationships count as ongoing material connections, so disclosure must appear on every post in the relationship, not just an initial announcement.",
+      explanation: "People may see an endorsement in isolation. Check whether its audience would reasonably expect the connection.",
     },
   ],
   "legal-compliance/marketing-contracts-basics": [
@@ -31914,7 +31914,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
     },
   ],
   "legal-compliance/biometric-location-privacy-marketing": [
-    { question: "What makes Illinois' BIPA unusually dangerous compared to most other state privacy laws?", options: ["It only applies to government agencies", "It grants a private right of action with statutory damages, and courts have held no actual harm needs to be proven beyond the violation itself", "It has no monetary penalties, only injunctions", "It only covers voiceprints, not facial data"], correct: 1, explanation: "BIPA is the only state biometric law with a private right of action, letting individuals sue directly, and courts have held the statutory violation itself is sufficient harm without proving additional damages." },
+    { question: "What remedy does Illinois BIPA provide to aggrieved individuals?", options: ["Only agencies can bring claims","A private right of action with possible statutory damages","Only a request for an injunction","A federal fine paid directly to the individual"], correct: 1, explanation: "The Illinois Supreme Court’s Rosenbach decision did not require a separate injury to be alleged under BIPA. The remedy depends on the particular claim." },
     { question: "Which liquidated damages amounts does Illinois BIPA list for negligent and intentional or reckless violations?", options: ["$100 negligent, $500 intentional", "$1,000 per negligent violation, $5,000 per intentional or reckless violation", "A flat $10,000 regardless of intent", "No fixed amount, damages are always determined at trial"], correct: 1, explanation: "The listed amounts are $1,000 and $5,000 respectively. Actual damages may be awarded if greater, and repeated conduct has specific rules." },
     { question: "Which example raises a specific problem under Washington’s geofencing law?", options: ["Geofencing near any retail store is illegal nationwide", "Tracking people who enter a clinic to seek care using a geofence around it", "Only government agencies can be sued over geofencing", "Geofencing requires FDA approval"], correct: 1, explanation: "The law identifies specific prohibited uses around providers of in-person health care." },
     { question: "What is important about Portland’s facial recognition ordinance?", options: ["It only applies to police departments", "It can apply to private entities in places of public accommodation", "It was overturned in 2022", "It only bans facial recognition in airports"], correct: 1, explanation: "The location, use and exceptions matter." },
@@ -32239,15 +32239,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson's rule of thumb: if a competitor reading the post tomorrow would know exactly what to copy, do not post it yet. Exact ad spend by channel and unique growth tricks fall into this private category.",
     },
     {
-      question: "What engagement pattern does the lesson cite for posts showing real vulnerability (failures, pivots, reversed decisions)?",
+      question: "How can a founder check whether a public update contributed to acquisition?",
       options: [
-        "They get 2 to 3x more engagement than polished, branded announcement posts",
-        "They get fewer views because audiences prefer only good news",
-        "Vulnerability posts perform identically to feature-announcement posts",
-        "Engagement on vulnerability posts cannot be measured",
+        "Record signups that use its tracked link or cite it and compare with the period’s overall count",
+        "Treat every signup that week as proof the post worked",
+        "Use the founder’s follower count as revenue",
+        "Assume a post with no comments generated no visits",
       ],
       correct: 0,
-      explanation: "The lesson cites SeedScope's 2025 research: posts with visible vulnerability get 2 to 3x more engagement than polished announcement posts, and business-narrative posts see roughly 2.4x higher engagement than feature announcements.",
+      explanation: "Use direct discovery evidence and distinguish it from the overall signup total. A reported touch alone does not establish causality.",
     },
     {
       question: "What cadence mistake does the lesson warn is most common, and what does it recommend instead?",
@@ -32258,7 +32258,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Daily MRR screenshots are still the recommended default in 2026",
       ],
       correct: 1,
-      explanation: "The lesson flags inconsistent posting rhythm as a common mistake and recommends choosing weekly, monthly, or milestone-based cadence and sticking with it for at least two quarters, noting daily MRR screenshots are actually in decline by 2026.",
+      explanation: "Choose a rhythm you can sustain and review how much useful material and qualified feedback it produces.",
     },
     {
       question: "Per the lesson's cadence framework table, which rhythm does it say most solo founders and small teams do best with, and why?",
@@ -32371,7 +32371,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Whenever the marketing team feels confident about a theory",
       ],
       correct: 1,
-      explanation: "The lesson is explicit that the razor is a starting point, not a verdict: once technical causes like a broken button or expired DNS record are ruled out and the pattern still holds across channels, a genuine market shift becomes the simpler remaining explanation.",
+      explanation: "Once the simpler explanation fails to account for the pattern, test another explanation and look for positive evidence.",
     },
   ],
   "mental-models/red-queen-effect-marketing": [
@@ -32427,8 +32427,8 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "pr-communications/community-relations-pr": [
     { question: "What does community relations focus on, as defined in the lesson?", options: ["National trade press coverage", "The people and institutions closest to a company's physical footprint, local government, neighborhood groups, and regional press", "Investor and analyst communications", "Influencer partnerships"], correct: 1, explanation: "Community relations is PR aimed at local government, neighborhood associations, regional reporters, and residents near where a company builds or operates, distinct from national or trade PR." },
-    { question: "What does the lesson call the biggest mistake companies make in community relations?", options: ["Sponsoring too many local events", "Engaging the community only after opposition has already formed", "Hiring a local PR firm too early", "Talking to local officials too often"], correct: 1, explanation: "By the time a group organizes against a project, positions have hardened, and even good-faith outreach reads as damage control instead of genuine engagement." },
-    { question: "According to the lesson, what is a direct commercial outcome of doing community relations well?", options: ["Lower advertising costs", "Fewer zoning and permitting challenges because strong community ties make approvals smoother and faster", "Higher stock price", "Reduced legal fees"], correct: 1, explanation: "Engaged developers typically face fewer zoning and permitting challenges, a direct commercial outcome of doing community relations well, not just a reputational nicety." },
+    { question: "When should a company invite input on a new site?", options: ["Only after opposition forms", "While meaningful project decisions are still open", "Only after the zoning board votes", "Only after the project opens"], correct: 1, explanation: "Explain what can change and how the company will consider feedback." },
+    { question: "What can community input add to a project decision?", options: ["Guaranteed lower advertising costs", "Facts and perspectives about local effects the project team may have missed", "A guaranteed increase in stock price", "An automatic permit"], correct: 1, explanation: "Public comments provide evidence for decisions. Approval remains a separate process." },
     { question: "What cadence does the lesson recommend to keep community relations from failing as a one-time push?", options: ["A single press release before any new store opening", "Quarterly check-ins with local officials, a standing sponsorship calendar, and a regularly refreshed local media list", "An annual town hall only when there is opposition", "Outsourcing it entirely to a national PR agency"], correct: 1, explanation: "The lesson recommends an ongoing cadence, quarterly check-ins, a standing sponsorship calendar, and a refreshed local media list, rather than treating it as a project tied to a single launch." },
     {
       question: "According to the lesson, when should a company hold town halls and community meetings for a new project?",
@@ -32439,14 +32439,14 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Never, since local media coverage is a better use of resources",
       ],
       correct: 1,
-      explanation: "The lesson describes town halls as the primary venue for sharing information and addressing concerns before they harden into opposition, and specifically says to run them early, not after a plan is already finalized.",
+      explanation: "Use a meeting when it fits your goal, and explain which parts of the plan can still change.",
     },
   ],
   "pr-communications/global-pr-localization": [
     { question: "Per Muck Rack's State of Journalism 2025 report cited in the lesson, what percentage of journalists will ignore a pitch irrelevant to their coverage area?", options: ["36%", "50%", "86%", "12%"], correct: 2, explanation: "86% of journalists will ignore a pitch if it's irrelevant to their coverage area, which is why translation alone can't fix a pitch that misses local relevance." },
-    { question: "What does the lesson say is the single biggest gap between PR teams that get real hits abroad and ones that get ignored?", options: ["Budget size", "Reordering the process to put market relevance first and language second, instead of translating first", "Using a bigger media distribution network", "Hiring native speakers as translators"], correct: 1, explanation: "The single biggest gap is asking what matters to that market before translating a word, market relevance first, language second." },
-    { question: "What is the lesson's biggest structural mistake in global PR media list building?", options: ["Using too many local journalists", "Reusing one master media list with names swapped in from a directory instead of building a genuinely separate list per country", "Hiring a local PR partner", "Distributing releases too early"], correct: 1, explanation: "The single biggest structural mistake is reusing one master media list with names swapped in, rather than building a targeted list of journalists and outlets specific to each country." },
-    { question: "What sequencing approach does the lesson recommend for a multi-market launch?", options: ["Release in every market simultaneously for maximum impact", "Lead with your strongest, best-resourced market, then adapt learnings into the next market's pitch", "Always launch in the smallest market first to test messaging", "Release in alphabetical order by country name"], correct: 1, explanation: "The lesson recommends staggering the sequence, leading with the strongest market to prove the story works, then adapting learnings into subsequent markets rather than one chaotic simultaneous launch." },
+    { question: "What should a PR team do before translating a pitch?", options: ["Set the production budget", "Check what the reporter covers and identify evidence relevant to their market", "Send a generic wire release", "Hire an editor without examining the story"], correct: 1, explanation: "Use the reporter's beat and local facts to shape the angle before translation." },
+    { question: "How should a global PR team build a media list?", options: ["Include every reporter in each country", "Build each market's list around relevant recent coverage", "Use one master list without checking reporters", "Send the release before choosing outlets"], correct: 1, explanation: "Check what each outlet and reporter covers before adding them." },
+    { question: "When a launch can be staggered, how should the team pick a starting market?", options: ["Choose the region by alphabetical order", "Start where it has relevant evidence and a spokesperson ready", "Always launch in the smallest market", "Use the same pitch everywhere and compare by country"], correct: 1, explanation: "Use questions from the first round to prepare the next pitch." },
     {
       question: "A launch must go public worldwide at the same instant. How should a PR team coordinate the embargo?",
       options: [
@@ -32462,18 +32462,18 @@ export const QUIZZES: Record<string, Quiz[]> = {
   "pr-communications/influencer-relations-vs-pr": [
     { question: "A brand gives a reviewer a free product in return for coverage. What should the team check?", options: ["Whether a post is anonymous","Whether readers can clearly see the relationship","Only the follower count","Only the publication date"], correct: 1, explanation: "A product provided for coverage can be a material connection even without a cash payment." },
     { question: "How does the lesson recommend splitting ownership between PR and influencer/social teams?", options: ["PR owns everything involving any creator, regardless of payment", "PR owns anything touching a journalist or analyst; the influencer/social team owns anything involving a negotiated fee or content brief", "Influencer teams own all media relationships", "Ownership should always be split 50/50 on every campaign"], correct: 1, explanation: "PR gets ownership of anything touching a journalist, analyst, or formal outlet; influencer/social owns anything involving a negotiated fee, brief, or usage rights, since that's a paid-media-style transaction." },
-    { question: "What does the lesson identify as the most common cause of duplicated outreach or creators getting pitched twice?", options: ["Too small a marketing budget", "Split ownership without a single, clearly assigned owner", "Using too many influencers at once", "Not using enough press releases"], correct: 1, explanation: "When a campaign needs both PR and influencer involvement without one assigned owner and shared timeline, duplicated outreach and repeat pitching is the most common result." },
+    { question: "How can two teams avoid duplicate outreach?", options: ["Increase the budget", "Assign one owner and use a shared contact record", "Involve more creators", "Send additional press releases"], correct: 1, explanation: "Both teams can see who handled the contact and who is responsible for the next action." },
     { question: "Which evidence supports selecting a niche creator?", options: ["A guaranteed low fee","An audience aligned with the buyer and credible prior work","Automatic immunity from disclosure duties","A large follower count alone"], correct: 1, explanation: "Audience fit is something to verify for each partnership." },
     {
       question: "Per the lesson's comparison table, how does message control typically differ between traditional PR and influencer relations?",
       options: [
         "Both offer the same level of message control since both involve a media relationship",
-        "PR offers low control since the journalist has final edit; influencer relations offers high control since a brief and approval are built into the contract",
+        "An editorial outlet controls its story; review of sponsored creator work depends on the contract",
         "PR offers high control since the brand writes the press release; influencer relations offers low control since creators post whatever they want",
         "Neither discipline allows any brand input into the final message",
       ],
       correct: 1,
-      explanation: "The lesson's side-by-side comparison shows PR has low message control because the journalist retains final edit, while influencer relations has high control because approval rights are negotiated directly into the creator contract.",
+      explanation: "Review and approval arrangements should be clear before work starts.",
     },
   ],
   "pr-communications/investor-relations-pr": [
@@ -32513,8 +32513,8 @@ export const QUIZZES: Record<string, Quiz[]> = {
   "pr-communications/pr-crisis-simulation-drills": [
     { question: "What is a tabletop exercise (TTX), as defined in the lesson?", options: ["A real crisis response after an incident occurs", "A structured rehearsal where a team responds to a fictional scenario in real time", "A written crisis communications plan document", "A media training session for a single spokesperson"], correct: 1, explanation: "A crisis simulation, or tabletop exercise, is a structured rehearsal where a team responds to a fictional scenario in real time, designed to find where the plan breaks before a real crisis does." },
     { question: "What does the lesson call 'injects' in a crisis drill?", options: ["The initial scenario briefing document", "New information dropped in mid-exercise to simulate how real crises evolve", "The final debrief notes", "A list of approved talking points"], correct: 1, explanation: "Injects are new pieces of information (a reporter calling with an undisclosed detail, a competitor posting, an employee leak) dropped in mid-exercise to simulate how a real crisis evolves." },
-    { question: "What is the clearest signal, per the lesson, that a company ran 'theater' instead of a real drill?", options: ["The exercise took longer than expected", "Nothing changes afterward, the plan, contact list, or approval chain is identical to before the exercise", "Too many departments participated", "The scenario was too realistic"], correct: 1, explanation: "If the crisis plan, contact list, or approval chain is identical after the exercise as before it, the exercise didn't find anything, meaning it likely wasn't hard enough." },
-    { question: "How often does the lesson recommend running crisis simulation drills?", options: ["Only once, when the crisis plan is first written", "A lightweight version at least twice a year and a full cross-functional drill annually", "Every month without exception", "Only after an actual crisis has occurred"], correct: 1, explanation: "The lesson recommends a lightweight version at least twice a year and a full cross-functional drill annually, since muscle memory decays and teams and tools change." },
+    { question: "What should a team do if a tabletop exercise finds an approval gap?", options: ["Ignore it until an incident happens", "Assign an owner and due date for correcting the approval process", "Cancel all future drills", "Record only the positive outcomes"], correct: 1, explanation: "Document the fix and retest any important change." },
+    { question: "When should a team revisit a tabletop exercise?", options: ["Only the first time the plan is created", "When the plan, team, tools or risk changes, and when material fixes need retesting", "Every day at the same time", "Only after a real incident occurs"], correct: 1, explanation: "Base the schedule on meaningful changes and outstanding corrective actions." },
     {
       question: "How does the lesson say a crisis drill's complexity should be matched to an organization?",
       options: [
@@ -32524,7 +32524,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Drill length should be based only on how many past crises the company has faced",
       ],
       correct: 1,
-      explanation: "The lesson says to scale the drill to the org: a startup's simulation might be a 45-minute exercise with five people, while a public company with disclosure risk needs a full-day exercise with legal, IR, and outside counsel because the stakes and audiences are larger.",
+      explanation: "Use the exercise objectives to choose the needed participants, duration and materials.",
     },
   ],
   "pr-communications/pr-measurement-attribution-mmm": [
@@ -32633,19 +32633,19 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "events-experiential/trade-show-booth-design-psychology": [
     { question: "What should you check from both directions of the aisle?", options: ["Staff lunch orders","Whether the offer and entry path are easy to identify","Competitors’ budgets","Only the rear wall colour"], correct: 1, explanation: "Visibility depends on the approach a visitor takes." },
-    { question: "What are the three zones every booth needs, per the lesson?", options: ["Entry, exit, and checkout", "Attraction zone, interaction zone, and conversion zone", "Sales zone, marketing zone, and support zone", "VIP zone, general zone, and press zone"], correct: 1, explanation: "The three zones are the attraction zone (outer edge), the interaction zone (middle, with a demo or game), and the conversion zone (a quieter area for sales conversations)." },
-    { question: "What layout does the lesson say consistently outperforms a booth with a single narrow entrance and walls on three sides?", options: ["A fully enclosed booth with one door", "The 'golden triangle' layout: wide open entry points on at least two sides with a visual anchor at the back", "A booth with no signage at all", "A booth with the sales counter at the front facing the aisle"], correct: 1, explanation: "The golden triangle layout, wide open entry points on at least two sides with a visual anchor at the back, consistently outperforms booths with a single narrow entrance and walls on three sides." },
+    { question: "Which three parts can help you plan a booth?", options: ["Entry, exit and checkout","Attraction, interaction and a place for a next-step conversation","Sales, marketing and support departments","VIP, general and press zones"], correct: 1, explanation: "A small booth can use one space for several purposes." },
+    { question: "What should you check with the organizer before installing a tall display?", options: ["Only whether it fits the transport case","Which display rules apply to your booth type, including sightline or cubic-content limits","Whether the show has a press room","The number of printers other teams use"], correct: 1, explanation: "IAEE describes both styles. The organizer sets the applicable display rules." },
     { question: "Why might longer dwell time fail to indicate stronger interest?", options: ["Visitors never wait","People could be stuck in a queue","Only managers attend shows","Visitors always dislike demos"], correct: 1, explanation: "Measure wait times and qualified conversations alongside duration." },
     {
-      question: "According to the lesson, why does putting a visual anchor at the back of the booth, rather than the front, matter for traffic flow?",
+      question: "What should you check when placing a focal display?",
       options: [
-        "It pulls people all the way through the booth instead of letting them stop at the edge",
+        "Whether people can see it without having to stop in the aisle",
         "It hides the booth from aisle traffic so only serious buyers approach",
         "It reduces lighting costs by concentrating light at the rear",
         "It keeps the conversion zone visible from the aisle",
       ],
       correct: 0,
-      explanation: "The lesson explains that a large screen or focal display placed at the rear pulls visitors all the way through the booth, rather than letting them stop and linger at the outer edge as a front-placed anchor would.",
+      explanation: "Walk past from both directions to check whether the display and the entry route are easy to see.",
     },
   ],
   "events-experiential/vip-experience-design": [
@@ -32873,7 +32873,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   ],
   "marketing-leadership/marketing-vendor-management": [
     { question: "How many of the 50 paid seats are unused in the opening example?", options: ["5", "20", "30", "50"], correct: 2, explanation: "Only 20 of 50 paid seats are in use, leaving 30 to investigate." },
-    { question: "How does the lesson describe the riskiest kind of subscription in a bloated martech stack?", options: ["The most expensive tool in the stack", "Tools nobody actively hates, mediocre enough that no one champions cutting them, but not used enough to justify renewal", "Tools with the most active users", "Free trial tools that never converted to paid"], correct: 1, explanation: "The riskiest subscriptions are the ones nobody actively hates, mediocre enough that no one champions cutting them, but nobody's using them enough to justify the renewal either." },
+    { question: "What should a team check before canceling a tool with few user logins?", options: ["Only what it costs per seat","API activity and workflows that rely on it","The vendor’s logo","How many people follow the vendor online"], correct: 1, explanation: "Automated workflows can rely on a tool even when few staff open it." },
     { question: "A review begins 90 days before renewal and written notice is due 60 days before renewal. How much review time remains?", options: ["90 days", "30 days", "60 days", "150 days"], correct: 1, explanation: "Subtract the notice period from the lead time. Always check the dates in the actual contract." },
     { question: "What gate does the lesson recommend putting on new tool purchase requests to prevent sprawl from recurring?", options: ["A minimum spend threshold", "Requiring the request to name the existing tool it replaces or the specific gap none of the current tools cover", "Requiring CEO sign-off for every purchase", "A ban on all new tool purchases"], correct: 1, explanation: "Requiring any new tool request to name the existing tool it's meant to replace or the specific gap none of the current tools cover is what keeps a curated stack from sliding back into sprawl." },
     {
@@ -32942,7 +32942,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
   "legal-compliance/marketing-data-breach-response": [
     { question: "Per the lesson, what does security own versus what does marketing/comms own during a data breach?", options: ["Security owns everything including customer communication", "Security investigates, legal confirms timing and communications prepares and delivers the notices", "Marketing owns forensics; security owns customer communication", "Legal owns everything and marketing has no role"], correct: 1, explanation: "Communications coordinates the channels within legal deadlines." },
     { question: "Under California Civil Code § 1798.82, what is the general notice period for a covered owner of data after discovery or notification of a reportable breach?", options: ["24 hours", "7 business days", "30 calendar days", "An unlimited period"], correct: 2, explanation: "California generally requires notice within 30 calendar days, subject to specified delays. The GDPR authority notification rule is separate." },
-    { question: "Who does the lesson say should NOT draft the customer-facing breach notice alone?", options: ["Marketing", "Engineering or legal alone, since a technically accurate letter that reads like a courtroom filing increases customer anxiety", "The CEO", "Customer support"], correct: 1, explanation: "The lesson warns not to let engineering or legal draft the customer-facing notice alone, since a filing-style letter increases anxiety and erodes trust faster than a clear, human one." },
+    { question: "How should teams collaborate on a customer breach notice?", options: ["Let marketing interpret forensic logs alone","Have security verify facts, counsel review requirements and communications write for the customer","Use the board’s internal incident note as the customer email","Publish the first draft before reviewing it"], correct: 1, explanation: "Organize the notice around confirmed facts, customer actions and ways to get help." },
     { question: "What does the lesson recommend having ready before a breach ever happens?", options: ["A finalized list of customers to notify first", "A pre-reviewed template with placeholders for verified facts and required notices", "A list of competitors to blame", "A pre-written apology to the press only"], correct: 1, explanation: "Templates save time. Confirm the jurisdiction, audience and facts before sending." },
     {
       question: "According to the lesson, who decides WHEN a breach is disclosed publicly, and what does marketing control instead?",
@@ -32953,7 +32953,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "The board of directors sets both timing and channel sequencing",
       ],
       correct: 1,
-      explanation: "The lesson is explicit that timing is a legal decision, not a PR decision, driven by statutory deadlines and any law-enforcement delay; marketing's job is sequencing the press statement, customer email, website banner, and social response within the same window once legal gives the go-ahead.",
+      explanation: "Counsel and incident leadership confirm deadlines and permitted delays. Communications coordinates the channels serving each audience.",
     },
   ],
   "legal-compliance/state-privacy-law-patchwork-2026": [

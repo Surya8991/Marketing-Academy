@@ -1486,25 +1486,25 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "community-power-member-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The 14/70 Power-Member Audit",
+      title: "The Power-Member Audit",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real 60-row member activity log, apply the 14/70 rule to find the power members who deserve a visible role before your top contributors churn unnoticed.",
+        "Given a sample 60-row member activity log, identify active contributors and plan outreach.",
       companyId: "zomato",
       scenario:
         "You're the community manager for Zomato's new Foodie Circle community, six weeks post-launch. Leadership wants to know who is actually driving the discussion before the community team decides who gets ambassador badges.",
       brief:
-        "Rank members by contribution, identify the 14% carrying 70% of meaningful discussion, and flag which of them show early churn risk.",
+        "Rank members by contribution, identify the cohort crossing the exercise's 70% contribution cutoff, and assess disengagement risk.",
       mode: "diagnostic",
-      conceptsCovered: ["Identifying power members using the 14/70 rule"],
+      conceptsCovered: ["Identifying consistently active contributors"],
       steps: [
         {
           stepId: "step-1-rank-by-contribution",
-          concept: "Identifying power members using the 14/70 rule",
+          concept: "Identifying consistently active contributors",
           lessonAnchor: "step-7-identify-and-elevate-power-members",
           theoryRecap:
-            "The lesson's 14/70 rule holds across platforms: roughly 14% of members generate 70% of all meaningful discussion, and finding them early is the highest-leverage move a community manager can make.",
+            "Use activity from the community itself. In this practice exercise, mark the smallest cohort responsible for at least 70% of counted contributions.",
           question:
             "Sorted by comments-started plus unprompted answers to other members, 8 of 60 members account for 71% of all discussion activity. Two of those 8 haven't posted in 9 days. What do you do first?",
           toolName: "Google Sheets",
@@ -1543,7 +1543,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Rank members and compute the 14/70 cutoff",
+            role: "Rank members and compute the cumulative contribution cutoff",
             why: "Free, no account friction, handles a 60-row export easily",
             required: true,
             lastVerified: "2026-08",
@@ -1552,9 +1552,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A ranked power-member list with the 14/70 cutoff marked, plus a churn-risk flag and a one-line outreach plan for each flagged member.",
+        "A ranked contributor list with the practice cutoff marked, plus an outreach plan for each flagged member.",
       sampleOutput:
-        "Swiggy Foodie Table community, Week 6 power-member audit (excerpt)\n\nTOP 14% (5 of 34 active members)\n  1. tiffin_reviews_k   score 88   ACTIVE\n  2. hyd_biryani_fan     score 79   CHURN RISK, last post 11 days ago -> outreach DM sent\n  3. plateful_priya      score 74   ACTIVE\n\nAction: 1 personal outreach DM sent, 1 ambassador badge offered",
+        "Sample community audit, week 6\n\nCohort crossing the exercise cutoff: 5 of 34 active members.\nExample rows: first rank score 88, second rank score 79 with no post in 11 days, third rank score 74.\nAction: offer the flagged member a personal check-in.",
       successCriteria: [
         "Correctly computes a contribution score and ranks all members",
         "Identifies the group crossing the 70% cumulative-contribution threshold",
@@ -1853,9 +1853,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Allocating budget across creator tiers before outreach",
           lessonAnchor: "step-1-define-your-creator-portfolio-before-outreach",
           theoryRecap:
-            "The lesson's benchmark allocation is 60% to micro-creators (10k-100k), 30% to mid-tier (100k-500k), and 10% to one hero partnership, decided before a single creator is contacted.",
+            "This exercise allocates 60% to micro-creators, 30% to mid-tier creators and 10% to one larger partnership. Use these shares to build the practice budget.",
           question:
-            "With $60,000 total, how many micro-creators can you realistically fund at the lesson's $500-$5,000 per-creator range while staying inside the 60% micro allocation?",
+            "With $60,000 total, how many micro-creators can you fund at the exercise\u2019s assumed $3,000 average fee within a $36,000 allocation?",
           toolName: "Google Sheets",
           where: "Build a 3-row budget split with a creator-count estimate per tier.",
           procedure: [
@@ -1865,7 +1865,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Tier allocation ($60,000 total)\n  Micro (60%):    $36,000  ->  12 creators @ ~$3,000 avg\n  Mid-tier (30%): $18,000  ->  2 creators @ ~$9,000 avg\n  Hero (10%):     $6,000   ->  1 creator (gifted + small fee)",
-          healthy: "The micro tier gets the largest creator count and the largest dollar share, matching the lesson's benchmark.",
+          healthy: "The micro tier gets the largest creator count and largest dollar share in the practice budget.",
           unhealthy: "Spending the entire budget on one 500k-follower creator because it feels like the 'safe' choice.",
           interpret: "Tier allocation set in advance prevents outreach from drifting toward whoever responds first.",
           soWhat: [
@@ -1972,7 +1972,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Model the CPA impact of whitelisting using the lesson's 20-50% CPA improvement range against your own campaign's target CPA.",
+        "Model hypothetical cost-per-acquisition improvements at 10%, 20% and 30% against your target, then identify what evidence would justify paying for creator ad usage.",
     },
   ],
 
@@ -2742,9 +2742,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-format-performance-classification",
           concept: "Classifying posts by format performance signals before allocating content budget",
-          lessonAnchor: "format-performance-why-single-images-are-dying",
+          lessonAnchor: "format-performance-what-the-benchmarks-measure",
           theoryRecap:
-            "The lesson's format-performance data shows single images down double digits year-over-year on reach, interactions, and engagement rate, while carousels and Reels have split the format landscape between them.",
+            "Metricool observed year-over-year declines for single images in its sample. Compare each format against the current account's goals and available production budget.",
           question:
             "13 carousel rows, 5 Reel rows, 2 single-image rows in the export. Reach, saves, and sends-per-reach all trail on the single-image rows. Where does next quarter's budget go?",
           toolName: "Google Sheets",

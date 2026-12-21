@@ -27,7 +27,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Identifying which persuasion principle a page element uses",
           lessonAnchor: "how-it-actually-works",
           theoryRecap:
-            "The lesson frames every page element as a signal sent to System 1 before System 2 ever gets a turn, and names Cialdini's principles, reciprocity, commitment, social proof, authority, liking, scarcity, unity, as the specific levers that move it.",
+            "Use the principles to identify testable cues. Quick judgments and deliberate review can both happen during buying.",
           question:
             "Looking at a real product page element, 'Booked 4 times in the last 6 hours' next to 'Only 2 left at this price', which two principles are stacked here, and is stacking two at once still honest?",
           toolName: "Google Sheets",
@@ -994,7 +994,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Anchoring Bias Verification",
           lessonAnchor: "1-anchoring-bias",
           theoryRecap:
-            "The lesson's Anchoring Bias section shows Apple projecting $999 before revealing $499 for the original iPad, then repeating the tactic with the 2024 Vision Pro at $3,499. The anchor works, but only stays inside the ethics line when the anchor number was ever a real price.",
+            "An initial price can influence how people evaluate the next one. For every comparison, check that the two offers cover the same product and terms and that records support the reference price.",
           question:
             "Your pricing/product page shows a 'was $X, now $Y' claim, or a highest-tier-first layout. Was $X ever the real price this exact SKU sold at, or the real un-bundled price?",
           toolName: "Google Sheets",

@@ -1790,9 +1790,9 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
                 "Fatal tragedy and natural disaster exploitation (violates Sensitivity Check)",
               severity: "critical",
               whyItMatters:
-                "Newsjacking stories involving active danger, property loss, or civic emergency causes immediate viral backlash (e.g. Kenneth Cole Cairo tweet, DiGiorno #WhyIStayed).",
+                "Avoid using stories involving active danger, loss or civic emergencies as promotional hooks.",
               lessonRef:
-                "Where Newsjacking Turns Into a Crisis: If the news involves death, disaster, violence, or serious human suffering, the correct move is silence",
+                "Where Newsjacking Turns Into a Crisis: Skip a promotional tie-in when the story involves harm.",
               owner: "you",
             },
             {
@@ -1944,7 +1944,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
         "Establish an operational reactive PR framework: configure real-time trend detection using Google Trends and Google Alerts, build a 15-minute triage decision tree across the three newsjacking lanes, and establish crisis guardrails to eliminate brand reputation exposure.",
       companyId: "peloton",
       scenario:
-        "You are the Director of Global Communications at Peloton Interactive (NASDAQ: PTON). When popular TV dramas, celebrity fitness controversies, or major cultural fitness challenges break into the news cycle, the difference between driving $100M+ in positive earned media and suffering disastrous stock volatility is response speed and brand safety. Following executive directive, you are building a formalized 'Reactive PR War Room' playbook to monitor breakout trends, classify incoming opportunities into the 3 newsjacking lanes, enforce strict crisis filters, and execute sub-15-minute response approvals.",
+        "In a fictional scenario, lead communications for a fitness company. Design a process that checks factual accuracy, relevance and sensitivity before approving a response to a trending story.",
       brief:
         "Design an end-to-end reactive PR playbook. Configure real-time trend alert triggers, map incoming stories to the 3 newsjacking lanes (Expert Commentary, Cultural Moment, Service Response), establish emergency sensitivity and legal review gates, and author two ready-to-deploy reactive pitch playbooks.",
       mode: "diagnostic",
@@ -1979,7 +1979,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Waiting for evening news summaries or next-day press digests before drafting a brand angle, missing the 2-to-4 hour peak window.",
           interpret:
-            "Speed beat size in newsjacking. If a trend has already peaked and entered the saturation phase, your commentary becomes noise rather than a source.",
+            "Check whether a reporter still needs new evidence or expert context before pitching.",
           soWhat: [
             {
               symptom: "PR team discovers viral cultural mentions 12 hours after they peak",
@@ -2082,7 +2082,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           concept: "Emergency Triage Workflow & Rapid Approvals",
           lessonAnchor: "a-fast-decision-framework",
           theoryRecap:
-            "Speed matters, but a 60-second filter still fits inside the newsjacking window. Keep a lightweight triage doc with a named decision-maker who can approve or kill an idea within the hour.",
+            "Use a concise triage checklist with a named decision-maker and a route for sensitive topics.",
           question:
             "How do you structure an end-to-end SLA that takes an approved concept from breaking alert to live media distribution in under 15 minutes?",
           toolName: "Google Sheets",

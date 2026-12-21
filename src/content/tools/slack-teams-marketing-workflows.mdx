@@ -12,7 +12,7 @@ export const lessonMeta = {
 - Workflow Builder (Slack) and Power Automate (Teams) let marketers wire up no-code approval chains without a developer.
 - Social listening tools now push mention and sentiment alerts straight into channels, cutting response time dramatically.
 - CRM-to-chat deal notifications keep marketing and sales reacting to the same signal in real time.
-- The biggest risk is notification fatigue: employees already field 270+ daily interruptions, so every new alert needs a filter, not just a trigger.
+- Filter alerts by urgency and assign an owner before enabling the trigger.
 
 ---
 
@@ -25,7 +25,7 @@ Marketing Cloud's Slack integration lets teams plan and run campaigns inside cha
 The shift makes sense once you see the pattern. Every marketing tool, your CRM, ad platform, social listening suite, and CMS, already fires events. Chat apps are the one surface every teammate has open all day.
 
 <Callout type="info">
-Routing events into Slack or Teams does not require custom code anymore. Slack's Workflow Builder and Microsoft's Power Automate are both native, no-code layers built for exactly this: trigger, condition, action.
+[Slack Workflow Builder](https://slack.com/features/workflow-automation) is a paid feature. [Microsoft’s Teams Workflows app](https://learn.microsoft.com/en-us/power-automate/teams/teams-app-create) can create flows from templates or from scratch where enabled.
 </Callout>
 
 That single insight, chat as the shared nervous system rather than a chat log, is why '[marketing ops](/learn/marketing-leadership/marketing-ops-function) in Slack' became its own discipline. The next section shows what teams actually build with it.
@@ -40,7 +40,7 @@ That single insight, chat as the shared nervous system rather than a chat log, i
   where="Salesforce's corporate marketing team"
   why="Campaign insight-routing and approval requests were stalling inside email threads, slowing down launches."
   what="Salesforce's marketing organization routed campaign insights and approval requests through Slack instead of email, a shift Slack later publicized as a customer story."
-  benefit="36% faster responses to teammates and partners, and 37% faster team decision-making, per Salesforce's own Customer and Market Success Metrics."
+  benefit="Slack cites Salesforce’s broader customer and market metrics, which reported 36% faster responses and 37% faster team decisions."
   timeframe="Measured after adopting Slack for marketing workflows"
   date="2023"
   source="https://slack.com/blog/collaboration/salesforce-marketing-teams-use-automation-to-simplify-processes-and-fuel-productivity"
@@ -50,12 +50,12 @@ Three integration patterns show up again and again in real marketing stacks.
 
 **Campaign and lead alerts.** HubSpot and Salesforce integrations push new-lead and deal-stage notifications directly into deal or campaign channels, so reps and marketers see the same signal at the same moment. No more 'did you see the lead came in' Slack messages, the tool sends the message itself.
 
-**[Social listening](/learn/social/social-listening) to Slack.** Brandwatch, Sprout Social, and Mention all ship native Slack alerting now. A spike in negative sentiment or a competitor mention lands in the channel within minutes, not the next morning when someone checks the dashboard. Automated listening-to-response workflows have been shown to cut brand-mention response time by roughly 5x, because detection, sentiment classification, and routing happen without a human checking a dashboard first.
+**[Social listening](/learn/social/social-listening) to Slack.** Route relevant mentions to a named channel through a connector your vendor and administrator support. Compare time to review and resolution with your previous queue.
 
 **Approval workflows via bots.** Workflow Builder can gate a campaign launch behind a manager's thumbs-up reaction, or route a piece of ad copy through legal review before it posts. Someone submits a form inside Slack, a bot posts it to an approver's DM, and the next step only fires once that approval is logged. This replaces the email-chain approval process that used to lose context across five replies.
 
 <Callout type="example">
-A common setup: a social listening tool detects a spike in negative mentions, posts an alert with sentiment score to #brand-watch, and a Workflow Builder automation simultaneously creates a task in the project tool and pings the on-call community manager. Detection to response: under five minutes, not next-business-day.
+A common setup: a social listening tool detects a spike in negative mentions, posts an alert with sentiment score to #brand-watch, and a Workflow Builder automation simultaneously creates a task in the project tool and pings the on-call community manager. Measure time from detection to review and confirmed response.
 </Callout>
 
 Each of these patterns follows the same shape: an external event, a filter for relevance, and a targeted post. That filter step is where most teams get it wrong, and it is worth its own section.
@@ -70,13 +70,13 @@ Each of these patterns follows the same shape: an external event, a filter for r
   where="Slack's own product engineering team, rebuilding notification preferences platform-wide"
   why="Four conflicting legacy preference systems left users buried in inconsistent, unfiltered alerts across desktop and mobile."
   what="Slack replaced four legacy notification paradigms with one unified model (all messages, mentions and DMs, or mute) and separated notification intent from delivery."
-  benefit="5x increase in user engagement with notification settings, sustained for weeks rather than a one-time curiosity spike, plus a measurable drop in support tickets about notification confusion."
+  benefit="5x increase in user engagement with notification settings, sustained for weeks rather than a one-time curiosity spike."
   timeframe="Rebuilt and shipped platform-wide"
   date="2026-04-16"
   source="https://slack.engineering/how-slack-rebuilt-notifications/"
 />
 
-Here is the uncomfortable number. The average employee already receives 117 emails plus 153 Teams messages a day, a combined 270 interruptions before counting @mentions or meetings. Workers who get 32 Slack mentions a day lose roughly 8.5 hours to checking and refocusing around them.
+Audit how many notifications each workflow creates and who needs to act on them.
 
 Add five new marketing bots posting to a channel and you have not built an ops hub, you have built a firehose people mute within a week.
 
@@ -89,15 +89,29 @@ Three guardrails keep alerts useful instead of noisy.
 Get this right and the hub earns trust: people open the channel because it is worth opening, not because they are afraid to miss something.
 
 <Callout type="warning">
-85% of employees say Slack and Teams contribute to their work stress. If your marketing automations are part of the noise instead of cutting through it, you have built the wrong workflow, not a wrong tool choice.
+If notifications repeat information without helping anyone act, tighten the condition or move them into a digest.
 </Callout>
 
 ## Key Takeaways
 
 - Slack and Teams now function as live dashboards for campaign, lead, and sentiment signals, not just chat.
 - Workflow Builder and Power Automate handle no-code approval chains, keep the trigger-condition-action pattern simple.
-- Social-listening-to-Slack alerts can cut brand-response time roughly 5x when paired with clear routing rules.
+- Assign a clear responder to each actionable listening alert.
 - Design channels around urgency and cadence first, tool second, or the hub becomes the thing people mute.
+
+## Frequently Asked Questions
+
+### What should I automate in Slack or Teams first?
+
+Pick a repeated task with a clear trigger and owner. Test a simple approval request or incident alert before connecting several systems.
+
+### Do I need a paid plan for Slack Workflow Builder?
+
+Slack lists Workflow Builder as a paid feature. Check the relevant connector and workspace settings before designing the workflow.
+
+### How do I avoid alert fatigue?
+
+Send urgent items to a named responder and put routine updates in a digest. Measure how many alerts require action.
 
 <ResourceList resources={[
   { title: "Guide to Slack Workflow Builder", url: "https://slack.com/help/articles/360035692513-Guide-to-Slack-Workflow-Builder", type: "docs", free: true },

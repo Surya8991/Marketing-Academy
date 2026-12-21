@@ -6,14 +6,14 @@ export const lessonMeta = {
 
 # Occam's Razor: The Simplest Explanation Wins
 
-Conversion rate drops 30% overnight. The team spins up a war room. Someone floats a Google algorithm update, someone else blames a competitor's new campaign, a third person wonders if a seasonal shift in buyer psychology is underway.
+Suppose conversion rate drops 30% overnight. The team spins up a war room. Someone floats a Google algorithm update, someone else blames a competitor's new campaign, a third person wonders if a seasonal shift in buyer psychology is underway.
 
 Two hours in, an intern checks the checkout page. The 'Buy Now' button is broken on mobile, since yesterday's deploy.
 
 ## Quick Summary
 
 - Occam's Razor favors a simpler explanation when the competing explanations account for the evidence equally well.
-- The principle is named after William of Ockham, a 14th-century English friar and logician, though the reasoning predates him by centuries.
+- The principle is named after William of Ockham.
 - Marketers over-complicate root-cause analysis because a dull answer ('we broke something') feels less satisfying than a clever one ('the market shifted').
 - Elaborate theories also feel safer politically, since 'the algorithm changed' blames nobody in the room.
 - The fix is a checklist that forces you through the boring, cheap-to-verify causes before anyone is allowed to theorize.
@@ -22,9 +22,7 @@ Two hours in, an intern checks the checkout page. The 'Buy Now' button is broken
 
 The [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/simplicity/) emphasizes a condition that matters for marketing decisions. Simplicity is a reason to prefer one explanation when other things are equal.
 
-The name comes from William of Ockham (c. 1287 to 1347), a Franciscan friar who used the principle heavily in his writings on logic and theology, phrased as "plurality should not be posited without necessity." He did not invent the idea. Aristotle argued something close to it 1,600 years earlier, and Isaac Newton later restated it as a rule for natural philosophy: nature does more with less, so explanations should not multiply causes beyond what the evidence demands.
-
-The mechanism is statistical, not mystical. Every extra assumption in an explanation is another place it can be wrong. A theory with five unproven conditions is five times more fragile than a theory with one, even if each condition sounds individually plausible.
+Fewer assumptions can make an explanation easier to test. Check whether it fits all the important observations before accepting it. Two small assumptions can be well supported, and one large assumption can be hard to justify.
 
 First compare the evidence each explanation accounts for. If both fit, start by checking the one that needs fewer assumptions.
 
@@ -32,7 +30,7 @@ First compare the evidence each explanation accounts for. If both fit, start by 
 
 Picture a mid-size DTC brand watching [email open rates](/learn/email/email-analytics) fall from 28% to 11% in a single week. The growth team's Slack channel fills with theories: maybe deliverability reputation is degrading, maybe subject-line fatigue has set in after a long campaign, maybe a competitor's aggressive send cadence is suppressing engagement across the category.
 
-Nobody checks the sending domain until day three. The DNS record for SPF authentication had silently expired, and most of the list was landing in spam. The explanation was not clever. It was a renewal date somebody forgot.
+Start by checking which sends changed, by how much and whether tracking settings stayed consistent. Compare sender authentication and delivery logs with a period where the same measures were stable.
 
 <Callout type="warning">
 A theory can sound convincing just because it matches an old complaint about the market. Ask what observation would rule it out.
@@ -48,9 +46,7 @@ A quick check can save the team a long debate.
 
 Occam's Razor is a place to start, not a place to stop. It tells you which hypothesis to test first, not which one is guaranteed to be true.
 
-Sometimes the complicated answer really is correct. If the checkout button works fine, the domain authenticates cleanly, and the drop still persists across every channel at once, a genuine market shift or a coordinated competitor move becomes the simpler explanation once the boring ones are ruled out. The razor loses its force the moment the simple explanation stops fitting the facts.
-
-The failure mode on the other end is just as real: teams that reach for a complex, prestige-signaling explanation because it makes the person diagnosing the problem sound smart. Ockham's own rule cuts against that instinct too, plurality should not be posited without necessity, including the plurality of a bruised ego needing an interesting story.
+Sometimes the complicated answer really is correct. If the checkout button works fine, the domain authenticates cleanly, and the drop still persists across every channel at once, a change in traffic composition or market conditions may deserve a closer look. Seek positive evidence rather than assuming either explanation. The razor loses its force the moment the simple explanation stops fitting the facts.
 
 <Callout type="tip">
 Before any root-cause meeting, run a five-minute checklist: did anything deploy, expire, or get edited in the last 48 hours? Check [tracking pixels](/learn/analytics/conversion-tracking), DNS records, form fields, budget caps, and recent code pushes before anyone is allowed to say the word "algorithm."
@@ -64,7 +60,20 @@ Start with the explanation that needs the fewest new assumptions, verify it fast
 - Marketing teams default to complex theories because they feel more sophisticated and assign less individual blame than "we broke something."
 - The highest-value habit is a pre-meeting technical checklist: check what changed, expired, or deployed recently, before anyone theorizes about markets or algorithms.
 - The razor is a starting point, not a verdict, keep testing until the simple explanation is confirmed or genuinely ruled out.
-- A quarter spent chasing the wrong root cause costs far more than the hour it takes to check the boring one first.
+
+## Frequently Asked Questions
+
+### When does Occam’s razor apply?
+
+Use it when proposed explanations account for the evidence equally well. Start by testing the one that needs fewer unsupported assumptions.
+
+### Does the simplest explanation have to be correct?
+
+Evidence can rule it out. Check whether the explanation accounts for the observed timing, affected groups and exceptions.
+
+### What should I check first if conversions drop?
+
+Start with recent tracking changes, releases and broken steps on the affected devices. Compare with an independent source of conversion counts.
 
 <ResourceList resources={[
   { title: "Occam's Razor (Wikipedia)", url: "https://en.wikipedia.org/wiki/Occam%27s_razor", type: "article", free: true },

@@ -17,9 +17,9 @@ One template plus one thousand rows of data becomes one thousand pages, each tar
 
 - Programmatic SEO lets one team publish thousands of pages that no editorial team could manually write.
 - It works best when each page is backed by genuinely unique data, not just a find-and-replace of one word.
-- Google's March 2024, 2025, and May 2026 core updates all sharpened enforcement against "scaled content abuse", thin, near-identical pages with no real value.
+- Google’s spam policy applies when many low-value pages are created to manipulate rankings.
 - The core workflow is: find a repeating keyword pattern, build a dataset, design a template, render pages, then prune thin ones.
-- High-intent patterns like "[city] [service]" or "[tool] vs [tool]" convert at 3 to 5 times the rate of generic blog posts.
+- Measure conversion by query and page type before scaling.
 
 ---
 
@@ -34,10 +34,10 @@ This works because [search intent](/learn/seo/search-intent) follows a pattern: 
 - By competitor comparison
 - By use case
 
-Each variation is its own long-tail query with lower competition and higher purchase intent.
+Each variation has a separate audience need. Check whether existing results already answer it and whether you have data that helps.
 
 <Callout type="info">
-**What is a long-tail keyword?** A long-tail keyword is a specific, multi-word search phrase like "best CRM for freelance designers under $50/month." These get fewer searches than broad terms, but the people searching them are much closer to making a decision, which means they convert better.
+**What is a long-tail keyword?** A long-tail keyword is a specific, multi-word search phrase like "best CRM for freelance designers under $50/month." Check demand and intent before inferring how a segment will convert.
 </Callout>
 
 ---
@@ -46,27 +46,11 @@ Each variation is its own long-tail query with lower competition and higher purc
 
 ### Case Study 1: AI Image Generator (2024-2025)
 
-An AI image generator platform worked with the agency Omnius from March 2024 to January 2025. The goal: use programmatic SEO to drive signups.
-
-They built a keyword matrix using variables like object type, format, orientation, and use case, generating queries like "ai image generator for ecommerce" and "free anime ai image generator." Then they published over 15,000 pages in under 90 days using WordPress with Advanced Custom Fields (ACF), batching 100-200 pages per week.
-
-Results after 10 months:
-- Organic traffic: 102 to 8,500 clicks per month (850% growth)
-- Monthly signups: 67 to 2,100+ (a 3,035% increase)
-- Keywords ranking on page one: 305+
-- Conversion rate: 10.4% to 24.81%
-
-The pages worked because each one matched a specific tool use-case query and led directly to a working product, not a generic landing page.
+[Omnius reports](https://www.omnius.so/case-studies/programmatic-seo-case-study) growing a client’s monthly signups from 67 to more than 2,100 over ten months while building over 15,000 pages. The agency used a repeatable template for specific image generation tasks. Treat this as a reported outcome from a single engagement.
 
 ### Case Study 2: Zapier's Integration Pages
 
-Zapier built a programmatic page for every app it supports and every two-app combination, patterns like "Connect Notion to Slack" and "Gmail to Google Sheets." Each page pulls real triggers, actions, and workflow templates from Zapier's own product database.
-
-As of 2025, Zapier ranks for roughly 1.3 million keywords and pulls around 16.2 million monthly organic visitors. Salt Agency's case study documents how this approach quadrupled Zapier's organic growth over the program's lifetime.
-
-<Callout type="example">
-**Why Zapier's pages work:** Each "Connect [App A] to [App B]" page is genuinely unique, the triggers, actions, step-by-step instructions, and template screenshots all come from real product data. Google sees 1.3 million distinct, useful pages, not 1.3 million copies of the same text with names swapped.
-</Callout>
+The [Gmail and Google Sheets integration page](https://zapier.com/apps/gmail/integrations/google-sheets) lists actions and fields for that app pair, including the fields needed to add a row to a spreadsheet. Reusing a structure lets each page show concrete information about its own integration.
 
 ---
 
@@ -153,42 +137,32 @@ Publish in batches and run QA on a staging environment first. Aim for 100-200 pa
 
 ## The Google Line You Cannot Cross
 
-Google's March 2024 core update introduced the term "scaled content abuse" in its official spam policies. This describes pages that are mass-generated with no unique value. The January/February 2025 and May 2026 follow-on updates tightened enforcement further, the May 2026 update used Gemini-powered quality models to detect thin template variation at scale and hit sites with -40% to -90% traffic drops within 72 hours, with collateral damage spreading to editorial pages on sites where programmatic content made up most of the domain.
+[Google’s spam policy](https://developers.google.com/search/docs/essentials/spam-policies) describes scaled content abuse as generating pages mainly to manipulate rankings with little value for users. It applies regardless of how the pages were created.
 
 What crosses the line: pages where the only difference between them is one swapped word (the city name, the product name), with no real data, no unique copy, and no reason to exist beyond capturing a keyword.
 
-What does NOT cross the line: pages backed by genuine data assets, real listings, real user reviews, real product integrations, real pricing, where each page would still be useful even if you removed the keyword optimization.
+Check what a person can do with each page. Real listings, reviews, integrations, and prices can make a page useful when they answer the specific query and are kept current.
 
 <Callout type="warning">
-**Common mistake: indexing everything you generate.** If you publish 50,000 pages but only 8,000 have meaningful unique data, the 42,000 thin ones drag down the quality signal for your entire domain. Use `noindex` on every row that falls below your data threshold. Exclude thin pages from your sitemap entirely. This is the single most common reason programmatic sites get penalized after core updates.
+**Common mistake.** Publishing every generated page before checking the data. Start with a sample, keep pages missing essential information out of the sitemap, and verify your index directives.
 </Callout>
 
 ---
 
 ## Building a Quality Gate
 
-<InAction
-  concept="Minimum viable page quality gate"
-  companyName="Zapier"
-  where="Zapier's integration-directory pages (Connect App A to App B)"
-  why="With well over a million possible app-pair combinations, publishing every combination automatically would flood the index with pages nobody needs"
-  what="Zapier only generates a page once the pair has enough proprietary data (real triggers, actions, and 4-8 workflow templates pulled from its own product database) to be genuinely distinct, and pages sit on noindex until early engagement signals justify indexing them"
-  benefit="The directory scaled to just over 50,000 published pages ranking for roughly 3.6 million keywords, growing from 1.19M to 5M monthly organic visitors between 2020 and 2024 and crossing 9M by 2025"
-  timeframe="2020-2025"
-  date="2025"
-  source="https://contentpen.ai/seo-case-study/zapier-programmatic-seo-case-study"
-/>
+For an integration directory, check that each page shows at least one supported workflow and enough detail to build it. Test a record with missing fields before you publish the batch.
 
 A quality gate is a check built into your template that counts how many unique data fields are available for each row, and blocks the page from rendering if it falls below a minimum.
 
 For example: if your dataset has 8 unique fields per city (reviews, address, hours, photos, price range, category, rating count, last-updated date), set your quality gate at 5. Any row with fewer than 5 populated fields gets a `noindex` tag or returns a 404.
 
-SEO consultant Aleyda Solis calls this the "minimum viable page" filter. Sites that implement it consistently tend to survive Google core updates.
+Choose mandatory fields based on what the user needs. A listing missing its location can be unusable even if other fields are full.
 
-Sites that skip it tend to see sudden traffic cliffs, a loss of 30-60% of programmatic traffic that happens within days of a Google update.
+Recheck published pages as listings expire or product data changes. A published page can fall below the usefulness threshold later.
 
 <Callout type="tip">
-**Pro tip, add "freshness signals" to your template.** Include a "Last updated" date that reflects when your data was actually refreshed. Pages with stale data (price data from 2021 on a 2026 page) get flagged as low-quality. If your data source updates, your pages should re-render automatically.
+**Pro tip, add "freshness signals" to your template.** Include a "Last updated" date that reflects when your data was actually refreshed. Show when time-sensitive information was last verified. If your data source updates, your pages should re-render automatically.
 </Callout>
 
 ---
@@ -199,11 +173,11 @@ Sites that skip it tend to see sudden traffic cliffs, a loss of 30-60% of progra
   concept="Fractal keyword pattern selection"
   companyName="Thinkific"
   where="Thinkific's course-creator landing page program"
-  why="Course creators all needed near-identical page types (course sales pages, webinar registration pages, promo pages) that a small marketing team could never hand-build one by one"
-  what="Thinkific's marketing team templated the recurring page pattern and published over 700 landing pages built on the same repeatable structure"
-  benefit="Drove more than 150,000 conversions in under two years, including one two-week promotional push that brought in 600 new Thinkific Pro signups and doubled traffic and conversion rate versus the year before"
+  why="Thinkific used different landing pages for campaigns, signup offers, and events"
+  what="The team built about 700 landing pages across campaigns using Unbounce"
+  benefit="Unbounce reports more than 150,000 conversions, including leads, free signups, and paid subscriptions"
   timeframe="under 2 years"
-  date="2023"
+  date="As reported by Unbounce"
   source="https://unbounce.com/campaign-strategy/thinkific-using-landing-pages-double-saas-growth/"
 />
 
@@ -248,6 +222,20 @@ Patterns that tend to fail:
 ## The One-Line Takeaway
 
 **Programmatic SEO is not about publishing more pages, it is about finding patterns in how people search and having the data to answer each variation better than anyone else.**
+
+## Frequently Asked Questions
+
+### What makes a programmatic page useful?
+
+It answers a distinct need with data or functionality connected to that query.
+
+### How should I decide which pages to publish?
+
+Set data and usefulness requirements, review a sample, and block pages that cannot answer the query.
+
+### How can I tell whether a page pattern is working?
+
+Track impressions, qualified visits, actions, index coverage and stale records by template and cohort.
 
 <ResourceList resources={[
   { title: "Practical Programmatic SEO by Ian Nuttall", url: "https://practicalprogrammatic.com/", type: "course", note: "The most comprehensive course on building programmatic SEO projects with code, no-code, and AI. Covers keyword pattern research, dataset building, and template design.", free: false },

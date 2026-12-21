@@ -4013,14 +4013,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           spendToDate: "Rp180M of Rp450M budget",
           budgetRemaining: "Rp270M",
           decision: {
-            prompt: "The launch district is close to the 15-20 concurrent-driver density target. What next?",
+            prompt: "The launch district is approaching its illustrative target for driver availability. What next?",
             options: [
               {
                 id: "hold-and-confirm",
                 label: "Hold subsidies in the launch district until density is confirmed stable for 2 weeks",
                 verdict: "optimal",
                 outcome: "District crosses the density threshold and wait times stabilize under 5 minutes without added spend.",
-                why: "The lesson's tactic is geographic concentration first: 15-20 concurrent cars was the density GM William Barnes identified before expanding further.",
+                why: "Stay concentrated and monitor local wait times and match rates before expanding.",
                 lessonRef: "stage-1-cold-start",
                 nextStageId: "stage-3-critical-mass-tip",
               },
@@ -4104,7 +4104,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A completed 3-stage decision log with the chosen tactic, outcome, and remaining budget at each stage.",
       sampleOutput:
-        "Zillow city-launch decision log (excerpt, different market)\n\nStage 1: Subsidized supply side first -> driver count tripled in 2 weeks\nStage 2: Held subsidy, confirmed density stable -> crossed 15-20 concurrent threshold\nStage 3: Shifted budget to retention -> repeat-ride frequency up, CAC flat",
+        "Hypothetical city launch decision log\nStage 1: Tested an incentive where driver availability was low\nStage 2: Kept the launch local until wait and match rates met the service target\nStage 3: Checked whether repeat rides held after the incentive changed",
       successCriteria: [
         "Chooses the supply-side subsidy at Stage 1",
         "Chooses to hold and confirm density before expanding at Stage 2",

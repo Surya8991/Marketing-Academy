@@ -126,7 +126,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
                 "The only call to action is a small text link reading 'Learn more' buried at the very bottom, not a button, and not a specific next step.",
               severity: "critical",
               whyItMatters:
-                "'Learn more' is explicitly named as a non-CTA in the lesson, and formatting a CTA as a button instead of a text link alone increases clicks by 45%. This copy gets both wrong at once.",
+                "'Learn more' gives readers little information about the destination. Make the primary action visible and name what happens next.",
               lessonRef: "Step 4: Action / Mistake 3: Vague, Weak CTAs",
               owner: "either",
             },
@@ -192,14 +192,14 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
                 "The closing line offers four competing actions at once: check out the app, browse the catalog, read reviews, or reply to the email. None is positioned as the action.",
               severity: "critical",
               whyItMatters:
-                "Emails with a single, focused CTA get 371% more clicks than ones with multiple competing links. This is the exact mistake the lesson's own statistic is warning against.",
+                "Four competing actions make it hard for readers to tell which step matters. Use a single primary call to action and give it a descriptive label.",
               lessonRef: "Mistake 3: Vague, Weak CTAs",
               owner: "you",
             },
           ],
           distractors: [
-            "\"Only 200 new-member spots open in your city this week\" can look like manufactured fake urgency, a common red flag. It isn't one here: it's specific (a real number), scoped (this city, this week), and matches the lesson's own finding that urgency words can lift sales by 332%, when the urgency is a genuine, specific claim rather than a vague 'act now.'",
-            "\"– The GreenCart team\" as a short, informal sign-off can look under-produced next to a more polished brand email. It isn't a defect: it's the same instinct behind the Obama campaign's highest-performing subject line ever tested, just 'Hey', personal and human beats polished and corporate.",
+            "\"Only 200 new-member spots open in your city this week\" is a specific constraint within the scenario. Check that the number, place and deadline can be verified before using the claim.",
+            "\"\u2013 The GreenCart team\" is a clear sign-off that identifies the sender and suits the email\u2019s conversational tone.",
           ],
           partialCredit: true,
         },

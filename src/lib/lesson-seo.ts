@@ -609,7 +609,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
     description: "Learn what belongs in a marketing portfolio, how to write case studies when work is under NDA, and how to match the format to your discipline.",
   },
   "marketing-leadership/personal-brand-marketing-leader": {
-    description: "Learn why a public presence is expected of marketing leaders, how it helps recruiting and closing deals, and how to build one without it eating your calendar.",
+    description: "Choose what to share publicly as a marketing leader, explain your decisions and set a publishing routine that fits the job.",
   },
   "mental-models/circle-of-competence": {
     title: "Circle of Competence: Know Where Your Expertise Ends",

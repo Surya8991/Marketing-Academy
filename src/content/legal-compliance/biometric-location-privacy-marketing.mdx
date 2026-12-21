@@ -1,24 +1,24 @@
 export const lessonMeta = {
   title: "Biometric Data and Location Targeting: Where Marketing Crosses a Legal Line",
   level: "Advanced",
-  summary: "Facial recognition and location-based ad targeting sit under some of the toughest privacy laws in the country, from Illinois' BIPA statutory damages to post-Roe geofencing enforcement.",
+  summary: "Review biometric collection and precise location campaigns using Illinois, Washington and Portland examples.",
 };
 
-Facial recognition filters, geofenced ads around a competitor's store, [retargeting](/learn/paid-ads/retargeting) someone who walked past a clinic — these all sound like ordinary 2020s marketing tactics. Two categories of data behind them, biometrics and precise location, are now regulated more aggressively than almost anything else in the marketing stack.
+Before buying a face filter or a location-based audience, find out what the vendor actually collects and how it creates the audience.
 
 Ask what the tool measures, which identifiers it retains and where it operates. Those details change which laws apply.
 
 ## Why biometric data is legally radioactive
 
-Illinois’ [Biometric Information Privacy Act](https://law.justia.com/codes/illinois/2024/chapter-740/act-740-ilcs-14/) covers specified identifiers, including voiceprints and scans of face geometry. It gives an aggrieved individual a private right of action, meaning they can sue directly.
+Illinois’ [Biometric Information Privacy Act](https://ilga.gov/Legislation/publicacts/view/103-0769) covers specified identifiers, including voiceprints and scans of face geometry. It gives an aggrieved individual a private right of action.
 
-Section 20 provides for $1,000 in liquidated damages for negligence or $5,000 for intentional or reckless violations, or actual damages if greater. A prevailing party may also recover fees and costs.
+Section 20 allows a prevailing party to seek $1,000 in liquidated damages for a negligent violation or $5,000 for intentional or reckless violations, or actual damages if greater. It also allows recovery of specified fees and costs.
 
-The 2024 amendment limits repeated collection of the same biometric data from the same person by the same method in violation of Section 15(b) to one recovery. For repeated disclosure under Section 15(d), the recipient must also be the same.
+The August 2024 amendment limits repeated collection of the same biometric data from the same person using the same method in violation of Section 15(b) to one recovery. For repeated disclosure under Section 15(d), the recipient must also be the same. In [Clay v. Union Pacific](https://law.justia.com/cases/federal/appellate-courts/ca7/25-2185/25-2185-2026-04-01.html), the Seventh Circuit held that the amendment applies to cases pending at enactment.
 
 An ordinary photograph and a scan of face geometry are different under BIPA. Ask the vendor what the filter actually creates before deciding whether notice, a written release and a retention policy are required.
 
-Section 15(a) also addresses retention. The general destruction deadline is the earlier of fulfilling the initial purpose or three years after the person’s last interaction with the business.
+[Section 15(a)](https://law.justia.com/codes/illinois/2024/chapter-740/act-740-ilcs-14/) generally requires destruction by the earlier of fulfilling the initial purpose or three years after the person’s last interaction with the private entity.
 
 Suppose a kiosk collects a covered face scan solely to fit a virtual pair of glasses. If that purpose ends when the session closes, the three-year limit doesn’t justify retaining the scan for a later ad campaign. Ask the vendor which records it deletes when a visitor leaves.
 
@@ -40,24 +40,31 @@ The safest posture: exclude sensitive-location categories from geofence campaign
 
 [Portland, Oregon’s ordinance](https://www.portland.gov/code/34/10) covers private entities’ use of facial recognition in places of public accommodation within the city, subject to exceptions. Check the site, activity and exemptions before buying a system.
 
-- Separate restrictions on government use from those on private entities.
-- A ban on government use doesn't protect a marketing team using facial recognition in a retail or ad-tech context in the same city
-- These bans compound with BIPA and similar state laws rather than replacing them
-
-Before piloting any facial-recognition-based ad targeting or in-store analytics, check both state biometric law and local ordinance — you may need to clear two separate bars.
+Review restrictions on private and government use separately. Check both state and local rules for the actual location and type of use.
 
 ## What a compliant program looks like
 
-None of this rules out personalization or location-based marketing, it just requires drawing boundaries before the campaign launches, not after a complaint.
-
-- Get explicit written consent before collecting any biometric identifier, and document what BIPA calls a written retention/destruction policy
-- Build a permanent exclusion list of sensitive location categories for every geofencing campaign
-- Confirm facial recognition tools you license don't collect data on Illinois, Texas, or Washington residents without separately verifying consent
-- Treat "we bought it from a data broker" as no defense at all — courts have held companies liable for a vendor's collection practices
+- Under Illinois Section 15(b), give the required written notice of collection, purpose and term, and obtain a written release before acquiring covered data. Section 15(a) also requires a public written retention policy for private entities that possess the data.
+- Check whether location zones could reveal visits to health care providers or another sensitive setting.
+- Ask a vendor to document data collection, permitted use, sharing and deletion before approving a campaign.
 
 <Callout type="warning">
-A statutory violation can support a claim under Illinois law even without a separate financial loss. Check the facts and jurisdiction with counsel.
+In [Rosenbach v. Six Flags](https://www.illinoiscourts.gov/Resources/f71510f1-fb2a-43d8-ba14-292c8009dfd9/123186.pdf#page=10), the Illinois Supreme Court held that a person need not allege a separate injury to qualify as aggrieved under BIPA. The available remedies and forum depend on the claim.
 </Callout>
+
+## Frequently Asked Questions
+
+### Does Illinois BIPA treat an ordinary photograph as a biometric identifier?
+
+The law excludes photographs from its biometric identifier definition and includes scans of face geometry. Ask which data the tool creates and retains.
+
+### What activity does Washington’s health geofencing law restrict?
+
+It prohibits geofences around in-person health care providers for purposes including tracking care seekers, collecting consumer health data and sending ads or notices related to health data or services.
+
+### When must a private entity destroy covered biometric data under Illinois BIPA?
+
+The general deadline is when the original collection purpose is satisfied or three years after the person’s last interaction with the private entity, whichever comes first.
 
 <ResourceList resources={[
   { title: "Illinois Biometric Information Privacy Act, full text (740 ILCS 14)", url: "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004", type: "docs", free: true },

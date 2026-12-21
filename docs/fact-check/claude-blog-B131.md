@@ -42,7 +42,7 @@ Checked baseline MDX at `b2b4cae` on 2026-12-21. Lines describe pre-edit text. S
 
 | Lines | Claim | Status | Score | Source | Scope and action |
 | --- | --- | --- | --- | --- | --- |
-| 7,25,27,33 | Delivery and platform roles | P | 0.8 | channel | Qualified intent versus demand. |
+| 7,25,27,33 | Delivery and platform roles | P | 0.8 | channel | Qualified intent versus demand. Google also describes automated optimization (google131). |
 | 16,18,19,20 | Joybird test and metrics | P | 0.8 | joy | Attributed reported figures and removed fixed duration. |
 | 40,42,43,44 | Club Med results and setup | P | 0.8 | club | Kept 10% events and 26% cost per conversion, removed unverified scope and date. |
 | 49,51,54,57 | Server-side tracking mandatory | U | N/A | - | Used complementary measurement setup with deduplication. |
@@ -71,3 +71,4 @@ Opened 2026-12-21. Evidence tier reflects the type of source.
 | club | T2 | [www.accuracast.com](https://www.accuracast.com/case-study/clubmed-capi-gateway/) | “register 10% more events, and to reduce by 26% the costs per conversion” |
 | meta | T1 | [about.fb.com](https://about.fb.com/news/2022/08/introducing-new-automation-tools-to-increase-sales-and-drive-growth/?_cio_id=b4e705019d76cee002) | “study of 15 A/B tests” … “12% lower cost per purchase conversion compared to advertisers’ Business as Usual (BAU) ads.” |
 | keh | T2 | [www.goinflow.com](https://www.goinflow.com/blog/performance-max-case-study/) | “first quarter of 2022 (Standard Shopping) to the first quarter of 2023 (PMax)” … “76.3% increase in ad revenue” … “44.1% increase in transactions” |
+| google131 | T1 | [Google Ads Help](https://support.google.com/google-ads/answer/10724817) | “automatically optimize based on your goals” |

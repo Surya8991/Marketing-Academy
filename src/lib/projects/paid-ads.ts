@@ -5619,7 +5619,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "Benchmarking native CTR against the industry range instead of judging it in isolation",
           lessonAnchor: "how-it-works",
           theoryRecap:
-            "The lesson notes native ad CTRs typically run 0.2% to 0.4% on content networks, lower than search ads, because the audience is cold and the content is doing the persuading.",
+            "Native click-through rate uses clicks divided by impressions. Compare performance with the objectives and cost of qualified outcomes for the campaign.",
           question:
             "Sorted by CTR, 4 of the 30 rows sit above 0.6%, more than double the lesson's benchmark range. Are these automatically your best-performing placements?",
           toolName: "Google Sheets",

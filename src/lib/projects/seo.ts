@@ -2669,7 +2669,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given two real-world-realistic specimens, an HTML snippet and an HSTS header configuration, find the defect in each that would break the padlock or lock out a legitimate subdomain.",
+        "Review two specimens for mixed content and the risk of enforcing HTTPS on an unprepared subdomain.",
       companyId: "adyen",
       scenario:
         "Adyen's marketing site team is finalizing a merchant-facing landing page redesign and a new site-wide HSTS policy. You're the pre-launch technical SEO reviewer checking both for exactly the mistakes this lesson warns about.",
@@ -2678,13 +2678,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       mode: "teardown",
       conceptsCovered: ["HTTPS Migration, Done Right", "Testing Your Setup"],
       skills: ["HTTPS Security", "Mixed Content Auditing", "HSTS Configuration"],
-      keyQuestion: "Which line in each specimen would break the padlock or lock out a legitimate subdomain, and why does it matter more than the distractors around it?",
+      keyQuestion: "Which resource may a browser block or upgrade, and which policy could prevent access to an HTTP-only subdomain?",
       prerequisites: [
         "Basic understanding of how HTTPS and the browser padlock indicator work",
         "Familiarity with reading HTML head tags and HTTP response headers",
       ],
       terminology: [
-        { term: "Mixed content", definition: "an HTTPS page that loads at least one resource, image, script, or stylesheet, over plain HTTP, which breaks or hides the browser's padlock." },
+        { term: "Mixed content", definition: "an HTTPS page requests a resource over HTTP, which a browser may upgrade or block." },
         { term: "HSTS (Strict-Transport-Security)", definition: "a header that tells browsers to only ever connect to a domain over HTTPS, refusing HTTP entirely once set." },
         { term: "HSTS preload", definition: "a browser-maintained list that hard-codes HSTS enforcement before the first visit, with slow removal if a mistake ships." },
       ],
@@ -2705,8 +2705,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The legacy chat widget script loads over plain http:// on an otherwise fully HTTPS page",
               severity: "critical",
               whyItMatters:
-                "The lesson: 'If even one image, script, or stylesheet on an HTTPS page loads over plain HTTP, browsers show a broken or missing padlock, sometimes with an explicit warning.' A merchant landing page with a visibly broken padlock undermines exactly the trust signal HTTPS exists to provide, right at the point merchants are deciding whether to sign up.",
-              lessonRef: "HTTPS Migration, Done Right: Mixed content is the most common HTTPS migration bug",
+                "A browser can block an insecure script request on an HTTPS page. Confirm that the widget loads securely and still works.",
+              lessonRef: "HTTPS Migration, Done Right",
               owner: "developer",
             },
           ],
@@ -2767,7 +2767,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "The same pre-launch review on Flipkart's seller-onboarding microsite (illustrative) caught an identical mixed-content defect: a legacy PDF-viewer script still loading over HTTP after a subdomain consolidation. Same fix, swap the script source to HTTPS before launch.",
       successCriteria: [
         "Identified the http:// chat widget script as the mixed-content defect, not the same-domain distractors",
-        "Explained specifically why one insecure script breaks the padlock even though every other asset is HTTPS",
+        "Explained why a browser may block the insecure script on an HTTPS page",
         "Identified the unconfirmed legacy-support subdomain as the HSTS preload risk, not the correctly-formatted header syntax",
         "Explained the hard-failure consequence (subdomain becomes completely inaccessible, not just 'less secure')",
       ],
@@ -2792,13 +2792,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       professionalRecommendation: {
         priority: "High",
         text:
-          "Both specimens should be blocked from launch. The merchant landing page's legacy chat widget script must be updated to load over HTTPS before deploy, since a single HTTP resource breaks the padlock on the entire page at the exact moment merchants are evaluating trust. The HSTS preload submission should be held until legacy-support.adyen-example.com either supports HTTPS or is explicitly excluded from includeSubDomains, since preload removal is slow and the failure mode is a hard, unrecoverable connection error, not a warning.",
+          "Serve the chat widget over HTTPS and verify that it works. Hold the preload request until all affected subdomains support HTTPS.",
       },
       commonMistakes: [
         { mistake: "Assuming a same-domain resource is automatically safe", explanation: "the protocol (http:// vs https://) matters independently of which domain a resource loads from." },
         { mistake: "Treating correct header syntax as proof the header is safe to ship", explanation: "a syntactically valid HSTS header can still be operationally dangerous if the subdomain inventory isn't ready for it." },
         { mistake: "Missing the domain-wide blast radius of includeSubDomains", explanation: "a policy written for the main domain silently applies to every subdomain, including ones the reviewer didn't check." },
-        { mistake: "Confusing a soft warning with a hard failure", explanation: "mixed content shows a broken padlock (soft); an HSTS-enforced HTTP-only subdomain refuses to load at all (hard), and the review priority should reflect that difference." },
+        { mistake: "Assuming mixed content only affects an icon", explanation: "A browser can block an insecure script entirely. Test actual functionality and affected subdomains." },
       ],
       keyTakeaway:
         "A pre-launch HTTPS review has to check both the page's own resources and the domain-wide policies that will apply after launch. The mixed-content bug and the HSTS blast radius look unrelated but share the same root cause: a change that's correct in isolation but wasn't checked against every dependency it actually touches.",
@@ -2811,12 +2811,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Run a three-part audit, redirect integrity, response headers, and mixed content, on a completed HTTP-to-HTTPS migration to confirm no ranking signal or user trust was quietly lost in the process.",
+        "Run a three-part audit of redirect integrity, response headers, and mixed content on a completed HTTPS migration.",
       companyId: "flipkart",
       scenario:
         "Flipkart's technical SEO team completed an HTTPS migration on a secondary microsite (seller-help documentation) six weeks ago. Organic traffic to the microsite is flat instead of recovering. You're auditing whether the migration itself introduced the problem.",
       brief:
-        "Three checks: confirm every old HTTP URL 301-redirects in a single hop, confirm the response carries the expected security headers, and confirm no mixed content is quietly breaking the padlock on migrated pages.",
+        "Check permanent redirects, configured headers, and requests for insecure resources.",
       mode: "diagnostic",
       conceptsCovered: ["HTTPS Migration, Done Right", "Security Headers That Actually Matter", "Testing Your Setup"],
       skills: ["HTTPS Migration Auditing", "Security Headers", "Technical SEO"],
@@ -2827,7 +2827,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       terminology: [
         { term: "Redirect chain", definition: "when a URL redirects through more than one hop before reaching its final destination, diluting link equity and slowing navigation at each extra hop." },
-        { term: "Security headers", definition: "response headers like HSTS, CSP, and X-Content-Type-Options that don't move rankings directly but support the trust signals that feed conversion." },
+        { term: "Security headers", definition: "response headers that tell browsers how to handle connections and resources." },
       ],
       steps: [
         {
@@ -10203,10 +10203,10 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       keyQuestion: "Which parts of this page brief will actually keep it from ranking or converting, and which are harmless choices?",
       prerequisites: [
         "Understanding of the four search intent types",
-        "Familiarity with how pogo-sticking signals a content-format mismatch to Google",
+        "Compare what a query implies with what a page actually delivers",
       ],
       terminology: [
-        { term: "Pogo-sticking", definition: "when a searcher clicks a result, immediately bounces back to the SERP, and clicks a different result, a signal that the page didn't satisfy their intent." },
+        { term: "Pogo-sticking", definition: "A searcher returns to the results after visiting a page. The action alone does not reveal why." },
         { term: "Intent mismatch", definition: "when a page's format doesn't match what the SERP shows searchers actually want for that query." },
       ],
       teardownItems: [
@@ -10229,7 +10229,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The format is a history article when the SERP is dominated by shoppable category pages",
               severity: "critical",
               whyItMatters:
-                "The query has commercial/transactional intent (people want to shop, filter, and buy), not learn history. A history essay will pogo-stick even if it ranks briefly.",
+                "The query suggests visitors want to shop, filter or buy. A category page better supports those tasks than a history essay.",
               lessonRef:
                 "The 4 Types of Search Intent: transactional and commercial intent expect a shoppable page, not an article",
               owner: "you",
@@ -10240,7 +10240,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               whyItMatters:
                 "Even if the page somehow ranks, it can't convert or satisfy the searcher's actual goal, which is finding dresses to buy, not reading about them.",
               lessonRef:
-                "Why Intent Mismatch Is a Silent Killer: pogo-sticking signals Google your page didn't satisfy the query",
+                "Why Intent Mismatch Is a Silent Killer: check whether the result delivers what the reader expected",
               owner: "you",
             },
             {
@@ -10307,7 +10307,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       commonMistakes: [
         { mistake: "Flagging keyword repetition as the main problem", explanation: "over-repetition is a minor readability issue; the real failure is a whole-page format mismatch that repetition can't fix." },
-        { mistake: "Assuming any well-written content will eventually rank", explanation: "quality writing on the wrong format still won't satisfy shopping intent, and pogo-sticking will follow even a brief initial ranking." },
+        { mistake: "Assuming any well-written content will eventually rank", explanation: "Choose a format that helps a reader complete the task suggested by the query." },
         { mistake: "Missing the CTA mismatch because the bigger format issue overshadows it", explanation: "even after the format is corrected, a CTA still pointed at newsletter signup instead of purchase wastes the intent-matched traffic." },
       ],
       keyTakeaway:
@@ -12218,12 +12218,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Audit 10 high-intent commercial and comparison search queries in your SaaS category, map which Reddit threads and community forums rank on Google page one, evaluate competitor visibility within those discussions, and prioritize actionable, value-first response targets under the 9:1 community rule.",
+        "Audit ten comparison queries, record which discussions appear, and identify where a transparent contribution could help.",
       companyId: "slack",
       scenario:
-        "You are an SEO and Community Growth Strategist at Slack (Salesforce). Following Google's Helpful Content Updates and multi-million dollar AI licensing deals with Reddit, leadership noticed that traditional product landing pages are being outranked on Google page one by Reddit threads for queries like 'Slack vs Microsoft Teams for startups', 'best async communication tools', and 'Slack pricing worth it'. You have been assigned to audit these high-impact SERPs, assess where competitors are mentioned, and prioritize high-leverage community participation targets.",
+        "You are reviewing how Slack appears in comparison results for an upcoming community plan. Check forum threads for buyer questions, recurring issues, and applicable community rules.",
       brief:
-        "Conduct a 3-step diagnostic audit in Google Sheets: isolate search queries with community intent modifiers, audit the top-ranking Reddit/forum threads for competitor presence and engagement health, and build a moderation-safe 9:1 engagement response plan.",
+        "Record query results, review the discussions, and prepare a response plan based on community rules and relevance.",
       mode: "diagnostic",
       conceptsCovered: [
         "Which Queries Surface Reddit Results",
@@ -12256,11 +12256,11 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "4. 'Notion alternatives open source' -> Page 1 Pos #2 | r/selfhosted\n" +
             "5. 'Notion pricing team review' -> Page 1 Pos #5 | r/startups",
           healthy:
-            "Identifying 3–5 high-ranking forum threads occupying top-5 SERP positions where organic user discussions determine product evaluation.",
+            "Identify the relevant forum threads that actually appear and document their observed positions.",
           unhealthy:
             "Assuming corporate landing pages can outrank community threads for 'best X for Y' or 'X vs Y' queries without checking live SERP composition.",
           interpret:
-            "When Google ranks 2-3 forum threads on page one for a commercial term, the search algorithm has determined that users demand unfiltered peer opinions. Participating in ranking threads captures searchers that landing pages cannot reach.",
+            "Forum coverage shows what appeared for the query in the tested environment. Check relevance to the reader before responding.",
           soWhat: [
             {
               symptom:
@@ -12284,7 +12284,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Getting Your Brand Mentioned in High-Ranking Threads",
           lessonAnchor: "getting-your-brand-mentioned-in-high-ranking-threads",
           theoryRecap:
-            "The lesson teaches that an unprompted, positive mention in an existing thread already ranking on Google page one delivers higher ROI and durability than creating a new standalone promotional post that struggles to rank.",
+            "Review existing threads to learn what buyers ask and whether a helpful, disclosed contribution fits the discussion.",
           question:
             "Across the ranking threads identified, which competitors are currently recommended, what is the sentiment toward your brand, and which threads represent high-leverage opportunities for value-add contributions?",
           toolName: "Reddit",
@@ -12308,7 +12308,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Creating 20 new promotional Reddit threads from a brand account that get 0 upvotes and get purged by automoderators within minutes.",
           interpret:
-            "Google and AI models treat top-voted Reddit comments as definitive consensus. Influencing the narrative in 3 existing ranking threads yields greater search and AI citation visibility than writing 10 new blog posts.",
+            "Votes can flag comments to review. Record search appearances and citations as separate observations.",
           soWhat: [
             {
               symptom:
@@ -12332,7 +12332,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Building Presence Without Getting Banned",
           lessonAnchor: "building-presence-without-getting-banned",
           theoryRecap:
-            "The lesson establishes the 9:1 community rule: contribute nine genuine, non-promotional answers for every one mention of your product. Moderators and community members spot low-effort astroturfing instantly, leading to permanent bans and domain blacklisting.",
+            "Read each subreddit’s promotion rules, disclose affiliations, and answer only where the response adds useful context.",
           question:
             "How do you structure your community profile, karma-building cadence, and response framework so that contributions survive moderation, gain upvotes, and protect domain reputation?",
           toolName: "Reddit",
@@ -12345,7 +12345,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Verify that zero affiliate parameters, tracking UTMs, or URL shorteners are included in forum comments",
           ],
           outputSample:
-            "9:1 VALUE-FIRST RESPONSE BRIEF (Sample):\n" +
+            "COMMUNITY RESPONSE BRIEF (Sample):\n" +
             "- Subreddit: r/productivity (Rule 4: No unsolicited affiliate or promotional links)\n" +
             "- Pre-Engagement: 9 helpful troubleshooting comments on database relations and markdown shortcuts completed\n" +
             "- Target Thread: 'How do you organize client deliverables alongside internal notes?'\n" +
@@ -12411,7 +12411,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A completed 3-stage Google Sheet auditing 10 target queries, ranking forum URLs, competitor mention status, subreddit health metrics, and prioritized 9:1 response briefs.",
+        "A completed sheet with ten queries, observed discussions and mentions, and prioritized plans to help where the community allows it.",
       sampleOutput:
         "COMMUNITY SERP AUDIT & RESPONSE MATRIX (Notion Diagnostic Summary):\n\n" +
         "1. SERP DISCOVERY (10 Queries Audited):\n" +
@@ -12424,14 +12424,14 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "   - Linear: Praised for speed in developer subreddits (r/webdev, r/reactjs)\n" +
         "   - ClickUp: Criticized for feature bloat and UI lag in r/startups\n" +
         "   - Notion: Loved for flexible documentation, criticized for database load latency on mobile\n\n" +
-        "3. 9:1 PARTICIPATION QUEUE:\n" +
+        "3. COMMUNITY PARTICIPATION QUEUE:\n" +
         "   - 9 value-first comments answering Markdown nesting, database relation syntax, and formula debugging\n" +
         "   - 1 transparent response addressing database speed optimization techniques with zero product pitch links\n" +
         "   - Result: 48 net upvotes, 0 moderation flags, comment indexed in Google AI Overviews snippet within 14 days.",
       successCriteria: [
         "10 high-intent search queries audited with exact Google SERP ranking positions for Reddit and forum threads",
         "Competitor mention footprint, thread engagement metrics, and sentiment categorized across all ranking threads",
-        "9:1 value-first community participation plan drafted with strict adherence to subreddit moderation guidelines and zero tracking links",
+        "A rule-aware participation plan with transparent disclosure and relevant answers.",
       ],
       portfolioReady: true,
     },

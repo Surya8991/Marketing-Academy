@@ -42,7 +42,7 @@ Checked against local MDX at `b2b4cae` on 2026-12-21. The four assigned MDX file
 | 54,57,61 | LCP threshold or universal savings | P | 0.8 | lcp | Target is 2.5 seconds or less at p75 on each device group. Removed CDN and image-processing time guarantees. |
 | 78,210 | 44 by 44 CSS pixels for all targets | P | 0.8 | w3a | Level AAA enhanced criterion has exceptions. Level AA scoped separately. |
 | 78 | Replacement 24 by 24 AA criterion with exceptions | P | 0.8 | w3m | Linked minimum-size criterion and spacing exception. |
-| 134,138,139 | Walmart 98% mobile orders and 20% all-device lift in 2023 | R | 0.0 | fibr | Secondary roundup states figures. Kept only redesign and navigation description from recorded interview. |
+| 134,138,139 | Walmart 98% mobile orders and 20% all-device lift in 2023 | R | 0.0 | fibr | Secondary roundup states figures. Replaced with the 2013 redesign announcement (nurun58), which establishes the launch only. |
 | 145,147,148,150 | Vodafone 31% LCP and 8% sales with zero paid marketing | P | 0.8 | vod | 2021 landing-page A/B test used paid traffic. Kept the two metrics and corrected date and scope. |
 | 153,166 | Broomberg popup case and Search Console path | U | N/A | - | Replaced unsourced case and corrected report name. |
 
@@ -83,3 +83,4 @@ Fetched 2026-12-21. T1 denotes official guidance or a primary disclosure. T2 den
 | convert | T2 | [www.convert.com](https://www.convert.com/blog/a-b-testing/ab-testing-stats/) | “A/B tests account for 67.6% of all experiments … Multivariate testing sits below 1%.” |
 | net | T1 | [netflixtechblog.com](https://netflixtechblog.com/selecting-the-best-artwork-for-videos-through-a-b-testing-f6155c4595f6?trk=public_post_comment-text) | “dividing number of plays (barring very short plays) by the number of impressions on the device” |
 | opt | T2 | [www.optimizely.com](https://www.optimizely.com/optimization-glossary/conversion-rate) | “Through this A/B/n test … testimonials and logos performed 69% better than their original page” |
+| nurun58 | T2 | [Nurun announcement published by Internet Retailer](https://www.digitalcommerce360.com/2013/11/12/nurun-launches-transactional-platform-walmart-canada/) | “Nov 12, 2013” … “A newly responsive Walmart.ca enables consumers to browse and shop” |

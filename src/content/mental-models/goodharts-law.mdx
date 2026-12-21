@@ -1,16 +1,16 @@
 export const lessonMeta = {
   title: "Goodhart's Law: When Metrics Become Targets",
   level: "Intermediate",
-  summary: "Every metric you turn into a goal stops being a good measurement. How to spot Goodhart failures in marketing dashboards and design better ones.",
+  summary: "How targeting a proxy can change what it measures, and how to spot the warning signs in a dashboard.",
 };
 
 # Goodhart's Law: When Metrics Become Targets
 
-British economist Charles Goodhart, writing in 1975, made an observation that has become the most-quoted law in modern management: "When a measure becomes a target, it ceases to be a good measure." Every marketing team eventually learns this the hard way.
+Goodhart’s law grew out of monetary policy. Its practical warning is that when people optimize a measure, the measure can become a weaker guide to the outcome it was meant to represent.
 
 ## Quick Summary
 
-- Goodhart's Law: any metric optimized as a goal will be gamed until it stops reflecting the thing you actually care about.
+- A proxy can become less informative when the people or systems being measured respond to the target.
 - Marketing dashboards are a graveyard of Goodhart failures: MQL counts that decorrelated from pipeline, page views that grew as time-on-site collapsed, "engagement" metrics no one can define.
 - The fix is not "no metrics." It is metrics designed to survive being targeted: multiple, hard-to-game, and tied to the outcome, not the proxy.
 - Every quarter, audit which of your KPIs still measure the thing you meant them to.
@@ -21,12 +21,12 @@ British economist Charles Goodhart, writing in 1975, made an observation that ha
   concept="A proxy metric gamed until it stopped measuring the real goal"
   companyName="Wells Fargo"
   where="Wells Fargo retail banking, cross-sell program"
-  why="Wells Fargo set a target of 8 financial products sold per customer, the 'Gr-eight' initiative, and enforced it with aggressive branch-level quotas"
-  what="Branch employees who could not hit the quota through real sales opened millions of savings, checking, and credit card accounts without customer consent to make the number"
-  benefit="Regulators fined Wells Fargo $185 million in 2016, the bank paid $3 billion in additional penalties in 2020, and roughly 5,300 employees were fired once the fake accounts surfaced"
-  timeframe="Quota pressure built from the early 2000s; penalties issued 2016-2020"
-  date="2016"
-  source="https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal"
+  why="The Justice Department described pressure on employees to meet unrealistic sales goals"
+  what="Employees supplied millions of products or accounts under false pretenses or without customer authorization"
+  benefit="Wells Fargo agreed in 2020 to pay $3 billion to resolve three related matters"
+  timeframe="Investigation resolved in February 2020"
+  date="2020-02"
+  source="https://www.justice.gov/usao-cdca/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales"
 />
 
 Goodhart's original context was monetary policy: central banks that targeted a specific money-supply metric found the metric detached from the underlying economy. The general form: as soon as an operator knows what they are being measured on, they optimize the measurement, not the goal it was supposed to represent.
@@ -37,24 +37,20 @@ The metric is not lying. The team is doing exactly what they were asked. The fai
 
 ## Why It Matters
 
-DoorDash learned this expensively when it optimized delivery-time predictions and drivers began gaming the system. Uber ran into it optimizing surge pricing (drivers coordinated to trigger surges). Facebook's engagement metric, which powered a decade of growth, is now widely seen as [the cause of most of the platform's downstream problems](https://en.wikipedia.org/wiki/Goodhart%27s_law): what maximized engagement was outrage and misinformation.
-
-The marketing versions are less dramatic but universal. A CMO who insists on "3x MQL growth by Q4" will hit the number. Sales will report that the leads are useless. Neither party is lying. The metric became the target and stopped measuring quality.
-
-Even ranking systems fall into this trap. Google's ranking algorithm was gamed hard enough by 2012 that they had to restructure their entire relevance system, and they still fight it. Goodhart is not solvable; it is manageable.
+Suppose an SEO team gets credit for any keyword it ranks for. It could make the count rise by pursuing easy terms that bring in few relevant readers. Review which queries improved and whether the new traffic advances the intended business outcome.
 
 ## The Playbook: Metrics That Survive Being Targeted
 
 <InAction
   concept="Moving closer to the real outcome instead of a gameable proxy"
   companyName="Zillow"
-  where="Zillow Offers, the company's iBuying home-flipping algorithm"
-  why="Zillow's pricing algorithm was tuned to win deals fast and grow purchase volume rather than to protect resale profitability, letting a speed-and-volume proxy stand in for the real goal of buying at a price the home could be resold above"
-  what="The algorithm systematically overpaid for homes because nothing in its optimization loop was pulled back toward the metric that actually mattered, resale profit"
-  benefit="Zillow lost $421 million in Q3 2021 alone, over $900 million in total write-downs, and shut the Zillow Offers unit down entirely in November 2021"
-  timeframe="Algorithm scaled 2018-2021, unit shut down November 2021"
-  date="2021"
-  source="https://incidentdatabase.ai/cite/149/"
+  where="Zillow Offers home buying business"
+  why="Zillow said forecasting home prices was less predictable than it had expected"
+  what="The company bought homes at prices above its updated estimates of future selling prices and decided to wind down Zillow Offers"
+  benefit="Zillow reported an approximately $304 million inventory write-down in its Homes segment for Q3 2021"
+  timeframe="Third-quarter financial results, reported November 2021"
+  date="2021-11"
+  source="https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx"
 />
 
 <VerticalFlow
@@ -96,11 +92,11 @@ Amazon's marketing organization is famous for tracking many small metrics but es
 
 ## A Real Example
 
-A B2B SaaS marketing team in 2023 was told to "double SQLs by end of year." The initial number was 200/month, so the target was 400/month.
+In a fictional B2B team, a quota of 400 sales-qualified leads starts from 200 per month and a 22% close rate, or 44 expected wins.
 
-Six months in, SQL count hit 380. Champagne. Sales reported that close rates had fallen from 22% to 11%, because the SDR team had loosened qualification to hit the target. Net closed-won revenue at month six was actually lower than at month zero.
+Six months later the team logs 380 qualified leads and an 11% close rate, or about 42 wins. The team investigates whether its qualification criteria changed.
 
-The team redesigned the metric. New target: "SQLs where close rate stays above 20% within the historical distribution." Six months after that, SQL count was 290, close rate was 24%, and closed-won revenue was up 40% from the original starting point. The second metric was harder to game because gaming it required lowering close rate, which was now the guardrail.
+After revising the criteria and adding a 20% minimum close-rate guardrail, the team records 290 qualified leads and a 24% close rate, or about 70 expected wins. Compare revenue separately using actual contract values.
 
 The lesson: not "SQLs are bad" but "SQLs alone are gameable." The paired metric survived Goodhart.
 
@@ -114,7 +110,7 @@ The lesson: not "SQLs are bad" but "SQLs alone are gameable." The paired metric 
 
 **Domain authority chased as an SEO target.** The metric was a Moz-invented proxy that Google does not use. Optimizing DA is the pure Goodhart form. Fix with real organic revenue.
 
-**[Email open rates](/learn/email/email-analytics) in the Apple-Mail-Privacy era.** Now inflated by 30-40% by preview fetches that do not represent human opens. Fix with click-through and downstream conversion.
+**[Email open rates](/learn/email/email-analytics) in the Apple Mail Privacy Protection era.** [Mailchimp explains](https://mailchimp.com/help/apple-privacy-faq/) that Apple Mail can preload tracking pixels when protection is enabled. Check clicks and completed actions alongside recorded opens.
 
 <Callout type="warning">
 The tell for a Goodhart-failing metric is a phrase like "we hit the number but it did not feel like it moved the business." When you hear that, do not blame the team. The metric was doing exactly what it was designed to do. The design was the problem.
@@ -135,6 +131,20 @@ The tell for a Goodhart-failing metric is a phrase like "we hit the number but i
 - Design metrics to survive: measure multiple things at once, move closer to the real outcome, add explicit guardrails.
 - Diagnostic metrics (many, unwatched) are safe; target metrics (few, escalated) need Goodhart protection.
 - Audit your KPI set every quarter for the "we hit the number but the business did not move" tell.
+
+## Frequently Asked Questions
+
+### What is Goodhart's law?
+
+It describes how a measure can become less useful once people or systems optimize it as a target.
+
+### What is a proxy metric?
+
+It is an indirect signal for an outcome, such as qualified leads as a signal for possible sales.
+
+### How can I detect a failing proxy?
+
+Review the proxy and the outcome together. If the proxy rises and the outcome fails to improve, inspect how the proxy is defined and counted.
 
 <ResourceList resources={[
   { title: "Goodhart's Law (Wikipedia)", url: "https://en.wikipedia.org/wiki/Goodhart%27s_law", type: "article", free: true, note: "The full history, including the DoorDash and social media examples" },

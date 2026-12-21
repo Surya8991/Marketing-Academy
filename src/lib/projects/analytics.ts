@@ -3157,21 +3157,21 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-branded-search-pattern",
-          concept: "Recognizing why branded search often shows near-zero incrementality",
+          concept: "Interpreting a branded-search incrementality result",
           lessonAnchor: "channel-iroas-benchmarks-2025-data",
           theoryRecap:
-            "The lesson's benchmark table shows branded search scoring lowest (0.70x) industry-wide, people already searching for your brand by name were going to click the organic result anyway.",
+            "Compare measured incremental revenue per dollar with the decision threshold implied by your margins. Platform conversion counts cannot answer this question.",
           question:
             "Branded search's iROAS came back at 0.7x for Sea Limited. Marketing wants to double the branded search budget because it 'converts so well'. What's the response?",
           toolName: "Google Sheets",
-          where: "Cross-reference branded search's iROAS against the lesson's industry benchmark row for the same category.",
+          where: "Compare the branded-search estimate with the exercise\u2019s revenue-per-dollar hurdle.",
           procedure: [
-            "Compare Sea Limited's branded search iROAS (0.7x) to the lesson's industry median for branded search (0.70x)",
-            "Confirm the pattern matches, not an anomaly specific to this test",
-            "Recommend a spend cut, not an increase, for branded search",
+            "Compare Sea Limited\u2019s exercise estimate of 0.7x with the practice hurdle of 1.0x",
+            "Review the interval and design before acting on the point estimate",
+            "Hold the proposed increase and decide whether a follow-up test is needed",
           ],
-          outputSample: "Category               SeaLimited iROAS   Industry median\nBranded search         0.7x               0.70x  <- matches, not an anomaly\nNon-branded search     1.6x               1.46x",
-          healthy: "Branded search spend gets cut, not doubled, once the near-zero iROAS is confirmed against the industry pattern.",
+          outputSample: "Category               Exercise iROAS   Practice hurdle\nBranded search         0.7x             1.0x\nNon-branded search     1.6x             1.0x",
+          healthy: "The team holds the increase and checks uncertainty and cost assumptions before reallocating spend.",
           unhealthy: "Doubling branded search budget because its platform ROAS and conversion rate both look strong.",
           interpret: "A high-converting channel and a high-incrementality channel are not the same thing; branded search is the textbook example of the gap.",
           soWhat: [

@@ -7,8 +7,8 @@ export const lessonMeta = {
 ## Quick Summary
 
 - Identity resolution is the process of matching the same person across devices, cookies, emails, and offline touchpoints into one profile.
-- **Deterministic matching** uses exact identifiers (email, login, phone). High confidence, limited coverage.
-- **Probabilistic matching** uses statistical signals (IP, device fingerprint, behavior). Wide coverage, lower confidence.
+- **Deterministic matching** applies an exact identifier rule. It only covers records with eligible keys.
+- **Probabilistic matching** uses statistical signals. Review uncertain results before accepting a link.
 - A hybrid design can use verified identifiers first and leave uncertain links unresolved.
 - Test whether opt-outs reach the accounts, devices and services they cover.
 
@@ -16,7 +16,7 @@ export const lessonMeta = {
 
 A customer opens your email on their phone, clicks through on their laptop three days later, then walks into a store and pays cash. Without identity resolution, that's three strangers in three separate systems.
 
-A single customer view (SCV) merges those fragments into one profile. That profile is what lets you suppress an unsubscribed user across every channel, cap ad frequency per person instead of per device, and measure true customer lifetime value instead of session-level noise.
+A single customer view gives multiple systems a shared record for eligible use. It can help teams coordinate preferences across connected destinations and reconcile transactions when matching keys are available.
 
 <Callout type="info">
 A [composable CDP](/learn/analytics/composable-cdp) can use an existing warehouse to store profiles. Identity resolution determines which records belong together.
@@ -38,12 +38,10 @@ When two records share a verified account ID, you can apply a consistent rule to
 
 ## Probabilistic Matching: Broad but Inferred
 
-Probabilistic matching fills that gap using statistical models instead of exact keys. It scores the *likelihood* that two records belong to the same person based on signals like IP address, browser and OS fingerprint, screen resolution, time zone, and behavioral patterns like typing cadence or navigation paths.
-
-Device fingerprinting is the workhorse technique here: combining dozens of low-entropy signals (installed fonts, WebGL rendering quirks, hardware concurrency) into a composite identifier that's often unique enough to track a device across sessions without a cookie.
+Probabilistic matching estimates whether records belong together from a combination of signals. Check whether the fields you plan to use are appropriate for the intended purpose and whether the combination makes mistakes on shared devices.
 
 <Callout type="tip">
-Probabilistic matching answers "how likely," not "is it." Every vendor sets a confidence threshold, match above it, discard below it, and that threshold is a business decision with real tradeoffs.
+Pick a threshold using labeled records and compare false links with missed links. Keep a way to separate records that were incorrectly merged.
 </Callout>
 
 Probabilistic matching may increase coverage while introducing false links. Check precision by reviewing how many accepted matches are correct in a labeled test sample.
@@ -63,7 +61,7 @@ Suppose 80 of 100 eligible records receive a match, and 76 of those links are co
 
 An identifier provided for one purpose does not automatically authorize a different use. Check the purpose, permissions and applicable rules before linking records.
 
-The [UK Information Commissioner’s guidance on device fingerprinting](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/) explains that combining device characteristics can identify a device. Regulation 6 of the UK’s Privacy and Electronic Communications Regulations applies when a technique stores information on or accesses information from the user’s device.
+The [UK Information Commissioner’s guidance](https://cy.ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/) lists device fingerprinting among storage and access techniques. Check when PECR applies to the use of information on a user’s device.
 
 <Callout type="warning">
 In 2026, the [California Attorney General announced a $2.75 million settlement with Disney](https://oag.ca.gov/news/press-releases/california-wont-let-it-go-attorney-general-bonta-announces-275-million) over allegations that some opt-outs applied only to an individual device or service even when Disney could associate activity across them.
@@ -80,9 +78,9 @@ Use a test account to opt out on one device. Check every covered destination, in
     "A": "Raw Touchpoints\nEmail, Login, Device, Offline",
     "B": "Exact Identifier\nPresent?",
     "C": "Deterministic Match\nEmail, Phone, Login ID",
-    "D": "Probabilistic Match\nIP, Fingerprint, Behavior",
-    "E": "High-Confidence Profile",
-    "F": "Confidence Score\nAbove Threshold?",
+    "D": "Assess Eligible Signals",
+    "E": "Accept Link and Audit",
+    "F": "Meets Validated Threshold?",
     "G": "Discard, Keep Separate",
     "H": "Single Customer View",
     "I": "Verify Opt-Outs Across\nCovered Devices and Services"
@@ -109,13 +107,26 @@ Use a test account to opt out on one device. Check every covered destination, in
 - Check the scope of each preference before using a linked profile.
 - Before deploying probabilistic matching, confirm your opt-out mechanism reaches every device your matching logic can link.
 
+## Frequently Asked Questions
+
+### Can an exact identifier match still be wrong?
+
+Yes. A shared account or a reassigned address can link different people. Audit conflicts and check provenance.
+
+### How do coverage and precision differ?
+
+Coverage is the share of eligible records linked. Precision is the share of accepted matches that are correct.
+
+### How do I test opt-out propagation?
+
+Use a test profile to opt out on one device. Confirm that the preferences reach each destination covered by the request.
+
 <ResourceList resources={[
   { title: "Identity Resolution in a CDP: Types & How It Works", url: "https://cdp.com/glossary/identity-resolution/", type: "docs", free: true, note: "CDP Institute reference on resolution methods" },
   { title: "Deterministic vs. Probabilistic Matching Explained", url: "https://www.redpointglobal.com/blog/deterministic-probabilistic-matching-identity-resolution/", type: "article", free: true },
   { title: "Identity Resolution: Probabilistic, Deterministic, Hybrid", url: "https://amperity.com/blog/identity-resolution-techniques-probabilistic-deterministic-hybrid", type: "article", free: true, note: "Vendor breakdown of hybrid architecture" },
   { title: "FAQ on Identity Resolution: Navigating Privacy, Cookies, and Cross-Channel Fragmentation in 2026", url: "https://www.emarketer.com/content/faq-on-identity-resolution-navigating-privacy-cookies-cross-channel-fragmentation-2026", type: "article", free: true, note: "2026 privacy and regulatory landscape" },
-  { title: "California AG Secures Record CCPA Settlement, Cross-Device Opt-Outs Now a System-Level Obligation", url: "https://www.lowenstein.com/news-insights/publications/client-alerts/california-attorney-general-secures-record-ccpa-settlement-cross-device-opt-outs-now-a-system-level-obligation-data-privacy", type: "article", free: true, note: "$2.75M Disney settlement analysis" },
-  { title: "Device Fingerprinting Explained for 2026", url: "https://stackademic.com/blog/device-fingerprinting-explained-for-2026", type: "article", free: true },
+  { title: "California AG’s Disney settlement announcement", url: "https://oag.ca.gov/news/press-releases/california-wont-let-it-go-attorney-general-bonta-announces-275-million", type: "docs", free: true },
   { title: "The Guide to Probabilistic and Deterministic Matching in Data Science", url: "https://www.blueconic.com/resources/probabilistic-and-deterministic-matching-explained", type: "article", free: true },
   { title: "WsCube Tech, Building a Single Customer View (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Building+a+Single+Customer+View", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

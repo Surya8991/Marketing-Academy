@@ -10,7 +10,7 @@ Two different Google decisions often get confused. One concerned the controls pe
 
 ## What It Actually Is
 
-Privacy Sandbox was a Google-led set of browser APIs designed to replicate the jobs third-party cookies do (interest-based ads, remarketing, conversion measurement, anti-fraud) without exposing individual user identifiers across sites. The three headline APIs were:
+Privacy Sandbox was a Google-led browser initiative with advertising, measurement and other web proposals. Three advertising APIs discussed in this lesson were:
 
 - **Topics API** let a browser share broad interests inferred from browsing activity.
 - **Protected Audience API (formerly FLEDGE)** supported auctions on the device for ads aimed at previous visitors.
@@ -21,12 +21,11 @@ Privacy Sandbox was a Google-led set of browser APIs designed to replicate the j
 <InAction
   concept="Consent mode and modeled conversions"
   companyName="Nemlig"
-  where="Denmark's second-largest e-commerce shop, moving Google tag data collection from the browser to server-side tagging on Google Cloud alongside Consent Mode"
-  why="GDPR and the EU e-privacy directive meant a large share of visitors declined cookie consent, leaving gaps in conversion data that were undermining bidding and reporting accuracy"
-  what="Implemented server-side tagging with Tag Manager 360, paired with Consent Mode so tag behavior automatically adjusted to each visitor's consent choice while unconsented traffic was filled in with modeled conversions"
-  benefit="40% increase in 90-day conversion rates for new customers, plus a 7% improvement in page load speed"
-  timeframe="rollout completed within one migration project"
-  date="2021"
+  where="Nemlig, an online grocery retailer using Tag Manager 360 and Google Cloud"
+  why="Wanted to improve the quality of its conversion data"
+  what="Adopted server-side tagging and used Consent Mode to reflect visitor choices"
+  benefit="Google reports a 40% increase in 90-day conversion for new customers and a 7% improvement in site speed"
+  timeframe="vendor case study after implementation"
   source="https://marketingplatform.google.com/about/resources/nemlig-gathers-new-insights-and-grows-conversions/"
 />
 
@@ -44,17 +43,16 @@ If your team reports campaign performance, start by finding out which identifier
   concept="Server-side tagging and first-party data"
   companyName="Finobo"
   where="A financial services firm helping private clients optimize loans, working with agency MCB"
-  why="Their lead journey crossed multiple third-party tools and iframes (calculators, meeting schedulers), and UTM parameters and click IDs were getting dropped along the way, leaving only 10-15% of leads trackable back to a campaign"
-  what="Replaced client-side pixels with a dedicated server-side Google Tag Manager container hosted on Stape, forwarding lead events to Meta via the Conversions API so identifiers survived the full multi-domain journey into Salesforce"
-  benefit="Lead tracking coverage rose from 10-15% to 80-85%"
-  timeframe="single infrastructure migration project"
-  date="2024"
+  why="Wanted better end-to-end measurement across forms and scheduling tools"
+  what="Set up server-side tagging and checked the campaign data captured in its CRM"
+  benefit="Stape reports the share of leads tracked increased from 10–15% to 80–85%"
+  timeframe="vendor case study, before and after migration"
   source="https://stape.io/blog/leads-increase-for-finobo-case-study"
 />
 
 1. **Check browser coverage.** [Safari blocks third-party cookies by default](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). [Firefox normally partitions cookies by site](https://support.mozilla.org/en-US/kb/introducing-total-cookie-protection-standard-mode), so the same embedded service gets a separate cookie store on each site.
 2. **Check your own records.** Compare eligible orders with distinct transaction IDs recorded in analytics. Investigate missing and repeated IDs separately.
-3. **Respect consent choices.** [Google's requirements for EEA data](https://support.google.com/google-ads/answer/14009343) govern access to specific advertising features. Check applicable legal obligations separately.
+3. **Respect consent choices.** Check the applicable rules and test which approved fields each destination receives when a visitor declines.
 4. **Review embedded tools.** CHIPS lets a widget keep separate state on each site. FedCM helps people sign in through an identity provider.
 5. **Review vendor claims.** Ask which browser feature powers each report and how the vendor handles missing observations.
 
@@ -77,11 +75,23 @@ If the visitor books on the second site, the reservation system can still record
 - Cookie partitioning can support embedded tools while limiting cross-site recognition.
 - Count purchases separately from claims about which ads deserve credit.
 
+## Frequently Asked Questions
+
+### Did Chrome eliminate third-party cookies for everyone?
+
+Google announced in April 2025 that Chrome would keep third-party cookie choices in Settings. Incognito blocks third-party cookies by default.
+
+### What does cookie partitioning do?
+
+It separates an embedded service’s cookie state across top-level sites so the service cannot read one site’s partition from another.
+
+### Does server-side tagging replace consent checks?
+
+Check permissions before transmitting data and test which fields reach each destination for each choice.
+
 <ResourceList resources={[
   { title: "Update on Plans for Privacy Sandbox Technologies (Google, Oct 17 2025)", url: "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies", type: "article", free: true },
   { title: "Privacy Sandbox feature status", url: "https://privacysandbox.google.com/overview/status", type: "docs", free: true },
-  { title: "Google Privacy Sandbox officially shuts down (Usercentrics)", url: "https://usercentrics.com/knowledge-hub/what-is-google-privacy-sandbox/", type: "article", free: true },
-  { title: "Privacy Sandbox October 2025: What Advertisers Need to Know (groas.ai)", url: "https://groas.ai/post/privacy-sandbox-october-2025-what-advertisers-need-to-know-right-now", type: "article", free: true },
   { title: "W3C Private Advertising Technology Community Group (PATCG)", url: "https://www.w3.org/community/patcg/", type: "docs", free: true },
   { title: "WsCube Tech, Privacy Sandbox & Post-Cookie Web (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Privacy+Sandbox+%26+Post-Cookie+Web", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

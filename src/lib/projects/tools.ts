@@ -1509,7 +1509,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "Early on, before Airbnb's marketing team had automation headcount, one growth marketer had to run Google and Meta campaigns solo with almost no software budget.",
       brief:
-        "Use the lesson's own $20K/month automation threshold and its free-tools-first list to build a stack recommendation a solo marketer at this budget could actually defend.",
+        "Build a stack recommendation by comparing free tools with measured time savings and paid tool costs.",
       mode: "build",
       conceptsCovered: ["Sequencing tool adoption by spend threshold, not by feature list"],
       steps: [
@@ -1518,16 +1518,16 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Sequencing tool adoption by spend threshold, not by feature list",
           lessonAnchor: "key-takeaways",
           theoryRecap:
-            "The lesson's own Key Takeaways say five free tools cover 80% of beginner needs (Google Ads Editor, Meta Ads Manager, Microsoft Ads Editor, Keyword Planner, TikTok Creative Center), and that automation and attribution tools like Optmyzr and Triple Whale only pay for themselves past roughly $20K/month in spend.",
+            "Start with native ad tools and add third-party software when a concrete workflow or reporting improvement justifies the cost.",
           question:
-            "At $5,000/month spend and one person managing the account, which of the 10 tools go in the plan now, and which get an explicit 'defer until $20K/month' note?",
+            "At the scenario budget, which tools solve a current need and which should wait for a measured pilot?",
           toolName: "Google Sheets",
           where: "A single Google Sheet with two columns: Adopt Now (free) and Defer Until Scale",
           procedure: [
             "List every free first-party tool from the lesson: Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Ads Manager/Creative Center",
             "Mark all five 'Adopt Now,' $0 cost, no scale threshold required",
             "List the paid tools: Semrush PPC Toolkit ($139.95/mo), SpyFu ($39/mo), Optmyzr ($209/mo), AdEspresso ($49/mo), Triple Whale/Northbeam (~$129/mo)",
-            "Apply the lesson's own $20K/month automation threshold: at $5K/month spend, mark Optmyzr and Triple Whale/Northbeam 'Defer'",
+            "Defer tools whose gains you cannot yet measure. Name the evidence that would justify a purchase.",
             "Keep one low-cost competitive-intel option, SpyFu at $39/mo, as the one paid line item worth adding now, since it's the cheapest way to see a competitor's ad copy and spend",
           ],
           outputSample:
@@ -1579,7 +1579,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           },
         ],
         paidUpgradeNote:
-          "SpyFu at $39/mo is the one paid line item worth adding below the $20K/month automation threshold; Optmyzr and Triple Whale/Northbeam should wait until spend justifies their cost.",
+          "Use paid competitive research only when it answers an active question. Estimate its monthly cost in the scenario.",
       },
       deliverable:
         "A one-page Adopt Now vs Defer tool stack plan with total monthly software cost calculated against the $5,000 ad budget.",
@@ -1587,7 +1587,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         "DoorDash-style solo-marketer stack plan ($5,000/mo spend)\n\nADOPT NOW ($0)\n  Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Creative Center\n\nADOPT NOW (low cost)\n  SpyFu ($39/mo)\n\nDEFER UNTIL ~$20K/mo\n  Optmyzr, Triple Whale/Northbeam, Semrush PPC Toolkit, AdEspresso\n\nTotal software cost: $39/mo against $5,000/mo ad spend (0.78%)",
       successCriteria: [
         "Correctly places all 5 free tools in 'Adopt Now'",
-        "Applies the lesson's ~$20K/month threshold to defer Optmyzr and Triple Whale/Northbeam",
+        "Uses expected workflow and reporting gains to justify any paid tool or deferral",
         "Calculates total software cost as a percentage of ad spend",
       ],
       portfolioReady: true,
@@ -2307,7 +2307,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're advising the solo founder of a bootstrapped skincare micro-brand modeled on Drunk Elephant's early DTC playbook, before any outside funding, with $0 software budget and one quarter to prove traction.",
       brief:
-        "Pick exactly one free tool per funnel layer, rule out Mailchimp against 2026's tightened free tier, and flag the single highest-leverage move to make first.",
+        "Select one tool for each needed job, and verify expected volume, access, and exports against current limits.",
       mode: "build",
       conceptsCovered: ["Choosing free tiers across every marketing layer"],
       steps: [
@@ -2316,19 +2316,19 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing free tiers across every marketing layer",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Playbook stage maps 10 marketing layers (analytics, SEO, email, design, social, content, CRM, local, forms, link tracking) to a specific free-tier tool for each, noting the free tiers that quietly cap you (Mailchimp's 2026 drop to 250 contacts and 500 sends) versus the generous ones (Brevo's 300 sends/day with automation included).",
+            "Choose providers by use case and compare plan limits with the actual campaign volume and work required.",
           question:
             "The founder already has 400 email contacts and needs automation. Do they default to Mailchimp because it's the name they know, or pick the tier that actually supports their contact count?",
           toolName: "Google Sheets",
           where: "Build a 10-row layer-by-tool matrix, one row per funnel layer.",
           procedure: [
             "List all 10 layers from the lesson's Playbook stage down column A",
-            "For Email, compare Mailchimp's new 250-contact/500-send cap against Brevo's 300 sends/day with automation included",
+            "Check contact and send caps, automation features, and exports on each provider’s current plan.",
             "Assign one free tool per layer in column B, leave column C for the reason",
             "Flag any layer where the free tier caps below the founder's actual volume",
           ],
           outputSample:
-            "DRUNK ELEPHANT MICRO-BRAND STACK PLAN\n\nLayer -> Tool -> Reason\nAnalytics -> GA4 -> unlimited free\nSEO research -> Google Search Console -> official ranking data, free\nEmail (400 contacts) -> Brevo -> Mailchimp's 250-contact cap fails at 400; Brevo covers it with automation\nDesign -> Canva Free -> 250k+ templates, free brand kit\nSocial scheduling -> Buffer Free -> 3 channels covers launch phase\nCRM -> HubSpot CRM Free -> unlimited contacts and users\nForms -> Tally Free -> unlimited submissions vs Typeform's 10-response cap\n\nFLAG: Email is the layer where defaulting to habit (Mailchimp) breaks the plan.",
+            "Example stack: search visibility in Search Console, site events in GA4, and email with the provider that supports the scenario’s contact count and sending pattern. Check the CRM’s contact and user limits separately.",
           healthy:
             "Every layer has one tool, and the email layer explicitly rules out Mailchimp with a stated number (400 > 250).",
           unhealthy:
@@ -2338,7 +2338,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Founder already has 400 contacts sitting in a spreadsheet",
-              action: "Rule out Mailchimp immediately, import straight into Brevo",
+              action: "Verify eligible alternatives and check contact export and import before switching.",
               effort: "30 min",
             },
           ],
@@ -2367,7 +2367,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A completed 10-layer stack matrix naming one free tool per layer, with the email layer's tool choice explicitly justified against contact volume.",
       sampleOutput:
-        "BLUE BOTTLE COFFEE, seasonal roast launch stack (excerpt)\n\nAnalytics: GA4\nEmail (1,800 contacts): Brevo (Mailchimp's 250-contact free cap ruled out immediately)\nCRM: HubSpot CRM Free\nDesign: Canva Free\n\nHighest-leverage first move: connect GA4 + Search Console before spending any time on social scheduling tools.",
+        "Blue Bottle scenario: Compare email plans for 1,800 contacts and document both daily and monthly usage. Set up site measurement and confirm data export before planning the first send.",
       successCriteria: [
         "All 10 layers from the lesson's Playbook stage are assigned a tool",
         "Email layer choice is justified with a real contact-count comparison, not habit",
@@ -2397,7 +2397,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing a stack for tool overlap and stale free-tier choices",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes stage flags three failure patterns: stacking 12 tools when 5 would do, defaulting to Mailchimp out of habit as free tiers shift, and skipping the CRM layer entirely.",
+            "Find tools that duplicate work, and check any gap in ownership or data export.",
           question:
             "The founder's list has both Mailchimp AND Brevo signed up (never fully migrated), plus no CRM at all. Which two calls does the lesson's framework make immediately?",
           toolName: "Google Sheets",
@@ -2409,9 +2409,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Confirm a CRM is present; if absent, ADD HubSpot CRM Free",
           ],
           outputSample:
-            "FRAMEBRIDGE-STYLE STARTUP, 14-tool audit\n\nKEEP (6): GA4, Google Search Console, Canva Free, Buffer Free, Google Docs, Brevo\nCUT (7): Mailchimp (duplicate of Brevo, worse cap), an unused SEO trial (abandoned after week 2), 5 more redundant scheduling/design trials\nADD (1): HubSpot CRM Free -- currently zero CRM in the stack, all client data lives in someone's inbox\n\nFinal count: 14 -> 7 tools",
+            "Startup example: choose one tool per needed job. Retire redundant trials after verifying exports. Add a CRM only if a shared contact history is a real requirement.",
           healthy:
-            "Final list drops to 5-7 tools, Mailchimp is cut in favor of Brevo, and a CRM gap gets flagged and filled.",
+            "The final list covers needed jobs with owners and an export path.",
           unhealthy: "Keeping both Mailchimp and Brevo 'just in case' and never noticing there's no CRM at all.",
           interpret:
             "Every tool is a login and a place data can leak; an audit's job is subtraction as much as addition, and the CRM gap is the most expensive miss because it's invisible until a client is lost.",
@@ -3581,24 +3581,24 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing between Loom and Vidyard using the team-size and CRM-tracking decision tree",
           lessonAnchor: "loom-vs-vidyard-which-one-should-you-use",
           theoryRecap:
-            "The lesson's decision tree splits on two questions in order: team size (under 50 vs. 50+/enterprise), then whether the team needs CRM-triggered follow-ups. Vidyard's heat-map analytics and CRM triggers only pay off once a team is running outbound at real volume through a CRM.",
+            "Evaluate workflow fit, verified integrations, permissions, and current seat costs.",
           question:
-            "TBO Tek's partnerships team is 18 people, they already log every touch in Salesforce, and they want a follow-up task auto-created when a travel agency watches 80%+ of a video. Which tool does the decision tree point to, and why does team size alone not settle it here?",
+            "The team has 18 seats and uses Salesforce. It wants an automatic task after an 80% watch in this scenario. What must you verify before choosing a tool?",
           toolName: "Google Sheets",
           where: "Build a one-tab scoring sheet: columns for team size, CRM dependency, follow-up automation need, budget per seat.",
           procedure: [
-            "Score team size: 18 people falls under the lesson's 'under 50' Loom-leaning branch",
-            "Score CRM tracking need: the team explicitly wants an automated Salesforce follow-up task on 80% watch, which the lesson flags as a Vidyard-specific trigger feature",
-            "Note the branch conflict: team size alone says Loom, but the CRM-trigger requirement overrides it in the lesson's own tree ('Need CRM tracking? Yes -> Loom Business or Vidyard')",
-            "Price out both paths at 18 seats using the lesson's listed pricing ($12.50/user/mo Loom paid vs. $59/user/mo Vidyard Plus) to give the stakeholder a real budget number",
+            "Count the seats and identify the required users",
+            "Check whether the relevant plans expose the viewing events and CRM actions you need",
+            "Test viewer identification, access rules, and an end-to-end follow-up with a test record",
+            "Price both options for 18 seats using current plan details",
             "Write the one-paragraph recommendation naming the tool and the specific feature that decided it",
           ],
           outputSample:
-            "RECOMMENDATION: Vidyard (Plus plan)\n\nTeam size (18) alone would point to Loom, but the requirement for an automated Salesforce follow-up task triggered at 80% watch is a Vidyard-specific feature the lesson calls out explicitly — Loom has no CRM-trigger layer at any plan tier. Cost at 18 seats: ~$1,062/mo (Vidyard Plus) vs. ~$225/mo (Loom paid). Recommend piloting Vidyard with 5 reps for one month before rolling out to all 18, since the CRM trigger is the whole point of the ask.",
+            "Recommendation example: Pilot any plan that satisfies the required Salesforce action and privacy constraints. Document the verified trigger, total seat cost, and rollout criteria.",
           healthy:
             "The recommendation names the one deciding feature (CRM triggers) instead of just repeating 'team size says X.'",
           unhealthy:
-            "Picking Loom because it's cheaper without addressing that the team's stated requirement (auto follow-up task) doesn't exist on Loom.",
+            "Choosing a tool solely on subscription cost without verifying the required CRM action.",
           interpret:
             "The decision tree has an override condition, not just a single branch. A stated automation requirement outranks the size heuristic every time.",
           soWhat: [
@@ -3617,12 +3617,12 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           { toolName: "Loom", role: "Reference the free-tier feature list while scoring", why: "Free plan is enough to confirm what's included before recommending a paid tier", required: false, lastVerified: "2026-08" },
         ],
         paid: [
-          { toolName: "Vidyard", role: "Confirm CRM-trigger and heat-map features are on the Plus plan before recommending it", why: "The decision hinges on a feature that's only on Vidyard's paid tier", required: false, lastVerified: "2026-08" },
+          { toolName: "Vidyard", role: "Verify CRM events and plan features", why: "Use the current plan documentation for the proposed setup", required: false, lastVerified: "2026-12" },
         ],
       },
       deliverable: "A one-page scoring matrix plus a one-paragraph tool recommendation with a per-seat cost estimate.",
       sampleOutput:
-        "Go Digit General Insurance, video outreach tool decision (excerpt)\n\nTeam: 12-person renewals team, no CRM integration required, wants speed over analytics.\nScore: team size < 50 (Loom), no CRM trigger need (Loom), no analytics need (Loom).\nRECOMMENDATION: Loom Business ($12.50/user/mo). No branch override applies here — every criterion points the same direction.",
+        "Go Digit scenario: a 12-person team needs recording and sharing. Pilot the simplest plan that meets access and recording requirements. Verify total cost before rollout.",
       successCriteria: [
         "Correctly identifies which lesson criterion (size vs. CRM trigger) actually decides the recommendation",
         "Names the specific Vidyard-only feature the requirement depends on, not just 'more analytics'",
@@ -3666,7 +3666,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Runs 2:40, over the 2-minute cliff the lesson names",
               severity: "critical",
-              whyItMatters: "The lesson states watch rates fall off a cliff past 2:01. At 2:40 the video is well past the point where most recipients stop watching before the message lands.",
+              whyItMatters: "The script covers several topics before the recipient learns why the video matters. Put the main point earlier.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
@@ -3694,14 +3694,14 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Generic thumbnail identical for every recipient",
               severity: "moderate",
-              whyItMatters: "The lesson's Step 4 is specific: a personalized thumbnail (wave, whiteboard with the company name) increases watch rates from 42% to 58%. A generic logo thumbnail throws away that lift for free.",
+              whyItMatters: "A thumbnail that shows the actual topic helps viewers decide whether the video is relevant. Compare results before estimating impact.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
             {
               defect: "No plan to check analytics or follow up on high-watch viewers",
               severity: "moderate",
-              whyItMatters: "Step 5 says a follow-up within the hour of a full watch performs far better than waiting a day. Skipping the analytics check means the rep loses the single best-timed follow-up opportunity in the whole sequence.",
+              whyItMatters: "Plan how to interpret viewing data in context with replies and stated interest.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
@@ -4223,7 +4223,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "For each choice, name one alternative considered and why it was rejected",
           ],
           outputSample:
-            "STACK SELECTION — Utkarsh digital savings launch\nCAPTURE: Typeform, conditional logic routes the pincode field first\nCONNECT: Zapier, chosen over n8n because the team has no DevOps resource to self-host\nCONVERT: HubSpot CRM, chosen over a raw spreadsheet because 1,105 branches need a shared, permissioned system of record\nREJECTED: HubSpot Enterprise, the launch has under 1,000 initial leads expected in month one, so Starter plus Zapier covers it at a tenth of the cost",
+            "Stack example: use a form to collect approved fields, a connector to validate and route them, and a CRM the team can access. Compare editions using current permissions, volume and prices.",
           healthy: "Every layer has one chosen tool and one explicitly rejected alternative with a stated reason.",
           unhealthy: "Team picks HubSpot Enterprise on day one for a product with no leads yet, per the lesson's named mistake.",
           interpret: "A justified rejection is proof of a real decision; an unexplained tool list is just a shopping cart.",
@@ -4331,25 +4331,25 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Comparing per-task, per-operation, and per-execution billing models",
           lessonAnchor: "n8n-vs-make-vs-zapier-the-fast-comparison",
           theoryRecap:
-            "The lesson's comparison table shows Zapier charges per task (each action in a workflow counts separately), Make charges per operation/credit, and n8n charges per execution regardless of node count.",
+            "Check tasks, credits, and executions with the actual workflow and the rules for each plan.",
           question:
-            "A 6-step workflow runs 8,000 times a month. What does it cost on each platform, and which one actually fits a $50/month budget?",
+            "Six billable actions run 8,000 times per month in this exercise. Estimate capacity and total cost for each platform using current plans.",
           toolName: "Google Sheets",
           where: "Build a 3-row comparison sheet: platform, unit price, units consumed, total cost.",
           procedure: [
             "List the workflow's 6 steps and confirm each one counts as 1 Zapier task",
             "Compute Zapier: 6 tasks x 8,000 runs = 48,000 tasks/month, check against Zapier's tiered pricing",
-            "Compute Make: 6 modules x 8,000 runs = 48,000 operations, check against Make's credit tiers",
+            "Estimate 48,000 operations at six per run. Convert to credits using the selected modules’ billing rules",
             "Compute n8n: 8,000 executions/month regardless of step count, check against n8n Cloud's execution tiers",
             "Rank the three totals against the $50/month budget",
           ],
           outputSample:
-            "DTC newsletter-to-CRM workflow, 6 steps, 8,000 runs/month\n\nZapier: 48,000 tasks -> Team plan required, ~$470/month\nMake: 48,000 operations -> Core plan, ~$59/month\nn8n Cloud: 8,000 executions -> Starter plan, ~$24/month\n\nRecommendation: n8n Cloud fits the $50 budget with headroom for growth; Zapier is roughly 9x over budget at this volume.",
-          healthy: "n8n or Make lands under budget with room to add steps without a cost jump.",
+            "Illustrative volume: 48,000 Zapier tasks if each action costs one task, 48,000 Make operations before credit conversions, and 8,000 n8n executions. Verify current capacity, billing period, and hosting costs before picking a plan.",
+          healthy: "The recommendation uses current pricing and capacity and labels assumptions.",
           unhealthy:
             "Zapier's task count multiplies with every added step, so the same budget buys a shrinking workflow over time.",
           interpret:
-            "Per-task billing punishes workflow complexity; per-execution billing rewards it. The right platform depends on how many steps the workflow actually needs, not just the sticker price.",
+            "Branching, retries, and usage rates can change the result. Compare full operating costs.",
           soWhat: [
             {
               symptom: "Monthly automation bill keeps climbing as the team adds workflow steps",
@@ -4456,7 +4456,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing between self-hosted n8n and Make based on team technical comfort",
           lessonAnchor: "where-to-start",
           theoryRecap:
-            "The lesson's rule of thumb: a team with a developer or a technical marketer should pick n8n for AI capability and long-term cost; a pure marketing/ops team without coding comfort should pick Make.",
+            "Choose a tool by verified feature fit, total cost and the team’s ability to operate it.",
           question:
             "Bansal Wire's marketing team has no developer and no plans to hire one this year. Does the spec from Step 1 belong in n8n or Make, and why?",
           toolName: "Make",
@@ -4464,7 +4464,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Check whether any node in the spec requires custom code or an unsupported integration",
             "Confirm the team has zero developer hours allocated this quarter",
-            "Match against the lesson's rule of thumb: no coding comfort -> Make",
+            "Check the named integration features and identify the person responsible for deployment and alerts",
             "Note the fallback: if volume later requires self-hosting for cost, revisit n8n",
           ],
           outputSample:

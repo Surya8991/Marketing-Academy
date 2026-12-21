@@ -19,11 +19,7 @@ Imagine you ran five different ads last month: a TV spot, a Google search campai
 - MTA (Multi-Touch Attribution) tracks individual users across digital touchpoints and assigns credit to each interaction
 - MMM can use weekly totals, while MTA depends on being able to link events into journeys.
 - Cookie settings and app permissions can leave gaps in those journeys.
-- The smartest teams use both: MMM for budget decisions, MTA for in-campaign optimization
-
-<Callout type="info">
-MMM adoption has nearly tripled since 2023, used by roughly a quarter of marketing teams in 2025, while 27.6% of US marketers rate MMM as their most reliable measurement methodology, ahead of MTA at 19.4%. Enterprise adoption of integrated MTA+MMM frameworks has more than doubled since 2024, and most teams now run both in parallel: MTA for tactical decisions, MMM for strategic budget calls.
-</Callout>
+- Use MMM and MTA where their inputs and assumptions fit the decision. Compare the results with experiments when possible.
 
 ## Why It Matters
 
@@ -31,17 +27,17 @@ MMM adoption has nearly tripled since 2023, used by roughly a quarter of marketi
   concept="Reallocating budget based on MMM findings improves ROI without a bigger budget"
   companyName="Delhaize"
   where="Belgian supermarket chain's marketing team, working with measurement consultancy Gain Theory"
-  why="Delhaize's leadership wanted proof, based on facts rather than instinct, that marketing spend across categories and channels was actually driving sales before committing next year's budget"
-  what="Gain Theory built marketing mix models covering product categories, online and in-store visits, and new customer acquisition, then used scenario planning to show what would happen to sales under different spend allocations"
-  benefit="60% increase in marketing ROI, which justified an increased media budget the following year"
-  timeframe="2022 analysis informing the 2023 budget cycle"
+  why="Delhaize wanted to measure and explain media effectiveness"
+  what="Its media lead described using Gain Theory Sensor alongside MMM for planning and campaign measurement"
+  benefit="The media lead reported a 60% increase in ROI over four years while using both approaches"
+  timeframe="Four-year period discussed alongside the 2022 budget"
   date="2022"
-  source="https://getrecast.com/mmm-examples/"
+  source="https://gaintheory.com/how-proving-effectiveness-is-helping-one-retailer-to-defend-media-budgets/"
 />
 
 Every time you run ads across more than one channel, you face an attribution problem. Which ad got the credit? Which channel actually moved revenue? The model you use to answer that question will shape every budget decision you make.
 
-Get this wrong and you will systematically defund the channels that are quietly doing the most work. Get it right and you can reallocate spend intelligently. Research shows that organizations that reallocate spend using MMM achieve 15-20% higher marketing ROI without increasing their total budget.
+Use modeled results to prioritize budget scenarios. Where a change has substantial consequences, plan a test as well as a model-based forecast.
 
 This matters even more now because:
 
@@ -57,13 +53,11 @@ These gaps make some paths harder to reconstruct. MMM can still work from totals
 
 MMM feeds a statistical regression model with months or years of weekly data: spend by channel, total sales or revenue, seasonality, holidays, economic conditions, and even competitor activity. The model estimates the marginal contribution of each input. In plain English: how much did an extra dollar of paid social spend actually move the needle, after controlling for everything else?
 
-Because MMM uses aggregated, business-level data rather than individual user data, it sidesteps privacy restrictions entirely. The trade-off is that it requires substantial historical data (typically 2+ years), takes weeks to build and validate, and does not update fast enough to inform day-to-day bidding.
+MMM uses aggregate data so a model can include channels for which individual exposure records are unavailable. Its usefulness depends on variation in spend and outcomes, how accurately inputs are measured, and the assumptions used to account for competing causes.
 
-**What MMM can measure that MTA cannot:**
-- TV, radio, and out-of-home advertising
-- Organic word of mouth and PR
-- Seasonality and economic conditions
-- Long-term brand-building effects (called "adstock")
+- Include offline spend or exposure if you can measure it over the same periods.
+- Include external factors, such as promotions or seasonality, where relevant.
+- Model **adstock**, a way to represent advertising effects carrying over after the original exposure.
 
 ### Multi-Touch Attribution (MTA)
 
@@ -76,7 +70,7 @@ Different MTA models assign credit differently:
 - **Time-decay:** more credit to touchpoints closer to conversion
 - **Data-driven:** machine learning weights touchpoints by observed contribution
 
-MTA is fast, granular, and actionable for in-platform optimization. But it only sees what it can track. This means it systematically undercounts TV, podcasts, organic social, and any touch where the user cannot be identified (which is increasingly common after iOS 14).
+Attribution credits observed touchpoints. If TV exposure, device switches or other events are absent from the records, the report only describes the part of the journey you can link.
 
 <VerticalFlow
   title="Choosing an attribution approach"
@@ -112,15 +106,9 @@ MTA is fast, granular, and actionable for in-platform optimization. But it only 
 
 ## Real-World Examples
 
-<Callout type="example" title="How MMM Saved Airbnb Millions in Display Budget">
-In 2022, Airbnb ran a large-scale brand awareness campaign across TV, digital display, and paid social. Their MTA data showed display ads as a weak performer, users who saw display ads rarely clicked, and last-click attribution gave display almost no credit. But when Airbnb's data science team ran an MMM analysis over 18 months of data, display accounted for roughly 15% of incremental bookings by building brand recognition that lifted conversion rates on [search ads](/learn/paid-ads/google-search-ads) by approximately 12%. Cutting display based on MTA alone would have cost them millions in downstream bookings.
-</Callout>
+Imagine a display campaign that few buyers click but that coincides with rising branded search. Path reporting might assign little credit to display. Use aggregate trends to form a hypothesis, then use a geographic holdout or another suitable comparison to check it.
 
-**Google MMM case study (2024):** Japanese video game company Nexon used MMM to analyze all their media channels. The analysis revealed that Google Display Network delivered the highest ROI of any channel they used, and that YouTube played a key role in indirectly lifting performance across other channels. Before running the MMM, both channels were undervalued in their standard reporting.
-
-**YouTube ROAS finding (Nielsen meta-analysis):** On average, YouTube ROAS grew by 108% for brands that collaborated with Google on MMM calibration. That is a 7x greater increase compared to brands that did not use MMM to measure YouTube's contribution.
-
-**MMM budget reallocation results:** A case study from Cassandra App (2024) showed that one brand achieved +13% more conversions with the exact same total ad budget, simply by reallocating spend based on MMM findings. No extra money was spent, just smarter distribution.
+[Google’s Nexon case](https://business.google.com/ca-en/think/measurement/marketing-mix-modelling-growth-engine/) says the model for the FC Online campaign in South Korea estimated the highest ROI for Google Display Network and indirect effects for YouTube. Attribute the figures to that model and campaign.
 
 ## Side-by-Side Comparison
 
@@ -188,22 +176,10 @@ In 2022, Airbnb ran a large-scale brand awareness campaign across TV, digital di
 
 ## Open-Source Tools Worth Knowing
 
-<InAction
-  concept="Open-source MMM tools letting smaller teams build in-house measurement"
-  companyName="BARK"
-  where="In-house data science team, using Meta's open-source Robyn package"
-  why="BARK wanted to compare acquisition costs across Meta, Google, email, linear TV, and Amazon, and see how non-spend factors like press coverage affected subscriptions, without paying for a six-figure MMM vendor engagement"
-  what="BARK's data scientists built their first in-house MMM using Robyn's open-source codebase, layering in both media spend and non-spend variables"
-  benefit="30% increase in overall subscriptions, with the full model built in about three months"
-  timeframe="Q3 2021 build, results reported afterward"
-  date="2021"
-  source="https://bark.london/blog/meta-project-robyn-open-source-measurement-event/"
-/>
+Choose a tool based on the data you can supply and your team's ability to validate the model. [Google's Meridian documentation](https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration) explains how to use experimental results to inform model priors and account for differences between the experiment and model setting.
 
-Three major tech companies have released open-source MMM tools that anyone can use:
-
-- **Google Meridian**: Google's open-source MMM, launched in late 2024 and now widely adopted. Designed for Bayesian modeling with geo-level data support. Free on GitHub.
-- **Meta Robyn**: Meta's open-source MMM package (R language). Has been widely adopted since 2021 and has a large community of contributors.
+- **Google Meridian:** An open-source MMM that [became generally available in January 2025](https://blog.google/products/ads-commerce/meridian-marketing-mix-model-open-to-everyone/).
+- **Meta Robyn:** An [open-source MMM package](https://github.com/facebookexperimental/Robyn).
 - **PyMC-Marketing**: Python-based Bayesian MMM toolkit backed by the PyMC community. Good for teams with Python data science skills.
 
 These tools have lowered the barrier to entry for MMM significantly, dropping the cost of entry from six-figure consulting engagements to a few weeks of in-house data-science work. A mid-size brand with a data analyst can now run a basic MMM in-house.
@@ -211,6 +187,20 @@ These tools have lowered the barrier to entry for MMM significantly, dropping th
 ## The One-Line Takeaway
 
 **MMM tells you where to put your money; MTA tells you how to spend it, you need both because each model is blind to exactly what the other sees.**
+
+## Frequently Asked Questions
+
+### How does MMM differ from attribution?
+
+MMM estimates relationships between aggregate activity and outcomes. Attribution assigns credit to observed interactions in a path to conversion.
+
+### When should I use an experiment alongside MMM?
+
+An experiment can help check model assumptions before a substantial budget move. Match the test outcome and context to the model as closely as possible.
+
+### Why might MTA miss an interaction?
+
+The path report depends on recording events and connecting them to a journey. An offline exposure or a device switch can leave missing data.
 
 <ResourceList resources={[
   {
