@@ -4,15 +4,15 @@ export const lessonMeta = {
   summary: "The most recent or vivid data point, a viral competitor post, a single angry customer, distorts marketing prioritization far more than it should.",
 };
 
-Psychologists Amos Tversky and Daniel Kahneman named the **availability heuristic** in the 1970s: people judge how likely or important something is by how easily an example comes to mind, not by how often it actually happens ([Wikipedia](https://en.wikipedia.org/wiki/Availability_heuristic)). Vivid, recent, and emotional examples come to mind fastest, so they get weighted as if they were common, even when they're rare.
+In a [1973 paper](https://familyvest.com/wp-content/uploads/2019/02/TverskyKahneman73.pdf#page=1), Amos Tversky and Daniel Kahneman described the **availability heuristic**. People can estimate frequency or likelihood from how easily examples come to mind.
 
-Marketers live inside this bias constantly, because our job is to consume a stream of vivid, recent signals: competitor launches, viral posts, one furious customer email. The mental shortcut that helps you survive a jungle is the same shortcut that wrecks a roadmap.
+A competitor launch, a viral post or a furious customer email can be easy to remember when you sit down to plan next quarter.
 
 ## Why the vivid thing feels like the important thing
 
-Your brain doesn't distinguish "this is common" from "this is memorable." A single sharp, emotional data point can outweigh a hundred boring ones sitting quietly in your dashboard.
+Tversky and Kahneman found that people could overestimate a category’s frequency when its examples were easier to recall.
 
-Cybersecurity vendors know this instinctively: they lead marketing campaigns with the most recent, highest-profile breach in the news, because a fresh vivid disaster sells more urgency than an accurate [base rate](/learn/mental-models/base-rates-forecasting) ever could ([Renascence](https://www.renascence.io/journal/availability-heuristic-leveraging-immediate-impressions-to-enhance-customer-experience)). That's the heuristic working exactly as designed, on your customers. It works on you too.
+Imagine someone remembers one heavily covered security breach. Before inferring a change in risk, compare it with the [base rate](/learn/mental-models/base-rates-forecasting), the frequency among relevant cases over a defined period.
 
 Inside a marketing team, this shows up in three familiar rooms:
 
@@ -23,12 +23,12 @@ Inside a marketing team, this shows up in three familiar rooms:
 None of these reactions are irrational, exactly. They're just miscalibrated: vivid isn't the same as representative.
 
 <Callout type="example">
-A SaaS team saw one detailed churn-complaint thread go viral on X and rebuilt Q3's roadmap around it, even though the underlying churn rate hadn't moved and the complaint was a single edge case. Three months later, the actual churn drivers, still ignored in the data, hadn't budged.
+Suppose one detailed churn complaint gets widely shared. Compare the complaint with the number of customers affected and the retention trend before deciding whether the roadmap should change.
 </Callout>
 
 ## Where it quietly distorts prioritization
 
-Big, billboard-style brand campaigns from Nike, BMW, and Apple work partly because they exploit this same bias deliberately, flooding a city with repeated, vivid imagery so the brand is simply the first thing that comes to mind at the moment of decision ([Growth Method](https://growthmethod.com/availability-heuristic/)). That's availability heuristic used on purpose, aimed outward. The dangerous version is when it operates on you, unnoticed, aimed at your own decisions.
+The original paper included a name-list experiment. People tended to judge the group with more famous names as more numerous even though it contained fewer names.
 
 Ask yourself, honestly, the next time a data point demands urgent action:
 
@@ -36,15 +36,15 @@ Ask yourself, honestly, the next time a data point demands urgent action:
 - Is this one loud voice, or a pattern across many quiet ones?
 - Would I still prioritize this if I'd read it as a boring number in a spreadsheet instead of a screenshot in Slack?
 
-That third question does most of the work. Strip the vividness and see what's left.
+Try restating the example alongside the total number of relevant cases.
 
 ## Availability heuristic vs. recency bias
 
-These two get used interchangeably, but they're not quite the same thing, and mixing them up leads to the wrong fix. Recency bias is specifically about time: something that happened yesterday feels more important than something that happened last quarter, purely because it happened recently ([Growth Method](https://growthmethod.com/recency-bias/)).
+For a marketing review, use recency bias to describe giving an observation extra weight just because it occurred recently.
 
-The availability heuristic is broader: it's about how *easily* an example comes to mind, and vividness matters as much as timing. A single dramatic customer complaint from six months ago can still dominate your thinking today if it was memorable enough, even though nothing about it is recent. Recency bias is really just one flavor of the availability heuristic, the flavor where "recent" happens to be what makes something easy to recall.
+Availability concerns ease of recall. A dramatic customer complaint from six months ago can still dominate discussion if everyone remembers it.
 
-The practical difference matters because the fix is different. Recency bias is corrected by looking further back, pulling last year's data alongside this week's. The availability heuristic also needs you to correct for *vividness*, asking whether something felt important because it was common, or just because it was dramatic, regardless of when it happened.
+Check comparable periods for a recent event. If a memorable event of any age is guiding the decision, check how often it occurs in the relevant population.
 
 ## Common mistakes teams make with this bias
 
@@ -55,7 +55,7 @@ Knowing the concept doesn't stop it from operating on you; it just gives you a n
 - **Overweighting internal anecdotes over customer research.** A stakeholder's personal experience with the product ("my mom couldn't figure out the signup flow") gets prioritized over usability data from actual users, because it's vivid and personal.
 - **Skipping the base rate because it's boring.** Dashboards with months of steady numbers don't generate urgency the way a single Slack screenshot does, so they get checked last, if at all.
 
-Naming the bias doesn't cure it. Building the check into your process before the next vivid data point lands is what actually works.
+Put the frequency check into the meeting agenda before the next striking example arrives.
 
 ## Building a base-rate check into the workflow
 
@@ -67,7 +67,21 @@ You can't switch off the heuristic, but you can force a base rate into the room 
 
 The goal isn't to ignore the loud signal. It's to make sure it earns its seat at the table instead of walking in for free.
 
-Next time a screenshot lands in your Slack demanding a pivot, pause before the roadmap does. Ask what the quiet data has been saying all along, it's usually been saying it for weeks.
+When a screenshot raises an important question, add it to the review and pull the data that can establish how widespread the issue is.
+
+## Frequently Asked Questions
+
+### What is the availability heuristic?
+
+It is a shortcut for estimating frequency or likelihood based on how easily relevant examples come to mind.
+
+### How can it affect a campaign review?
+
+An unusually memorable event may get extra weight. Compare it with the relevant sample, time window and trend.
+
+### What is a base-rate check?
+
+Measure how often the event occurs across a defined group and period before drawing a conclusion from one example.
 
 <ResourceList resources={[
   { title: "Availability Heuristic: What It Is And How To Overcome It", url: "https://www.forbes.com/sites/brycehoffman/2024/04/06/availability-heuristic-what-it-is-and-how-to-overcome-it/", type: "article", free: true },

@@ -6,19 +6,19 @@ export const lessonMeta = {
 
 # The Map Is Not the Territory
 
-In December 1931, mathematician Alfred Korzybski told a room of colleagues something so simple it sounds obvious: a map, no matter how accurate, is never the actual land it describes. Marketers keep re-learning this the expensive way.
+Alfred Korzybski used a map to explain what a representation can leave out. A dashboard can do the same thing to customer behavior.
 
 ## Quick Summary
 
 - Korzybski's principle: any model, map, or representation is a simplification of reality, useful only if it stays structurally connected to the thing it represents.
 - Marketing runs on maps, dashboards, personas, funnels, that quietly get treated as the territory itself.
 - Common failure: trusting a dashboard number as "the truth" instead of a proxy that can drift from what customers actually experience.
-- Related but distinct failure: [Goodhart's Law](/learn/mental-models/goodharts-law) is what happens when you optimize the map on purpose. This lesson is about forgetting it was a map at all.
+- [Goodhart’s Law](/learn/mental-models/goodharts-law) concerns how a target can change behavior and undermine a measure.
 - Fix: build a habit of periodically checking the map against the territory, in person, not just in the tool.
 
 ## The Principle and Its Origin
 
-Korzybski introduced "the map is not the territory" at a 1931 American Mathematical Society meeting, later expanding it in his 1933 book *Science and Sanity*. His point was about human cognition generally: we never perceive raw reality, only an abstracted, filtered version of it built from language and prior experience.
+In his [essay on general semantics](https://gestalt.org/semantic.htm?ya_src=serp300), Korzybski observes that a map represents only part of its territory. He applies the same idea to words and what they describe.
 
 A useful map shares *structure* with the territory, roads connect the way roads actually connect, without being made of asphalt. That's what makes it usable. The danger starts the moment you forget it's a simplification and start treating the map's details as ground truth.
 
@@ -28,19 +28,19 @@ None of this makes maps bad. It makes them dangerous the moment nobody checks th
 
 ## Dashboards: The Number Is Not the Customer
 
-Jeff Bezos famously grew impatient hearing that Amazon's customer service line averaged a 60-second wait. He called the number himself, and waited over ten minutes. The dashboard wasn't lying; it was an average, a map, and the territory that day had a queue.
+In a [2023 interview](https://lexfridman.com/?p=5712), Jeff Bezos recalled Amazon’s early support metrics indicating a wait under about a minute. He remembered waiting more than ten minutes on one call.
 
-The same trap shows up constantly. Session duration says "healthy engagement" while the territory is a confused user stuck on a broken form. A/B test "wins" ship because the map (a p-value) said so, while the territory (actual revenue three months later) tells a different story.
+A long session might mean careful reading or confusion over a broken form. Check what happened before treating duration as engagement.
 
-The habit that fixes this costs nothing: read ten real support tickets or watch three [session recordings](/learn/analytics/session-recording) before trusting any dashboard number this quarter. The map gets far more useful once you've walked the territory it claims to describe.
+Review relevant support records or [session recordings](/learn/analytics/session-recording) alongside the metrics. Check how representative the examples are.
 
 ## Personas: A Useful Fiction, Not a Real Person
 
 A persona is a deliberate simplification, a composite sketch standing in for thousands of real, messy people. That's fine, as long as everyone remembers "Marketing Mary" doesn't exist.
 
-The trouble starts when teams design campaigns *for the persona* instead of for the customers she was built to represent. Critics of the format argue personas rest on assumptions market science keeps falsifying, that a brand's buyers are a homogeneous group with one dominant profile, when [real purchase data usually shows a much wider spread](https://www.deepmarketing.it/en/blog/buyer-persona-pseudoscience-targeting-evidence-based) of light and heavy buyers who don't fit any single sketch.
+A persona can hide differences in how occasional and repeat buyers use the product. Compare these groups before writing a campaign for both.
 
-There's also a shelf-life problem. A persona built on last year's research can misrepresent this year's market within months, because [buyer behavior shifts faster than static persona documents get updated](https://www.market-xcel.com/blogs/why-traditional-personas-no-longer-work). The persona didn't get worse. The territory moved and the map didn't.
+Record the date and evidence behind the persona. Revisit it as the customer mix changes.
 
 Keep the persona as a communication shortcut for your team. Never let it replace the interview transcript, the support ticket, or the sales call it was distilled from.
 
@@ -48,7 +48,7 @@ Keep the persona as a communication shortcut for your team. Never let it replace
 
 Engagement rate is a map of "people find this valuable." Time-on-page is a map of "people are reading." Both can rise while the real territory, actual customer value, quietly falls.
 
-This is where the map/territory problem overlaps with [Goodhart's Law](/learn/mental-models/goodharts-law), but they're not the same failure. Goodhart's Law describes what happens when a team *knowingly* games a metric to hit a target. The map/territory confusion is subtler: nobody is gaming anything, the team has simply forgotten the metric was ever a proxy, and treats "engagement went up" as identical to "we won."
+[Goodhart’s Law](/learn/mental-models/goodharts-law) concerns what can happen when a measure becomes a target. Rewarding time on page may lead to extra steps that a customer would prefer to skip.
 
 <VerticalFlow
   title="How a model represents reality"
@@ -59,7 +59,7 @@ This is where the map/territory problem overlaps with [Goodhart's Law](/learn/me
     "C": "Team makes decisions from the map",
     "D": "Does anyone check\nthe map against reality?",
     "E": "Map gets corrected,\nstays useful",
-    "F": "Map drifts from territory\nbad decisions compound"
+    "F": "Model errors or omissions can persist"
   }}
   decisions={["D"]}
   edges={[
@@ -84,13 +84,13 @@ Three checkpoints keep this cheap and routine:
 3. **When a metric moves sharply**, ask what real-world event could explain it before believing the dashboard's face-value story.
 
 <Callout type="tip">
-The cheapest map/territory check is direct observation. Watch one full customer session, listen to one full sales call, read one full support thread, per week. Fifteen minutes buys you a reality check no dashboard can.
+Review a complete customer journey and note what you observe that supports or challenges the metrics.
 </Callout>
 
 None of this replaces measurement. It just keeps measurement honest.
 
 <Callout type="warning">
-The moment a team stops saying "our data suggests" and starts saying "our data proves," the map has quietly become the territory in their heads. That's the exact instant decisions start going wrong.
+If one metric supports several explanations, decide what observation would distinguish them.
 </Callout>
 
 ## Key Takeaways
@@ -98,8 +98,22 @@ The moment a team stops saying "our data suggests" and starts saying "our data p
 - The map is not the territory: every dashboard, persona, or funnel is a simplification, useful only while it stays connected to reality.
 - Dashboard numbers are averages and proxies; walk the territory (real tickets, real calls, real sessions) before trusting them fully.
 - Personas are a communication shortcut, not a real customer, revisit them against fresh data on a set cadence.
-- This is distinct from Goodhart's Law: Goodhart is deliberately gaming a metric, map/territory confusion is forgetting the metric was ever a proxy.
+- Check whether a target changed behavior and whether the proxy still measures the intended outcome.
 - Build a recurring, cheap habit of checking the map against reality instead of trying to build a "perfect" map once.
+
+## Frequently Asked Questions
+
+### What does the map represent?
+
+A model such as a dashboard, persona or funnel summarizes selected observations about customer behavior.
+
+### How should I check a dashboard number?
+
+Look for other explanations that could yield the same reading and check the underlying records.
+
+### How is a proxy different from an outcome?
+
+The proxy is what you measure indirectly. The outcome is what you ultimately want to change.
 
 <ResourceList resources={[
   { title: "Map–territory relation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation", type: "article", free: true, note: "Origin of Korzybski's 1931 phrase and its development in Science and Sanity" },

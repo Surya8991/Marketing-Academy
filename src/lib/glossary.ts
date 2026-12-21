@@ -1014,7 +1014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "Referral Program",
     slug: "referral-program",
     definition:
-      "A structured incentive for existing customers to refer new customers, usually rewarding both parties. Dropbox's referral program (500MB for each referral) grew their user base 3900% in 15 months. The most effective referral programs make sharing feel generous, not transactional.",
+      "An incentive for existing customers to refer new customers. Programs can reward one or both participants. Dropbox offers extra storage for eligible referrals.",
     category: "Growth",
     relatedTerms: ["viral-coefficient", "k-factor", "cac", "ltv"],
     whyItMatters: "Happy customers are a cheap, trusted source of new buyers. A poorly designed reward, though, attracts one-off deal hunters, so the structure and the rules of the reward matter a great deal.",

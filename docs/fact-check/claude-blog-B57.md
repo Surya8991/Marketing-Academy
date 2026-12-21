@@ -86,3 +86,5 @@ Fetched 2026-12-21. T1 denotes official guidance or a primary disclosure. T2 den
 | search | T1 | [support.google.com](https://support.google.com/webmasters/answer/16984139) | “See what pages are getting the highest (or lowest) clicks and impressions in generative AI features” |
 | mo | T2 | [www.moengage.com](https://www.moengage.com/casestudy/policybazaar-adopted-a-proactive-approach-to-engagement-via-moengage/) | “Clocked 100% yoy increase in APE via push … 3.4% Clickthrough rates … 21% Conversion rates” |
 | duo | T2 | [www.lennysnewsletter.com](https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth) | “together with several other efforts across Product and Marketing, helped us grow DAU by 4.5x over four years.” |
+| events57 | T1 | [Google Analytics events](https://support.google.com/analytics/answer/9322688) | “An event allows you to measure a specific interaction or occurrence on your website or app.” |
+| builder57 | T1 | [Google URL builders](https://support.google.com/analytics/answer/10917952) | “URL builders: Collect campaign data with custom URLs” |

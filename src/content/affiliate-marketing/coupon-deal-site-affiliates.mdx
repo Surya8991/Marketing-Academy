@@ -6,44 +6,41 @@ export const lessonMeta = {
 
 # Coupon and Deal-Site Affiliates: RetailMeNot, Honey, and Cashback
 
-A shopper adds an item to their cart, a coupon popup appears, they click it, and somewhere a commission just changed hands, sometimes to a partner who did nothing to earn it.
+A shopper reaches checkout with a coupon code. To understand which partner gets paid, check the program’s attribution rules and which interactions it recorded.
 
 ## Quick Summary
 
-- Coupon sites like RetailMeNot and cashback platforms like Rakuten earn commission by being the last click before checkout, regardless of whether they influenced the purchase.
-- Browser extensions like Honey (owned by PayPal) automate this by popping up at checkout and, according to a class-action lawsuit, swapping in their own cookie even without applying a discount.
-- "Last-click coupon theft" is the brand-side complaint: an affiliate who added zero value gets paid because they were technically the final touchpoint.
-- A code can also determine credit independently of a click, depending on programme settings.
-- Fair coupon-affiliate deals require exclusive codes, no-discount clawback rules, and attribution windows that respect who actually drove the sale.
+- Coupon and cashback partners may earn commission under the retailer’s affiliate terms.
+- If a program credits the last eligible click, a checkout interaction can change which partner gets the sale.
+- Some programs assign credit from a voucher code independently of a click.
+- Measure order volume and margin to test whether the offer produces additional sales.
 
 ## How Coupon and Cashback Sites Work
 
 **Coupon sites** aggregate discount codes and list them for shoppers hunting for a deal before checkout. **Cashback sites** like Rakuten pay users a percentage of their purchase back for shopping through the site's link.
 
-Both models exist entirely on affiliate commission. The retailer pays the coupon or cashback site the same commission it would pay any other affiliate, and the site shares part of that with the shopper as a "reward" for clicking through them.
-
-The business only works at volume: thin margins per transaction, millions of transactions. That volume is exactly what makes attribution disputes expensive.
+Commission terms can vary by partner. Check which sales qualify and what the shopper actually receives.
 
 ## The "Last-Click Theft" Problem
 
-Here is the scenario that frustrates brands and content creators alike: a shopper reads a genuine, well-researched review on a creator's blog, clicks the creator's affiliate link, browses the product, then opens a new tab to check for a coupon before buying. A browser extension pops up, "applies" a code (sometimes one that does not even work), and takes credit for the sale.
+Imagine a shopper reading a review, following its link and later opening a coupon partner’s page before checking out. Compare the recorded events with the program’s rules to see which partner received credit.
 
-**[Last-click attribution](/learn/affiliate-marketing/affiliate-attribution-multi-touch)** is the default model most affiliate networks still use, crediting whichever link was clicked last before purchase. That is precisely the vulnerability coupon extensions exploit.
+A program using [last-click attribution](/learn/affiliate-marketing/affiliate-attribution-multi-touch) can assign commission to the last eligible referral.
 
 <Callout type="warning">
-A [2026 court order in the Honey litigation](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/) describes creators' allegations that PayPal's extension redirected affiliate credit even when no discount or cashback was offered. Treat this as an allegation when discussing the case.
+In June 2026, a [federal court denied PayPal’s motion to dismiss the amended complaint](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/) in the creators’ Honey case. The order discusses allegations about replacing affiliate tracking credit. Denying dismissal allowed the complaint to proceed.
 </Callout>
 
 Check the actual programme settings. [Awin's voucher attribution](https://help.awin.com/developers/docs/voucher-attribution) can assign a sale from the voucher code alone, so a change in who gets credit doesn't always mean a browser cookie was replaced.
 
 ## Why This Matters for Program Managers
 
-If you run an affiliate program, coupon and cashback partners are not automatically bad, they drive real incremental volume for many brands. The problem is specifically when they intercept credit from someone else's genuine referral.
+Coupon and cashback partners can support customer offers. Use a comparison group to estimate how many purchases the offer added.
 
 Watch for these patterns in your own program data:
 
 - **Suspiciously high conversion rates** from coupon-code affiliates compared to content affiliates.
-- **Codes that don't actually discount anything**, "applying" a code that fails silently still counts as a "successful" coupon interaction to some extensions.
+- **Codes that deliver no discount.** Compare the price the shopper paid with the offer and check how the network credited the order.
 - **A drop in content-affiliate commissions** right after adding coupon or cashback partners to your program.
 - **Complaints from top [content affiliates](/learn/affiliate-marketing/affiliate-content-sites-seo)** that their converting traffic isn't matching their commission reports.
 
@@ -53,23 +50,35 @@ Where contracts allow, compare randomly selected groups with and without an elig
 
 ## Structuring Fair Coupon-Affiliate Deals
 
-You don't have to ban coupon and cashback partners, you have to structure the deal so they earn only what they actually contribute.
+Define the shopper benefit and the events that qualify each partner for a payout.
 
-- **Exclusive codes only.** Give coupon affiliates their own unique code so you can measure their real contribution instead of guessing.
+- **Partner-specific codes.** Use a distinct code to identify orders where it was entered. Estimate incremental sales separately.
 - **Define the benefit.** Specify whether discounts, cashback or other services qualify for a payout.
 - **First-click or content-priority attribution.** Some networks let you weight credit toward the first meaningful touchpoint instead of the last click, protecting the creator who actually generated interest.
-- **Separate commission tiers.** Pay coupon and cashback affiliates a lower rate than content affiliates, since they typically intercept demand rather than create it.
+- **Commission tiers.** Set rates using contribution margin and the incremental value you measure for each partner type.
 - **Extension audits.** Periodically test what your own coupon-partner extensions actually do at checkout, don't take their marketing claims at face value.
 
 Getting this right protects the content creators who build genuine trust with your customers, which is the harder, more durable kind of affiliate marketing to lose.
 
 ## Key Takeaways
 
-- Coupon and cashback sites earn commission by being the last click before checkout, which creates a structural incentive to intercept, not originate, sales.
-- Separate what a customer received from how the tracking system assigned credit.
-- Last-click attribution is the root vulnerability, whoever clicks last gets paid, regardless of who actually influenced the purchase.
-- Program managers should test conversion authenticity, use exclusive codes, and consider first-click or weighted attribution to protect genuine content affiliates.
-- Fair deals pay coupon affiliates for real, verifiable value, not for popping up at the last second.
+- Check the program rules before inferring why a referral received credit.
+- Separate the shopper’s benefit, commission credit and incremental sales.
+- Test the effects of an offer on total orders and margin where contracts allow.
+
+## Frequently Asked Questions
+
+### Can a voucher determine credit on its own?
+
+Yes. Some programs can assign credit from the voucher code. Check the settings for your program.
+
+### Does a coupon redemption prove the sale was incremental?
+
+Use a comparison group to estimate whether the coupon changed order volume. A redemption only shows use of the code.
+
+### What should a deal specify?
+
+Define what the shopper receives, when commission is earned and how you will resolve attribution disputes.
 
 <ResourceList resources={[
   { title: "PayPal Honey Browser Extension Scam Lawsuit (Gibbs Mura LLP)", url: "https://www.classlawgroup.com/honey-browser-extension-scam-lawsuit", type: "article", free: true },

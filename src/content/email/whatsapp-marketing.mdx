@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "WhatsApp Business Marketing",
   level: "Advanced",
-  summary: "The dominant marketing channel outside North America, templates, opt-in, and Meta ecosystem.",
+  summary: "Plan opt-in, templates and a measurable reminder test on the WhatsApp Business Platform.",
 };
 
 # WhatsApp Business Marketing
@@ -10,29 +10,21 @@ A shopper leaves a cart behind and asks you to send the checkout link on WhatsAp
 
 ## What It Actually Is
 
-WhatsApp marketing runs on the **WhatsApp Business Platform** (the API, formerly called the WhatsApp Business API), not the free WhatsApp Business app on a phone. You connect through a Meta-approved Business Solution Provider (BSP) like Twilio, Gupshup, Infobip, or AiSensy, register a phone number, verify your business through Meta Business Manager, and send messages via **pre-approved templates**. Example: an Indian D2C skincare brand uses a marketing template to send a Diwali flash sale message with a product image, two quick-reply buttons ('Shop now' / 'Stop promos'), and a click-to-WhatsApp ad on Instagram driving the opt-in.
+The [WhatsApp Business Platform](https://whatsappbusiness.com/products/business-platform/) provides messaging APIs. You can integrate directly or work with a partner. This lesson focuses on the Platform. Meta also describes business broadcasts in the WhatsApp Business app.
 
 ## Why It Matters (with data)
 
 In [April 2025, Meta explained](https://about.fb.com/news/2025/04/ways-to-manage-your-businesses-chats-on-whatsapp/) that it limits marketing messages and gives businesses read-rate feedback. To find out whether a reminder brings customers back, compare purchases as well as reads.
 
-The 2024-2025 policy shifts changed the rules:
-
-- **November 2024**: Meta updated its opt-in policy so businesses can message users based on general messaging consent (not WhatsApp-specific), as long as [local laws](/learn/legal-compliance/international-marketing-compliance) are followed ([Meta for Developers](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in)).
-- **May 23, 2024**: Meta began rate-limiting marketing template messages per user across all businesses, throttling low-engagement conversations first.
-- A gradual rollout of an in-app **'Offers and announcements'** setting lets users globally mute marketing messages, similar to iOS Mail Privacy Protection for email.
+Check the current [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/) before launch. It requires that recipients give you their number or username and opt in to subsequent messages or calls. Record which kinds of messages they agreed to receive and comply with [applicable laws](/learn/legal-compliance/international-marketing-compliance).
 
 ## How It Works / The Playbook
 
-1. **Get on the API through a BSP.** Pick one with good template-approval workflows and analytics. Avoid grey-market panels, Meta bans the underlying number.
-2. **Capture explicit, logged opt-in.** A checkbox at checkout, a 'Send to WhatsApp' button, a click-to-WhatsApp ad on Facebook or Instagram, or a website widget. Store timestamp, source, and exact consent text, you will need it if Meta audits quality.
-3. **Build templates for the three categories:**
-   - **Utility**: [order confirmations](/learn/email/transactional-emails), shipping updates, appointment reminders. Cheapest tier, expected by users, highest tolerance.
-   - **Marketing**: promos, launches, win-back. Most expensive, subject to per-user frequency caps.
-   - **Authentication**: OTPs only.
-4. **Respect the 24-hour customer service window.** Once a user replies, you can send free-form messages for 24 hours. Outside that window you must use an approved template.
-5. **Segment ruthlessly.** WhatsApp's **Quality Rating** (Green / Yellow / Red) drops if users block or report you. A Red rating throttles your throughput and can pause your number. Send only to engaged segments.
-6. **Use rich formats.** Buttons (quick reply, call-to-action), list messages, product catalogs, and Flows (multi-step forms inside the chat) consistently outperform plain text.
+1. **Connect a business number.** Choose between direct setup and partner integration based on your team's ability to support it.
+2. **Record opt-in.** Tell people what messages to expect, record their choice and honor requests to stop.
+3. **Build templates.** Use the [category and pricing guide](https://whatsappbusiness.com/products/platform-pricing/) to distinguish marketing offers, non-promotional utility updates such as [order notifications](/learn/email/transactional-emails) and authentication messages such as one-time codes. Rates vary by market and category.
+4. **Check the 24-hour service window.** It starts or resets when a user messages you. You can reply without a template within the window. Outside it, use an approved template.
+5. **Review feedback.** Adjust frequency using real opt-out, purchase and feedback data. Compare formats with a controlled test before changing the campaign.
 
 <Callout type="example">
 **Worked example.** Randomly divide 1,000 eligible shoppers who agreed to receive reminders into two equal groups. If 45 in the WhatsApp group and 35 in the control group purchase, the rates are 9% and 7%.
@@ -42,23 +34,35 @@ The observed difference is two percentage points. Check the uncertainty and mess
 
 ## Common Mistakes
 
-- **Treating it like an email list.** Blasting your entire database with weekly promos triggers blocks, kills your Quality Rating, and gets templates paused. Frequency above ~1 marketing message per week is risky.
-- **Sloppy opt-in.** Pre-checked boxes, scraped numbers, or 'we found your number on the invoice' do not count. Meta will deactivate the number on the second strike.
-- **Free-form messages outside the 24-hour window.** They simply will not deliver. Marketers waste hours debugging what is actually a policy block.
-- **Ignoring template categorization.** Sneaking a promo into a 'utility' template ('Your order is ready, and here is 20% off!') gets re-categorized by Meta, sometimes retroactively billed, sometimes rejected.
-- **No localization.** A Hindi-speaking customer in Tier-2 India does not want an English template. WhatsApp supports per-language template variants, use them.
+- **Sending offers to everyone in a contact list.** Verify opt-in and review opt-outs, blocks or other feedback before repeating the campaign.
+- **Treating a purchase as permission.** Check what the customer agreed to receive and honor requests to stop.
+- **Using free-form messages outside the service window.** Use the approved template the policy requires.
+- **Putting a promotion in a utility template.** Choose the category for the intended content.
+- **Guessing the language.** Confirm the language a recipient wants before sending.
 
 ## Key Takeaways
 
 - Compare completed purchases per eligible shopper in a reminder group and a randomly selected control group.
-- Everything serious runs through the WhatsApp Business Platform (API) via a BSP, and every proactive message must be a Meta-approved template in one of three categories: utility, marketing, or authentication.
-- Opt-in, frequency discipline, and Quality Rating are the three levers that decide whether you scale or get throttled, treat the channel like SMS plus permissioned push, not like email.
+- Check opt-in and the 24-hour window before sending a message.
+- Choose the template category based on the actual purpose of the message.
+
+## Frequently Asked Questions
+
+### Do I need a partner to use the WhatsApp Business Platform?
+
+WhatsApp provides direct integration and partner setup options. Choose based on who will handle setup and ongoing support.
+
+### When do I need an approved WhatsApp message template?
+
+Outside the 24-hour customer service window, the Business Messaging Policy requires an approved template. Each incoming user message resets the window.
+
+### How do I measure a WhatsApp reminder test?
+
+Compare purchases per eligible shopper between a randomly assigned reminder group and a control group. Review uncertainty, opt-outs and cost before expanding.
 
 <ResourceList resources={[
-  { title: "Meta - Get opt-in for WhatsApp", url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in", type: "docs", free: true },
-  { title: "WhatsApp Business API 24-hour window and templates guide", url: "https://www.smsmode.com/en/whatsapp-business-api-customer-care-window-ou-templates-comment-les-utiliser/", type: "docs", free: true },
-  { title: "Infobip - WhatsApp opt-in and consent best practices", url: "https://www.infobip.com/docs/whatsapp/compliance/user-opt-ins", type: "docs", free: true },
-  { title: "WhatsApp Marketing Statistics for D2C (Content Kettle)", url: "https://thecontentkettle.com/blog/whatsapp-marketing-statistics-ecommerce-businesses/", type: "article", free: true },
+  { title: "WhatsApp Business Messaging Policy", url: "https://whatsappbusiness.com/policy/", type: "docs", free: true },
+  { title: "WhatsApp Business Platform pricing", url: "https://whatsappbusiness.com/products/platform-pricing/", type: "docs", free: true },
   { title: "WsCube Tech, WhatsApp Business Marketing (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=WhatsApp+Business+Marketing", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam" },

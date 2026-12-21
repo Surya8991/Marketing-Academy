@@ -14,7 +14,7 @@ You do not need to know SQL to read a [dashboard](/learn/analytics/dashboards) w
 - A truncated axis on a bar chart can exaggerate the difference between two values.
 - Correlation is not causation. Seasonal spikes, reverse causality, and hidden third variables all fake a relationship that is not real.
 - Read the date range and underlying counts before interpreting a change.
-- A five-question habit, source, definition, timeframe, comparison, and confidence, catches most dashboard traps before you act on a bad number.
+- A five-question habit, source, definition, timeframe, comparison, and confidence, helps you spot common dashboard traps before you act on a bad number.
 
 ## How a Correct Number Still Misleads You
 
@@ -38,7 +38,7 @@ Two lines moving in the same direction on a dashboard feels like proof. It rarel
 
 Seasonal patterns are the most common false signal. Back-to-school and Black Friday periods push both ad spend and sales up at the same time, so the chart implies your ads caused the lift when the calendar did most of the work. Reverse causality is sneakier still: a brand increases ad budget *because* sales already started climbing, which then makes the ad spend look like the cause of a trend it only followed.
 
-[Field experiments at eBay](https://www.nber.org/system/files/working_papers/w20171/w20171.pdf) found no measurable short-term benefit from ads on the company’s brand keywords. When those ads stopped, organic search captured nearly all of the displaced clicks and attributed sales in the tests.
+[Field experiments at eBay](https://faculty.haas.berkeley.edu/stadelis/Tadelis.pdf) found no measurable short-term benefit from ads on the company’s brand keywords. When those ads stopped, organic search captured nearly all of the displaced clicks and attributed sales in the tests.
 
 A dashboard answers "what happened." It cannot answer "what caused it" or "what happens if we change it" on its own, that needs a controlled test ([holdout groups](/learn/analytics/incrementality), geo experiments, incrementality tests), not a prettier chart.
 
@@ -72,7 +72,7 @@ Use this before any meeting where a dashboard number will drive a decision.
 Most dashboard mistakes are not fraud, they are a rushed builder and an unquestioning viewer. You only need to be the second person who stops rushing.
 
 <Callout type="example">
-Imagine a signup dashboard reports 45% growth in a week. If signups rose from 11 to 16, check visitor counts and the usual weekly variation before reallocating budget.
+Imagine a signup dashboard reports 45% growth in a week. If signups rose from 11 to 16, or about 45%, check visitor counts and the usual weekly variation before reallocating budget.
 </Callout>
 
 ## Key Takeaways
@@ -81,6 +81,20 @@ Imagine a signup dashboard reports 45% growth in a week. If signups rose from 11
 - Correlation on a dashboard is a hypothesis, not proof, seasonality and reverse causality fake real relationships constantly.
 - Run every high-stakes number through five questions: source, definition, timeframe, comparison, and confidence.
 - Confidence in data and actual data literacy are not the same thing, most teams have a large gap between the two, so asking "dumb" questions out loud is a strength, not a weakness.
+
+## Frequently Asked Questions
+
+### Why should a bar chart start at zero?
+
+The length of each bar represents its value. A nonzero baseline can exaggerate the apparent difference.
+
+### How can I check whether a percentage change matters?
+
+Review the original counts, the denominator, the comparison period and how variable the metric usually is.
+
+### Does a correlation on a dashboard establish a cause?
+
+Two metrics can move together for other reasons. Look for independent evidence or use a controlled comparison to test your hypothesis.
 
 <ResourceList resources={[
   { title: "How to Identify Misleading Graphs and Charts, With Examples (ThoughtSpot)", url: "https://www.thoughtspot.com/data-trends/data-visualization/how-to-identify-misleading-graphs-and-charts", type: "article", free: true },

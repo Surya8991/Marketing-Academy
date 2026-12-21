@@ -3451,7 +3451,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       companyId: "mapmyindia",
       scenario:
         "You're a marketing analyst at MapmyIndia. The quarterly report lists 12 numbers and your VP asks which ones actually predict revenue.",
-      brief: "Apply the '10x' vanity test to each metric, and use the lesson's vanity-to-KPI replacement logic where it applies.",
+      brief: "Use a hypothetical tenfold increase to check which metrics could rise without helping the business. Pair those metrics with outcomes.",
       mode: "diagnostic",
       conceptsCovered: ["What Is a KPI?", "The Vanity Metric Trap"],
       steps: [
@@ -3485,7 +3485,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "The Vanity Metric Trap",
           lessonAnchor: "the-vanity-metric-trap",
           theoryRecap:
-            "Test: 'If this number went up 10x tomorrow, would it guarantee the business grew?' If the answer is 'not necessarily,' it's a vanity metric, replace it with the metric one step closer to revenue.",
+            "Ask whether this number could grow tenfold while revenue or retention stayed flat. If it could, explain what it measures and add a second metric closer to the outcome.",
           question:
             "Apply the 10x test to app downloads, total map views, ad impressions, page views, and social followers. Which replacement KPI should sit next to each on the final report?",
           toolName: "Google Sheets",

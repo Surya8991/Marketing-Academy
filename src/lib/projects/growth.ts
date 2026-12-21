@@ -1270,14 +1270,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating the loop factor from conversion, yield, and velocity",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson defines loop factor as conversion rate x yield rate x loop velocity, multiplied together, with 1.0 as the break-even line between leaking and compounding.",
+            "The loop factor is actions per starting input × outputs per action × new inputs per output. A value below one yields smaller successive generations at unchanged rates.",
           question:
-            "Given Autoship conversion 60%, referral-yield 25%, and redemption-velocity 55%, what is the loop factor, and is this loop leaking or compounding?",
+            "In this hypothetical cohort, 60% take the action, produce 0.25 referrals per action, and redeem 55% of referrals. How many new users does each starting user generate?",
           toolName: "Google Sheets",
           where: "A sheet with one row per scenario and columns for each rate plus a computed loop-factor cell.",
           procedure: [
             "Enter three scenario rows: Conservative (55% / 20% / 45%), Base (60% / 25% / 55%), Optimistic (65% / 30% / 65%)",
-            "Multiply the three percentages in each row to get the loop factor",
+            "Multiply actions per input, referrals per action and new users per referral to get next-cycle users per starting user.",
             "Label each row leaking (<1.0), flat (=1.0), or compounding (>1.0)",
           ],
           outputSample:
@@ -1287,11 +1287,11 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Averaging the three percentages instead of multiplying them, which inflates the loop factor and hides a leaking loop.",
           interpret:
-            "Raw per-user rates on a referral loop are almost always well below 1.0 individually; the compounding case only appears once you model volume scaling across many concurrent cycles, not a single pass.",
+            "A factor below one can still contribute users. Concurrent cohorts do not change the factor, so model other acquisition and retained users separately.",
           soWhat: [
             {
               symptom: "A single-pass loop factor looks tiny and discouraging",
-              action: "Re-express the model as weekly cohorts stacking on top of each other, not one linear pass",
+              action: "Show the next generation count and estimate how many users enter independently each week.",
               effort: "30 min",
             },
           ],
@@ -1302,7 +1302,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting compounding growth from a loop factor above or below 1.0",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson's UpGrowth citation shows a loop starting at 20 users growing 10% week-over-week reaches thousands within twelve months without new spend, while a one-time campaign is dead after week one.",
+            "This is a separate sensitivity exercise. The hypothetical 10% weekly change applies to the total user base and is an input assumption, independent of the loop factor in step 1.",
           question:
             "Starting from 20,000 Autoship subscribers, project week-52 user counts at 10% weekly compounding versus flat 0% growth. What's the twelve-month gap?",
           toolName: "Google Sheets",
@@ -1313,13 +1313,13 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Chart both lines and read off the week-52 values",
           ],
           outputSample:
-            "Week 1:  20,000 (compounding) vs 20,000 (flat)\nWeek 26: ~247,000 (compounding) vs 20,000 (flat)\nWeek 52: ~3,041,000 (compounding) vs 20,000 (flat)\nGap at week 52: ~3,021,000 users, entirely from the loop, zero extra spend assumed",
+            "Week 1: 20,000 in both scenarios\nWeek 26: 216,694 versus 20,000\nWeek 52: 2,582,599 versus 20,000\nGap: 2,562,599 in a hypothetical constant-rate model",
           healthy:
             "The forecast shows the gap widening every week, not linearly, and the analyst notes this is illustrative math, not a guarantee real-world decay won't slow it.",
           unhealthy:
             "Presenting the week-52 number to leadership as a committed forecast rather than a best-case illustration of what compounding could do if the loop factor holds.",
           interpret:
-            "The gap between a compounding loop and a flat funnel is not visible for months — it looks unremarkable through week 10, which is exactly why teams give up on loops too early.",
+            "The difference depends on assumed net acquisition and retention every week. Review observed data before allocating budget based on the forecast.",
           soWhat: [
             {
               symptom: "Leadership wants to cut the loop investment after 8 weeks of unremarkable numbers",
@@ -1355,7 +1355,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 52-week compounding forecast comparing a leaking-to-compounding loop factor against a flat funnel baseline, with the single weakest rate flagged as the priority fix.",
       sampleOutput:
-        "ThredUp resale-loop forecast (excerpt)\n\nBase case: 15,000 sellers, loop factor 0.09 per pass, scaled to +8%/week across concurrent cohorts\nWeek 12: ~37,800 sellers\nWeek 52: ~712,000 sellers (modeled)\nWeakest rate: yield (only 18% of sellers list a second batch) — flagged as the first experiment",
+        "Illustrative subscription sensitivity model\nStarting users: 20,000\nFactor in base referral scenario: 0.0825\nIndependent weekly growth assumption: 10%\nWeek 52 projected users: 2,582,599 versus 20,000 flat",
       successCriteria: [
         "Loop factor is calculated by multiplying, not averaging, the three rates",
         "The 52-week forecast correctly shows exponential divergence from the flat baseline",
@@ -5647,7 +5647,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring candidate markets on demand signal, unit economics, channel availability, and regulatory friction",
           lessonAnchor: "how-growth-teams-pick-a-market",
           theoryRecap:
-            "The lesson's four-factor framework scores demand signal, unit economics fit, channel availability, and regulatory/payment friction, then ranks; the highest score is rarely the biggest market.",
+            "Compare demand, unit economics, channel availability, and regulatory or payment friction. Make the decision criteria visible.",
           question:
             "UK: high organic demand, strong purchasing power, mature wine e-commerce channels, straightforward alcohol-import licensing. Singapore: moderate demand, high purchasing power, thin direct-to-consumer wine e-commerce, complex alcohol duty structure. Germany: highest raw market size, but low organic demand signal and a strict alcohol-advertising regulatory regime. Which market ranks first?",
           toolName: "Google Sheets",
@@ -5721,9 +5721,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing payment methods, purchasing-power pricing, channel fit, and trust signals beyond translation",
           lessonAnchor: "what-actually-needs-localizing-it-is-not-the-copy",
           theoryRecap:
-            "The lesson's 'what breaks silently' audit lists every system that assumes home-market defaults, payment processor, pricing, channels, trust signals, anything not explicitly rebuilt fails without warning once growth starts working.",
+            "List systems that assume home-market defaults and test each assumption with representative customers or orders.",
           question:
-            "The plan budgets for translation only. Checkout accepts card only (Indonesia's e-wallet share is large), pricing is a flat INR-to-IDR conversion, the only acquisition channel planned is the same LinkedIn ad strategy used in India, and the case-study page features only Indian customers. Which of these is the audit's job to flag?",
+            "The fictional launch plan assumes card-only checkout, flat currency conversion, the same ads as the home market, and cases from existing customers. Which assumptions would you test first?",
           toolName: "Google Docs",
           where: "Build a 4-row audit table: system, home-market default, what's actually needed locally, risk if unaddressed.",
           procedure: [
@@ -5733,11 +5733,11 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Rate the risk if it ships unaddressed: high, medium, low",
           ],
           outputSample:
-            "MapmyIndia Indonesia Launch, What-Breaks-Silently Audit\n\nPAYMENTS: plan is card-only. Indonesia's e-wallet (GoPay, OVO) share is large among developer/startup buyers. Risk: HIGH\nPRICING: plan is flat INR-to-IDR conversion. No purchasing-power adjustment. Risk: HIGH\nCHANNELS: plan reuses the India LinkedIn strategy unchanged. Indonesian developer discovery skews more toward local dev communities and WhatsApp groups. Risk: MEDIUM\nTRUST SIGNALS: case-study page shows only Indian customers. No local proof. Risk: MEDIUM",
+            "Illustrative audit: Payments — card only. Check whether the target segment wants other payment methods. Pricing — flat conversion. Compare willingness to pay and margin. Channels — home-market LinkedIn strategy. Test local channels. Trust — home-market examples. Check which proof the audience needs.",
           healthy: "Every system gets an explicit local-requirement check before launch, gaps are named and risk-rated",
           unhealthy: "Only the docs and marketing copy get localized, payments/pricing/channels/trust ship on home-market defaults",
           interpret:
-            "None of these four gaps show up in a translation budget line, which is exactly why they fail silently instead of blocking launch outright.",
+            "A translation estimate does not cover these operating decisions. Assign each test to an owner.",
           soWhat: [
             {
               symptom: "Launch plan only line-items translation cost",
@@ -5752,9 +5752,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting revenue-at-risk from an unaddressed localization gap",
           lessonAnchor: "expansion-wins-and-failures-side-by-side",
           theoryRecap:
-            "Uber's China exit shows that solving the visible localization problem (offering a local payment option) without solving the actual friction (making it as easy as the incumbent's) still loses the market; the audit needs to translate into a forecast leadership will act on, not just a list.",
+            "A scenario model puts a number on a specific launch risk. State each assumption and compare it with the pilot before deciding how much to invest.",
           question:
-            "If e-wallet-only buyers are 45% of the addressable developer market and a card-only checkout converts them at roughly one-third the rate of card buyers, what's the rough revenue-at-risk on a projected $200K year-one Indonesia revenue?",
+            "Assume 45% of addressable revenue comes from a segment that would convert at one-third the baseline rate with card-only checkout. Estimate the revenue at risk on a hypothetical $200,000 projection.",
           toolName: "Google Sheets",
           where: "Build a simple weighted-loss estimate: segment share x conversion gap x projected revenue.",
           procedure: [
@@ -5764,7 +5764,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "State the result as a range, not a false-precision single number",
           ],
           outputSample:
-            "Revenue-at-Risk Estimate, Payments Gap Only\n\nProjected year-one Indonesia revenue: $200K\nE-wallet-preferring segment: 45% = $90K addressable\nEstimated conversion loss if card-only: ~65% of that segment\nRevenue-at-risk: ~$58K (29% of total year-one projection), from payments alone, before pricing/channel/trust gaps are added",
+            "Illustrative forecast: $200,000 × 0.45 × (1 − 1/3) = about $60,000 in projected revenue at risk, assuming the payment preference and conversion gap hold.",
           healthy: "The forecast gives leadership a number attached to inaction, not just a checklist item",
           unhealthy: "The audit stays a qualitative list, leadership deprioritizes it against harder deadlines",
           interpret:

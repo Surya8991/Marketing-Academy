@@ -6100,7 +6100,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a real 5,280-page Search Console indexing export six weeks after a migration, determine which of the four not-indexed reasons is normal settling and which needs escalation today, using the lesson's own volatility-vs-hangover thresholds.",
+        "Given a simulated 5,280-page Search Console indexing export six weeks after a migration, determine which of the four not-indexed reasons is normal settling and which needs escalation today, using the lesson's own volatility-vs-hangover thresholds.",
       companyId: "stoneco",
       scenario:
         "StoneCo just moved its merchant-education hub, Stone Educa, from a standalone subdomain to a subfolder of stone.com.br ahead of a broader Latin America merchant push. Six weeks post-launch, someone asks in standup whether the dip they're seeing is normal migration volatility or a hangover in progress. You have the Search Console indexing export to answer that.",
@@ -6110,7 +6110,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       conceptsCovered: [
         "Build a 1:1 redirect map for every indexed URL; never redirect multiple pages to one destination",
         "Leftover staging noindex tags or a robots.txt Disallow rule that was fine on staging but never got removed for production",
-        "A 10-30% dip that stabilizes within 2-6 weeks is normal volatility; still falling after 4 weeks is a hangover in progress",
+        "Assess post-migration indexing trends against the site’s baseline",
         "Use Google Search Console's Change of Address tool and add the new property alongside the old one, don't delete the old property",
       ],
       skills: ["Post-Migration Health Triage", "Search Console Trend Analysis", "Canonical Conflict Diagnosis", "Migration Volatility Thresholds"],
@@ -6210,18 +6210,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-3-crawled-not-indexed-volatility",
-          concept: "A 10-30% dip that stabilizes within 2-6 weeks is normal volatility; still falling after 4 weeks is a hangover in progress",
+          concept: "Assess post-migration indexing trends against the site’s baseline",
           lessonAnchor: "the-three-phase-migration-checklist",
           theoryRecap:
-            "The lesson's explicit threshold: normal post-launch volatility is a 10-30% dip settling within 2-6 weeks. Anything still falling after 4 weeks needs intervention now, not next quarter.",
+            "Compare the same group of URLs over time. Check whether important pages remain excluded and inspect a sample before you assign a cause.",
           question:
             "690 pages (49.7% of not-indexed, the single largest bucket) are 'Crawled, currently not indexed.' At week 6 post-launch, does a bucket this large still fall inside 'normal settling', or does it cross into hangover territory needing escalation today?",
           toolName: "Google Search Console",
           where: "Compare this week's Crawled-not-indexed count against the count logged at week 2 and week 4 post-launch.",
           procedure: [
             "Pull the week-2, week-4, and week-6 Crawled-not-indexed counts from saved exports (or Search Console's historical trend)",
-            "Compare the week-6 count against the lesson's 2-6 week normal-settling window",
-            "If the count is still the largest bucket and hasn't meaningfully shrunk by week 6, treat it as a hangover in progress",
+            "Compare the change since week 2 with the pre-migration baseline if available. Identify affected templates and important pages.",
+            "Sample affected URLs if the group remains large. Check canonical choices, crawl access and content quality.",
             "Escalate rather than wait for 'next quarter's review'",
           ],
           outputSample:
@@ -6229,15 +6229,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  Week 2:  740 pages\n" +
             "  Week 4:  705 pages\n" +
             "  Week 6:  690 pages (still 49.7% of all not-indexed pages)\n\n" +
-            "6.8% decline over 4 weeks is far short of the lesson's normal-settling pace; the bucket is still the largest one in the export at week 6.",
-          healthy: "A bucket that shrinks substantially week over week, on track to normal levels by week 6-8.",
+            "The count fell only 6.8% over four weeks. It still represents nearly half the excluded pages, so inspect a sample.",
+          healthy: "Priority pages return to the index and the remaining exclusions match pages the team meant to leave out.",
           unhealthy: "A bucket that barely moves (6.8% over a month) while still being described in standup as 'normal migration volatility.'",
           interpret:
-            "A 6.8% decline over four weeks, on a bucket that's still the single largest problem in the export, doesn't match the lesson's definition of normal settling. This is the escalation the standup conversation needed, not another 'let's keep watching it' cycle.",
+            "The export shows a decline from 740 to 690 pages. Determine how many of those 690 pages should be indexed and look for a common cause.",
           soWhat: [
             {
-              symptom: "The team has been calling this 'normal migration volatility' for six weeks without checking it against the lesson's actual thresholds",
-              action: "Present the week 2/4/6 trend in today's standup as evidence this has crossed into hangover territory",
+              symptom: "The team assumes these exclusions will clear up without checking which URLs they affect.",
+              action: "Present the weekly counts and assign someone to inspect a sample of priority URLs.",
               effort: "30 min",
             },
             {
@@ -6324,7 +6324,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Applying the same four-step triage to a different fintech's own subdomain consolidation (illustrative, TAC Security moving its research hub under the main domain): the 'Blocked by robots.txt' bucket turned out to be intentional and correctly scoped, closing that line of inquiry in ten minutes, while the Crawled-not-indexed bucket was the real problem, traced to a batch of pages that lost their original publish dates during the CMS move.",
       successCriteria: [
         "Correctly identifies the leftover robots.txt Disallow rule (412 pages, confirmed via dev team) as the single highest-priority fix",
-        "Judges the 690-page 'Crawled, currently not indexed' bucket as having crossed into hangover territory using the week 2/4/6 trend, not just its raw size",
+        "Flags the 690-page group for investigation and explains why the counts alone cannot establish recovery.",
         "Distinguishes never-mapped 404s from broken-redirect-target 404s within the 94-page bucket",
         "Connects the 182 duplicate-canonical pages to the old subdomain still resolving live, not a vague 'canonical issue'",
       ],
@@ -6341,20 +6341,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "At week 6, the 'Crawled, currently not indexed' bucket has declined only 6.8% since week 2 (740 to 690 pages) and is still the largest bucket in the export. The team has been calling this normal migration volatility. Is that assessment correct?",
         options: [
           { id: "a", label: "Yes, any dip after a migration is expected and doesn't need escalation until at least 3 months have passed", correct: false },
-          { id: "b", label: "No, the lesson's threshold is that a dip still falling or not meaningfully improving after 4 weeks is a hangover in progress needing escalation now", correct: true },
+          { id: "b", label: "No. The largest group has barely changed. Sample its priority URLs and compare them with the pre-migration baseline now.", correct: true },
           { id: "c", label: "Yes, since the bucket did shrink slightly (from 740 to 690), any decrease at all counts as normal settling", correct: false },
           { id: "d", label: "No, but the fix is to wait one more month before doing anything, since migrations typically take 8 weeks to settle", correct: false },
         ],
         explanation:
-          "The lesson sets an explicit threshold: a 10-30% dip settling within 2-6 weeks is normal, but a bucket still falling (or barely moving) after 4 weeks is a hangover in progress that needs intervention now. A 6.8% decline over four weeks on a bucket still 49.7% of the whole not-indexed total misses that threshold by a wide margin. Any nonzero shrinkage isn't the same as being on track, and waiting passively for another month contradicts the lesson's guidance to escalate once the 4-week mark is crossed without real progress.",
+          "The group shrank by 50 out of 740 pages, about 6.8%. It still accounts for nearly half the exclusions. Inspect important URLs before treating the migration as healthy.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Escalate today: the 690-page 'Crawled, currently not indexed' bucket has crossed from normal volatility into a hangover in progress by the lesson's own 4-week threshold, and needs a content-quality sample check this week. In parallel, remove the confirmed staging-leftover robots.txt Disallow rule blocking 412 pages (the single highest-priority fix, since dev has already confirmed it was never meant to reach production), close the 94-page 404 gap starting with the 70% that were never in the original redirect map, and deploy the missing 301 redirects from the old subdomain, which is still resolving live and causing the 182-page canonical conflict.",
+          "Escalate today: the 690-page 'Crawled, currently not indexed' bucket still accounts for almost half of the exclusions. Inspect a sample of priority pages this week. In parallel, remove the confirmed staging-leftover robots.txt Disallow rule blocking 412 pages (the single highest-priority fix, since dev has already confirmed it was never meant to reach production), close the 94-page 404 gap starting with the 70% that were never in the original redirect map, and deploy the missing 301 redirects from the old subdomain, which is still resolving live and causing the 182-page canonical conflict.",
       },
       commonMistakes: [
-        { mistake: "Calling any decline in a bucket's size 'on track', regardless of pace", explanation: "the lesson's threshold is about the rate and timing of the decline, not whether the number went down at all; 6.8% over four weeks on the largest bucket is a hangover, not progress." },
+        { mistake: "Calling any decline in a bucket's size 'on track', regardless of pace", explanation: "A falling count can hide important pages that remain excluded. Check those pages before closing the investigation." },
         { mistake: "Assuming a robots.txt Disallow rule is intentional without confirming with the team that wrote it", explanation: "a blanket rule blocking an entire migrated section is exactly the pattern the lesson calls the most common fatal migration mistake, and needs explicit confirmation, not an assumption either way." },
         { mistake: "Treating all 94 of the 404 pages as the same problem", explanation: "URLs never included in the redirect map at all need a different fix (add them) than URLs whose redirect target itself now 404s (fix the destination)." },
         { mistake: "Deleting the old subdomain's Search Console property once the new one is set up", explanation: "the lesson is explicit that the old property should stay registered since Google still needs to see the redirects coming from it." },

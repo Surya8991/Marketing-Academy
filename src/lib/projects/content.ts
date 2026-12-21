@@ -787,7 +787,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             },
             {
               defect:
-                "Sample size target (n=120) falls far below the lesson's minimum viable sample threshold of n=300 for B2B research.",
+                "An opt-in sample of 120 from one professional network has limited coverage. The plan should explain who can be represented and why the sample meets the goals.",
               severity: "critical",
               whyItMatters:
                 "Journalists fact-check sample sizes. A B2B study with n=120 carries an unacceptable margin of error (>8.9%) and lacks statistical significance for industry-wide claims.",
@@ -891,12 +891,12 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A methodology audit report assessing three survey proposals against B2B sample size minimums (n>=300), neutral question construction, panel screening protocols, and margin-of-error reporting standards.",
+        "A methodology audit assessing how each survey proposal recruits, measures and reports its population and uncertainty.",
       sampleOutput:
         "Audit Summary: CX Industry Research Specimen Review (Client: Zendesk)\n\n" +
         "Specimen 1 (Agent Burnout Survey Draft): REJECTED\n" +
         "- Critical Defect: Leading question framing ('How much time do you waste...').\n" +
-        "- Critical Defect: Sample size n=85 is below n=300 B2B threshold (Margin of error: ±10.6%).\n" +
+        "- Critical defect: The recruitment and sample plan do not justify the precision claimed for the full B2B population.\n" +
         "- Action: Rewrite with neutral multi-select categorical choices and expand panel to n=350.\n\n" +
         "Specimen 2 (Global Response Time Poll): REJECTED\n" +
         "- Critical Defect: Unscreened open-web poll; extreme outliers (e.g. 5,000 hr FRT) skewing arithmetic mean.\n" +
@@ -905,7 +905,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         "- Validated: n=620 verified IT leaders, neutral single-select question framing, explicit ±3.9% margin of error, full methodology disclosure.",
       successCriteria: [
         "Identifies all leading and unbalanced question framing in Proposal A",
-        "Flags the sample size violation below n=300 B2B threshold",
+        "Checks sampling coverage and whether precision is supported for the planned comparisons",
         "Recognizes uncleaned outliers and open-poll sampling bias in Proposal B",
         "Correctly validates Proposal C as compliant with publication methodology standards",
       ],
@@ -947,7 +947,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Select the primary research format: an Annual Benchmark Report focused on AI adoption, response times, and team headcount in customer support.",
             "Establish the target audience criteria: B2B Support Managers, CX Directors, and Helpdesk Admins at companies with 20–2,000 employees.",
-            "Define the minimum viable sample size: n=400 qualified completes to ensure statistical validity (exceeding the n=300 B2B threshold).",
+            "Set an exercise target of 400 qualified completes and explain whether the sampling design supports the proposed comparisons.",
             "Formulate the lead newsworthy hypothesis: 'Are support teams using generative AI seeing measurable ticket deflation or are they redeploying saved hours into complex omnichannel escalations?'",
           ],
           outputSample:

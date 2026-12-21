@@ -8,15 +8,15 @@ export const lessonMeta = {
 
 # The Welcome Series
 
-A welcome series is an automated sequence of emails sent to new subscribers in the days right after they join your list. Unlike a single welcome email, a series uses multiple touchpoints to introduce your brand, build trust, set expectations, and nudge the subscriber toward a first purchase or meaningful action. "Automated" is the key word: once you set it up, every new subscriber receives the same carefully crafted journey without any manual effort from your team.
+A welcome series is an automated set of emails sent after signup. It can deliver a promised resource, help the subscriber use it and introduce the next relevant step. The later messages can change based on what the subscriber does.
 
 ## Quick Summary
 
 - Start with what the subscriber requested.
 - Give each follow-up a distinct job.
-- Send Email 1 within 5 minutes of signup while attention is at its peak.
-- Use Email 1 to welcome, Email 2 to build trust, Email 3 to convert.
-- Add a conditional split so buyers automatically skip the discount email.
+- Deliver the promised resource promptly.
+- Choose the number of follow-ups to fit the task.
+- Check for purchases before offering a first-order discount.
 
 ## Why Welcome Emails Are Special
 
@@ -34,12 +34,12 @@ One message may be enough to deliver a template. A series gives you room to help
 - Next, demonstrate one useful feature.
 - Finally, ask whether the reader needs help with a related task.
 
-Think of it this way: a single email is a hello. A series is a relationship.
+Test whether follow-ups help the subscriber use what they requested.
 
 ## Real-World Results
 
 <Callout type="example">
-In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent.
+In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity on its platform, automated messages accounted for 2% of email volume and 37% of sales attributed to email. The report includes multiple kinds of flows and does not compare one welcome email with several.
 </Callout>
 
 <Callout type="example">
@@ -48,36 +48,36 @@ To test your own welcome flow, randomly assign subscribers to one useful welcome
 
 ## How the Series Works
 
-The standard welcome series structure (based on Klaviyo's analysis of thousands of ecommerce accounts) is three emails delivered over seven days. For B2B or content brands, four to six emails spaced two to three days apart is common. Here is the framework high-performing brands follow:
+The following seven-day sequence is an illustrative starting point. Use the signup promise and customer action to decide which steps you need.
 
-**Email 1, Immediate (within 5 minutes of signup)**
-Confirm the subscription, deliver any promised incentive (a discount code, lead magnet, or free guide), and introduce your brand in one or two sentences. Keep it short. This is not the email to sell. It is the email to say "you are in the right place."
+**Email 1, After signup**
+Confirm the subscription and deliver the promised incentive or resource. Introduce your brand briefly if it helps the reader understand what comes next.
 
-[Subject line](/learn/email/subject-lines) patterns that work: "Here's your [X]% off code," "Welcome, here's where to start," "You're in. Here's what happens next."
+Try a [subject line](/learn/email/subject-lines) that names what the reader requested, such as “Your download is ready.”
 
 **Email 2, Day 2 or 3**
-Tell your brand story or address the subscriber's core problem. This is the "why we exist" email. Include social proof (reviews, press mentions, customer numbers) to build credibility. A good Email 2 answers the unspoken question every new subscriber has: "Can I actually trust these people?"
+Show a practical way to use the download or answer a question readers often have before they try the product.
 
 Use the second email to show a specific decision that illustrates your brand values.
 
 **Email 3, Day 5 to 7**
-Convert. Restate the offer (if there is one), add urgency, and make the call to action unmissable. Use single-use, personalized discount codes generated per subscriber rather than a shared code that can leak onto coupon sites.
+If the subscriber is still eligible, show a relevant next step. If an offer really expires, state when. Check the rules on any code and account for people who already bought.
 
 <VerticalFlow
   title="The welcome series"
   icon="Send"
   nodes={{
     "A": "New subscriber joins",
-    "B": "Email 1: Welcome + Incentive\nSend within 5 minutes",
+    "B": "Email 1: Welcome + promised resource",
     "C": "Already purchased?",
     "D": "Skip to customer flow",
-    "E": "Email 2: Brand Story + Social Proof\nDay 2 to 3",
-    "F": "Opened Email 2?",
-    "G": "Resend with new subject line\n24 hours later",
-    "H": "Email 3: Offer + Urgency\nDay 5 to 7",
+    "E": "Email 2: Explain a useful next step",
+    "F": "Still eligible for the offer?",
+    "G": "Skip the offer",
+    "H": "Email 3: Relevant offer or next step",
     "I": "Converted?",
     "J": "Exit: Move to customer flow",
-    "K": "Exit: Add to re-engagement segment"
+    "K": "Exit: End welcome sequence"
   }}
   decisions={["C","F","I"]}
   edges={[
@@ -88,7 +88,7 @@ Convert. Restate the offer (if there is one), add urgency, and make the call to 
     ["E","F"],
     ["F","G","No"],
     ["F","H","Yes"],
-    ["G","H"],
+    ["G","K"],
     ["H","I"],
     ["I","J","Yes"],
     ["I","K","No"]
@@ -97,7 +97,7 @@ Convert. Restate the offer (if there is one), add urgency, and make the call to 
 
 ## Conditional Splits: The Feature Most Brands Ignore
 
-A conditional split (a branch in your automation that sends different emails based on what a subscriber did) is the single highest-impact feature in a welcome series. Every major platform supports it: Klaviyo, Mailchimp, ActiveCampaign, ConvertKit.
+A conditional split sends a subscriber down different paths depending on a condition, such as whether they already placed an order.
 
 The most useful splits to add:
 
@@ -107,9 +107,9 @@ The most useful splits to add:
 
 ## Subject Line Strategy
 
-Welcome email subject lines should be direct and expectation-setting. Avoid clickbait. The subscriber already opted in, they do not need to be tricked into opening. Keep subject lines to around 7 words. Personalize by acquisition source (how they found you) rather than just their first name.
+Use the subject line to identify what the email contains. Mention the signup offer if it helps the subscriber recognize the message.
 
-High-performing subject line patterns from 2024-2025:
+Example subject lines follow.
 - "Here's what to expect from us"
 - "Your [X]% off code is inside"
 - "Welcome, here's where to start"
@@ -117,7 +117,7 @@ High-performing subject line patterns from 2024-2025:
 
 ## Why This Also Protects Your Deliverability
 
-Deliverability (whether your emails land in the inbox or get sent to spam) is determined partly by how Gmail and Outlook rate your [sender reputation](/learn/email/deliverability). A subscriber who opens and clicks your welcome email signals to those inbox providers that your mail is wanted. That early positive signal protects all your future sends, not just the welcome series.
+Deliverability describes whether mail reaches the inbox. [Google’s sender guidance](https://support.google.com/mail/answer/81126) explains that frequent spam reports can affect future placement in personal Gmail accounts. Monitor complaints and support easy unsubscribing.
 
 Review clicks, replies and orders before deciding whether to re-engage a subscriber.
 
@@ -125,31 +125,45 @@ Review clicks, replies and orders before deciding whether to re-engage a subscri
 
 Use this sample schedule as a starting test. Change the timing if the promised benefit needs to arrive sooner.
 
-- Email 1: Within 5 minutes of signup (use trigger-based sending, not batch delivery)
-- Email 2: 2 to 3 days after Email 1
-- Email 3: 5 to 7 days after signup
+- Email 1: When the subscriber joins and is eligible.
+- Email 2: Two or three days after the first message in this exercise.
+- Email 3: Five to seven days after signup in this exercise.
 
-During the welcome series, suppress these subscribers from your regular campaign sends. You do not want to confuse someone mid-welcome-flow with an unrelated promotional blast.
+Check for overlap with other sends and avoid contacting people about the same topic twice.
 
 ## Common Mistakes to Avoid
 
 <Callout type="warning">
-**Mistake 1: Sending only one email.** The data is unambiguous: a series of three outperforms a single welcome email on every metric. One email is a hello. Three emails build the kind of familiarity that drives purchases.
+**Mistake 1: Adding messages without a job.** Test the follow-ups against a single useful welcome email.
 
-**Mistake 2: Putting the discount in Email 1 and stopping there.** If your entire welcome strategy is "give them 10% off immediately," you are training subscribers to wait for discounts and skipping the brand-building that creates loyal customers. Deal-hunters take the code and unsubscribe, hurting your list quality with no long-term value. Reserve the discount for Email 3 after you have had a chance to tell your story.
+**Mistake 2: Delaying a promised reward.** If you offered a discount at signup, deliver it as promised.
 
-**Mistake 3: Sending your welcome series AND your regular campaigns at the same time.** New subscribers will receive a disjointed mix of onboarding and promotional content. Suppress them from regular sends until the series is complete.
+**Mistake 3: Overlapping sends.** Check the total volume a new subscriber receives across campaigns.
 
-**Mistake 4: Using a shared discount code.** A single code that goes to every subscriber will end up on coupon aggregator sites within days. Use single-use codes generated per subscriber, every major email platform supports this.
+**Mistake 4: Ignoring code rules.** Check expiry, eligibility and whether the code can be shared before launch.
 </Callout>
 
 ## The One-Line Takeaway
 
-**A three-email welcome series set up once converts strangers into customers every single day, without you ever touching it again.**
+Deliver the signup promise first. Review eligibility and measure whether each follow-up helps someone take the next step.
+
+## Frequently Asked Questions
+
+### What should the first welcome email include?
+
+Confirm the signup and deliver the promised resource, offer or instructions. Make it easy to find what the person asked for.
+
+### When should subscribers skip a welcome offer?
+
+Check whether they already purchased, opted out or no longer qualify. Test the branch before going live.
+
+### Is a welcome series better than one email?
+
+Test one useful welcome email against the same email plus follow-ups. Compare a meaningful action such as first purchases per subscriber.
 
 <ResourceList resources={[
-  { title: "Klaviyo: Welcome Email Examples and Best Practices", url: "https://www.klaviyo.com/blog/welcome-email-examples", type: "article", free: true, note: "Data-backed guide from Klaviyo's analysis of thousands of ecommerce welcome flows, with 2025 benchmarks" },
-  { title: "Omnisend: Best Welcome Email Examples (with Real Metrics)", url: "https://www.omnisend.com/blog/best-welcome-emails/", type: "article", free: true, note: "Includes Island Olive Oil case study with 3,274% revenue lift per email" },
+  { title: "Klaviyo: Create a welcome series", url: "https://help.klaviyo.com/hc/en-us/articles/115002775172", type: "docs", free: true },
+  { title: "Omnisend’s 2025 ecommerce marketing report", url: "https://www.omnisend.com/2025-ecommerce-marketing-report/", type: "article", free: true },
   { title: "HubSpot Academy: Email Marketing Certification (Free)", url: "https://academy.hubspot.com/courses/email-marketing", type: "course", free: true, note: "Free certification covering welcome series, automation, and segmentation" },
   { title: "Mailmodo: 10+ Key Welcome Email Statistics", url: "https://www.mailmodo.com/guides/welcome-email-statistics/", type: "article", free: true, note: "Curated stats on open rates, revenue, and timing for welcome emails" },
   { title: "InboxArmy: Welcome Email Series Best Practices (2025 Guide)", url: "https://www.inboxarmy.com/blog/welcome-email-series/", type: "article", free: true, note: "Practical breakdown of welcome series structure with real brand examples" },

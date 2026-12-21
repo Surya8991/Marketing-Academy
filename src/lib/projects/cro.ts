@@ -2561,24 +2561,24 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Traffic threshold for reliable MVT testing",
           lessonAnchor: "traffic-the-deciding-factor",
           theoryRecap:
-            "The lesson states only 9% of businesses have enough traffic for reliable MVT, and gives a rough guideline: default to A/B under 50,000 monthly visitors, and MVT needs 100k+ monthly visitors to the specific page to give each combination a fair shot.",
+            "Estimate eligible sample per combination and compare it with the requirement for the planned effects.",
           question:
-            "The Snowflake trial-signup page gets 62,000 monthly visitors. Testing 3 elements at 2 variants each creates 8 combinations. Does this page clear the traffic bar for MVT?",
+            "The exercise assumes 62,000 eligible visitors in one month and a required sample of 10,000 per combination. Does an eight-cell design meet the requirement?",
           toolName: "Google Sheets",
           where: "Build a small worksheet with total monthly traffic and combination count as inputs.",
           procedure: [
             "Enter 62,000 monthly visitors and 8 combinations (2^3) as input cells",
             "Divide 62,000 by 8 to get visitors-per-combination-per-month",
-            "Compare that per-combination figure against the lesson's A/B guideline (1,000-5,000 visitors per variant per week, roughly 4,000-20,000/month) as a rough proxy for whether each combination gets enough traffic",
+            "Compare 7,750 visitors per cell with the assumed requirement of 10,000 per cell within one month.",
           ],
           outputSample:
-            "Traffic check, signup page\n  Monthly traffic:     62,000\n  Combinations (2^3):  8\n  Per-combination/mo:  7,750\n  A/B-equivalent floor: ~4,000-20,000/mo per variant\n  Verdict: below the 100k MVT floor from the lesson, and per-combination volume is thin",
-          healthy: "The 62,000 monthly figure is correctly flagged as short of the lesson's 100k MVT threshold, before any combination math is even needed.",
+            "Traffic check\n62,000 / 8 = 7,750 per cell in one month.\nThe assumed 10,000 per cell requires 80,000 visitors overall, so the design does not fit the one-month window.",
+          healthy: "Uses the assumed requirement of 10,000 per cell to find a total shortfall of 18,000 eligible visitors.",
           unhealthy: "Proceeding to design the MVT anyway because 62,000 'sounds like a lot of traffic'.",
-          interpret: "62,000 is well under the 100k+ threshold the lesson sets for reliable MVT; this page should default to A/B testing per the guideline.",
+          interpret: "Shorten the design, lengthen the test or choose a comparison that fits the window.",
           soWhat: [
             {
-              symptom: "A team wants to run MVT on a page under 100k monthly visitors",
+              symptom: "The planned factorial test needs more visitors than the window allows",
               action: "Recommend sequenced A/B tests instead, and revisit MVT once traffic grows",
               effort: "30 min",
             },
@@ -2590,7 +2590,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Combination explosion calculation and staged testing when traffic falls short",
           lessonAnchor: "when-to-use-multivariate-testing",
           theoryRecap:
-            "The lesson's decision flowchart routes any page under the 100k/month threshold to A/B testing, and its Common Mistakes section warns against running MVT on a page that hasn't already been validated as converting well.",
+            "The flowchart checks sample size for the comparisons you need. Test the most decision-relevant contrast first if resources cannot support the full design.",
           question:
             "Given the Step 1 verdict, what should the growth team actually run this quarter, and in what order?",
           toolName: "Google Sheets",
@@ -2601,13 +2601,13 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
             "Sequence them: headline first (biggest concept-level lever), then CTA copy, then hero image",
           ],
           outputSample:
-            "Recommended sequence\n  1. Headline A/B test (4 weeks, biggest expected lever)\n  2. CTA copy A/B test (3 weeks)\n  3. Hero image A/B test (3 weeks)\n  Revisit MVT once monthly traffic to this page passes 100,000",
+            "Example sequence\n1. Check the sample needed for a headline comparison.\n2. Compare CTA copy and another candidate only when each comparison can be powered.",
           healthy: "The recommendation sequences 3 separate A/B tests instead of one underpowered 8-way MVT.",
           unhealthy: "Compressing all 3 elements into one MVT to 'save time', producing 8 combinations with ~7,750 visitors each.",
-          interpret: "At this traffic level, three sequential A/B tests each get full statistical power; one MVT would starve every combination of sample.",
+          interpret: "Sequential tests can answer simpler questions, but calculate the required sample for each one separately.",
           soWhat: [
             {
-              symptom: "Three or more elements proposed for one test on a sub-100k-traffic page",
+              symptom: "The proposed comparison needs more eligible traffic than the test window provides",
               action: "Split into a sequenced A/B roadmap and revisit MVT once traffic grows",
               effort: "half day",
             },
@@ -2628,7 +2628,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "VWO",
-            role: "Native MVT combination builder, worth adopting once traffic clears the 100k threshold",
+            role: "Build factorial combinations when sample requirements can be met",
             why: "Automates combination generation and traffic split once MVT is actually justified",
             required: false,
             fallback: "Sequenced A/B tests in the same platform's standard split-test builder",
@@ -2638,10 +2638,10 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A decision memo recommending A/B testing over MVT for the current traffic level, with a sequenced 3-test roadmap.",
       sampleOutput:
-        "Adyen merchant-dashboard onboarding page, A/B vs MVT decision memo (excerpt)\n\nMonthly traffic: 41,000 -> below the 50k A/B-default threshold in the lesson\nRecommendation: single-variant A/B test on the strongest hypothesis (progress-bar redesign) only, MVT not viable at this traffic level.",
+        "Hypothetical Adyen example\nEligible monthly traffic is 41,000. At an assumed target of 10,000 participants per cell, eight combinations require 80,000. Evaluate a simpler A/B test or a longer window.",
       successCriteria: [
         "Correctly computes combinations (2^3 = 8) and per-combination monthly traffic",
-        "Correctly applies the 100k monthly visitor threshold to reject MVT for this page",
+        "Compares the required total sample with eligible visitors in the decision window",
         "Recommends a sequenced A/B roadmap rather than a single underpowered MVT",
       ],
       portfolioReady: true,
@@ -2658,7 +2658,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       companyId: "adyen",
       scenario:
         "Adyen's pricing page converts well and gets 180,000 monthly visitors. The team wants to test headline, CTA button color, pricing-table layout, and hero graphic all at once.",
-      brief: "Forecast the combination count and runtime for the full design, then check it against the lesson's combination cap guidance.",
+      brief: "Forecast the combination count and runtime for the full design using an explicit sample assumption.",
       mode: "calibration",
       conceptsCovered: [
         "Full factorial combination growth calculation for multivariate tests",
@@ -2672,22 +2672,22 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson notes a full factorial MVT with 3 elements at 2 variants each creates 8 combinations (2x2x2), and 4 elements at 2 variants each creates 16, with traffic requirements growing fast as elements are added.",
           question:
-            "The team wants 4 elements at 2 variants each. The lesson's own decision flowchart caps recommended combinations at 16. Does the full 4-element design clear or blow past that cap?",
+            "The team wants four elements and two levels per element. How many cells does a full-factorial test need, and how would dropping one element change that?",
           toolName: "Google Sheets",
           where: "Build a combination-count table listing each element count option and its resulting combinations.",
           procedure: [
             "Calculate 2^4 for the full 4-element design",
             "Calculate 2^3 for a reduced 3-element design (dropping the lowest-impact element) as a comparison row",
-            "Flag which option sits at or under the flowchart's 16-combination cap",
+            "Compare the sample requirements of the eight-cell and sixteen-cell options.",
           ],
           outputSample:
-            "Combination forecast\n  4 elements x 2 variants = 2^4 = 16 combinations  (exactly at the cap)\n  3 elements x 2 variants = 2^3 = 8 combinations   (well under the cap)",
-          healthy: "The 16-combination result is checked directly against the flowchart's cap rather than assumed to be fine because 'it's just 4 things'.",
+            "Four elements with two levels yield 16 combinations. Three elements with two levels yield eight.",
+          healthy: "Checks both combination counts against the planned sample.",
           unhealthy: "Adding a 5th element later without re-running this calculation, silently pushing the design to 32 combinations.",
-          interpret: "16 combinations sits exactly at the lesson's recommended ceiling; it's forecastable, but any additional element or variant pushes the design past what the flowchart recommends.",
+          interpret: "The sixteen-cell design needs twice the total sample of the eight-cell design if the required sample per cell is the same.",
           soWhat: [
             {
-              symptom: "A proposed MVT design sits at or above 16 combinations",
+              symptom: "The full design would exceed the available traffic or QA capacity",
               action: "Cap the design at the current element count, or drop an element before finalizing scope",
               effort: "30 min",
             },
@@ -2699,25 +2699,25 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting MVT sample size and runtime against the combination cap guideline",
           lessonAnchor: "traffic-the-deciding-factor",
           theoryRecap:
-            "The lesson's rough guideline is that an 8-combination MVT needs roughly 8 times the per-variant traffic of a 2-variant A/B test to give each combination a fair shot; a 16-combination design needs roughly double that again.",
+            "Under a fixed per-cell sample assumption, total sample is the cell count multiplied by that sample.",
           question:
-            "With 180,000 monthly visitors and a 16-combination design, roughly how many weeks should the team forecast, using the lesson's A/B baseline of 1,000-5,000 visitors per variant per week?",
+            "Assume 180,000 eligible monthly visitors and 10,000 participants needed per cell. Estimate runtime for a sixteen-cell design.",
           toolName: "Google Sheets",
-          where: "Same sheet, add a runtime forecast row using the 8x-per-8-combinations multiplier.",
+          where: "Add a runtime forecast using total required sample and eligible weekly traffic.",
           procedure: [
-            "Take the lesson's A/B weekly baseline (1,000-5,000 visitors per variant) as the per-combination target for a fair test",
-            "Multiply by 16 combinations to get the total weekly traffic needed",
-            "Divide the page's monthly traffic (180,000, roughly 41,500/week) by that total to forecast weeks required",
+            "Start with the exercise assumption of 10,000 participants per cell.",
+            "Multiply by 16 cells to get a target of 160,000 participants.",
+            "Divide the required sample by approximately 41,500 eligible participants per week.",
           ],
           outputSample:
-            "Runtime forecast, 16-combination design\n  Per-combination weekly target: 1,000-5,000\n  Total weekly need (x16):        16,000-80,000\n  Actual weekly traffic:          ~41,500\n  Forecast: within range at the low end, but tight at the high end -> plan for 8-10 weeks, not the 2-4 weeks a single A/B test would take",
-          healthy: "The team sets an 8-10 week runtime expectation upfront and communicates it before launch.",
+            "Required sample: 160,000\nEligible visitors: approximately 41,500 per week\nEstimated time to reach the sample: about 3.9 weeks, before accounting for any additional observation window.",
+          healthy: "Reports approximately four weeks to reach the assumed sample and states the inputs.",
           unhealthy: "Promising stakeholders a 3-week timeline because that's how long the last A/B test took, without redoing the math for 16 combinations.",
-          interpret: "16 combinations at this traffic level is feasible but slow, months not weeks, which matches the lesson's warning that MVT time-to-significance is measured in months on most sites.",
+          interpret: "This is a sample-based runtime estimate. Recalculate if traffic, allocation or sample needs change.",
           soWhat: [
             {
               symptom: "Stakeholders expect an MVT to finish on an A/B test timeline",
-              action: "Set explicit 8-10 week runtime expectations in the kickoff doc before launch",
+              action: "Publish the assumptions and estimated runtime in the kickoff document",
               effort: "5 min",
             },
           ],

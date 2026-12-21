@@ -4213,7 +4213,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Waterfall enrichment provider sequencing",
           lessonAnchor: "clay-deep-dive-waterfall-enrichment",
           theoryRecap:
-            "The lesson's waterfall deep-dive chains providers instead of relying on one: try Apollo first, then Hunter, then Clearbit, and so on, paying only on a successful hit, so coverage climbs from a typical single-provider 30% toward 80%+ without proportionally climbing cost.",
+            "Try one provider at a time and stop after a valid match. Measure the new contacts each provider adds and the cost of those matches. Check how each contract bills for unsuccessful lookups.",
           question:
             "On a 2,500-contact list run through 5 providers in sequence, blended coverage lands at 72.8% but one provider is barely moving the needle at a steep price. Which provider gets cut, and what does keeping it actually cost?",
           toolName: "Google Sheets",
@@ -4319,7 +4319,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Score-decay-aware routing thresholds",
           lessonAnchor: "signal-based-outbound-the-core-workflow",
           theoryRecap:
-            "The lesson's routing logic sends a 70+ score directly to an AE's queue with a Slack alert, 40-69 triggers an automated SDR sequence, and below 40 goes to nurture — and time from signal to outreach under 2 hours consistently outperforms next-day sending by 3-4x in reply rate.",
+            "For this simulation, scores of 70 or higher go to the AE queue, 40–69 to SDR review, and lower scores to nurture. The two-hour flag is an exercise assumption.",
           question:
             "Applying a 20%-per-week decay to each account's raw score and freshest signal age, which accounts move tiers, and which ones need a Slack alert for outreach inside 2 hours?",
           toolName: "Google Sheets",

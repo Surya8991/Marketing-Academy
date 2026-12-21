@@ -11,10 +11,10 @@ A friction audit finds where people struggle to finish a task and tests ways to 
 ## Quick Summary
 
 - A friction audit maps every step in your funnel and identifies where users drop off, slow down, or rage-click their way out
-- [Baymard’s analysis of 50 studies](https://baymard.com/blog/cart-abandonment-rate) puts average cart abandonment at 70.22%. Your own checkout data will tell you where to investigate.
+- [Baymard](https://baymard.com/blog/cart-abandonment-rate) reports 70.22% as the unweighted average of 50 cart-abandonment studies published between 2006 and 2025. Use your own checkout data to choose where to investigate.
 - Check for unexpected costs, forced account creation and complicated checkout steps.
 - The process combines quantitative data (where people drop) with qualitative research (why they drop)
-- Fixing friction is almost always cheaper than buying more traffic to replace lost conversions
+- Compare the cost of fixing a problem with the value of the orders it might help recover.
 
 ## What It Actually Is
 
@@ -29,7 +29,7 @@ The output is a prioritized list: friction points ranked by how many users they 
 Start with two different measures. One describes what shoppers do, and the other describes the quality of the interface.
 
 - **Cart abandonment.** Baymard’s average combines 50 studies. Some shoppers are simply comparing prices, so only part of that loss may be recoverable.
-- **Checkout usability.** [Baymard’s 2026 benchmark](https://baymard.com/blog/current-state-of-checkout-ux) rated 59% of desktop and mobile sites mediocre or worse for checkout. That percentage describes sites, not shoppers.
+- **Checkout usability.** [Baymard’s 2026 benchmark](https://baymard.com/research-articles/current-state-of-checkout-ux) rated 59% of desktop and mobile sites mediocre or worse for checkout. That percentage describes sites, not shoppers.
 - **Your next step.** Compare your own mobile and desktop completion rates, then inspect the step with the largest gap.
 
 Use these questions to diagnose a drop in your own funnel.
@@ -53,7 +53,7 @@ A friction audit is most urgent when:
 - Users are completing sign-up but not activating, the friction is post-signup, not pre-signup
 
 <Callout type="info">
-The friction audit does not care how beautiful your design is. It only cares whether users can complete the goal without unnecessary effort. A plain, well-structured checkout outperforms a beautiful one with hidden costs every time.
+An audit tests whether a change helps people complete a task. For example, showing the total earlier may help shoppers decide whether to continue.
 </Callout>
 
 ## How It Works: The 6-Step Playbook
@@ -92,19 +92,19 @@ Write out every single step from first touch to goal completion. Include pages, 
 
 ### Step 2: Pull Drop-off Data
 
-Use GA4 Funnel Exploration or your analytics tool to find which steps lose the most users. Sort by absolute number of exits, not just percentage. A step that loses 5,000 users at 30% is more important than one that loses 50 users at 60%.
+Use GA4 Funnel Exploration or your analytics tool to find where people leave. A step with 5,000 exits at 30% affects more people than a step with 50 exits at 60%. Consider how many exits are preventable and how close each step is to the outcome.
 
 ### Step 3: Watch Session Recordings
 
 <InAction
   concept="Session Recordings"
   companyName="CCV Shop"
-  where="CCV Shop's own ecommerce software marketing site, plus the storefronts it hosts for customers"
+  where="CCV Shop's software marketing website"
   why="Analytics showed where visitors dropped off but not why, so the team needed to watch real sessions to find the cause"
   what="Combined Hotjar heatmaps to see aggregate click and scroll behavior with individual session recordings to watch how people actually interacted with each landing page across different browsers and screen resolutions, which surfaced small software bugs they had never noticed"
-  benefit="Conversion rate rose 38%, from 1.3% to 1.8%, bringing them close to their 2% target"
+  benefit="Hotjar reports that conversion on CCV Shop's marketing site rose from 1.3% to 1.8% after changes informed by the research"
   timeframe="Not disclosed in the published case study"
-  date="2023"
+  date="Undated case study"
   source="https://www.hotjar.com/customers/ccv/"
 />
 
@@ -128,12 +128,12 @@ Compile every friction point you found across all sources into one list. Each it
   concept="Prioritize by Impact and Effort"
   companyName="PayU"
   where="PayU's checkout page, an Indian fintech company processing online payments"
-  why="The team wanted to reduce checkout drop-offs but had only quantitative data, no insight into why users were leaving"
-  what="Combined heatmaps and session recordings on the checkout page, found that requiring both an email and a phone number was causing friction since many customers lacked an email address, then ran an A/B test removing the email field, a high-impact, low-effort fix"
-  benefit="Checkout rate increased 6%"
+  why="The team investigated a drop-off during checkout"
+  what="PayU tested removing the email address field after using form analytics to investigate the checkout"
+  benefit="Wingify reports a 5.8% improvement over the control, rounded to 6% in its headline"
   timeframe="Not disclosed in the published case study"
-  date="2024"
-  source="https://vwo.com/success-stories/payu/"
+  date="Undated case study"
+  source="https://wingify.com/success-stories/payu/"
 />
 
 Score each item on two axes: severity (how many users it affects and how badly) and ease of fixing (a label copy change vs. a backend rebuild). Plot them on a 2x2 grid. High severity, easy fix: do it immediately. High severity, hard fix: schedule it. Low severity, easy fix: batch it. Low severity, hard fix: skip it for now.
@@ -146,23 +146,15 @@ Start with the step that has the highest absolute drop-off in raw users, not the
 
 ### Expedia: $12 Million From One Deleted Field
 
-In 2010, Expedia ran a friction audit on their hotel booking checkout and found an optional "Company Name" field. Users were entering their company name in the billing address field instead of their personal name, which caused payment failures. This single optional field, that almost no user needed, was creating a cascade of errors downstream. Removing it recovered an estimated $12 million in annual revenue. No redesign, no new ad spend, no new traffic.
-
-<Callout type="example" title="Expedia: $12M from Removing One Form Field">
-The Expedia example is not just a good story. It is a proof of concept for the entire friction audit methodology. An audit turned up a problem that no amount of traffic growth would have solved. The fix took a developer less than a day. The payoff was eight figures per year. That ratio, small fix, massive return, is what makes friction audits one of the highest-ROI activities in marketing.
-</Callout>
+In a [2010 account quoting Expedia’s Joe Megibow](https://www.usabilitycounts.com/2010/11/29/silicon-com-expedia-on-how-one-extra-data-field-can-cost-12-million/), some shoppers entered their bank name in an optional Company field. Megibow attributed an estimated $12 million in annual profit to removing the field. The account gives no controlled comparison.
 
 ### Harrods: 1,000 Monthly Conversions From a Missing Error Message
 
-Harrods used Contentsquare to run a friction audit on their checkout form and payment page. They discovered a missed error message on a form field: when users entered something incorrectly, they were not told what went wrong or how to fix it. The form just silently failed. This single missing error message was causing approximately 1,000 lost conversions per month. Surfacing the error message with clear copy fixed the drop-off entirely.
-
-<Callout type="example" title="Harrods: 1,000 Monthly Conversions From a Missing Error Message">
-Harrods was not losing those conversions because users did not want to buy. They were losing them because users did not know what had gone wrong. Friction audits surface exactly this type of invisible problem, issues that do not show up in top-line metrics until you watch real people try to complete the task.
-</Callout>
+[Contentsquare's account](https://contentsquare.com/customers/harrods/) describes a payment error message appearing out of view while shoppers kept clicking. The vendor estimated about 1,000 missed monthly conversions associated with the issue. The estimate describes the size of the problem before the fix.
 
 ### The Counter-Intuitive Case: When Removing Fields Hurts
 
-One case documented by Venture Harbour found that reducing [form fields](/learn/cro/form-optimization) for a client led to a 14% drop in conversions. Shorter form = worse performance. Why? The removed fields helped users feel they were providing enough information to get something valuable in return. This is a critical lesson: friction audits identify candidates for testing, not guaranteed fixes. Always A/B test before declaring a friction point solved.
+A [form field](/learn/cro/form-optimization) may help shoppers see why a quote requires a piece of information. Test whether a shorter version affects both completion and the usefulness of the resulting requests.
 
 ## Common Mistakes
 
@@ -186,6 +178,20 @@ One case documented by Venture Harbour found that reducing [form fields](/learn/
 - Prioritize by impact times ease: high-impact, easy fixes go first and often deliver outsized returns for minimal effort
 - Always test changes in isolation, you cannot learn what worked if you change five things at once
 - Run friction audits quarterly, not once, your funnel evolves and new friction accumulates constantly
+
+## Frequently Asked Questions
+
+### What is a friction audit?
+
+It maps the steps in a user journey and collects evidence about obstacles people encounter.
+
+### Should I rank friction by the drop-off rate alone?
+
+Consider the number of people affected, the cause of the exits and how close the step is to the outcome.
+
+### How can I check whether a proposed fix works?
+
+Define success before making the change, then compare the completion rate and relevant guardrails in a controlled test.
 
 <ResourceList resources={[
   { title: "Baymard Institute - Cart Abandonment Rate Statistics", url: "https://baymard.com/lists/cart-abandonment-rate", type: "article", free: true, note: "The most cited and continuously updated source for ecommerce abandonment data" },

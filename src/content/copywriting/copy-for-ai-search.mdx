@@ -1,14 +1,12 @@
 export const lessonMeta = {
   title: "Writing for AI Search: Copy That Gets Cited by ChatGPT and Perplexity",
   level: "Intermediate",
-  summary: "Learn how to structure and write content that AI search engines cite, prioritizing answers over keywords.",
+  summary: "Write clear answers with checkable evidence and measure when search tools mention or cite them.",
 };
 
 ## The AI Search Citation Shift
 
-[AI search engines](/learn/ai-marketing/ai-search-ranking) like ChatGPT Search, Perplexity, Google AI Overviews, and Bing Copilot don't rank pages the way Google does. Instead, they extract and cite the most authoritative, clearly structured, factually specific sources to answer user queries. Your job as a copywriter isn't to game a keyword algorithm anymore, it's to make your content impossible to overlook when an AI model searches for answers.
-
-This is a fundamental shift from the past 15 years of SEO writing. A blog post that buries the actual answer in paragraph three behind 200 words of introduction may still rank on Google, but an AI search engine will skip right past it.
+An AI-powered search result can summarize multiple sources and link to some of them. Make the answer easy for a reader to check by including the relevant definition, assumptions and source.
 
 ## Answer-First Writing: The Core Principle
 
@@ -17,68 +15,36 @@ This is a fundamental shift from the past 15 years of SEO writing. A blog post t
   companyName="Semrush"
   where="Semrush's own product and blog content, tracked against a 39-prompt AI visibility set"
   why="Despite launching a new Enterprise AIO product, large language models were barely mentioning Semrush when users asked AI tools about AI-visibility platforms."
-  what="Rewrote dense articles into cleaner structures that answer the question completely in the first sentence, with clear headings and comparison tables replacing paragraph-buried explanations."
-  benefit="AI share of voice nearly tripled from 13% to 32% in one month on the original prompt set"
-  timeframe="one month, summer 2025"
+  what="Semrush describes a broader campaign across content and external sources, and measured mentions over a tracked prompt set."
+  benefit="Semrush reports an increase from 13% to 32% on the original prompts in one month, a gain of 19 percentage points."
+  timeframe="One month on the original prompt set"
   date="2025"
   source="https://www.semrush.com/blog/how-we-are-using-semrush-to-drive-llm-visibility/"
 />
 
-The single most important rule for AI search citation is this: **lead with the answer, not the setup.** AI models crawl through your content looking for specificity and directness. When they find it early, they cite you.
-
-Compare these two intros:
-
-**Old way (still ranks on Google, ignored by AI):**
-"Many businesses struggle with understanding their customer lifetime value. The concept has been around for decades, but few companies leverage it effectively. CLV impacts everything from marketing spend to product development. But what exactly is customer lifetime value, and how do you calculate it?"
-
-**AI search way:**
-"Customer lifetime value (CLV) is the total profit a business makes from a single customer over their entire relationship. Calculate it with: Revenue per customer × Customer lifespan − Customer acquisition cost. For a SaaS company with $100/month recurring revenue, 36-month average lifespan, and $2000 acquisition cost: ($100 × 36) − $2000 = $1,600 CLV."
-
-The second example gets cited because it answers the question immediately with specific numbers and a formula. An AI model scanning dozens of sources will pull this over generic explanations every time.
+Lead with a direct answer and follow with a worked example. For example, to estimate gross profit over a subscription relationship, multiply monthly revenue by gross margin and expected months retained. At $100 per month, a 75% gross margin and 36 months, the result is $2,700 before acquisition costs. Subtract a hypothetical $2,000 acquisition cost to get $700 after acquisition in this example.
 
 ## The Five Principles of AI-Citable Copy
 
 ### 1. Question-Then-Answer Structure
 
-Organize your content around explicit questions and direct answers. Use headers that are phrased as questions your audience actually asks.
-
-Instead of "Why CLV Matters," write "How Do You Calculate Customer Lifetime Value?" The question-first structure signals to AI models exactly what problem you're solving. When a user queries ChatGPT with a specific question, the AI looks for sources already answering that exact question.
+Use headings that reflect real reader questions. Under each heading, give the answer and any conditions that affect it.
 
 ### 2. Include Specific Data With Year and Source
 
-Vague claims don't get cited. Specific data does.
-
-**Weak:** "Video content performs better in social media marketing."
-**Strong:** "According to HubSpot's 2025 Social Media Marketing Report, video posts generate 1.2x higher engagement rates than image posts, with video-only campaigns averaging 48% higher click-through rates."
-
-Include the year. Include the organization. Include the metric. AI models use this specificity to weigh source credibility, newer data from recognized publishers gets prioritized. When you cite research, you become part of the citation chain that AI search engines trust.
+Attach the period, population and method to each number. When measuring citations, state the number of prompts, market and search tool.
 
 ### 3. Define Terms Precisely, Not Casually
 
-Every niche term in your copy should be defined inline, immediately after first use. This isn't extra; it's essential.
-
-"A/B testing, also called split testing or multivariate testing when testing more than two variants, is the practice of comparing two versions of a webpage or campaign to see which performs better."
-
-This precise definition makes your content machine-readable. AI models extract definitions to populate answer summaries. If your definition is vague ("testing to see which works"), you won't be extracted. If it's precise, you will be.
+Define terms immediately. A randomized A/B test assigns units to two versions and compares a chosen outcome.
 
 ### 4. Use Clear Structural Formatting
 
-Headers, bullet lists, numbered steps, and tables are not just good UX, they're machine-readable signals to AI models about what information is important.
-
-A 500-word paragraph about email open rates is less likely to be cited than the same information presented as:
-
-**Factors affecting email open rate:**
-- Subject line length (under 50 characters: +12% vs over 60 characters)
-- Sending time (Tuesday–Thursday at 10am–2pm EST: +8%)
-- Personalization (first name in subject: +26%)
-
-When an AI model needs to cite a stat about email open rates, it's looking for structured data it can quickly parse and attribute to you.
+Use steps for a procedure and a table when people need to compare options on the same measures. Include counts behind rates.
 
 ### 5. Entity Authority Across the Web
 
-Your content is cited more if you're consistently associated with your topic across multiple sources. This is different from SEO backlinks, it's topical consistency.
-
-If you write about "customer lifetime value" on your blog, you should be mentioned in the same context on industry podcasts, in interviews, in other publications, and in communities like Reddit or industry forums. AI models check whether the author/brand is repeatedly connected to that topic across the web. High topical authority = higher citation likelihood.
+Identify the author, organization and evidence clearly. Link to the underlying record so readers can determine where a statement originated.
 
 ## Structured Data and Schema Markup Still Matter
 
@@ -86,54 +52,46 @@ If you write about "customer lifetime value" on your blog, you should be mention
   concept="Structured Data and Schema Markup"
   companyName="Otterly.AI"
   where="Three pages on Otterly.AI's own SaaS site, tracked across 319 prompts in the US market"
-  why="The team wanted a controlled before/after test of whether adding schema actually changes AI citation rates, rather than assuming it does."
+  why="The team wanted to observe whether mentions changed after updating markup."
   what="Deployed five schema types, FAQ, Organization, SoftwareApplication, Review Snippets, and Article/BlogPosting, on the three pages and tracked citations across 7 AI platforms for three months."
-  benefit="Citations in Google AI Overviews increased 611% and AI Mode citations increased 42% for the schema-marked pages"
+  benefit="Otterly.AI reports page citation counts increased 611% in AI Overviews and 42% in AI Mode in its comparison. This before-and-after result does not isolate markup from every concurrent change."
   timeframe="December 7, 2025 to March 7, 2026"
   date="2026"
   source="https://otterly.ai/blog/schema-markup-real-impact-ai-search/"
 />
 
-Schema markup, JSON-LD code that explicitly tells search engines what your content is about, remains important. AI models use FAQ schema, HowTo schema, and Article schema to understand your content structure.
-
-A HowTo schema with numbered steps, estimates, and tools becomes machine-readable instructions. An FAQ schema with explicit question-answer pairs is easy for AI to extract and cite. Article schema with author, publication date, and article body signals credibility.
-
-You don't need every type of schema on every page, but key content, guides, how-tos, case studies, research reports, should have the relevant markup.
+[Google’s AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says structured data is not required for generative AI features in Google Search. For supported rich results, use the markup that matches what readers can see.
 
 ## What NOT to Do: Common Mistakes
 
-**Keyword stuffing** still kills AI citation. An article jammed with repeated keywords ("CLV calculator, CLV formula, how to calculate CLV, CLV metrics, CLV example...") looks desperate to both Google and AI models. It gets deprioritized.
-
-**Thin content with vague generalisations** gets skipped. "Marketing is important for growth" won't be cited. Ever. AI models are looking for the specific answer, not the obvious one.
-
-**Burying the answer deep in your content** means AI models may reach their answer-extraction limit before finding it. Lead with the answer. If the question is "how do you calculate CLV?", the formula should appear in the first 150 words, not after five paragraphs of context.
+Avoid promising citation based on formatting alone. Keep visible answers current, and check numerical claims before adding or updating markup.
 
 ## Rewrite Exercise: From SEO Blog to AI-Searchable Content
 
-Take a typical 500-word blog introduction. It probably:
-- Opens with a broad observation ("In today's fast-paced digital world...")
-- Spends 3 paragraphs building context
-- Asks a question at the end
-- Finally, in paragraph 5, hints at the actual answer
-
-Restructure it for AI search:
-
-1. **New paragraph 1:** Direct definition + one key stat
-2. **New paragraph 2:** Why this matters (impact on revenue, workflow, decision-making)
-3. **New paragraph 3:** The specific answer the reader is looking for (formula, framework, process)
-4. **New paragraph 4–5:** Expanded context and examples
-
-The rewrite cuts the intro from 500 to 300 words, but the first 100 words now answer the question completely. AI search engines cite you in paragraphs 1–3, then readers click through for the detail in paragraphs 4–5.
+Take a page with a long introduction. Move the definition and units into the first answer, follow with one numerical example, then explain the conditions that could change it. Ask a reviewer to calculate the result from the same inputs.
 
 ## Tracking Your AI Search Presence
 
-You can't see AI search rankings the way you see Google rankings, but you can track citations:
+Track mentions and links separately and keep the query set, language and country consistent:
 
 - **Perplexity:** Manually search your niche topics and note which results appear in Perplexity's citations. Create a spreadsheet of your domain's appearances over time.
-- **BrightEdge AI Search Monitoring:** Tracks your domain's visibility in AI search results automatically.
 - **Manual sampling:** Run 20 queries related to your expertise in ChatGPT Search, Perplexity, and Google's AI Overviews. Record your citations.
 
 Sample weekly. Look for trends: which content types get cited most? Which topics? Which content structures? Use that data to optimize future writing.
+
+## Frequently Asked Questions
+
+### Does answer-first writing guarantee an AI citation?
+
+Direct answers help readers understand the page. Citation depends on the search tool, prompt and sources it uses.
+
+### Does Google require special schema for AI features?
+
+Google says structured data is not required for generative AI in Search. Use supported markup where it describes visible content.
+
+### How should I track citations over time?
+
+Keep a consistent prompt set and record the date, tool, market and links it shows. Keep mentions and linked citations separate.
 
 <ResourceList resources={[
   { title: 'Perplexity Web Research & Citation Study', url: 'https://www.perplexity.ai/', type: 'tool', free: true },

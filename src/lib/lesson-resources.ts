@@ -2190,7 +2190,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "How Session Recordings Helped Increase Revenue 132% (Hotjar Case Study)", url: "https://www.hotjar.com/customers/the-good/" },
+      { title: "The Good and Swiss Gear optimization case study", url: "https://www.hotjar.com/customers/the-good/" },
       { title: "Session Recording Best Practices Guide (Hotjar Blog)", url: "https://www.hotjar.com/blog/session-recording/" },
       { title: "CRO Fundamentals - Google's Conversion Optimization Course", url: "https://skillshop.withgoogle.com/" },
     ],
@@ -2930,9 +2930,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "HubSpot: How to Build a Founder-Led Content Strategy in 2025", url: "https://www.hubspot.com/startups/sales-and-marketing/founder-led-content-strategy" },
-      { title: "Founder Branding ROI in 2025: Build Trust, Leads and Growth", url: "https://abovea.tech/founder-branding-roi-2025/" },
+      { title: "HubSpot founder-led content guide", url: "https://www.hubspot.com/startups/sales-and-marketing/founder-led-content-strategy" },
       { title: "Failory: How to Build in Public as a Founder (20 Examples)", url: "https://www.failory.com/blog/building-in-public" },
-      { title: "Supergrow: 100+ LinkedIn Statistics 2025", url: "https://www.supergrow.ai/blog/linkedin-statistics" },
+      { title: "Austin Kleon on sharing work", url: "https://austinkleon.com/show-your-work/" },
       { title: "Personal Branding Statistics You Should Know in 2025", url: "https://dsmn8.com/blog/personal-branding-statistics/" },
       { title: "Show Your Work - Austin Kleon", url: "https://austinkleon.com/show-your-work/" },
       { title: "Build in Public SaaS Founders to Follow (Examples)", url: "https://jonathanrintala.com/blog/build-in-public-saas-top-founders-to-follow/" },
@@ -6146,7 +6146,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Persado: Generative AI for Email Subject Lines", url: "https://www.persado.com/articles/generative-ai-for-email-marketing-subject-lines/" },
       { title: "Persado Dynamic Email for Financial Services", url: "https://www.persado.com/press-releases/persado-launches-ai-powered-dynamic-email-for-financial-services-marketing/" },
       { title: "Persado: Personalized Content at Scale with Open-Time Email", url: "https://www.persado.com/articles/personalized-content-at-scale-open-time-email" },
-      { title: "AI Email Marketing 2026: 41% Revenue Increase Guide", url: "https://www.digitalapplied.com/blog/ai-email-marketing-2026-41-percent-revenue-increase-guide" },
+      { title: "Klaviyo product feeds and recommendations", url: "https://help.klaviyo.com/hc/en-us/articles/115005082787" },
       { title: "AI Email Subject Line Testing: Double Your Open Rates", url: "https://www.digitalapplied.com/blog/ai-email-subject-line-testing-open-rates" },
     ],
     docs: [
@@ -6716,7 +6716,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     ],
     tools: [
       { title: "Gmail Postmaster Tools, Authentication Reports", url: "https://postmaster.google.com" },
-      { title: "Mail-Tester, Inbox Placement Testing", url: "https://www.mail-tester.com" },
+      { title: "Mail-Tester, message configuration checks", url: "https://www.mail-tester.com" },
       { title: "Litmus, Advanced Email Testing & Analytics", url: "https://www.litmus.com" },
       { title: "GlockApps, Email Deliverability Monitoring", url: "https://www.glockapps.com" },
     ],
@@ -6792,7 +6792,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Pushwoosh  -  Push Notification Benchmarks 2025", url: "https://www.pushwoosh.com/blog/push-notification-benchmarks/" },
-      { title: "Mobiloud  -  50+ Push Notification Statistics for 2025", url: "https://www.mobiloud.com/blog/push-notification-statistics" },
+      { title: "WebKit, Web Push for Home Screen web apps", url: "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/" },
       { title: "CleverTap  -  Push notification metrics that matter", url: "https://clevertap.com/blog/push-notification-metrics-ctr-open-rate/" },
     ],
     docs: [
@@ -6863,7 +6863,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     articles: [
       { title: "RFM Analysis for Customer Segmentation - CleverTap", url: "https://clevertap.com/blog/rfm-analysis/" },
       { title: "RFM Model: Recency, Frequency and Monetary Value - Omniconvert", url: "https://www.omniconvert.com/blog/rfm-model/" },
-      { title: "How RFM Segmentation Makes Email Marketing More Effective - PersonaClick", url: "https://personaclick.com/how-rfm-segmentation-makes-email-marketing-blog/" },
+      { title: "Klaviyo RFM definitions and thresholds", url: "https://help.klaviyo.com/hc/en-us/articles/17797889315355" },
     ],
     docs: [],
     tools: [],
@@ -7084,7 +7084,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "WhatsApp Marketing Statistics for D2C (Content Kettle)", url: "https://thecontentkettle.com/blog/whatsapp-marketing-statistics-ecommerce-businesses/" },
+      { title: "WhatsApp Business Messaging Policy", url: "https://whatsappbusiness.com/policy/" },
     ],
     docs: [
       { title: "Meta - Get opt-in for WhatsApp", url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in" },
@@ -8190,7 +8190,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Agile Growth Labs - User Activation Rate Benchmarks 2025", url: "https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/" },
+      { title: "Superhuman founder account of its product-market fit survey", url: "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/" },
       { title: "Userpilot - User Activation Rate Formula and Benchmarks for SaaS", url: "https://userpilot.com/blog/user-activation-benchmarks/" },
       { title: "Amplitude - The Aha Moment: A Guide to User Breakthroughs", url: "https://amplitude.com/blog/aha-moment" },
       { title: "Kissmetrics - Activation Rate Optimization: Getting Users to Their Aha Moment", url: "https://www.kissmetrics.io/blog/activation-rate-optimization" },
@@ -8458,11 +8458,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Growth Loops vs Funnels: Building Self-Reinforcing Systems (UpGrowth)", url: "https://upgrowth.in/growth-loops-vs-funnels-self-reinforcing-systems/" },
-      { title: "Dropbox Referral Program: 3900% Growth Case Study (GrowSurf)", url: "https://growsurf.com/blog/dropbox-referral-program/" },
-      { title: "Canva Statistics and Growth Data 2025 (The Social Shepherd)", url: "https://thesocialshepherd.com/blog/canva-statistics" },
-      { title: "TikTok Statistics and Platform Growth 2025 (Proxidize)", url: "https://proxidize.com/research/tiktok-statistics/" },
-      { title: "Notion Statistics: Users, Revenue and Growth 2025 (ElectroIQ)", url: "https://electroiq.com/stats/notion-statistics/" },
-      { title: "Growth Loops vs Funnels: Why Traditional Funnels Are Dying (SocialChamps)", url: "https://socialchamps.com/growth-loops-vs-funnels-why-traditional-funnels-are-dying/" },
+      { title: "Dropbox referral program documentation", url: "https://help.dropbox.com/storage-space/earn-space-referring-friends" },
+      { title: "Canva Creators program", url: "https://www.canva.com/creators/" },
+      { title: "TikTok’s explanation of For You recommendations", url: "https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you?lang=en" },
+      { title: "Notion Marketplace template documentation", url: "https://www.notion.com/help/selling-on-marketplace" },
+      { title: "About the Notion template marketplace", url: "https://www.notion.com/templates" },
       { title: "Viral Loop Examples SaaS: The Definitive Playbook (FlowJam)", url: "https://www.flowjam.com/blog/viral-loop-examples-saas-the-definitive-playbook-for-engineering-self-sustaining-growth" },
     ],
     docs: [],
@@ -14568,7 +14568,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "How The Good Used Hotjar to Increase Conversions by 132%", url: "https://www.hotjar.com/customers/the-good/" },
+      { title: "The Good and Swiss Gear optimization case study", url: "https://www.hotjar.com/customers/the-good/" },
       { title: "Hotjar vs Microsoft Clarity - Full Comparison", url: "https://www.fullsession.io/blog/hotjar-vs-microsoft-clarity/" },
       { title: "CRO Fundamentals - HubSpot Academy", url: "https://academy.hubspot.com/courses/conversion-rate-optimization" },
     ],

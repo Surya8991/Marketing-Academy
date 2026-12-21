@@ -10,25 +10,15 @@ Every marketing team hits this fork eventually: keep buying tools, or start buil
 
 ## Quick Summary
 
-- There are three real paths: buy an all-in-one AI platform, stitch together best-of-breed point solutions, or build custom on an LLM API. Most teams end up doing a mix of all three.
+- Compare an integrated suite, connected specialist tools and a custom workflow built on a model API.
 - The decision hinges on three factors: team size and technical resources, how commoditized the use case is, and how core it is to your differentiation.
-- [Gartner projects more than 40% of agentic AI projects will be scrapped by 2027](https://martech.org/the-truth-about-martech-in-2026/), usually because teams built or bought for hype instead of a specific job.
-- Marketer confidence in proving AI ROI actually fell in the last year, [from 49% to 41% of marketers who say they can demonstrate it](https://martech.org/the-truth-about-martech-in-2026/), a sign that stack decisions are often made before the outcome is defined.
-- Custom-built connections are now the single most common way teams integrate AI with their data, [ahead of pre-built platform features and iPaaS tools](https://martech.org/take-the-2026-state-of-your-stack-survey/), so "build" is no longer the niche option it used to be.
+- [Gartner predicted in June 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) that more than 40% of agentic AI projects would be canceled by the end of 2027. It cited escalating costs, unclear value and inadequate risk controls.
 
 ## The Three Real Options
 
-<InAction
-  concept="Build custom on an LLM API"
-  companyName="Duolingo"
-  where="Duolingo's language course content team"
-  why="Manually writing and localizing lesson content couldn't scale to the volume of new content Duolingo needed across dozens of language courses."
-  what="Duolingo built an in-house AI-powered content generation workflow to draft course exercises, shifting contractors from writing content to reviewing AI output, and cut its contractor workforce by 10% in January 2024 as the shift took hold."
-  benefit="CEO Luis von Ahn said the AI-powered process turned work that 'would take us decades to scale' manually into something achievable, and the company moved toward an 'AI-first' operating model through 2025."
-  timeframe="Contractor cuts January 2024, AI-first policy confirmed through 2025"
-  date="2024-01"
-  source="https://www.engadget.com/ai/duolingo-will-replace-contract-workers-with-ai-for-content-creation-123058970.html"
-/>
+<Callout type="example">
+Suppose you need to sort approved product feedback into themes. Try the same sample in an integrated suite, a specialist tool and a small custom prototype. Compare correction time, integration work and who can fix an incorrect classification.
+</Callout>
 
 **Buy an all-in-one platform.** One vendor, one login, one data model, covering content, campaigns, and reporting under an AI layer. You trade flexibility for speed: fewer integrations to maintain, one throat to choke when something breaks.
 
@@ -40,10 +30,10 @@ This suits teams with a clear technical owner for integrations, and use cases wh
 
 **Build custom on an LLM API.** You skip vendor tools for a specific workflow and build directly on a model API, often layered with retrieval over your own content. This is the direction covered in [Custom GPTs & Internal Marketing Knowledge Bases](/learn/ai-marketing/internal-gpt-knowledge-bases) and [RAG for Marketers](/learn/ai-marketing/rag-for-marketers), so we won't repeat the how here.
 
-Build makes sense only where the workflow is core to your differentiation and no vendor tool captures your specific data or voice well enough. It is the most expensive option to maintain, not the cheapest to start.
+Consider a custom build when the workflow depends on your own process or data. Budget for maintenance, testing and support.
 
 <Callout type="info">
-Custom-built integrations are now the most common way teams connect AI to their data, ahead of pre-built platform features and iPaaS middleware. "Build" has quietly become mainstream, not the exotic option it was two years ago.
+A team can buy the user-facing tool and still build an integration where a connection is missing. Price those decisions separately.
 </Callout>
 
 ## The Decision Framework
@@ -52,7 +42,7 @@ Three questions decide which path fits, in this order.
 
 **1. How commoditized is the use case?** If every competitor does this task the same way, buy. If doing it differently is your actual edge, that's a build candidate. Most marketing tasks, most of the time, are commodity.
 
-**2. What's your team size and technical resource?** A two-person marketing team has no business maintaining custom code; buy or use point solutions with good support. A team with an engineer or data analyst on staff can responsibly own a build.
+**2. Who can maintain it?** Name the person who will handle permissions, maintenance and errors. Check what support the vendor provides.
 
 **3. How core is it to differentiation?** Ask: if a competitor bought the exact same off-the-shelf tool for this, would we lose our edge? If yes, that's the one workflow worth building. Everything else, buy.
 
@@ -82,7 +72,7 @@ Three questions decide which path fits, in this order.
   ]}
 />
 
-Run every new AI tool request through these three questions before signing anything. Most requests resolve in under five minutes once you frame it this way.
+Use the three questions to shortlist options, then test your hardest real task.
 
 ## Common Mistakes
 
@@ -92,17 +82,16 @@ Run every new AI tool request through these three questions before signing anyth
   where="Marq's marketing, sales, and service operations"
   why="Marq was running a 'Frankensteined' stack of Salesforce, Marketo, Zendesk, Workato, and other point tools, with duplicated data and rising integration overhead across all of them."
   what="Marq consolidated its sales, marketing, and service stack onto a single platform instead of continuing to stitch together separate point solutions."
-  benefit="Marq cut its technology costs 50% compared to its previous stack and now saves $77,000 a year in license fees alone."
-  timeframe="Case study published 2025"
-  date="2025"
+  benefit="HubSpot’s case study reports an estimated 50% reduction in technology costs and $77,000 in annual license savings"
+  timeframe="vendor case study estimate"
   source="https://www.hubspot.com/case-studies/marq"
 />
 
-Three mistakes account for most wasted stack spend, and all three trace back to skipping the framework above.
+Compare these common costs across all three options.
 
-- **Building before defining the job.** Teams build custom tools because building feels impressive, then discover a $50/month tool already did it. Define the specific outcome first, per the "job-to-be-done" approach [recommended for lean 2026 stacks](https://www.factors.ai/blog/martech-stack-2026-guide).
-- **Buying an all-in-one for your hardest problem.** Suites cover the easy 80% of a workflow well and the hard 20% badly. If the hard 20% is where you differentiate, an all-in-one platform quietly caps your ceiling there.
-- **Under-resourcing the build.** A custom RAG pipeline or internal GPT needs an owner after launch, not just at launch. [Data professionals already spend roughly 44% of their time on data preparation and integration](https://www.factors.ai/blog/martech-stack-2026-guide); an unmaintained build adds to that pile and silently rots.
+- **Building before defining the job.** Define an acceptance test and check whether existing tools can pass it.
+- **Buying a suite for a specialized need.** Try the hardest step before signing.
+- **Under-resourcing a build.** Assign ownership of the integrations, access rules and quality checks after launch.
 
 <Callout type="warning">
 Before approving any build, name the person who owns it in six months. If nobody can answer, you're not choosing "build," you're choosing "build and abandon."
@@ -110,11 +99,24 @@ Before approving any build, name the person who owns it in six months. If nobody
 
 ## Key Takeaways
 
-- Three options exist: buy all-in-one, stitch point solutions, or build custom on an LLM API. Most stacks blend all three.
-- Decide with three questions in order: how commodity is the use case, what's your technical resource, how core is it to your edge.
-- Buy for commodity tasks and thin teams. Build only for the few workflows that are both core to differentiation and staffed to maintain.
-- Nearly half of agentic AI projects get scrapped by 2027 per Gartner, mostly from building or buying without a defined job first.
+- Shortlist a suite, connected tools and a custom build based on the work they need to do.
+- Compare outcomes, total cost and the time your team can dedicate to upkeep.
+- Choose a custom workflow if a real pilot justifies the extra maintenance.
 - Name an owner for any build before approving it. An unowned build is a liability, not an asset.
+
+## Frequently Asked Questions
+
+### When should I consider a custom build?
+
+When the work depends on a specific process or data and a pilot shows existing tools cannot meet the acceptance test.
+
+### How should I compare an all-in-one suite and specialist tools?
+
+Run the same real task in each and compare quality, correction time and integrations to maintain.
+
+### What costs belong in the comparison?
+
+Include licenses, integration effort, evaluation, access controls and ongoing maintenance.
 
 <ResourceList resources={[
   { title: "Custom GPTs & Internal Marketing Knowledge Bases (Marketing Academy)", url: "/learn/ai-marketing/internal-gpt-knowledge-bases", type: "article", free: true },

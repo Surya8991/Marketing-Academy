@@ -4,76 +4,76 @@ export const lessonMeta = {
   summary: "Bidding algorithms, signal inputs, and visual creative testing in an era of automated, AI-driven media buying.",
 };
 
-The digital advertising landscape has undergone a major transformation. Ad platforms have transitioned from manual targeting to automated, machine-learning-driven engines. Google's Performance Max (PMax) and Meta's Advantage+ Shopping Campaigns are the primary examples of this shift.
+[Google Performance Max](https://support.google.com/google-ads/answer/10724817) and Meta Advantage+ automate parts of ad delivery.
 
-These automated campaign types operate as black boxes, restricting manual targeting controls. Marketers must learn to influence the algorithms through data inputs and creative assets.
+Define the conversion goal and validate the inputs before expanding a campaign.
 
 ## Intent Capture versus Demand Generation
 
 <InAction
   concept="Performance Max as an intent-capture engine"
   companyName="Joybird"
-  where="US furniture ecommerce, testing Performance Max against existing Search and Shopping campaigns"
-  why="Joybird wanted to know whether letting Google's algorithm handle targeting and placement decisions across Search, Shopping, Display, and YouTube would outperform manually managed campaigns"
-  what="Ran a 10-week controlled Performance Max test, layering diverse creative assets (headlines, descriptions, images, video) on top of existing Search campaign data"
+  where="Furniture ecommerce, comparing Performance Max with the previous Shopping setup"
+  why="The team wanted to assess Performance Max against its Shopping setup."
+  what="Go Fish Digital sought comparable products, budgets and bidding strategies and added creative assets."
   benefit="Delivered a 95% revenue lift, a 40% higher ROAS, and a 52% increase in clicks versus the prior campaign structure"
-  timeframe="10-week test, published April 2022"
+  timeframe="Initial comparison described by Go Fish Digital"
   date="2022"
   source="https://gofishdigital.com/case-study/joybird-paid-advertising-success-from-performance-max-testing/"
 />
 
-While both platforms use advanced machine learning, they serve different roles in the customer journey. Understanding this distinction is critical for budget allocation.
+The placement context helps explain how an ad fits the customer journey.
 
-Google's Performance Max is primarily an intent capture engine. It harvests existing demand by displaying ads across Google Search, Shopping, YouTube, and Maps.
+PMax can deliver across Google channels including Search and YouTube. Search can reach people who are already looking for a product.
 
 <Callout type="info">
 Return on Ad Spend (ROAS) is a marketing metric that measures the amount of revenue a business earns for every dollar it spends on advertising.
 </Callout>
 
-In contrast, Meta's Advantage+ focuses on demand generation. It uses behavioral data to find potential customers on social feeds who are not yet actively searching for your product.
+Meta placements can introduce products on social feeds and can also generate purchases.
 
 ## The Role of Conversions API and Signal Quality
 
 <InAction
   concept="Server-to-server signal quality via Conversions API"
   companyName="Club Med"
-  where="Global, rolled out simultaneously across 35 international markets"
+  where="Club Med’s Meta campaigns"
   why="Club Med needed a reliable way to measure purchases when its browser-based Pixel missed conversion events"
-  what="Implemented Meta's Conversions API for server-to-server event tracking, with data encryption and anonymization, replacing sole reliance on browser-based Pixel tracking"
-  benefit="Registered 10% more trackable events and cut cost per acquisition by 26%"
-  timeframe="Global rollout, presented at HUBDAY Data & AI for Business, May 2022"
+  what="AccuraCast implemented the Conversions API Gateway."
+  benefit="AccuraCast reported 10% more events registered and a 26% lower cost per conversion."
+  timeframe="Implementation described in the agency case study"
   date="2022"
   source="https://www.accuracast.com/case-study/clubmed-capi-gateway/"
 />
 
-[Automated bidding](/learn/paid-ads/bidding-strategies) algorithms are only as good as the conversion data they receive. Providing clean, real-time signal inputs is the most important optimization lever.
+Check whether your [automated bidding](/learn/paid-ads/bidding-strategies) uses the intended conversion events and values.
 
-Using browser-based pixels is no longer sufficient due to privacy restrictions. Advertisers must implement server-to-server tracking systems.
+A server connection can complement browser events. Check consent and permissions, and deduplicate any event that goes through both paths.
 
 <Callout type="tip">
 Conversions API (CAPI) is a Meta business tool that allows you to share key web and offline events directly from your server to Meta.
 </Callout>
 
-By sending clean conversion data through server connections, you help the bidding algorithm locate high-value buyers. This direct link prevents the AI from optimizing for low-quality clicks.
+Reconcile purchase event counts and values with order records.
 
 ## Creative as the New Targeting Mechanism
 
-In the automated era, creative assets have replaced manual audience targeting. The ad platform's algorithm analyzes who interacts with your visuals to determine who to target next.
+Creative is one input to the campaign. Test distinct messages and formats with the same outcome measure.
 
-This means you must test a wide variety of visual styles. If you only upload one style of image, you will only reach a narrow audience.
+Keep enough conversion data to compare performance across variants.
 
 To build a robust [creative testing](/learn/paid-ads/creative-testing) framework, implement these practices:
 
 * **Vary the Format:** Use a mix of user-generated content (UGC), high-production video, and clean product shots.
 * **Test the Hooks:** Create multiple versions of the same video with different initial visual hooks.
 * **Structure Asset Groups:** Group similar creative themes together so the algorithm can match them to the right audience.
-* **Monitor Asset Ratings:** Replace assets that the platform rates as low-performing with fresh concepts.
+* **Review asset performance:** Consider ratings alongside spend, impressions and conversion volume.
 
-By providing diverse creative inputs, you allow the algorithm to locate different buyer personas autonomously.
+Vary one feature at a time when you want to learn which element explains a difference.
 
 ## The Marketing Funnel Engine
 
-Integrating Google and Meta campaigns creates a powerful multi-channel engine. Meta generates the interest, while Google captures the search when the buyer is ready.
+One possible journey begins with a social ad and includes a later search. Test the contribution of each campaign.
 
 <VerticalFlow
   title="Automated campaigns in the funnel"
@@ -84,7 +84,7 @@ Integrating Google and Meta campaigns creates a powerful multi-channel engine. M
     "C": "Google Search for Brand",
     "D": "Google PMax Ad",
     "E": "Product Purchase",
-    "F": "CAPI Sends Signal"
+    "F": "Eligible purchase event reported to Meta"
   }}
   edges={[
     ["A","B"],
@@ -96,45 +96,59 @@ Integrating Google and Meta campaigns creates a powerful multi-channel engine. M
   ]}
 />
 
-This feedback loop ensures both platforms work together to optimize your customer acquisition cost.
+A diagram of a journey does not isolate incremental sales. Compare results using a test where possible.
 
 ## The 2026 Steering and Reporting Overhaul
 
-PMax now drives approximately 45 percent of all [Google Ads](/learn/paid-ads/google-search-ads) conversions, and 78 percent of total Google Ads spend runs through Smart Bidding or PMax in some form. Given that share of budget, the "black box" complaint marketers raised in 2023 and 2024 is losing relevance, since Google's response has been to add steering controls rather than restore manual targeting.
+Google’s [channel performance report](https://support.google.com/google-ads/answer/16260130) shows where Performance Max delivers and how each channel contributes to reported conversions.
 
-Three 2026 additions matter most for practitioners. First-party audience exclusions let you remove existing customer lists from a campaign so PMax stops re-selling to people who already bought, redirecting that spend toward net-new acquisition instead. A new budget report projects your end-of-month spend so pacing problems surface mid-month instead of after the invoice arrives.
+Check customer acquisition settings in your account and verify how you distinguish first purchases from repeat purchases.
 
-Placement-network reporting, accessible through the "When and where ads showed" tab, finally lets you segment performance by Search, Shopping, Display, YouTube, Discover, Gmail, and Maps. It exists for brand safety audits and channel-mix understanding, not for manual bid changes, PMax still sets bids itself.
+The report includes Search, Display, YouTube, Discover, Maps, Gmail and Search partners. Google allocates the campaign budget across channels.
 
-Meta's automated stack scaled at a similar pace. Advantage+ campaigns now run at roughly a 60 billion dollar annual revenue rate for Meta, evidence that automated buying is not a niche tactic anymore, it is becoming the default way both platforms sell advertising.
+For pacing, compare spend so far with the budget and time left.
 
 <Callout type="warning">
-Common mistakes with automated campaigns: turning on PMax before your product feed is cleaned (missing GTINs, thin titles) and then blaming the algorithm for weak results, uploading the same three creative assets to every asset group instead of building distinct sets per audience, and ignoring the first-party audience exclusion list until existing customers have already consumed half your acquisition budget.
+Validate the feed, creative coverage and conversion events before scaling. If acquiring new customers is the goal, check how the campaign measures them.
 </Callout>
 
 ## Case Study 1: Meta Advantage+ Shopping Campaigns Report (2024)
 
-In late 2024, Meta published performance benchmarks for their Advantage+ Shopping Campaigns (ASC+). The study evaluated DTC brands that adopted the new automated setup.
+In its [2022 announcement](https://about.fb.com/news/2022/08/introducing-new-automation-tools-to-increase-sales-and-drive-growth/?_cio_id=b4e705019d76cee002), Meta reported 15 A/B tests of Advantage+ shopping campaigns.
 
-The results showed that ASC+ campaigns delivered a 17 percent lower cost per conversion on average.
+Meta reported a 12% lower cost per purchase conversion compared with advertisers’ business-as-usual ads.
 
-Additionally, brands achieved a 32 percent reduction in the cost per incremental conversion. This study demonstrated the efficiency of letting machine learning handle audience targeting.
+Define a comparable baseline and purchase outcome for your own test.
 
 ## Case Study 2: KEH Camera E-commerce Scaling (2024-2025)
 
-KEH Camera is a leading reseller of used camera gear. During 2024 and 2025, the brand migrated their Standard Shopping campaigns to Google's Performance Max.
+In an [April 2023 case study](https://www.goinflow.com/blog/performance-max-case-study/), Inflow compared KEH Camera’s Google Ads results in Q1 2023 with Q1 2022.
 
-They focused on feed hygiene, adding detailed product attributes and high-quality image assets. They also set strict ROAS targets to guide the bidding algorithm.
+The periods differ by a year, so the comparison cannot isolate the migration from other changes.
 
-Following the migration, KEH Camera achieved a 76 percent increase in e-commerce revenue. They also saw a 20 percent improvement in their overall Return on Ad Spend.
+Inflow reported 76.3% higher ad revenue and 44.1% more transactions. It reported a 9.93x average monthly ROAS for PMax over the preceding six months.
 
 ## Summary: Guiding the Black Box
 
 Succeeding with automated media buying requires letting go of micro-targeting. Your role is to act as the strategist who controls the inputs.
 
-Ensure your server-side conversion tracking is accurate. Maintain a continuous stream of creative assets to prevent audience fatigue.
+Verify event counts and record the feed, asset groups and test dates.
 
-With clean data signals and diverse creatives, the automated bidding algorithms will scale your customer acquisition.
+Compare campaign outcomes with a suitable baseline before increasing budget.
+
+## Frequently Asked Questions
+
+### Is Performance Max limited to Search ads?
+
+No. It delivers across Google channels. Use the campaign channel report to review results across placements.
+
+### Can Conversions API work with a browser pixel?
+
+Yes. Check consent and verify that events reported through both paths are counted once.
+
+### Can a before-and-after comparison isolate the campaign’s effect?
+
+It shows the change between periods. Other differences may explain some of that change.
 
 <ResourceList resources={[
   { title: "Google PMax Best Practices", url: "https://support.google.com/google-ads", type: "docs", lang: "en", free: true, },

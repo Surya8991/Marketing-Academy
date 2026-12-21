@@ -754,7 +754,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "All 5 pass on the surface because no one actually tried to name the decision each would force, generic language sails through unchallenged.",
           interpret:
-            "A pillar that survives to the style guide without a named example of a decision it forces will sit unused, exactly the gap the lesson's data shows between the 95% who write guidelines and the 25% who enforce them.",
+            "A useful pillar should change a decision. Give the team an example of a choice it would make differently after reading the guide.",
           soWhat: [
             {
               symptom: "A pillar has no concrete example of a decision it would force",
@@ -1969,12 +1969,12 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a five-metric Brand Strength Index scorecard with real weights, calculate the weighted BSI score, determine which royalty-rate band it falls into, and identify the single metric dragging the score down.",
+        "Calculate the weighted score using the exercise weights and identify the largest weighted shortfall from 100.",
       companyId: "snowflake",
       scenario:
         "You're on the brand team at Snowflake ahead of the annual royalty-relief valuation refresh. The consumer BSI survey just came back and the data team needs the weighted score before the finance meeting.",
       brief:
-        "Score the five BSI metrics against their weights, determine whether the brand clears the 75-point top-royalty-rate threshold, and flag which single metric is costing the most points.",
+        "Apply the example weights and identify which metric contributes the largest weighted shortfall.",
       mode: "diagnostic",
       conceptsCovered: ["Scoring the Brand Strength Index across five weighted metrics"],
       steps: [
@@ -1983,34 +1983,34 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring the Brand Strength Index across five weighted metrics",
           lessonAnchor: "the-brand-strength-index-bsi",
           theoryRecap:
-            "The lesson's BSI table weights five metrics: Familiarity (20%), Consideration (20%), Preference (20%), Loyalty (25%), and Advocacy (15%). A score above 75 pushes the royalty rate to the sector ceiling; below 40 compresses it below the floor.",
+            "The lesson's example scorecard assigns 20% each to familiarity, consideration and preference, 25% to loyalty and 15% to advocacy. These weights are for this exercise.",
           question:
-            "Snowflake's raw BSI sub-scores came back as Familiarity 82, Consideration 79, Preference 68, Loyalty 61, Advocacy 74. What is the weighted BSI, which royalty band does it land in, and which metric is dragging it down the most?",
+            "Hypothetical scores are familiarity 82, consideration 79, preference 68, loyalty 61 and advocacy 74. What is the weighted score and which metric has the largest weighted shortfall?",
           toolName: "Google Sheets",
           where: "Build a five-row table with metric, raw score, weight, and weighted contribution, then sum the contributions.",
           procedure: [
-            "List the five metrics with their raw scores and the lesson's fixed weights",
+            "List the five metrics and the example weights.",
             "Multiply each raw score by its weight to get the weighted contribution",
             "Sum the five weighted contributions to get the final BSI",
-            "Compare each raw score to the category's typical range to spot the biggest underperformer relative to the others",
+            "Compare each weighted contribution with the maximum contribution for that metric.",
           ],
           outputSample:
             "Familiarity: 82 x 20% = 16.4\nConsideration: 79 x 20% = 15.8\nPreference: 68 x 20% = 13.6\nLoyalty: 61 x 25% = 15.25\nAdvocacy: 74 x 15% = 11.1\nWeighted BSI = 72.15",
           healthy:
-            "The weighted BSI lands close to but below 75, and the audit correctly names Loyalty as the largest drag both because its raw score (61) is the lowest and because it carries the heaviest weight (25%).",
+            "The weighted result is 72.15. Loyalty contributes the largest weighted shortfall from 100 in this example.",
           unhealthy:
             "Treating Familiarity as the concern because it 'sounds important,' when the raw data shows Familiarity is the strongest metric at 82, or averaging the five raw scores unweighted (72.8) instead of applying the weights.",
           interpret:
-            "At 72.15, Snowflake sits just under the 75-point top-royalty-rate threshold. Loyalty is both the lowest raw score and the highest-weighted metric, so it has an outsized effect on the final number, closing even a 5-point gap there would likely clear the threshold.",
+            "A five-point improvement in loyalty would add 1.25 points to the weighted score.",
           soWhat: [
             {
-              symptom: "Weighted BSI sits within 5 points of the 75 threshold",
+              symptom: "The largest weighted shortfall is in loyalty",
               action: "Prioritize research into the lowest-scoring, highest-weighted metric before the next survey wave",
               effort: "half day",
             },
             {
               symptom: "BSI calculated as a simple average instead of weighted",
-              action: "Rebuild the scorecard with the lesson's fixed weights before presenting to finance",
+              action: "Rebuild the scorecard with the exercise weights before presenting to finance",
               effort: "5 min",
             },
           ],
@@ -2030,12 +2030,12 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A completed weighted BSI scorecard with the final score, the royalty-band determination, and a one-line note identifying the biggest drag metric.",
+        "A weighted scorecard with its final score and an explanation of the largest weighted shortfall.",
       sampleOutput:
-        "Grab Holdings BSI scorecard (excerpt)\n\nFamiliarity 74 x 20% = 14.8\nConsideration 58 x 20% = 11.6\nPreference 55 x 20% = 11.0\nLoyalty 49 x 25% = 12.25\nAdvocacy 62 x 15% = 9.3\nWeighted BSI = 58.95, mid-band, below the 75 ceiling and above the 40 floor. Loyalty is the biggest drag at 49.",
+        "Hypothetical Grab scorecard\nFamiliarity 74 × 20% = 14.8\nConsideration 58 × 20% = 11.6\nPreference 55 × 20% = 11.0\nLoyalty 49 × 25% = 12.25\nAdvocacy 62 × 15% = 9.3\nWeighted score: 58.95. Loyalty has the largest weighted shortfall.",
       successCriteria: [
         "Uses the correct fixed weights (20/20/20/25/15), not an unweighted average",
-        "Correctly determines whether the score clears 75 or falls below 40",
+        "Correctly calculates the weighted score and identifies the largest weighted shortfall",
         "Identifies the metric with the largest combined effect of low score and high weight, not just the lowest raw number",
       ],
       portfolioReady: true,
@@ -2067,20 +2067,20 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson's royalty-relief method forecasts branded revenue, applies a sector royalty rate adjusted by the BSI score, then discounts the resulting royalty stream to present value.",
           question:
-            "Grab's super-app segment projects $2.1B in branded revenue next year. The consumer-tech sector royalty range is 3-6%, and Grab's current BSI is 71. What royalty rate applies, and what is the undiscounted annual brand earnings figure?",
+            "In this hypothetical forecast, branded revenue is $2.1 billion, the comparable royalty range is 3–6% and BSI is 71. Estimate the rate and annual royalties before tax and discounting.",
           toolName: "Google Sheets",
-          where: "Build a simple royalty calculator: revenue x royalty rate = annual brand earnings, with the rate chosen based on the BSI band.",
+          where: "Build a royalty calculator with a score, rate range and branded revenue.",
           procedure: [
-            "Confirm the BSI band: 71 is below the 75 ceiling but well above the 40 floor, so the rate lands mid-to-upper range, not at the sector ceiling",
-            "Select a royalty rate within the 3-6% range reflecting a BSI just under the top threshold (e.g. 5%)",
+            "Apply the BSI as a fraction of the comparable range.",
+            "Calculate 3% + 0.71 × (6% − 3%) = 5.13%.",
             "Multiply $2.1B revenue by the selected rate to get annual brand earnings before discounting",
           ],
           outputSample:
-            "BSI: 71 (below 75 ceiling, upper-mid band)\nSelected royalty rate: 5% of the 3-6% sector range\nAnnual brand earnings = $2.1B x 5% = $105M (pre-discount)",
+            "BSI: 71\nRoyalty rate: 5.13%\nAnnual royalty savings before tax and discounting: $2.1B × 5.13% = $107.73M",
           healthy:
-            "The selected rate reflects the BSI band honestly, a 71 score justifies a rate near but not at the top of the range, not the full 6% ceiling reserved for scores above 75.",
+            "The estimated rate uses linear interpolation across the assumed comparable range.",
           unhealthy:
-            "Applying the sector ceiling rate (6%) regardless of the BSI score, which overstates the valuation and misrepresents what the consumer data actually supports.",
+            "Using a 6% rate without applying the score would overstate the exercise's estimated royalties.",
           interpret:
             "A BSI of 71 earns a strong but not maximum royalty rate. The valuation output is only as credible as the honesty of this rate selection, this is the step most likely to get fudged under pressure to hit a target number.",
           soWhat: [
@@ -2097,24 +2097,24 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting equity decay after a crisis",
           lessonAnchor: "brand-equity-decay-the-three-mechanisms",
           theoryRecap:
-            "The lesson identifies three equity-decay mechanisms after a crisis, social amplification, substitution availability, and earned media compounding, and notes equity can collapse in 24 hours but takes two to three years to fully recover.",
+            "The lesson describes possible amplification, substitution and recurring coverage. The actual trust effects and recovery time require measurement.",
           question:
-            "Finance wants a stress-test: if a service outage drops Grab's BSI from 71 to 52 (a 19-point fall, still above the 40 floor), how does the royalty rate and resulting valuation change?",
+            "Stress-test the hypothetical scenario at BSI 52. Estimate the revised royalty rate and change to one year of royalty savings.",
           toolName: "Google Sheets",
           where: "Rerun the same royalty calculator with the stressed BSI score and a correspondingly lower rate.",
           procedure: [
-            "Re-map the stressed BSI of 52 to a lower point in the 3-6% sector range (e.g. 3.5%, closer to the floor)",
-            "Recalculate annual brand earnings at $2.1B x 3.5%",
+            "Calculate 3% + 0.52 × (6% − 3%) = 4.56%.",
+            "Calculate annual royalty savings at $2.1B × 4.56%.",
             "State the dollar and percentage difference versus the base case",
           ],
           outputSample:
-            "Stressed BSI: 52 (well below 71, still above the 40 floor)\nStressed royalty rate: 3.5%\nStressed annual brand earnings = $2.1B x 3.5% = $73.5M\nDelta vs. base case: -$31.5M, a 30% drop in annual brand earnings from a 19-point BSI fall",
+            "Stressed BSI: 52\nRoyalty rate: 4.56%\nAnnual royalty savings: $95.76M\nDifference from base case: −$11.97M, about 11.1% lower.",
           healthy:
             "The forecast shows a meaningful but proportionate valuation drop tied directly to the BSI fall, giving finance a real number to plan a contingency reserve or crisis-communications budget around.",
           unhealthy:
             "Presenting only the base case to finance and leaving the crisis scenario as a vague verbal caveat instead of a modeled number.",
           interpret:
-            "A 19-point BSI drop translates to a 30% cut in annual brand earnings in this model, that is the kind of concrete, board-legible number the lesson says CFOs actually respond to, not a qualitative warning about reputational risk.",
+            "Hold revenue and other assumptions fixed. The modeled decline shows the sensitivity of annual royalties to the change in the exercise score.",
           soWhat: [
             {
               symptom: "Leadership treats brand-crisis risk as unquantified",
@@ -2140,15 +2140,15 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A two-scenario royalty-relief valuation summary (base case and crisis-stressed case) with the BSI, royalty rate, and resulting annual brand earnings for each.",
       sampleOutput:
-        "Zendesk royalty-relief scenario summary (excerpt)\n\nBase case: BSI 68, rate 4.5% of a 3-7% SaaS sector range, revenue $1.3B, annual brand earnings $58.5M.\nCrisis case: BSI drops to 45 after a data-security incident, rate falls to 3.2%, annual brand earnings $41.6M, a 29% decline.",
+        "Hypothetical example\nBase case: BSI 68, rate 5.72% in assumed range of 3–7%, annual revenue $1.3B, royalties $74.36M.\nStress case: BSI 45, rate 4.8%, annual royalties $62.4M, about 16.1% lower.",
       successCriteria: [
-        "Royalty rate selection in both scenarios is justified by the BSI band, not picked arbitrarily",
+        "Applies the score consistently within the assumed comparable royalty range",
         "Crisis scenario recalculates from the stressed BSI, not just an assumed percentage cut",
         "States the dollar and percentage delta between base and stressed cases explicitly",
       ],
       portfolioReady: true,
       stretch:
-        "Add a third scenario modeling the 2-3 year recovery timeline the lesson describes, and forecast at what point the BSI, and therefore the valuation, returns to the base case.",
+        "Add a third scenario with a stated recovery assumption and rerun the same royalty calculation.",
     },
   ],
 

@@ -6,11 +6,11 @@ export const lessonMeta = {
 
 # Data Warehouses for Marketers
 
-At some point every serious marketing team hits the ceiling of the GA4 UI: sampled reports, 14-month retention, no joins with CRM or revenue data, and dashboards that refuse to match finance's numbers. The fix is not a better BI tool. It is moving your data into a warehouse and learning enough SQL to own the questions. This lesson is for senior marketers, growth leads, and analytics engineers about to make that jump.
+A warehouse makes it possible to query event, revenue and CRM records together. Start with the decision your reporting needs to support.
 
 ## What It Actually Is
 
-A cloud data warehouse is a managed SQL database built for analytics, not transactions. You load raw events from GA4, ad platforms, your CRM, billing, and product telemetry into one place, then query it with SQL. The three platforms marketers will actually meet are Google BigQuery, Snowflake, and Databricks. Concrete example: instead of trusting GA4's "Sessions by Source," you query the raw `events_*` table BigQuery exports nightly and compute your own session, attribution, and conversion logic that finance and product agree on.
+A cloud warehouse gives analysts a place to run queries across data sources. For example, load Analytics events and billing records, then agree on how to join them and count net orders.
 
 ## Why It Matters (with data)
 
@@ -20,12 +20,12 @@ Suppose an ad campaign brings in 200 orders, but your billing system later recor
 
 ## How It Works / The Playbook
 
-1. **Pick the warehouse that matches your stack.** Already on Google Cloud and using GA4? BigQuery, because the native export is one toggle. Heavy CRM and finance data on AWS? Snowflake. Doing real ML on first-party data and event streams? Databricks.
-2. **Turn on the native GA4 to BigQuery export.** Property settings, BigQuery Links, choose daily plus streaming. You get an `events_YYYYMMDD` table per day.
-3. **Land ad platform data with a connector.** Use Fivetran, Airbyte, Supermetrics, or Windsor for Meta, Google Ads, LinkedIn, TikTok. Avoid hand-rolled scripts unless you have engineers on call.
-4. **Model in dbt.** Build `stg_` (raw), `int_` (cleaned), and `mart_` (business-ready) layers. The marketing mart is where `sessions`, `conversions`, and `cac_by_channel` live.
-5. **[Reverse ETL](/learn/analytics/reverse-etl) the results back into tools.** Use Hightouch or Census to push warehouse audiences into Meta, Klaviyo, HubSpot, or Salesforce. This is "warehouse-native marketing": the warehouse is the source of truth, ad tools are just outputs.
-6. **Govern cost early.** BigQuery charges per TB scanned, Snowflake per warehouse second. Partition tables by date, cluster by `user_pseudo_id`, and never `SELECT *` on raw events.
+1. **Choose a warehouse.** Compare source integrations, access controls, query needs and operating costs.
+2. **Configure GA4 export.** Use BigQuery Links in Analytics and choose an export mode. The daily batch creates an `events_YYYYMMDD` table. Streaming has separate intraday tables and completeness caveats.
+3. **Load ad data.** Check which fields and historical periods each connector can supply.
+4. **Model the data.** Use staging models to standardize inputs, intermediate models for reusable logic and marts for business measures.
+5. **[Reverse ETL](/learn/analytics/reverse-etl).** Send eligible results to operational tools when a reporting insight needs to drive action.
+6. **Estimate costs.** [BigQuery’s on-demand pricing](https://cloud.google.com/bigquery/pricing) uses bytes processed. [Snowflake bills warehouse compute credits per second](https://docs.snowflake.com/en/user-guide/cost-understanding-compute), subject to a minimum on starts. Review the plan you actually use.
 
 <Callout type="example">
 [Hightouch’s JAKALA case study](https://hightouch.com/customers/jakala) describes how a fashion brand replaced manual audience uploads with segments built from its warehouse. Hightouch reported a 20% lower cost per action during peak campaigns, a result specific to that implementation.
@@ -33,18 +33,31 @@ Suppose an ad campaign brings in 200 orders, but your billing system later recor
 
 ## Common Mistakes
 
-- Treating the warehouse as a dumping ground with no modeling layer. Without dbt or equivalent, every analyst writes their own definition of "active user" and dashboards diverge within a quarter.
-- Running unpartitioned queries on GA4 export tables. One careless `SELECT *` across two years of events can scan multiple TB and produce a four-figure BigQuery bill on a single dashboard refresh.
-- Buying Snowflake or Databricks before you have the data engineering headcount. The platform is the cheap part; the people who model and govern it are not.
-- Ignoring the 2024 schema additions. Teams still hand-build last-click attribution when `session_traffic_source_last_click` already ships it.
-- Skipping reverse ETL. A warehouse no marketer can act on is a very expensive read-only report.
+- **Defining metrics in every dashboard.** Share reviewed definitions of orders, refunds and acquisition cost.
+- **Scanning unnecessary data.** Select needed fields and date ranges. Estimate bytes processed before scheduling wide queries.
+- **Ignoring operational effort.** Account for how people will maintain models and permissions.
+- **Assuming export matches the interface.** Check whether your session or channel definition matches the report you are comparing.
 
 ## Key Takeaways
 
-- The warehouse becomes the source of truth; GA4, ad platforms, and CRMs become inputs and outputs around it.
-- Pick BigQuery for GA4-heavy stacks, Snowflake for cross-cloud enterprise data, Databricks for ML-first teams.
-- The real unlock is dbt for modeling plus reverse ETL for activation, not the warehouse alone.
+- Use the warehouse to join sources needed for a specific decision.
+- Choose a platform based on source coverage, operating costs and what the team can support.
+- Define metrics and check the joins before using the results in campaigns.
 - Budget for engineers and cost controls before you turn on streaming exports.
+
+## Frequently Asked Questions
+
+### Why join analytics events with order data?
+
+An order ID lets you connect a conversion event with later refunds or billing adjustments when the identifiers match.
+
+### Does a standard GA4 property have a daily batch export limit?
+
+Google lists a limit of one million daily export events for standard properties. Check the current limits and your event volumes.
+
+### How can I limit warehouse query costs?
+
+Query the date ranges and fields you need and inspect the estimated bytes processed on platforms with scan-based pricing.
 
 <ResourceList resources={[
   { title: "GA4 to BigQuery: 2025 Step-by-Step Guide (OWOX)", url: "https://www.owox.com/blog/articles/google-analytics-4-to-bigquery-guide", type: "article", free: true },

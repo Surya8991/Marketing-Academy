@@ -17,7 +17,7 @@ Start with a single clock and one task. Once you need to choose between a cart r
 ## Real-World Example
 
 <Callout type="example">
-[Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) attributed 37% of 2024 email sales to automated messages. A reminder reaches people who have already taken an action, so that figure alone cannot tell you what a new drip will add.
+[Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) attributed 37% of 2024 email-driven sales on its platform to automated messages. The figure combines multiple kinds of automations and does not estimate the lift of a new trial drip.
 </Callout>
 
 ## Why It Matters
@@ -57,6 +57,8 @@ This is a practice schedule. Choose the interval by watching how long real users
 
 Use that copy only if a chart exists. If the user has yet to create one, offer the sample chart instead. In the actual email the button should open the right workspace, even after sign-in.
 
+Check current eligibility and whether the step is already complete immediately before every send in this example.
+
 The [welcome series](/learn/email/welcome-series) may already deliver the sample report. Check the inbox of a test account and remove that step here if it would send twice.
 
 <VerticalFlow
@@ -64,16 +66,16 @@ The [welcome series](/learn/email/welcome-series) may already deliver the sample
   icon="Mail"
   nodes={{
     "A": "Trial starts",
-    "B": "Day 0 • Sample report",
-    "C": "Report already shared?",
+    "B": "Day 0 • Offer sample unless already viewed",
+    "C": "Report already shared or opted out?",
     "D": "End onboarding",
-    "E": "Day 1 • Save a chart",
+    "E": "Day 1 • Offer a chart unless saved",
     "F": "Report saved?",
     "G": "Day 6 • Invite a teammate",
-    "H": "Day 3 • Save a report",
+    "H": "Day 3 • Offer to save a report",
     "I": "Saved before day 6?",
     "J": "Offer setup help and stop",
-    "K": "Check sharing status again",
+    "K": "Check sharing status and eligibility again",
     "L": "End trial reminders"
   }}
   decisions={["C","F","I","K"]}
@@ -114,9 +116,23 @@ In a practice test, randomly assign 400 eligible trial accounts equally to onboa
 
 By day seven, 52 of the 200 emailed accounts have shared a report. In the other group, 44 of 200 have done so. The observed rates are 26% and 22%, a difference of four percentage points.
 
-That is eight additional shares in this sample. Check uncertainty and complaints before expanding the program. A click on the button tells you the link worked, while the share event tells you whether the customer got somewhere.
+The observed difference is eight shares across equal-sized groups. Check uncertainty and complaints before expanding the program. Measure the product event separately from clicks.
 
 **Before scheduling another email, name the unfinished task that would justify it.**
+
+## Frequently Asked Questions
+
+### What is an onboarding drip campaign?
+
+It is a series of messages timed relative to an event such as trial signup. Each message helps someone complete a step toward a product goal.
+
+### When should an onboarding reminder be skipped?
+
+Skip it if the recipient already completed the step or no longer qualifies to receive the message. Check the right account or workspace just before sending.
+
+### How do I measure whether a trial drip helps?
+
+Compare the share of eligible trial accounts that complete the product task in a randomly assigned email group and a group that receives the usual experience.
 
 <ResourceList resources={[
   { title: "Omnisend: Email Marketing Statistics 2025", url: "https://www.omnisend.com/blog/email-marketing-statistics/", type: "article", free: true, note: "Benchmark data on automation revenue share, open rates, and conversion by flow type" },

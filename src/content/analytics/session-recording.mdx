@@ -4,11 +4,11 @@ export const lessonMeta = {
   summary: "Learn how to use session recordings to watch real user behavior, find hidden friction points, and fix the exact problems that stop visitors from converting.",
 };
 
-You have Google Analytics showing a 70% [cart abandonment](/learn/email/abandon-cart) rate. But the number does not tell you WHY people are leaving. Session recording does. It lets you watch a video replay of exactly what a real user did on your site, every mouse move, scroll, click, and moment of confusion, before they left.
+Suppose analytics shows that 70% of carts are abandoned. A replay can help you inspect what happened before some departures. Use it to propose a cause, then test that explanation using other evidence.
 
 ## Quick Summary
-- A session recording is a video replay of one real user's visit to your website.
-- It shows mouse movements, scrolls, clicks, and rage-clicks (repeated frustrated clicking).
+- A session recording can reconstruct a visitor’s interactions with a page.
+- It shows mouse movements, scrolls, clicks, and rage-clicks (repeated clicks close together).
 - Start with a specific task where users are getting stuck.
 - Review a small sample, then check how often the pattern appears in the full funnel.
 - Configure privacy controls and verify them with test data before collecting sessions.
@@ -17,19 +17,19 @@ You have Google Analytics showing a 70% [cart abandonment](/learn/email/abandon-
 
 ## What Is a Session Recording?
 
-A **session recording** (also called a session replay) is a pixel-by-pixel video capture of how one visitor interacted with your website during a single visit (called a "session").
+A **session recording** can be a reconstruction based on page content and interaction events. [Clarity’s recordings guide](https://learn.microsoft.com/en-gb/clarity/session-recordings/recordings-overview) explains how it captures HTML and actions to replay a visit.
 
-The recording captures:
+Depending on settings and the tool, you may see:
 - **Mouse movement**: where the cursor travels across the screen
 - **Clicks**: what the user clicks (or tries to click)
 - **Scrolls**: how far down the page they read
-- **Rage-clicks**: when someone clicks the same spot rapidly out of frustration
+- **Rage-clicks**: successive clicks near the same spot
 - **Dead-clicks**: clicking on something that is not actually a link
 - **Form interactions**: which fields they fill in, skip, or abandon
 - **Page navigation**: the sequence of pages they visited
 
 <Callout type="info">
-[Microsoft documents three Clarity masking modes](https://learn.microsoft.com/en-us/clarity/clarity-masking). Its Balanced default masks selected content such as numbers and email addresses. A name in a heading or a message in a support widget may need additional protection.
+[Microsoft documents three Clarity masking modes](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking). Its Balanced default masks selected content such as numbers and email addresses. A name in a heading or a message in a support widget may need additional protection.
 </Callout>
 
 Session recordings are different from **heatmaps** (which aggregate click and scroll data across thousands of visitors into one image). A [heatmap](/learn/analytics/heatmaps) shows you patterns; a session recording shows you an individual story. Both are useful, and most tools provide both.
@@ -38,17 +38,9 @@ Session recordings are different from **heatmaps** (which aggregate click and sc
 
 ## Why Session Recordings Matter
 
-Traditional analytics tools like Google Analytics answer "what" and "how many." Session recordings answer "why."
+Use analytics counts to find a page or task with unusual drop-off. Use replay to inspect what users did, then reproduce an apparent bug or compare a possible design fix.
 
-| Question | Traditional Analytics | Session Recording |
-|---|---|---|
-| How many people visited? | Yes | No |
-| Where did they drop off? | Yes | No |
-| Why did they drop off? | No | Yes |
-| What confused them? | No | Yes |
-| Did the button even work? | No | Yes |
-
-This "why" is the missing link in most conversion optimization work. You might spend weeks redesigning a checkout page when the actual problem is a broken coupon code field, something you would see immediately in a 10-minute recording session.
+For example, a replay may show repeated attempts to apply a coupon. Test coupon handling with a known-valid code before drawing a conclusion about that step.
 
 <Callout type="example">
 **Worked example of a mobile filter problem**
@@ -72,7 +64,7 @@ You do not need to understand the code to use session recordings, but knowing th
     "B": "Recording script loads in browser",
     "C": "Script captures DOM changes and events",
     "D": "Data sent to recording tool servers",
-    "E": "Tool reconstructs the session as video",
+    "E": "Tool reconstructs page and actions",
     "F": "You watch the replay in dashboard",
     "G": "Tag issues and share with team"
   }}
@@ -86,7 +78,7 @@ You do not need to understand the code to use session recordings, but knowing th
   ]}
 />
 
-The recording tool works by inserting a small JavaScript (a programming language that runs in the browser) snippet into your website. This script watches what happens on the page and sends that data to the tool's servers. When you want to review a session, the tool uses that data to reconstruct the visit as a video replay.
+The recording tool works by inserting a small JavaScript (a programming language that runs in the browser) snippet into your website. This script watches what happens on the page and sends that data to the tool's servers. When you want to review a session, the tool uses that data to reconstruct the visit as an interactive replay.
 
 Replaying page events can still reveal personal information. Check which parts of a page the tool can reconstruct before including that page in a recording project.
 
@@ -98,15 +90,15 @@ Replaying page events can still reveal personal information. Check which parts o
 
 Users try to click things that do not work. They click an image expecting it to be a link. They try to close a popup but the X button does not respond. They fill out a form and the submit button does nothing.
 
-These "dead ends" are invisible in aggregate analytics. Session recordings surface them in minutes.
+A replay can help you identify which part of the page to reproduce.
 
 ### 2. The Scroll Cliff
 
-Most users do not read your full page. Recording tools reveal the exact point where users stop scrolling. If your most important call to action (a button or link asking the user to take an action, like "Buy Now" or "Sign Up") is below that point, almost no one sees it.
+If you suspect users miss a call to action, compare scroll-depth metrics by device and use replays to see where it appears on different screens.
 
 ### 3. Form Abandonment Patterns
 
-Which specific field causes users to leave your form? Is it the phone number field? The credit card field? The field asking for their company size? Session recordings combined with form analytics show you exactly where people stop and leave.
+Which specific field causes users to leave your form? Is it the phone number field? The credit card field? The field asking for their company size? Compare incomplete and complete sessions, then check whether the same field or validation step appears frequently in the funnel data.
 
 <Callout type="warning">
 **The most common mistake: watching recordings without a goal.**
@@ -143,9 +135,9 @@ Do not open your recording tool without a target. Go to your analytics tool (Goo
 
 ### Step 2, Filter to Relevant Sessions
 
-Every major recording tool lets you filter sessions by:
+If your tool supports these filters, try:
 - **Page visited**: show me recordings where the user visited /checkout
-- **Duration**: show me sessions longer than 30 seconds (removes bots and accidental clicks)
+- **Duration**: show me sessions longer than 30 seconds
 - **Behavior**: show me sessions with rage-clicks
 - **Device type**: show me only mobile sessions
 
@@ -167,7 +159,7 @@ Write a specific, testable statement:
 
 ### Step 5, Test the Fix
 
-Make one change. If your traffic volume supports it (at least 100+ conversions per variant per week), run an A/B test (a split test where half the visitors see the old version and half see the new version). If your volume is too low, just implement the fix and compare conversion rates over the next two weeks.
+Make one change and compare it with the original in a randomized A/B test when traffic and the expected effect support that design. If you ship an obvious bug fix without a test, monitor the result and note that a before-and-after comparison can reflect other changes.
 
 ### Step 6, Measure and Repeat
 
@@ -177,26 +169,13 @@ Did the abandonment rate drop? By how much? Document the result and move to the 
 
 ## The Top Session Recording Tools
 
-| Tool | Cost | Best For |
-|---|---|---|
-| **Microsoft Clarity** | Free (no limits) | Any site, budget-conscious teams |
-| **Hotjar** | Free tier (35 sessions/day) | Small to medium sites, UX research |
-| **FullStory** | Paid (starts ~$300/mo) | Enterprise, detailed data capture |
-| **LogRocket** | Free tier available | Developer-focused, error tracking |
-| **Mouseflow** | Free tier (500 sessions/mo) | E-commerce and marketing teams |
-| **Inspectlet** | Free tier (2,500 sessions/mo) | Beginners, small sites |
+Compare tools on what they capture, how their filters work, how masking and opt-out are implemented and how long recordings remain available. Check limits against the current plan.
 
-For a first project, test one low-risk page in Microsoft Clarity. Verify what the recording contains before expanding coverage.
-
-<Callout type="tip">
-**[Microsoft Clarity](/learn/tools/hotjar-clarity) vs Hotjar:** Clarity wins on price (it is completely free). Hotjar wins on features like surveys, feedback widgets, and user interview scheduling. Most small businesses should start with Clarity and upgrade to Hotjar if they want the extra qualitative research features. The recording quality of both tools is excellent.
-</Callout>
-
----
+For a first project, test one page using fictional inputs and verify what appears in the replay before expanding coverage.
 
 ## Privacy and Legal Compliance
 
-[Microsoft began enforcing Clarity consent signals on October 31, 2025](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode) for visits from the EEA, UK and Switzerland. A valid signal is needed for full functionality in those regions. This product behavior is separate from your own legal obligations.
+[Microsoft began enforcing Clarity consent signals on October 31, 2025](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode) for visits from the EEA, UK and Switzerland. A valid signal is needed for full functionality in those regions. Review the rules that apply to your collection before enabling tracking.
 
 1. Explain what you collect, why, who can see it and how long you retain it.
 2. Review the rules for the visitor’s location. Where consent is required, block the relevant collection until permission is given and test refusal and withdrawal.
@@ -209,24 +188,38 @@ For a first project, test one low-risk page in Microsoft Clarity. Verify what th
 
 Once you have recordings running, track these metrics to measure impact:
 
-- **Rage-click rate**: Percentage of sessions containing rage-clicks. A high rate (above 5%) signals broken or confusing UI elements.
+- **Rage-click rate**: Percentage of sessions containing rage-clicks. Compare repeated-click rates for similar screens and investigate outliers in context.
 - **Dead-click rate**: Clicks on non-interactive elements. Signals user confusion about what is clickable.
 - **Form completion rate**: Percentage of users who start and finish your forms.
 - **Scroll depth** shows how far people scrolled. Use it to investigate where the next action appears on different screens.
-- **Session duration on problem pages**: Very short sessions mean users bounced immediately. Very long sessions on simple pages suggest confusion.
+- **Session duration on problem pages**: Use duration as a sampling filter and compare it with task completion. A long session can include time when a tab was idle.
 
 ---
 
 ## The One-Line Takeaway
 
-**Stop guessing why visitors leave, watch 15 targeted session recordings this week and you will find a real, fixable problem that no dashboard ever showed you.**
+Review targeted replays to form a hypothesis, then look at the full funnel and verify a fix.
 
 ---
 
+## Frequently Asked Questions
+
+### Is a replay a screen video?
+
+Some products reconstruct a visit from HTML and interaction events. Check what your product captures or omits.
+
+### Can I use 15 replays to estimate how common a problem is?
+
+A selected sample helps find possible friction. Use funnel counts or a representative sample to estimate prevalence.
+
+### How should I test masking?
+
+Use fictional sensitive values, replay the session and check that the information stays hidden before expanding capture.
+
 <ResourceList resources={[
-  { title: "Microsoft Clarity - Free Session Recording Tool", url: "https://clarity.microsoft.com/", type: "tool", free: true, note: "Completely free session recording and heatmaps with no session limits - best starting point for beginners" },
+  { title: "Microsoft Clarity - Free Session Recording Tool", url: "https://clarity.microsoft.com/", type: "tool", free: true, note: "Session replay and heatmaps" },
   { title: "Hotjar Session Recordings - Official Docs", url: "https://help.hotjar.com/hc/en-us/sections/35766953399825-Recordings", type: "docs", free: true, note: "Official guide to setting up and analyzing session recordings in Hotjar" },
-  { title: "How Session Recordings Helped Increase Revenue 132% (Hotjar Case Study)", url: "https://www.hotjar.com/customers/the-good/", type: "article", free: true, note: "Real case study: The Good agency uses Hotjar recordings to drive 132.7% revenue increase for Swiss Gear" },
+  { title: "The Good’s Swiss Gear case study (Hotjar)", url: "https://www.hotjar.com/customers/the-good/", type: "article", free: true, note: "Vendor case describes a broader optimization engagement using multiple research methods" },
   { title: "How to Use Session Recordings to Improve Conversions (CXL)", url: "https://cxl.com/blog/session-replay-videos/", type: "article", free: true, note: "In-depth guide from one of the top CRO training companies covering analysis frameworks" },
   { title: "Microsoft Clarity Full Tutorial for Beginners (YouTube - Moz)", url: "https://www.youtube.com/watch?v=p8gqRxMnC8E", type: "video", free: true, note: "Step-by-step walkthrough of setting up and using Microsoft Clarity for session recordings" },
   { title: "Hotjar Full Tutorial - Heatmaps and Recordings (YouTube - Santrel Media)", url: "https://www.youtube.com/watch?v=_jGMr4VAMAE", type: "video", free: true, note: "Practical tutorial covering Hotjar recordings, filters, and how to turn insights into fixes" },

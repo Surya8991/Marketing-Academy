@@ -3585,7 +3585,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         "Given a supplied onboarding quiz draft, apply the lesson's collection-workflow framework to diagnose why completion is low and rewrite the weak points.",
       companyId: "policybazaar",
       scenario:
-        "You're the CRM analyst at PolicyBazaar reviewing a nine-question insurance-recommendation quiz. Completion sits at 22%, well below the lesson's 61% benchmark.",
+        "In this simulation, you are the CRM analyst at PolicyBazaar. Only 22% of people who start a nine-question insurance recommendation quiz finish it. Find where they leave.",
       brief:
         "Audit the supplied quiz draft against the value-exchange and friction-budget rules, then rewrite the sections that are failing.",
       mode: "diagnostic",

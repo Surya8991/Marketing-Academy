@@ -8114,7 +8114,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "TACoS vs ACoS trend interpretation",
           lessonAnchor: "acos-and-tacos-amazons-core-metrics",
           theoryRecap:
-            "The lesson explains TACoS reveals business health because it includes organic sales: if TACoS is declining while ACoS stays flat or rises, it means ads are building organic rank, which is a good sign, not a problem.",
+            "ACoS uses attributed sales and TACoS uses total sales. Investigate changes in spend and sales before drawing conclusions about margin or rank.",
           question:
             "Over 6 months, ACoS rose from 22% to 27% while TACoS fell from 9% to 7%. Is this a problem?",
           toolName: "Amazon Ads",
@@ -8128,15 +8128,15 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           outputSample:
             "MVMT, 6-month trend\n  Month 1: ACoS 22%, TACoS 9%\n  Month 3: ACoS 24%, TACoS 8%\n  Month 6: ACoS 27%, TACoS 7%",
           healthy:
-            "TACoS declining over time while ACoS holds flat or even rises slightly, meaning organic sales are growing faster than ad-attributed sales.",
+            "Spend falls relative to total sales. Check contribution margin and the underlying sales figures.",
           unhealthy:
-            "TACoS rising alongside ACoS, meaning the business is becoming more dependent on paid spend, not less.",
+            "Spend rises relative to both sales measures. Check whether that serves the stated campaign goal.",
           interpret:
-            "This is the healthy pattern the lesson describes. Rising ACoS with falling TACoS means the ads are functioning as a rank-building investment, not a growing cost problem.",
+            "The ratios changed in opposite directions. Check spend, attributed sales, all sales, and contribution margin before judging the trend.",
           soWhat: [
             {
               symptom: "ACoS trending up month over month",
-              action: "Before cutting ad spend to lower ACoS, check the TACoS trend first, cutting spend here would slow the organic growth ACoS rising is currently funding",
+              action: "Check sales, spend, and contribution margin before deciding whether to cut bids",
               effort: "5 min",
             },
           ],
@@ -8199,11 +8199,11 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         "A one-page audit memo stating whether the ACoS/TACoS trend is healthy, and listing the specific campaign-structure gaps to fix before the next quarter.",
       sampleOutput:
         "RXBAR, Amazon Ads audit (excerpt)\n\n" +
-        "TREND: HEALTHY\n  ACoS 19% -> 23% (up), TACoS 11% -> 8% (down) — organic rank is absorbing more of total sales\n\n" +
+        "TREND: INVESTIGATE\n  ACoS 19% -> 23% (up), TACoS 11% -> 8% (down). Compare underlying figures before inferring growth or margin.\n\n" +
         "STRUCTURE: GAP FOUND\n  Discovery: present (auto campaign, 4 months live)\n  Performance: MISSING — no exact-match harvest campaign\n  Defense: present (brand-name campaign live)\n\n" +
         "RECOMMENDATION: Pull the search term report and harvest top 10 converting terms into a new exact-match campaign this week.",
       successCriteria: [
-        "Correctly reads a rising-ACoS/falling-TACoS trend as healthy, not a problem",
+        "Correctly interprets rising ACoS and falling TACoS using their separate denominators",
         "Correctly identifies which of the three campaign-structure layers is missing",
       ],
       portfolioReady: true,
@@ -9049,7 +9049,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-read-the-curve",
           concept: "Reading frequency and CTR trend together to catch fatigue before CPA rises",
           lessonAnchor: "what-creative-fatigue-actually-looks-like",
-          theoryRecap: "The lesson's fatigue curve shows peak CTR days 1-3, a 15-20% CTR drift days 4-7, and a 30-50% CTR drop by days 8-10 on Meta, with frequency crossing 3.0 as the signal that First-Time Impression Ratio has fallen below 20%.",
+          theoryRecap: "Use 3.0 as the review threshold for this exercise. Compare frequency with click-through rate, acquisition cost and the share of impressions reaching people for the first time. Frequency alone cannot establish fatigue.",
           question: "The export shows frequency crossing 3.0 on day 9, and CTR has already dropped 24% from its day-2 peak by day 9. Is this campaign still in the 'watch it' zone or the 'act now' zone?",
           toolName: "Google Sheets",
           where: "Import frequency-ctr-export.csv, freeze the header row, add a column charting CTR against frequency by day.",
@@ -9060,9 +9060,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
             "Compare CTR on that day against the day-2 peak to size the drop",
           ],
           outputSample: "Day 2 (peak): freq 1.4, CTR 2.1%, CPA $18\nDay 9: freq 3.1, CTR 1.6% (-24% vs peak), CPA $27\nDay 14: freq 4.3, CTR 1.1% (-48% vs peak), CPA $39",
-          healthy: "Frequency stays under 3.0 through day 10 while CTR holds within 10-15% of its peak.",
-          unhealthy: "Frequency crosses 3.0 by day 9 with CTR already down 24% and CPA up 50%, the fatigue curve has already broken.",
-          interpret: "Frequency crossing 3.0 is the trigger, not CPA. By the time CPA visibly moves, the campaign has already been re-showing the same faces for days.",
+          healthy: "In this example, frequency stays under 3.0 while click-through rate holds close to its peak.",
+          unhealthy: "On day 9, frequency exceeds 3.0, click-through rate is down 24% and cost per acquisition is up 50%.",
+          interpret: "The three changes together justify testing fresh creative. Compare audience segments and delivery changes before attributing the decline to fatigue.",
           soWhat: [
             { symptom: "Frequency crosses 3.0 while CTR is still within 15% of peak", action: "Schedule a refresh within the week, not urgent yet", effort: "5 min" },
             { symptom: "Frequency crosses 3.0 and CTR has already dropped over 20%", action: "Refresh creative or cap frequency immediately, the window already closed", effort: "30 min" },
@@ -9126,7 +9126,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       brief: "Read each dashboard snapshot fully, tell real fatigue apart from a metric that looks bad but isn't, and cite the specific number that proves your call.",
       mode: "teardown",
       conceptsCovered: [
-        "Frequency crossing 3.0 with First-Time Impression Ratio collapsing below 20% together, not either alone",
+        "Use frequency above 3.0 and a first-time impression ratio below 20% as review signals for this exercise.",
         "A starved creative rotation pool masquerading as a targeting problem",
         "New-audience frequency looking artificially low right after an expansion, masking early fatigue in the original segment",
       ],
@@ -9140,7 +9140,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Frequency at 3.8 with First-Time Impression Ratio collapsed to 14% means the ad set is almost entirely re-showing the same 1.2M-person audience, not finding new people",
               severity: "critical",
-              whyItMatters: "CTR has already dropped 53% and CPA nearly doubled, this is the textbook Meta fatigue curve past day 10, not a transient dip",
+              whyItMatters: "A 53% drop in click-through rate alongside a near doubling of acquisition cost justifies investigating fatigue and testing a new asset.",
               lessonRef: "What Creative Fatigue Actually Looks Like",
               owner: "you",
             },

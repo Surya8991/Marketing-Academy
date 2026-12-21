@@ -3184,7 +3184,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Every section gets tagged 'end user' because the page was written from one persona's point of view throughout.",
           interpret:
-            "A stakeholder with zero sections is a stakeholder who will stall the deal, exactly the pattern behind the 89% stalled-deal statistic in the lesson.",
+            "A missing security or IT section can leave a reviewer without the evidence needed to recommend approval. Find those gaps before publication.",
           soWhat: [
             {
               symptom: "Deals stall after the technical review call",
@@ -3794,7 +3794,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           specimen: "Display banner (300x250, Grab):\nHeadline: \"Save Time and Money on Every Ride, Plus Earn Rewards\"",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This banner underperforms at a 0.03% CTR, below the 0.05%-0.1% global display average. Identify the defects.",
+            "This banner earned a 0.03% click-through rate against a hypothetical campaign target of 0.05%. Identify the defects.",
           answerKey: [
             {
               defect: "The headline stacks three benefits (time, money, rewards) instead of one.",

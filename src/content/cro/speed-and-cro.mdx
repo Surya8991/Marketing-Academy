@@ -1,63 +1,40 @@
 export const lessonMeta = {
   title: "Page Speed and CRO",
   level: "Intermediate",
-  summary: "How page load time directly controls conversion rates, with 2025 data, real company examples, and a step-by-step speed optimization playbook.",
+  summary: "Measure page speed along the conversion funnel and test changes against user experience and business outcomes.",
 };
 
 # Page Speed and CRO
 
-In 2025, the average U.S. retail website still takes 6.3 seconds to load on mobile, more than double Google's recommended 3-second benchmark. Every extra second is actively destroying the conversions your ads, SEO, and content worked to earn.
+A slow landing page can leave customers waiting before they see the offer. Measure where the wait occurs and test whether shortening it changes what visitors do.
 
 ## Quick Summary
 
-- Sites loading in 1 second convert at 3x the rate of sites loading in 5 seconds, with ecommerce hitting up to 40% conversion at 1 second vs. 29% at 3 seconds ([queue-it.com](https://queue-it.com/blog/ecommerce-website-speed-statistics/))
-- A 0.1-second improvement in mobile load time boosts retail conversions by 8.4% and travel conversions by 10.1%
-- 82% of consumers say slow pages directly impact their purchasing decisions
-- Slow websites cost retail businesses approximately $2.6 billion in lost sales every year
-- As of mid-2025, only 47% of sites pass all three Core Web Vitals, meaning the majority are losing 8-35% of potential conversions to speed problems
+- Measure loading speed, responsiveness and visual stability along the conversion funnel.
+- Use real-user data to identify affected devices and pages.
+- Compare the results of a speed change with a baseline or a controlled experiment.
 
 ## What It Actually Is
 
 Page speed is the time between a visitor clicking a link and the page becoming usable. CRO (Conversion Rate Optimization) is the discipline of turning more of your existing traffic into customers, subscribers, or leads, without spending more on acquisition.
 
-Think of it this way: page speed is the door to your store. CRO is how well your store is laid out once someone walks in. But if the door takes 6 seconds to open, most people walk away before they ever see your products.
+[Google's Web Vitals guidance](https://web.dev/articles/vitals) uses three measures. It evaluates each at the 75th percentile of page loads, separately for mobile and desktop.
 
-Speed is measured by specific metrics. The three Google Core Web Vitals that matter most for conversions are:
-
-- **LCP (Largest Contentful Paint):** When the biggest visible element finishes loading. Google's "good" threshold is under 2.5 seconds.
-- **INP (Interaction to Next Paint):** How quickly the page responds when a user clicks or taps. Replaced FID in 2024. Good threshold: under 200ms.
-- **CLS (Cumulative Layout Shift):** How much the page visually jumps around during load. Causes mis-clicks and frustration. Good threshold: under 0.1.
+- **LCP (Largest Contentful Paint):** How long it takes the largest visible content element to appear. The good threshold is 2.5 seconds or less.
+- **INP (Interaction to Next Paint):** How quickly the page responds to interactions. The good threshold is 200 milliseconds or less.
+- **CLS (Cumulative Layout Shift):** How much visible content shifts unexpectedly. The good threshold is 0.1 or less.
 
 ## Why It Matters (with data)
 
-The speed-to-conversion relationship is not subtle. Here is what the 2024-2025 data shows:
-
-**Conversion rates by load time** ([queue-it.com](https://queue-it.com/blog/ecommerce-website-speed-statistics/)):
-
-| Load Time | Ecommerce Conversion Rate |
-|-----------|--------------------------|
-| 1 second  | Up to 40% |
-| 2 seconds | ~34% |
-| 3 seconds | ~29% |
-| 5 seconds | Under 15% |
-
-- Every additional second of load time drops conversion rates by 0.3%
-- A 2-second delay pushes cart abandonment to 87%
-- Bounce rates jump from 9% (under 2 seconds) to 38% (5 seconds) to over 32% higher probability at just 1 to 3 seconds ([Blogging Wizard](https://bloggingwizard.com/page-load-time-statistics/))
-- 73% of consumers say they would switch to a competitor with a faster site
-- 40% of visitors abandon a page that has not loaded within 3 seconds
-
-**The SEO multiplier:** Speed is a direct Google ranking factor. Faster LCP means better rankings, which means more organic traffic arriving before your paid campaigns even touch them. Sites that pass Core Web Vitals outperform non-passing sites in search results, compounding the revenue impact.
-
-**The paid ads tax:** When you run Google or Meta ads, you pay per click regardless of whether the page loads. A 5-second mobile page on paid traffic is effectively a budget incinerator, you pay for the click, the visitor bounces, and you pay again for a retargeting impression.
+In [a Google-commissioned study](https://www.deloitte.com/ie/en/services/consulting/research/milliseconds-make-millions.html?icid=top_milliseconds-make-millions), Deloitte reported 8.4% higher retail conversions and 10.1% higher travel conversions associated with a 0.1-second improvement in mobile site speed. The data came from a four-week observational study of participating brands in Europe and the US.
 
 <Callout type="example">
-**The $1.8 million calculation:** Consider a site with 50,000 daily visitors, a 3.5% conversion rate, and a $50 average order value. Improving load time from 6 seconds to 5 seconds, just one second, generates approximately $1.8 million in additional annual revenue. Optimizing to Google's 3-second benchmark pushes that figure to $5.5 million ([queue-it.com](https://queue-it.com/blog/ecommerce-website-speed-statistics/)). These numbers use conservative conversion lift estimates based on observed industry data.
+Suppose 50,000 daily visits produce a 3.5% order rate and the average order is $50. If a controlled test raises the order rate to 3.7% with the same traffic and order value, the difference is 100 orders or $5,000 per day. At that rate a 365-day year would represent $1.825 million in additional gross sales. The lift is an assumption for this exercise.
 </Callout>
 
 ## How It Works: The Speed-CRO Playbook
 
-Speed optimization for CRO follows four phases: measure, diagnose, fix, and verify. Skipping the measurement phase is the most common reason optimizations fail to show up in revenue.
+Measure, diagnose, fix and verify. Decide how you'll judge the change before you start.
 
 <VerticalFlow
   title="Improving speed and measuring conversion"
@@ -65,9 +42,9 @@ Speed optimization for CRO follows four phases: measure, diagnose, fix, and veri
   nodes={{
     "A": "Phase 1: Measure\nRun PageSpeed Insights on product pages\ncheckout pages and landing pages separately",
     "B": "Phase 2: Diagnose\nIdentify the top 3 bottlenecks:\nLCP image? Render-blocking JS? Slow server?",
-    "C": "Phase 3: Fix in order of impact\nImages first, then JS defer, then CDN, then server",
-    "D": "Re-measure\nAim for LCP under 2.5s\nINP under 200ms",
-    "E": "Phase 4: Verify with A/B test\nSplit traffic: old speed vs new speed\nRun for statistical significance",
+    "C": "Phase 3: Fix the measured bottleneck",
+    "D": "Re-measure with the same metrics",
+    "E": "Phase 4: Verify business impact\nRun a controlled test with a planned stopping rule",
     "F": "Conversion lift confirmed?",
     "G": "Ship to production\nSet quarterly speed audit schedule",
     "H": "Diagnose again\nCheck if fix was isolated to right pages"
@@ -87,27 +64,22 @@ Speed optimization for CRO follows four phases: measure, diagnose, fix, and veri
 
 ### The Fix Priority Order
 
-Fix these in order. The top items consistently deliver the largest conversion impact per hour of engineering work:
+Use these checks to decide which changes target the delays you measured.
 
-1. **Optimize images first.** Images cause the majority of slow LCP scores. Convert to WebP or AVIF format. Serve images at the size they are displayed (not 2000px wide for a 400px slot). Use lazy loading for images below the fold.
-
-2. **Eliminate render-blocking resources.** JavaScript and CSS files that load in the `<head>` block the page from displaying anything. Add `defer` to non-critical scripts. Inline only the CSS needed for above-the-fold content.
-
-3. **Deploy a CDN.** A Content Delivery Network serves your assets from servers geographically close to each visitor. A visitor in Chennai should not wait for files served from a data center in Virginia. Cloudflare's free tier solves this for most small sites.
-
-4. **Fix server response time (TTFB).** If your Time to First Byte is over 800ms, no amount of front-end optimization will get you to a good LCP. Upgrade hosting, add server-side caching (Redis, Varnish), or switch database queries that are scanning full tables.
-
-5. **Audit third-party scripts.** Chat widgets, retargeting pixels, social share buttons, and analytics tags each add load time. Audit every third-party script quarterly. Remove any that are not actively generating measurable ROI.
-
-6. **Preload critical assets.** Use `<link rel="preload">` for your LCP image and key fonts. This tells the browser to fetch them immediately rather than discovering them mid-parse.
+1. **Images:** Send images sized for their placement and encode them efficiently. Lazy-load images below the fold when appropriate.
+2. **Rendering:** Check whether scripts or styles delay the first render. Defer noncritical work.
+3. **Network:** Check asset delivery and caching from locations that matter to your audience.
+4. **Server:** Measure Time to First Byte (TTFB), the wait until the response starts. Investigate server work when it contributes substantially to the delay.
+5. **Third parties:** Measure the cost of each script before deferring or removing it. Recheck the functionality it provides.
+6. **Critical assets:** If a waterfall shows that an important resource is discovered late, test fetching it earlier.
 
 ### Core Web Vitals Targets for CRO (2025)
 
 | Metric | Good | Needs Improvement | Poor |
 |--------|------|-------------------|------|
-| LCP | Under 2.5s | 2.5s, 4.0s | Over 4.0s |
-| INP | Under 200ms | 200ms, 500ms | Over 500ms |
-| CLS | Under 0.1 | 0.1, 0.25 | Over 0.25 |
+| LCP | 2.5s or less | Over 2.5s to 4.0s | Over 4.0s |
+| INP | 200ms or less | Over 200ms to 500ms | Over 500ms |
+| CLS | 0.1 or less | Over 0.1 to 0.25 | Over 0.25 |
 
 <Callout type="info">
 **Where to measure:** Never run PageSpeed Insights on just your homepage. Run it on your highest-traffic product pages, your primary lead capture landing pages, and every step of your [checkout flow](/learn/cro/checkout-optimization). These are the pages where slow load times actually cost you conversions. A homepage score of 95 is meaningless if your checkout page scores 42.
@@ -115,47 +87,55 @@ Fix these in order. The top items consistently deliver the largest conversion im
 
 ## Real Company Examples
 
-### Vodafone: 31% LCP Improvement, 8% Sales Increase (2023-2024)
+### Vodafone: 31% LCP Improvement, 8% Sales Increase
 
-Vodafone ran a focused Core Web Vitals optimization project targeting their product and checkout pages. After achieving a 31% improvement in LCP scores, they measured an 8% uplift in overall sales. The improvement was isolated to speed changes, no copy changes, no redesign, no pricing adjustments. The conversion lift was attributed entirely to the removal of load-time friction at the point where purchase intent was highest.
+[The case study published in March 2021](https://web.dev/case-studies/vodafone) describes a paid-traffic A/B test on two visually and functionally identical versions of one landing page. The optimized version had 31% better field LCP and produced 8% more sales within that test.
 
 ### Swappie: 55% LCP Improvement, 42% Mobile Revenue Increase
 
-Swappie, a European refurbished smartphone retailer, focused specifically on mobile LCP after discovering that their mobile conversion rate was dramatically underperforming desktop. After a 55% improvement in LCP on mobile product pages, mobile revenue increased by 42%. This is the pattern repeated across the industry: mobile load times are worse, mobile conversion rates are lower, and mobile speed fixes deliver the highest ROI because they start from a lower baseline.
-
-<Callout type="example">
-**The mobile gap in 2025:** As of mid-2025, 74.4% of desktop page visits score "good" LCP while only 62.3% of mobile visits do ([Core Web Vitals CrUX data](https://www.corewebvitals.io/core-web-vitals)). Mobile is where the conversion opportunity is largest and where most businesses are leaving money on the table. If you can only optimize one thing, optimize for mobile LCP on your highest-intent pages.
-</Callout>
+[Swappie's case study](https://web.dev/case-studies/swappie) reports 55% lower LCP and 42% higher mobile revenue after three months of performance work. The team changed images, fonts, scripts and bundling. The before-and-after comparison does not isolate the contribution of any one change.
 
 ### The Industry-Wide Pattern
 
-Data from the 2025 Web Almanac (Chrome UX Report) shows that only 48% of mobile origins pass all three Core Web Vitals. That means more than half of all websites are failing on at least one speed metric. For businesses in that 52%, Google's own research estimates losses of 8-35% in conversions, rankings, and revenue compared to compliant sites.
+Compare field data for your audience by page group and device. Use that comparison to decide where a slow experience coincides with a business step worth investigating.
 
 ## Common Mistakes
 
 **Mistake 1: Optimizing the homepage but ignoring conversion pages.**
-Your homepage is a front door. Conversions happen on product pages, landing pages, and checkout flows. Many sites score 90+ on PageSpeed Insights for their homepage while their cart page takes 7 seconds to load. Always audit every page in your conversion funnel separately.
+Include product, lead capture and checkout pages in the audit. Measure each separately so a fast page cannot hide a problem later in the funnel.
 
 **Mistake 2: Treating speed as a one-time project.**
-Third-party scripts accumulate silently. A marketing team adds a heatmap tool, then a chat widget, then an exit-intent popup, then a video embed, each one slowing the page by 200-400ms. Within six months, a page that scored 85 now scores 54. Schedule a quarterly speed audit and hold the line on third-party tag counts.
+Keep a record of script additions and rerun performance checks after changes. Compare the added functionality with the measured cost.
 
 **Mistake 3: Measuring on desktop and declaring victory.**
-Desktop load times are consistently 2-3x faster than mobile. A page that loads in 1.8 seconds on desktop may load in 5.4 seconds on a 4G mobile connection. Always test on a throttled mobile profile in PageSpeed Insights or using Lighthouse in Chrome DevTools with "slow 4G" throttling.
+Test on both desktop and mobile, and use a simulated slower connection to check problems that only appear under network constraints.
 
 **Mistake 4: Compressing images but ignoring image dimensions.**
 You can reduce a 2MB image to 200KB with WebP compression and still load it at 3000px wide when it displays at 400px. The browser downloads all 3000px and scales it down, wasting bandwidth. Always serve images at their display size using `srcset` or an image CDN.
 
 **Mistake 5: Chasing PageSpeed score instead of real-world LCP.**
-A PageSpeed Insights score of 90 does not guarantee good user experience. The lab score is measured from a synthetic test in a US data center. Real users in different locations on different networks experience different load times. Use the "Field Data" section of PageSpeed Insights (which shows real Chrome User Experience Report data) to see what actual visitors are experiencing, not just the lab score.
+Use lab data to reproduce problems under controlled settings. Check field data for the conditions real visitors experience and compare results by device.
 
 ## Key Takeaways
 
-- Sites loading in 1 second convert at 3-5x the rate of sites loading in 5 seconds, this is not a marginal difference, it is the gap between a profitable and unprofitable campaign
-- Every 0.1-second improvement in mobile load time lifts retail conversions by 8.4%
-- Only 47% of sites pass all Core Web Vitals in 2025, passing them puts you ahead of the majority of competitors
-- Mobile load times are consistently 2-3x slower than desktop and deliver the highest ROI on speed fixes
-- Measure PageSpeed on your checkout and product pages specifically, not your homepage
-- Third-party scripts are the hidden conversion killer, audit them every quarter
+- Choose a conversion step and measure the experience for visitors who reach it.
+- Fix the delay you can observe and verify the change under comparable conditions.
+- Use the business metric defined before the test to judge the effect.
+- Treat published outcomes as results for the pages and measurement periods studied.
+
+## Frequently Asked Questions
+
+### Which page speed metrics should I track?
+
+Use LCP for loading, INP for responsiveness and CLS for visual stability. Check field data by device and page group.
+
+### Can a published speed lift predict my conversion increase?
+
+Published results describe their pages, visitors and measurement periods. Use your own experiment to estimate the impact.
+
+### Which page should I optimize first?
+
+Choose a page where you can see both a performance problem and a substantial number of users attempting the action you want to improve.
 
 <ResourceList resources={[
   { title: "Google PageSpeed Insights", url: "https://pagespeed.web.dev/", type: "tool", free: true, note: "Official Google tool - run this on your checkout and product pages, not just your homepage" },

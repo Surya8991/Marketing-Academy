@@ -616,10 +616,10 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
     description: "Learn how to map your circle of competence, avoid betting budget beyond it, and expand your expertise honestly, so you dodge the costliest marketing mistakes.",
   },
   "mental-models/hanlons-razor": {
-    description: "Learn why the angry customer, aggressive competitor or difficult email is usually confusion, not malice, and how to check before you escalate.",
+    description: "Use Hanlon's Razor to investigate complaints, competitor moves and cross-team friction before assessing intent.",
   },
   "mental-models/incentive-design-marketing": {
-    description: "Use Charlie Munger's incentive principle to see why sales comp, agency fees and affiliate payouts breed unwanted behavior, and how to design better ones.",
+    description: "Review what sales compensation, agency fees and affiliate payouts reward and test how the incentives affect results.",
   },
   "mental-models/occams-razor-marketing": {
     description: "Learn why the simplest explanation for campaign performance is usually right, and how to check the obvious cause before building elaborate theories.",

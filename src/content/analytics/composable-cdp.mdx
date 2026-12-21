@@ -12,19 +12,13 @@ The problem: there are now two very different models for *how* that unification 
 
 ## The Packaged CDP (The Old Way)
 
-A packaged CDP is an all-in-one system. You connect your data sources to it, and it stores, unifies, and activates all your customer data inside its own infrastructure. Segment, Salesforce Data Cloud, and Tealium are the most common examples.
-
-<Callout type="info">
-Packaged CDPs are like a walled garden, everything you need is inside, but so is all your data, on someone else's servers.
-</Callout>
-
-The setup is relatively fast because the vendor handles the storage layer. But the tradeoff becomes painful at scale: you are paying to move data *out* of your warehouse (where it already lives) into the CDP's proprietary store. You end up with a data silo, two copies of your customer data, and a vendor contract that is difficult to exit.
+A packaged CDP bundles tools for collection, profiles and activation. Ask which components you are purchasing and where each one stores the data. Some packaged offerings also integrate directly with warehouses.
 
 ## The Composable CDP (The Warehouse-Native Model)
 
-A composable CDP flips the model entirely. Instead of storing your data inside a vendor's system, it sits *on top* of your existing data warehouse, Snowflake, BigQuery, Databricks, or Redshift. The warehouse is the CDP. No duplication.
+A composable CDP uses your existing warehouse for core profile and audience logic. Connectors and destination platforms may still process or store copies.
 
-The core mechanism is **[Reverse ETL](/learn/analytics/reverse-etl)**, a process that takes your already-unified, transformed warehouse data and syncs it back to operational tools in real time. Your audience in Snowflake becomes a Custom Audience in Facebook Ads. A lead score calculated in BigQuery flows into Salesforce without manual export.
+**[Reverse ETL](/learn/analytics/reverse-etl)** sends modeled warehouse data to operational tools. A lead score calculated in BigQuery could flow into Salesforce on a schedule.
 
 <Callout type="tip">
 Think of composable CDP as: warehouse = brain, Reverse ETL = the hands that push decisions into every tool you use.
@@ -44,24 +38,23 @@ Think of composable CDP as: warehouse = brain, Reverse ETL = the hands that push
 
 The practical use cases are where this gets concrete:
 
-- **Audience segmentation**: Define a cohort in SQL or a no-code builder, sync it to Google or Meta as a Custom Audience, no CSV exports, no manual refresh
-- **Email personalization**: Push computed product affinity scores from your warehouse into Klaviyo or Braze to drive dynamic content
-- **Lead scoring**: Surface intent signals from your data warehouse into Salesforce so sales teams see enriched records in real time
-- **Suppression lists**: Keep unsubscribes or churned users synced across every ad platform automatically
+- **Audience segmentation.** Define a group and check whether the destination accepts the required identifiers.
+- **Email personalization.** Sync product affinity fields and preview how missing values display.
+- **Lead scoring.** Use a CRM field to make a warehouse score available to sales.
+- **Suppression.** Check that exclusions take effect in each destination, including after sync errors.
 
 <Callout type="example">
-A SaaS company uses BigQuery to calculate a 'churn risk score' nightly. Hightouch syncs users above threshold 80 into an Intercom segment. The success team sees those users flagged in their queue the next morning, no manual pull needed.
+In a hypothetical SaaS implementation, BigQuery calculates a churn score overnight. A scheduled sync sends accounts above an illustrative threshold of 80 to a support queue. Test when the queue updates and how failed syncs are handled.
 </Callout>
 
 ## Why Composable Wins in 2026
 
 Reusing a well-maintained warehouse may reduce duplicate work. Compare the costs of compute, connectors, engineering support and ongoing monitoring with the price of a packaged CDP.
 
-The architectural advantages compound fast:
-- No vendor lock-in, your data lives in your warehouse regardless of which activation tool you use
-- Single source of truth, no reconciliation between CDP profiles and warehouse records
-- Full SQL access, data scientists can build models directly on the same data that powers marketing campaigns
-- Faster iteration, swap activation tools without migrating data
+- Compare portability of models and audience rules.
+- Decide which system is responsible for each attribute.
+- Check whether authorized teams can inspect and update the underlying models.
+- Include work to reconfigure destinations when connectors change.
 
 <Callout type="warning">
 A scheduled sync can leave a recent purchase out of a campaign audience until the next run. [Streaming reverse ETL](https://hightouch.com/blog/announcing-streaming-reverse-etl) offers another option, but measure the entire delay from a test purchase to suppression in the destination.
@@ -69,19 +62,31 @@ A scheduled sync can leave a recent purchase out of a campaign audience until th
 
 ## When Packaged CDPs Still Win
 
-Not every team should go composable. If you are a small marketing team with no data engineering capacity and no existing warehouse, a packaged CDP like Segment or Salesforce Data Cloud will get you to segmentation and activation faster with less operational overhead.
-
-The inflection point is typically: when your data team has built a warehouse and the CDP annual contract starts costing more than the incremental tooling to go composable. For most mid-market companies that point arrives around 2–5M events per month.
+A packaged CDP may reduce setup work when the team lacks a warehouse and data engineering support. Compare annual contracts, warehouse compute, connector cost and maintenance for the same volume and use cases.
 
 ## The Decision Framework
 
 Ask three questions before choosing:
 
-1. Do you have a [data warehouse](/learn/analytics/data-warehouses) already in production? If no, packaged is easier.
-2. Is your marketing team blocked on data access, or is the data team the bottleneck? Composable accelerates data teams; packaged accelerates marketing independence.
-3. Is vendor lock-in a concern in your procurement process? Composable wins clearly here.
+1. Do you have a [data warehouse](/learn/analytics/data-warehouses) in production?
+2. Who can build and validate a new audience?
+3. Which models, identifiers and sync settings will you be able to export?
 
 Run a trial with one audience. Compare the time to build it, how reliably changes reach each destination and who responds when a sync fails.
+
+## Frequently Asked Questions
+
+### Does a composable CDP eliminate data copies?
+
+The warehouse can hold the main model while connectors and destinations still process or store copies. Verify how each integration handles the data.
+
+### When is a packaged CDP worth evaluating?
+
+Consider one when the team needs a bundled workflow and lacks an existing warehouse or support for an integration project.
+
+### How do I measure a suppression sync?
+
+Create a test profile, trigger the exclusion and record when the destination stops treating it as eligible.
 
 <ResourceList resources={[
   { title: "Composable CDP vs. Packaged CDP: The Definitive Guide", url: "https://icanautomate.medium.com/composable-cdp-vs-packaged-cdp-the-definitive-guide-fef5d0c351ae", type: "article", free: true, note: "Deep architectural comparison" },

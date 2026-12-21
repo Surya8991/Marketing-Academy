@@ -8,17 +8,15 @@ export const lessonMeta = {
 
 # Zero-Party Data Strategy
 
-Imagine trying to buy a gift for a friend. You could sneak into their room, inspect their wardrobe, and guess their size (third-party tracking). Or you could simply ask them what they want (zero-party data). 
+A shopper’s browsing history might suggest they want a product for themselves. A question about who they are shopping for lets them tell you directly.
 
 [Google retained user choice over third-party cookies in Chrome in April 2025](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps). Even when tracking is available, a browsing history can leave you guessing whether someone is shopping for themselves or a friend.
 
 ## Quick Summary
 
 - Zero-party data is data that a customer proactively and intentionally shares with a brand, such as survey answers or product preferences.
-- It differs from first-party data, which is behaviorally observed (e.g., website clicks and pages viewed).
-- Over 85% of marketers identify zero-party data as essential for personalization (Envive AI, 2024).
-- Interactive quizzes and preference centers convert at an average rate of 61% (Demand Local, 2024).
-- Successful brands automatically sync volunteered preferences directly to their CRM to trigger segmented email and SMS flows.
+- First-party data comes from a direct relationship. Volunteered preferences are a subset, distinct from observed behaviors such as clicks.
+- Ask a question when the answer changes the recommendation or the messages a customer receives.
 
 ---
 
@@ -28,9 +26,9 @@ Marketers use different types of data to target campaigns. Knowing the differenc
 
 **Third-party data** comes from an outside source, such as a provider that collects audience information across websites. A third-party cookie is one way to collect or connect browsing activity.
 
-**First-Party Data**: Data your brand collects directly from user behavior on your own properties. This includes purchase history, email click rates, and pages viewed. It tells you what a user does, but not necessarily why.
+**First-party data** is information you collect directly, including observed behavior such as purchases and submitted preferences.
 
-**Zero-Party Data**: Data a consumer deliberately shares with you. This includes product preferences, sizing, skin type, or buying intent. It is accurate, consent-backed, and requires a clear value exchange.
+**Zero-party data** is information a consumer deliberately shares, such as preferred size or shopping intent. Keep the stated purpose visible, and let people update answers that may change.
 
 <Callout type="info">
 **What is a Value Exchange?** A value exchange means giving the customer immediate, tangible value in return for their information. Examples include a personalized product recommendation, a custom styling guide, or a discount.
@@ -43,10 +41,10 @@ Marketers use different types of data to target campaigns. Knowing the differenc
 To get zero-party data, you must build touchpoints that make sharing information feel natural and rewarding.
 
 ### 1. Interactive Onboarding Quizzes
-Quizzes are the most popular collection tool for e-commerce. You ask five to seven questions about the customer's needs, then recommend the exact product they should buy.
+Ask enough questions to make a helpful recommendation. Test completion and usefulness before you expand the quiz.
 
 ### 2. Preference Centers
-Offer a preference center alongside a clear unsubscribe option. [Gmail’s bulk sender rules](https://support.google.com/a/answer/81126) require one-click unsubscribe and a visible unsubscribe link for marketing and subscribed messages.
+Offer a preference center alongside an unsubscribe option. [Gmail’s sender rules](https://support.google.com/mail/answer/81126) require one-click unsubscribe and a visible unsubscribe link for marketing and subscribed messages sent by bulk senders to personal Gmail accounts.
 
 <InAction
   concept="Preference Centers"
@@ -54,7 +52,7 @@ Offer a preference center alongside a clear unsubscribe option. [Gmail’s bulk 
   where="On its email signup and preference center forms, across 12 customer segments"
   why="The existing single opt-out link gave subscribers no way to adjust frequency or topics, so people who wanted less mail simply unsubscribed entirely"
   what="Redesigned the preference center into two connected forms, removed default-selected checkboxes that were skewing data, personalized the call-to-action wording, and added industry-specific customization options"
-  benefit="120% year-over-year increase in form submissions and a 117% increase in preference center site visits"
+  benefit="MarketingSherpa reports 120% more sign-up and preference-center form submissions year over year and 117% more visits from the preference center"
   timeframe="Year-over-year"
   date="2019"
   source="https://marketingsherpa.com/article/case-study/wholesale-distributor-increases-form-submissions-120-percent"
@@ -70,30 +68,24 @@ Do not ask for twenty details at once. Ask one question in the [welcome series](
 <InAction
   concept="Interactive Onboarding Quizzes"
   companyName="Curlsmith"
-  where="A 'Curl ID Quiz' embedded on the product pages, identifying hair type and recommending a personalized curl-care routine"
-  why="Needed to capture zero-party hair-type and routine data to power segmentation and personalized product recommendations at scale"
-  what="Built a quiz collecting structured preference data on every completion, synced to Klaviyo to trigger personalized flows and segments"
-  benefit="100,000+ new email subscribers, 5.5 million zero-party data points collected, and a 10% increase in email revenue"
-  timeframe="7 months after launch"
-  date="2024"
+  where="Curlsmith’s hair-care recommendation quiz"
+  why="The brand wanted to recommend a routine using answers about the shopper’s hair"
+  what="Curlsmith connected its quiz data with Klaviyo for email follow-up"
+  benefit="Octane AI reports over 100,000 new subscribers in seven months and 10% higher email revenue after the integration"
+  timeframe="Subscriber count after seven months"
+  date="Undated case study"
   source="https://www.octaneai.com/case-studies/curlsmith"
 />
 
 ## Real Brand Case Studies
 
 ### Case Study 1: SKOON Skincare (2024)
-Skincare brand SKOON implemented a product recommendation quiz to help customers build a personalized skin routine. 
 
-By asking questions about skin type, age, and lifestyle, they collected explicit preference data. This zero-party strategy generated over 13,000 new email profiles.
-
-The personalized recommendations resulted in a **3.5x higher conversion rate** and earned a **68x return on investment** (Visual Quiz Builder, 2024).
+[Visual Quiz Builder's case study](https://www.visualquizbuilder.com/post/how-skoon-personalized-skincare-for-customers-and-notched-3-5x-conversion), published in 2023 and updated in 2024, describes a quiz that recommends skincare routines. The vendor reports 13,340 emails collected in eight months and an 8.7% purchase rate, about 3.5 times the store average. Quiz users could differ from the average visitor.
 
 ### Case Study 2: Polysleep (2024)
-Mattress manufacturer Polysleep designed a quiz to guide shoppers through their buying journey.
 
-They asked visitors about sleeping positions, firmness preferences, and sleeping temperature. 
-
-The custom recommendations eliminated browsing confusion, resulting in a **6x improvement in conversion rates** (Octane AI, 2024).
+[Polysleep’s marketing director](https://www.octaneai.com/case-studies/polysleep) told Octane AI that quiz-using sessions converted about six times as often as other sessions. Use a controlled experiment if you want to estimate how a quiz changes conversions apart from who chooses to take it.
 
 ---
 
@@ -104,15 +96,15 @@ Collecting data is useless if it sits in a silo. You must connect your collectio
 Use tags to route users into automated flows:
 - If a shopper selects "Dry Skin" in your quiz, send them a hydration welcome sequence.
 - If a subscriber selects "Weekly Newsletter" in the preference center, exclude them from daily promos.
-- Use zero-party data tags to build lookalike audiences on paid platforms.
+- Use stated preferences to personalize the experience the person requested.
 
 ---
 
 ## Common Mistakes
 
-- **Asking without giving**: If you demand a user's birthday, skin type, and budget without providing a recommendation or reward, they will abandon the form.
-- **Overwhelming friction**: Keep onboarding quizzes to five to seven questions. Every additional step cuts completion rates by 10%.
-- **Stale data**: Preferences change. Prompt users to update their profile once a year or after a major purchase.
+- **Asking without explaining:** Tell people what their response changes.
+- **Adding unused questions:** Remove fields that do not affect the recommendation or follow-up.
+- **Treating answers as permanent:** Provide a way to update preferences.
 
 For a one-question preference survey, consider letting subscribers [answer inside the email](/learn/email/amp-for-email).
 
@@ -120,7 +112,7 @@ For a one-question preference survey, consider letting subscribers [answer insid
 
 ## Key Takeaways
 
-- Zero-party data is the most reliable alternative to cookie-based targeting in a privacy-first landscape.
+- A stated preference can answer a question that browsing behavior leaves open.
 - Always provide a clear value exchange when asking for personal preferences.
 - Keep quizzes short, engaging, and integrated with your automation flows.
 
@@ -129,13 +121,27 @@ For a one-question preference survey, consider letting subscribers [answer insid
 ## Interview Q&A
 
 **Q: How does zero-party data differ from first-party data?**
-A: First-party data is behavioral and passively collected by tracking actions (e.g., clicks and past purchases). Zero-party data is voluntarily and proactively shared by the customer (e.g., quiz answers and sizing preferences).
+A: First-party data comes directly from your audience or your own channels. Zero-party data refers to the information people deliberately share, such as the answers they give a quiz.
 
 **Q: How do you prevent drop-offs during zero-party data collection?**
-A: Use a strict friction budget. Limit quizzes to 5-7 questions, explain why the data is needed, and offer immediate value like a personalized routine or a discount code on completion.
+A: Explain what the answer changes and keep the form short enough to finish comfortably. Watch where people abandon and check whether the omitted details matter.
 
 **Q: How do you activate zero-party data in [email automation](/learn/email/automation-flows)?**
 A: Sync responses to the ESP or CRM as custom properties. Use these properties to trigger segmented flows, dynamically swap product blocks, and personalize subject lines based on self-reported interests.
+
+## Frequently Asked Questions
+
+### What counts as zero-party data?
+
+It is information a customer deliberately gives you, such as a quiz response or a stated email frequency preference.
+
+### What should a preference center allow subscribers to do?
+
+Let them change topics or frequency, and give them a separate, clear way to unsubscribe.
+
+### How can I test a recommendation quiz?
+
+Compare visitors assigned to see the quiz with an eligible control group and measure completed purchases and useful recommendations.
 
 <ResourceList resources={[
   { title: "How SKOON Personalized Skincare for Customers and Notched 3.5x Conversion (Visual Quiz Builder)", url: "https://www.visualquizbuilder.com/post/how-skoon-personalized-skincare-for-customers-and-notched-3-5x-conversion", type: "article", free: true, note: "Data-backed results from routine finder quizzes." },
