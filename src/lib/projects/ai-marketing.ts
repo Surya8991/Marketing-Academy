@@ -5435,7 +5435,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           outputSample: "AUDIT FINDING 2\nStep: Trigger-to-send pipeline\nGap: No daily send cap; no audience-size checkpoint\nFix: Add 5,000/day hard cap; require marketer sign-off before any send over 10,000 recipients; log every send action",
           healthy: "The rewritten spec has a hard send cap and a named approval step before any large-audience send.",
           unhealthy: "The workflow can send to the entire CRM list overnight with no human ever reviewing volume or targeting.",
-          interpret: "A 45% executive-reported barrier to agent adoption is lack of visibility into agent decisions; a spend or reach cap plus a log is the minimum fix for that visibility gap.",
+          interpret: "For a spend or reach limit to be useful, record the proposed action, who approved it, the amount consumed and what happens when the limit is reached.",
           soWhat: [
             { symptom: "Agent workflow can send to an unbounded audience with no review", action: "Add a hard daily cap and a mandatory approval step above a defined audience size", effort: "30 min" },
           ],

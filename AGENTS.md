@@ -1101,3 +1101,8 @@ For the December queue, save the evidence before ticking a lesson. Run `node --i
 
 When replacing a weak example, preserve the opening `<ResourceList` tag and at least one reader-visible source supporting the revised lesson. Check for three or four complete, distinct FAQ questions before the resources. The report test checks these conditions and the declared claim count. Compile the MDX and verify the rendered anchors separately. When renaming a heading, update every matching project step for that lesson.
 
+Reconcile shared edits once against the original quiz and project text. Read every changed question with all its options and preserve the correct index. Check headings, resource descriptions and sample answers for discarded claims. A research result comparing personalized and generic calls to action cannot establish the effect of a particular button label. Label exercise assumptions and preserve teaching depth with worked examples.
+
+Record the six status counts on the report's claim summary line, including zeros. The report tests compare these counts with the actual rows and resolve every comma-separated evidence ID. Use comma-separated original line numbers. Reserve a lone dash for a U row with no source. Recheck the queue after concurrent writers finish.
+
+Use strict JSON for `VerticalFlow` nodes, decisions and edges. A trailing comma can compile in MDX and still fail `tests/vertical-flow.test.ts`. Run that test before finalizing narration, since even a syntax-only change affects the lesson source hash.

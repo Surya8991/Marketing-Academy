@@ -1,9 +1,8 @@
 # Fact-check queue (2026-12-21)
 
-Lessons still to fact-check, in priority order. The 60 pilot lessons are done (see PILOT_SUMMARY.md).
-Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. A check means a report exists. It does not mean every claim was verified. Save each Gemini report as `docs/fact-check/gemini/<category>__<slug>.md`, then tick the box.
+All 582 queued lessons have reports. The [pilot](PILOT_SUMMARY.md) covered 60 more, for a total of 642 unique lessons. Each check marks a completed review. Individual reports identify unsupported claims and source limitations.
 
-See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next four unchecked lessons. Skip checked rows.
+The first 35 reports are in [gemini](gemini/). The [Claude Blog report index](#claude-blog-report-index) covers the other 547 lessons. Follow the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) when revisiting a claim.
 
 ## Tier 1: Google already shows these (146)
 
@@ -296,18 +295,18 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `growth/ab-testing`
 - [x] `growth/engagement-loops`
 - [x] `growth/freemium-vs-free-trial`
-- [ ] `growth/net-revenue-retention`
-- [ ] `paid-ads/ai-max-broad-match`
-- [ ] `paid-ads/quality-score`
-- [ ] `paid-ads/reddit-ads`
-- [ ] `paid-ads/snapchat-pinterest-ads`
-- [ ] `pr-communications/press-release-writing`
-- [ ] `product-marketing/positioning-doc`
-- [ ] `seo/local-seo`
-- [ ] `seo/video-seo`
-- [ ] `social/employee-advocacy-programs`
-- [ ] `social/social-listening`
-- [ ] `tools/marketing-data-stack-2026`
+- [x] `growth/net-revenue-retention`
+- [x] `paid-ads/ai-max-broad-match`
+- [x] `paid-ads/quality-score`
+- [x] `paid-ads/reddit-ads`
+- [x] `paid-ads/snapchat-pinterest-ads`
+- [x] `pr-communications/press-release-writing`
+- [x] `product-marketing/positioning-doc`
+- [x] `seo/local-seo`
+- [x] `seo/video-seo`
+- [x] `social/employee-advocacy-programs`
+- [x] `social/social-listening`
+- [x] `tools/marketing-data-stack-2026`
 - [x] `tools/zapier-automation`
 - [x] `ai-marketing/ai-competitive-intelligence`
 - [x] `ai-marketing/ai-social-media`
@@ -380,14 +379,14 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `brand-strategy/micro-community-branding`
 - [x] `brand-strategy/rebrands`
 - [x] `content/blog-seo-content`
-- [ ] `copywriting/features-vs-benefits`
-- [ ] `fundamentals/community-led-growth-intro`
-- [ ] `fundamentals/jtbd`
-- [ ] `growth/reverse-trials`
-- [ ] `mental-models/compounding-marketing`
-- [ ] `paid-ads/paid-ads-101`
-- [ ] `product-marketing/ai-product-positioning`
-- [ ] `social/bluesky`
+- [x] `copywriting/features-vs-benefits`
+- [x] `fundamentals/community-led-growth-intro`
+- [x] `fundamentals/jtbd`
+- [x] `growth/reverse-trials`
+- [x] `mental-models/compounding-marketing`
+- [x] `paid-ads/paid-ads-101`
+- [x] `product-marketing/ai-product-positioning`
+- [x] `social/bluesky`
 - [x] `tools/ai-native-martech`
 - [x] `tools/marketing-data-stack`
 - [x] `ai-marketing/ai-agents-marketing`
@@ -660,6 +659,9 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B60](claude-blog-B60.md) · `ai-marketing/prompt-engineering-marketers`, `analytics/attribution`, `analytics/cohort-analysis`, `brand-strategy/how-brands-grow`
 - [B61](claude-blog-B61.md) · `copywriting/landing-page-copy`, `cro/trust-signals`, `fundamentals/buyer-personas`, `fundamentals/go-to-market-strategy`
 - [B62](claude-blog-B62.md) · `fundamentals/stp`, `growth/ab-testing`, `growth/engagement-loops`, `growth/freemium-vs-free-trial`
+- [B63](claude-blog-B63.md) · `growth/net-revenue-retention`, `paid-ads/ai-max-broad-match`, `paid-ads/quality-score`, `paid-ads/reddit-ads`
+- [B64](claude-blog-B64.md) · `paid-ads/snapchat-pinterest-ads`, `pr-communications/press-release-writing`, `product-marketing/positioning-doc`, `seo/local-seo`
+- [B65](claude-blog-B65.md) · `seo/video-seo`, `social/employee-advocacy-programs`, `social/social-listening`, `tools/marketing-data-stack-2026`
 - [B66](claude-blog-B66.md) · `tools/zapier-automation`, `ai-marketing/ai-competitive-intelligence`, `ai-marketing/ai-social-media`, `brand-strategy/employer-brand`
 - [B67](claude-blog-B67.md) · `copywriting/ad-copy`, `copywriting/value-prop-copy`, `growth/experimentation-program`, `growth/reverse-trials-monetization`
 - [B68](claude-blog-B68.md) · `mental-models/bayesian-updating`, `paid-ads/amazon-advertising`, `product-marketing/battlecard-design-adoption`, `product-marketing/gtm-engineering`
@@ -678,6 +680,8 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B81](claude-blog-B81.md) · `social/creator-economy-strategy`, `tools/ai-tools-overview`, `affiliate-marketing/affiliate-creative-testing`, `ai-marketing/ai-ethics-brand-safety`
 - [B82](claude-blog-B82.md) · `analytics/dark-social`, `analytics/marketing-kpis-okrs`, `analytics/utm-tagging`, `brand-strategy/brand-in-ai-era`
 - [B83](claude-blog-B83.md) · `brand-strategy/brand-tracking`, `brand-strategy/micro-community-branding`, `brand-strategy/rebrands`, `content/blog-seo-content`
+- [B84](claude-blog-B84.md) · `copywriting/features-vs-benefits`, `fundamentals/community-led-growth-intro`, `fundamentals/jtbd`, `growth/reverse-trials`
+- [B85](claude-blog-B85.md) · `mental-models/compounding-marketing`, `paid-ads/paid-ads-101`, `product-marketing/ai-product-positioning`, `social/bluesky`
 - [B86](claude-blog-B86.md) · `tools/ai-native-martech`, `tools/marketing-data-stack`, `ai-marketing/ai-agents-marketing`, `ai-marketing/ai-image-video`
 - [B87](claude-blog-B87.md) · `ai-marketing/automating-marketing-reports`, `ai-marketing/internal-gpt-knowledge-bases`, `analytics/ai-powered-insights`, `analytics/attribution-models`
 - [B88](claude-blog-B88.md) · `analytics/experimentation-program-roi`, `analytics/reading-dashboards-for-non-analysts`, `analytics/session-recording`, `brand-strategy/founder-brand`

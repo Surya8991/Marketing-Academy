@@ -25,21 +25,21 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       id: "paid-ads-101-learning-phase-sim",
       tier: "core",
       archetype: "simulation",
-      title: "The 14-Day Learning Phase: A Google Search Campaign Simulation",
+      title: "A 14-Day Google Search Campaign Simulation",
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a live-looking Google Ads search campaign dashboard on day 3, day 9, and day 14 of its learning phase, make the same call/hold/kill decisions a real account manager has to make under a ticking clock, and see exactly what a wrong-timed decision costs in wasted budget and lost signal.",
+        "Use fictional dashboards on days 3, 9 and 14 to weigh sample size, conversion lag and the decision to investigate or pause.",
       companyId: "freshworks",
       scenario:
-        "You're consulting on paid search for Freshworks, the Chennai-founded, Nasdaq-listed B2B SaaS company (FRSH). The team is demand-testing a prospective project-management add-on for remote teams before committing engineering budget to build it, and a single Google Search campaign is the entire test: \"Search - Remote PM Software\", £600 total budget, 14-day learning phase. You're the only person watching the dashboard.",
+        "In this exercise, Freshworks tests demand for a prospective add-on using one Search campaign, a £600 budget and a 14-day observation window.",
       brief:
-        "Three checkpoints, three decisions. At each one you'll see the real cumulative numbers for that day, pick what you'd actually do, and find out immediately what that choice costs or protects. The lesson gave you the lookup table already, this is where you use it under a clock with money notionally draining.",
+        "Use the fictional checkpoints to decide what to investigate, which inputs to hold constant and how to preserve the comparison.",
       mode: "simulation",
       conceptsCovered: [
-        "auction mechanics (bid x quality score)",
+        "Ad Rank and Quality Score as a diagnostic",
         "CTR vs. conversion-rate diagnosis",
-        "the 7-14 day learning phase",
+        "Smart Bidding and conversion lag",
         "ROAS interpretation",
         "one-change-at-a-time discipline",
       ],
@@ -55,9 +55,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           dashboard:
             "Search campaign · Core Terms ad group · Day 3 of 14\n\n" +
             "  Impressions          5,710\n" +
-            "  Clicks                 405      CTR 7.1%     (industry avg 6.66%)\n" +
+            "  Clicks                 405      CTR 7.1%\n" +
             "  CPC                   £0.26\n" +
-            "  Conversions               1      CVR 0.25%    (industry avg 7.52%)\n" +
+            "  Conversions               1      CVR 0.25%\n" +
             "  Cost per conv       £105.30\n" +
             "  ROAS                    n/a     (1 conversion is not a trend)",
           spendToDate: "£105.30 of £600",
@@ -71,10 +71,10 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Note the numbers, close the dashboard, come back in 3-5 days",
                 verdict: "optimal",
                 outcome:
-                  "You let the learning phase run undisturbed. 405 clicks already clears the 100-200 the lesson cites for reading one keyword theme, but conversions, not clicks, are the actual bottleneck here, and one conversion in three days is still a coin flip, not a trend. The learning phase itself runs on a clock, 7-14 days, not a click count, and you're only three days into it.",
+                  "One conversion offers little evidence about a stable CPA. Check tracking and allow time for conversions already underway before judging the test.",
                 why:
-                  "The algorithm is still calibrating who to show your ad to. Reacting to a single conversion is reacting to noise, not signal, and any edit right now restarts the clock you've already paid three days into.",
-                lessonRef: "The Budget Question: 100-200 clicks to know if a keyword or ad group is working",
+                  "Sparse data and conversion delay make early performance hard to interpret. Verify basic tracking and pacing while keeping the test conditions stable.",
+                lessonRef: "The Budget Question: estimating clicks and outcomes",
                 nextStageId: "day9-diagnosis",
               },
               {
@@ -82,7 +82,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Rewrite the ad copy now, one conversion in three days feels too low",
                 verdict: "costly",
                 outcome:
-                  "You ship a copy change on day 3. Google restarts the learning phase from zero. The clock you thought you were three days into is a fresh 14-day clock, and the 405 clicks of signal you already paid £105.30 for are void.",
+                  "A day-three rewrite changes the test conditions before much conversion data has arrived. Record the version change if you decide to proceed.",
                 why:
                   "This is Mistake 3 in its purest form: touching a campaign before it has had time to speak. A single day's low conversion count on a brand-new campaign is not a trend.",
                 lessonRef: "Mistake 3: touching campaigns too often (or not enough)",
@@ -93,16 +93,16 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Pause the campaign, ROAS is basically zero",
                 verdict: "costly",
                 outcome:
-                  "You pause on day 3 having spent £105.30 to learn almost nothing. To get a real answer you'll have to relaunch, and a relaunch is a brand-new learning phase, not a resumed one, so the account effectively restarts from zero anyway.",
+                  "You stop collecting new clicks after day three. If you resume, separate data by test conditions and allow for pending conversions.",
                 why:
-                  "A ROAS reading built on one conversion isn't a reading, it's a coin flip. The lesson's \"pause and diagnose\" advice assumes you have enough data to diagnose from; you don't yet.",
-                lessonRef: "Key Metrics table: ROAS below 1x means pause and diagnose",
+                  "Check if differences in conversion reporting, lag or the offer explain the result before using the single event to conclude demand is low.",
+                lessonRef: "Key Metrics table: check the revenue window, costs and conversion goal",
                 nextStageId: "day14-restart-penalty",
               },
             ],
           },
           liveVariant:
-            "In a real account: resist opening Google Ads at all for the first 3 days after launch. When you do check, go to Campaigns > date range = launch-to-today, and note the numbers without touching anything, exactly like this stage.",
+            "In a real account, watch pacing and tracking early. Record the current numbers and allow the planned observation period for performance decisions.",
         },
         {
           stageId: "day9-diagnosis",
@@ -115,9 +115,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           dashboard:
             "Search campaign · Core Terms ad group · Day 9 of 14\n\n" +
             "  Impressions         18,420\n" +
-            "  Clicks               1,308      CTR 7.1%     (industry avg 6.66%)\n" +
+            "  Clicks               1,308      CTR 7.1%\n" +
             "  CPC                  £0.26\n" +
-            "  Conversions              3      CVR 0.23%    (industry avg 7.52%)\n" +
+            "  Conversions              3      CVR 0.23%\n" +
             "  Cost per conv      £113.33\n" +
             "  ROAS                  0.4x",
           spendToDate: "£340.08 of £600",
@@ -130,10 +130,10 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Pause the campaign, ROAS is under 1x",
                 verdict: "acceptable",
                 outcome:
-                  "You stop the bleeding at £340.08 spent. Defensible, ROAS under 1x genuinely does mean you're losing money right now. But you throw away a campaign whose top-of-funnel is proven working, and forfeit the learning phase you've already paid nine days for.",
+                  "You preserve the remaining budget and stop collecting new clicks. Evaluate the trade-off after allowing for reporting delay.",
                 why:
-                  "Pausing on a bad ROAS is in the lesson, but it's the second-best move here: it treats the symptom (money going out) without diagnosing the actual break (click-to-conversion, not the auction).",
-                lessonRef: "Key Metrics table: ROAS below 1x means pause and diagnose",
+                  "Pausing protects the rest of the budget. Before resuming, check reporting delays and follow the path from click to purchase to see where people drop out.",
+                lessonRef: "Key Metrics table: Compare attributed revenue with ad spend over the same period.",
                 nextStageId: "day14-paused-early",
               },
               {
@@ -143,7 +143,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "You spend the rest of the budget buying more of the same 0.23% conversion rate. Clicks were never the bottleneck, so more clicks just buys more of the problem, faster.",
                 why:
-                  "CTR at 7.1% against a 6.66% industry average says the targeting and copy are already working better than average. The gap is between click and conversion, not between impression and click.",
+                  "The ad generates clicks. Check the ad terms and page experience before concluding what produced the low conversion rate.",
                 lessonRef: "Key Metrics table: CTR is low row does not apply here, CTR is already healthy",
                 nextStageId: "day14-wasted-spend",
               },
@@ -152,9 +152,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Leave the campaign alone, fix the landing page",
                 verdict: "optimal",
                 outcome:
-                  "You file a landing-page ticket and don't touch a single campaign setting. The learning phase keeps running uninterrupted, and the one variable you actually suspect (the page) gets fixed outside the platform where it can't reset anything.",
+                  "You investigate the landing page and tracking while maintaining the campaign settings. Note the time and scope of any page change when comparing periods.",
                 why:
-                  "This is row two of the lesson's own table: CTR high, conversions low means the ad is promising something the page doesn't deliver. You're also on day 9 of 14, a campaign-level change now would reset the clock for no reason.",
+                  "A gap between clicks and conversions makes the landing page and conversion tracking sensible places to investigate.",
                 lessonRef: "Key Metrics table: CTR is high, conversions are low means fix the landing page or the offer",
                 nextStageId: "day14-clean-run",
               },
@@ -163,7 +163,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Switch off the two worst keywords and rewrite the ad copy",
                 verdict: "costly",
                 outcome:
-                  "It looks like the diligent, thorough move. It changes two variables at once, five days before the learning phase would have finished on its own, and resets the clock exactly like a single change would.",
+                  "Changing two inputs at once makes it harder to know what explains a later difference.",
                 why:
                   "Even if performance moves after this, you will never know which change caused it, the keyword cut or the new copy. Diligence isn't the problem here, timing is.",
                 lessonRef: "Mistake 3: touching campaigns too often during the learning phase",
@@ -176,16 +176,16 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         },
         {
           stageId: "day14-clean-run",
-          label: "Day 14, full learning phase intact",
+          label: "Day 14, end of the planned observation period",
           elapsed: "Day 14 of 14",
-          concept: "Reading a full, undisturbed learning-phase cycle",
+          concept: "Reading results after the planned observation period",
           lessonAnchor: "the-budget-question",
           situation:
-            "You left the campaign alone on day 9 and routed the landing-page fix through engineering instead of the ad account. The learning phase has now run its full, uninterrupted 14 days.",
+            "You kept campaign settings stable and investigated the landing page. Record the date of any page change and compare by period.",
           dashboard:
             "Search campaign · Core Terms ad group · Day 14 of 14\n\n" +
             "  Impressions         32,427\n" +
-            "  Clicks               2,288      CTR 7.1%     (still above the 6.66% industry avg)\n" +
+            "  Clicks               2,288      CTR 7.1%\n" +
             "  CPC                  £0.26\n" +
             "  Conversions              4      CVR 0.17%\n" +
             "  Cost per conv      £149.81\n" +
@@ -203,7 +203,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "You've isolated the variable. Whatever the conversion rate does next round is attributable to the landing page, because the targeting spent 14 clean days proving it isn't the problem.",
                 why:
-                  "This is what patience actually buys: not a bigger number this week, but a diagnosis you can trust next week. You spent £599.23 to learn one specific, correct thing.",
+                  "Use the test results to choose the next hypothesis. Check conversion volume and reporting delay before treating the diagnosis as final.",
                 lessonRef: "Key Metrics table: CTR is high, conversions are low means fix the landing page or the offer",
                 nextStageId: "end",
               },
@@ -260,10 +260,10 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Relaunch with a lower budget and see what happens this time",
                 verdict: "costly",
                 outcome:
-                  "Without diagnosing what broke the first run, a second run at a smaller budget just replays the same problem faster, with less room to reach the 100-200 clicks needed to judge it properly.",
+                  "A relaunch may reproduce the same result if you have yet to identify what to test. Plan traffic around the expected number of conversions.",
                 why:
                   "A relaunch is only useful once you know what you changed and why. Relaunching blind treats the pause as a reset button instead of a pause.",
-                lessonRef: "The Budget Question: 100-200 clicks to know if a keyword or ad group is working",
+                lessonRef: "The Budget Question: estimating clicks and outcomes",
                 nextStageId: "end",
               },
             ],
@@ -629,7 +629,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "Reading Quality Score components to diagnose Ad Rank",
           lessonAnchor: "how-the-auction-works",
           theoryRecap:
-            "Ad Rank = Bid x Quality Score x expected impact of ad extensions. Quality Score itself is built from three components Google scores separately: Expected CTR, Ad Relevance, and Landing Page Experience.",
+            "Quality Score is a diagnostic for expected CTR, ad relevance and landing page experience. The auction assesses quality at auction time along with bid and other signals.",
           question:
             "This keyword's Quality Score is 4/10. Given the three-component breakdown below, which one lever, if fixed, most directly explains the low score?",
           toolName: "Google Sheets",
@@ -1357,7 +1357,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           concept: "Reading the three Quality Score components instead of the composite number",
           lessonAnchor: "how-the-three-components-work",
           theoryRecap:
-            "The lesson breaks Quality Score into three weighted parts: Expected CTR (~39%), Landing Page Experience (~39%), and Ad Relevance (~22%). Google shows each as Below Average, Average, or Above Average in the Keywords tab.",
+            "Google shows three components as Below Average, Average, or Above Average: expected CTR, ad relevance and landing page experience. It does not publish fixed component weights.",
           question:
             "This export has 10 keywords. Sorted by which component is rated 'Below Average,' which single component shows up most often across the account?",
           toolName: "Google Sheets",
@@ -1459,41 +1459,41 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "15 minutes",
       timeMinutes: 15,
       objective:
-        "Given four competing advertisers' bids and Quality Scores in the same auction, calculate Ad Rank for each and forecast both the resulting position order and the CPC outcome of a Quality Score improvement.",
+        "Given four bidders and their displayed Quality Scores, explain what can be inferred and which auction outcomes need to be measured.",
       companyId: "policybazaar",
       scenario:
-        "You manage paid search for PolicyBazaar's term life insurance vertical and want to prove to a stakeholder that improving Quality Score can outrank a richer competitor without raising the bid.",
+        "You manage paid search for a term life insurance offer and want to explain how ad and page improvements could affect auction outcomes.",
       brief:
-        "Apply the lesson's Ad Rank formula to forecast the auction outcome, then check the result against the CPC-multiplier table.",
+        "Identify the auction inputs and propose a test to evaluate CPC and conversion after improving relevance.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Ad Rank = Quality Score x Maximum Bid + Other Signals",
-        "Quality Score CPC multiplier tiers",
+        "Ad Rank factors and auction-time quality",
+        "Actual CPC measurement",
       ],
       steps: [
         {
           stepId: "step-1-calculate-ad-rank",
-          concept: "Ad Rank = Quality Score x Maximum Bid + Other Signals",
+          concept: "Ad Rank factors and auction-time quality",
           lessonAnchor: "what-is-quality-score",
           theoryRecap:
-            "Ad Rank is roughly Quality Score multiplied by Maximum Bid, plus other signals like device and extensions. A lower bidder with a higher Quality Score can outrank a higher bidder with a lower score.",
+            "The displayed Quality Score is diagnostic. Ad Rank considers auction-time quality, bids, thresholds, competition, search context and expected asset impact.",
           question:
-            "Four advertisers bid on 'term life insurance online' with different bids and Quality Scores. Ignoring other signals, what is the rank order?",
+            "Four advertisers bid on the same term with different bids and displayed Quality Scores. Can you rank those advertisers from these fields?",
           toolName: "Google Sheets",
           where: "A 4-row table of Bid and Quality Score per advertiser.",
           procedure: [
             "List each advertiser's Max Bid and Quality Score in a Sheets table",
-            "Add an Ad Rank column computed as Bid x Quality Score",
-            "Sort descending by Ad Rank to get the auction order",
+            "Mark auction-time quality, competition, thresholds, context and asset impact as unknown.",
+            "Record that the displayed Quality Scores cannot determine an auction order.",
           ],
           outputSample:
-            "Advertiser        Max Bid   Quality Score   Ad Rank (Bid x QS)\nPolicyBazaar       $3.00     8               24.0\nCompetitor A       $5.00     3               15.0\nCompetitor B       $4.00     4               16.0\nCompetitor C       $2.50     9               22.5\n\nRank order: PolicyBazaar (24.0) > Competitor C (22.5) > Competitor B (16.0) > Competitor A (15.0)",
+            "Advertiser | Max bid | Displayed Quality Score\nPolicyBazaar | $3.00 | 8\nCompetitor A | $5.00 | 3\nCompetitor B | $4.00 | 4\nCompetitor C | $2.50 | 9\nAuction ranking: undetermined.",
           healthy:
             "PolicyBazaar wins the top spot at $3.00 against Competitor A's $5.00 bid, purely because QS 8 beats QS 3.",
           unhealthy:
-            "Assuming Competitor A wins because $5.00 is the highest bid on the list, ignoring the Quality Score multiplier entirely.",
+            "Ranking advertisers by either their maximum bids or the product of bids and the displayed diagnostic.",
           interpret:
-            "Ad Rank is a product, not a sum, so a large Quality Score gap can flip the outcome even against a much larger bid gap.",
+            "A lower bidder can rank higher, depending on all factors in the auction.",
           soWhat: [
             {
               symptom: "A competitor is outbidding you 60%+ but you still rank higher",
@@ -1505,27 +1505,27 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-forecast-cpc-outcome",
-          concept: "Quality Score CPC multiplier tiers",
+          concept: "Actual CPC measurement",
           lessonAnchor: "how-quality-score-affects-your-cpc",
           theoryRecap:
-            "The lesson's CPC multiplier table shows QS 10 gets up to a 50% discount vs. baseline, QS 7-9 gets 20-30% off, QS 5-6 is roughly baseline, and QS 1-4 pays a 25-400% premium.",
+            "A diagnostic improvement can accompany higher auction-time quality, but the displayed score does not define a CPC tier.",
           question:
-            "If PolicyBazaar raises Quality Score from 8 to 10 on this keyword, what should happen to the CPC actually paid, holding position roughly constant?",
+            "If the displayed score rises after a landing-page improvement, can you infer the CPC changed by a fixed amount?",
           toolName: "Google Sheets",
           where: "Same table, add a forecast row for QS 10.",
           procedure: [
-            "Add a forecast row: same $3.00 bid, Quality Score raised to 10",
-            "Apply the lesson's discount tiers to estimate the new effective CPC range",
+            "Record the diagnostic before and after the change.",
+            "Measure before and after CPC using comparable queries, bids and traffic.",
             "Compare forecast CPC against the current QS 8 CPC",
           ],
           outputSample:
-            "Scenario          Bid      QS   Discount tier applied      Forecast CPC range\nCurrent            $3.00    8    20-30% off baseline         $2.10 - $2.40\nForecast (QS 10)   $3.00    10   up to 50% off baseline      $1.50",
+            "Record observed average CPC and conversions for each test arm. Forecast from measured outcomes only after enough traffic has accumulated.",
           healthy:
             "Raising QS from 8 to 10 forecasts a further CPC drop from roughly $2.10-2.40 down to about $1.50, without touching the bid.",
           unhealthy:
-            "Concluding the CPC is fixed at whatever the bid is set to, and that Quality Score only affects position, not price.",
+            "Applying a fixed discount based on the displayed Quality Score.",
           interpret:
-            "Quality Score compounds: it wins better positions AND buys them at a lower actual price than the max bid suggests.",
+            "Compare actual CPC and conversions for comparable traffic when testing relevance changes.",
           soWhat: [
             {
               symptom: "Stakeholder asks to raise the bid to defend position",
@@ -1549,11 +1549,11 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "An Ad Rank comparison table across 4 advertisers plus a before/after CPC forecast for a Quality Score improvement from 8 to 10.",
+        "An auction input comparison and a test design for measuring CPC and conversions after a relevance improvement.",
       sampleOutput:
-        "Lenskart, Ad Rank forecast (excerpt)\n\nAdvertiser     Bid      QS   Ad Rank\nLenskart        $2.20    9    19.8\nCompetitor X    $4.00    4    16.0\n\nForecast: raising Lenskart's QS from 9 to 10 at the same bid moves effective CPC from ~$1.80 toward ~$1.60, while position stays #1.",
+        "Example: Bids and diagnostic scores available. Exact order and price unknown. Compare measured CPC and conversion using a controlled test on otherwise comparable traffic.",
       successCriteria: [
-        "Correctly computes Ad Rank as Bid x Quality Score for all 4 advertisers",
+        "Explains why displayed Quality Scores and bids alone cannot determine Ad Rank",
         "Correctly forecasts a lower CPC (not just better position) from the QS 8 to QS 10 improvement",
       ],
       portfolioReady: true,
@@ -6468,7 +6468,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Import reddit-campaign-export.csv and freeze row 1",
             "List all 12 targeted subreddits with member count and weekly active users",
-            "Flag any subreddit with fewer than 10,000 weekly active users as too small",
+            "Flag communities unlikely to generate enough relevant traffic for the proposed test budget.",
             "Flag any subreddit whose primary content is memes, general Q&A, or unrelated topics as too broad",
           ],
           outputSample:
@@ -6724,7 +6724,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stageId: "day9-scaling-decision",
           label: "Day 9, conversions cross the threshold",
           elapsed: "Day 9 of 14",
-          concept: "Switching to oCPM Conversions only after 50+ recorded conversions",
+          concept: "Choosing a bid strategy based on objective and conversion measurement",
           lessonAnchor: "step-5-use-manual-cpc-bidding-first-then-switch",
           situation:
             "The campaign recovered after your comment response. You now have 54 recorded conversions on manual CPC, comfortably past the lesson's 50-conversion threshold.",
@@ -6737,7 +6737,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$1,047.60 of $2,000",
           budgetRemaining: "$952.40",
           decision: {
-            prompt: "You've crossed 50 conversions on manual CPC. What now?",
+            prompt: "Your test has accumulated 50 conversions. What should the team check before changing how it bids?",
             options: [
               {
                 id: "switch-ocpm-now",
@@ -8611,7 +8611,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-platform-fit",
           concept: "Matching platform to audience age and purchase-intent horizon",
           lessonAnchor: "which-platform-for-which-brand",
-          theoryRecap: "The lesson splits fit by two variables: audience age (Snapchat skews under-25, 90%+ of US/UK/Australian users daily active) and purchase-planning horizon (Pinterest users plan 3-6 months out; someone pinning wedding dresses is 90% more likely to be actively planning a wedding).",
+          theoryRecap: "Compare the audience you can reach with the people in the brief. For each platform, check the latest local audience data and whether the purchase involves planning or a spontaneous decision. Use the test budget to check your prediction.",
           question: "Allbirds' buyer is 22-35 buying shoes on a short cycle. Warmly Home's buyer is 28-45 planning a room refresh over months. Which platform leads for each, and why does Warmly Home NOT default to Snapchat just because CPMs are lower there?",
           toolName: "Google Sheets",
           where: "Build a 2-column scoring sheet: platform fit criteria as rows, each brand as a column.",
@@ -8681,10 +8681,10 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       title: "The $20/Day Split Test: Running Two Weeks of Snapchat and Pinterest",
       timeEstimate: "50 minutes",
       timeMinutes: 50,
-      objective: "Practice the lesson's 14-day, $20/day split-test workflow across Snapchat and Pinterest, reacting to swipe-rate, CTR, and add-to-cart signals at three checkpoints without an ad account or real spend.",
+      objective: "Compare Snapchat and Pinterest creative and channel results using a hypothetical 14-day budget and consistent conversion measurements.",
       companyId: "casper-sleep",
       scenario: "You're running paid social for Casper Sleep's new travel pillow line. You've allocated $20/day for 14 days, split $10 Snapchat / $10 Pinterest, to find which platform earns the next quarter's budget.",
-      brief: "Read each checkpoint's dashboard, apply the lesson's swipe-rate and add-to-cart benchmarks, and decide whether to hold, adjust, or reallocate budget.",
+      brief: "Read each checkpoint's dashboard, validate what its metrics mean and decide whether to hold, adjust, or reallocate budget.",
       mode: "simulation",
       conceptsCovered: [
         "Reading Snapchat swipe rate as a creative-resonance signal",
@@ -8702,7 +8702,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
             "Snapchat, 'Travel Pillow Launch'\n" +
             "  Spend            $30.00\n" +
             "  Impressions       9,400\n" +
-            "  Swipe rate         84%   (lesson benchmark: above 80% = creative isn't resonating)\n" +
+            "  Ad interaction rate 84% (verify event definition before interpretation)\n" +
             "  CPC               $0.71\n\n" +
             "Pinterest, 3 lifestyle images\n" +
             "  Spend             $30.00\n" +
@@ -8711,14 +8711,14 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$60.00 of $280",
           budgetRemaining: "$220.00",
           decision: {
-            prompt: "Snapchat's swipe rate is 84%, above the lesson's 80% ceiling for 'creative isn't resonating.' What do you do on day 3?",
+            prompt: "The Snapchat dashboard shows a jump in the tracked interaction metric and no recorded purchases. What should you check on day 3?",
             options: [
               {
                 id: "swap-creative-day3",
                 label: "Swap the Snap Ad for a rawer, phone-shot cut with the hook in the first second",
                 verdict: "optimal",
-                outcome: "The lesson is explicit: above 80% swipe rate means the creative isn't resonating, and Snapchat rewards native, unpolished content over TV-style production. Swapping early, on day 3 of 14, still leaves 11 days to gather real signal on the replacement.",
-                why: "An 84% swipe rate this early is a creative problem, not a targeting problem; waiting burns budget on a format the audience is already rejecting.",
+                outcome: "Verify purchase tracking and test a shorter vertical cut with an early product demo against the current ad.",
+                why: "One interaction metric does not isolate the problem. Use a controlled creative test after confirming tracking.",
                 lessonRef: "Creative Principles for Snapchat: feel native to the platform, not like a TV commercial",
                 nextStageId: "day9-checkpoint",
               },
@@ -8726,9 +8726,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 id: "wait-it-out-day3",
                 label: "Leave both campaigns untouched and check again in a week",
                 verdict: "costly",
-                outcome: "By day 9 the swipe rate is still 83% and $90 more has been spent reaching an audience that keeps skipping. The delay cost a full week of the 14-day test on a creative the lesson's own benchmark already flagged.",
-                why: "The 80% swipe-rate threshold exists specifically so you don't need a week of extra data to know a creative is failing.",
-                lessonRef: "On Snapchat, focus on one vertical video creative. Measure swipe rate and cost per click.",
+                outcome: "The team spends more collecting data but learns little if the event definition and conversion tracking remain unchecked.",
+                why: "Verify the metric and tracking before waiting for a result.",
+                lessonRef: "Testing Both Platforms Without Overspending",
                 nextStageId: "end",
               },
               {
@@ -8736,7 +8736,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Pull all remaining Snapchat budget and move it to Pinterest immediately",
                 verdict: "acceptable",
                 outcome: "Pinterest gets more budget and Snapchat stops bleeding on a bad creative, but this skips the lesson's actual fix, swapping creative, and abandons a channel that fits Casper's under-35 travel-pillow buyer well before giving it a fair second attempt.",
-                why: "A high swipe rate on day 3 is a creative signal, not proof the platform is wrong for this brand.",
+                why: "A single early metric does not demonstrate that the channel or audience is unsuitable.",
                 lessonRef: "Which Platform for Which Brand?",
                 nextStageId: "end",
               },
@@ -8749,7 +8749,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           elapsed: "Day 9 of 14",
           concept: "Reading Pinterest add-to-cart rate as the winner-selection metric",
           lessonAnchor: "testing-both-platforms-without-overspending",
-          situation: "The swapped Snap Ad is now at a healthy 41% swipe rate. Pinterest has run all 3 lifestyle images against the 5 target keywords for 9 days.",
+          situation: "The team tested a second Snap Ad. Pinterest has run three lifestyle images against the same keyword themes for nine days.",
           dashboard:
             "Snapchat, new creative\n" +
             "  Spend            $60.00 (since swap)\n" +
@@ -8796,11 +8796,11 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       deliverable: "A day-by-day decision log across the 14-day test explaining what was changed at each checkpoint and why, plus a final budget-allocation recommendation for next quarter.",
       sampleOutput:
         "Peloton, travel-accessory line, 14-day split test log (excerpt)\n\n" +
-        "Day 3: Snap Ad swipe rate hit 82% (above 80% ceiling). Swapped to a phone-shot cut with a first-second hook.\n" +
+        "Day 3: Verified which metric the dashboard counted, checked event tracking and tested a new vertical cut with an earlier product hook.\n" +
         "Day 9: New Snap creative recovered to 38% swipe rate. Pinterest Image B (lifestyle-context) hit 5.9% add-to-cart vs. 1.1% and 2.8% for the other two; reallocated remaining Pinterest budget to Image B.\n" +
-        "Day 14 result: Pinterest CPC $0.61 lower cost-per-add-to-cart than Snapchat's cost-per-swipe-through; recommend 70% of Q2 budget to Pinterest, 30% to Snapchat for retargeting.",
+        "Day 14: Compare each platform's cost per attributed cart addition or purchase with the same definitions and lag. Review uncertainty before reallocating the next budget.",
       successCriteria: [
-        "Swaps the Snapchat creative at day 3 rather than waiting out a swipe rate above the 80% ceiling",
+        "Validates the Snapchat metric and tracking before deciding whether to change creative",
         "Reallocates Pinterest budget to the clear add-to-cart winner at the day 9 checkpoint",
       ],
       portfolioReady: true,
@@ -8826,23 +8826,23 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       steps: [
         {
           stepId: "step-1-conversion-threshold",
-          concept: "The 30-conversion monthly threshold as a gate before enabling AI Max",
+          concept: "Check conversion volume and tracking before running a Search experiment",
           lessonAnchor: "the-minimum-conversion-threshold",
-          theoryRecap: "The lesson sets a hard floor: don't launch AI Max without at least 30 conversions/month baseline, because below that the algorithm is under-trained and defaults to bidding high and broad, wasting budget.",
-          question: "The 30-day export totals 22 conversions across the account. Does this account clear the threshold to launch AI Max this month?",
+          theoryRecap: "A Search experiment needs reliable conversion data and enough outcomes to support a decision. AI Max has no universal 30-conversion threshold.",
+          question: "The past month produced 22 conversions. What does that tell you about the time needed to measure a difference?",
           toolName: "Google Sheets",
           where: "Sum the conversions column of the exported search terms report.",
           procedure: [
             "Import the 30-day search terms export into Sheets",
             "Sum the conversions column across all 25 rows",
-            "Compare the total (22) against the lesson's 30-conversion floor",
+            "Use the conversion rate and the smallest meaningful change to estimate how long a comparison would need.",
             "Write the go/no-go recommendation with the gap to close",
           ],
-          outputSample: "Total 30-day conversions: 22\nThreshold: 30\nGap: 8 conversions short\nRecommendation: hold on AI Max, run Standard Search for another 2-3 weeks to close the gap",
-          healthy: "The account waits until it clears 30 conversions/month before migrating, even though it's tempting to switch now.",
+          outputSample: "22 conversions per month. An experiment of the same size or a split of this traffic may be slow to settle. Check conversion lag and plan sufficient run time before interpreting results.",
+          healthy: "The team verifies tracking and estimates test duration from its volume and conversion lag before enabling an experiment.",
           unhealthy: "Launching AI Max at 22 conversions/month because 'it's close enough.'",
           interpret: "The threshold is not a soft guideline; 8 conversions short means the algorithm is still under-trained and will default to broad, expensive bidding.",
-          soWhat: [{ symptom: "An account is 5-10 conversions short of 30/month", action: "Hold on AI Max, extend Standard Search 2-3 more weeks, recheck the total", effort: "5 min" }],
+          soWhat: [{ symptom: "Few primary conversion events", action: "Check tracking and estimate test duration from volume and conversion lag before interpreting results", effort: "5 min" }],
           owner: "you",
         },
         {
@@ -8896,14 +8896,14 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       title: "The AI Max Migration: 30 Days From Standard Search to Full Orchestration",
       timeEstimate: "55 minutes",
       timeMinutes: 55,
-      objective: "Practice the lesson's staged migration workflow, from hitting the conversion baseline through launching AI Max with multiple asset groups to protecting brand with Standard Search, reacting to a live-feeling dashboard at each checkpoint.",
+      objective: "Practice planning and interpreting an AI Max Search experiment across distinct offers.",
       companyId: "rent-the-runway",
       scenario: "You manage paid search for Rent the Runway's new 'Try Before You Buy' subscription tier. Standard Search has been running for 6 weeks and just crossed the conversion baseline.",
-      brief: "Decide when to migrate, how many asset groups to launch with, and how to react to a mid-flight overspend signal, following the lesson's staged workflow.",
+      brief: "Decide whether you have enough data to begin an experiment, how to organize the Search ad groups, and what to do if results worsen.",
       mode: "simulation",
       conceptsCovered: [
         "Migrating to AI Max only after clearing the conversion baseline, with a controlled budget increase",
-        "Asset group segmentation preventing budget cannibalization between customer segments",
+        "Search ad groups that connect keywords, ads and landing pages by offer",
       ],
       stages: [
         {
@@ -8922,24 +8922,24 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$4,100 over 6 weeks",
           budgetRemaining: "N/A, monthly budget cycle",
           decision: {
-            prompt: "Conversions just crossed 30 for the first time this month. What's the right migration move?",
+            prompt: "Conversions just crossed 30 for the first time. Tracking is verified and the team can run a matched experiment. What is the next step?",
             options: [
               {
                 id: "migrate-with-20pct-increase",
                 label: "Migrate to AI Max now, with a budget set 20% higher than current spend",
                 verdict: "optimal",
-                outcome: "The lesson's workflow calls for exactly this: once you hit 30+ conversions, launch AI Max with a monthly budget 20% higher than current spend, then monitor daily for the first two weeks.",
+                outcome: "Launch an AI Max experiment within the approved test budget and compare it with current Search settings.",
                 why: "32 conversions clears the floor, and the 20% increase (not a 2x or 3x jump) gives the algorithm room to find incremental volume without a budget shock.",
-                lessonRef: "Launch AI Max: Set a monthly budget 20% higher than you currently spend. Let it run for 14 days.",
+                lessonRef: "The New Workflow for 2026",
                 nextStageId: "week8-overspend-check",
               },
               {
                 id: "wait-another-month",
-                label: "Wait one more month to confirm 30+ conversions is a stable pattern, not a one-time spike",
+                label: "Wait one more month solely to confirm 30 conversions",
                 verdict: "acceptable",
-                outcome: "This is defensible caution, but it costs a full month of AI Max's likely incremental performance for confirmation the lesson's threshold doesn't actually require, 30 is the floor to act on, not a number to double-check first.",
-                why: "The lesson treats 30 conversions/month as the action threshold itself, not a signal to wait for a second confirming month.",
-                lessonRef: "Once you hit 30+ conversions, increase spend.",
+                outcome: "Waiting without a measurement plan delays learning. A threshold by itself cannot establish readiness.",
+                why: "Conversion count is one input. The required sample depends on the measurement plan and expected difference.",
+                lessonRef: "The Minimum Conversion Threshold",
                 nextStageId: "end",
               },
               {
@@ -8958,11 +8958,11 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stageId: "week8-overspend-check",
           label: "Week 8, day 10 of AI Max",
           elapsed: "10 days into AI Max",
-          concept: "Asset group segmentation preventing budget cannibalization between customer segments",
+          concept: "Using Search ad groups to align offers with the visitor's needs",
           lessonAnchor: "the-correct-ai-max-campaign-structure",
-          situation: "AI Max launched 10 days ago with a single asset group covering all messaging: budget-conscious renters and premium subscribers mixed into one set of headlines and images.",
+          situation: "AI Max was enabled on a Search campaign with one ad group that mixes budget and premium rental offers.",
           dashboard:
-            "AI Max, 'Try Before You Buy', single asset group, day 10\n" +
+            "AI Max Search, 'Try Before You Buy', single Search ad group, day 10\n" +
             "  Spend               $2,850 of $4,920 monthly budget\n" +
             "  Conversions              14\n" +
             "  CPA                  $203.57  (up from $128.10 pre-migration)\n" +
@@ -8971,15 +8971,15 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$2,850 of $4,920",
           budgetRemaining: "$2,070",
           decision: {
-            prompt: "CPA rose 59% and the single asset group is favoring budget-tier messaging over premium, even though both segments are similar in size. What's the fix?",
+            prompt: "CPA rose 59% and messaging no longer fits the destination for several common terms. What should the team test?",
             options: [
               {
                 id: "split-into-segments",
-                label: "Split into 2-3 asset groups by customer segment (budget, premium, first-time-renter) and let each compete for its own budget",
+                label: "Use distinct Search ad groups for budget and premium rentals with matching copy and landing pages",
                 verdict: "optimal",
                 outcome: "Within the next reporting cycle, CPA begins correcting as the algorithm can now allocate budget within each segment instead of collapsing everyone into whichever messaging tested marginally better first.",
-                why: "The lesson is direct: one asset group forces Google to pick between customer types and defaults to high CPCs; 2-3 segment-specific groups let the algorithm allocate intelligently.",
-                lessonRef: "Mistake 2: Only one asset group... Create 2-3 asset groups per campaign, each targeting a distinct customer segment.",
+                why: "This lets the team test each offer with its own messaging and useful destinations.",
+                lessonRef: "The Correct AI Max Campaign Structure",
                 nextStageId: "end",
               },
               {
@@ -8987,17 +8987,17 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Pause AI Max entirely and revert to Standard Search",
                 verdict: "costly",
                 outcome: "Reverting abandons 10 days of algorithm learning and the underlying diagnosis, a structural asset-group problem, never gets fixed, so a second attempt later would hit the same issue.",
-                why: "The dashboard shows a fixable structural mistake (one asset group), not evidence that AI Max itself is wrong for this account.",
-                lessonRef: "Mistake 2: Only one asset group.",
+                why: "The mismatch between query, ad and destination gives the team a specific hypothesis to test.",
+                lessonRef: "Common AI Max Mistakes, And How to Avoid Them",
                 nextStageId: "end",
               },
               {
                 id: "just-cut-budget",
                 label: "Cut the daily budget in half to control the CPA rise",
                 verdict: "acceptable",
-                outcome: "CPA growth slows because less is spent overall, but the root cause, budget/premium cannibalization inside one asset group, is untouched, so the same distortion reappears at any budget level.",
-                why: "Cutting budget treats the symptom (spend) without addressing the cause (a single asset group forcing the algorithm to pick a winner between two real segments).",
-                lessonRef: "If you only have one asset group, you're forcing Google to pick between cannibalizing the budget-buyer and the premium-buyer.",
+                outcome: "Reducing spend caps costs while leaving the ad-to-destination mismatch unresolved.",
+                why: "Review the estimates for the offers separately and verify that each landing page delivers the ad's promise.",
+                lessonRef: "The Correct AI Max Campaign Structure",
                 nextStageId: "end",
               },
             ],

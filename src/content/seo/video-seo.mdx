@@ -1,108 +1,69 @@
 export const lessonMeta = {
   title: "Video SEO: Ranking on YouTube and TikTok Search",
   level: "Intermediate",
-  summary: "Learn the algorithms that rank videos on the world's second-largest search engine and Gen Z's fastest-growing platform.",
+  summary: "Match video content to search intent, choose useful metadata, and evaluate discoverability on YouTube, TikTok and Google Search.",
   relatedConcepts: ["schema-structured-data", "search-intent", "keyword-research"],
 };
 
-Video is no longer a content format. It's a search engine. YouTube processes more searches than Bing; TikTok's search function is becoming Gen Z's Google. If your competitors are ranking videos for topics your audience is searching for, you're losing visibility on platforms where you already have production capacity.
-
-This lesson teaches you the ranking factors, optimisation tactics, and platform-specific strategies to earn top placement on both platforms.
+People use video search to learn tasks, compare products and see examples. Choose a question that a video can answer better than a brief text description.
 
 ## Why Video Is Now a Search Engine
 
-YouTube is the world's second-largest search engine after Google, with 2.5 billion logged-in users and 1 billion hours watched daily. People don't just browse YouTube, they search it. 'How to', 'tutorial', 'best', and 'review' queries on YouTube outnumber those same queries on Google.
-
-TikTok search has moved from emerging to mainstream. A 2026 Adobe Express survey of US consumers found 49% use TikTok as a search engine, up from 41% in 2024, and among Gen Z that figure reaches 65%. There's a nuance worth knowing: the share of Gen Z who say they *prefer* TikTok over Google actually fell by half over the same period (8% down to 4%), even as raw usage climbed. TikTok isn't replacing Google, it's a parallel channel people reach for on discovery-first queries, product reviews, how-tos, recommendations, where a video answer beats ten blue links.
-
-If you're a B2B company, YouTube search drives qualified leads. If you're DTC, TikTok search drives brand discovery. Both are non-negotiable.
+[Adobe's 2026 survey](https://www.adobe.com/express/learn/blog/using-tiktok-as-a-search-engine) found that 49% of surveyed consumers used TikTok as a search engine, up from 41% in its 2024 survey. That measures reported use in the samples. For your content, start with the questions your audience already asks and choose the platform where you can answer them well.
 
 ## YouTube Ranking Factors: The Holy Trinity
 
-YouTube's algorithm optimises for one goal: maximise watch time. Everything else flows from that metric.
+[YouTube describes Search](https://support.google.com/youtube/answer/16090438) in terms of relevance, engagement and quality. It looks at how the title, tags, description and video content match the query and gives query-specific watch time as an example of an engagement signal.
 
-**Title Keyword Match**, does your title include the exact search term? YouTube searches are keyword-heavy. A video titled 'How to Use Airtable' ranks higher for 'how to use airtable' than a video titled 'Airtable Beginner's Guide', even if the second is better content. [Keyword match](/learn/seo/keyword-research) signals relevance immediately. Put your primary keyword in the first 3 words of the title; put your second keyword within the first 20 characters.
+Use [YouTube's impressions and CTR guidance](https://support.google.com/youtube/answer/7628154) to interpret how often a registered thumbnail impression leads to a view. Compare similar sources and enough impressions before attributing a change to a thumbnail.
 
-**Click-Through Rate (CTR)**, the percentage of searchers who click your video when they see it. YouTube shows impressions (how many search results show your video) and clicks (how many people click through). A 6% CTR on 1,000 impressions is solid; 2% suggests your title or thumbnail is weak. There's a wrinkle in how YouTube weighs this in 2026: CTR from your existing subscribers is discounted (they already know and like you, so a click proves less), while CTR from cold, non-subscriber impressions is weighted more heavily, since that's the audience YouTube is actually trying to grow.
-
-**Watch Time %**, how much of the video people watch. A 10-minute video with a 60% average view duration (people watch 6 minutes on average) is stronger than a 5-minute video with a 50% average view duration (2.5 minutes watched). YouTube measures absolute watch time in seconds, not percentage. A 30-minute video with 40% average view duration generates more watch time than a 5-minute video with 80%. The 2026 refinement goes further: YouTube now credits *session* watch time, the total time a viewer stays on YouTube after your video, not just the minutes spent on your video alone. A video that hands viewers off to another great watch scores better than one that ends the session.
-
-**Engagement Velocity**, the speed of engagement in the first 24 hours. A video that gets 1,000 likes, 200 comments, and 50 shares in the first day signals quality to the algorithm, even if it has 100,000 views. This is why creators strategically release videos, pin comments asking questions, and create call-to-actions in the first 30 seconds.
-
-These three factors compound. A strong title keyword match brings searchers. A good thumbnail and opening hook drive CTR. Strong content drives watch time. Fast engagement signals quality. Each feeds the next.
+Watch time, average view duration and audience retention answer different questions. For example, averaging six minutes on a ten-minute video tells you both viewing time and the share watched. It does not establish a search ranking.
 
 ## YouTube-Specific Optimisation
 
-**Title Structure**, lead with your keyword. Format: '[Keyword], [benefit or curiosity gap]'. Examples: 'How to Write a Cold Email, Outreach Template That Gets Replies' or 'Airtable vs Notion, Which Database is Better in 2025'.
+**Title and description.** Use the words a viewer would use to describe the task, then make the expected result clear. Put essential details early so they are easy to scan.
 
-**Description (First 200 Characters Matter)**, YouTube shows the first 3 lines of your description before 'Show More'. Put your most important info, link, or call-to-action here. Include your keyword naturally. The description below the fold doesn't rank; it just keeps viewers engaged.
-
-**Chapters and Timestamps**, break your video into chapters. YouTube shows these in the timeline, helps viewers jump to sections they want, and signals to the algorithm that your video is well-structured. A video with chapters gets 5-10% higher average view duration.
+**Chapters and timestamps.** [YouTube chapters](https://support.google.com/youtube/answer/9884579) let viewers navigate sections. For manual chapters, start at 0:00 and give each section a descriptive label.
 
 <InAction
   concept="Chapters and Timestamps"
   companyName="Arc'teryx"
   where="Arc'teryx's YouTube channel, working with agency elk marketing"
-  why="Product videos had strong production value but weak metadata, no chapters, inconsistent titles, no structured playlists, so YouTube's algorithm had little to signal relevance for outdoor-gear search queries like 'climbing' or 'mountaineering'"
-  what="elk standardized every upload with chapters and timestamps, keyword-aligned titles and descriptions, and grouped videos into topical playlists, plus video schema markup recommendations for the videos embedded on Arc'teryx's own site"
-  benefit="Google Search video views grew 386% and YouTube search traffic rose 204%, with Search Console recording over 415,000 new video impressions and nearly 5,000 additional clicks"
-  timeframe="Six months"
+  why="The channel had an opportunity to improve how searchers found its videos"
+  what="elk reports updating metadata, organizing playlists and considering structured data for videos on the brand's site"
+  benefit="elk reported 386% more video views from Google Search and 204% more YouTube search traffic in its case study"
+  timeframe="Agency case study"
   date="2025"
   source="https://elkhq.com/case-studies/seo/arcteryx-youtube/"
 />
 
-**End Screens and Cards**, link to your next video or playlist in the final 20 seconds. End screens are underrated. They reduce viewer drop-off when the video ends and boost your channel's average watch time per session.
-
-**Community Tab**, if you have 1,000 subscribers, use the Community Tab to post polls, images, and text. This keeps viewers engaged between uploads and signals activity to the algorithm.
+**End screens and cards.** Point people to a relevant continuation, such as the next step in the tutorial. Track use of the links in analytics instead of assuming they increase ranking.
 
 ## TikTok Search Optimisation
 
-[TikTok's search algorithm](https://sproutsocial.com/insights/tiktok-seo/) is opaque, but emerging patterns show three strong signals:
+[TikTok's Creator Search Insights](https://newsroom.tiktok.com/creator-search-insights?lang=en) can surface topics people are searching for and topics with content gaps where the tool is available.
 
-**Caption Keywords**, TikTok searches captions, video text, and hashtags. A video about 'ClickUp vs Asana' needs that comparison in the caption. TikTok doesn't weight older captions less; if your video is old but the caption is tight, it can still rank. Videos with search-optimised captions and on-screen text see 300-500% more views from TikTok search than videos without them.
-
-**On-Screen Text**, text overlaid on the video is searchable. If you're showing a product walkthrough, spell out the product name and key features. This is both searchable and keeps viewers engaged (people watch videos on mute).
-
-**Hashtags and Voice-to-Text Matching**, TikTok captions every video automatically via voice-to-text. A video where you clearly speak your keywords ranks better than one where you mumble or whisper. Hashtags carry weight (use hashtags relevant to your topic), but they're secondary to caption and audio quality.
-
-Unlike YouTube, TikTok's algorithm doesn't release watch time metrics. But engagement velocity (likes, comments, shares within the first hour) is the clearest proxy for ranking. Post your TikTok when your audience is most active, engage heavily with comments and duets in the first 60 minutes, and your video gets a boost.
+Use captions and clear on-screen labels to tell viewers what the video answers. Speak plainly, provide captions when useful, and use relevant hashtags. Check available search analytics, then compare videos on similar topics before drawing conclusions about what improved discovery.
 
 ## The Thumbnail-Title CTR Loop
 
-Your thumbnail and title are the only things searchers see before clicking. They must work together.
+Make sure the title and thumbnail promise the same answer. For example, a thumbnail showing a finished email template can support a title about how to write one.
 
-**Thumbnail Rules**, bold, contrasting colors; large, readable text; close-up of your face or product (thumbnails are 168×94 pixels on desktop, even smaller on mobile); consistent branding (same font, color scheme, watermark). The best thumbnails create curiosity without misleading.
-
-**Title-Thumbnail Pairing**, your title promises something; your thumbnail delivers emotion or intrigue that makes people click. 'How to Write Cold Emails' is clear but boring. 'Cold Email Template That Gets 40% Reply Rates' is specific. A thumbnail of you smiling or shocked pairs better with it than a stock photo.
-
-Test variations. Upload three videos with the same content but different titles and thumbnails. The one with the highest CTR tells you what your audience responds to. YouTube's algorithm notices; it promotes the high-CTR version.
+Use [YouTube's built-in A/B testing](https://support.google.com/youtube/answer/16391400) on eligible videos. YouTube selects results using watch-time share. Publishing duplicate videos introduces other differences into the comparison.
 
 ## Cross-Platform Video Strategy
 
-The same video concept doesn't work everywhere. YouTube rewards long-form depth; TikTok rewards short-form novelty.
+Show the answer at a pace that fits the task. A short walkthrough can cover one action, while a larger tutorial can explain setup and common errors.
 
-**YouTube-Optimised**, 8-15 minutes, structured chapters, intro hook, detailed explanation, strong call-to-action at the end. Each section builds on the last. Pacing is measured.
-
-**TikTok-Optimised**, 15-60 seconds, hook in the first frame, visual variety (cuts, B-roll, text changes every 2-3 seconds), caption that reads well, trend-aware or personality-driven. Pacing is fast.
-
-**Cross-Platform Strategy**, film the core content once (your tutorial, interview, or idea). Extract 30-second highlights for TikTok, Instagram Reels, and YouTube Shorts. Create a 10-minute deep-dive for YouTube. The same IP becomes three formats, three searches, three audiences.
-
-Here's the two platforms side by side, so you know which lever to pull on which one:
-
-| Signal | YouTube | TikTok |
+| Task | YouTube | TikTok |
 |---|---|---|
-| Primary ranking metric | Watch time (session-level, 2026) | Engagement velocity (first hour) |
-| Where keywords matter most | Title (first 3 words), description | Caption, on-screen text |
-| CTR visibility | Reported in YouTube Studio | Not disclosed |
-| Structure signal | Chapters and timestamps | None equivalent |
-| Ideal length | 8-15 minutes | 15-60 seconds |
-| Search-to-Google reach | Yes, via VideoObject schema | No |
+| Choose the question | Check how your audience phrases tutorial or comparison queries | Explore relevant searches in Creator Search Insights |
+| Make the answer clear | Use specific titles, descriptions and relevant chapters | Name the topic in the caption and show the result early |
+| Review results | Compare search traffic, registered impressions and retention | Review available search performance and viewer response |
 
 ## Video Schema Markup for Google Search
 
-YouTube videos can appear in Google web search results as 'Video' rich results if you add [VideoObject schema markup](https://schema.org/VideoObject) to your website.
-
-If you embed a YouTube video on your blog or website, add this schema:
+[Google's video SEO guide](https://developers.google.com/search/docs/appearance/video) explains eligibility for video features. A watch page should make the video its main content and accessible to Google. [VideoObject markup](https://developers.google.com/search/docs/appearance/structured-data/video) can provide accurate metadata for the embedded video.
 
 ```
 {
@@ -116,25 +77,37 @@ If you embed a YouTube video on your blog or website, add this schema:
 }
 ```
 
-Google then surfaces that video in web search results, not just YouTube search. A blog post with an embedded video + [schema markup](/learn/seo/schema-structured-data) can earn both a web result and a video rich result for the same query.
+Markup can help Google understand the video. Eligibility also depends on indexing and crawlability. Check Search Console for report details before concluding that a video is indexed.
 
 <InAction
   concept="Video Schema Markup for Google Search"
   companyName="Vidio"
   where="Vidio, Indonesia's largest video streaming platform"
-  why="Vidio's catalog was served through an HLS/M3U8 format that Googlebot often failed to crawl, since the format is a map referencing many small file segments, and one broken reference could fail the entire video fetch, leaving most of the Bahasa Indonesia catalog invisible to video search"
-  what="Vidio added VideoObject structured data to its existing catalog without changing its underlying file format, and made sure every referenced video file had a stable, Googlebot-accessible URL"
-  benefit="Video impressions on Google Search grew roughly 3x and video clicks grew roughly 2x, while the video catalog itself grew only about 30% over the same period"
-  timeframe="One year"
+  why="Vidio wanted Google to index more locally relevant videos"
+  what="Added VideoObject structured data and addressed video crawling challenges for its catalog"
+  benefit="Google reports about 3× video impressions and close to 2× video clicks over a year, while the catalog grew about 30%"
+  timeframe="Q1 2022 to Q1 2023"
   date="2024"
   source="https://developers.google.com/search/case-studies/vidio-case-study"
 />
 
 ## Bringing It All Together
 
-Video search is where cold searchers become warm leads. On YouTube, a person searching 'Airtable tutorial' is ready to learn your product. On TikTok, someone searching 'no-code database for startups' is exploring an idea. Both are [high-intent moments](/learn/seo/search-intent).
+Match the promise to one search question, produce the answer, then check whether people found and used it. Use search performance and viewing behavior to choose a specific improvement for the next video.
 
-Title keyword match + strong CTR + deep watch time + fast engagement = top ranking. The formula is different on each platform, but the mindset is the same: searchers have intent, your job is to signal relevance immediately and hold their attention throughout.
+## Frequently Asked Questions
+
+### What does YouTube use to rank results in Search?
+
+YouTube describes relevance, engagement and quality. It can consider whether the video matches the query and how viewers engage with it for that query.
+
+### How do I find TikTok topics to make videos about?
+
+Try Creator Search Insights where available and compare topics with questions your audience already asks.
+
+### Does VideoObject markup guarantee Google video results?
+
+It helps communicate metadata. The video and watch page still need to meet eligibility and indexing requirements.
 
 <ResourceList resources={[
   { title: "YouTube Creator Academy: Optimizing for Search", url: "https://creatoracademy.youtube.com/", type: "course", free: true },

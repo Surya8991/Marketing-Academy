@@ -2317,7 +2317,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Deduplicating browser and server events with a shared event_id",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes list warns that firing the same conversion from both the browser pixel and the server container without a shared event_id inflates the count, sometimes by up to 2x.",
+            "A browser tag and a server integration may both report the same purchase. Compare timestamps and order identifiers, then check the destination’s deduplication rules before changing the integration.",
           question:
             "plan_upgraded shows 19 rows/day in the key-event report, but the export's raw event log shows 34 rows for the same day. What does the timestamp/event_id pattern tell you?",
           toolName: "Google Analytics 4",

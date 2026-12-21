@@ -4726,13 +4726,13 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Obviously Awesome by April Dunford", url: "https://www.aprildunford.com/obviously-awesome" },
-      { title: "Veeam Case Study - CTA Optimization", url: "https://veeam.com" },
+      { title: "VWO: Veeam link text experiment", url: "https://static.wingify.com/vwo/uploads/2019/06/veeam-software-increased-conversions_2019-06-29-19-30-54.pdf#page=1" },
       { title: "The Adweek Copywriting Handbook - Joseph Sugarman", url: "https://www.goodreads.com/book/show/219521.The_Adweek_Copywriting_Handbook" },
       { title: "MarketingExperiments: Translating Features to Benefits", url: "https://marketingexperiments.com" },
       { title: "Peep Laja: Writing Copy That Converts (Course)", url: "https://cxl.com/institute/" },
     ],
     docs: [
-      { title: "Unbounce Conversion Benchmark Report 2023", url: "https://unbounce.com/conversion-benchmark-report/" },
+      { title: "Unbounce 2024 Conversion Benchmark Report", url: "https://unbounce.com/conversion-benchmark-report/" },
     ],
     tools: [],
   },
@@ -8821,7 +8821,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Elena Verna on Reverse Trials (Substack)", url: "https://elenaverna.substack.com/p/reverse-trial-the-optimal-freemium" },
       { title: "OpenView Partners: PLG Benchmarks 2024", url: "https://openviewpartners.com/blog/product-led-growth-benchmarks/" },
       { title: "Inflection: Toggl Reverse Trial Case Study", url: "https://inflection.io" },
-      { title: "Ideaplan: Freemium Conversion Benchmarks 2025", url: "https://ideaplan.ai" },
+      { title: "Airtable plans and Team trial", url: "https://support.airtable.com/articles/2277136852-airtable-plans-overview" },
       { title: "Reforge: Product-Led Growth Fundamentals", url: "https://www.reforge.com/course-details/product-led-growth" },
     ],
     docs: [
@@ -12897,9 +12897,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Bluesky 2025 Transparency Report", url: "https://bsky.social/about/blog/01-29-2026-transparency-report-2025" },
-      { title: "Sprout Social - Bluesky Growth Statistics 2025", url: "https://sproutsocial.com/insights/bluesky-statistics/" },
-      { title: "Sprout Social - Complete Bluesky Brand Strategy Guide", url: "https://sproutsocial.com/insights/bluesky-strategy/" },
-      { title: "Mindgruve - Bluesky Strategic Guide for Brands 2025", url: "https://mindgruve.com/blog/strategy/bluesky-a-strategic-guide-for-brands-in-2025" },
+      { title: "Bluesky’s 2025 transparency overview", url: "https://bsky.social/about/blog/01-29-2026-transparency-report-overview" },
+      { title: "Bluesky starter packs", url: "https://bsky.social/about/blog/06-26-2024-starter-packs" },
+      { title: "Bluesky verification and domain handles", url: "https://bsky.social/about/blog/04-21-2025-verification" },
       { title: "Sprinklr - Bluesky Marketing Strategies and Case Studies", url: "https://www.sprinklr.com/blog/bluesky-marketing/" },
     ],
     docs: [

@@ -23,59 +23,29 @@ Find the first place the expected evidence disappears. If the raw refund exists 
 
 ## Layer 1: Source Systems
 
-Your data starts in the tools you already use. Don't try to replace them, pipe their data out.
+Start with the source that records each event or state you need. A payment system records the refund, a CRM tracks the deal, and analytics records website or app behavior.
 
-**Website and app analytics.** [Google Analytics 4](/learn/tools/google-analytics) (GA4) sends events, page views, clicks, conversions, custom events. You own the raw event stream. Segment and mParticle are tag managers that collect GA4, Amplitude, Mixpanel, and custom events into one stream.
-
-**CRM.** Salesforce and HubSpot hold your accounts, contacts, deals, and pipeline. This is the single source of truth for revenue, don't guess it.
-
-**Ad platforms.** Google Ads, Meta Ads, LinkedIn Ads, each has its own performance data: spend, impressions, clicks, conversions. Each platform's data is siloed unless you pull it out.
-
-**Product analytics.** Mixpanel and Amplitude track user behavior inside your app, funnels, cohorts, feature adoption. This tells you which customers are active, which are churning.
-
-**Email.** Mailchimp, HubSpot, or Klaviyo track opens, clicks, replies. This behavior reveals intent.
-
-**Billing and CRM integrations.** Zendesk (support), Stripe (billing), Intercom (customer comms) all have data worth centralizing.
-
-The rule: if you log into it to check a metric, its data should live in your warehouse.
+Name the owner for each field and the identifier needed to join it. Different systems can describe the same transaction with distinct IDs, times and currencies. Collect the fields required for your task and omit data you do not need.
 
 ## Layer 2: ETL/ELT, Getting Data In
 
-You don't manually pull data from 12 sources. Connectors do it automatically.
+Connectors or scheduled jobs load data from source APIs, databases and files. ETL transforms data before loading it into the target. ELT loads first and transforms afterward in the warehouse.
 
-**Fivetran** (founded 2013, acquired by Datadog 2023) is the oldest and most trusted. You connect your Salesforce account, your Google Ads account, your Stripe account. Fivetran runs on a schedule (every hour, every 6 hours, daily, you choose). New data lands in your warehouse automatically. Fivetran is fully managed, they handle schema changes when platforms update.
-
-**Airbyte** is open-source and free if you self-host, or managed if you use Airbyte Cloud. It has more connectors than Fivetran because anyone can build them. You get more flexibility but less hand-holding.
-
-**Stitch** (now part of Talend) is cheaper and good for small stacks.
-
-**Custom scripts**, if a tool has an API but no pre-built connector, write a Python script that calls the API and writes to your warehouse. This is common for proprietary tools or niche platforms.
-
-The pattern: Source → Connector → Warehouse. Data lands raw and untransformed. You clean it up in the next layer.
+For R17, check when the connector first loaded the sale and refund, whether it preserved a common order ID, and how it handles retries. Reprocessing a refund must not apply the amount twice.
 
 ## Layer 3: The Warehouse
 
-This is where all your data lives, clean, queryable, indexed.
+The warehouse provides a place to query copies of source records. Keep enough raw history to reconcile adjustments and enforce access controls on the records you retain.
 
-**BigQuery** (Google's data warehouse, 2010) is the most popular in marketing. You get 1 TB of query free per month. Storage costs $0.02/GB/month. It integrates with Google products (GA4, Google Ads) natively. If you use Google Cloud already, BigQuery is your obvious choice.
-
-**Snowflake** (founded 2012, IPO 2020) is the premium option. It's slightly faster and has strong support for complex workloads. It's more expensive ($2–4 per credit, and you consume credits per query). Snowflake is common in enterprises because it handles massive data volumes elegantly.
-
-**Databricks** (founded 2013, acquired by Elon Musk's team) is the newcomer. It combines data warehousing with machine learning. If you plan to build predictive models (churn prediction, lead scoring), Databricks is stronger than BigQuery.
-
-All three are column-oriented (optimized for analytics, not transactions), support SQL, and integrate with every activation tool downstream.
-
-The reality: pick the one your company already uses. If you're on Google Cloud, BigQuery. If you're AWS-native, Redshift. If you want vendor independence, Snowflake.
+[BigQuery's pricing page](https://cloud.google.com/bigquery/pricing) illustrates how analysis, storage and other services can have separate billing. Compare options using your projected query workload, retention needs and data location. Snowflake and Databricks are other possible warehouse or analytics environments.
 
 ## Layer 4: Transformation, dbt (Data Build Tool)
 
 You have raw data in the warehouse. Now you transform it.
 
-Transactions from Salesforce arrive with fields like `created_date_unix_ms`. You convert it to `account_created_date`, add a `days_since_created` column, and join it to the accounts table. Email opens from Mailchimp arrive at the contact level; you aggregate them to the account level. Ad spend arrives separately from conversions; you join them by `utm_source` and `utm_campaign`.
+A [dbt SQL model](https://docs.getdbt.com/docs/build/sql-models) defines a query the team can version and build in the warehouse. Use models and tests to agree what a row represents, how you deduplicate, and what qualifies as a successful build.
 
-**dbt** (founded 2017, raised $450M at $2.2B valuation) is how you do this. You write SQL. dbt turns your SQL into tables and views in the warehouse. It tracks dependencies, if you change one transform, dbt knows which downstream tables to rebuild. It also tests your data: "Does this table have any null account IDs?" Fail the transform if it does.
-
-dbt runs on a schedule (usually every 6 hours or daily). After it finishes, your transformed data is clean, consistent, and ready to activate.
+Aggregate marketing spend and conversion facts to compatible levels before joining them. For R17, apply one policy for refund dates and compare the net result against finance before a dashboard or campaign uses it.
 
 Example: you write a dbt model that says "Create a table `marketing_qualified_leads` with account ID, lead count, average engagement score, MQL created date, and CRM deal stage." You reference this model in your activation tools downstream. One source of truth.
 
@@ -85,25 +55,19 @@ Example: you write a dbt model that says "Create a table `marketing_qualified_le
   concept="Reverse ETL activating warehouse data straight into CRM and outbound tooling"
   companyName="Ramp"
   where="Data team and a new outbound automation team combining data engineers with marketers"
-  why="Every time marketing wanted enriched Snowflake data inside Salesforce or HubSpot for personalization, the data team had to hand-build and maintain Python scripts to move it."
-  what="Adopted Hightouch to sync Snowflake data directly to Salesforce and HubSpot, standing up a new outbound automation team that pairs data engineers with marketers to target and personalize outbound at scale."
-  benefit="That new channel now drives 25% of all of Ramp's sales pipeline"
-  timeframe="ongoing since adoption"
+  why="Ramp wanted better ways to deliver enriched data to teams using sales tools"
+  what="Used Hightouch to activate warehouse-derived data for outbound personalization"
+  benefit="Hightouch attributes 25% of sales pipeline to the personalization engine in its case study"
+  timeframe="Hightouch customer case study"
   date="2025"
   source="https://hightouch.com/customers/ramp"
 />
 
 You've cleaned and modeled your data. Now push it back to where it's used.
 
-**Reverse ETL** tools move data from your warehouse to business apps:
+Reverse ETL moves selected model outputs back to destinations such as a CRM or campaign tool. Map the warehouse ID to the destination ID, decide what happens when an account stops qualifying, and check delivery and failure logs.
 
-**Hightouch** (founded 2021, $110M raised) is the largest. You define a "sync": pull audience from BigQuery, sync to Salesforce as a custom field, or to your ad platform as a lookalike audience, or to your email tool as a segment. Syncs run on a schedule or in real-time (usually hourly).
-
-Example use case: Your dbt model surfaces high-propensity leads. Hightouch syncs them to Salesforce as a "hot lead" flag. Sales sees it in their CRM. Simultaneously, Hightouch creates a lookalike audience in Google Ads and a segment in HubSpot email.
-
-**Census** (founded 2020, $60M raised) is similar. Slightly stronger integrations with some platforms, slightly different pricing.
-
-**Segment** (founded 2011, acquired by Twilio 2021) was the original reverse-ETL tool. It's now focused on customer data platforms (CDPs) more than pure activation, but it still works.
+For example, a new qualified lead flag can route a record to sales while an order refund can trigger removal from a retention or cross-sell segment. Use destination-specific policies and confirm the sync actually applied updates.
 
 ### Draw the boundary between modeling and delivery
 
@@ -115,45 +79,39 @@ If the warehouse correctly excludes R17 but the destination still includes it, u
 
 Data in a warehouse is useless if humans can't see it.
 
-**Looker** (acquired by Google 2019, now free with BigQuery) lets you build dashboards and exploratory reports on top of your warehouse. You define "explores", views that business users can query without writing SQL. A marketer clicks a few filters and gets "Leads by source, this month vs. last month." Looker is best if you're on Google Cloud.
+A reporting tool such as Looker, Metabase or Tableau can query modeled data and present it to decision-makers. Check who can access sensitive fields, when the dashboard refreshes and how results are cached.
 
-**Metabase** is open-source and free. You self-host or use their cloud. Set-up is 5 minutes. You connect your warehouse and get instant dashboards. Metabase is scrappy and fast.
-
-**Tableau** (acquired by Salesforce 2019) is the premium option. It handles massive datasets and complex interactivity. Cost: $70–140/user/month.
-
-**Mode** is a good middle ground, collaborative SQL notebooks where analysts and stakeholders write and share queries.
-
-Pick one: Looker if you want it native to Google Cloud, Metabase if you want free and simple, Tableau if budget doesn't matter and you need bulletproof performance.
+[Looker has its own platform and user pricing](https://cloud.google.com/looker/pricing). Evaluate existing licenses and access needs before selecting a tool.
 
 ## Why This Beats Point Solutions
 
-Imagine your ad platform had a CRM built in. You'd use it, for a day. Then you'd realize you want to slice conversions by customer segment, or compare performance against forecast, or build a custom audience using historical support tickets. One tool can't do all that.
+A shared model can reduce disagreement about qualified leads or net revenue. Coordinate changes with people who own dashboards, syncs and destination lists.
 
-The composable stack philosophy: *one source of truth*. All your data in one warehouse. You transform once. You activate to 30 different places. If your Salesforce definition of "qualified lead" changes, you update dbt and every downstream tool updates automatically.
-
-Point solutions duplicate data and logic. You define "qualified lead" in HubSpot and again in your ad platform. They drift. One tool marks someone as qualified; the other doesn't. You make bad decisions based on conflicting signals.
-
-The composable stack eliminates this. One definition of truth. All tools sync from it.
+A single definition does not make updates immediate. Verify freshness and reconciliation at each handoff, especially when a campaign is already running.
 
 ## What Marketers Own vs. What Data Engineers Own
 
-Your data team owns the infrastructure: choosing the warehouse, maintaining connectors, writing dbt transforms, deploying reverse-ETL syncs. Marketers don't need to know how; they just use the data.
+The data team can operate connectors, builds and syncs. Marketers should agree on definitions, campaign eligibility rules, reporting windows and the amount of delay they can tolerate.
 
-But here's what marketers should understand:
-
-**Know the transformation schedule.** If dbt runs daily at 2 AM, your dashboards show yesterday's data. If a campaign launches at 3 AM, the warehouse might not have 24 hours of data until tomorrow evening. Plan reporting and activation around the schedule.
-
-**Understand audience definitions.** Ask: "What's in this segment?" Your data engineer should have documentation in dbt. "MQL = contact with 3+ engagement points AND account with $10M+ revenue AND created in last 90 days." This matters because you'll use it in campaigns.
-
-**Know data freshness.** Some data updates every 6 hours. Some updates daily. Real-time syncs (email, ad platforms) get fresh data. Batch syncs (Salesforce integrations) might lag. Plan your activation around freshness.
-
-**Care about data quality.** If your warehouse has 40% null values for a field, it's garbage. Ask your data team: "What's the quality bar for this source?" A missing revenue field might mean "we never collected it" or "the CRM broke during migration." Know the difference.
+For each destination, write down the last successful update, where to look for errors and who can fix them. When data goes missing, check whether the source captured the field, whether ingestion changed and whether a join removed the record.
 
 ## The Bottom Line
 
-In 2026, a marketing data stack means *one warehouse connected to everything*. You stop exporting CSVs. You stop arguing about what "qualified" means. You build your ideal audience once and activate it to Google, Meta, LinkedIn, and your email platform in parallel. Your data is stale at exactly 6 hours old, not 6 days old.
+Trace the outcome from the source through ingestion, storage, modeling, activation and reporting. For R17, confirm the refund once in the warehouse, the adjusted total in reports and the updated destination membership.
 
-This isn't just cleaner. It's faster. It's more accurate. And it's how you scale.
+## Frequently Asked Questions
+
+### What is the difference between ETL and ELT?
+
+ETL transforms the data before loading into the target. ELT loads it first and transforms it in the warehouse.
+
+### How is dbt different from reverse ETL?
+
+dbt can define and build warehouse models. Reverse ETL sends selected model outputs to tools people use for sales, marketing or support.
+
+### How do I diagnose stale audience membership?
+
+Check whether the source event arrived, the model ran, the sync succeeded and the destination accepted the update.
 
 <ResourceList resources={[
   { title: 'dbt (Data Build Tool)', url: 'https://www.getdbt.com/', type: 'tool', free: true },

@@ -10585,12 +10585,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given an intern's YouTube upload draft and TikTok caption draft for the same product launch, apply the lesson's platform-specific ranking rules to find every metadata choice that will suppress search visibility, without flagging a stylistic choice as a defect just because it looks unusual.",
+        "Review a YouTube upload draft and TikTok caption for the same launch. Identify clear relevance and usability improvements and distinguish them from stylistic preferences.",
       companyId: "mvmt-watches",
       scenario:
         "You're the video marketing coordinator at MVMT, the DTC watch brand, reviewing an intern's first two drafts, a YouTube upload and a TikTok caption, for the new chronograph launch before either goes live.",
       brief:
-        "Two specimens: one YouTube upload record, one TikTok caption draft. Find the defects using the lesson's Holy Trinity, YouTube-Specific Optimisation, and TikTok Search Optimisation rules as your answer key, and don't invent a defect out of a choice that isn't actually one.",
+        "Review the YouTube and TikTok drafts for query alignment, a clear promise, and understandable descriptions.",
       mode: "teardown",
       conceptsCovered: [
         "YouTube Ranking Factors: The Holy Trinity",
@@ -10605,7 +10605,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Basic understanding of how TikTok's search index reads captions and on-screen text",
       ],
       terminology: [
-        { term: "Holy Trinity (YouTube)", definition: "the three core YouTube ranking signals: Title Keyword Match, Click-Through Rate, and Average View Duration." },
+        { term: "YouTube Search signals", definition: "YouTube describes relevance, engagement and quality as inputs for Search." },
         { term: "Voice-to-text captioning", definition: "TikTok's automatic transcription of a video's spoken audio, which feeds directly into what the platform's search index can match." },
       ],
       teardownItems: [
@@ -10622,7 +10622,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Chapters: none added, despite the video walking through all six watches back-to-back.\n\n" +
             "End screen: blank, the video just ends on the last product shot.",
           prompt:
-            "Using the lesson's Holy Trinity and YouTube-Specific Optimisation rules, list every metadata choice here that will suppress this video's search visibility, ranked by how much visibility each one costs.",
+            "Which choices make the video harder to identify or evaluate in search results? Explain what each proposed change helps a viewer do.",
           answerKey: [
             {
               defect: "Title contains no search keyword, only a brand announcement",
@@ -10644,7 +10644,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "No chapters added despite covering six distinct products in one video",
               severity: "moderate",
               whyItMatters:
-                "Chapters lift average view duration 5-10%; with six products and zero chapters, a viewer who wants only the flagship model can't jump to it and is more likely to drop off before reaching it.",
+                "Without chapters, someone looking for the flagship model among six products must scan the timeline. Add labeled timestamps and check where viewers continue or leave.",
               lessonRef: "YouTube-Specific Optimisation",
               owner: "you",
             },
@@ -10658,8 +10658,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
           ],
           distractors: [
-            "The description opens with 'We are so excited to finally share this', an enthusiastic tone isn't the defect, plenty of high-ranking videos open warmly; the defect is that none of those 200 characters contain a keyword, link, or CTA.",
-            "Tags list 'mvmt' before 'watches', tag order inside a reasonable tag list isn't a ranking factor the lesson calls out; the real gaps are the title and thumbnail, not tag sequencing.",
+            "The description uses space that could help viewers identify the watch or confirm what the demonstration covers.",
+            "Tag order alone does not demonstrate a discoverability issue. Focus on whether the title and thumbnail explain the video.",
           ],
           partialCredit: true,
         },
@@ -10673,7 +10673,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Voiceover/audio: trending sound, no spoken words.\n\n" +
             "Hashtags: #newdrop #mvmt #ootd #accessories",
           prompt:
-            "Using the lesson's TikTok Search Optimisation rules, name every choice here that will keep this video out of TikTok search results for someone actually looking for a chronograph watch.",
+            "What changes would help someone searching for a chronograph watch understand the TikTok video?",
           answerKey: [
             {
               defect: "Caption has no searchable keyword describing the product, only an announcement and hashtags",
@@ -10702,7 +10702,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           ],
           distractors: [
             "The caption uses emojis (🖤⌚️) next to the hashtags, emojis alongside real keywords aren't a defect on their own; the actual problem is that no keyword is present anywhere in the caption, emoji or not.",
-            "There are only 4 hashtags instead of a longer list, hashtag count isn't the issue the lesson flags, hashtags are explicitly secondary to caption and audio quality, and none of these 4 name the product either way.",
+            "No fixed hashtag count determines discovery. Add a natural, specific reference to the product if it helps viewers understand the demonstration.",
           ],
           partialCredit: true,
         },
@@ -10753,7 +10753,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "No, and no other defects exist in this caption once hashtag count is dismissed", correct: false },
         ],
         explanation:
-          "The lesson treats hashtags as secondary to caption and audio quality, hashtag count isn't a defect the lesson calls out. The real, critical defect is that neither the caption nor any hashtag names the product, so a search for 'chronograph watch' would never match this video regardless of hashtag count.",
+          "The draft can identify the product more clearly in its wording and visuals. Predicting whether a specific search will match it would require platform data.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -10766,7 +10766,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         { mistake: "Treating all defects as equal severity", explanation: "a missing keyword is critical since it blocks discovery entirely, while a missing end screen is a lower-cost, cosmetic loss." },
       ],
       keyTakeaway:
-        "Video metadata defects fall into two buckets: choices that block discovery entirely, like a missing keyword, and choices that only reduce engagement at the margins, like a missing end screen. Separating real ranking-blockers from stylistic non-issues is what makes a review useful before a video launches.",
+        "Good metadata helps people understand the video. Treat specific ranking effects as hypotheses and test them where possible.",
     },
     {
       id: "video-seo-upload-audit",
@@ -10805,7 +10805,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Title Keyword Match",
           lessonAnchor: "youtube-ranking-factors-the-holy-trinity",
           theoryRecap:
-            "The lesson's Holy Trinity opens with Title Keyword Match: a title containing the exact search term in its first 3 words ranks ahead of a better video that doesn't, because keyword match is the first relevance signal YouTube checks.",
+            "YouTube assesses how well the title, tags, description and video content match a search query. No published first-three-words rule determines the rank.",
           question:
             "The video is titled 'Our October Beauty Box Reveal!' and the team wants it to rank for 'best beauty subscription box'. Does this title pass the Title Keyword Match test, and if not, what's the fix?",
           toolName: "Google Sheets",
@@ -10813,25 +10813,25 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Write the current title and the target keyword phrase side by side",
             "Check whether the keyword phrase appears anywhere in the title",
-            "Check whether it appears specifically in the first 3 words",
-            "If it fails either check, draft a replacement using the lesson's '[Keyword], [benefit or curiosity gap]' format",
+            "Check whether the title describes the product and the task in clear search language.",
+            "Draft a title that names the topic and tells viewers what to expect.",
           ],
           outputSample:
             "Current title: 'Our October Beauty Box Reveal!'\n" +
             "Target keyword: 'best beauty subscription box'\n" +
             "Keyword in title? No\n" +
-            "Keyword in first 3 words? No\n\n" +
+            "Title explains the watch comparison? No\n\n" +
             "Revised: 'Best Beauty Subscription Box? We Unbox October's Box Live'",
           healthy:
             "The revised title puts the exact keyword phrase in the first few words, then adds the curiosity gap ('We Unbox... Live') after it.",
           unhealthy:
             "Publishing 'Our October Beauty Box Reveal!' and expecting search traffic, the phrase 'beauty box reveal' does not match how anyone actually searches for a subscription box.",
           interpret:
-            "A title can be on-brand and still be search-invisible; brand voice and keyword match are different jobs, and keyword match has to win in the first 3 words or the video never surfaces for that query.",
+            "The title can clarify what the video answers while keeping the brand voice.",
           soWhat: [
             {
               symptom: "Video gets views only from existing subscribers and near-zero from search",
-              action: "Rewrite the title with the keyword phrase in the first 3 words, keep the brand voice for the second half",
+              action: "Rewrite the title to identify the watch and explain what viewers can learn.",
               effort: "5 min",
             },
           ],
@@ -10842,30 +10842,30 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Chapters and Timestamps",
           lessonAnchor: "youtube-specific-optimisation",
           theoryRecap:
-            "The lesson notes a video with chapters gets 5-10% higher average view duration, and the Arc'teryx case shows chapters as one input into a 386% jump in Google Search video views when paired with the rest of a metadata cleanup.",
+            "Chapters give viewers direct access to each product. The Arc'teryx example involved several changes, so it cannot isolate the impact of chapters alone.",
           question:
-            "This 9-minute unboxing video covers 8 products back-to-back with zero chapter markers, and average view duration sits at 34%. What's the fastest fix, and what result should the team expect, a plausible range, not a guarantee?",
+            "A nine-minute unboxing covers eight products and has no chapter markers. Viewers watch 34% on average. What would you change first, and how would you measure its effect?",
           toolName: "Google Sheets",
           where: "Log the video's current AVD and product order, then draft chapter timestamps against it.",
           procedure: [
             "List each of the 8 products in the order they appear with a rough timestamp",
             "Add those 8 timestamps as YouTube chapters",
-            "Record the current 34% average view duration as the baseline",
-            "Re-check average view duration after 2 weeks against the lesson's 5-10% lift range",
+            "Record the 34% average percentage viewed and its equivalent duration of about three minutes.",
+            "Recheck average view duration and chapter usage after sufficient views accumulate.",
           ],
           outputSample:
-            "8 products, 0 chapters, AVD 34% (about 3 of 9 minutes)\n\n" +
+            "8 products, 0 chapters, average percentage viewed 34% (about 3 of 9 minutes)\n\n" +
             "Proposed chapters:\n" +
             "0:00 Intro\n0:42 Product 1, cleansing balm\n1:55 Product 2, vitamin C serum\n...\n7:40 Product 8, overnight mask\n8:20 Final thoughts",
           healthy:
             "Adding chapters lets a viewer who only wants Product 6 jump straight there instead of scrubbing the timeline or abandoning at minute 3.",
           unhealthy:
-            "Leaving all 8 products in one unbroken block and attributing the 34% AVD to 'people not caring about beauty content', when the real issue is nobody can navigate to the part they want.",
+            "Treating the average percentage viewed as proof of low interest without checking where people leave.",
           interpret:
-            "34% AVD on a multi-product video is a structure problem before it's a content problem; chapters are a 30-minute fix the lesson's own benchmark makes worth doing before touching anything else.",
+            "Check the retention curve and test whether chapters help people find relevant products. Viewers may finish their task faster.",
           soWhat: [
             {
-              symptom: "AVD sits well under 50% on any video covering more than one product or topic",
+              symptom: "Retention falls before a product that viewers frequently ask about.",
               action: "Add chapter timestamps at every topic change before the next upload, retrofit the existing one too",
               effort: "30 min",
             },
@@ -10877,7 +10877,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Video Schema Markup for Google Search",
           lessonAnchor: "video-schema-markup-for-google-search",
           theoryRecap:
-            "VideoObject schema on a blog page that embeds a YouTube video makes that page eligible for a video rich result in Google web search, a separate placement from ranking inside YouTube itself. The Vidio case shows what's at stake done well: roughly 3x more video impressions and 2x more clicks within a year.",
+            "VideoObject markup can describe the video on a watch page. Check eligibility and indexing separately. Google's Vidio case reports roughly three times the impressions.",
           question:
             "The blog post 'What's In Our October Box' embeds this video but has no VideoObject schema. Filtering Search Console's Performance report to search type 'Video' for this URL, what do you expect to see, and what's the fix?",
           toolName: "Google Search Console",
@@ -10912,30 +10912,30 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Click-Through Rate (CTR)",
           lessonAnchor: "youtube-ranking-factors-the-holy-trinity",
           theoryRecap:
-            "The lesson sets 6% CTR on real impressions as solid and flags 2% as a sign the title or thumbnail is weak. The 2026 refinement adds that cold, non-subscriber impressions matter more than subscriber CTR, since that's the audience YouTube is actually trying to grow.",
+            "YouTube impressions CTR measures how often registered thumbnail impressions lead to views. Compare similar traffic sources and viewing behavior before changing the thumbnail.",
           question:
-            "YouTube Studio shows 14,000 impressions and 310 clicks on this video; 11,000 of those impressions are non-subscribers. What's the blended CTR, what's the cold CTR, and does the blended number alone tell the full story?",
+            "In this example, 14,000 registered impressions lead to 310 views. The non-subscriber segment accounts for 11,000 impressions and 230 of those views. Calculate both rates and explain what the comparison leaves out.",
           toolName: "Google Sheets",
-          where: "Two columns, impressions and clicks, split subscriber vs non-subscriber using the source data.",
+          where: "List registered impressions and the views they generated for each group.",
           procedure: [
-            "Divide total clicks by total impressions for the blended CTR",
-            "Estimate non-subscriber clicks and divide by non-subscriber impressions for the cold CTR",
-            "Compare both figures against the lesson's 6% solid / 2% weak benchmarks",
-            "Flag whichever number is weaker as the one to fix first",
+            "Divide views from registered impressions by registered impressions for the blended rate.",
+            "Divide the 230 non-subscriber views from impressions by the 11,000 non-subscriber impressions.",
+            "Compare traffic sources and audience groups only where sample sizes and placements are comparable.",
+            "Review the traffic source mix and watch time before choosing a test.",
           ],
           outputSample:
             "Blended CTR: 310 / 14,000 = 2.2%\n" +
-            "Non-subscriber impressions: 11,000 (~230 of the 310 clicks estimated non-subscriber)\n" +
+            "Non-subscriber impressions: 11,000, resulting views: 230\n" +
             "Cold CTR: 230 / 11,000 = 2.1%",
           healthy:
-            "A cold CTR near or above 6% means the title and thumbnail are doing their job on searchers who have never seen the channel before.",
+            "Compare non-subscriber rates with those of similar videos in the same traffic source and check retention.",
           unhealthy:
-            "Looking only at the blended 2.2% and concluding 'the channel is fine' because loyal subscribers click anyway, which masks a weak thumbnail that cold searchers are scrolling past.",
+            "Diagnosing a thumbnail problem from one blended percentage without considering where impressions came from.",
           interpret:
-            "2.1% cold CTR sits squarely in the lesson's weak range, this is a thumbnail/title problem to fix before spending more on production, not a content problem.",
+            "Review the sample size, source mix and viewing behavior. Treat 2.1% as a measured rate rather than proof of a thumbnail defect.",
           soWhat: [
             {
-              symptom: "Cold CTR sits at or below 2% while blended CTR looks acceptable",
+              symptom: "Non-subscriber CTR falls relative to comparable videos.",
               action: "A/B test 2 new thumbnail concepts (face plus text overlay) against the current flat-lay thumbnail",
               effort: "half day",
             },
@@ -10980,9 +10980,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "1. TITLE: 'New Drop: Chrono Series' has no keyword match for 'minimalist watches for men' (target). Fix: retitle to lead with the keyword.\n" +
         "2. CHAPTERS: none on a 7-product video, AVD 29%. Fix: add 7 chapter timestamps.\n" +
         "3. SCHEMA: blog embed shows 0 Video-type impressions in Search Console despite 900 Web impressions. Fix: add VideoObject schema.\n" +
-        "4. CTR: cold CTR 1.8% against a 6% benchmark. Fix: A/B test 2 thumbnails with a model wearing the watch.",
+        "4. CTR: 1.8% in the sample. Compare comparable impressions and test two thumbnails using the platform's built-in tool.",
       successCriteria: [
-        "Correctly identifies that the title fails Title Keyword Match and rewrites it in the lesson's [Keyword], [benefit] format",
+        "Writes a title that names the topic and communicates the expected answer.",
         "Flags the missing chapters as the fastest fix for the 34% AVD",
         "Distinguishes the Video search type gap from the Web search type traffic in Search Console",
         "Isolates cold-audience CTR from blended CTR before judging the thumbnail",
@@ -10990,14 +10990,14 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       portfolioReady: true,
       stretch: "Run the same 4 checks on 3 more videos and build a one-page video-SEO health scorecard for the whole channel.",
       whatToLookFor: [
-        { label: "Keyword placement", detail: "Does the title contain the target keyword phrase, and specifically within the first 3 words?" },
+        { label: "Title clarity", detail: "Does the title identify the topic and the answer a viewer can expect?" },
         { label: "Navigation vs content problem", detail: "Is a low average view duration actually a structure problem (no chapters) rather than a content-quality problem?" },
         { label: "Placement coverage", detail: "Does the page rank in both Web and Video search types, or is an entire placement unclaimed due to missing schema?" },
         { label: "Blended vs cold metrics", detail: "Does a metric like CTR look acceptable blended across all viewers, but reveal a real problem once isolated to cold, non-subscriber traffic?" },
       ],
       decision: {
         prompt:
-          "Blended CTR is 2.2% (310/14,000) and cold CTR is 2.1% (230/11,000). The lesson benchmarks are 6% solid, 2% weak. What's the correct read?",
+          "Blended CTR is 2.2% (310 of 14,000 impressions) and CTR for the new-viewer segment is 2.1% (230 of 11,000). What can you infer?",
         options: [
           { id: "a", label: "The channel is fine overall since 2.2% is close to acceptable once rounded", correct: false },
           { id: "b", label: "Both numbers sit in the weak range, and the cold CTR is the one that matters most since it reflects performance with new, unfamiliar viewers", correct: true },
@@ -11005,16 +11005,16 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "Neither number is meaningful without knowing the video's total view count", correct: false },
         ],
         explanation:
-          "Both the blended and cold CTR sit near the lesson's 2% weak benchmark, well below the 6% solid mark. The cold CTR matters most because it isolates performance with viewers who've never seen the channel before, exactly the audience YouTube is trying to grow, and it points squarely at a thumbnail/title problem rather than a content problem.",
+          "The two figures are close and one group is part of the other. Compare traffic sources and run a test of alternative titles or thumbnails to learn whether the creative matters.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Fix all four gaps, but sequence them by cost and impact: rewrite the title with the keyword in the first 3 words first (5-minute fix), add the 8 chapter timestamps next (30-minute fix), then hand off VideoObject schema to a developer, and A/B test 2 new thumbnails to address the 2.1% cold CTR, since that's the number that determines whether new viewers click at all.",
+          "Improve title clarity and structure, check video indexing and test title or thumbnail variants against comparable traffic.",
       },
       commonMistakes: [
         { mistake: "Judging the CTR fix as unnecessary because blended CTR looks close to acceptable", explanation: "blended CTR can mask a much weaker cold CTR; the cold number is what governs growth beyond existing subscribers." },
-        { mistake: "Assuming an embedded YouTube video automatically helps a blog page rank for Video search", explanation: "without VideoObject schema, Google doesn't know the video is eligible for the Video search type, leaving that placement at zero regardless of Web-type ranking." },
+        { mistake: "Assuming an embedded video guarantees indexing", explanation: "Google must be able to index the watch page and the video must meet eligibility requirements. Structured data can describe the video." },
         { mistake: "Attributing low average view duration to weak content instead of missing navigation", explanation: "a multi-product video with zero chapters can't be scrubbed to the part a viewer wants, which drives dropout independent of content quality." },
         { mistake: "Fixing only the highest-severity issue and stopping", explanation: "all four checks here are independent gaps; skipping the schema or chapter fix leaves real visibility on the table even after the title is corrected." },
       ],
@@ -11612,12 +11612,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Audit physical cafe location records across Google Business Profile, Apple Maps, Yelp, and Bing Places to find Name-Address-Phone (NAP) formatting conflicts, suite mismatches, and category errors suppressing Local 3-Pack rankings.",
+        "Audit physical cafe records across Google Business Profile, Apple Maps, Yelp and Bing Places for inaccurate contact details, duplicate entries and category mismatches.",
       companyId: "blue-bottle-coffee",
       scenario:
-        "Blue Bottle Coffee (Nestle acquisition, $700M+ valuation) operates specialty cafes across major urban centers. Following several retail relocations and brand acquisitions, store managers report that key locations have slipped out of the Google Maps '3-Pack' for queries like 'specialty coffee near me' and 'cold brew cafe downtown'. You must perform a multi-channel NAP citation audit to locate identity splits and formatting discrepancies that confuse Google's local ranking algorithms.",
+        "In this fictional cafe scenario, several locations recently moved and managers report fewer qualified calls. Audit Google Maps and other directory records for information that could misdirect customers.",
       brief:
-        "Examine 3 location records across 4 major directories, catalog character-by-character NAP inconsistencies, audit Google Business Profile completeness, and establish an automated review response workflow.",
+        "Compare three location records across four directories, check contact and address details, and propose a review response process.",
       mode: "diagnostic",
       conceptsCovered: [
         "Enforcing exact Name Address Phone consistency across directories",
@@ -11638,7 +11638,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           term: "Local 3-Pack",
-          definition: "The prominent map display featuring three local business listings that appears at the top of Google search results for local intent queries, capturing over 40% of all clicks.",
+          definition: "A map and group of local business listings that can appear in Google Search.",
         },
       ],
       steps: [
@@ -11649,7 +11649,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Google cross-references dozens of web sources to verify a local business's physical identity. Discrepancies as minor as 'Suite 200' vs '#200' or differing local phone numbers create algorithmic uncertainty, reducing local pack visibility.",
           question:
-            "Comparing directory listings for the flagship cafe across Google, Yelp, Apple Maps, and Bing, what specific character-level NAP discrepancies and duplicate listings are present?",
+            "Which location records are outdated, contradictory or duplicated across Google, Yelp, Apple Maps and Bing?",
           toolName: "Google Sheets",
           where: "Master NAP Comparison Sheet in Google Sheets.",
           procedure: [
@@ -11673,7 +11673,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Bing Places   Blue Bottle Cafe            66 Mint St, Suite 100, SF, CA 94103 (510) 653-3394   [MISMATCH - Name/Ste]\n" +
             "Rogue Yelp    Blue Bottle Kiosk (Mint)    Mint Plaza, San Francisco, CA 94103 None             [DUPLICATE - Delete]",
           healthy:
-            "100% character-for-character alignment across all directory platforms matching the canonical Master NAP record.",
+            "The name, address and phone number point to the same real location across the checked directories.",
           unhealthy:
             "Allowing multiple name variations ('Blue Bottle Cafe', 'Blue Bottle Coffee Company') and differing suite numbers across platforms, splitting ranking authority.",
           interpret:
@@ -11697,7 +11697,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Optimizing Google Business Profile primary categories and features",
           lessonAnchor: "pillar-1-google-business-profile-gbp",
           theoryRecap:
-            "Your Google Business Profile is the primary data source for Google Maps. Profiles with complete attributes, 15+ verified photos, and specific primary categories ('Coffee Shop' instead of general 'Restaurant') receive 70% more location visits and 42% more direction requests.",
+            "Google recommends complete, accurate profile information. Choose the fewest categories needed to describe the business and provide useful location photos.",
           question:
             "Auditing the current Google Business Profile, what missing primary/secondary categories, photo attributes, and business hour gaps need immediate remediation?",
           toolName: "Google Business Profile",
@@ -11744,7 +11744,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing review velocity and algorithmic response rates",
           lessonAnchor: "pillar-3-reviews",
           theoryRecap:
-            "Reviews drive 15-17% of local ranking weight. Google evaluates volume, average star rating (minimum 4.3 benchmark), recency (steady weekly velocity), and owner response rate. Responding to at least 32% of reviews correlates with an 80% higher local conversion rate.",
+            "Google identifies reviews and positive ratings as possible contributors to prominence. It does not publish fixed weights, mandatory response rates or a star-rating threshold.",
           question:
             "Analyzing the location's review metrics over the last 90 days, what is the current response rate to negative reviews, and how does review velocity compare to top local 3-pack competitors?",
           toolName: "Google Business Profile",
@@ -11767,7 +11767,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Average Review Recency          41 days ago        2 days ago               UNHEALTHY\n\n" +
             "Action Plan: Respond to all 6 unaddressed 1-star reviews within 48 hours; implement in-store QR code review prompts on receipts.",
           healthy:
-            "Consistent weekly stream of new reviews with a 100% response rate on critical reviews and >80% overall response rate.",
+            "A plan to ask customers for genuine feedback and respond constructively to issues they raise.",
           unhealthy:
             "Ignoring negative reviews publicly and allowing review velocity to stall for months, signaling to Google that the business may be inactive.",
           interpret:
@@ -11851,7 +11851,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       professionalRecommendation: {
         priority: "High",
-        text: "Fix character-level NAP discrepancies across the top four primary platforms (Google, Apple Maps, Yelp, Bing) before investing in secondary citation aggregators. Maintain 100% exact-match consistency with physical storefront branding.",
+        text: "Correct outdated contact details across the directories customers use. Prioritize factual discrepancies and duplicate listings over formatting differences.",
       },
       commonMistakes: [
         {
@@ -11864,7 +11864,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
       ],
       keyTakeaway:
-        "Local SEO success is built on clear, uncorrupted trust signals: exact NAP consistency across the web, a meticulously maintained Google Business Profile, and steady, responded-to customer reviews.",
+        "A local audit checks whether people can find accurate location details, use the correct contact channels and make a decision from useful feedback.",
     },
     {
       id: "local-seo-landing-page-schema-rebuild",

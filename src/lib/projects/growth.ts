@@ -2663,12 +2663,12 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Starting MRR: $500,000\nExpansion: +$95,000\nContraction: -$18,000\nChurn: -$42,000\n\nNRR = (500,000+95,000-18,000-42,000)/500,000 = 107.0%\nGRR = (500,000-18,000-42,000)/500,000 = 88.0%",
           healthy: "NRR and GRR sit close together, meaning expansion isn't doing heavy lifting to cover up churn.",
           unhealthy:
-            "NRR reads a healthy 107%, but GRR at 88% is right at the lesson's 'watch this' threshold: expansion revenue is masking real churn.",
+            "Net retention is 107%, yet gross retention is 88%. Expansion offsets $60,000 in churn and contraction. Review the accounts behind those losses.",
           interpret:
             "The 19-point gap between NRR and GRR is the tell: without expansion, this account base would be shrinking, not growing.",
           soWhat: [
             {
-              symptom: "NRR alone looks fine but GRR is near or below 90%",
+              symptom: "Net retention is above 100% while gross retention is falling.",
               action: "Escalate the churn/contraction accounts to customer success for a root-cause review before the next board update",
               effort: "half day",
             },
@@ -2680,7 +2680,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Current Benchmarks: Where Companies Actually Land in 2026",
           lessonAnchor: "current-benchmarks-where-companies-actually-land-in-2026",
           theoryRecap:
-            "2026 benchmarks: enterprise SaaS (over $100K ACV) NRR near 118%, SMB (under $25K ACV) near 97%.",
+            "This exercise assumes an internal target of 118% for comparable enterprise contracts. Use consistent periods and definitions when judging performance against it.",
           question:
             "This account cohort's average ACV is $180,000. Is a 107% NRR strong, weak, or roughly on-benchmark for its segment?",
           toolName: "Google Sheets",
@@ -2688,14 +2688,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Tag each account by ACV tier (enterprise vs. SMB)",
             "Filter to the enterprise-tier accounts only",
-            "Compare their NRR against the 118% enterprise benchmark, not the blended 101-106% figure",
+            "Compare the cohort's 107% NRR with the exercise's assumed 118% target.",
           ],
           outputSample:
-            "Segment check\n  Blended benchmark: 101-106%   (wrong comparison for this cohort)\n  Enterprise benchmark: ~118%\n  This cohort's NRR: 107%   <- 11 points below its real benchmark",
+            "Segment check\n  Assumed comparable-cohort target: 118%\n  This cohort's NRR: 107%, 11 percentage points below target",
           healthy:
             "The team compares against the enterprise benchmark and correctly flags 107% as underperforming for this segment, not 'above average.'",
           unhealthy:
-            "Comparing 107% against the blended 101-106% median and concluding the account base is performing well, when against its real segment it's 11 points behind.",
+            "Choosing a reference group with a different mix of contract sizes and declaring success without comparing the agreed target.",
           interpret:
             "A blended benchmark can make a genuinely underperforming enterprise cohort look fine; segment-matching the benchmark is what makes the number actionable.",
           soWhat: [
@@ -2742,7 +2742,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page NRR/GRR audit memo: both computed figures, the segment-correct benchmark comparison, and a flag on whether expansion is masking churn.",
       sampleOutput:
-        "Coinbase, enterprise cohort NRR/GRR audit (excerpt)\n\nNRR: 121%   GRR: 94%\nSegment benchmark (enterprise, >$100K ACV): ~118%\nVerdict: on-benchmark, and the 27-point NRR/GRR gap is expansion-driven growth, not churn masked by upsells",
+        "Coinbase, hypothetical enterprise cohort audit (excerpt)\n\nNRR: 121%    GRR: 94%\nAssumed target: 118%\nThe 27-point difference between the retention metrics represents expansion under these definitions.",
       successCriteria: [
         "Correctly computes both NRR and GRR from the four waterfall inputs",
         "Uses the segment-specific benchmark (enterprise/SMB), not the blended median",
@@ -2773,7 +2773,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "How Marketing Actually Moves This Number",
           lessonAnchor: "how-marketing-actually-moves-this-number",
           theoryRecap:
-            "The lesson states a sustained 120% NRR compounds a $10M ARR base to roughly $24.9M over 5 years with zero new sales, and names usage-triggered expansion campaigns as a marketing-owned lever.",
+            "With no new customers and 120% annual net revenue retention, $10 million in recurring revenue grows to about $24.9 million in five years. Test an upgrade campaign triggered by usage to see whether it helps existing customers expand.",
           question:
             "At $10M starting ARR, what's the 5-year outcome at 100% NRR (flat), 110% NRR, and 120% NRR, and what's the dollar gap between flat and 120%?",
           toolName: "Google Sheets",
@@ -2835,7 +2835,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page 5-year forecast memo: ARR outcomes at three NRR scenarios, the dollar gap between flat and best-case, and a funding recommendation for the expansion campaign.",
       sampleOutput:
-        "Adyen, 5-year NRR scenario forecast (excerpt)\n\nStarting ARR: $25M\n100% NRR -> $25M in Year 5\n118% NRR (enterprise benchmark) -> $56.9M in Year 5\nGap: $31.9M\nRecommendation: fund the usage-triggered expansion program, the 5-year gap alone justifies a 7-figure campaign budget",
+        "Adyen, hypothetical 5-year model\n\nStarting ARR: $25M\n100% NRR: $25M in Year 5\n118% assumed NRR: $57.2M in Year 5\nGap: about $32.2M. The result does not isolate the incremental impact of a marketing campaign.",
       successCriteria: [
         "Correctly compounds ARR across 5 years for all three NRR scenarios",
         "Converts the NRR percentage gap into a dollar figure leadership can act on",
@@ -3725,7 +3725,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're the growth analyst at StoneCo, the Brazilian merchant-payments and fintech platform for SMBs, forecasting whether switching a payments-analytics add-on from standard freemium to a 30-day reverse trial is worth the engineering cost.",
       brief:
-        "Apply the lesson's conversion-rate ranges (2-5% freemium vs. 15-30% reverse trial) conservatively, not optimistically, to a real signup volume and current conversion rate.",
+        "Use the provided hypothetical conversion rates to model scenarios. Compare both with the product’s baseline over the same signup window.",
       mode: "diagnostic",
       conceptsCovered: ["Reverse trial conversion economics"],
       steps: [
@@ -3734,9 +3734,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Reverse trial conversion economics",
           lessonAnchor: "measuring-success",
           theoryRecap:
-            "The lesson's Measuring Success section sets a 15-30% trial-to-paid target for B2B SaaS reverse trials versus the 2-5% freemium baseline, and warns to track time-to-convert and 90-day retention, not just headline conversion.",
+            "The lesson recommends measuring conversion on a common signup denominator and tracking retention, revenue and customer experience over equal periods.",
           question:
-            "StoneCo's add-on gets 4,000 free signups a month and currently converts at 3.2% under freemium. Using the low end of the reverse-trial range as the conservative case, how many incremental paid customers per month does the switch forecast, and what's the one metric that could make this forecast wrong?",
+            "In this fictional exercise, 4,000 signups per month convert at 3.2% under freemium. Under an illustrative 15% trial-conversion scenario, how many more paid customers would convert, and how would you test the assumption?",
           toolName: "Google Sheets",
           where: "Build a 3-row scenario table: current freemium, conservative reverse trial (15%), and optimistic reverse trial (30%).",
           procedure: [
@@ -3747,12 +3747,12 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Recommend using Row 2 (conservative) for any resourcing decision, and instrumenting 90-day retention from week one of rollout",
           ],
           outputSample:
-            "StoneCo add-on forecast (n=4,000 signups/mo)\nCurrent (freemium, 3.2%): 128 paid/mo\nConservative (reverse trial, 15%): 600 paid/mo (+472)\nOptimistic (reverse trial, 30%): 1,200 paid/mo (+1,072)\nRisk flag: forecast is invalid if 90-day retention for reverse-trial converts drops below the freemium baseline",
-          healthy: "The forecast used for a resourcing decision is the conservative 15% case, not the optimistic 30% case.",
-          unhealthy: "A team greenlights engineering spend based on the 30% optimistic scenario without a retention caveat attached.",
+            "Fictional forecast (n=4,000 signups/mo)\nCurrent (3.2%): 128 paid/mo\nIllustrative trial (15%): 600 paid/mo (+472)\nIllustrative trial (30%): 1,200 paid/mo (+1,072)\nCompare day-90 paid accounts per eligible signup before estimating retained revenue.",
+          healthy: "Treat 15% and 30% as illustrative scenarios. Base the resourcing decision on measured results or a clearly justified range.",
+          unhealthy: "Approve spending based on the 30% scenario without testing conversion or retained use.",
           interpret: "A 472-customer conservative lift already justifies most reverse-trial engineering costs; the real open question is whether those converts stay, not whether they convert.",
           soWhat: [
-            { symptom: "Forecast built on the 30% optimistic case alone", action: "Rebuild the business case using the 15% conservative case as the floor", effort: "30 min" },
+            { symptom: "Forecast relies on an untested conversion assumption", action: "Test a comparable signup cohort before committing resources", effort: "30 min" },
             { symptom: "No retention instrumentation planned for the rollout", action: "Add a 90-day retention cohort comparison to the launch checklist before shipping", effort: "dev ticket" },
           ],
           owner: "you",
@@ -3768,10 +3768,10 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A 3-row conversion-scenario forecast table (current, conservative reverse trial, optimistic reverse trial) with a stated retention risk flag.",
       sampleOutput:
-        "Trade Desk, self-serve tool forecast (excerpt)\n\nCurrent (freemium, 2.8%): 84 paid/mo (n=3,000 signups)\nConservative (reverse trial, 15%): 450 paid/mo (+366)\nRisk flag: enterprise buyers in this segment have a 6-month sales cycle, reverse trials may not apply to that portion of signups",
+        "Fictional forecast example (n=3,000 signups)\nCurrent (2.8%): 84 paid/mo\nIllustrative trial (15%): 450 paid/mo (+366)\nTest conversion and retention with similar signups. Segment accounts with longer sales cycles.",
       successCriteria: [
         "Correctly computes all three rows of the scenario table from the given inputs",
-        "Recommends the conservative (15%) case for resourcing decisions, not the optimistic case",
+        "Distinguishes illustrative assumptions from measured inputs and uses a controlled test to narrow the forecast",
         "States the retention risk that could invalidate the forecast",
       ],
       portfolioReady: true,

@@ -5124,23 +5124,23 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Domain-verified identity as the foundation for feed discovery",
           lessonAnchor: "step-1-establish-your-identity-layer",
           theoryRecap:
-            "A `@yourbrand.com` handle via DNS TXT record is free, takes under 10 minutes, and functions as instant verification. Unverified `@username.bsky.social` handles get flagged as potential impersonation by community labelers, and curators are less likely to include an unverified account in a niche feed.",
+            "A domain handle links a profile to the domain an organization controls. Bluesky documents separate verification badges. Evaluate feed entry against each maintainer’s rules.",
           question:
             "Awfis posts as @awfis.bsky.social today and wants to launch a coworking-membership campaign next quarter. What has to happen before the first campaign post, and which five custom feeds should the brief target?",
           toolName: "Google Sheets",
           where: "A shared launch-brief tab, one row per action item and one row per candidate feed.",
           procedure: [
-            "Row 1: flag the handle switch to a DNS-verified @awfis.com, owner marked as 'developer' (needs DNS access), effort 5 minutes of actual TXT-record work plus propagation wait.",
+            "Row 1: assign the domain-handle setup to an owner with DNS access and allow time for verification.",
             "List five candidate custom feed categories relevant to a coworking brand: 'Startup India', 'Remote Work / WFH', 'SaaS Founders', 'Freelancer Life', a regional feed like 'Bangalore Tech'.",
             "For each candidate feed, note whether it uses keyword-matching or human curation (visible in the feed's own description on the app), since promotional posts rarely survive human-curated feeds.",
             "Rank the five feeds by estimated subscriber relevance to Awfis's target buyer (startup founders and remote teams), not by raw subscriber count alone.",
           ],
           outputSample:
-            "AWFIS BLUESKY LAUNCH BRIEF (excerpt)\n\nIDENTITY\n  Current: @awfis.bsky.social (unverified) -> flagged risk\n  Target: @awfis.com via DNS TXT record, owner: developer, effort: 5 min config + propagation\n\nFEED TARGETS (ranked)\n  1. Startup India (keyword-matched, high founder overlap)\n  2. Remote Work / WFH (human-curated, strong topical fit)\n  3. SaaS Founders (keyword-matched, adjacent audience)\n  4. Freelancer Life (human-curated, direct buyer overlap)\n  5. Bangalore Tech (keyword-matched, regional relevance)",
+            "FICTIONAL LAUNCH BRIEF\n\nIDENTITY\n  Domain handle: assign DNS access and verification to an owner\n\nFEED TARGETS TO VERIFY\n  1. Startup India\n  2. Remote Work / WFH\n  3. SaaS Founders\n  4. Freelancer Life\n  5. Bangalore Tech",
           healthy: "A ranked five-feed list plus a scheduled DNS verification task, both dated before the first campaign post.",
           unhealthy: "Posting campaign content from an unverified handle into no mapped feed, hoping the general timeline surfaces it.",
           interpret:
-            "Identity and feed mapping are prerequisites, not parallel workstreams. An unverified handle undermines trust in curated feeds even when the content itself would otherwise qualify.",
+            "Verify the identity and check feed eligibility as separate launch tasks. The feed maintainer sets the inclusion criteria.",
           soWhat: [
             {
               symptom: "Campaign launch date is set but the handle is still unverified",
@@ -5171,9 +5171,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page Bluesky launch brief: a domain-verification action item plus five candidate custom feeds ranked by relevance to the campaign audience.",
       sampleOutput:
-        "SULA VINEYARDS BLUESKY LAUNCH BRIEF (excerpt)\n\nIDENTITY\n  Current: @sulavineyards.bsky.social (unverified)\n  Target: @sulavineyards.com via DNS TXT record, owner: developer, effort: 5 min\n\nFEED TARGETS (ranked)\n  1. Wine & Spirits India (human-curated, direct category fit)\n  2. Slow Travel India (keyword-matched, tasting-room tourism overlap)\n  3. Maharashtra Tourism (regional, human-curated)\n  4. Food & Beverage Founders (keyword-matched, trade audience)\n  5. Weekend Getaways (keyword-matched, broad consumer reach)",
+        "FICTIONAL WINERY LAUNCH BRIEF\n\nIDENTITY\n  Confirm the organization’s domain and assign DNS verification\n\nFEED TOPICS TO VERIFY\n  1. Wine and spirits\n  2. Slow travel\n  3. Maharashtra tourism\n  4. Food and beverage founders\n  5. Weekend getaways",
       successCriteria: [
-        "Flags the unverified handle as a blocking issue before any campaign content ships",
+        "Assigns an owner to the domain-handle task and checks candidate feeds against their published criteria",
         "Ranks exactly five candidate feeds with a stated reason for each",
       ],
       portfolioReady: true,
@@ -5203,7 +5203,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Matching content to a feed's explicit curation rules",
           lessonAnchor: "step-3-post-content-that-earns-feed-inclusion",
           theoryRecap:
-            "Each custom feed has curation rules, keyword matching, human curation, or engagement signals. Promotional content rarely survives human curation; educational, opinionated, or data-driven posts do.",
+            "Custom feeds may implement different selection rules. In this fictional exercise the curator accepts practical travel guidance and excludes direct sales offers.",
           question:
             "Given five draft posts queued for the human-curated 'Slow Travel India' feed, which ones would a human curator actually include?",
           toolName: "Google Sheets",
@@ -5219,7 +5219,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "3 of 5 drafts rewritten or held back before queueing, only genuinely educational posts sent to a human-curated feed.",
           unhealthy: "All five drafts queued as written, with promotional posts silently filtered out by curators and never explained to the team.",
           interpret:
-            "A human-curated feed is not a paid placement, it is earned inclusion. Posts that read as ads get filtered regardless of how well-targeted the audience is.",
+            "These verdicts follow the criteria assumed for the exercise. Verify a live feed’s criteria with the maintainer.",
           soWhat: [
             {
               symptom: "Promotional drafts keep getting silently excluded from curated feeds",
@@ -5231,30 +5231,30 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-reply-engagement-health",
-          concept: "Reading reply-to-like ratio as the real amplification signal",
+          concept: "Comparing reply and like activity without inferring reach",
           lessonAnchor: "step-6-invest-30-minutes-of-reply-time-per-post",
           theoryRecap:
-            "A post with 50 replies and 10 likes signals more community health than a post with 200 likes and 2 replies, because the default Following feed surfaces conversation threads. Reply time is not optional, it is the primary amplification mechanism.",
+            "Reply and like counts capture different interactions. Check post objectives, conversation quality and downstream actions before allocating reply time.",
           question:
-            "Yatra's top post this week has 340 likes and 4 replies. A smaller post has 28 likes and 31 replies. Which one is the actual distribution win, and what should next week's reply-time budget look like?",
+            "One fictional post has 340 likes and 4 replies. Another has 28 likes and 31 replies. What do those counts show, and what should you measure next week?",
           toolName: "Google Sheets",
           where: "A weekly post-performance tab with likes, replies, and reply-time-invested columns.",
           procedure: [
             "Log both posts' like and reply counts side by side.",
             "Compute reply-to-like ratio for each: 4/340 = 0.01 vs. 31/28 = 1.1.",
             "Cross-check reply-time-invested: the high-like post got 0 minutes of team reply engagement, the high-reply post got 35 minutes.",
-            "Decide the following week's reply-time allocation based on which pattern actually built thread surfacing, not raw like count.",
+            "Choose next week’s allocation based on the post goal and the replies the team can usefully address.",
           ],
           outputSample:
-            "REPLY ENGAGEMENT AUDIT, week 3\n\nPost A: 340 likes, 4 replies, 0 min team reply time -> ratio 0.01\nPost B: 28 likes, 31 replies, 35 min team reply time -> ratio 1.1\n\nVERDICT: Post B is the real amplification win despite fewer likes.\nNEXT WEEK: budget 30 min reply time per post, prioritize threads already showing early replies within the first hour.",
-          healthy: "Reply-time budget scales with early reply signals, not with which post already has the most likes.",
+            "FICTIONAL REPLY AUDIT\n\nPost A: 340 likes, 4 replies, 0 min team reply time\nPost B: 28 likes, 31 replies, 35 min team reply time\nNext: review the substance of replies and tag outbound links. Evaluate whether conversation and visits change.",
+          healthy: "The team allocates time to answer substantive questions and checks outcomes against its goal.",
           unhealthy: "Team spends reply time on the highest-like post regardless of whether it's generating conversation.",
           interpret:
-            "Likes are a passive signal Bluesky's algorithm barely rewards. Replies are the mechanism that surfaces content to a repliers' entire follower graph.",
+            "The example distinguishes conversation activity from clicks and distribution. More replies can be useful without establishing how many people saw the post.",
           soWhat: [
             {
               symptom: "High-like posts get all the team's attention while high-reply posts are ignored",
-              action: "Reallocate the 30-minute reply budget to whichever post shows early reply momentum, not highest likes",
+              action: "Reserve time for useful replies and record qualified visits and recurring interactions",
               effort: "30 min",
             },
           ],
@@ -5279,7 +5279,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         "AWFIS SPACE SOLUTIONS, WEEK 2 FEED + REPLY AUDIT (excerpt)\n\nFEED FIT\n  Survives curation: 'How hot-desking actually changes your commute math' (educational)\n  Filtered out: 'Sign up this week for a free day pass' (promotional)\n\nREPLY HEALTH\n  Post A: 210 likes, 3 replies -> ratio 0.01, low priority next week\n  Post B: 19 likes, 22 replies -> ratio 1.16, reply-time budget reallocated here",
       successCriteria: [
         "Correctly separates promotional from educational drafts using the lesson's curation framework",
-        "Identifies the higher reply-to-like ratio post as the real amplification win, not the higher-like post",
+        "Compares conversation activity with likes and chooses an additional outcome to measure",
       ],
       portfolioReady: true,
     },

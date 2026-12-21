@@ -4884,7 +4884,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-choose-stance",
           concept: "Choosing the right AI positioning stance for buyer sophistication and risk",
           lessonAnchor: "the-three-ai-positioning-stances",
-          theoryRecap: "The lesson names three stances: lead with outcome (hide the AI), lead with magic (show the AI), or lead with trust (explain the AI), with trust reserved for buyers facing reputational or regulatory risk from the AI's decision.",
+          theoryRecap: "The lesson describes three starting points: buyer outcomes, the AI experience, and trust. For consequential use, explain validation, limitations and human oversight.",
           question: "The buyer is a bank's compliance team deciding whether to trust Coinbase's AI to flag suspicious institutional transactions. Which of the three stances fits, and why do the other two fail here?",
           toolName: "Google Docs",
           where: "Write a 3-sentence justification for the chosen stance before touching the positioning copy itself.",
@@ -4895,7 +4895,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Confirm lead-with-trust: the positioning must explain what the model was trained on, how it flags, and where a human reviews before any action is taken",
           ],
           outputSample:
-            "Stance justification: Lead with trust. The buyer's job isn't 'get faster flags', it's 'defend this decision to a regulator.' Outcome-only positioning ('40% faster flagging') doesn't address that fear. Magic-first positioning actively raises suspicion in a compliance context. Trust-first, explaining training data, flag logic, and human review, is the only stance that removes the actual blocker to adoption.",
+            "Example: Lead with evidence for human review and decision defensibility. Add the time-saving outcome after showing what the model flags, what reviewers can inspect and how they handle errors.",
           healthy: "The stance decision is made explicitly, in writing, before any copy is drafted, and it's justified by the buyer's specific fear, not a general preference for one stance.",
           unhealthy: "The team picks a stance by instinct or copies whatever a competitor did, without naming the buyer's actual fear first.",
           interpret: "Stance follows buyer risk, not company preference. A compliance buyer's fear (explaining a decision to a regulator) determines the stance more than what the AI is technically capable of.",

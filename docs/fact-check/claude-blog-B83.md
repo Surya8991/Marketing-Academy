@@ -46,7 +46,7 @@ Shared corrections are staged in `scratch/verify527/shared83.json`.
 | 91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111 | Content relaunch results | P | 0.8 | back | Publisher reported its page traffic rose 260.7% in two weeks. Single-site observation. |
 | 144,145,146,147,148,149,150,151,152,153,154,155,156 | HubSpot and travel traffic declines caused by topical sprawl or algorithm changes | W | 0.4 | sel | HubSpot estimated traffic series cannot isolate causes. Replaced travel figure with guidance for firsthand content. |
 
-## Source evidence
+## Evidence
 
 Fetched 2026-12-21.
 
