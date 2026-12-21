@@ -17,14 +17,14 @@ Choosing tools is the fun part. Moving between them is where marketing teams act
 
 ## Why Migrations Are Riskier Than They Look
 
-A new tool announcement feels exciting. A migration feels like "just moving data," so teams schedule it like a weekend task. That assumption is the root cause of most failures.
+A tool migration includes data cleanup, field mapping, and checking that workflows still work in the new system. Allow time to rehearse the move before setting the cutover date.
 
 Your CRM is not a spreadsheet, it holds relationship history: every email opened, every deal stage change, every automation trigger tied to a specific field name. When you migrate, you are not copying rows, you are rebuilding the logic that made those rows meaningful in the first place.
 
 Audit [data quality](/learn/analytics/marketing-data-governance) before setting the cutover date. Look for coverage gaps, inconsistent stages, and duplicate records.
 
 <Callout type="warning">
-The most common migration mistake is starting with the software instead of the data. Teams pick the new tool, sign the contract, then ask "how do we move our data?" as an afterthought. By then the migration deadline is already fixed, and there is no time left to clean duplicates or fix broken field mappings. Reverse the order, audit your data first, THEN set a go-live date.
+Audit your data before committing to a go-live date. Look for duplicates and field mappings that need review so you can include that work in the schedule.
 </Callout>
 
 Every connected system compounds the risk. Your CRM talks to your ESP, your ESP talks to your ad platforms for audience syncing, and your CDP stitches all of it into one customer view. Move one piece and every connection needs re-testing, not just the piece you touched.
@@ -44,7 +44,9 @@ Every connected system compounds the risk. Your CRM talks to your ESP, your ESP 
 
 Treat a tool migration like a project with phases, not a single cutover event. Use this illustrative timeline to plan the work and adjust it to your results.
 
-**Phase 0, Data audit and cleanup (2-4 weeks before build).** Deduplicate contacts, standardize field formats, and decide what history actually needs to move versus what can be archived. Skipping this step is the single biggest predictor of a messy migration.
+The phase durations and record counts below are planning examples. Adjust them to the data volume, integration risks, and time required to observe complete workflows.
+
+**Phase 0, Data audit and cleanup (example window: 2–4 weeks before build).** Deduplicate contacts, standardize field formats, and decide what history needs to move and what can be archived.
 
 **Phase 1, Field mapping (1-2 weeks).** Document every field in the old system and where it lands in the new one. Note any field that needs transformation, for example a free-text "industry" field becoming a picklist. Nothing moves until its destination is approved on paper.
 

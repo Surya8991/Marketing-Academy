@@ -52,7 +52,7 @@ This single fact should drive most of your workflow decisions: which tool you pi
   source="https://www.canva.com/case-studies/nearmap/"
 />
 
-The most reliable way to make a multi-image series look like one coherent brand rather than a set of one-off experiments is a locked, verbatim style block pasted into every single prompt, never paraphrased or "improved" between generations.
+Reuse the same style block as a starting point for a coherent series. Compare each result with an approved design before publishing.
 
 A well-built style block specifies, in order: the overall visual style and mood, the exact [color palette](/learn/brand-strategy/visual-identity) with hex codes and a specific role for each color, the typography approach, the icon style, and explicit constraints (no photography, no gradients, no drop shadows, whatever the brand's specific exclusions are). Copy-pasting this block verbatim, rather than re-describing it in slightly different words each time, is what actually holds a series together.
 
@@ -76,8 +76,8 @@ A prompt for a branded social graphic performs best in a consistent order: forma
 
 1. Perfect the first image in a series before moving on, iterate on it specifically until it's exactly right.
 2. Freeze the style block as literal, unchanging boilerplate for every subsequent generation.
-3. Attach the approved first image as a reference image on every following generation, most current tools accept multiple reference images per request.
-4. Change only the content block (the specific text and icons) between images, everything else, layout, palette, typography, stays locked.
+3. If the tool supports style references, attach one approved image. [Midjourney documents how to adjust style influence](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
+4. Change the content block first, then check the generated layout, palette and typography for drift.
 5. Never re-describe the style in new words for a later image in the same series, copy-paste the original style block verbatim every time.
 
 ## Common Failure Modes and Fixes
@@ -88,7 +88,7 @@ A prompt for a branded social graphic performs best in a consistent order: forma
 | Wrong number of items rendered | State the count twice and pre-label each item explicitly |
 | Inconsistent icon styles across a series | One global icon instruction covering all icons, explicitly stating "identical style and stroke weight" |
 | Text overflowing or getting clipped | Explicit word-per-line budget, single-line constraint, and a stated safe margin from the canvas edge |
-| Visual drift across a multi-image series | Attach the first approved image as a reference on every later generation, reuse the style block verbatim |
+| Visual drift across a multi-image series | Reuse the approved style block and, where supported, a reference image. Compare each output with the approved example. |
 | One accent color bleeding into unrelated elements | Assign every color a specific, named role, then explicitly state "use no other colors" |
 
 <Callout type="info">
@@ -115,7 +115,7 @@ Use a targeted edit instruction in the same session, asking to change only that 
 
 ### How do I keep a series of AI images looking like one brand?
 
-Perfect the first image, then paste a frozen style block verbatim into every prompt and attach the approved first image as a reference. Change only the content block, meaning the text and icons, between images.
+Approve the first design, reuse its style instructions and attach a reference if your tool supports it. Check each result for changes to layout, palette and typography.
 
 ### How much text can I put on one AI-generated image?
 

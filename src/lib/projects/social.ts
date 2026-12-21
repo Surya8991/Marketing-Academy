@@ -2532,13 +2532,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Import both exports into separate sheet tabs, keep the date range identical",
             "On the organic tab, ignore the reach column entirely and rank posts by saves-to-reach ratio",
-            "On the paid tab, ignore CPM and rank campaigns by ROAS against the 3x profitability floor",
+            "On the paid tab compare reported ROAS with the exercise’s 3× break-even threshold. The hypothetical contribution margin before ad costs is one-third.",
             "Write one verdict per channel, never a single combined verdict",
           ],
-          outputSample: "ORGANIC\n  Reach: -9% WoW (not the metric that matters)\n  Saves: +22% WoW <- real signal, creative is resonating\n  Verdict: working, keep testing this format\n\nPAID\n  CPA: +15% WoW (creative fatigue, watch closely)\n  ROAS: 3.2x (above 3x floor)\n  Verdict: working, but flag CPA trend for next week",
+          outputSample: "ORGANIC\n  Reach: -9% WoW\n  Saves: +22% WoW\n  Verdict: compare which posts earned more saves and test the format again.\n\nPAID\n  CPA: +15% WoW\n  ROAS: 3.2x versus 3x exercise break-even\n  Verdict: investigate the CPA increase before adding budget.",
           healthy: "Two separate verdicts, each grounded in that channel's own KPI set.",
           unhealthy: "One combined 'social is up/down' number that averages reach and ROAS together.",
-          interpret: "A reach dip with a saves increase is a healthy sign, not a red flag; a rising CPA with ROAS still above floor is a watch item, not a crisis.",
+          interpret: "Reach and saves moved in opposite directions. The paid result clears this exercise’s threshold, but the CPA increase warrants a separate check.",
           soWhat: [
             { symptom: "Leadership asks for one social media score", action: "Present organic and paid verdicts side by side instead of blending them", effort: "5 min" },
             { symptom: "CPA keeps climbing while ROAS is still above floor", action: "Flag it now and refresh the ad creative before ROAS actually drops", effort: "30 min" },
@@ -2554,11 +2554,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable: "A one-page channel scorecard with two independent verdicts (organic, paid) and the specific metric that drove each verdict.",
-      sampleOutput: "HelloFresh, Instagram week-of-8/11 scorecard\n\nORGANIC\n  Reach: 1.1% of followers (expected, not a red flag)\n  Saves: +18% WoW on the new recipe-hack Reel format\n  Verdict: Working. Scale the recipe-hack format next week.\n\nPAID\n  ROAS: 2.7x (below 3x floor)\n  CPA: $34, up from $29\n  Verdict: Not working. Pause the underperforming ad set before adding budget.",
+      sampleOutput: "Hypothetical Instagram scorecard\nOrganic: reach 1.1% of followers; saves +18% WoW on recipe-hack Reels. Check whether the same format repeats the result.\nPaid: ROAS 2.7x versus a 3x exercise threshold; CPA $34 versus $29. Investigate costs and conversion trends before adding budget.",
       successCriteria: [
         "Produces two separate verdicts, one per channel, never a blended score",
         "Correctly identifies that a reach drop with rising saves is not a failure signal",
-        "Flags the paid campaign by ROAS against the 3x floor, not by CPM or impressions",
+        "Checks the paid campaign against the exercise’s break-even ROAS while investigating the change in CPA.",
       ],
       portfolioReady: true,
     },
@@ -3313,7 +3313,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "The hook must name a stake, not a topic, in roughly 140 characters",
           lessonAnchor: "part-1-the-hook-up-to-140-characters",
           theoryRecap:
-            "The lesson's Part 1 requires the hook to state what the reader loses or gets wrong if they scroll past, standalone, with no prior context assumed. Parts 2 and 3 then make that claim concrete and credible before the framework starts.",
+            "Part 1 places the reason to read in the opening lines and uses 140 characters as a drafting target. The next two parts add context and cite the evidence.",
           question:
             "Given the fact pattern (in-store try-on customers return 40% fewer pairs than online-only buyers), what's a hook that names the stake without giving away the fix?",
           toolName: "Google Docs",
@@ -3329,7 +3329,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "The hook states a consequence a stranger can grasp with zero prior context, and the credibility line names a real data source.",
           unhealthy: "A hook like 'Let's talk about why try-on matters' names a topic, not a stake, and gives a reader no reason to keep reading.",
           interpret:
-            "A topic-shaped hook and a stake-shaped hook can describe the exact same post, only one earns the click, because only one implies a cost to skipping it.",
+            "Compare a topic-only opening with one that names a concrete consequence, and preview both versions on the device you expect readers to use.",
           soWhat: [
             {
               symptom: "Hook reads like a headline for a blog post, not a LinkedIn hook",
@@ -3344,7 +3344,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "The analogy and reframe are mandatory devices, never optional",
           lessonAnchor: "part-6-the-reframe-mandatory-device",
           theoryRecap:
-            "Part 4 needs a short framework body with one question per section. Part 5's analogy and Part 6's reframe are both mandatory, the analogy makes the structure memorable, the reframe swaps the reader's underlying question for a better one. Part 7 closes with a genuinely answerable question.",
+            "For this exercise, use an analogy to show how the steps fit together, then reframe the problem with a more useful question. Close with a question readers can answer from experience.",
           question:
             "Using the returns data from Step 1, what physical analogy makes 'try before you buy reduces returns' memorable, and what's a reframe that changes the question a reader thought they were asking?",
           toolName: "Google Docs",
@@ -6674,7 +6674,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
                 verdict: "costly",
                 outcome:
                   "Engineering doesn't confirm the cause for another 3 hours, well past the window, and the thread crosses onto Reddit in the meantime.",
-                why: "The public narrative typically hardens within 2-4 hours, waiting for perfect facts is the exact trap the golden-window rule exists to prevent.",
+                why: "While the cause is being investigated, a holding statement can acknowledge the issue with verified details and set a time for the next update.",
                 lessonRef: "The First-Hour Response Playbook",
                 nextStageId: "hour-3-narrative-window",
               },

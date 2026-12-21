@@ -2194,13 +2194,13 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           concept: "Reserving reactive buffer slots instead of pre-committing every slot",
           lessonAnchor: "component-3-a-sustainable-cadence",
           theoryRecap:
-            "Component 3 says to set a cadence sustainable on your worst week, plan in 12-week blocks rather than 12-month plans, and reserve 20-30% of slots as reactive buffer for things like a trending topic or competitor announcement.",
+            "Choose a schedule your team can sustain and leave space for timely work. The 12-week window and 20–30% buffer are assumptions for this exercise.",
           question:
-            "At one long-form piece per week plus 2 social posts, a 12-week plan has 36 total slots. How many of those 36 do you leave open as reactive buffer, and which weeks get full detail versus theme-only, per the setup sequence?",
+            "Assume one long-form piece and two social posts per week for 12 weeks. If 20–30% of the 36 slots must stay open, what whole-number range qualifies?",
           toolName: "Google Sheets",
           where: "A 12-week grid: Week, Theme, Slot 1-3, Status, Buffer (Y/N).",
           procedure: [
-            "Calculate the buffer: 36 slots x 20-30% = 7-11 slots reserved as 'Buffer - TBD'",
+            "Round 36 × 20% up and 36 × 30% down. Reserve 8–10 whole slots and label them 'Buffer - TBD'.",
             "Assign one campaign theme per month (3 themes across 12 weeks)",
             "Fill weeks 1-4 with specific titles, owners, and draft-due dates per the setup sequence",
             "Leave weeks 5-12 at the theme label only, per the setup sequence's Week 3 instruction",

@@ -865,7 +865,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$1,140 of $1,800",
           budgetRemaining: "$660",
           decision: {
-            prompt: "You now have 34 conversions in 30 days, above the lesson's 30-50 threshold. What Target CPA do you set?",
+            prompt: "You now have 34 conversions in 30 days with consistent tracking. If you test Target CPA, what target do you set?",
             options: [
               {
                 id: "realistic-target",
@@ -886,7 +886,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                   "Delivery throttles hard, impressions drop by half, and weekly conversions fall from 9 to 3 as the algorithm struggles to find clicks cheap enough to hit an unrealistic target.",
                 why:
                   "Setting a target far below the account's real, proven cost per conversion doesn't lower costs, it just suppresses delivery.",
-                lessonRef: "Bidding Strategies: Target CPA requires the algorithm to hit a real cost target with real conversion data; an unrealistic target undermines the same 30-50 conversion foundation the lesson calls for.",
+                lessonRef: "Bidding Strategies: Set an initial Target CPA near the recent observed CPA and allow enough time and conversions to evaluate it.",
                 nextStageId: "end",
               },
               {
@@ -896,7 +896,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "Performance stays stable but plateaus, missing the incremental efficiency gains automated bidding could unlock now that the account has enough conversion history.",
                 why:
-                  "Manual CPC was the right choice while data was thin; once the 30-50 conversion threshold is cleared, the lesson frames Target CPA as the next step, not staying manual forever.",
+                  "Manual CPC can help while you validate tracking. This account now has enough measured activity to plan a monitored Target CPA test.",
                 lessonRef: "Bidding Strategies tip: 'Switch to Target CPA once you have enough data.'",
                 nextStageId: "end",
               },
@@ -916,7 +916,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           spendToDate: "$1,340 of $1,800",
           budgetRemaining: "$460",
           decision: {
-            prompt: "You're below the 30-conversion threshold and costs are still elevated. Do you switch to Target CPA now anyway to try to hit the deadline?",
+            prompt: "Conversion volume is sparse and costs are still elevated. Do you switch to Target CPA now anyway to try to hit the deadline?",
             options: [
               {
                 id: "wait-longer",
@@ -936,7 +936,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "With only 22 conversions in 30 days, delivery throttles again and cost per conversion spikes past $80 in the campaign's final week.",
                 why:
-                  "Switching below the lesson's stated 30-50 conversion threshold repeats the exact mistake that caused the day-3 setback in the first place.",
+                  "Switching while recent conversions are sparse and costs are elevated can make this deadline-driven test hard to evaluate.",
                 lessonRef: "Bidding Strategies: Review current campaign-specific eligibility and reporting lag.",
                 nextStageId: "end",
               },
@@ -952,7 +952,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           "Check the Search Terms report every 7 days and add negatives",
           "Track trailing-30-day conversion count before considering any automated bidding switch",
         ],
-        checkInSchedule: "Weekly, same day each week, comparing trailing conversion count against the 30-50 threshold",
+        checkInSchedule: "Weekly, same day each week, comparing conversion volume, CPA, and the time needed for recent conversions to be reported",
       },
       toolStack: {
         free: [
@@ -969,9 +969,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A written log of the three bidding decisions made across the simulation, each with the dashboard number that drove it and the lesson passage that justified it.",
       sampleOutput:
-        "Lenskart, Search Ads launch decision log (excerpt)\n\nDay 3: Stayed on Manual CPC. Only 5 conversions logged, below the 30-conversion threshold for Target CPA.\nDay 10: Added 'frames repair' and 'glasses jobs' as negatives after the Search Terms report showed $71 of zero-conversion waste.\nDay 20: Switched to Target CPA at $39, matching the trailing 30-day average of $38.60.",
+        "Lenskart, Search Ads launch decision log (excerpt)\n\nDay 3: Stayed on Manual CPC. Only 5 conversions logged and the team was still checking for stable tracking.\nDay 10: Added 'frames repair' and 'glasses jobs' as negatives after the Search Terms report showed $71 of zero-conversion waste.\nDay 20: Switched to Target CPA at $39, matching the trailing 30-day average of $38.60.",
       successCriteria: [
-        "Never switches to automated bidding before the 30-50 conversion threshold is met",
+        "Uses verified conversion tracking, measured CPA, and a credible evaluation window to plan any move to automated bidding",
         "Fixes match-type waste with negatives rather than scaling budget through it",
         "Sets a Target CPA close to the account's real trailing average, not an aspirational number",
       ],
@@ -4490,9 +4490,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
               defect: "Only 1 creative variation uploaded, below TikTok's recommended minimum",
               severity: "critical",
               whyItMatters:
-                "TikTok recommends 3-5 creative variations per ad group as how the algorithm learns; one variation gets exhausted and stale fast",
+                "Queue several contrasting creative variants so the team can compare performance and respond if efficiency drops",
               lessonRef:
-                "Campaign Structure That Works — 'a minimum of 3-5 creative variations per ad group'",
+                "Campaign Structure That Works — compare multiple creative variants in the same campaign",
               owner: "you",
             },
           ],
@@ -4657,9 +4657,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 verdict: "optimal",
                 outcome:
                   "By Day 10 you have 5 active variations, frequency stays under 2x, and Hook Rate holds above 30%.",
-                why: "TikTok recommends a minimum of 3-5 creative variations per ad group; below that, the algorithm exhausts your best creative and frequency spikes.",
+                why: "Additional variations let you check whether new creative changes performance while holding targeting steady.",
                 lessonRef:
-                  "Campaign Structure That Works — 'TikTok recommends a minimum of 3-5 creative variations per ad group...it is how the algorithm learns'",
+                  "Campaign Structure That Works — compare variations while monitoring frequency and conversion efficiency.",
                 nextStageId: "day10-final-decision",
               },
               {
@@ -4668,7 +4668,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 verdict: "acceptable",
                 outcome:
                   "Performance holds for a few more days but frequency creeps toward 2.4x with no new creative queued.",
-                why: "Not wrong yet, but the lesson's 7-10 day creative lifespan means this campaign is on a countdown with no replacement ready.",
+                why: "Waiting leaves you with no replacement ready if performance deteriorates.",
                 lessonRef:
                   "Campaign Structure That Works — Review rises in frequency alongside declines in conversion efficiency.",
                 nextStageId: "day10-final-decision",
@@ -4749,9 +4749,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 verdict: "optimal",
                 outcome:
                   "The campaign finishes at a stable ₹138 cost per install and you already have new creative briefed before fatigue sets in again.",
-                why: "Nothing in the dashboard signals a problem; the discipline is queuing the next creative refresh before the current batch ages past its 7-10 day lifespan.",
+                why: "Conversion efficiency is stable in the exercise. Queue the next batch so you can test it if performance declines.",
                 lessonRef:
-                  "Campaign Structure That Works — 'High-spend accounts need 3-5 new creative concepts per week'",
+                  "Campaign Structure That Works — plan a testing cadence around campaign performance.",
                 nextStageId: "day10-final-decision",
               },
               {
@@ -4795,7 +4795,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Diagnoses the Day 2 weak Hook Rate as a creative problem, not a targeting problem",
         "Does not narrow the audience in response to a Hook Rate or CPM problem",
-        "Recognizes the 3-5 creative variation minimum before frequency crosses 2.5x",
+        "Queues alternative creatives and uses frequency and conversion performance together to diagnose fatigue",
         "Reaches Day 14 without a costly decision in the final stage",
       ],
       portfolioReady: true,
@@ -9073,7 +9073,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stepId: "step-2-pick-the-fix",
           concept: "Matching the refresh trigger to a frequency threshold, not a fixed calendar date",
           lessonAnchor: "a-practical-creative-refresh-cadence-framework",
-          theoryRecap: "2026 benchmarks put Meta's refresh window at 7-10 days once frequency exceeds 2.5, with a rotation pool of 6-8 active creatives keeping delivery from concentrating on one asset.",
+          theoryRecap: "Read frequency alongside reach and conversion efficiency. When delivery concentrates on a few assets and outcomes worsen, test a new creative batch.",
           question: "The export shows only 2 creatives running in this ad set the whole 21 days. Given the fatigue already measured in step 1, what's the actual fix, a hard frequency cap, a new audience, or more creative variants?",
           toolName: "Meta Ads Manager",
           where: "Ads Manager > Ad Set > Frequency & Reach column, cross-referenced with the Ads tab creative count.",
@@ -9083,7 +9083,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
             "If creative count is below benchmark, recommend adding variants before touching audience size",
             "If creative count already meets benchmark, recommend an audience expansion or hard frequency cap instead",
           ],
-          outputSample: "Ad set 'Frame Launch - Lookalike 1%': 2 active creatives, 21 days live, frequency 4.3 on day 14.\nBenchmark: 6-8 active creatives.\nGap: 4-6 creatives short of pool minimum.",
+          outputSample: "Practice ad set: 2 active creatives, 21 days live, frequency 4.3 on day 14. Check cost per conversion against the first week and set up a creative test if efficiency has fallen.",
           healthy: "An ad set fatiguing fast still has 6+ creatives in rotation, so the fix is audience expansion or a hard cap.",
           unhealthy: "An ad set fatiguing fast has only 2 creatives, the fatigue is a starved rotation pool, not a targeting problem.",
           interpret: "Do not reach for a bigger audience as the first fix if the creative pool itself is underfed, adding reach just exposes more people to the same two tired assets faster.",

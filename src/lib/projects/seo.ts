@@ -6724,9 +6724,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a local SEO consultant helping a Yelp-listed restaurant chain understand why competitors get picked when customers ask their phone 'best sushi near me'. You need a diagnostic, not a redesign, this week.",
       brief:
-        "Run 5 local voice-style queries, check whether the business's Google Business Profile and site content answer them in the 25-35 word plain-prose shape voice assistants extract, and flag the gap.",
+        "Run 5 local voice-style queries and assess whether the business profile and site provide concise answers for each intent.",
       mode: "diagnostic",
-      conceptsCovered: ["Local intent as the dominant voice search pattern", "The 25-35 word plain-prose answer shape"],
+      conceptsCovered: ["Local voice search intent", "Writing direct answers for spoken queries"],
       skills: ["Local SEO auditing", "Voice search diagnostics", "Google Business Profile review"],
       keyQuestion: "Is the business's Google Business Profile and on-page content structured to win the spoken answer for common local voice queries?",
       prerequisites: [
@@ -6735,15 +6735,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       terminology: [
         { term: "Google Business Profile (GBP)", definition: "the free Google-hosted listing showing a business's hours, location, and attributes, a primary data source voice assistants pull from for local answers." },
-        { term: "Plain-prose answer shape", definition: "a 25-35 word answer written as a normal spoken sentence, with no bullets or bold text, matching how a voice assistant reads answers aloud." },
+        { term: "Direct spoken answer", definition: "A concise response that makes sense on its own when read aloud." },
       ],
       steps: [
         {
           stepId: "step-1-near-me-answer-shape-check",
-          concept: "The 25-35 word plain-prose answer shape",
+          concept: "Writing direct answers for spoken queries",
           lessonAnchor: "how-voice-search-actually-works",
           theoryRecap:
-            "The lesson's 'How Voice Search Actually Works' section explains that assistants read one short passage aloud, usually 25-35 words in plain prose with no bullets or bold text, pulled from a featured snippet or a page's own content.",
+            "The lesson’s How Voice Search Actually Works section explains why concise, plain-language passages are easier to read aloud. Assistants can use different sources and answer lengths.",
           question:
             "You ask Google Assistant 'what sushi restaurant is open near me right now' for a Yelp-listed client and a competitor's answer gets read aloud instead. The client's About page has 3 paragraphs about their restaurant's history and philosophy but never states hours or location in plain sentences. What's the fix, in order?",
           toolName: "AnswerThePublic",
@@ -6853,18 +6853,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're on Delhivery's content team ahead of a push into voice-assistant order-tracking answers ('Alexa, where's my Delhivery package'). Support content exists but nobody has audited it against the voice-answer shape.",
       brief:
-        "Score 5 specimen support-page passages against the lesson's 25-35 word plain-prose answer shape, question-format heading rule, and technical fundamentals, correctly separating real defects from the 2 distractor prompts per item.",
+        "Score 5 support-page passages for direct answers, useful headings and technical fundamentals. Identify the material defect in each specimen.",
       mode: "teardown",
       conceptsCovered: [
         "Question-format headings for voice eligibility",
-        "The 25-35 word plain-prose answer shape",
+        "Direct answers to spoken questions",
         "Technical fundamentals as a voice-ranking gate",
         "Local intent resolution in voice answers",
       ],
       skills: ["Voice search content auditing", "Technical SEO gating", "Cross-index diagnosis"],
       keyQuestion: "For each specimen, is the defect in the content's structure, in the page's technical performance, or in missing schema, and which owner should fix it?",
       prerequisites: [
-        "Familiarity with the 25-35 word plain-prose answer shape and question-format headings",
+        "Familiarity with concise answers and question-format headings",
         "Basic understanding of page speed and schema markup as separate technical signals",
       ],
       terminology: [
@@ -6906,7 +6906,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           answerKey: [
             {
               defect:
-                "The answer is a 5-item bulleted list instead of a 25-35 word plain-prose sentence. Assistants read prose aloud, not bullet fragments, so the passage doesn't fit the spoken answer format even though the heading is right.",
+                "The opening is generic and the list gives several alternatives before identifying the main tracking method. Put the main instruction first.",
               severity: "critical",
               whyItMatters:
                 "The lesson's snippet-block template requires plain prose immediately under the heading, with lists and detail moved below that first paragraph.",
@@ -6926,7 +6926,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "H2: 'How Long Does Delhivery Delivery Take?'\n\nMost Delhivery shipments arrive within 3 to 7 business days depending on distance, with express options delivering in 24 to 48 hours in serviceable metro areas.",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This is a textbook 25-35 word plain-prose answer under a perfect question heading. It still isn't read aloud, and a page-speed test shows the page takes 7.8 seconds to load on mobile. Is the content the problem?",
+            "The answer is concise and the heading matches the question. A mobile test shows the page takes 7.8 seconds to load. Which issue can the team address first?",
           answerKey: [
             {
               defect:
@@ -7015,7 +7015,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A defect log across all 5 specimens with defect type, severity, and whether the fix is a content edit (owner: you) or a technical or schema fix (owner: developer).",
       sampleOutput:
-        "Yelp voice-answer defect log (excerpt)\n\nItem | Verdict | Defect | Owner\n1 | Keyword heading | Not phrased as a spoken question | You\n2 | Bulleted answer | List instead of 25-35 word prose | You\n3 | No defect (technical gap) | Page loads in 7.8s, fails the speed gate | Developer\n4 | Missing schema | No HowTo markup for Alexa's index | Developer\n5 | Non-local answer | Footprint stat instead of a specific location | You",
+        "Yelp voice-answer practice log (excerpt)\n\nItem | Verdict | Defect | Owner\n1 | Keyword heading | Misses the question’s intent | You\n2 | Delayed answer | Main tracking instruction is buried | You\n3 | Technical gap | Page takes 7.8 seconds to load in the test | Developer\n4 | Structured data review | Check relevant supported markup | Developer\n5 | Non-local answer | Footprint stat instead of a specific location | You",
       successCriteria: [
         "Correctly diagnoses at least 4 of 5 specimen defects",
         "Correctly identifies item 3 as a technical-performance gap rather than a content-structure defect",
@@ -7026,13 +7026,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Run a real page-speed test against your own site's top voice-eligible page and compare its load time to the lesson's 4.6-second benchmark.",
       whatToLookFor: [
         { label: "Heading phrasing", detail: "Is the heading a question a person would actually speak aloud, or a keyword phrase?" },
-        { label: "Answer format", detail: "Is the answer written as 25-35 words of plain prose, or as a bulleted/numbered list?" },
+        { label: "Answer format", detail: "Does the opening answer the question directly in concise plain prose or a short list suited to the query?" },
         { label: "Technical gate", detail: "Does the page load fast enough to be a candidate at all, independent of how the content reads?" },
         { label: "Schema markup", detail: "Is a procedural answer marked up with HowTo schema for indexes (like Bing/Alexa) that rely on it?" },
         { label: "Local resolution", detail: "Does a 'where' question actually resolve to a specific place, or answer with an unrelated company-wide statistic?" },
       ],
       decision: {
-        prompt: "Item 3's passage is a textbook 25-35 word plain-prose answer under a perfect question heading, yet it's never read aloud, and the page takes 7.8 seconds to load on mobile. What should the team fix first?",
+        prompt: "Item 3 opens with a direct answer and the page takes 7.8 seconds to load on mobile. Which documented issue should the team investigate first?",
         options: [
           { id: "a", label: "Rewrite the answer to be even more concise", correct: false },
           { id: "b", label: "Fix the page's load speed, since the content itself already meets the answer-shape requirement", correct: true },
@@ -9706,7 +9706,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "Image pack is dominated by a 2016 product catalog and one blurry, unbranded storefront photo",
               severity: "moderate",
               whyItMatters: "Outdated, low-quality images signal an abandoned or neglected brand to anyone scanning the results visually.",
-              lessonRef: "controlling-the-image-pack",
+              lessonRef: "improving-images-you-can-update",
               owner: "either",
             },
             {
@@ -12038,7 +12038,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Identify the top 4 operational questions asked by prospective visitors during site visits",
             "Write question headings in natural, conversational spoken English",
-            "Provide direct, concise answers in the first sentence (under 35 words for voice assistant snippets)",
+            "Open with a direct, concise answer that makes sense when read aloud",
             "Elaborate with practical details in secondary sentences",
           ],
           outputSample:

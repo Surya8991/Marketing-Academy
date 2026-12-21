@@ -7286,7 +7286,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Engineering proposes self-hosting to 'save money' with no cost comparison attached",
-              action: "Require the FTE-cost line before approving, using the lesson's 0.25-0.5 FTE range as the estimate floor",
+              action: "Require a labor estimate based on the team’s maintenance tasks and loaded rates before approving",
               effort: "30 min",
             },
           ],
@@ -7319,7 +7319,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "The decision tree and the cost audit disagree",
-              action: "Re-check the FTE estimate first (0.25-0.5 is a range, not a fixed number) before overriding either method",
+              action: "Re-check the maintenance tasks, estimated hours and labor rates before overriding either option",
               effort: "30 min",
             },
           ],
@@ -7343,7 +7343,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       sampleOutput:
         "RateGain Travel Technologies, self-hosting cost audit (excerpt)\n\nStrapi (self-host): $22,000/year (0.4 FTE, higher due to multi-property upgrade cadence)\nSanity (usage-based): $6,200/year projected at current traffic\n\nDecision tree path: No existing WordPress -> Strong in-house dev team available -> still routes toward self-hosting on paper, but the $15,800/year delta against Sanity was flagged for the CTO to weigh against the lock-in concern directly, rather than defaulting to 'we have the engineers, so we should.'",
       successCriteria: [
-        "Prices Strapi's engineering time explicitly using the lesson's 0.25-0.5 FTE range, not a $0 assumption",
+        "Prices Strapi’s engineering time using estimated task hours and loaded labor rates",
         "Walks the decision tree using Five-Star's actual WordPress and staffing answers, not a generic default",
         "Checks whether the cost audit and the decision tree agree before finalizing the recommendation",
       ],

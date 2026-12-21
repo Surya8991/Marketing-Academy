@@ -126,3 +126,33 @@ test("second review accounts for each original unverified group in B06–B137", 
   }
   assert.equal(expected.size, 0, "missing rechecks: " + [...expected.keys()].slice(0, 5).join(", "));
 });
+
+test("follow-up reviews each remaining partial or unverified group once", () => {
+  const rows = (dir: string) => readdirSync(root + "/" + dir)
+    .filter(name => /^part\d+\.jsonl$/.test(name))
+    .flatMap(name => read(dir + "/" + name).trim().split(/\r?\n/).map(line => JSON.parse(line)));
+  const needed = new Map(rows("rechecks").filter(r => ["P", "U"].includes(r.status)).map(r => [r.id, r]));
+  assert.equal(needed.size, 930);
+  for (const row of rows("followup")) {
+    const { id, lesson, status, evidence, gap, live } = row;
+    const prior = needed.get(id);
+    assert.ok(prior, id);
+    assert.equal(prior.lesson, lesson, id);
+    assert.equal(prior.status, row.prior, id);
+    needed.delete(id);
+    assert.ok(["V", "C", "P", "U", "D"].includes(status), id);
+    assert.ok(["removed", "qualified", "illustrative", "supported", "fixed"].includes(live), id);
+    assert.equal(typeof row.edited, "boolean", id);
+    assert.ok([row.search, row.finding, row.action].every(s => typeof s === "string" && s.trim()), id);
+    if (status === "P" || status === "U") assert.ok(gap.trim(), id);
+    assert.ok(Array.isArray(evidence), id);
+    if (status === "V" || status === "C" || (status === "P" && prior.status === "U")) {
+      assert.ok(evidence.length, id);
+    }
+    for (const e of evidence) {
+      assert.ok(["https:", "http:"].includes(new URL(e.url).protocol), id);
+      assert.ok([1, 2, 3].includes(e.tier) && e.quote.trim() && e.quote.split(/\s+/).length <= 25, id);
+    }
+  }
+  assert.equal(needed.size, 0);
+});

@@ -4445,7 +4445,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           concept: "Sequencing GTM Phase 1 through Phase 3",
           lessonAnchor: "gtm-sequencing-what-to-do-first",
           theoryRecap:
-            "The correct GTM order is Phase 1 (founder/team closes 10 deals themselves to learn objections), Phase 2 (prove one channel to repeatable CAC), Phase 3 (hire and scale the proven motion). Skipping ahead is the #1 GTM killer.",
+            "Use the three phases in this exercise to audit the rollout: learn from early customer conversations and sales, test one acquisition channel, then hire and expand after results repeat.",
           question:
             "The rollout log shows 4 SDR hires and a global content push launching the same month the beta ended, with zero paying customers closed yet. Which phase did the team skip?",
           toolName: "Google Sheets",
@@ -4458,9 +4458,9 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Action -> Should be Phase -> Actually happened\nBeta ends, 0 paying customers -> n/a -> Month 1\n4 SDRs hired -> Phase 3 -> Month 1 (violation, 0 paying customers)\nGlobal content push across 6 markets -> Phase 2/3 -> Month 1 (violation, no proven channel yet)\nFirst paying customer closes -> Phase 1 -> Month 2 (should have been first)",
-          healthy: "Phase 3 actions (hiring, scaling) only appear in the log after Phase 1 (10 deals) and Phase 2 (one proven channel) are already checked off.",
+          healthy: "The rollout log shows what the team learned from early customers and evidence of repeatable channel performance before hiring or expanding into new markets.",
           unhealthy: "Hiring and multi-market spend appearing in the same month as the very first paying customer.",
-          interpret: "When Phase 3 actions precede Phase 1 completion, the team is scaling a motion nobody has proven yet, exactly the pattern the lesson calls the #1 GTM killer.",
+          interpret: "Hiring and expanding before the team has tested a repeatable acquisition route increase spending while basic assumptions about buyers and the channel are still unsettled.",
           soWhat: [
             { symptom: "SDRs hired before any deal has closed", action: "Pause hiring, redirect the SDR budget to founder-led sales for 60 days", effort: "half day" },
           ],

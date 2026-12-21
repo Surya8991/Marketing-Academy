@@ -873,7 +873,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "AIDA, Four Stages",
           lessonAnchor: "aida-four-stages",
           theoryRecap:
-            "AIDA moves cold audiences through Attention, Interest, Desire, and Action. Question-based headlines lift traffic by up to 480%, and the Action stage requires a single specific outcome CTA.",
+            "AIDA structures a message around attention, interest, desire, and action. In this exercise, introduce an unfamiliar offer and give the reader one specific next step.",
           question:
             "How do you structure an Attention hook and Desire proof point for IT managers who have never heard of this specific AI assistant?",
           toolName: "Google Docs",
@@ -911,7 +911,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "PAS, Three Stages",
           lessonAnchor: "pas-three-stages",
           theoryRecap:
-            "PAS targets warm, pain-aware prospects. The Agitate stage is critical: it must sit with the reader long enough to illustrate the compound financial, temporal, and team costs of inaction before offering relief.",
+            "PAS names a problem, makes its consequences concrete, and offers a solution. This exercise uses readers who already recognize the problem.",
           question:
             "How do you write an Agitate section that builds real emotional tension without sounding hyperbolic or alienating?",
           toolName: "Google Docs",

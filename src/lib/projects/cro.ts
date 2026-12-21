@@ -780,7 +780,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "The headline is a welcome message or a vague positioning line with no stated outcome.",
           interpret:
-            "37% of visitors leave within three seconds if they can't understand what a site offers — a failing headline is the single most expensive defect in the hero.",
+            "If a reader cannot tell what the page offers, test a headline that names the outcome and compare responses for the same traffic source.",
           soWhat: [
             {
               symptom: "The headline is a company tagline instead of an outcome statement",

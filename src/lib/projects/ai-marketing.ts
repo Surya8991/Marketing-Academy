@@ -4306,11 +4306,11 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a paid media analyst supporting Sea Limited's Shopee regional growth team, reviewing a Performance Max asset group before it goes live next week.",
       brief:
-        "Check the headline, description, image, and video asset counts against the lesson's minimums, then check the daily budget against the 50-conversions-in-7-days learning-phase requirement. Flag every gap and the specific fix.",
+        "Check the inventory against Google’s current asset specifications, then calculate whether the proposed budget can support the exercise target of 50 conversions in 7 days. Flag each gap and the information you’d need before approving launch.",
       mode: "diagnostic",
       conceptsCovered: [
         "Performance Max minimum creative input requirements",
-        "Learning-phase budget math (50 conversions in 7 days)",
+        "Projecting weekly conversions at a target CPA",
       ],
       steps: [
         {
@@ -4318,21 +4318,21 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Performance Max minimum creative input requirements",
           lessonAnchor: "step-4-platform-ai-performance-max-and-advantage",
           theoryRecap:
-            "PMax needs at least 5 headlines (up to 15), 5 descriptions (up to 4), 3-5 images in multiple aspect ratios, and 1-2 video assets, or Google auto-generates a generic video.",
+            "Google lists 3–15 headlines and 2–5 descriptions, and specifies required image and logo formats. An uploaded video is recommended. Google may generate one from existing assets if you supply none.",
           question:
-            "The asset group export shows 3 headlines, 6 descriptions, 4 images, and 0 video assets. Which requirement fails, and what happens if this launches as-is?",
+            "The asset group export shows 3 headlines, 6 descriptions, 4 images, and 0 video assets. Which count falls outside the allowed range, what would you need to check about the images, and what may Google do without video?",
           toolName: "Google Sheets",
           where: "Import the asset group export, one row per asset type with a count column.",
           procedure: [
-            "Import the export and add a 'minimum required' column next to the actual count for each asset type",
-            "Flag any row where actual count is below minimum",
+            "Import the export and record the allowed ranges, required asset formats and recommended optional assets",
+            "Flag counts outside allowed ranges and any required formats missing from the export",
             "For the video row specifically, note what happens when the count is 0",
             "Write one fix instruction per flagged row",
           ],
           outputSample:
-            "ASSET GROUP AUDIT\n\nHeadlines: 3 / min 5 — FAIL, write 2 more distinct headlines\nDescriptions: 6 / min 5 — PASS\nImages: 4 / min 3 — PASS\nVideo: 0 / min 1 — FAIL, Google will auto-generate a generic video if this ships as-is",
+            "ASSET GROUP AUDIT\n\nHeadlines: 3 / range 3–15 — meets count\nDescriptions: 6 / range 2–5 — remove at least 1\nImages: 4 total — confirm required landscape and square formats and square logo\nVideo: 0 uploaded — optional; Google may generate one",
           healthy: "Every asset type meets or exceeds its minimum before the campaign is approved to launch.",
-          unhealthy: "Launching with 0 video assets and letting Google's auto-generated video represent the brand.",
+          unhealthy: "Approving the export without checking required formats or reviewing the option to upload a branded video.",
           interpret:
             "PMax optimizes delivery of whatever creative it's given; it does not fix a weak or missing input, so the audit has to happen before launch, not after performance drops.",
           soWhat: [
@@ -4346,30 +4346,30 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-learning-phase-budget-math",
-          concept: "Learning-phase budget math (50 conversions in 7 days)",
-          lessonAnchor: "meta-advantage",
+          concept: "Projecting weekly conversions at a target CPA",
+          lessonAnchor: "google-performance-max",
           theoryRecap:
-            "The learning phase requires roughly 50 conversion events in 7 days; if the daily budget cannot generate that volume at the target CPA, the algorithm never optimizes.",
+            "For this exercise use a planning target of 50 conversions in seven days. Weekly budget divided by assumed CPA gives a projection subject to actual CPA and demand.",
           question:
-            "Target CPA is $8. The proposed daily budget is $40/day ($280/week). Does this campaign exit the learning phase on schedule?",
+            "Target CPA is $8. The proposed daily budget is $40/day ($280/week). Does this budget meet the exercise target at the assumed CPA?",
           toolName: "Google Sheets",
           where: "The same sheet, a second tab for the budget math.",
           procedure: [
             "Divide weekly budget by target CPA to get projected weekly conversions",
-            "Compare projected conversions against the 50-conversion learning-phase target",
+            "Compare projected conversions against the exercise target of 50 conversions",
             "If short, calculate the daily budget needed to hit 50 conversions in 7 days at the same target CPA",
             "Write the specific budget change as the fix",
           ],
           outputSample:
-            "LEARNING PHASE BUDGET CHECK\n\n$280/week ÷ $8 target CPA = 35 projected conversions/week\n35 < 50 required — FAIL, underfunded\nFix: raise to $57/day ($400/week) to reach 50 conversions in 7 days at the same target CPA",
+            "WEEKLY BUDGET CHECK\n\n$280/week ÷ $8 target CPA = 35 projected conversions/week\n35 falls short of the exercise target of 50\nBudget for the target: $400/week or at least $57.15/day at the assumed CPA",
           healthy: "Weekly budget divided by target CPA meets or exceeds 50 projected conversions before launch.",
-          unhealthy: "Launching at $40/day, watching the learning phase stall for weeks, and blaming the algorithm instead of the budget.",
+          unhealthy: "Treating 50 weekly conversions as guaranteed when actual CPA and demand can change.",
           interpret:
-            "Underfunding the learning phase is the single most common reason PMax and Advantage+ campaigns underperform, and it's a budget problem, not a targeting or creative problem.",
+            "Use the projection as a planning check. Compare actual CPA, delivery and tracking with your assumptions before making a budget change.",
           soWhat: [
             {
               symptom: "Projected weekly conversions fall short of 50",
-              action: "Raise the daily budget to close the gap for at least the first 2 weeks, then re-evaluate",
+              action: "Check the CPA assumption, then increase budget only if the economics support the exercise target",
               effort: "30 min",
             },
           ],
@@ -4389,12 +4389,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A go/no-go audit memo listing every PMax input gap and the exact budget change needed to complete the learning phase in 7 days.",
+        "A go/no-go audit memo listing every PMax input gap and the budget implied by the exercise target at the assumed CPA.",
       sampleOutput:
-        "HelloFresh Shopping campaign — PMax audit memo (excerpt)\n\nHeadlines: 7 / min 5 — PASS\nVideo: 1 / min 1 — PASS\nBudget: $60/day ÷ $12 target CPA = 35 conversions/week — FAIL, underfunded\nFix: raise to $86/day for weeks 1-2 to reach 50 conversions in 7 days, then reassess against actual CPA.",
+        "HelloFresh Shopping campaign — PMax audit memo (excerpt)\n\nHeadlines: 7 / range 3–15 — meets count\nVideo: 1 / optional — uploaded\nBudget: $420/week ÷ $12 target CPA = 35 projected conversions/week, short of 50\nPlanning option: $600/week (about $86/day) at the assumed CPA. Check the actual CPA before scaling.",
       successCriteria: [
         "Correctly flags every asset type below its minimum",
-        "Correctly computes whether the proposed budget clears 50 conversions in 7 days at the stated target CPA",
+        "Correctly computes whether the proposed budget supports the exercise target of 50 conversions in 7 days at the stated CPA",
         "States a specific numeric fix, not a vague 'increase budget' recommendation",
       ],
       portfolioReady: true,
@@ -4428,8 +4428,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Learning-phase budget funding",
           lessonAnchor: "meta-advantage",
           situation:
-            "Day 7 of launch. The dashboard shows 31 conversions logged against the 50-conversion learning-phase target, on a $220 electronics accessory.",
-          dashboard: "Conversions: 31/50 | Daily budget: $35 | CPA so far: $19 | Learning phase: not exited",
+            "Day 7 of launch. The dashboard shows 31 conversions logged against the simulation’s 50-conversion planning target, on a $220 electronics accessory.",
+          dashboard: "Conversions: 31/50 | Daily budget: $35 | Average CPA so far: $7.90 | Learning phase: not exited",
           spendToDate: "$245",
           budgetRemaining: "$4,755 of $5,000 campaign budget",
           decision: {
@@ -4440,8 +4440,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Double the daily budget to $70/day for week 2",
                 verdict: "optimal",
                 outcome:
-                  "Week 2 spend of roughly $490 pushes total conversions past 50 by day 10; the campaign formally exits the learning phase and the algorithm starts optimizing placement and audience automatically.",
-                why: "The lesson's rule is direct: if the daily budget cannot generate 50 conversions in 7 days, the algorithm never optimizes, so funding the exit is the highest-leverage move available.",
+                  "In this simulation, the additional week 2 budget helps the ad set reach its planning target. Your next check is whether CPA and delivery remain within the campaign targets.",
+                why: "At the observed CPA, additional budget can buy more opportunities if demand and CPA hold. Learning can continue before the ad set reaches any particular event count.",
                 lessonRef: "Step 4, Platform AI: Performance Max and Advantage+",
                 nextStageId: "week-2-optimization",
               },

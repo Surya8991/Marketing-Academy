@@ -2192,12 +2192,12 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Conduct a structured audit of Google Page 1 search results for core brand, executive, and high-intent customer search queries, quantifying organic click-share exposure to negative results and prioritizing suppression targets.",
+        "Audit search results for branded and buyer queries. Record potentially outdated or inaccurate material and prioritize verified corrections or useful resources.",
       companyId: "peloton",
       scenario:
-        "You are the Online Reputation Manager at Peloton Interactive (NASDAQ: PTON). In the aftermath of legacy product recall headlines, executive changes, and viral pop-culture plot points, search queries for 'Peloton reviews', 'Peloton safety', and 'Peloton CEO' display a mix of outdated news stories, critical forum threads, and class-action lawsuit filings on Google Page 1. Your task is to audit the top 10 positions across these search terms, calculate the brand's weighted negative CTR exposure based on real organic click curves, and build a targeted suppression roadmap.",
+        "In this fictional Peloton exercise, review sample safety, brand and executive queries. Record the results and their context. Classify findings and decide what can be corrected or answered.",
       brief:
-        "Audit the top 10 search results on Google for three critical brand queries. Categorize each ranking URL by asset type (Owned, Earned, Social, Review, Negative/Hostile), calculate the weighted negative CTR exposure, and determine the exact rank movements required to push damaging links below the fold.",
+        "Audit the first ten visible results for three example queries. Categorize each result and explain which actions are available if a result is inaccurate, outdated or missing context.",
       mode: "diagnostic",
       conceptsCovered: [
         "SERP Real Estate & Click Distribution",
@@ -2223,7 +2223,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
             "Sum the CTR percentages of all negative URLs to calculate Total Negative Click Exposure",
           ],
           outputSample:
-            "SERP CLICK EXPOSURE AUDIT (Query: 'Peloton safety reviews'):\n- Pos 1: Peloton Official Safety & Recall Notice (Owned) | CTR: 27.6% | Sentiment: Neutral\n- Pos 2: 2021 Consumer Product Safety Commission Recall Article (Earned News) | CTR: 15.8% | Sentiment: NEGATIVE\n- Pos 3: CNET 'Is Peloton Safe in 2025?' Review (Earned) | CTR: 11.0% | Sentiment: Positive\n- Pos 4: Reddit r/peloton 'Bike safety after recall' (Social) | CTR: 8.4% | Sentiment: Mixed/Negative\n- Pos 5-10: Various news, YouTube, and review aggregators | Combined CTR: 23.5% | Sentiment: Neutral\n\nTOTAL NEGATIVE CTR EXPOSURE: 24.2% (Positions 2 & 4)\nIMPACT: Roughly 1 in 4 prospective buyers researching safety click directly into hostile or outdated coverage.",
+            "FICTIONAL SEARCH AUDIT\nPosition 1: safety notice, assumed CTR 27.6%.\nPosition 2: recall article, assumed CTR 15.8%.\nPosition 3: independent review, assumed CTR 11.0%.\nPosition 4: discussion thread, assumed CTR 8.4%.\nAssumed click share for positions 2 and 4 combined: 24.2%. This is a model input and result, not observed audience behavior.",
           healthy:
             "Negative results occupy zero spots in the top 3 and represent less than 5% total CTR exposure on Page 1.",
           unhealthy:
@@ -2292,27 +2292,27 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           concept: "Negative Result Suppression Prioritization",
           lessonAnchor: "a-practical-workflow",
           theoryRecap:
-            "Suppression works because Google ranks pages, not brands. Publishing authoritative, frequently updated content out-competes negative pages over time, moving them from Page 1 to Page 2 where fewer than 18% of users ever look.",
+            "New or updated material may give readers better information. An audit cannot guarantee that a page will replace an existing result, and generic click curves are planning inputs only.",
           question:
             "What 90-day multi-channel publishing and digital PR roadmap will push targeted negative URLs from Page 1 to Page 2?",
           toolName: "Google Sheets",
           where:
-            "Add the '90-Day SERP Suppression Execution Plan' tab to your audit spreadsheet.",
+            "Add a '90-Day Search Reputation Review' tab to your audit spreadsheet.",
           procedure: [
-            "Select the top 2 negative URLs on Page 1 targeted for suppression",
+            "Select the two results with the largest information gaps and document whether they are accurate, inaccurate, or missing current context.",
             "Identify 4 candidate positive assets to boost (e.g. new Executive Q&A on Forbes, optimized Glassdoor profile, comprehensive Product Quality report, verified Reddit AMA)",
             "Plan on-page SEO enhancements and internal linking from the root homepage to the target positive assets",
             "Schedule a digital PR outreach push to build high-authority backlinks to the positive third-party earned assets",
             "Establish monthly SERP snapshot tracking to measure position migration",
           ],
           outputSample:
-            "90-DAY SUPPRESSION ROADMAP:\n- Target: Demote 2021 Recall Article from Pos #2 -> Pos #11+\n  * Month 1: Launch '2025 Global Safety & Engineering Standards' interactive report on owned domain; add homepage footer link.\n  * Month 1: Optimize LinkedIn Executive Bio and YouTube Channel metadata.\n  * Month 2: Secure Tier-1 Forbes Tech Council guest feature on connected hardware safety; point 5 editorial backlinks to it.\n  * Month 3: Run structured customer review drive on Trustpilot; increase rating to 4.5+ to claim Google Review Rich Snippet.\n\nPROJECTED OUTCOME: Negative link moves from Pos #2 (15.8% CTR) to Pos #12 (<1.0% CTR), eliminating 94% of hostile organic exposure.",
+            "90-DAY REVIEW PLAN:\nMonth 1: Verify the existing recall notice and add the current safety and support information.\nMonth 2: Offer an accurate update to relevant reporters where circumstances have changed.\nMonth 3: Recheck the same queries and record visible changes. Report positions as observations, not predicted outcomes.",
           healthy:
-            "Systematic multi-pronged suppression plan combining owned authority, earned media links, and social asset optimization.",
+            "Documents corrections, owned updates and outreach, with a schedule to recheck the results.",
           unhealthy:
-            "Attempting illegal black-hat link spam or fake review generation, triggering Google spam penalties that destroy organic domain visibility.",
+            "Avoid fake reviews or manipulative linking. Address valid criticism, correct information you control and follow publisher or platform correction procedures.",
           interpret:
-            "Suppression is a marathon of compounding authority. High-quality content published consistently over 60-90 days reliably outranks stagnant negative articles.",
+            "Review comparable query, device and location settings. Rank changes alone do not establish which change affected the results.",
           soWhat: [
             {
               symptom: "Target negative article has high domain authority (DA 85+ news site)",
@@ -2321,9 +2321,9 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
               effort: "half day",
             },
             {
-              symptom: "Suppressed URL briefly rebounds after a minor news mention",
+              symptom: "A reviewed result appears in a different position at the next check",
               action:
-                "Maintain monthly content freshness and update timestamps on top-ranking owned assets",
+                "Verify the date, facts and disclosures. Update pages only when new or corrected information is available.",
               effort: "30 min",
             },
           ],
@@ -2334,7 +2334,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "SERP CTR exposure model and 90-day suppression tracking",
+            role: "Track sample result positions and corrections on a 90-day review schedule",
             why: "Structured quantitative analysis and audit workbook",
             required: true,
             lastVerified: "2026-08",
@@ -2358,7 +2358,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A completed Brand SERP Real Estate Audit workbook with negative CTR exposure calculations, asset category mapping, and a 90-day suppression execution plan.",
+        "A branded-search audit with a sample exposure calculation, an inventory of results and actionable corrections, plus a 90-day review plan.",
       sampleOutput:
         "Grab Holdings, Brand SERP Reputation Audit (Q3)\n\n" +
         "1. SERP SNAPSHOT (Query: 'Grab driver safety reviews'):\n" +
@@ -2373,13 +2373,13 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
         "   - Owned & Controlled Real Estate: 40% (4 of 10 slots)\n\n" +
         "3. 90-DAY ACTION PLAN:\n" +
         "   - Step 1: Optimize Grab YouTube Safety Channel to jump from #11 to #4.\n" +
-        "   - Step 2: Pitch ISO Safety Certification update to Tech in Asia to outrank Pos 2.\n" +
+        "   - Step 2: Offer a verified safety update to a reporter when it materially updates the earlier coverage.\n" +
         "   - Step 3: Pushing Pos 2 to Pos 11 reduces negative click traffic by 93.6%.",
       successCriteria: [
         "Maps all 10 Page 1 organic results for brand-critical queries",
         "Applies CTR curve weights to calculate negative click exposure percentage",
         "Categorizes ranking assets into Owned, Earned, Social, and Review buckets",
-        "Builds an actionable 90-day suppression roadmap without black-hat tactics",
+        "Builds an actionable 90-day review plan based on accuracy, user needs and correction options",
       ],
       portfolioReady: true,
     },
@@ -2387,19 +2387,19 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
       id: "orm-suppression-asset-teardown",
       tier: "mini",
       archetype: "teardown",
-      title: "Suppression vs. Removal: Tearing Down 3 High-Authority Brand Defense Properties",
+      title: "Audit Three Search Reputation Assets for Accuracy and Evidence",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Audit three live digital PR and reputation defense properties (an executive leadership biography, a corporate security & reliability hub, and a third-party customer review portal) against Google E-A-T standards, schema markup requirements, and SERP suppression mechanics.",
+        "Audit three fictional reputation assets: an executive biography, a reliability hub and a review portal. Check who created the content, what it substantiates and how errors can be corrected.",
       companyId: "freshworks",
       scenario:
-        "You are a Senior ORM Specialist advising Freshworks (NASDAQ: FRSH). To protect executive reputation, insulate against aggressive competitor comparison campaigns, and push outdated legacy software reviews off Google Page 1, the communications team has drafted three digital defense assets. You must perform a rigorous technical and content teardown of each specimen, identifying critical E-A-T deficiencies, schema markup gaps, and authority leakages that would prevent them from displacing authoritative third-party news articles in search rankings.",
+        "In a fictional Freshworks exercise, review proposed assets that address common buyer questions. Identify unclear evidence, inappropriate structured data or obstacles to submitting a correction.",
       brief:
-        "Audit 3 digital reputation defense assets against Google's E-A-T and SERP suppression criteria. Identify structural defects in author credibility, technical schema optimization, and review management, and specify the exact fixes required to push hostile results to Page 2.",
+        "Review the three assets for factual accuracy, authorship, relevant structured data and transparent review practices. Suggest changes people can verify.",
       mode: "teardown",
       conceptsCovered: [
-        "Suppression Mechanics & E-A-T Standards",
+        "Evidence and responsible search reputation management",
         "Owned & Earned Authority Signals",
         "AI Search & Sentiment Insulation",
       ],
@@ -2410,15 +2410,15 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
             "DRAFT ASSET SPECIMEN: Executive Leadership Bio Page\nURL: freshworks.com/about/leadership/ceo-profile\nTitle: 'Our Leadership - Freshworks'\nBody Text: (140 words total)\n'John Doe is the CEO of Freshworks. He is an experienced executive with over 20 years in software. Prior to joining Freshworks, he worked at several technology companies. He holds a degree from a top university and is passionate about customer success and AI innovation. Under his leadership, Freshworks continues to expand globally.'\nTechnical Setup: No schema markup present; no outbound links to external interviews; no high-res press photos or downloadable headshots; canonical points to homepage.",
           specimenSource: "synthetic-realistic",
           prompt:
-            "Audit this executive bio page designed to rank for '[Executive Name]' brand searches and suppress legacy third-party controversy blogs.",
+            "Audit this sample executive biography for verifiable details a reader would need.",
           answerKey: [
             {
               defect: "Thin generic content failing Google E-A-T depth guidelines",
               severity: "critical",
               whyItMatters:
-                "A 140-word bio without specific achievements, dates, patents, or publications cannot outrank detailed 1,000-word news articles or Wikipedia entries.",
+                "Check whether the biography provides details a reader can verify. Length alone does not determine ranking.",
               lessonRef:
-                "Suppression, not erasure: Google's E-A-T standard rewards content that demonstrates real credibility signals, author bios, citations, depth. Thin pages rarely outrank well-sourced articles",
+                "Google uses multiple signals to identify helpful content. Document credentials or published work when relevant and avoid promising a placement.",
               owner: "you",
             },
             {
@@ -2434,7 +2434,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
               defect: "Erroneous canonical tag pointing to root homepage",
               severity: "critical",
               whyItMatters:
-                "A canonical tag pointing to the homepage instructs search engines to ignore this bio page entirely, preventing it from ever indexing or ranking for the executive's name.",
+                "A canonical tag is a preference signal. Check Google’s selected canonical and whether the bio is intended to be indexed separately.",
               lessonRef:
                 "The content and PR toolkit: Owned content optimized for the searches that matter most",
               owner: "developer",
@@ -2463,7 +2463,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
             "DRAFT ASSET SPECIMEN: Security & Reliability Transparency Hub\nURL: freshworks.com/assets/pdf/2025-security-compliance-report.pdf\nTitle: 'Security Whitepaper 2025.pdf'\nContent: 24-page gated PDF document containing ISO 27001 certifications, SOC 2 compliance summaries, data encryption standards, and historical uptime statistics (99.99%).\nAccess: User must fill in Name, Work Email, Company Size, and Phone Number before downloading the PDF.",
           specimenSource: "synthetic-realistic",
           prompt:
-            "Evaluate this security and reliability defense asset designed to rank for '[Brand] security issues' and suppress outdated server outage news.",
+            "Evaluate whether the reliability hub provides accurate and current information about security and outages.",
           answerKey: [
             {
               defect: "Asset locked inside a lead-gated PDF behind an input form",
@@ -2480,7 +2480,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
               whyItMatters:
                 "A live HTML hub with FAQPage schema ('Is Freshworks secure?', 'What is Freshworks uptime?') can capture Google Featured Snippets directly above negative search results.",
               lessonRef:
-                "The content and PR toolkit: Each of these is a separate ranking slot you can claim before anyone else does",
+                "The content and PR toolkit: give each asset a clear purpose, then monitor which pages appear for the relevant queries.",
               owner: "you",
             },
             {
@@ -2533,7 +2533,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
               whyItMatters:
                 "Satisfied customers rarely leave organic reviews without prompting; without a structured NPS/support trigger, the sample skews entirely toward frustrated edge cases.",
               lessonRef:
-                "Why the first page is the whole battlefield: 41% of consumers say a negative result reduces their likelihood of contacting a company",
+                "The first page is a practical scope for this audit. Its sample exposure model does not estimate a buyer’s likelihood of contacting the company.",
               owner: "you",
             },
           ],

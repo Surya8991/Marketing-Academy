@@ -2,6 +2,22 @@
 
 On 21 December 2026, twelve parallel AI review batches covered the unverified groups from [batches B06–B137](../QUEUE.md#claude-blog-report-index). The groups span 504 lessons. A group can include several statements. The verdict describes the original group, while the action describes the resulting lesson or exercise.
 
+## Follow-up on the 930 open groups
+
+A further review of the 647 partial and 283 unverified groups covered 462 lessons at `331409f`. These results supersede those groups only. The first two rounds remain unchanged for traceability.
+
+| Previous | Verified | Partial | Contradicted | Checked example | Unverified |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Partial | 4 | 565 | 41 | 2 | 35 |
+| Unverified | 0 | 66 | 14 | 5 | 198 |
+| Total | 4 | 631 | 55 | 7 | 233 |
+
+The 55 contradictions concern one or more parts of a group. Other details can still be unresolved. Of the 631 partial findings, 142 retain earlier support without a new matching passage. The 35 changes from partial to unverified reflect insufficient support for the specific claim under review. The earlier evidence remains in the records below.
+
+Search [the follow-up files](../followup/) by the same ID. The part numbers changed when lessons were reassigned. Each record lists the search, evidence, finding, remaining gap, current treatment and action. The `edited` flag covers direct lesson changes only. Many unsupported assertions had already been removed, qualified or converted into exercises. Corrections touched 44 lessons and 15 shared files.
+
+## Previous review of all 1,165 groups
+
 | Verdict | Groups | Meaning |
 | --- | ---: | --- |
 | V | 14 | The evidence supports the material claims in scope. |

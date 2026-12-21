@@ -3720,7 +3720,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given StoneCo's current freemium conversion rate and monthly signup volume for a merchant-analytics add-on, forecast a conservative incremental-revenue range from switching to a reverse trial, using the lesson's cited conversion benchmarks.",
+        "Use hypothetical conversion rates to forecast paid signups under two reverse-trial scenarios and identify what to measure before estimating additional revenue.",
       companyId: "stoneco",
       scenario:
         "You're the growth analyst at StoneCo, the Brazilian merchant-payments and fintech platform for SMBs, forecasting whether switching a payments-analytics add-on from standard freemium to a 30-day reverse trial is worth the engineering cost.",
@@ -3743,14 +3743,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Row 1, current: 4,000 signups x 3.2% = 128 paid customers/month",
             "Row 2, conservative reverse trial: 4,000 x 15% = 600 paid customers/month, a 472-customer lift",
             "Row 3, optimistic reverse trial: 4,000 x 30% = 1,200 paid customers/month, a 1,072-customer lift",
-            "Flag that the forecast assumes 90-day retention holds steady; the lesson warns reverse-trial converts can churn faster if they converted from loss aversion rather than genuine fit",
-            "Recommend using Row 2 (conservative) for any resourcing decision, and instrumenting 90-day retention from week one of rollout",
+            "Flag the equal-retention assumption and compare day-90 paid accounts per eligible signup before forecasting retained revenue.",
+            "Compare both scenarios with a measured pilot before committing resources and instrument 90-day retention from launch.",
           ],
           outputSample:
             "Fictional forecast (n=4,000 signups/mo)\nCurrent (3.2%): 128 paid/mo\nIllustrative trial (15%): 600 paid/mo (+472)\nIllustrative trial (30%): 1,200 paid/mo (+1,072)\nCompare day-90 paid accounts per eligible signup before estimating retained revenue.",
           healthy: "Treat 15% and 30% as illustrative scenarios. Base the resourcing decision on measured results or a clearly justified range.",
           unhealthy: "Approve spending based on the 30% scenario without testing conversion or retained use.",
-          interpret: "A 472-customer conservative lift already justifies most reverse-trial engineering costs; the real open question is whether those converts stay, not whether they convert.",
+          interpret: "The 472 additional conversions depend on the 15% assumption. Measure conversion and retention, then use contribution margin and implementation cost to assess the investment.",
           soWhat: [
             { symptom: "Forecast relies on an untested conversion assumption", action: "Test a comparable signup cohort before committing resources", effort: "30 min" },
             { symptom: "No retention instrumentation planned for the rollout", action: "Add a 90-day retention cohort comparison to the launch checklist before shipping", effort: "dev ticket" },

@@ -492,7 +492,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "sea-limited",
     "conceptsCovered": [
       "Performance Max minimum creative input requirements",
-      "Learning-phase budget math (50 conversions in 7 days)"
+      "Projecting weekly conversions at a target CPA"
     ]
   },
   {
@@ -3022,7 +3022,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "nubank",
     "conceptsCovered": [
       "The Anatomy of a High-Converting Value Prop",
-      "The 5-Second Test: Your Only Objective Measure"
+      "The 5-Second Test"
     ]
   },
   {

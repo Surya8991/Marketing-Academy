@@ -1794,12 +1794,12 @@ export const QUIZZES: Record<string, Quiz[]> = {
       question: "What does the lesson say about surprises in a performance review?",
       options: [
         "Surprises are a normal and acceptable part of any review",
-        "If a review contains a surprise, that is a manager failure, since difficult feedback belongs in the 1:1 months earlier",
+        "Raise performance concerns as they become clear in regular one-to-ones",
         "Surprises should be saved for the review to maximize impact",
         "Only positive surprises should be avoided in reviews",
       ],
       correct: 1,
-      explanation: "The lesson states that a review should never be the first time someone hears difficult feedback; if it contains a surprise, that reflects a manager failure, not an employee failure.",
+      explanation: "Feedback in regular one-to-ones gives employees time to share context and act before the formal review.",
     },
     {
       question: "What pitfall does the lesson describe as the 'creative-work measurement trap'?",
@@ -6203,7 +6203,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "An editorial calendar is defined by commitment and workflow. It requires a specific publish date (a deadline), one named owner (accountability), and a status (transparency) so the team knows the progress of each piece.",
     },
     {
-      question: "Why does the lesson recommend planning in 12-week blocks and reserving 20-30% of calendar slots as reactive buffers?",
+      question: "What is the purpose of leaving some slots unassigned in the editorial calendar?",
       options: [
         "To ensure that the content team has enough time to take vacations during the quarter",
         "Because search algorithms penalize sites that publish more than 12 posts per month",
@@ -6211,7 +6211,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "To force the sales and product teams to submit all of their content requests at the beginning of the year",
       ],
       correct: 2,
-      explanation: "A 12-week (one quarter) block is long enough for strategic campaigns but short enough to adapt to changes. Reserving 20-30% of the calendar as a buffer gives the team permission to act on unexpected events without breaking the schedule.",
+      explanation: "Open slots let the team respond to timely requests or changes while keeping planned work visible. Choose the size of the buffer based on actual demand.",
     },
     {
       question: "What is the purpose of the weekly 30-minute review ritual in editorial management?",
@@ -6929,7 +6929,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Shortening the headline to fit within the 40-character truncation limit on mobile search results.",
       ],
       correct: 0,
-      explanation: "'Best Hotels' is a generic brand claim, while 'Hotels Near You' mirrors what a mobile searcher is actually thinking ('where can I stay near here?'). For search ads, matching the query's implied intent beats abstract quality claims.",
+      explanation: "The hypothetical headline mirrors the location intent expressed in the search query. Compare performance against the existing ad before drawing a conclusion.",
     },
   ],
 
@@ -7827,7 +7827,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "An effective friction audit combines funnel drop-off metrics (quantitative data showing 'where' the traffic is dropping) with observational techniques like session recordings and exit surveys (qualitative research revealing 'why' they are leaving) to determine the exact usability bottlenecks.",
     },
     {
-      question: "What did the Expedia and Harrods case studies demonstrate about checkout form usability issues?",
+      question: "What can prevent a shopper from completing a checkout form?",
       options: [
         "An error shown out of view or a confusing optional field can prevent shoppers from completing a purchase",
         "Forms must always have at least 11 fields to collect high-quality B2B marketing data",
@@ -7835,7 +7835,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Checkout forms should be optimized for desktop only, as mobile visitors rarely purchase online",
       ],
       correct: 0,
-      explanation: "Expedia's account describes a confusing field. Harrods' vendor describes a payment error rendered out of view.",
+      explanation: "Test the checkout with and without optional values, and verify that shoppers can see and correct validation errors.",
     },
     {
       question: "Under what circumstance can introducing friction into a user flow actually be beneficial?",
@@ -20139,15 +20139,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "High CTR means the ad is working - it generates clicks. Low conversion means the landing page doesn't fulfil the promise of the ad. The fix is post-click experience, not the ad itself.",
     },
     {
-      question: "Per the lesson, why should an advertiser hold off on switching to Target CPA bidding if their account has fewer than 30 conversions in the past 30 days?",
+      question: "Why might an advertiser with fewer than 30 recent conversions use a longer window to evaluate a Target CPA test?",
       options: [
         "Target CPA is only available to accounts spending over $50,000 per month.",
-        "Google's automated bidding algorithm needs enough conversion data to optimize effectively, so manual CPC or Maximize Clicks is more predictable until that volume builds up.",
+        "Sparse recent conversions make measured CPA less stable, so a longer window can give a more reliable read.",
         "Google disables Target CPA entirely for any account under 6 months old.",
         "Target CPA can only be used alongside broad match keywords, never exact or phrase match.",
       ],
       correct: 1,
-      explanation: "Automated bidding strategies learn from historical conversion data. With fewer than 30-50 conversions a month, the algorithm has too little signal to set bids well, so the lesson recommends manual CPC (or Maximize Clicks to build traffic first) until enough data accumulates.",
+      explanation: "Google recommends evaluating Smart Bidding over a period with at least 30 conversions, or 50 for Target ROAS. Those figures guide evaluation and do not set a universal eligibility threshold.",
     },
   ],
 
@@ -24403,7 +24403,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Number of qualified leads handed to sales",
       ],
       correct: 2,
-      explanation: "RevOps shifts marketing accountability to pipeline influenced, customer acquisition cost, and CAC payback period, metrics that require deals to actually close, making them harder to game than volume-based lead counts.",
+      explanation: "Pipeline influenced tracks opportunities, including open deals. CAC payback measures how long it takes to recover the cost of acquiring a customer.",
     },
     {
       question: "What does the lead-to-revenue waterfall reveal when only 5% of MQLs convert to SQLs but 30% of SQLs convert to opportunities?",
@@ -28385,15 +28385,15 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "The lesson's rule: two of three signals (velocity, spread, amplification) trigger a manager review, and all three together almost always justify the full crisis response protocol.",
     },
     {
-      question: "Within what window does the lesson recommend posting a holding acknowledgement after detecting a crisis?",
+      question: "What is the lesson’s planning target for a holding acknowledgement after detecting a crisis?",
       options: [
         "Immediately, within 5 minutes, with full facts confirmed",
-        "30-60 minutes, even without full facts",
+        "Within the first hour as a planning target, with verified details and a time for the next update",
         "24 hours, after legal review is complete",
         "One week, after the story dies down naturally",
       ],
       correct: 1,
-      explanation: "The lesson recommends posting a short, human holding statement within 30-60 minutes even without full facts, since waiting for a perfect statement costs more than posting an honest, incomplete one.",
+      explanation: "Use the first hour as a planning target. Acknowledge the issue with what you can verify, identify what remains uncertain, and set a time for the next update.",
     },
     {
       question: "What should you do after giving a time for the next crisis update?",
@@ -28475,7 +28475,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
       explanation: "Phase 3 is the parallel run (2-4 weeks or longer), where new activity gets logged in both systems, giving teams a safety net against silent data loss before the final cutover.",
     },
     {
-      question: "What does the lesson identify as the most common migration mistake regarding sequencing?",
+      question: "Which sequencing mistake can leave too little time for data cleanup before a migration?",
       options: [
         "Cleaning data too early, before the new tool is even selected",
         "Starting with the software choice and contract first, then treating data cleanup as an afterthought once the deadline is already fixed",
@@ -30336,10 +30336,10 @@ export const QUIZZES: Record<string, Quiz[]> = {
 
   "pr-communications/b2b-pr-strategy": [
     {
-      question: "Why does trade press typically outperform consumer press for B2B lead generation?",
-      options: ["Trade outlets have larger total circulation", "Trade readers are almost entirely decision-makers with budget authority", "Trade press is cheaper to pitch", "Consumer press never covers technology companies"],
+      question: "Why might a trade publication be a good fit for a B2B pitch?",
+      options: ["Trade outlets always have larger total circulation", "A trade outlet can reach people who follow the industry and care about the topic", "Trade press is always cheaper to pitch", "Consumer press never covers technology companies"],
       correct: 1,
-      explanation: "Trade press reaches a narrower but far more relevant audience: most readers hold budget authority or influence over the exact problem the company solves, unlike a general consumer audience.",
+      explanation: "Check which industries, roles and topics the publication serves. A niche outlet can reach relevant buyers and practitioners even with a smaller circulation.",
     },
     {
       question: "How could a team check whether trade coverage actually helps buyers?",
@@ -30368,7 +30368,7 @@ export const QUIZZES: Record<string, Quiz[]> = {
         "Trade publications only accept press releases, not original reporting",
       ],
       correct: 1,
-      explanation: "Because trade readers already know the basics (what a bill of lading is, for example), the story can go straight to the mechanism, like a routing algorithm cutting transit time by 14%, which is exactly the depth a B2B buyer needs to move toward considering a vendor.",
+      explanation: "A specialized audience may already know industry terms, so the article can spend more time on the mechanism and the evidence.",
     },
   ],
 

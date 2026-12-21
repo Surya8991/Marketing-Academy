@@ -1794,7 +1794,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Reporting trend lines instead of single-wave snapshots",
           lessonAnchor: "step-5-report-trends-not-snapshots",
           theoryRecap:
-            "The lesson's Step 5 is explicit: a single wave number means nothing on its own. A consideration score only becomes actionable once you can see it move against a competitor's score over at least three waves.",
+            "A single wave can establish a baseline. Compare waves with the same questions and screening, and check sample precision before interpreting a change against a competitor.",
           question:
             "Below are four quarterly waves for Zendesk vs. Freshdesk and Intercom, aided awareness through preference. Which stage is actually breaking down, and is it real or noise?",
           toolName: "Google Sheets",
