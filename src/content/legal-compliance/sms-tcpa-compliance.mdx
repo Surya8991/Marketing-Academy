@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "TCPA and SMS Marketing: Consent Rules That Carry Real Fines",
   level: "Beginner",
-  summary: "How the Telephone Consumer Protection Act governs marketing texts, why 'just add a checkbox' is not enough, and what the 2025 opt-out changes mean for your SMS program.",
+  summary: "How the Telephone Consumer Protection Act governs marketing texts, when written consent applies, and how to process opt-outs under the FCC's current rules.",
 };
 
 <Callout type="warning">
@@ -14,7 +14,7 @@ The Telephone Consumer Protection Act (TCPA) and [FCC rules](https://www.law.cor
 
 People may bring private actions for certain violations. Whether a claim succeeds depends on the provision and the facts.
 
-For a [qualifying claim under Section 227(b)](https://www.law.cornell.edu/uscode/text/47/227?qt-us_code_temp_noupdates=0), damages can be actual loss or $500 per violation, whichever is greater. A court can increase the award up to threefold for knowing or willful conduct.
+For a [qualifying claim under Section 227(b)](https://www.law.cornell.edu/uscode/text/47/227), damages can be actual loss or $500 per violation, whichever is greater. A court can increase the award up to threefold for knowing or willful conduct.
 
 For example, 100 qualifying violations at $500 each would total $50,000 before any increase. That calculation assumes the violations have been established.
 
@@ -22,7 +22,7 @@ For example, 100 qualifying violations at $500 each would total $50,000 before a
 The [Eleventh Circuit’s January 2025 ruling](https://media.ca11.uscourts.gov/opinions/pub/files/202410277.pdf#page=3) vacated the FCC’s new one-to-one consent restrictions. It did not remove the underlying consent rules.
 </Callout>
 
-One bad list import or a lagging opt-out process can turn into a seven-figure problem fast. Let's break down what the law actually requires.
+Start with what the recipient authorized, then trace how that permission reaches the campaign list.
 
 ## When a marketing text needs written consent
 
@@ -31,10 +31,10 @@ For covered automated marketing texts to wireless numbers, obtain **prior expres
 For a practical signup flow, check three things.
 
 - Obtain a signed agreement authorizing the relevant seller to send covered marketing messages to the specified number. A dedicated, unchecked box with clear terms can help document an electronic signature.
-- Disclose the use of automated technology. Explain the message type and expected frequency.
+- Disclose the use of covered automated technology clearly. As a practical step, explain the message type and expected frequency.
 - It explicitly says **consent is not a condition of purchase**. You cannot require someone to accept marketing texts to complete a transaction.
 
-A footer line that says 'by continuing you agree to receive texts' does not meet this bar. Neither does consent collected for one purpose (say, delivery alerts) and quietly reused for promotions later, that is a completely different consent and needs its own opt-in.
+Review the actual agreement before changing how you use the number. Permission for delivery alerts alone does not authorize covered automated marketing.
 
 <Callout type="tip">
 Keep a timestamped record of every opt-in: the exact language shown, the date, the source (web form, keyword, point of sale), and the phone number. When a lawsuit lands two years later, that record helps establish what the person authorized.
@@ -44,26 +44,26 @@ Good consent capture is half the job. The other half is what happens when someon
 
 ## The 2025 opt-out overhaul
 
-The FCC’s 2025 changes clarified how people can revoke consent for covered calls and texts. Build a process that accepts reasonable requests even when they arrive outside your messaging platform.
+The FCC changed the rules again [effective November 25, 2026](https://www.federalregister.gov/d/2026-21821). For covered calls and texts, a sender can designate an exclusive method permitted by the rule if it clearly discloses the method in the message.
 
-- Accept reasonable methods of revocation. Route requests from support staff to the suppression system.
-- Standard opt-out keywords you must always honor: **STOP, quit, end, revoke, opt out, cancel, unsubscribe**.
+- If you designate reply-text opt-out as exclusive, disclose at least one keyword in each text and process all seven: **STOP, quit, end, revoke, opt out, cancel, unsubscribe**.
+- If you designate no exclusive method, process requests made by any reasonable means. Route requests from customer support to your suppression system.
 - Honor the request within a reasonable time, no more than **10 business days** after receipt.
-- Record the scope and timestamp. Stop the affected campaign and verify downstream vendors received the request.
+- Record the scope and timestamp. A revocation in response to marketing covers future covered marketing calls and texts from that sender. Verify that downstream vendors received the request.
 
-Test this with a synthetic contact. Have support record a plain-language request to stop promotions and confirm the next campaign excludes the number.
+Test this with a synthetic contact. Submit a request through the disclosed method, then check that the number is excluded from every affected marketing campaign.
 
-If your platform's opt-out handling lives in a spreadsheet someone updates weekly, you are already out of compliance with the 10-day window. Build it into your SMS tool's automated suppression list instead.
+A weekly spreadsheet update can leave an opted-out person on a list used for an intervening send. Apply suppression before export and again at send time.
 
 <Callout type="info">
 An informational delivery alert can require ordinary prior express consent even when written marketing consent is unnecessary. Adding an offer may change the classification, so separate promotional and service messages.
 </Callout>
 
-Opt-outs are the most litigated failure point, but timing and frequency create risk too.
+Test both suppression and scheduling before you launch.
 
 ## Quiet hours, frequency, and the audit habit
 
-The federal telephone solicitation window generally runs from **8 a.m. to 9 p.m. at the recipient’s location**. Apply stricter state or provider limits where relevant and avoid scheduling from area codes alone.
+The [federal solicitation rule](https://www.law.cornell.edu/cfr/text/47/64.1200#c_1) generally prohibits covered telephone solicitations before **8 a.m.** or after **9 p.m.** at the recipient’s location. Apply stricter state or provider limits where relevant and avoid scheduling from area codes alone.
 
 Beyond timing, a few habits keep programs out of trouble:
 
@@ -72,7 +72,7 @@ Beyond timing, a few habits keep programs out of trouble:
 - **Segment by time zone**, not just by area code, since mobile numbers travel with people.
 - **Verify consent records.** A purchased number alone doesn't establish permission for your campaign.
 
-None of this requires exotic tooling, most reputable SMS platforms (Twilio, Attentive, Klaviyo, EZ Texting) build STOP handling and quiet-hours logic in by default. Your job is to not override it and to keep proof that consent was real.
+Verify which opt-out methods and quiet-hours settings your provider supports. Test the settings on your actual sending configuration.
 
 <VerticalFlow
   title="Managing SMS consent"
@@ -80,8 +80,8 @@ None of this requires exotic tooling, most reputable SMS platforms (Twilio, Atte
   nodes={{
     "A": "Get opt-in\nUnbundled checkbox",
     "B": "Send only what was disclosed",
-    "C": "Watch for opt-out\nAny reasonable method",
-    "D": "Suppress within 10 business days",
+    "C": "Monitor applicable opt-out routes",
+    "D": "Suppress promptly within applicable limits",
     "E": "Audit consent records\nQuarterly"
   }}
   edges={[
@@ -95,8 +95,22 @@ None of this requires exotic tooling, most reputable SMS platforms (Twilio, Atte
 
 Treat consent as a living record, not a one-time checkbox, and the TCPA becomes a manageable compliance task instead of a lawsuit waiting to happen.
 
+## Frequently Asked Questions
+
+### Does an SMS marketing checkbox establish written consent on its own?
+
+The signed agreement must identify the seller, phone number and covered marketing, clearly disclose covered automated technology and state that consent is optional for purchase.
+
+### Can SMS senders direct consumers to a designated opt-out method?
+
+For covered messages, the FCC allows a permitted exclusive method when properly disclosed. Without one, the sender must process revocations made by any reasonable means.
+
+### How quickly do covered revocations need to be processed?
+
+Process them within a reasonable time after receipt, with a federal maximum of ten business days for requests governed by these provisions.
+
 <ResourceList resources={[
-  { title: "FCC: The TCPA's New Opt-Out Rules Take Effect April 11, 2025", url: "https://www.bclplaw.com/en-US/events-insights-news/the-tcpas-new-opt-out-rules-take-effect-on-april-11-2025-what-does-this-mean-for-businesses.html", type: "article", free: true },
+  { title: "FCC: 2026 final consent revocation rule", url: "https://www.federalregister.gov/d/2026-21821", type: "docs", free: true },
   { title: "TCPA Compliance SMS Checklist for 2025, Voxie", url: "https://www.voxie.com/blog/tcpa-compliance-checklist-sms/", type: "article", free: true },
   { title: "How to Get Legal Consent for SMS Marketing, TermsFeed", url: "https://www.termsfeed.com/blog/sms-marketing-consent/", type: "article", free: true },
   { title: "TCPA Lawsuits on the Rise in 2025, CompliancePoint", url: "https://www.compliancepoint.com/marketing-compliance/tcpa-lawsuits-on-the-rise-in-2025/", type: "article", free: true },

@@ -19,7 +19,7 @@ Your pricing page has a button labeled “Continue.” Does it open a trial, ask
 
 A [call-to-action](/learn/copywriting/cta-copy) (CTA) button is the threshold moment on a marketing page: the instant a visitor decides to act or leave. Button science is the discipline of testing every variable that affects that decision, including copy, color, size, placement, and surrounding context.
 
-Think of a button as a door. The copy is the sign on the door ("Enter" vs. "Claim Your Free Seat"). The color determines whether anyone notices the door. The size and placement decide whether the door is easy to reach. Most marketers repaint the door when they should be rewriting the sign.
+Use the label to explain the action. Then check whether the contrast, size and placement let visitors identify and use the control.
 
 Start with the outcome that matters. A button that attracts extra clicks but fewer paid orders needs another look.
 
@@ -52,7 +52,7 @@ Start with the clearest observed problem. If a button is hard to reach with a th
     "G": "Step 3: Verify size and tap targets",
     "H": "Measure target area and spacing",
     "I": "Step 4: Check placement",
-    "J": "Above fold for simple offers / below explanation for complex offers",
+    "J": "Place action where users have enough information",
     "K": "Run A/B test on single variable",
     "L": "Evidence of a worthwhile improvement?",
     "M": "Review guardrails before rollout",
@@ -98,7 +98,7 @@ Start by measuring whether people can read and locate the control.
 
 ### Step 3: Size and Touch Targets
 
-Size communicates importance and determines usability.
+Measure the area that accepts the input and check how close it is to other controls.
 
 - [WCAG 2.2 Level AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) generally requires a pointer target of at least **24 by 24 CSS pixels**, with defined exceptions including sufficient spacing.
 - The [enhanced Level AAA criterion](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) uses **44 by 44 CSS pixels**, also with exceptions.
@@ -120,7 +120,7 @@ The "fold" is not a fixed line. Different devices, screen resolutions, browser t
 
 ### Supporting Factors
 
-Beyond the four primary variables, these secondary factors move the needle:
+Review nearby content and competing actions.
 
 - **Whitespace:** Surrounding a button with generous negative space increases visual salience. A button packed into dense content competes with everything around it.
 - **Deadlines.** State the actual closing date if one exists.
@@ -131,7 +131,7 @@ Beyond the four primary variables, these secondary factors move the needle:
 
 ### HubSpot and personalized buttons
 
-In an article updated in September 2025, [HubSpot reported](https://blog.hubspot.com/marketing/personalized-calls-to-action-convert-better-data) that personalized CTAs converted 202% better than basic ones in its comparison of more than 330,000 CTAs over six months. That figure describes its sample.
+In an article updated on September 26, 2025, [HubSpot reported](https://blog.hubspot.com/marketing/personalized-calls-to-action-convert-better-data) that personalized calls to action converted 202% better than basic ones in its comparison of more than 330,000 CTAs over six months. The update date does not establish when the data was collected, and the result is an attributed comparison.
 
 <Callout type="example">
 Imagine a new visitor sees “Start free trial” while someone with an existing account sees “Resume setup.” Compare alternative labels within each audience because the two groups already have different reasons to click.
@@ -139,7 +139,7 @@ Imagine a new visitor sees “Start free trial” while someone with an existing
 
 ### Testing copy and color together
 
-Suppose your new checkout button replaces “Continue” with “Review order” and changes from pale gray to dark blue. A comparison with the old button can estimate the effect of the whole redesign.
+Suppose your new checkout button replaces “Continue” with “Review order” and changes from pale gray to dark blue. A randomized comparison with the old button can estimate the effect of the whole redesign.
 
 To isolate the wording, give both versions the same accessible color. Then vary only the label and measure completed orders as well as clicks.
 
@@ -167,6 +167,20 @@ Keep wording and visual treatment consistent. Compare registrations per eligible
 - Verify text contrast, clickable area, spacing and keyboard focus.
 - Choose placement based on the information visitors need.
 - Plan the sample and success metric before comparing designs.
+
+## Frequently Asked Questions
+
+### What should a call-to-action button say?
+
+Use words that describe the next action. Say Review order when a review screen follows and Place order when the click submits the order.
+
+### How large should a button’s tap target be?
+
+WCAG 2.2 Level AA generally uses 24 by 24 CSS pixels, with exceptions such as sufficient spacing. The enhanced Level AAA criterion uses 44 by 44 CSS pixels, also with exceptions.
+
+### What should I measure in a button test?
+
+Track clicks and the intended completed action, such as purchases or trial registrations. Use eligible visitors as the denominator for both rates.
 
 <ResourceList resources={[
   { title: "HubSpot: Personalized CTAs Convert 202% Better", url: "https://blog.hubspot.com/marketing/personalized-calls-to-action-convert-better-data", type: "article", free: true, note: "Original HubSpot research on CTA personalization across 330,000 CTAs" },

@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "SEO for Multi-Location and Franchise Businesses",
   level: "Advanced",
-  summary: "Rank dozens of locations without your own pages competing against each other.",
+  summary: "Build useful branch pages and manage profiles across a multi-location business.",
   category: "seo",
   slug: "multi-location-franchise-seo",
   relatedConcepts: ["local-seo", "technical-seo", "schema-structured-data"],
@@ -15,11 +15,9 @@ This lesson assumes you have already read [Local SEO](/learn/seo/local-seo), whi
 
 ## Quick Summary
 
-- Multi-location sites face a unique risk: your own location pages can cannibalize each other if they are too similar, Google treats near-duplicate pages as competing signals rather than 40 separate ranking opportunities.
-- A recent analysis of 847 multi-location campaigns found 73% of businesses inadvertently created [duplicate content](/learn/seo/duplicate-thin-content) issues, and 68% used templated location pages with almost no differentiation beyond the city name (BiziQ, 2026).
-- Managing dozens or hundreds of Google Business Profiles requires bulk tools and a clear verification and ownership process, not manual profile-by-profile management.
-- Franchises face a structural tension: corporate wants consistent branding and centralized control, local franchisees want to rank in their specific neighborhood, both goals can conflict.
-- AI answer engines are now a real local discovery channel: consumers using ChatGPT to find local businesses grew from 6% in January 2025 to 45% in January 2026 (BiziQ, 2026), location pages need to be genuinely informative enough for AI systems to cite them.
+- Give each location page enough information to help a customer plan a visit. [Google’s spam policies](https://developers.google.com/search/docs/essentials/spam-policies) describe doorway abuse, including similar city pages that funnel visitors to one destination.
+- Use [Business Profile business groups](https://support.google.com/business/answer/6085339) to share access across a network.
+- Agree which fields corporate and local teams own.
 
 ---
 
@@ -37,17 +35,17 @@ This lesson assumes you have already read [Local SEO](/learn/seo/local-seo), whi
   source="https://www.oneupweb.com/case-studies/franchise-local-homepages/"
 />
 
-Here is the mistake almost every multi-location business makes at least once. You build one location page template, then generate 40 copies by swapping the city name and address.
+Imagine building one template and making 40 copies by swapping the city name and address.
 
 The pages read: "Welcome to [Business Name] in [City]. We offer the best [service] in [City]. Visit us today!" Every other sentence is identical across all 40 pages.
 
-Google's quality systems are built to detect exactly this pattern. A business with 40 nearly-identical pages is not publishing 40 ranking opportunities, it is publishing 40 thin pages that compete with each other and collectively rank worse than a single well-optimized page would.
+Ask whether readers can use the page to find the right entrance, check the services offered or book at that specific branch.
 
 <Callout type="warning">
-**Near-duplicate location pages don't just fail to rank, they actively cannibalize each other.** When Google sees two of your own pages targeting overlapping intent with near-identical content, it has to choose which one to show, and often suppresses both in favor of a competitor with one genuinely useful page. Thin location pages are a liability, not neutral filler.
+Pages created for separate cities that funnel people to the same destination can raise doorway concerns. Give each page a task tied to the branch it represents.
 </Callout>
 
-The fix is not writing more words per page. It is writing **different** words: content that could only be true of that specific location.
+Add the details a visitor could actually use at that branch.
 
 ---
 
@@ -76,7 +74,7 @@ A location page template should have a fixed structure with variable, genuinely 
     "G": "Local reviews",
     "H": "Local FAQs",
     "I": "Consistent brand experience",
-    "J": "Unique ranking signal"
+    "J": "Useful branch details"
   }}
   edges={[
     ["A","B"],
@@ -95,7 +93,7 @@ A location page template should have a fixed structure with variable, genuinely 
   ]}
 />
 
-Aim for at least 150-200 words of content per location page that literally cannot be copy-pasted onto any other page in your network. If a competitor or an SEO auditor could swap two of your location pages and not notice, Google's algorithms will notice.
+Use questions that come up at the location as a checklist. A parking detail or a schedule can do more for a visitor than a paragraph about the brand.
 
 ---
 
@@ -105,24 +103,23 @@ Aim for at least 150-200 words of content per location page that literally canno
   concept="Bulk listing management and duplicate-listing cleanup across a large multi-location network"
   companyName="Sixt"
   where="1,312 owned locations and 400 franchise locations across Sixt's global car rental network"
-  why="Managing that many individual Google Business Profile listings one login at a time was not operationally viable, and duplicate or inconsistent listings were splitting ranking signal across locations"
-  what="Sixt centralized location data management on Yext, syncing hours, categories, and attributes across Google, Apple Maps, Bing, and Facebook from one dashboard instead of manual per-location logins"
-  benefit="Google Customer Actions, clicks, calls, and driving-direction requests from Google listings, increased 29% over the prior year within six months of launch"
+  why="Wanted a central source for publishing branch information"
+  what="Sixt managed branch information across platforms through Yext"
+  benefit="Yext reported 29% more Google Customer Actions than in the previous year during the first six months"
   timeframe="First 6 months after launch"
-  date="2017"
   source="https://www.yext.com/customers/sixt"
 />
 
-A single-location business claims and optimizes one Google Business Profile manually. A franchise with 200 locations cannot do this one profile at a time, the operational overhead alone would consume a full-time team.
+Review who verifies and edits profiles and how corrections reach each branch.
 
 **What changes at scale:**
 
-- **Bulk location management**: Google Business Profile supports a "Business Manager" structure where a parent organization manages many locations under one account, with bulk editing for hours, categories, and attributes.
+- **Bulk location management.** Use a business group to share access to a group of profiles.
 - **Ownership and access tiers**: corporate needs edit access for brand-critical fields (business name, category, official hours), while local managers need control over photos, posts, and Q&A responses specific to their location.
-- **Duplicate and fake listing monitoring**: at scale, competitors or confused customers create duplicate GBP listings for individual locations far more often, these actively steal ranking signal from your real listing and must be reported and merged.
+- **Duplicate profiles.** Investigate when two profiles appear to represent the same business at the same address.
 - **Consistent review response cadence**: 200 locations generating reviews daily need either a dedicated response team or a documented, on-brand response template system, inconsistent response quality across locations damages trust at the network level.
 
-Tools built specifically for this scale, like Yext, BrightLocal Enterprise, or Uberall, sync location data across GBP, Apple Maps, Bing Places, and major directories from one dashboard instead of hundreds of manual logins.
+If you use a listings vendor, confirm which fields and directories it supports.
 
 ---
 
@@ -133,7 +130,7 @@ This is the problem unique to franchises that single-location businesses never f
 Corporate wants: consistent brand voice, centralized control over messaging and legal compliance, and a unified domain authority strategy. The local franchisee wants: their specific store to rank #1 for their neighborhood, control over local promotions, and credit for the reviews and reputation they personally built.
 
 <Callout type="example">
-**A common conflict, resolved.** A regional gym franchise found that its 60 locations were competing against each other in search results because corporate had built every location page on an identical template with zero local input. After giving local managers edit access to a "local highlights" section (class schedules, trainer bios, community events) while keeping brand elements locked at the corporate level, non-brand local search visibility across the network increased by 34% over two quarters, according to a 2025 case study reported by Vendasta. The fix was not more control in either direction, it was a clear division of what each party owned.
+**Hypothetical example.** A gym franchise lets local managers publish class schedules and trainer bios while corporate owns logos and legal language. The local managers check schedules each week so visitors can rely on the timetable.
 </Callout>
 
 The practical solution is a **content ownership matrix**: define explicitly which fields corporate controls (brand name, logo, core service descriptions, legal disclaimers) and which fields local owners control (local promotions, community involvement, staff bios, location-specific FAQs). Document this once, and revisit it as the network grows.
@@ -144,29 +141,34 @@ The practical solution is a **content ownership matrix**: define explicitly whic
 
 A few technical details matter more once you have dozens of location pages instead of one:
 
-- **LocalBusiness schema on every page**, with the correct `@id` unique to that location, prevents Google from confusing which schema belongs to which physical address.
-- **Self-referencing canonical tags** on each location page confirm to Google that page is not a duplicate of another location, even if the template looks similar.
-- **A location page hub** (a `/locations/` directory page linking to every individual page) helps Google discover and crawl all location pages efficiently, especially past 50+ locations.
-- **Sitemap segmentation** by region for very large networks (500+ locations) keeps individual sitemap files under recommended size limits and speeds up re-crawling after updates.
+- **LocalBusiness markup.** Follow [Google’s LocalBusiness guidance](https://developers.google.com/search/docs/appearance/structured-data/local-business) to describe the specific business at that address.
+- **Self-referencing canonical tags.** Identify the preferred URL for each distinct branch page. Google can still choose its own canonical.
+- **Location hub.** Link from the location directory to the individual branch pages.
+- **Sitemap organization.** Group URLs by region if that makes it easier for your team to monitor them.
 
 ---
 
 ## Key Takeaways
 
-- Templated location pages with only the city name changed are the single most common and most damaging mistake in franchise SEO, they cannibalize each other instead of ranking.
-- Every location page needs 150-200+ words of content that is genuinely unique to that address: local team, local services, local reviews, local FAQs.
-- Bulk Google Business Profile management tools are not optional past roughly 10-15 locations, manual management does not scale and duplicate listings will erode your visibility.
-- Resolve the corporate-vs-local tension explicitly with a content ownership matrix rather than letting it play out as an ongoing turf war.
-- AI answer engines are now a meaningful local discovery channel, write location pages informative enough that an AI system would want to cite them, not just thin enough to rank in classic search.
+- Give each branch page the details a visitor needs to book or plan a visit.
+- Use business groups when several staff members need profile access.
+- Agree which page fields local teams can edit.
+
+## Frequently Asked Questions
+
+### Can branches share a page template?
+
+Yes. Keep navigation and branding consistent and add accurate details about hours, services and directions for the individual branch.
+
+### How can staff share profile access?
+
+Use a Business Profile business group and assign access to the staff who manage the profiles.
+
+### What goes in a content ownership matrix?
+
+List the page fields and assign each an owner. Corporate might own brand language while local staff own schedules.
 
 <ResourceList resources={[
-  {
-    title: "Multi-Location SEO Statistics 2026, BiziQ",
-    url: "https://biziq.com/blog/multi-location-seo-statistics/",
-    type: "article",
-    note: "Source of the duplicate content and AI local search adoption statistics cited in this lesson, updated for 2026.",
-    free: true,
-  },
   {
     title: "Franchise SEO, The Complete 2026 Playbook, Vendasta",
     url: "https://www.vendasta.com/blog/franchise-seo/",
@@ -238,5 +240,5 @@ A few technical details matter more once you have dozens of location pages inste
 ## Related Concepts
 
 - [Local SEO](/learn/seo/local-seo), the single-location fundamentals (Google Business Profile, NAP, reviews) that every location in your network still needs individually.
-- [Technical SEO](/learn/seo/technical-seo), crawlability and sitemap structure become critical once your site has 50+ near-identical templated pages to manage.
+- [Technical SEO](/learn/seo/technical-seo) covers crawlability and sitemap organization.
 - [Schema and Structured Data](/learn/seo/schema-structured-data), per-location LocalBusiness schema with unique identifiers prevents Google from confusing which data belongs to which address.

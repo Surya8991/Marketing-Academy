@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "30-day-marketing-roadmap",
+    "seconds": 501,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "Set up your month",
+        "start": 51.99
+      },
+      {
+        "title": "How to spend each session",
+        "start": 87.65
+      },
+      {
+        "title": "Days 1–7 · Decide who you want to reach",
+        "start": 152.03
+      },
+      {
+        "title": "Days 8–14 · Choose where the invitation belongs",
+        "start": 227.07
+      },
+      {
+        "title": "Days 15–21 · Make an invitation someone can use",
+        "start": 296.91
+      },
+      {
+        "title": "Days 22–28 · Work out what happened",
+        "start": 377.89
+      },
+      {
+        "title": "Days 29–30 · Hand over your recommendation",
+        "start": 464.96
+      }
+    ],
+    "sourceHash": "b02d711b1a804d434c21a915b1f583e747094e21280d8eda54735b75923d060c",
+    "audioHash": "d738ef04e3aed1cf095e4267c66338df22d6d789e84858fc2bac6043ebd8e4c1"
+  },
+  {
+    "slug": "marketing-portfolio-without-experience",
+    "seconds": 425,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "Choose a task someone would pay you to do",
+        "start": 50.65
+      },
+      {
+        "title": "Write the brief before you design anything",
+        "start": 122.48
+      },
+      {
+        "title": "Show the work at reading size",
+        "start": 169.71
+      },
+      {
+        "title": "Explain the choice that matters most",
+        "start": 256.78
+      },
+      {
+        "title": "Give the reader a way to judge the revision",
+        "start": 288.88
+      },
+      {
+        "title": "Package the sample for an application",
+        "start": 375.69
+      }
+    ],
+    "sourceHash": "9da23afa8ab039ddbad4e562ff3fbe29400e0aa1033cbb2e45379259825860a4",
+    "audioHash": "e8ba1dc9029a540e63df54a7bff155458091f722faa9ac6e0a107e0a0a96bba2"
+  },
+  {
+    "slug": "measure-ai-search-visibility",
+    "seconds": 430,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "Choose a decision before you collect numbers",
+        "start": 65.34
+      },
+      {
+        "title": "Make a spreadsheet you could hand to a colleague",
+        "start": 142.82
+      },
+      {
+        "title": "Read the overlap before celebrating a percentage",
+        "start": 227.51
+      },
+      {
+        "title": "Compare your sample with real search activity",
+        "start": 301.67
+      },
+      {
+        "title": "Choose the next edit",
+        "start": 384.47
+      }
+    ],
+    "sourceHash": "87a507b01d8398e7c9c5666355b8bd53831ffddfd9abdd306c2b54cb7122ebc9",
+    "audioHash": "88ef3d47e4ffff06c51b1d549af5af234c3626302a2c949cacfce13ab51d1dba"
+  },
+  {
+    "slug": "run-a-geo-audit",
+    "seconds": 477,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "1. Write the answer you expect to find",
+        "start": 99.49
+      },
+      {
+        "title": "2. Check what a search system can access",
+        "start": 141.08
+      },
+      {
+        "title": "3. Run the page through the GEO Auditor",
+        "start": 194.91
+      },
+      {
+        "title": "4. Translate the six scores into questions",
+        "start": 262.04
+      },
+      {
+        "title": "5. Rewrite the passage that affects the decision",
+        "start": 344.8
+      },
+      {
+        "title": "6. Retest the claim and record the result",
+        "start": 410.25
+      }
+    ],
+    "sourceHash": "04dc7a9da68ab3c7b28f8f575ddc0df4116fdb400597b0d5b39a9fb997940149",
+    "audioHash": "3400ea4e3b1d499c1440e61472989297be26e8dd195048b190c53d71c59bc285"
+  },
+  {
+    "slug": "zero-click-content-strategy",
+    "seconds": 468,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "What the missing clicks can tell you",
+        "start": 66.91
+      },
+      {
+        "title": "Find out which questions lost traffic",
+        "start": 157.34
+      },
+      {
+        "title": "Give each page a job",
+        "start": 248.98
+      },
+      {
+        "title": "Keep the quick reference",
+        "start": 316.63
+      },
+      {
+        "title": "Combine overlapping explanations",
+        "start": 342.46
+      },
+      {
+        "title": "Build the missing step",
+        "start": 371.76
+      },
+      {
+        "title": "Decide what would earn a second Friday",
+        "start": 405.9
+      }
+    ],
+    "sourceHash": "0ab8c7374133890941087933db686e0a6412efb189bae7854d70504f1669ba15",
+    "audioHash": "229192c894d24128115d1ca43ace9f7b618a442b32d39deef2c8440d7740614f"
+  }
+]

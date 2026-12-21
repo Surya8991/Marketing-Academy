@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Attribution Models: Split One Sale Four Ways
 
-A buyer clicks a podcast link on Monday, an email on Thursday and a search ad on Friday before placing a $120 order. Keep the buyer and sale fixed. Change just the credit rule.
+Suppose a buyer clicks a podcast link on Monday, an email on Thursday and a search ad on Friday before placing a $120 order. Keep the buyer and sale fixed. Change just the credit rule.
 
 ## Where does the $120 go?
 
@@ -35,17 +35,15 @@ An attribution model is a rule for splitting credit for a conversion across the 
   where="Paid search program, brand-keyword bidding"
   why="eBay's marketing team wanted to know whether the sales its last-click reports attributed to brand-keyword paid search ads were actually incremental, or whether those ads were just intercepting shoppers who typed the brand name and would have clicked the organic listing anyway."
   what="They ran a large-scale field experiment, pausing brand-keyword paid search on Yahoo and MSN for several months while keeping Google as a control, then measured what happened to traffic and sales."
-  benefit="Almost all of the paused paid-search traffic and its attributed sales were immediately recaptured by organic search, showing near-zero true incremental value from brand-keyword ads that last-click had been crediting in full"
+  benefit="The researchers found no measurable short-term benefit from eBay’s brand-keyword ads in this test."
   timeframe="Multi-month field experiment"
   date="2012"
-  source="https://www.nber.org/system/files/working_papers/w20171/w20171.pdf"
+  source="https://faculty.haas.berkeley.edu/stadelis/Tadelis.pdf"
 />
 
-Modern buying journeys are long and noisy. Analysis cited across [attribution](/learn/analytics/attribution) vendors shows a typical retail consumer touches a brand roughly 56 times before purchase, so any single-touch model ignores about 55 of them ([Cometly](https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5)).
+Attribution splits credit among recorded interactions. A missing touch may change how the model allocates credit, so write down which channels and events your dataset covers.
 
-The tracking layer underneath is also leaking. Privacy features, ITP, ad blockers, and consent banners commonly hide 30 to 40 percent of touchpoints, which means even a sophisticated model is reasoning from a Swiss-cheese dataset ([MarketingMary](https://www.marketingmary.ai/blog/marketing-attribution-models-guide)).
-
-Google made this concrete in 2023 by deleting all rules-based models in GA4 except last-click, then in 2025 leaned harder into Data-Driven Attribution (DDA) as the default and shipped a beta conversion attribution analysis report on January 16, 2026 ([MarTech](https://martech.org/a-guide-to-attribution-models-in-ga4/), [PPC Land](https://ppc.land/google-analytics-drops-three-major-features-that-will-reshape-how-marketers-track-campaigns/)).
+[Google’s GA4 documentation](https://support.google.com/analytics/answer/10596866) says first-click, linear, time-decay and position-based models were removed in November 2023. You can still calculate those rules with path data for comparison.
 
 ## How It Works: The Five Models and What Each Lies About
 
@@ -55,49 +53,50 @@ Google made this concrete in 2023 by deleting all rules-based models in GA4 exce
   where="Google Ads campaigns, run with agency partner TeamX"
   why="Mercedes-Benz Germany's campaigns were running on last-click attribution paired with Smart Bidding, which the team suspected was underfunding channels that assisted conversions earlier in the path."
   what="They switched a set of campaigns from last-click to Google's data-driven attribution model, paired with Smart Bidding's Maximize Conversions strategy, and ran the change as a controlled experiment against the last-click setup."
-  benefit="37% increase in conversions after six weeks, at the same spend"
+  benefit="Google reports 37% more conversions after six weeks for campaigns using data-driven attribution with Maximize Conversions."
   timeframe="6-week experiment"
   date="2022"
   source="https://blog.google/products/ads-commerce/turning-data-into-results-with-data-driven-attribution/"
 />
 
-1. **First-touch.** 100 percent credit to the first known interaction. Lies about: retention, retargeting, brand campaigns, and any channel that closes deals. Useful for: pure top-of-funnel demand questions, never for budget allocation.
-2. **Last-touch (last-click).** 100 percent to the final touch. Lies about: every channel that created demand. It systematically overpays branded search and retargeting, because those are almost always the last click. Still the GA4 default for non-DDA properties.
-3. **Linear.** Equal credit to every touch. Lies about: importance. A throwaway display impression gets the same weight as a 20-minute webinar. Honest only when touches really are interchangeable, which is almost never.
-4. **Time-decay.** Exponentially more credit to touches closer to conversion. Lies about: long sales cycles. In a 90-day B2B deal, the demo-request form gets crushed by the closing-week retargeting ad. Good for short cycles, dangerous for considered purchases.
-5. **Data-driven (DDA).** Uses a Shapley-value or counterfactual model to estimate marginal contribution per channel. Lies about: confidence. DDA needs volume (GA4 historically required around 600 conversions and 400 non-converting paths in 30 days per property), and it is a black box that quietly redistributes credit when Google updates the algorithm.
+1. **First-touch and last-touch.** Assign all credit to the first or last eligible interaction. Compare the results to see which channels tend to begin or end recorded paths.
+2. **Linear.** Split credit equally across eligible interactions. Repeat clicks count separately when each remains in the path.
+3. **Position based.** Reserve specified shares for the endpoints and divide the remaining credit among middle touches.
+4. **Time-decay.** Give more weight to interactions closer to conversion. Write down how quickly the weight declines.
+5. **Data-driven.** Use observed paths and a statistical model to distribute credit. In [Google’s description](https://support.google.com/analytics/answer/10596866), the method compares converting and non-converting paths.
 
-The playbook:
+Run two rules over the same interactions and note what changes. A channel can gain reported credit while the number of orders and the underlying spend stay fixed.
 
-- Pick the model that matches the decision. Channel kill-or-scale calls need multi-touch or DDA. Creative testing inside one channel only needs last-click.
-- Run two models in parallel and look at the delta. If linear and last-click disagree by more than 25 percent on a channel, that channel is either a discovery engine or a closer, and you treat it differently.
-- Pair attribution with [incrementality](/learn/analytics/incrementality). Geo holdouts, ghost bids, and PSA tests tell you what would have happened anyway. Attribution alone cannot.
-
-<Callout type="example">
-Airbnb publicly shut down most of its brand search and paid budget in 2020 and again pressure-tested it in 2022. Last-click attribution had been crediting paid channels with conversions that were happening anyway. After the cut, direct and organic absorbed the demand and Airbnb reported it kept marketing spend roughly 50 percent below 2019 levels while traffic stayed strong, with brand-led traffic above 90 percent of total. The number on the dashboard was a lie the entire time. Source: [Airbnb Q4 2022 shareholder letter](https://news.airbnb.com/airbnb-q4-2022-and-full-year-financial-results/).
-</Callout>
+Pair attribution with [incrementality testing](/learn/analytics/incrementality) when deciding whether a channel produces additional sales. Use comparable exposed and holdout groups to estimate what would have happened without the campaign.
 
 ## Common Mistakes
 
-- Treating DDA as ground truth. It is a model trained on your leaky tracking data, not a measurement of reality.
-- Comparing channel ROAS across models without recalculating CAC payback. Switching from last-click to time-decay can move a channel from profitable to unprofitable on paper overnight.
-- Ignoring view-through and offline touches. If you do not feed CRM closed-won data back into the model, B2B attribution is fiction.
-- Letting the agency pick the model. Agencies optimize for the model that makes their channel look best.
-
-As a check on your interpretation, list [what the model leaves out](/learn/mental-models/map-is-not-territory) about the customer’s actual journey.
+- Comparing channel reports with different credit rules, lookback windows or conversion definitions.
+- Treating a lift in credited sales as evidence that the campaign caused additional sales.
+- Omitting offline interactions without noting the coverage gap.
 
 ## Key Takeaways
 
-- Every model is wrong; pick the one whose lies you can live with for the decision in front of you.
-- Run at least two models side by side and treat the disagreement as the real signal.
-- Pair attribution with incrementality testing, otherwise you are grading homework with the same pen the student used.
+- A model redistributes credit for the same conversion according to its rules.
+- Explain what the model includes, which interactions carry more weight and which channels are missing.
+- Use an experiment to evaluate additional sales before making a major budget change.
+
+## Frequently Asked Questions
+
+### How does linear attribution split a sale?
+
+Divide the sale value by the number of recorded interactions and give each interaction one share.
+
+### Which rule favors the first and last touches?
+
+A position-based rule can reserve larger shares for the first and last interactions, using the remainder for middle touches.
+
+### Can a credit model tell me how many sales an ad caused?
+
+A credit model allocates recorded conversion value. Use an incrementality test to estimate what would have happened without the ad.
 
 <ResourceList resources={[
-  { title: "MarTech: A guide to attribution models in GA4", url: "https://martech.org/a-guide-to-attribution-models-in-ga4/", type: "article", free: true },
   { title: "Google: About Data-Driven Attribution", url: "https://support.google.com/analytics/answer/10596866", type: "docs", free: true },
-  { title: "PPC Land: Google Analytics drops three major features", url: "https://ppc.land/google-analytics-drops-three-major-features-that-will-reshape-how-marketers-track-campaigns/", type: "article", free: true },
-  { title: "Cometly: First Touch vs Last Touch Attribution", url: "https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5", type: "article", free: true },
-  { title: "Airbnb Q4 2022 Shareholder Letter", url: "https://news.airbnb.com/airbnb-q4-2022-and-full-year-financial-results/", type: "article", free: true },
   { title: "WsCube Tech, Attribution Models (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Attribution+Models", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Analytics & Attribution", url: "https://www.youtube.com/@ODMTtelugu/search?query=Analytics+%26+Attribution", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam" },

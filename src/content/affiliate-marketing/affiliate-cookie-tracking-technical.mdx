@@ -10,11 +10,11 @@ Understanding the mechanics matters even if you never touch a line of code. Prog
 
 ## How cookie-based tracking works
 
-When a shopper clicks an affiliate link, the network drops a small text file called a cookie into their browser. It stores the affiliate's ID and a timestamp.
+A referral click can trigger storage of an affiliate identifier in a browser cookie when the site and browser permit it.
 
-If that shopper buys within the program's "cookie window" (commonly 30 days), the merchant's checkout page reads the cookie and credits the affiliate. This has been the default model since the late 1990s, and most people still picture it when they think about affiliate tracking.
+An eligible order within the attribution window can be matched to the stored identifier under the program’s credit rules.
 
-The problem: cookies live in the browser, and browsers have spent the last several years trying to kill them.
+Successful attribution depends on which browser storage remains available at checkout.
 
 ## Why cookies are breaking down
 
@@ -22,7 +22,7 @@ The problem: cookies live in the browser, and browsers have spent the last sever
 
 [In April 2025 Google](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps) retained Chrome's existing controls for [third-party cookies](/learn/legal-compliance/cookie-consent-tracking-law) instead of adding a separate prompt. The selected settings, browsing mode and device can all affect the result.
 
-The net effect is the same either way: a meaningful slice of real, affiliate-driven sales never get credited. Affiliates see traffic and no commission; merchants see "free" conversions and undervalue the channel that produced them.
+If an eligible order cannot be linked to its referral, the program may be unable to credit it. Compare tested orders with network reports to locate missing credit.
 
 ## Enter server-to-server (S2S) tracking
 
@@ -49,13 +49,13 @@ The initial referral can still be lost before checkout. Record what happens when
   ]}
 />
 
-Server delivery doesn't remove privacy duties. The [UK ICO's affiliate tracking example](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/) shows how browser storage and later access can occur within a single referral journey.
+Server delivery does not remove privacy duties. In the UK, the [ICO’s 2026 impact assessment](https://ico.org.uk/media2/q2vfsrak/guidance-on-the-use-of-storage-and-access-technologies-impact-assessment.pdf) explains that PECR and, where relevant, the UK GDPR apply to cookies, pixels, and similar technologies. Check the applicable rules for storing or accessing referral identifiers.
 
 ## Tracking pixels still have a role
 
-A tracking pixel is a tiny, invisible 1x1 image loaded on a merchant's "thank you" page. When it loads, it fires a request back to the network confirming the conversion, similar in spirit to a cookie but triggered at the moment of purchase rather than at click.
+A tracking pixel sends information to a server when it loads. On a purchase confirmation page, the network can use the request as a signal to match an eligible conversion.
 
-Pixels are easier to implement than full S2S but share cookies' core weakness: they still run in the browser and can be blocked. Most modern programs treat pixels as a fallback layer, not the primary system.
+The browser request can fail or be blocked. If pixel and server reporting are both enabled, check how the network reconciles events.
 
 ## Common mistakes in S2S implementation
 
@@ -66,7 +66,7 @@ Test every path from referral to order and reconciliation. The following gaps ca
 - **Assuming a postback links devices.** An order on another device may have no permitted connection to the earlier click.
 - **Running pixels and S2S in parallel with no priority rule**, so a single sale gets double-counted or the systems quietly disagree on which one to trust
 
-A working S2S setup is worth a real test purchase before you trust the numbers it produces. Five minutes of manual verification catches problems that would otherwise take months to notice in aggregate reporting.
+Run a test purchase and refund before trusting the numbers. Check how duplicate events are handled.
 
 ## What this means for your program
 
@@ -76,7 +76,21 @@ Ask your network to explain how it records orders, rejects duplicate events and 
 If an affiliate reports clicks without commissions, check the tracking path, qualifying conditions and refund window before assuming fraud.
 </Callout>
 
-For affiliates on the other side, ask merchants for S2S setup before signing an exclusive deal. A generous [commission rate](/learn/affiliate-marketing/affiliate-commission-structures) is worthless if half your real sales get lost between click and checkout.
+Ask merchants how they qualify and reconcile orders. Compare payout terms with the eligible orders recorded.
+
+## Frequently Asked Questions
+
+### What does an affiliate tracking cookie do?
+
+It can store a referral identifier that a program uses to match eligible orders within its attribution window.
+
+### What is a server-to-server postback?
+
+It is a message from the merchant’s server to the affiliate network about an eligible order and its stored referral identifier.
+
+### What should you test before launch?
+
+Trace a referral through checkout, a refund, and duplicate handling. Test what happens when the referral identifier is missing.
 
 <ResourceList resources={[
   { title: "Server-Side Affiliate Tracking Without Cookies: The 2026 Guide", url: "https://irev.com/blog/cookieless-affiliate-tracking-what-actually-works-in-2026/", type: "article", free: true },

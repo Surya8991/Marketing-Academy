@@ -126,7 +126,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
                 "The only call to action is a small text link reading 'Learn more' buried at the very bottom, not a button, and not a specific next step.",
               severity: "critical",
               whyItMatters:
-                "'Learn more' is explicitly named as a non-CTA in the lesson, and formatting a CTA as a button instead of a text link alone increases clicks by 45%. This copy gets both wrong at once.",
+                "'Learn more' gives readers little information about the destination. Make the primary action visible and name what happens next.",
               lessonRef: "Step 4: Action / Mistake 3: Vague, Weak CTAs",
               owner: "either",
             },
@@ -192,14 +192,14 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
                 "The closing line offers four competing actions at once: check out the app, browse the catalog, read reviews, or reply to the email. None is positioned as the action.",
               severity: "critical",
               whyItMatters:
-                "Emails with a single, focused CTA get 371% more clicks than ones with multiple competing links. This is the exact mistake the lesson's own statistic is warning against.",
+                "Four competing actions make it hard for readers to tell which step matters. Use a single primary call to action and give it a descriptive label.",
               lessonRef: "Mistake 3: Vague, Weak CTAs",
               owner: "you",
             },
           ],
           distractors: [
-            "\"Only 200 new-member spots open in your city this week\" can look like manufactured fake urgency, a common red flag. It isn't one here: it's specific (a real number), scoped (this city, this week), and matches the lesson's own finding that urgency words can lift sales by 332%, when the urgency is a genuine, specific claim rather than a vague 'act now.'",
-            "\"– The GreenCart team\" as a short, informal sign-off can look under-produced next to a more polished brand email. It isn't a defect: it's the same instinct behind the Obama campaign's highest-performing subject line ever tested, just 'Hey', personal and human beats polished and corporate.",
+            "\"Only 200 new-member spots open in your city this week\" is a specific constraint within the scenario. Check that the number, place and deadline can be verified before using the claim.",
+            "\"\u2013 The GreenCart team\" is a clear sign-off that identifies the sender and suits the email\u2019s conversational tone.",
           ],
           partialCredit: true,
         },
@@ -744,10 +744,10 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             },
             {
               defect:
-                "The Action step is passive and frictionless-free: 'whenever you have a moment' paired with a generic '[Learn more]' link offers no compelling reason to act now.",
+                "The phrase 'whenever you have a moment' and the generic 'Learn more' link leave the reader guessing what happens next.",
               severity: "critical",
               whyItMatters:
-                "The lesson notes personalized, specific CTAs convert 202% better; passive placeholders fail to drive next steps.",
+                "A specific call to action prepares the reader for the next step. Test the wording against the action you want the reader to take.",
               lessonRef: "Common Mistakes: Mistake 2, Using a generic Action in AIDA",
               owner: "you",
             },
@@ -873,7 +873,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "AIDA, Four Stages",
           lessonAnchor: "aida-four-stages",
           theoryRecap:
-            "AIDA moves cold audiences through Attention, Interest, Desire, and Action. Question-based headlines lift traffic by up to 480%, and the Action stage requires a single specific outcome CTA.",
+            "AIDA structures a message around attention, interest, desire, and action. In this exercise, introduce an unfamiliar offer and give the reader one specific next step.",
           question:
             "How do you structure an Attention hook and Desire proof point for IT managers who have never heard of this specific AI assistant?",
           toolName: "Google Docs",
@@ -895,7 +895,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Headline is a vague company statement ('Welcome to Freshworks AI') or Desire focuses purely on technical specifications.",
           interpret:
-            "AIDA ensures cold traffic doesn't bounce before understanding why the product matters to their daily workflow.",
+            "AIDA can introduce an unfamiliar offer by giving cold visitors context before asking them to act.",
           soWhat: [
             {
               symptom: "Bounce rate on cold ad traffic exceeds 75%",
@@ -911,7 +911,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "PAS, Three Stages",
           lessonAnchor: "pas-three-stages",
           theoryRecap:
-            "PAS targets warm, pain-aware prospects. The Agitate stage is critical: it must sit with the reader long enough to illustrate the compound financial, temporal, and team costs of inaction before offering relief.",
+            "PAS names a problem, makes its consequences concrete, and offers a solution. This exercise uses readers who already recognize the problem.",
           question:
             "How do you write an Agitate section that builds real emotional tension without sounding hyperbolic or alienating?",
           toolName: "Google Docs",
@@ -949,7 +949,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing the Right Framework",
           lessonAnchor: "choosing-the-right-framework",
           theoryRecap:
-            "Framework selection depends on audience temperature: cold audiences require AIDA to build awareness, warm audiences respond faster to PAS, and hot prospects convert via BAB or 4Ps.",
+            "Choose a framework based on what the reader already knows. AIDA can introduce an unfamiliar offer, and PAS can open with a problem the reader recognizes.",
           question:
             "How do you systematically check that each copy block matches its distribution channel and reader awareness level?",
           toolName: "Google Sheets",
@@ -2096,7 +2096,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Generic 'Order Now' doesn't preview what happens next or name any specific deliverable.",
               severity: "moderate",
-              whyItMatters: "VWO's Consolidated Label test showed a specific price-quote CTA beat 'Order Now' by 62%; genericness reads as a trap and creates hesitation.",
+              whyItMatters: "In VWO's Consolidated Label test, adding a specific 'Instant Online Quote' CTA to a page with no CTA lifted conversions 62%; genericness reads as a trap and creates hesitation.",
               lessonRef: "s-specificity",
               owner: "you",
             },
@@ -2316,7 +2316,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Three competing CTAs split attention across three different goals instead of one.",
               severity: "critical",
-              whyItMatters: "Moosend/WordStream benchmark data shows a single CTA generates 371% more clicks than emails with multiple competing links; every extra CTA lowers the odds any one gets clicked.",
+              whyItMatters: "Give readers a clear main action. Separate optional links when they answer different questions.",
               lessonRef: "ctas-one-action-maximum-clarity",
               owner: "you",
             },
@@ -2333,7 +2333,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             {
               defect: "The primary CTA is a plain text link, not a button, and uses generic 'click here' copy.",
               severity: "moderate",
-              whyItMatters: "Campaign Monitor found button CTAs outperform text links by 127%; burying the primary action inline within a paragraph makes it easy to skim past.",
+              whyItMatters: "Check that readers can identify the action and follow it on their device. Compare treatments using the same destination.",
               lessonRef: "button-vs-text-link",
               owner: "developer",
             },
@@ -2376,7 +2376,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-subject-line",
           concept: "Subject Lines: The Gate to Everything",
           lessonAnchor: "subject-lines-the-gate-to-everything",
-          theoryRecap: "Belkins' 2025 study found 41-50 character subject lines hit 17.57% CTR, and question-format subjects reached 46% open rates.",
+          theoryRecap: "Belkins reported 46% opens for question-style subject lines in its cold-email sample. Test wording and length on your own audience.",
           question: "Write a subject line for a 60-day-lapsed subscriber using the question formula, staying within the 41-50 character range.",
           toolName: "Google Docs",
           where: "Draft in the subject-line field of the campaign brief doc.",
@@ -2436,7 +2436,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-4-single-cta",
           concept: "CTAs: One Action, Maximum Clarity",
           lessonAnchor: "ctas-one-action-maximum-clarity",
-          theoryRecap: "Moosend/WordStream data shows single-CTA emails generate 371% more clicks; the CTA should complete the sentence 'I want to ___'.",
+          theoryRecap: "Name the action the destination supports and make the email’s primary action clear.",
           question: "Write one button CTA for this win-back email, and confirm there are zero competing links in the draft.",
           toolName: "Google Docs",
           where: "CTA section of the campaign brief doc, final review pass.",
@@ -2501,7 +2501,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
       mode: "diagnostic",
       conceptsCovered: [
         "The Anatomy of a High-Converting Value Prop",
-        "The 5-Second Test: Your Only Objective Measure",
+        "The 5-Second Test",
       ],
       steps: [
         {
@@ -2544,10 +2544,10 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-five-second-test",
-          concept: "The 5-Second Test: Your Only Objective Measure",
-          lessonAnchor: "the-5-second-test-your-only-objective-measure",
+          concept: "The 5-Second Test",
+          lessonAnchor: "the-5-second-test",
           theoryRecap:
-            "The 5-second test asks three fixed questions: what does this do, who is it for, why choose it over the alternative. Fewer than 4 of 5 strangers passing all three means the value prop fails.",
+            "Show the page briefly, then ask what the product does, who it serves and why someone would choose it. Use missed answers to plan a rewrite. This exercise measures recall and understanding, not conversion.",
           question:
             "Given the anatomy gaps you just found in step 1, predict which of the 3 test questions strangers will fail, and why.",
           toolName: "Google Sheets",
@@ -3184,7 +3184,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Every section gets tagged 'end user' because the page was written from one persona's point of view throughout.",
           interpret:
-            "A stakeholder with zero sections is a stakeholder who will stall the deal, exactly the pattern behind the 89% stalled-deal statistic in the lesson.",
+            "A missing security or IT section can leave a reviewer without the evidence needed to recommend approval. Find those gaps before publication.",
           soWhat: [
             {
               symptom: "Deals stall after the technical review call",
@@ -3279,7 +3279,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "Answer-first writing: leading with the answer, not the setup",
           lessonAnchor: "answer-first-writing-the-core-principle",
           theoryRecap:
-            "The lesson's core principle: lead with the answer, not the setup. An AI model scanning dozens of sources pulls the source that answers immediately with specificity.",
+            "A direct opening helps readers verify the answer quickly. Google AI Overviews still use core Search ranking systems to retrieve sources.",
           question:
             "The current intro spends 3 sentences on 'many businesses struggle with SLAs' before defining the term in sentence 4. Where does the actual definition need to move?",
           toolName: "Google Docs",
@@ -3297,7 +3297,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "The rewrite keeps a scene-setting opening sentence ('In today's competitive business landscape...') before the definition.",
           interpret:
-            "Every word before the answer is a word an AI model has to scan past; some skip the source entirely once a scan limit is hit.",
+            "The opening makes the purpose of the page clear. The first-sentence placement is a requirement of this exercise, with no known platform-wide cutoff.",
           soWhat: [
             {
               symptom: "A page ranks on Google but never appears in ChatGPT Search citations",
@@ -3312,7 +3312,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "Including specific data with a year and a named source",
           lessonAnchor: "2-include-specific-data-with-year-and-source",
           theoryRecap:
-            "Vague claims don't get cited; specific data does. Include the year, the organization, and the metric so AI models can weigh source credibility.",
+            "Name the organization, period and metric so readers can trace the claim and distinguish observed uptime from an SLA target.",
           question:
             "The draft currently says 'SLA breaches are common and costly.' What has to be added for this to survive Principle 2?",
           toolName: "Google Docs",
@@ -3323,13 +3323,13 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             "Add the exact metric, not a rounded generality",
           ],
           outputSample:
-            "BEFORE: \"SLA breaches are common and costly.\"\nAFTER: \"According to a 2025 Uptrends survey, 62% of IT teams reported at least one vendor SLA breach in the past 12 months, with an average resolution delay of 4.5 hours beyond the guaranteed window.\"",
+            "BEFORE: \"SLA breaches are common and costly.\"\nAFTER: \"Uptrends' State of API Reliability 2025 report found that measured average API uptime fell from 99.66% in Q1 2024 to 99.46% in Q1 2025. Compare observed uptime with the contract's target and measurement window before calling it a breach.\" Source: https://www.uptrends.com/state-of-api-reliability-2025",
           healthy:
-            "The sentence names a source, a year, and an exact number, giving an AI model a citable, attributable fact.",
+            "The sentence gives a traceable source, period and metric. The sample describes observed uptime rather than a rate of contract breaches.",
           unhealthy:
-            "The rewrite adds a number with no source ('62% of teams report breaches'), which reads as unverifiable and is less likely to be extracted.",
+            "The rewrite adds an unsupported breach percentage and leaves the population and time period undefined.",
           interpret:
-            "A number without a named source and year is barely more citable than no number at all.",
+            "A verifiable primary source helps the reader assess whether the statement matches the measured group and period.",
           soWhat: [
             {
               symptom: "A stat exists in the draft but AI tools still don't cite the page",
@@ -3344,7 +3344,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           concept: "Defining terms precisely, inline, at first use",
           lessonAnchor: "3-define-terms-precisely-not-casually",
           theoryRecap:
-            "Every niche term should be defined inline immediately after first use; AI models extract definitions to populate answer summaries, so a vague definition never gets extracted.",
+            "Define specialized terms at first use so readers can interpret the comparison. The definition helps comprehension without determining whether an assistant will cite it.",
           question:
             "The rewritten intro uses the term 'uptime commitment' without defining it. Does this term need its own inline definition, and if so, where?",
           toolName: "Google Docs",
@@ -3355,13 +3355,13 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             "Add a one-sentence inline definition for any term not yet covered",
           ],
           outputSample:
-            "ADDED: \"An uptime commitment, the percentage of time a service must remain operational, is typically the single most negotiated line item in an SLA (e.g. 99.9% uptime allows roughly 8.7 hours of downtime per year).\"",
+            "ADDED: \"An uptime commitment specifies the share of a defined period during which a service should be operational. A hypothetical 99.9% annual target permits about 8.76 hours of downtime over 365 days if no time is excluded.\"",
           healthy:
             "Every specialized term used before this point in the article now has an inline, one-sentence definition next to it.",
           unhealthy:
             "The term 'uptime commitment' is used three times in the article before ever being defined, forcing a reader (or an AI model) to infer its meaning.",
           interpret:
-            "A precise, inline definition is exactly what an AI model extracts to answer 'what does uptime commitment mean' as a follow-up query.",
+            "A reader can check the definition against the specific service agreement and its exclusions before comparing two providers.",
           soWhat: [
             {
               symptom: "A related term keeps appearing undefined across multiple posts",
@@ -3794,7 +3794,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
           specimen: "Display banner (300x250, Grab):\nHeadline: \"Save Time and Money on Every Ride, Plus Earn Rewards\"",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This banner underperforms at a 0.03% CTR, below the 0.05%-0.1% global display average. Identify the defects.",
+            "This banner earned a 0.03% click-through rate against a hypothetical campaign target of 0.05%. Identify the defects.",
           answerKey: [
             {
               defect: "The headline stacks three benefits (time, money, rewards) instead of one.",

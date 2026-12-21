@@ -1,41 +1,41 @@
 export const lessonMeta = {
   title: "Incentive Design in Marketing",
   level: "Intermediate",
-  summary: "Charlie Munger's 'show me the incentive, I'll show you the outcome' explains why sales comp plans, agency fees, and affiliate payouts quietly produce behavior nobody wanted.",
+  summary: "Find what sales compensation, agency fees and affiliate payouts reward, then check how those incentives affect the outcomes you want.",
 };
 
-Charlie Munger, Warren Buffett's longtime partner at Berkshire Hathaway, kept a one-line rule for predicting how any system will actually behave: "show me the incentive, and I'll show you the outcome." Not the mission statement, not the values deck, the incentive.
+An incentive tells people what they will get paid for. In a campaign or sales plan, identify that action before assuming it matches the result you want.
 
-His favorite proof of it was Xerox. Early on, Joe Wilson noticed Xerox's better, newer copier was selling worse than its inferior older model. The reason wasn't the product, it was the commission structure: salesmen earned more selling the older machine, so that's what they sold ([Kyle James, "Show Me the Incentive"](https://kylejameslearn.substack.com/p/show-me-the-incentive-the-simple)). The sales team wasn't sabotaging the company. They were following the incentive exactly as designed.
+Suppose a supplier pays a higher commission on an older copier than on its replacement. A rep can make more by selling the older model, giving the company a reason to examine the plan alongside customer demand.
 
 ## The pattern shows up everywhere in marketing
 
-Marketing runs on incentive structures nearly as often as sales does, and most of them were never stress-tested for what they'd actually reward.
+Write down the action that triggers payout in each plan you review.
 
-Take a commission plan built around total revenue with reps holding price discretion: the predictable result is reps racing to the lowest allowed price to close volume, revenue spikes, and profit tanks, exactly the trap Munger's framework predicts ([Kyle James](https://kylejameslearn.substack.com/p/show-me-the-incentive-the-simple)). Nobody designed that outcome on purpose. The comp plan designed it for them.
+If a sales plan rewards revenue and leaves reps free to discount, model whether the lower margin could outweigh the gains in sales volume.
 
 Three marketing-specific versions of the same trap:
 
-- **Agency fee structures** billed on hours worked incentivize slower work, not better work, because the agency's revenue depends on the clock, not the outcome.
-- **Affiliate payouts** based purely on click-through or last-touch attribution invite exactly the fraud you'd expect: PayPal's Honey extension was found in December 2024 to be quietly swapping out legitimate creators' affiliate cookies for its own at checkout, redirecting commissions that weren't earned ([Affiverse](https://www.affiversemedia.com/cookie-stuffing-explained-from-ebays-28-million-fraud-case-to-paypal-honeys-browser-extension-scandal/)). Industry-wide, an estimated 17% of affiliate traffic is fraudulent, costing businesses roughly $3.4 billion a year.
-- **Growth team [OKRs](/learn/analytics/marketing-kpis-okrs)** tied to top-of-funnel signups reward volume, so the team ships every dark-pattern trick that inflates signups, even when it tanks activation downstream.
+- **Agency fees** based on hours can leave delivery speed and quality unmeasured. Specify billable scope and review milestones.
+- **Affiliate payouts** based on clicks or last-touch credit can reward a measured interaction even when its impact on acquisition is unclear. Reconcile commissions against qualified orders.
+- **Growth team [OKRs](/learn/analytics/marketing-kpis-okrs)** tied to signups can leave activation out of view. Measure both before increasing spend.
 
-None of these people are villains. They're rational actors reading the incentive correctly.
+Specify what would count as a good result for both the customer and the business.
 
 <Callout type="info">
-Munger's point wasn't cynicism about people, it was realism about systems. Assume competence and self-interest, then ask what the incentive actually rewards.
+Ask what behavior the plan pays for, then ask what someone would do to improve that number.
 </Callout>
 
 ## When the same trap plays out at scale
 
-The Wells Fargo cross-selling scandal is the textbook version of this, and it wasn't a marketing team, but the mechanics are identical to any growth incentive gone wrong. Wells Fargo ran an internal "eight is great" push, telling employees to sell eight financial products per customer, with quotas that carried over and compounded if a rep fell short one day ([Don on Selling](https://dononselling.com/the-wells-fargo-scandal-and-setting-quotas/)).
+In 2016, the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/archive/newsroom/consumer-financial-protection-bureau-fines-wells-fargo-100-million-widespread-illegal-practice-secretly-opening-unauthorized-accounts/) announced a $100 million fine for Wells Fargo. It listed two additional penalties of $35 million and $50 million, bringing the total for those three actions to $185 million.
 
-Employees facing an ever-tightening quota with no room to miss did exactly what the incentive rewarded: they opened millions of accounts customers never asked for, just to hit the number. The bank eventually paid $185 million in penalties, with a $3 billion settlement following in 2020 once the pattern was fully unwound ([Fiscal Report](https://www.fiscalreport.com/wells-fargo-cross-selling-scandal-fallout/)). The root cause diagnosis from the aftermath applies directly to marketing: the plan rewarded hitting a metric with no regard for how it got hit.
+In 2020, the [US Department of Justice](https://www.justice.gov/archives/opa/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales-practices) announced that Wells Fargo agreed to pay $3 billion to resolve criminal and civil investigations. It described pressure to meet unrealistic sales goals from 2002 through 2016 and millions of accounts or products provided under false pretenses or without consent.
 
 Swap "accounts opened" for "signups captured," "meetings booked," or "leads generated" and the same failure mode is sitting in plenty of ordinary marketing dashboards, just at a smaller, quieter scale.
 
 <Callout type="example">
-A mid-size SaaS company paid affiliates a flat $40 per free-trial signup, no conversion requirement. Signups tripled in two months, budget followed, but trial-to-paid conversion fell from 18% to 6% because affiliates were driving traffic from unrelated giveaway sites. The company switched to $15 per signup plus $60 per paid conversion at 30 days. Signup volume dropped by half, but paid customer volume rose 22% on a smaller budget, because the incentive finally matched the outcome the company actually wanted.
+In a hypothetical affiliate program, 1,000 trials convert at 6%, yielding 60 paid customers. At $40 a trial, commissions total $40,000. Under a proposed plan, assume 500 trials and 15% conversion, yielding 75 paid customers. Paying $15 per trial plus $60 for each of those conversions would cost $12,000. Test both volume and conversion before forecasting savings.
 </Callout>
 
 ## Reading a comp plan like Munger would
@@ -44,24 +44,38 @@ Before you launch any incentive structure, whether it's an affiliate program, an
 
 Try it on a few common structures:
 
-- Pay affiliates on last-click conversion only → reward cookie-stuffing and coupon-site poaching over genuine influence.
-- Pay agencies for hours billed → reward slow, padded work over efficient work.
-- Pay SDRs on meetings booked, not meetings held → reward booking junk meetings that no-show.
+- Last-click payouts can credit the final interaction even when other activity brought in the customer.
+- Hourly agency billing needs a clear scope and review criteria for deliverables.
+- A bonus for bookings can pay out before the meeting happens.
 
-The fix isn't "trust people to do the right thing." The fix is closing the loophole before it opens.
+Write down one way the payout could increase while the customer outcome stays flat or gets worse.
 
 ## Designing the incentive, not patching the outcome
 
 Once you can see the loophole, redesign around it instead of policing it after the fact.
 
 - **Pay for the outcome you actually want**, not the easiest-to-measure proxy for it. Affiliate commissions weighted toward verified new-customer revenue, not raw clicks.
-- **Cap the downside of gaming it.** A revenue-based sales bonus with a minimum-margin floor closes the "sell at any price" loophole Xerox and the discount-racing example both hit.
-- **Audit quarterly**, not once at launch. Incentive structures decay as people find the gaps; what worked in January can be exploited by June.
-- **Involve someone outside the team that benefits from the incentive.** The people closest to a comp plan are the least likely to spot its loopholes, precisely because they're the ones who'd exploit them first.
+- **Check the downside.** Model whether a minimum margin would keep discounted sales within the plan’s profitability target.
+- **Schedule follow-up reviews.** Choose a cadence that gives you enough payout and customer outcome data to detect problems.
+- **Involve someone outside the team that benefits from the incentive.** The [CFPB's production incentives bulletin](https://files.consumerfinance.gov/f/documents/201611_cfpb_Production_Incentives_Bulletin.pdf#page=5) recommends independent compliance audits for the financial firms it supervises.
 
-Every incentive structure is a message about what actually matters, whatever your mission statement says. Read your own comp plans the way Munger read Xerox's, and you'll usually find the outcome before it happens.
+Ask a reviewer outside the compensated team to check the payout conditions and the measures used to approve them.
 
-The Wells Fargo and Xerox stories both share the same root cause: an incentive that was easy to measure standing in for an outcome that was hard to measure. Revenue is easy to track, "did we sell the right product to the right customer" is not; clicks are easy to count, "did this affiliate actually influence the purchase" is not. Whenever you catch a comp plan optimizing for the easy number, that's usually the exact spot where the real damage is quietly accumulating.
+Track the business outcome beside its proxy. For example, review paid customers alongside trial count and account for the cost of acquisition.
+
+## Frequently Asked Questions
+
+### What does an incentive directly reward?
+
+It rewards the behavior or result named in the payout conditions. Check how that measure relates to the customer or business outcome.
+
+### Why compare signups with paid conversions?
+
+Signup count tells you how many people started. Paid conversions show how many became customers in the defined period.
+
+### How can I test a proposed payout plan?
+
+Apply it to realistic scenarios and compare payout, verified outcomes and profit. Check how the plan behaves when the proxy rises but the underlying outcome does not.
 
 <ResourceList resources={[
   { title: "Show Me the Incentive: The Simple Cheat Code Charlie Munger Left Us", url: "https://kylejameslearn.substack.com/p/show-me-the-incentive-the-simple", type: "article", free: true },

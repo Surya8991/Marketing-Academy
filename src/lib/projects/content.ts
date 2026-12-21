@@ -749,7 +749,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Evaluate three research survey instruments and methodology notes against the lesson's credibility criteria (neutral question framing, minimum viable sample sizes, explicit screening criteria, and margin-of-error transparency) to identify why two specimens fail editorial standards and why one produces citable data.",
+        "Evaluate three fictional research proposals for neutral wording, recruitment coverage, sample rationale and transparent reporting.",
       companyId: "freshworks",
       scenario:
         "You're the lead content strategist at Freshworks preparing to commission an annual customer-support industry benchmark. Before sending survey briefs to external research partners or approving internal draft questionnaires, you must audit three survey proposals to ensure the resulting data will withstand journalistic fact-checking.",
@@ -787,16 +787,16 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             },
             {
               defect:
-                "Sample size target (n=120) falls far below the lesson's minimum viable sample threshold of n=300 for B2B research.",
+                "An opt-in sample of 120 from one professional network has limited coverage. The plan should explain who can be represented and why the sample meets the goals.",
               severity: "critical",
               whyItMatters:
-                "Journalists fact-check sample sizes. A B2B study with n=120 carries an unacceptable margin of error (>8.9%) and lacks statistical significance for industry-wide claims.",
+                "This opt-in sample from one professional network can describe the respondents. A conventional probability-based margin of sampling error would misrepresent its coverage.",
               lessonRef: "Designing a Survey That Produces Citable Stats",
               owner: "you",
             },
             {
               defect:
-                "Methodology description is opaque, omitting recruitment criteria, panel screening, collection dates, and margin of error.",
+                "The methodology omits recruitment criteria, screening and collection dates, leaving readers unable to assess the sample’s coverage.",
               severity: "moderate",
               whyItMatters:
                 "Transparency is a trust signal; vague methodology statements signal promotional vendor content rather than legitimate research.",
@@ -857,7 +857,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             "Target Panel: Verified CX Directors and VPs at B2B companies with 50–5,000 employees\n" +
             "Sample Size: n=520 qualified completes (screened from 780 initial responses; 260 disqualified for non-CX roles or company size)\n" +
             "Fielding Dates: November 12 – December 5, 2025\n" +
-            "Margin of Error: ±4.2% at a 95% confidence interval\n\n" +
+            "Sampling approach: screened opt-in panel. Describe the eligible respondents and recruitment limits. Do not claim a probability-based sampling margin of error.\n\n" +
             "Question Specimen:\n" +
             "'Which of the following best describes your organization's primary customer support channel by resolution volume in 2025?'\n" +
             "[ ] Email / Shared Inbox\n" +
@@ -891,21 +891,21 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A methodology audit report assessing three survey proposals against B2B sample size minimums (n>=300), neutral question construction, panel screening protocols, and margin-of-error reporting standards.",
+        "A methodology audit assessing how each survey proposal recruits, measures and reports its population and uncertainty.",
       sampleOutput:
         "Audit Summary: CX Industry Research Specimen Review (Client: Zendesk)\n\n" +
         "Specimen 1 (Agent Burnout Survey Draft): REJECTED\n" +
         "- Critical Defect: Leading question framing ('How much time do you waste...').\n" +
-        "- Critical Defect: Sample size n=85 is below n=300 B2B threshold (Margin of error: ±10.6%).\n" +
+        "- Critical defect: The recruitment and sample plan do not justify the precision claimed for the full B2B population.\n" +
         "- Action: Rewrite with neutral multi-select categorical choices and expand panel to n=350.\n\n" +
         "Specimen 2 (Global Response Time Poll): REJECTED\n" +
         "- Critical Defect: Unscreened open-web poll; extreme outliers (e.g. 5,000 hr FRT) skewing arithmetic mean.\n" +
         "- Action: Enforce job-title screening filter and report median response times with interquartile range.\n\n" +
         "Specimen 3 (Enterprise Helpdesk Benchmark): APPROVED FOR FIELDING\n" +
-        "- Validated: n=620 verified IT leaders, neutral single-select question framing, explicit ±3.9% margin of error, full methodology disclosure.",
+        "- Reviewed: n=620 verified IT leaders, neutral single-select wording, documented recruitment and scope. Interpret the responses within the sample.",
       successCriteria: [
         "Identifies all leading and unbalanced question framing in Proposal A",
-        "Flags the sample size violation below n=300 B2B threshold",
+        "Checks sampling coverage and whether precision is supported for the planned comparisons",
         "Recognizes uncleaned outliers and open-poll sampling bias in Proposal B",
         "Correctly validates Proposal C as compliant with publication methodology standards",
       ],
@@ -947,7 +947,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Select the primary research format: an Annual Benchmark Report focused on AI adoption, response times, and team headcount in customer support.",
             "Establish the target audience criteria: B2B Support Managers, CX Directors, and Helpdesk Admins at companies with 20–2,000 employees.",
-            "Define the minimum viable sample size: n=400 qualified completes to ensure statistical validity (exceeding the n=300 B2B threshold).",
+            "Set an exercise target of 400 qualified completes and explain whether the sampling design supports the proposed comparisons.",
             "Formulate the lead newsworthy hypothesis: 'Are support teams using generative AI seeing measurable ticket deflation or are they redeploying saved hours into complex omnichannel escalations?'",
           ],
           outputSample:
@@ -1481,7 +1481,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Audit a B2B webinar program against industry benchmarks (33% attendance rate, 20-40% opportunity conversion, 45% on-demand consumption) to isolate where registrants and pipeline are leaking.",
+        "Audit the webinar funnel from registration to live attendance and follow-up. Compare the same definitions over time and recommend a test.",
       companyId: "snowflake",
       scenario:
         "You are auditing the quarterly webinar performance for Snowflake's developer marketing program. Over the last quarter, three webinars attracted 1,200 total registrants, but only 8 sales opportunities were created. You need to diagnose whether the leak is topic fit, reminder cadence, live session engagement, or post-event follow-up.",
@@ -1498,11 +1498,11 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           concept: "The Reminder Sequence",
           lessonAnchor: "phase-3-the-reminder-sequence",
           theoryRecap:
-            "Phase 3 details the 3-touch reminder sequence (1 week out, 1 day out, 1 hour before) with value-add teasers to lift the average 33% attendance benchmark by 10-15 percentage points.",
+            "Build a reminder sequence and test whether timing or copy changes attendance. Goldcast reported 33% attendance for its 2024 dataset.",
           question:
-            "Your webinar had 600 registrants but only 108 showed up live (18% attendance rate, far below the 33% benchmark). The reminder log shows only 1 generic calendar invite was sent 2 hours before. How do you diagnose and fix the reminder workflow?",
+            "Of 600 registrants, 108 attended live. One reminder was sent. What would you check before testing a new reminder sequence?",
           toolName: "Google Sheets",
-          where: "In Google Sheets, calculate registrant drop-off by reminder touchpoint and compare with the 33% benchmark.",
+          where: "In Google Sheets, calculate attendance and log reminders, delivery, and event timing.",
           procedure: [
             "Log total registrants, confirmation emails sent, and reminder delivery times",
             "Calculate the baseline attendance rate (live attendees / total registrants * 100)",
@@ -1513,18 +1513,18 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             "WEBINAR ATTENDANCE AUDIT\n" +
             "Metric                 Actual    Benchmark    Variance    Status\n" +
             "Total Registrants      600       —            —           —\n" +
-            "Live Attendees         108       198 (33%)    -90 (-45%)  CRITICAL DEFICIT\n" +
-            "Reminder Cadence       1 touch   3 touches    -2 touches  ROOT CAUSE\n" +
-            "Reminder Open Rate     24.1%     42.0%        -17.9%      Subject line too generic",
+            "Live Attendees         108       198 (33%)    -90         External comparator\n" +
+            "Reminder Cadence       1 touch   3 touches    -2 touches  Candidate test\n" +
+            "Reminder Open Rate     24.1%     —            —           Check delivery and engagement",
           healthy:
-            "Attendance rate reaches 30-38% supported by a 3-touch reminder sequence with >40% open rates.",
+            "Compare attendance and opt-outs on similar sessions using a defined observation window.",
           unhealthy:
-            "Attendance drops below 20% due to single-touch reminder or missing calendar invites.",
+            "Attributing attendance changes to reminders without looking at delivery, schedule, topic, or audience differences.",
           interpret:
-            "A drop-off in live attendance is rarely caused by content disinterest; it is almost always caused by friction in reminder timing and generic messaging that fails to build anticipation.",
+            "A lower attendance rate identifies a stage to investigate. It does not isolate the cause.",
           soWhat: [
             {
-              symptom: "Attendance rate is stuck below 22%",
+              symptom: "Attendance is below the team’s baseline for comparable sessions",
               action:
                 "Implement 3-touch reminder sequence with teaser slides and calendar attachments",
               effort: "30 min",
@@ -1543,7 +1543,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           concept: "Follow-Up and Repurposing",
           lessonAnchor: "phase-5-follow-up-and-repurposing",
           theoryRecap:
-            "Phase 5 emphasizes that 20-40% of attendees convert into pipeline when segmented follow-ups occur within 24 hours: high-engagement (attended >80%, asked question) get direct sales outreach; medium (40-80%) get case studies; no-shows get recording links.",
+            "Use attendance and relevant engagement to plan follow-up, with a recording for people who missed the session and useful resources for attendees.",
           question:
             "Post-event reporting shows 108 attendees and 492 no-shows received the identical generic 'Thanks for registering, here is the recording' email. How do you segment this list into 3 tiered follow-up streams?",
           toolName: "Google Sheets",
@@ -1561,11 +1561,11 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
             "Tier 2 (Warm)    82     15-35 min attended           Relevant customer case study (24h)   Marketing\n" +
             "Tier 3 (No-Show) 492    0 min attended (registrant)  Full recording + 3 key takeaways     Automation",
           healthy:
-            "Tier 1 leads routed to sales within 4-24 hours; on-demand viewers directed into an active nurture sequence.",
+            "Each group gets a follow-up that fits its context, and outreach respects contact permissions.",
           unhealthy:
-            "Single unsegmented blast email sent 4 days after the event with zero SDR engagement.",
+            "The same follow-up reaches everyone and results are reported without separating the groups.",
           interpret:
-            "Webinar pipeline is created in the 24-48 hours after the live event. Delaying outreach or sending generic emails wastes 80% of the intent generated during the session.",
+            "Measure meetings and qualified opportunities by group over a defined window. Timing and engagement alone do not establish causality.",
           soWhat: [
             {
               symptom: "Zero sales meetings booked post-webinar",
@@ -2194,13 +2194,13 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           concept: "Reserving reactive buffer slots instead of pre-committing every slot",
           lessonAnchor: "component-3-a-sustainable-cadence",
           theoryRecap:
-            "Component 3 says to set a cadence sustainable on your worst week, plan in 12-week blocks rather than 12-month plans, and reserve 20-30% of slots as reactive buffer for things like a trending topic or competitor announcement.",
+            "Choose a schedule your team can sustain and leave space for timely work. The 12-week window and 20–30% buffer are assumptions for this exercise.",
           question:
-            "At one long-form piece per week plus 2 social posts, a 12-week plan has 36 total slots. How many of those 36 do you leave open as reactive buffer, and which weeks get full detail versus theme-only, per the setup sequence?",
+            "Assume one long-form piece and two social posts per week for 12 weeks. If 20–30% of the 36 slots must stay open, what whole-number range qualifies?",
           toolName: "Google Sheets",
           where: "A 12-week grid: Week, Theme, Slot 1-3, Status, Buffer (Y/N).",
           procedure: [
-            "Calculate the buffer: 36 slots x 20-30% = 7-11 slots reserved as 'Buffer - TBD'",
+            "Round 36 × 20% up and 36 × 30% down. Reserve 8–10 whole slots and label them 'Buffer - TBD'.",
             "Assign one campaign theme per month (3 themes across 12 weeks)",
             "Fill weeks 1-4 with specific titles, owners, and draft-due dates per the setup sequence",
             "Leave weeks 5-12 at the theme label only, per the setup sequence's Week 3 instruction",
@@ -2983,7 +2983,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A completed brief-triage sheet with all four briefs assigned a format, each with a one-line justification citing the goal/channel/buyer-stage answers.",
       sampleOutput:
-        "Chewy content brief-triage sheet (excerpt)\n\nBrief: 'Is grain-free dog food actually better?'\n  Goal: rank + AI citation | Channel: blog | Buyer stage: warm, researching\n  CALL: Long-form, 2,200 words, direct answer in first 200 words, FAQ block\n\nBrief: 'New puppy checklist' teaser for Instagram Reels\n  Goal: reach, awareness | Channel: Instagram Reels | Buyer stage: cold, scrolling\n  CALL: Short-form, 30-second Reel, single idea, hook in 3 seconds",
+        "Sample brief sheet\n\nBrief: 'Is grain-free dog food actually better?'\n  Goal: search discovery | Channel: blog | Buyer stage: researching\n  CALL: Long-form, answer the main question early and explain the evidence\n\nBrief: 'New puppy checklist' teaser\n  Goal: awareness | Channel: Reels | Buyer stage: browsing\n  CALL: Short-form, share one checklist item with a relevant next step",
       successCriteria: [
         "All four briefs are assigned a format only after the three framework questions are answered",
         "At least one format call contradicts the original requester's assumption, with a written justification",
@@ -2998,36 +2998,36 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a company's planned quarterly content calendar and its stated goal, forecast whether the long-form/short-form split will actually deliver that goal, using the lesson's 60/30/10 benchmark mix and real GA4 traffic-by-format data.",
+        "Given a synthetic quarterly content calendar and format data, forecast whether the mix supports the discovery goal.",
       companyId: "zendesk",
       scenario:
         "You're advising Zendesk's content team. Next quarter's calendar is already drafted, and leadership wants to know before it ships whether the mix will move the needle on their stated goal, more organic search traffic and AI citations.",
       brief:
-        "Compare the drafted mix against the lesson's benchmark ratio, then forecast the likely outcome using GA4 data on how existing long-form and short-form pieces have actually performed.",
+        "Calculate the drafted mix, then forecast its likely outcome using the supplied sample of how the formats performed.",
       mode: "diagnostic",
       conceptsCovered: [
-        "The 2026 default content mix ratio (60% short-form, 30% long-form, 10% experimental)",
+        "Matching content format to the campaign goal",
         "Repurposing one long-form asset into many short-form distribution pieces",
       ],
       steps: [
         {
           stepId: "step-1-compare-mix-to-benchmark",
-          concept: "The 2026 default content mix ratio (60% short-form, 30% long-form, 10% experimental)",
+          concept: "Matching content format to the campaign goal",
           lessonAnchor: "the-repurposing-bridge-one-deep-asset-many-short-ones",
           theoryRecap:
-            "The lesson's benchmark mix runs roughly 60% short-form for reach, 30% long-form for authority, 10% experimental, sequenced as a short-to-long funnel rather than picked in isolation.",
+            "Use the audience goal and observed format performance to choose a mix and flag what you need to verify.",
           question:
-            "The drafted quarterly calendar is 8 long-form guides and 4 short-form social posts, no experimental slots. Against the 60/30/10 benchmark, and against a stated goal of 'more organic search traffic,' what does this forecast to produce?",
+            "The calendar includes 8 guides and 4 social posts. Given the goal of reaching more new users, what would you change based on the example data?",
           toolName: "Google Analytics 4",
           where: "GA4 Reports > Engagement > Pages and screens, filtered by content format (via a UTM or content-type dimension) for the last two quarters.",
           procedure: [
             "Pull organic sessions and average engagement time for existing long-form vs short-form pages in GA4",
             "Calculate the current calendar's actual long-form-to-short-form ratio (8:4 = 67% long-form, 33% short-form here)",
-            "Compare against the lesson's 60/30/10 benchmark and note the gap",
-            "Forecast the likely outcome: heavy long-form with no short-form discovery layer means fewer new visitors finding the guides at all",
+            "Identify which format contributes more to discovery in the provided example",
+            "Forecast what might happen if the mix shifts toward assets that have previously drawn more new users.",
           ],
           outputSample:
-            "Drafted calendar: 8 long-form (67%) / 4 short-form (33%) / 0 experimental\nBenchmark: 60% short-form / 30% long-form / 10% experimental\nGA4 last 2 quarters: short-form posts drove 3.1x the new-user sessions per piece vs long-form guides, long-form drove 2.4x the average engagement time per session\nFORECAST: the drafted mix over-indexes on long-form authority content with almost no short-form discovery layer to surface it, organic traffic growth will likely undershoot goal because fewer people ever find the guides",
+            "Sample calendar: 8 long-form (67%) / 4 short-form (33%)\nSample format data: short-form generated 3.1x as many new-user sessions per piece and guides saw 2.4x the average engagement time.\nFORECAST: test a discovery layer that points to selected guides, then compare qualified visits.",
           healthy:
             "The forecast flags the ratio mismatch before the quarter ships and recommends adding short-form distribution pieces per long-form guide.",
           unhealthy:
@@ -3037,7 +3037,7 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "A quarterly calendar is heavy on one format with no repurposing plan",
-              action: "Add short-form distribution assets per long-form piece to close the gap to the 60/30/10 benchmark",
+              action: "Test short distribution assets for selected guides and measure qualified visits",
               effort: "30 min",
             },
           ],
@@ -3059,9 +3059,9 @@ export const CONTENT_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page forecast memo stating whether the drafted calendar's format mix will hit the stated traffic goal, with the ratio gap and a recommended fix.",
       sampleOutput:
-        "Mailchimp Q3 content mix forecast (excerpt)\n\nDrafted: 70% long-form / 30% short-form / 0% experimental\nBenchmark: 60% short-form / 30% long-form / 10% experimental\nFORECAST: undershoots the awareness goal; recommend converting 3 of the 8 planned guides into 1 pillar guide plus 6 short-form repurposed pieces to close the reach gap",
+        "Sample Q3 forecast\n\nDraft: 8 guides and 4 short posts.\nIf awareness is the goal, test replacing three planned guides with one deeper pillar and six short pieces. Measure visits from those pieces into the pillar.",
       successCriteria: [
-        "Compares the drafted calendar's actual ratio against the 60/30/10 benchmark",
+        "Compares the drafted mix against the stated campaign goal and the supplied format data",
         "Forecast is grounded in real GA4 format-performance data, not assumption",
         "Recommendation specifies a concrete fix, not just 'add more short-form'",
       ],

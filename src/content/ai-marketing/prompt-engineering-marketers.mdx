@@ -1,32 +1,30 @@
 export const lessonMeta = {
   title: "Prompt Engineering for Marketers",
   level: "Intermediate",
-  summary: "Learn how to write precise AI prompts that produce on-brand, conversion-ready marketing copy every time.",
+  summary: "Write clear briefs for AI drafts, test examples and refine outputs against your branding and evidence.",
 };
 
-Imagine briefing a world-class copywriter who has read every book on marketing ever written, speaks 100 languages, and works at the speed of light. Now imagine that copywriter misunderstands every brief you give them because you never learned how to communicate clearly. That is exactly where most marketing teams sit today with AI: enormous potential, squandered by poor prompting.
+A prompt is a brief for a model. Specify the audience, task, facts it can use and format so you can judge whether the draft meets the brief.
 
 ## Quick Summary
 
-Prompt engineering is the skill of writing precise instructions for AI models so they produce useful, on-brand output. In marketing, this means structuring your prompts with context, role, constraints, and format. Teams that build structured prompt systems see up to 340% higher ROI from AI tools compared to teams that prompt ad-hoc.
+Prompt engineering means writing and testing those instructions. Marketers can use it to get drafts that are easier to check, edit and compare.
 
 ## Key Takeaways
 
-- The RCTF framework (Role, Context, Task, Format) is the foundation of every effective marketing prompt
-- Few-shot prompting (showing examples) improves output quality by 30-50% on average
-- Structured prompting reduces AI errors by 76% compared to vague, open-ended instructions
-- Prompt libraries, not one-off prompts, are what separate high-performing marketing teams from the rest
+- Try Role, Context, Task and Format as a brief structure.
+- Include examples when they clarify the kind of output you want.
+- Test constraints against sample tasks before using a prompt broadly.
+- Store tested versions and record how reviewers evaluated them.
 
 ---
 
 ## Why Prompt Engineering Matters Now
 
-The prompt engineering market was valued at $505 million in 2025 and is projected to reach $6.7 billion by 2034, growing at a 33% CAGR (Precedence Research, 2025). That growth is driven by one hard truth: 78% of AI project failures in organizations are traced back to poor human-AI communication, not model limitations.
-
-Marketing is ground zero for this problem. A 2025 survey of 1,900 marketing professionals found that 62% of firms still have no formal training program for AI prompting. These teams get inconsistent output, burn time on rewrites, and eventually conclude that AI is not ready. The issue is rarely the model.
+[OpenAI's prompting guide](https://developers.openai.com/api/docs/guides/prompt-engineering) describes how examples of inputs and desired outputs can guide a model on a task. Use them to show the format or tone rather than expecting the examples to supply new facts.
 
 <Callout type="info">
-Structured prompting does not just improve quality. A McKinsey analysis found that marketing teams with documented prompt systems achieved 340% higher ROI from AI tools than teams using ad-hoc prompting.
+Compare two prompts on the same set of synthetic briefs. Have a reviewer check factual accuracy, voice and formatting. Include editing time when deciding which version to keep.
 </Callout>
 
 ---
@@ -38,15 +36,15 @@ Structured prompting does not just improve quality. A McKinsey analysis found th
   companyName="Duolingo"
   companyId="duolingo"
   where="Duolingo Max subscription tier powering the AI Roleplay interactive conversation feature"
-  why="Duolingo needed dynamic, character-driven conversational exercises tailored to individual learner proficiency levels without manually scripting thousands of dialogue trees"
-  what="Engineered structured persona prompts with strict grammar constraints and character backstories for GPT-4, combined with few-shot pedagogical examples"
-  benefit="Accelerated course content development speed by 40% and contributed to a 51% surge in Daily Active Users exceeding 40 million"
-  timeframe="2023-2024 product rollout"
-  date="2024"
+  why="Wanted conversation practice beyond the scripted situations previously available"
+  what="Used GPT-4 for the Role Play and Explain my Answer features in Duolingo Max"
+  benefit="OpenAI's case study describes users practising conversations in a variety of situations"
+  timeframe="Duolingo Max rollout"
+  date="Published case study"
   source="https://openai.com/index/duolingo/"
 />
 
-Every effective marketing prompt has four components. Think of them as the four walls of a brief.
+Try these four sections when a marketing task has several requirements.
 
 <VerticalFlow
   title="Building a marketing prompt"
@@ -82,7 +80,7 @@ Every effective marketing prompt has four components. Think of them as the four 
 
 ### 1. The Persona Prompt
 
-Assign a specific expert identity before issuing any instruction. The more specific the persona, the tighter the output.
+Name the perspective or audience when it helps the model understand the assignment. Check the output against the facts you supplied.
 
 **Weak:** "Write a LinkedIn post about our new feature."
 
@@ -90,19 +88,19 @@ Assign a specific expert identity before issuing any instruction. The more speci
 
 ### 2. The Chain-of-Thought Prompt
 
-For strategic tasks, ask the AI to reason before it outputs. This dramatically reduces confident-sounding but shallow recommendations.
+For a strategic task, ask for a short rationale, explicit assumptions and a way to check the recommendation. [OpenAI's reasoning-model guidance](https://developers.openai.com/api/docs/guides/reasoning-best-practices) recommends clear instructions and avoiding chain-of-thought prompts for those models.
 
-**Pattern:** "Before writing the copy, list the three core fears of a first-time online buyer in this category, then write a 100-word product description that addresses each fear."
+**Pattern:** “Draft a 100-word product description using these three documented buyer concerns. List which supplied facts support each appeal.”
 
 ### 3. The Constraint Prompt
 
-Restrictions improve output quality. Counterintuitive but consistently true. Constraints force the model away from generic phrasing.
+Use concrete constraints to specify the deliverable. Check whether the output meets measurable rules, such as length or supplied terminology.
 
 **Pattern:** "Write a Google Ads headline. Rules: under 30 characters, no exclamation marks, no use of the words 'best', 'leading', or 'innovative', must include the keyword 'inventory software'."
 
 ### 4. The Few-Shot Prompt
 
-Show examples of the output you want before asking for new output. Research from Stanford NLP (2024) found few-shot prompting improves output quality by 30-50% on average across generation tasks.
+Show a small set of input and output examples when a plain instruction gives uneven results. Compare the drafts and verify the examples still fit the task.
 
 **Pattern:**
 ```
@@ -127,9 +125,9 @@ Save your best prompts as templates in a shared document. A prompt library is wo
 
 ## Real Company Examples
 
-**Bloomreach** built a structured prompt system for their content team. Within six months, content production increased by 113% and organic traffic lifted 40%, without adding headcount. The key was a prompt library with brand-voice context baked into every template, so writers spent time editing and publishing rather than reprompting.
+[OpenAI's Duolingo case](https://openai.com/index/duolingo/) describes an application where lesson context and the intended conversational task matter. For a marketing exercise, test the same idea with a synthetic brief that limits which features or prices the model may mention.
 
-**Verizon** applied structured prompting to customer service AI. By engineering prompts that incorporated customer history, contract type, and churn risk signals, their system predicted call outcomes with 80% accuracy. The result: 100,000 churn incidents prevented in the first year and a 7-minute reduction in average call handling time. The underlying model did not change. The prompts did.
+Zapier's SisterLove case below describes an integrated workflow. To evaluate your own version, measure draft time, review time and accuracy together.
 
 ---
 
@@ -148,7 +146,7 @@ Save your best prompts as templates in a shared document. A prompt library is wo
 **Mistake 6: Over-prompting in one go.** Asking for a homepage, five ad variations, and three email sequences in one prompt produces mediocre output across all of them. One deliverable per prompt, always.
 
 <Callout type="warning">
-Structured prompting reduces AI errors by 76% (MIT Sloan, 2024), but only if the structure is actually in the prompt. A mental model of what you want is not a prompt. Write it down.
+Treat an output as a draft until someone checks the claims and format. Save examples of common errors with the prompt so you can retest it after a model or prompt change.
 </Callout>
 
 ---
@@ -160,11 +158,11 @@ Structured prompting reduces AI errors by 76% (MIT Sloan, 2024), but only if the
   companyName="SisterLove"
   where="Cross-channel marketing workflow connecting Google Sheets, Zapier automation, and OpenAI"
   why="A lean marketing team needed to scale search-optimized blog posts, email newsletters, SMS alerts, and social copy across multiple public health campaigns"
-  what="Built a centralized prompt template library with fixed brand voice constraints and variable keyword inputs triggered from structured spreadsheet rows"
-  benefit="Saved 24 business days of manual drafting time in a single year and achieved #1 organic search rankings for target campaign keywords"
-  timeframe="Annual campaign cycle"
-  date="2023-2024"
-  source="https://zapier.com/blog/how-a-small-nonprofit-scaled-content-creation-with-ai-and-automation/"
+  what="Combined inputs in Google Sheets with Zapier and OpenAI to support content workflows"
+  benefit="Zapier reports more than 24 business days of work saved in nine months and number-one organic rankings for some resulting content"
+  timeframe="Nine months in the vendor's case study"
+  date="Published case study"
+  source="https://zapier.com/customer-stories/sisterlove"
 />
 
 A prompt library is a shared document (or Notion database, or Slack canvas) where your team stores tested, reusable prompts organized by use case. At minimum, index by:
@@ -176,6 +174,21 @@ A prompt library is a shared document (or Notion database, or Slack canvas) wher
 Update the library when a prompt consistently underperforms, and annotate each entry with the model it was tested on. Models update, and prompts that worked six months ago may need revision.
 
 ---
+
+
+## Frequently Asked Questions
+
+### What should a marketing prompt include?
+
+State the task, audience, relevant facts, constraints and output format. Add a role if it helps specify the perspective.
+
+### When should I include examples?
+
+Use examples when they clarify the format or tone. Verify that the examples follow the same instructions as the requested output.
+
+### How do I test whether a prompt improved the result?
+
+Compare versions on the same set of representative briefs. Check factual accuracy, brand voice, formatting and editing time.
 
 <ResourceList resources={[
   { title: "OpenAI Prompt Engineering Guide", url: "https://platform.openai.com/docs/guides/prompt-engineering", type: "docs", free: true },

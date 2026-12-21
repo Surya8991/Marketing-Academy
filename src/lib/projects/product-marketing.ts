@@ -3082,7 +3082,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Using CRM data as a substitute for buyer interviews",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Anova Consulting and Klue's 2025 research found 85% of CRM loss-reason fields are inaccurate, reps guess, or record whatever is least embarrassing to log.",
+            "A CRM category can hide more than one objection. Compare the account team’s tag with what the buyer described.",
           question:
             "The CRM tags 9 of 12 losses as 'Price.' The buyer-interview transcripts for those same 9 deals only mention price directly in 2. What do you trust for the analysis?",
           toolName: "Google Sheets",
@@ -3097,7 +3097,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           healthy: "The analysis is built entirely from interview_theme columns; CRM fields are used only to spot the gap, never as evidence.",
           unhealthy: "Building the loss-reason chart straight from the CRM's crm_reason column because it's already there and tagged.",
           interpret:
-            "A CRM field that agrees with the interview only 22% of the time is not data, it's a guess with a dropdown attached.",
+            "Only two of the nine interviews mention price. Check other evidence before reclassifying the seven remaining deals.",
           soWhat: [
             {
               symptom: "CRM loss-reason report says 'we lose on price'",
@@ -3112,9 +3112,9 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Quantifying themes across interviews",
           lessonAnchor: "stage-3-analysis-and-synthesis",
           theoryRecap:
-            "A theme appearing in 40% of losses and 5% of wins is a priority signal. A theme appearing at similar rates in both wins and losses is noise, not a fix target.",
+            "Compare the share of losses mentioning a theme with the share of wins. Report counts and investigate a gap before attributing the outcome to it.",
           question:
-            "Re-coded, 'implementation timeline concern' appears in 7 of 12 losses (58%) and 1 of 8 wins (12.5%). 'Sales rep responsiveness' appears in 3 of 12 losses (25%) and 2 of 8 wins (25%). Which one is the priority signal?",
+            "Re-coded, 'implementation timeline concern' appears in 7 of 12 losses (58.3%) and 1 of 8 wins (12.5%). 'Sales rep responsiveness' appears in 3 of 12 losses (25%) and 2 of 8 wins (25%). Which one is the priority signal?",
           toolName: "Google Sheets",
           where: "Same sheet, new pivot tab: theme x outcome (win/loss) counts.",
           procedure: [
@@ -3123,7 +3123,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Sort by the gap between loss% and win%, largest gap first",
           ],
           outputSample:
-            "THEME                          LOSS%   WIN%   GAP\nImplementation timeline         58%    12.5%   45.5 pts  <- priority\nSales rep responsiveness        25%    25%     0 pts     <- noise\nUnclear ROI framing             33%    25%     8 pts",
+            "Implementation timeline = 7/12 losses (58.3%) vs 1/8 wins (12.5%), a 45.8-point gap.\nSales responsiveness = 3/12 losses vs 2/8 wins, both 25%.\nInvestigate implementation first.",
           healthy: "'Implementation timeline concern' gets flagged to product marketing as the priority theme with a 45.5-point gap.",
           unhealthy: "Treating 'Sales rep responsiveness' as equally urgent because it also showed up in a quarter of the losses, ignoring that it shows up just as often in wins.",
           interpret: "A theme is only a signal relative to its own base rate in the win pool, not its raw frequency in losses.",
@@ -3143,7 +3143,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Segmentation reveals insights aggregate data hides. Deal size, vertical, and competitor matchup can flip the story a headline number tells.",
           question:
-            "The overall win rate against Competitor X is 45%. Segmented by deal size, it's 70% under $50K and 20% above $50K. What does the aggregate number hide?",
+            "In this exercise you win six of eight deals below $50K and one of four at or above $50K against Competitor X. Which difference does the overall rate hide?",
           toolName: "Google Sheets",
           where: "Add a deal_size_band column, pivot win rate by competitor x deal_size_band.",
           procedure: [
@@ -3152,9 +3152,9 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Flag any competitor where the size-banded win rates diverge by more than 20 points",
           ],
           outputSample:
-            "vs Competitor X          Win rate\n  Under $50K (8 deals)      70%\n  Over $50K (4 deals)       20%\n  Blended (12 deals)        45%  <- hides both realities",
+            "Under $50K = 6/8 (75%)\nAt least $50K = 1/4 (25%)\nCombined = 7/12 (58.3%). Check additional deals before generalizing.",
           healthy: "The recommendation is scoped: 'we win the SMB segment against Competitor X, we lose the enterprise segment' with different actions for each.",
-          unhealthy: "Reporting a single 45% win rate against Competitor X and recommending one fix for both segments.",
+          unhealthy: "Reporting a single 58.3% win rate against Competitor X and recommending one fix for both segments.",
           interpret: "A blended win rate is an average of two different competitive stories, act on the segments, not the blend.",
           soWhat: [
             {
@@ -3181,7 +3181,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page loss-reason report that replaces the CRM's guessed reasons with interview-coded themes, ranks them by loss% minus win% gap, and segments the top competitor matchup by deal size.",
       sampleOutput:
-        "Nubank Business, Q2 Loss-Reason Report (excerpt)\n\nPRIORITY SIGNAL: Implementation timeline concern (58% of losses, 12.5% of wins, 45.5-pt gap)\nNOISE: Sales rep responsiveness (25% of losses, 25% of wins, 0-pt gap)\n\nvs Competitor Y: blended win rate 52% hides a 78%/24% split between SMB and enterprise deals. Recommend: enterprise-specific onboarding proof points, not a blanket fix.",
+        "Nubank Business practice report\nImplementation timing came up in 7 of 12 losses and 1 of 8 wins, a 45.8-point gap. Responsiveness came up in 25% of each group.\nCheck implementation requirements with more buyers before changing the sales process.",
       successCriteria: [
         "Correctly identifies that the CRM's crm_reason field disagrees with the interview themes on the majority of flagged rows",
         "Ranks themes by the loss% minus win% gap, not raw loss frequency",
@@ -3315,7 +3315,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Gartner Magic Quadrant eligibility thresholds",
           lessonAnchor: "why-it-matters",
           theoryRecap:
-            "To be eligible for a Gartner Magic Quadrant, a vendor generally needs a minimum of 100 paying customers or $5 million in annual revenue.",
+            "Check the scope and eligibility criteria for the specific Gartner evaluation. Do not assume a universal customer or revenue cutoff.",
           question:
             "The business line has 78 paying customers and $6.4 million in annual revenue. Does it clear the eligibility bar, and which threshold does it clear on?",
           toolName: "Google Sheets",
@@ -3447,11 +3447,11 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Maintaining a regular briefing cadence ahead of evaluation windows",
           lessonAnchor: "step-3-review-each-quarter",
           theoryRecap:
-            "One briefing per year is not a relationship. Top AR programs brief key analysts every quarter, and relationships built over 12-18 months produce more accurate research representation than a single pre-evaluation sprint.",
+            "Check the evaluation's own dates and briefing policies. Schedule updates when you have relevant product changes or customer evidence to share.",
           question:
             "The submission window opens in 6 months. Should the first Tier 1 briefing happen now, or 6 weeks before the window opens?",
           toolName: "Google Docs",
-          where: "Build the calendar: 4 quarterly touchpoints for Tier 1, spaced across the next 6 months and beyond.",
+          where: "Build a calendar of candidate touchpoints for this exercise’s six-month runway.",
           procedure: [
             "Schedule the first Tier 1 briefing now, not near the window",
             "Space 2 more Tier 1 touchpoints across the 6-month runway, each with a product-update angle",
@@ -3715,7 +3715,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Recruiting across the 5-5-5 tiers instead of defaulting to the loudest customers",
           lessonAnchor: "step-2-recruit-with-the-5-5-5-framework",
           theoryRecap:
-            "The lesson's 5-5-5 framework splits a 12-15 member CAB into three roughly equal tiers: Power Users, Strategic Buyers, and Adjacent Thinkers, recruited through Customer Success, not by picking the loudest fans or complainers.",
+            "The sample 5-5-5 grid helps recruit power users, buying decision-makers, and adjacent perspectives. The exercise sets its own roster size.",
           question:
             "Of the 14 candidates, how many fall into each tier, and does the mix support a balanced board once you cut down to 12?",
           toolName: "Google Sheets",
@@ -3746,7 +3746,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Excluding at-risk or mid-dispute accounts from the CAB",
           lessonAnchor: "step-2-recruit-with-the-5-5-5-framework",
           theoryRecap:
-            "The lesson warns against recruiting customers who are mid-contract dispute or in active churn risk. A CAB is not the forum to save an at-risk account, and one such member poisons the dynamic for everyone else.",
+            "Use the existing account process for unresolved individual support or contract issues. This exercise excludes two flagged accounts so its roster can focus on the stated priorities.",
           question:
             "Two of the 14 candidates carry CRM flags: one has a churn-risk score of 8/10, one is 45 days into an active contract dispute. What happens to them, and who backfills their seats?",
           toolName: "Google Sheets",
@@ -3804,16 +3804,16 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "50 minutes",
       timeMinutes: 50,
       objective:
-        "Given raw facilitator notes from a CAB meeting, build the three-part written follow-up the lesson requires within 5 business days, then flag which commitments are at risk under the 60-day rule.",
+        "Draft a three-part written follow-up from raw meeting notes using the exercise’s five-day deadline and 60-day progress check.",
       companyId: "wise",
       scenario:
-        "You run customer marketing at Wise, six days after the company's first in-person CAB summit. You have raw facilitator notes from two strategic topics and the roadmap-reaction session, and 5 business days left to send a written summary before members start disengaging.",
+        "In this scenario, you run customer marketing at Wise and have five business days to share a written recap of the CAB summit.",
       brief:
-        "Turn messy notes into the heard / doing / not-doing summary the lesson prescribes, then attach ship dates and flag anything that risks the 60-day rule.",
+        "Summarize what you heard, what you committed to, and what you deferred. Review the promised dates against the exercise’s progress check.",
       mode: "build",
       conceptsCovered: [
         "Structuring a written follow-up as heard / doing / not doing",
-        "The 60-day rule as the biggest predictor of CAB attendance health",
+        "Tracking decisions against an agreed follow-up date",
       ],
       steps: [
         {
@@ -3849,10 +3849,10 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-60-day-flag",
-          concept: "The 60-day rule as the biggest predictor of CAB attendance health",
+          concept: "Tracking decisions against an agreed follow-up date",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes section names the 60-day rule as the single biggest predictor of long-term CAB health: if members don't see visible movement on their input within 60 days, attendance starts dropping.",
+            "This exercise sets a 60-day follow-up date. Use it to check progress and tell members when they can expect another update.",
           question:
             "Of the 3 items now in 'What We're Doing,' which ones have a ship date inside 60 days, and which need to be escalated to stay on the clock?",
           toolName: "Google Sheets",
@@ -3896,7 +3896,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Sorts all 6 raw feedback items into heard / doing / not-doing with no vague language in the not-doing section",
         "Attaches a ship date to every 'doing' commitment",
-        "Flags and escalates any commitment that risks breaking the 60-day rule",
+        "Flags and escalates commitments that risk missing the exercise’s progress check",
       ],
       portfolioReady: true,
     },
@@ -4213,7 +4213,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Waterfall enrichment provider sequencing",
           lessonAnchor: "clay-deep-dive-waterfall-enrichment",
           theoryRecap:
-            "The lesson's waterfall deep-dive chains providers instead of relying on one: try Apollo first, then Hunter, then Clearbit, and so on, paying only on a successful hit, so coverage climbs from a typical single-provider 30% toward 80%+ without proportionally climbing cost.",
+            "Try one provider at a time and stop after a valid match. Measure the new contacts each provider adds and the cost of those matches. Check how each contract bills for unsuccessful lookups.",
           question:
             "On a 2,500-contact list run through 5 providers in sequence, blended coverage lands at 72.8% but one provider is barely moving the needle at a steep price. Which provider gets cut, and what does keeping it actually cost?",
           toolName: "Google Sheets",
@@ -4319,7 +4319,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Score-decay-aware routing thresholds",
           lessonAnchor: "signal-based-outbound-the-core-workflow",
           theoryRecap:
-            "The lesson's routing logic sends a 70+ score directly to an AE's queue with a Slack alert, 40-69 triggers an automated SDR sequence, and below 40 goes to nurture — and time from signal to outreach under 2 hours consistently outperforms next-day sending by 3-4x in reply rate.",
+            "For this simulation, scores of 70 or higher go to the AE queue, 40–69 to SDR review, and lower scores to nurture. The two-hour flag is an exercise assumption.",
           question:
             "Applying a 20%-per-week decay to each account's raw score and freshest signal age, which accounts move tiers, and which ones need a Slack alert for outreach inside 2 hours?",
           toolName: "Google Sheets",
@@ -4741,7 +4741,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-2-measurement-plan",
           concept: "Distinguishing partner-sourced from partner-influenced revenue",
           lessonAnchor: "measuring-partner-performance",
-          theoryRecap: "The lesson separates partner-sourced pipeline (the partner brought the opportunity) from partner-influenced revenue (the partner helped close a deal Snowflake already had), noting influenced revenue typically runs 3-5x larger.",
+          theoryRecap: "A partner sources an opportunity when it brings the deal to the team. A partner can also influence an existing opportunity by helping the buyer evaluate or adopt the offer. Define the credit rules before adding up revenue.",
           question: "Snowflake's sales team wants one number to report to the board. Do you report sourced, influenced, or both, and why does it matter which?",
           toolName: "Google Sheets",
           where: "Add two columns to the partner tracking sheet: sourced pipeline and influenced revenue, tagged by deal.",
@@ -4884,7 +4884,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-choose-stance",
           concept: "Choosing the right AI positioning stance for buyer sophistication and risk",
           lessonAnchor: "the-three-ai-positioning-stances",
-          theoryRecap: "The lesson names three stances: lead with outcome (hide the AI), lead with magic (show the AI), or lead with trust (explain the AI), with trust reserved for buyers facing reputational or regulatory risk from the AI's decision.",
+          theoryRecap: "The lesson describes three starting points: buyer outcomes, the AI experience, and trust. For consequential use, explain validation, limitations and human oversight.",
           question: "The buyer is a bank's compliance team deciding whether to trust Coinbase's AI to flag suspicious institutional transactions. Which of the three stances fits, and why do the other two fail here?",
           toolName: "Google Docs",
           where: "Write a 3-sentence justification for the chosen stance before touching the positioning copy itself.",
@@ -4895,7 +4895,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Confirm lead-with-trust: the positioning must explain what the model was trained on, how it flags, and where a human reviews before any action is taken",
           ],
           outputSample:
-            "Stance justification: Lead with trust. The buyer's job isn't 'get faster flags', it's 'defend this decision to a regulator.' Outcome-only positioning ('40% faster flagging') doesn't address that fear. Magic-first positioning actively raises suspicion in a compliance context. Trust-first, explaining training data, flag logic, and human review, is the only stance that removes the actual blocker to adoption.",
+            "Example: Lead with evidence for human review and decision defensibility. Add the time-saving outcome after showing what the model flags, what reviewers can inspect and how they handle errors.",
           healthy: "The stance decision is made explicitly, in writing, before any copy is drafted, and it's justified by the buyer's specific fear, not a general preference for one stance.",
           unhealthy: "The team picks a stance by instinct or copies whatever a competitor did, without naming the buyer's actual fear first.",
           interpret: "Stance follows buyer risk, not company preference. A compliance buyer's fear (explaining a decision to a regulator) determines the stance more than what the AI is technically capable of.",
@@ -5983,7 +5983,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "100% of the listed metrics are operational output counts; zero revenue or commercial-influence metrics appear anywhere on the slide",
               severity: "critical",
               whyItMatters:
-                "The lesson's tier framework and its own warning callout say a scorecard reading 80%+ operational gets leadership reading PMM as a production shop, not a strategic function.",
+                "The lesson separates operational activity from commercial influence. Add relevant outcomes such as asset use, launch adoption, or win rate with denominators and limitations.",
               lessonRef: "a-scorecard-framework-that-survives-executive-scrutiny",
               owner: "you",
             },
@@ -6319,7 +6319,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Structuring a beta-to-paid conversion offer before the beta opens",
           lessonAnchor: "phase-5-convert-to-advocates",
           theoryRecap:
-            "Phase 5 argues the beta's end is a conversion moment, not a finish line; a time-limited early-adopter rate converts at roughly 30% when the offer is exclusive and the relationship is strong.",
+            "Phase 5 asks the team to explain the paid offer, then measure how many eligible testers buy in a defined observation window.",
           question:
             "TBO Tek's 60 beta partners finish the program in 6 weeks. What's the specific offer, deadline, and ask that turns them into paying API customers?",
           toolName: "Google Docs",

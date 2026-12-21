@@ -22,15 +22,15 @@ Clay does not send emails itself. It builds the enriched, personalised row, then
   where="Intercom's go-to-market team, building outbound account lists for its AI agent Fin"
   why="Manual account sourcing and contact research couldn't keep pace with the volume of Fin-fit accounts Intercom needed to reach"
   what="Built continuous Clay enrichment flows chaining 150+ data providers for firmographic, intent, contact, and technographic signals, synced straight into their CRM"
-  benefit="140% growth in outbound-sourced pipeline, 4,000+ accounts sourced and 21,000 contacts enriched in a single month"
-  timeframe="One month"
+  benefit="140% growth in outbound-sourced pipeline; in one month alone, 4,000+ accounts sourced and 21,000 contacts enriched"
+  timeframe="Ongoing program; account and contact figures from a single month"
   date="2025"
   source="https://www.clay.com/customers/intercom"
 />
 
 The single biggest unlock in Clay is the **waterfall**: a chain of data providers that fire in sequence, where each source only runs if the previous one missed. A typical email waterfall might look like: Apollo → Hunter → LeadMagic → Findymail → Clearbit.
 
-When properly configured, a 4-5 provider waterfall discovers emails for 85–95% of B2B prospects, a dramatic improvement over using any single provider at 40–60% coverage. Each provider only charges a credit when it actually returns a result, so you are not paying for five lookups per row, only for the one that succeeds.
+When properly configured, a multi-provider waterfall often lifts email coverage substantially over any single provider. Each provider only charges a credit when it actually returns a result, so you are not paying for five lookups per row, only for the one that succeeds.
 
 The waterfall logic extends beyond email. You can chain company revenue data (Clearbit → Crunchbase → web scrape), LinkedIn data, tech stack detection, and funding signals in the same table. The result is a fully enriched record assembled from the best available source for each field.
 
@@ -59,9 +59,9 @@ Keep AI column prompts to one output per column. Asking for 'a first line AND a 
   where="Oyster's sales team, prospecting into intent-driven and previously dormant accounts"
   why="Reps were spending hours per account on manual research and generic outreach was underperforming against accounts showing real buying intent"
   what="Used Clay to detect hiring and intent signals, segment accounts by buying-journey stage, and automatically enrich and route them into tailored outbound sequences"
-  benefit="$34K+ in new pipeline within one month from previously untapped accounts, plus 40 hours per month saved per sales rep and a 4x increase in account reach"
+  benefit="$34K+ in new pipeline within one month from previously untapped accounts, plus about 40 hours per month saved per sales rep and 4x account reach on certain channels"
   timeframe="First month after launch"
-  date="2023"
+  date="2023-2024"
   source="https://www.clay.com/customers/oyster"
 />
 
@@ -74,7 +74,7 @@ Keep AI column prompts to one output per column. Asking for 'a first line AND a 
 **4. Account scoring for ABM.** Build a master account table with every firmographic and intent signal you can find, run an AI scoring column against your ICP criteria, and pipe the top-scoring accounts directly into your ABM platform. Marketing and sales align on the same ranked list, sourced from the same data.
 
 <Callout type="example">
-A SaaS company using Clay for signal-based outbound found that reaching out within 48 hours of a contact's job change produced 3× the reply rate of cold outreach to the same person a month later. Timing is the variable Clay makes easy to control.
+For example, a team using Clay for signal-based outbound might find that reaching out within 48 hours of a contact's job change earns far more replies than cold outreach to the same person a month later. Timing is the variable Clay makes easy to control.
 </Callout>
 
 ## Clay + CRM + Sequencer: The Full Stack
@@ -89,13 +89,13 @@ From the CRM, your sequencer (Instantly, Smartlead, or Outreach) pulls the conta
 
 Every enrichment action costs credits. Finding an email costs one credit. A successful waterfall stop costs one credit, not one per provider attempted. AI column calls (external LLM) cost separate credits based on token usage.
 
-Plans range from a free tier (100 credits/month, limited to basic features) up to Pro at $800+/month for high-volume teams. The Starter plan at roughly $134/month gives 2,000 credits/month, enough for a small SDR team running targeted campaigns.
+Plans range from a free tier (100 credits/month, limited to basic features) up to [Growth at about $446/month for 6,000 credits, with custom Enterprise plans above it](https://www.clay.com/pricing), as of December 2026. The Launch plan at about $167/month (billed annually) gives 2,500 data credits a month, enough for a small SDR team running targeted campaigns.
 
 <Callout type="warning">
-The free tier is for learning the UI, not for real prospecting. Budget for at least the Starter plan before committing Clay to any production workflow.
+The free tier is for learning the UI, not for real prospecting. Budget for at least the Launch plan before committing Clay to any production workflow.
 </Callout>
 
-Credits do roll over month-to-month, and you only burn credits on successful results. Waterfall providers that miss do not charge. This makes Clay significantly more cost-efficient than paying for multiple single-provider subscriptions separately.
+Paid plans roll over a limited amount of unused credits; the free plan does not. You only burn credits on successful results. Waterfall providers that miss do not charge. This makes Clay significantly more cost-efficient than paying for multiple single-provider subscriptions separately.
 
 ## The 3 Tables Every Beginner Should Build First
 
@@ -116,6 +116,20 @@ Clay is powerful, not magic. The learning curve is real, plan two to four weeks 
 The payoff is a repeatable, scalable outbound engine that most teams previously needed a full-time data team to run. Once the tables are built, they run themselves. That is the actual value proposition.
 
 Before scaling an enrichment table, trace [how the enriched records move into your sales workflow](/learn/product-marketing/gtm-engineering).
+
+## Frequently Asked Questions
+
+### What is Clay used for in marketing?
+
+It brings prospect data into tables where teams can enrich records and prepare information for outreach.
+
+### How does waterfall enrichment work?
+
+Try providers in sequence until one supplies the missing information. Later providers handle gaps left by earlier ones.
+
+### How does Clay fit with a CRM and a sequencer?
+
+Clay enriches records, the CRM holds the customer history and the sequencer manages outreach steps.
 
 <ResourceList resources={[
   { title: "Clay Official Docs", url: "https://docs.clay.com", type: "docs", free: true, note: "Start here, covers waterfall setup, AI columns, and integrations" },

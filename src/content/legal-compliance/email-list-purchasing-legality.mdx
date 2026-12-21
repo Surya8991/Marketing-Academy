@@ -4,9 +4,7 @@ export const lessonMeta = {
   summary: "Check a list vendor’s consent records, applicable email rules and delivery risks before sending to a purchased audience.",
 };
 
-Someone on your team just found a vendor selling "50,000 verified marketing emails, opt-in guaranteed." It's tempting. It's also almost always a mistake, and the reasons go way beyond "it feels spammy."
-
-Let's separate the legal question from the practical one, because they have different answers.
+Suppose a vendor offers 50,000 email addresses with a promise of opt-in. Before sending anything, ask how the vendor collected consent and whether it covers your brand and proposed message.
 
 ## Is it actually illegal?
 
@@ -18,11 +16,11 @@ If the broker cannot explain how people joined the list, you have no reliable wa
 
 ## How permission changes across borders
 
-For UK individual subscribers, the [ICO’s guidance on bought-in lists](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/) requires valid consent covering your organization and the channel. You cannot rely on the customer soft opt-in for a list you bought.
+For UK individual subscribers, the [ICO’s guidance on bought-in lists](https://cy.ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/) requires valid consent covering your organization and the channel. You cannot rely on the customer soft opt-in for a list you bought.
 
 Canada’s [CASL guidance](https://crtc.gc.ca/eng/com500/faq500.htm) allows express consent, specific forms of implied consent and limited exemptions. A vendor’s promise is no substitute for evidence that your message qualifies.
 
-- **US ([CAN-SPAM](/learn/legal-compliance/can-spam-email-compliance))**: opt-out based, purchased lists are a gray area, not a bright-line violation
+- **US ([CAN-SPAM](/learn/legal-compliance/can-spam-email-compliance))**: check the commercial-email requirements and suppress anyone who previously opted out
 - **EU** — check the lawful basis for processing and each country’s electronic marketing rules.
 - **Canada** — document why consent or an exemption covers the proposed message.
 
@@ -30,7 +28,7 @@ Even a legally usable list can still harm deliverability.
 
 ## The real cost isn't the fine, it's your domain
 
-The FTC’s 2025 penalty figure of $53,088 applies per violating message. It’s a ceiling, not an automatic charge.
+The FTC’s CAN-SPAM guide lists a maximum of $53,088 per separate email in violation. In September 2026 the agency [announced it would retain the 2025 civil penalty amounts](https://www.govinfo.gov/content/pkg/FR-2026-09-15/html/2026-18853.htm).
 
 Unknown recipients may flag unexpected messages as spam. Old lists can also contain addresses used to detect unwanted mail.
 
@@ -38,11 +36,9 @@ Reputation problems can reduce [inbox placement](/learn/email/inbox-placement-sc
 
 ## What "co-registration" doesn't fix
 
-Co-registration lists (where someone checked a box on Site A agreeing to hear from "partners") feel safer because there's technically a checkbox involved. They aren't safer.
+A vendor might collect addresses on a partner’s form. Compare the actual consent wording with your brand name and your planned message. A generic reference to partners may fail to give people enough information about who will contact them.
 
-Compare the actual consent wording with your brand name and your planned message. A generic reference to partners may fail to give people enough information about who will contact them.
-
-If the consent doesn't name your brand, don't treat it as consent to your brand.
+For UK individual subscribers on purchased lists, the ICO expects evidence that consent named your organization and covered email.
 
 ## Recent enforcement makes the risk concrete
 
@@ -50,31 +46,43 @@ In 2024, [Verkada agreed to pay $2.95 million](https://www.ftc.gov/news-events/n
 
 Try a suppression test with a synthetic contact. Opt out, reimport the same address from a second list and confirm it stays excluded from promotions.
 
-The lesson holds either way: state anti-spam law can create per-email liability the FTC's federal ceiling never reaches. A purchased list, with its higher bounce and complaint rates, is far more likely to draw the scrutiny that surfaces these violations in the first place.
-
 ## Common mistakes teams make with 'safer' alternatives
 
-- **Assuming a confirmation email retroactively legalizes a cold list.** Sending a second, opt-in-style message to a purchased address is still an unsolicited commercial email under CASL and GDPR, the recipient never consented to receiving it in the first place.
-- **Assuming CASL doesn't apply to non-Canadian companies.** CASL applies whenever a commercial message is accessed by a computer system located in Canada, not based on where the sender is headquartered.
+- **Assuming a confirmation email retroactively legalizes a cold list.** In Canada, a commercial electronic message asking for express consent can itself require consent or a valid exception.
+- **Assuming CASL doesn't apply to non-Canadian companies.** Check whether a computer system in Canada is used to send or access the message and whether an exception applies.
 - **Confusing 'verified' with 'consented.'** A vendor verifying that an email address is deliverable says nothing about whether that person ever agreed to hear from your brand.
-- **Ignoring state-level anti-spam law because CAN-SPAM feels permissive.** Washington's CEMA and similar state statutes can impose per-email penalties federal law doesn't touch.
+- **Ignoring other applicable rules.** Check local privacy and electronic-marketing obligations as well as CAN-SPAM.
 
 ## What actually works instead
 
-Building your own list is slower and that's the whole point — every subscriber chose you specifically.
+Collect contact details through a form that explains who will send the messages and what they will contain.
 
 - **Lead magnets and gated content**: trade something valuable for a real opt-in
-- **Double opt-in**: confirms the address is real and the person meant to subscribe, which also protects your sender reputation
-- **On-site and event capture**: people who already know your brand convert into subscribers who actually open
-- **Paid ads to a landing page**: costs money, but every resulting subscriber is unambiguously consented
+- **Double opt-in.** Send a confirmation to the address provided and record whether the person confirmed.
+- **On-site and event capture.** Give people an explicit choice when they sign up for updates.
+- **Paid ads to a landing page.** Use a separate marketing choice and save the exact wording shown.
 
 Measure revenue and complaints per delivered message alongside list size. That gives you a reason to value willing subscribers.
 
 <Callout type="warning">
-A single spam-trap hit from a purchased list can tank deliverability for your *entire* domain, including transactional emails like password resets and receipts. The blast radius is bigger than the campaign that caused it.
+Monitor complaints and delivery failures before expanding a campaign. Investigate whether messages on the same sending domain experienced a similar change.
 </Callout>
 
 Consider how you could [build a permission-based list](/learn/email/list-building) for the same audience instead.
+
+## Frequently Asked Questions
+
+### Does a vendor’s verified email label prove consent?
+
+It describes an address check. Ask for the original wording, who agreed, how and when they did so, and whether the consent covers your brand and channel.
+
+### Can I use the UK soft opt-in for a purchased list?
+
+The ICO guidance requires direct collection for soft opt-ins. For a bought-in list of individual subscribers, establish valid consent that names your organization and covers the message type.
+
+### How do I test that opt-outs survive list imports?
+
+Use a synthetic contact. Opt out, reimport the same address from another list, then check that it stays suppressed when scheduling a promotion.
 
 <ResourceList resources={[
   { title: "FTC: CAN-SPAM Act Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true },

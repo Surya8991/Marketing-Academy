@@ -1,43 +1,35 @@
 export const lessonMeta = {
   title: "Custom GPTs & Internal Marketing Knowledge Bases",
   level: "Advanced",
-  summary: "Building secure RAG systems trained on brand books, customer preferences, and historic ad copy to automate creative drafting.",
+  summary: "Use approved sources to draft marketing copy and test what the assistant can retrieve for each user.",
 };
 
-[Retrieval-Augmented Generation](/learn/ai-marketing/rag-for-marketers) (RAG) is an AI architecture that connects Large Language Models (LLMs) to secure, external databases to retrieve accurate, context-specific information before generating a response. For marketing teams, RAG allows the creation of internal knowledge bases that draft content aligned with brand guidelines.
+[Retrieval-augmented generation](/learn/ai-marketing/rag-for-marketers), or RAG, retrieves selected material when someone asks a question and passes it to the model as context. [OpenAI’s retrieval guide](https://developers.openai.com/api/docs/guides/retrieval) illustrates how semantic search can find related passages even when the wording differs.
 
-Generic LLMs often struggle with hallucinations and lack access to company-specific facts. Connecting these models to your internal assets ensures that the generated text is accurate and on-brand.
-
-This technology turns scattered documents into a centralized, queryable intelligence hub. It allows marketing teams to automate creative drafting without sacrificing quality.
-
-The approach has gone mainstream fast. By 2026, [70% of companies using generative AI augment base models with retrieval systems and vector databases](https://coderslab.io/blog/47-ai-adoption-statistics-that-define-enterprise-technology-in-2026/) instead of relying on off-the-shelf LLMs, and the enterprise RAG market is projected to grow from $1.94 billion in 2025 to $9.86 billion by 2030.
+Suppose you want an assistant to draft an event invitation with the current offer and approved product wording. The goal is a draft linked to the sources a reviewer needs.
 
 ## Why Generic LLMs Fail in Enterprise Marketing
-Standard generative AI models are trained on public internet data. While they are creative, they do not know your product specifications, your target personas, or your historic brand voice.
+A model may lack the latest facts about your company or product. Give it documents with a named owner and an effective date, and ask it to flag missing information.
 
-If you ask a generic model to write an ad, it will default to generic internet patterns. This often results in cliches and factual errors that require heavy editing.
-
-Furthermore, pasting sensitive company data into public AI models poses a security risk. Your proprietary information could be used to train future public models.
-
-A secure internal knowledge base solves these issues. It acts as a private brainstorming partner that understands your business rules.
+Check the provider’s data-use and retention terms before sharing company material. Give users access only to the sources their tasks require.
 
 ## Preparing Marketing Assets for RAG
 The performance of a RAG system depends on the quality of the data it accesses. Before uploading documents to a vector database, you must audit and clean your assets.
 
-Remove outdated brand books, legacy product sheets, and failed campaign reports. Upload only your current style guides, high-performing ad copy, and verified customer case studies.
+Use current approved versions in the drafting index. Keep archived documents in a separately controlled source if people need to look up historical decisions.
 
 Structure your documents logically. Use metadata tags, such as campaign date and target channel, to help the AI retrieve the most relevant context.
 
-This preparation ensures that the AI references only your best work. It prevents the system from generating copy based on outdated strategies.
+Test whether new questions pull the correct version, especially if two documents use nearly identical titles.
 
 <VerticalFlow
   title="Answering questions from internal documents"
   icon="BookOpen"
   nodes={{
     "A": "User Queries AI Assistant",
-    "B": "Retrieve Brand Guides & Performance Data",
+    "B": "Retrieve authorized, current sources",
     "C": "Combine Query with Retrieved Context",
-    "D": "Secure LLM Generates Ad Copy",
+    "D": "Draft with linked references",
     "E": "Human Editor Approves Draft"
   }}
   edges={[
@@ -50,82 +42,50 @@ This preparation ensures that the AI references only your best work. It prevents
 
 ## Automating the Creative Drafting Flow
 
-<InAction
-  concept="Automating the Creative Drafting Flow"
-  companyName="Experian"
-  companyId="experian"
-  where="corporate communications and PR team"
-  why="Reputation and stakeholder-response teams needed first-draft statements that matched approved company positions without waiting hours for manual review cycles."
-  what="Built a Stakeholder and Issues Management custom GPT trained on Experian's approved positions and internal knowledge base to auto-draft first responses to emerging issues."
-  benefit="Cut first-draft response time from hours to minutes while keeping tone, accuracy, and messaging consistent across every stakeholder-facing team."
-  timeframe="Ongoing program"
-  date="2025"
-  source="https://instituteforpr.org/case-study-how-experian-is-using-custom-gpts/"
-/>
+Start with one type of draft such as a LinkedIn post. Retrieve the current style guide and approved examples for the channel. Ask the assistant to cite the product sheet for each product claim and leave a gap when a needed detail is missing.
 
-Once your knowledge base is ready, you can build custom GPT assistants for specific marketing roles. These assistants use system prompts that define their task and boundaries.
-
-For example, build a social media assistant trained on your top-performing LinkedIn posts. When you feed it a new blog link, it will automatically draft a post matching your established style.
-
-You can also design workflows that check draft copy against your brand guidelines. The assistant can review its own work and flag any banned words or tone deviations.
-
-This automated review layer saves editing time. It helps maintain voice consistency across large creative campaigns.
-
-<Callout type="warning">
-Always review AI-generated copy for factual accuracy before publishing. While RAG reduces errors, it does not completely eliminate the possibility of AI hallucinations.
-</Callout>
+Have a reviewer check whether each source supports its claim, which version it came from and how much rewriting the draft required.
 
 ## Data Governance and Access Control
 
-<InAction
-  concept="Data Governance and Access Control"
-  companyName="Samsung Electronics"
-  companyId="samsung-electronics"
-  where="semiconductor engineering division"
-  why="Employees pasted confidential source code and meeting notes into public ChatGPT to speed up debugging and note-taking, with no retrieval or access controls on what left the company."
-  what="After discovering the leak, Samsung banned employee use of ChatGPT and other public generative AI tools company-wide and began building internal, access-controlled AI tools instead."
-  benefit="Company-wide ban enacted within days of discovery, becoming the reference incident that pushed LG and SK Hynix to restrict public generative AI the same month."
-  timeframe="April-May 2023"
-  date="2023-05-02"
-  source="https://www.forbes.com/sites/siladityaray/2023/05/02/samsung-bans-chatgpt-and-other-chatbots-for-employees-after-sensitive-code-leak/"
-/>
+A shared knowledge base needs authorization at retrieval time. Scope search to documents the current user can read, and check the policy again when the assistant provides a source link. Test with account roles that should see different content.
 
-A shared knowledge base is only as safe as its access rules. Not every employee querying the assistant should be able to retrieve unreleased pricing strategy, confidential contracts, or unannounced product roadmaps just because those documents live in the same vector database as public blog drafts.
+Track who can publish material into the index. Use approved sources and remove superseded versions when changes take effect. Keep a record of which document versions the assistant used so a reviewer can investigate a bad draft.
 
-Set up role-based access control (RBAC) at the retrieval layer, not just the application layer, so the AI itself only searches documents a given user is cleared to see. This matters more than it sounds: 73% of enterprises cite data security as their primary barrier to broader AI adoption, and unrestricted retrieval is a common reason why ([Witness AI, 2025](https://witness.ai/blog/rag-security/)).
+In its [AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), the European Commission describes requirements by risk classification. The applicable obligations depend on the system and its use. Decide what provenance to record for your own review process.
 
-The threat isn't only accidental exposure, it's active manipulation. A 2025 USENIX Security study found that injecting just five poisoned documents into a knowledge base of millions of files achieved a 90% attack success rate at corrupting a RAG system's answers to a targeted question. Anyone who can upload a file to a shared drive, a rogue vendor deck, an old competitor teardown, can potentially poison what the assistant tells your team.
+## Worked example: technical sales answers<span id="case-study-b2b-enterprise-software-firm-2024" className="lesson-alias" aria-hidden="true" />
 
-<Callout type="warning">
-If your marketing knowledge base pulls from a shared company drive rather than a curated, permissioned folder, audit who can upload files to that source. Retrieval security starts at the point of ingestion, not the point of the AI's response.
-</Callout>
+Suppose a sales team asks for the maximum number of users on a subscription tier. The index holds two approved files: a current product sheet and a prior version used for existing contracts. The query must include which customers the answer applies to.
 
-Regulation is catching up too. The EU AI Act's obligations for high-risk AI systems, including a requirement to automatically log every input and retrieved document, became enforceable on August 2, 2026. Most internal marketing copilots won't be classified as high-risk under the Act, but building in that same logging discipline now, tracking which documents were retrieved for which query, costs little today and a lot to retrofit later.
+Review two test answers, one for a prospect and one for an older contract. Include an account with no access to prior contract terms. The assistant should cite the allowed current sheet or report that it lacks sufficient information.
 
-## Case Study: B2B Enterprise Software Firm (2024)
-In mid 2024, a global B2B software firm implemented a secure RAG-based GPT knowledge base using the Dust platform. They integrated their company Slack history, brand guidelines, and product documentation.
+## Worked example: retail ad copy<span id="case-study-retailers-ad-copy-optimizer-2024" className="lesson-alias" aria-hidden="true" />
 
-The marketing and sales teams used the assistant to retrieve technical specs and draft client emails. The system cited its sources, allowing teams to verify facts instantly.
+Suppose a retailer gives the assistant approved campaign copy and a new product sheet. Old copy has a larger discount than the new offer. Ask for a draft with a source for any price or discount, then verify that the product sheet controls the claim and the old copy only informs style.
 
-This implementation led to a 40% reduction in query-resolution times. It eliminated the need for employees to search through multiple folders for marketing assets.
-
-The teams could draft customized, technically accurate pitches in minutes. This speed boost improved sales response rates.
-
-## Case Study: Retailer's Ad Copy Optimizer (2024)
-In late 2024, a major e-commerce retailer built a custom RAG system for their creative team. They connected their historic Meta Ads Manager performance data and brand voice guidelines to the database.
-
-The system analyzed which hooks and formats had historically generated the highest click-through rates. It used these patterns to draft new ad variations for product launches.
-
-This system reduced the time required to draft ad creatives by 60%. Additionally, the AI-assisted ads saw an 18% increase in conversion rates.
-
-The campaign succeeded because the copy was grounded in historical performance data. The AI did not have to guess what would work; it matched successful patterns.
+If you test performance, compare similar audiences and placements. Measure review time separately from conversion, so improvements in editing do not get mistaken for campaign lift.
 
 ## Summary Checklist for Marketing RAG
 - Unify current brand guidelines and product sheets in a secure folder.
-- Clean out outdated assets to prevent the AI from referencing them.
+- Keep superseded assets out of the current drafting index.
 - Apply metadata tags to organize assets by channel and audience.
 - Design custom assistants with clear roles and formatting rules.
 - Maintain a human-in-the-loop review process for all generated copy.
+
+## Frequently Asked Questions
+
+### Is retrieval the same as training a model?
+
+Retrieval supplies selected passages when a user asks a question. It does not change the model’s underlying parameters.
+
+### Which documents should a drafting assistant retrieve?
+
+Use current, approved documents the requesting user can access. Store source links and effective dates for review.
+
+### What should I test before rollout?
+
+Test missing information, conflicting versions and users with different access. Check that cited passages support the actual draft claims.
 
 <ResourceList resources={[
   { title: "Pinecone Vector Databases for RAG", url: "https://www.pinecone.io/learn", type: "docs", lang: "en", free: true, note: "Technical guides for building RAG systems" },

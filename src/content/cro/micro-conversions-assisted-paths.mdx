@@ -6,23 +6,25 @@ export const lessonMeta = {
 
 # Micro-Conversions: Tracking and Optimizing Assisted Paths
 
-Most CRO dashboards obsess over one number: did they buy? That number arrives too late to act on.
+Suppose your team adds a size guide to a product page. How will you know whether opening the guide signals a likely sale, or whether it helps a shopper decide?
 
 ## Quick Summary
 
-- A micro-conversion is a small action, cart add, pricing-page view, video watched, that shows real progress toward a purchase, not just a click.
+- A micro-conversion is a small action that could be a step toward your goal.
 - Not every small action counts. A vanity micro-conversion is one that spikes without ever moving the final conversion rate.
-- The fix is correlation, not intuition: measure which micro-conversions actually predict who buys, then weight them.
+- Compare later purchases for people who took the action and people who had the opportunity but skipped it.
 - Optimizing "the whole path" means investing in channels and steps that assist conversions even when they never get last-click credit.
-- [Micro-conversion velocity](https://www.faurya.com/blog/how-to-track-micro-conversions-on-a-website), how fast a visitor stacks up several micro-conversions, is a stronger real-time buy signal than any single event alone.
+- Test whether the time between actions helps predict who buys.
 
 ## Micro-Conversion vs Vanity Metric
 
-A micro-conversion is a small, measurable action that shows a user moving closer to your primary goal. Newsletter signups, add-to-cart, demo video views, and pricing-page visits are the classic examples.
+For a store, the goal might be a paid order. [Google Analytics lists events](https://support.google.com/analytics/answer/9267735?hl=en) such as account signups and cart additions that you can track along the way.
 
 A vanity metric looks similar but proves nothing. Page views, session duration, and generic CTA clicks can rise for reasons that have nothing to do with buying intent, a viral post, a bot crawl, a confused user hitting back and forward.
 
-The test is simple: does this action, on its own, change the odds that a user buys? A [jewelry brand found that visitors who opened the size guide converted at 3x the rate of those who did not](https://kissmetrics.io/glossary/micro-conversion). That is a real micro-conversion. Bounce rate dropping because a slow page finally loaded is not.
+**Try a hypothetical example.** Among 100 shoppers who opened the size guide, 12 bought within a week. Among 100 who could see the same link but skipped it, four bought.
+
+The first group bought at three times the rate of the second. Perhaps shoppers who had already decided to buy wanted to check the fit. To test whether the guide helped, randomly offer it to some shoppers and compare purchases across everyone assigned to each version.
 
 Treat every candidate metric as a hypothesis, not a fact, until you have checked it against actual purchases.
 
@@ -32,31 +34,33 @@ Rule of thumb: if a metric cannot be tied to a specific user who later did or di
 
 ## Finding the Micro-Conversions That Actually Predict Sales
 
-Start by listing every trackable event between "arrived on site" and "paid." Then run each one through a simple lift test: split users into "did the action" and "did not," and compare their eventual [conversion rate](/learn/cro/conversion-rate-math).
+List the events between arrival and payment. Pick a fixed window for observing actions and a later window for measuring [conversion](/learn/cro/conversion-rate-math). Keep purchases that occurred before the action out of the comparison.
 
-A few patterns show up again and again across industries:
+Try these comparisons on a fresh group of visitors.
 
-- **Depth beats breadth.** Checkout initiation predicts a sale far better than a homepage scroll, because it requires more commitment.
-- **Specific beats generic.** [A design tool found template usage in the first session was the single strongest predictor of paid conversion](https://kissmetrics.io/glossary/micro-conversion), stronger than login count or time on site.
-- **Combinations beat single events.** A user who views pricing AND opens a chat widget converts higher than either action alone predicts.
-- **Recency matters.** [Micro-conversion velocity, several events packed into a few minutes, out-predicts the same events spread across weeks](https://www.faurya.com/blog/how-to-track-micro-conversions-on-a-website).
+- Compare checkout starts with homepage scrolls. Which group has a higher subsequent purchase rate?
+- For a design tool, compare first-session template use with login count. Check paid upgrades in the following month.
+- Compare people who opened both pricing and chat with those who did only one.
+- Measure velocity, the pace of events. Does a short interval between the pricing visit and chat add information beyond the events themselves?
 
-Once you have 3 to 5 events with real lift, you have your scoring inputs. Everything else stays in the "nice to watch" bucket, not the model.
+Choose a short list that still predicts purchases in a later week. Check whether the pattern holds across acquisition channels.
 
 That short list is your leading-indicator dashboard, the one you check daily instead of waiting on lagging revenue data.
 
 ## A Practical Scoring Framework
 
-Weight each validated micro-conversion by its measured lift, not by gut feeling about which one "feels" important.
+Treat the first set of weights as a draft. Two events that often happen together could count the same intent twice.
 
 A simple version any team can build in a spreadsheet:
 
-1. **Assign points** to each event proportional to its lift, for example add-to-cart = 10, pricing view = 6, email signup = 3.
+1. **Assign trial points.** For practice, give a cart addition 10 points, a pricing view six and an email signup three.
 2. **Sum points per user** to get a lead or session score.
 3. **Set a threshold** where score correlates with a meaningfully higher close rate, then route those users to faster follow-up or a different CRO treatment.
-4. **Re-test quarterly.** Lift shifts as your product, pricing, and traffic mix change; a score built in January can be stale by June.
+4. **Recheck the score** after major changes to pricing, product or traffic. A quarterly review is one possible schedule.
 
-This is also where assisted-path thinking pays off. [Attribution models that credit only the last click routinely undervalue channels and content that reliably assist conversions without closing them](https://www.storegrowers.com/attribution-models-google-analytics/), a blog post that earns five email opens across a week gets zero credit under last-click, yet it may be doing more work than the ad that happened to run last.
+[Google Analytics’ paid and organic last-click model](https://support.google.com/analytics/answer/10596866) assigns credit to the last eligible interaction. For example, if someone clicks a social ad, then a paid search ad and buys, paid search gets the credit.
+
+The earlier social click appears in the path. To find out whether the social ad actually added orders, compare groups with and without exposure through a controlled test.
 
 <VerticalFlow
   title="How smaller actions assist conversion"
@@ -79,15 +83,27 @@ This is also where assisted-path thinking pays off. [Attribution models that cre
   ]}
 />
 
-Budget follows the assist data, not just the close data. That reshuffling is usually where the real CRO wins hide.
+Use the paths to decide which channel to test before you move budget.
 
 ## Key Takeaways
 
-- A real micro-conversion has measurable lift toward the final sale; a vanity metric just moves without predicting anything.
-- Validate candidate events with a lift test before trusting them, aim for 3 to 5 that actually correlate with purchase.
-- Score sessions or leads by weighted micro-conversions, then re-test the weights every quarter.
-- Give assist credit to steps and channels that move users forward even when they never get the last click.
-- Watch velocity, not just presence, several micro-conversions close together is a stronger buy signal than the same events spread thin.
+- Look for actions that predict later purchases and check them on fresh data.
+- Test whether event timing improves your score.
+- Keep attribution credit separate from evidence that an intervention added sales.
+
+## Frequently Asked Questions
+
+### Is a pricing page view a micro-conversion?
+
+It can be. Check whether people who view pricing are more likely to buy later than comparable visitors who skip it.
+
+### What does micro-conversion velocity measure?
+
+It describes how quickly a visitor takes a series of actions. Test whether that pace improves your predictions.
+
+### Does a higher purchase rate prove the action helped?
+
+No. Customers who were already planning to buy may be more likely to take that action. A randomized test can help separate those explanations.
 
 <ResourceList resources={[
   { title: "Micro-Conversion: What It Is, How to Calculate & Track It (Kissmetrics)", url: "https://kissmetrics.io/glossary/micro-conversion", type: "article", free: true },

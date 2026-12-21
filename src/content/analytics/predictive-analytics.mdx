@@ -6,14 +6,13 @@ export const lessonMeta = {
 
 # Predictive Analytics for Marketers
 
-Most analytics tools answer one question: "What happened?" A marketer looks at last month's dashboard, sees that conversions dropped on Tuesday, and investigates after the damage is done. Predictive analytics flips this. It uses patterns from historical data to answer a different question: "What is likely to happen next?" That shift from rear-view to windshield is why predictive analytics is one of the fastest-growing areas in marketing technology, with the global market valued at $18.89 billion in 2024 and projected to hit $82.35 billion by 2030 (Statista/MarketsandMarkets).
+Predictive analytics uses historical data to estimate a future outcome, such as which subscribers are likely to churn or how many orders a store may receive next month.
 
 ## Quick Summary
 
 - Predictive analytics uses your historical data plus statistical models to forecast future customer behavior before it happens.
 - The most valuable use cases for marketers are: churn prediction, lead scoring, customer lifetime value forecasting, and campaign budget optimization.
-- You do not need a data science team to start. Google Analytics 4 and HubSpot already have predictive features built in, free to use.
-- Amazon's predictive recommendation engine drives up to 30% of total sales. McDonald's Hong Kong used GA4 predictive audiences to cut cost per acquisition by 63% in 2024.
+- Some analytics platforms provide predictive features for eligible accounts. Start with a clearly defined outcome and verify how the score performs.
 - The biggest mistake marketers make is trusting a model they never validated. Always test predictions against real outcomes.
 
 ## What Predictive Analytics Actually Is
@@ -105,7 +104,7 @@ Example output: "Lead propensity score: 87/100."
 
 Churn (when a customer stops buying or cancels) is expensive. Acquiring a new customer costs 5 to 7 times more than keeping an existing one. A churn prediction model scores every active customer by their risk of leaving in the next 30, 60, or 90 days.
 
-Businesses that implement churn prediction see a 15-25% decrease in customer attrition rates, with a corresponding 20-30% boost in customer lifetime value (CLV).
+Use a controlled offer or outreach test to estimate whether acting on churn scores improves retention.
 
 The model looks at signals like: days since last purchase, declining email open rates, fewer logins, support tickets filed, and payment failures. When a customer crosses a risk threshold, a retention campaign fires automatically.
 
@@ -115,7 +114,7 @@ Traditional lead scoring is manual. A marketer decides: "If they visit the prici
 
 Predictive lead scoring feeds your CRM data into a machine learning model. It analyses hundreds of data points from past wins and losses to figure out which signals actually predict a closed deal, not which signals a marketer guessed would matter.
 
-Salesforce reports that companies using its Einstein predictive scoring see 30% higher conversion rates compared to manual scoring.
+Compare predictive and existing qualification methods on later cohorts. Track how many qualified leads advance and the cost of following up.
 
 ### 3. Customer Lifetime Value (CLV) Prediction
 
@@ -128,50 +127,21 @@ It also lets you segment your marketing budget. Instead of sending the same rete
 Regression and time series models can forecast how much revenue a given media mix will produce before you spend the money. This is the predictive layer on top of Marketing Mix Modeling (MMM). You test budget allocations in the model first, then spend.
 
 <Callout type="example">
-**McDonald's Hong Kong, 2024:** The team used Google Analytics 4's built-in predictive audiences to target users who had a high purchase probability within the next 7 days. They ran Google Ads campaigns aimed specifically at this predicted segment. Results: 550% increase in app orders and a 63% reduction in cost per acquisition compared to their previous targeting approach. The entire setup used GA4's free predictive features, no custom model required.
+In [Monks’ McDonald’s Hong Kong case study](https://www.monks.com/case-studies/migration-google-analytics-4), the agency reports a 550% increase in in-app orders and a 63% reduction in acquisition cost for a campaign using predictive audiences. The result describes the campaign as run.
 </Callout>
 
 ## Real Company Case Studies
 
-### Amazon, Predictive Recommendations
+### Illustrative recommendations
 
-Amazon's recommendation engine is the most commercially successful predictive analytics system in retail history. It uses collaborative filtering (a model that finds customers similar to you and shows what they bought next) combined with purchase history, browsing behavior, and search queries.
+An online bookstore can rank books by predicted click or purchase probability. Compare the model with a bestseller list on a held-out period, and check whether a live test improves completed purchases.
 
-The result: predictive product recommendations drive up to 30% of Amazon's total annual revenue. That is not 30% of one campaign, it is 30% of the entire business, predicted and personalized at scale.
+### Illustrative streaming recommendations
 
-<InAction
-  concept="Predictive Product Recommendations (Collaborative Filtering)"
-  companyName="Amazon"
-  companyId="amazon"
-  where="Amazon's product pages, homepage, and 'customers who bought this also bought' modules across its retail marketplace"
-  why="Manually curated merchandising cannot scale to hundreds of millions of SKUs and customers with individually different intent"
-  what="Applied collaborative filtering, a predictive model that finds customers with similar purchase and browsing patterns and forecasts what each customer is likely to buy next"
-  benefit="Algorithmic recommendations were found to drive 35% of what consumers purchase on Amazon"
-  timeframe="Ongoing, cited as of Amazon's retail scale in the early 2010s and still referenced as the industry benchmark"
-  date="2013"
-  source="https://www.mckinsey.com/industries/retail/our-insights/how-retailers-can-keep-up-with-consumers"
-/>
-
-### Netflix, Predicted Viewing Preferences
-
-Netflix uses predictive models to decide which shows to surface to each of its 260 million subscribers. The model predicts what any given user will want to watch next based on viewing history, time of day, device, and behavior patterns of similar users.
-
-Over 80% of content watched on Netflix is driven by its recommendation engine, not by active user search. Netflix estimates the system saves over $1 billion per year in customer retention that would otherwise require paid re-acquisition campaigns.
-
-<InAction
-  concept="Predictive Personalization for Retention"
-  companyName="Netflix"
-  where="Netflix's homepage and per-title recommendation rows, personalized per subscriber using viewing history, device, and time-of-day signals"
-  why="Reducing subscriber churn is far cheaper than paid re-acquisition once a customer cancels"
-  what="Built a predictive recommendation engine that forecasts what each subscriber is likely to want to watch next, keeping engagement high enough to prevent cancellation"
-  benefit="Netflix executives reported the recommendation engine saves the company over $1 billion per year in avoided churn and re-acquisition costs, with over 80% of viewing driven by recommendations rather than search"
-  timeframe="Ongoing savings estimate reported by Netflix leadership"
-  date="2016"
-  source="https://www.tubefilter.com/2016/06/20/netflix-recommendation-engine-algorithm/"
-/>
+A streaming app can rank titles with signals such as what subscribers watched and what they finished. Define the outcome before training and evaluate how the ranking changes viewing and retention separately.
 
 <Callout type="warning">
-**The most common mistake: deploying without validation.** A model trained on last year's data may be confidently wrong about this year's customers. Always split your historical data into a training set and a holdout test set before going live. Measure predicted churn against actual churn for 30 days. If your model says "70% churn risk" and 70% of those customers actually churn, the model is working. If only 20% churn, you are sending retention offers to the wrong people and wasting budget.
+**The most common mistake is deploying without validation.** For a forecast, train on earlier data and check predictions on a later holdout. If users with scores near 70% actually churn around 70% of the time, that is evidence of calibration for that group. Check whether the model ranks customers usefully too.
 </Callout>
 
 ## How to Start Without a Data Science Team
@@ -180,14 +150,12 @@ The barrier to predictive analytics has dropped dramatically. Here is a practica
 
 ### Step 1: Use What You Already Have
 
-**Google Analytics 4** includes predictive metrics built into the platform for free:
+[Google Analytics 4 publishes eligibility rules for predictive metrics](https://support.google.com/analytics/answer/9846734?hl=en). Supported metrics include:
 - Purchase probability (likelihood to buy within 7 days)
 - Churn probability (likelihood to stop engaging)
 - Predicted revenue (expected revenue from a user in the next 28 days)
 
-GA4 activates these automatically once you have sufficient conversion data (at least 1,000 returning users who triggered the conversion event in the past 28 days).
-
-**HubSpot** (Professional tier and above) includes predictive lead scoring that analyzes your CRM history to score every contact automatically.
+For example, the property needs at least 1,000 returning users with the predictive outcome and 1,000 without it during a seven-day period in the preceding 28 days. Eligibility also depends on sustained model quality and the applicable events.
 
 ### Step 2: Build Predictive Audiences in Your Ad Platforms
 
@@ -195,7 +163,7 @@ Once GA4 identifies high-purchase-probability users, you can export that audienc
 
 ### Step 3: Add a Simple Churn Score in Your CRM
 
-Even a basic spreadsheet model counts. Take your last 500 customers who churned. Write down what they had in common: last purchase was over 90 days ago, email open rate below 10%, no login in 60 days. Build a simple scoring rule. This is a rule-based propensity model. It is not machine learning, but it works.
+Start with a simple baseline based on an agreed inactivity window. Check performance on a later group before testing an intervention.
 
 ### Step 4: Graduate to Dedicated Tools
 
@@ -224,9 +192,9 @@ Predictive models are only as good as the data they learn from. Garbage in means
 
 The minimum viable data set for most marketing predictions includes:
 
-- At least 12 months of customer behavior data
+- Historical data covering the relevant buying or renewal cycle
 - A clear definition of the outcome you are predicting (churn = no purchase in 90 days, conversion = form submitted, etc.)
-- Enough examples of both outcomes (if only 2% of leads ever converted, the model will struggle to find the pattern)
+- Enough observed examples of the outcome and its absence
 
 [Data quality](/learn/analytics/marketing-data-governance) rules:
 - Remove duplicates before training
@@ -250,6 +218,20 @@ When predictive analytics is running, measure these to know if it is working:
 ## The One-Line Takeaway
 
 **Predictive analytics turns your customer history into a machine that spots who needs your attention before they leave, making every campaign smarter without spending more.**
+
+## Frequently Asked Questions
+
+### Does a high churn score tell me a customer will leave?
+
+It estimates risk under the model’s assumptions. Check how it performs against observed outcomes for a later group.
+
+### How do I know if a model is useful?
+
+Compare it with a simple baseline, check accuracy and calibration for your use case, and test whether acting on it improves business outcomes.
+
+### Can I use GA4 predictive audiences on any property?
+
+The property needs to meet Google’s event, volume and model-quality prerequisites. Check eligibility in the audience builder.
 
 <ResourceList resources={[
   { title: "Google Analytics 4 Predictive Metrics - Official Docs", url: "https://support.google.com/analytics/answer/9846734", type: "docs", free: true, note: "Official guide to GA4's built-in predictive audiences and metrics" },

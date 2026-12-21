@@ -4,6 +4,7 @@ import { classificationCode } from "@/lib/classificationCodes";
 import { TOPIC_GROUPS } from "@/lib/topic-groups";
 import SurpriseMeButton from "@/components/SurpriseMeButton";
 import PageMasthead from "@/components/PageMasthead";
+import Link from "next/link";
 import LearnCatalogClient, { type CatalogCategory } from "./LearnCatalogClient";
 import type { Metadata } from "next";
 
@@ -48,6 +49,17 @@ export default function LearnPage() {
             <h1 className="font-serif font-medium text-4xl mb-3">All Marketing Lessons</h1>
             <p className="text-[var(--muted-foreground)] text-lg max-w-2xl font-ui-sans">
               {CATEGORIES.length} topics, each ordered from beginner to advanced. Filter by area or open any topic to see every lesson.
+            </p>
+            <p className="mt-3 text-[var(--muted-foreground)] max-w-2xl font-ui-sans">
+              Every lesson is free, needs no account and ends with a short quiz. New to marketing? Start with{" "}
+              <Link href="/learn/fundamentals/what-is-marketing" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">
+                What Marketing Actually Is
+              </Link>{" "}
+              or follow the{" "}
+              <Link href="/tracks/marketing-foundations" className="text-[var(--accent)] hover:underline">
+                Marketing Foundations track
+              </Link>
+              . <Link href="/tracks" className="text-[var(--accent)] hover:underline">Learning tracks</Link> combine lessons from several topics into one path toward a role or skill.
             </p>
           </div>
           <SurpriseMeButton />

@@ -1,0 +1,80 @@
+# Fact-check pilot B07 (2026-12-20)
+
+## brand-strategy/brand-vs-marketing: Brand vs. Marketing: What Is the Difference and Why It Matters
+
+Claims checked: 12 · Verified 4 · Paraphrase 1 · Weak 1 · Wrong 0 · Not found 3 · Stale 0 · Unsourced 1 · Unverified 2 · Dead 0
+
+| # | Claim (short quote) | Line | Cited source | Status | Evidence / note | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | "Airbnb cut its paid-marketing spend by 58% in 2020" | 9, 140 | (none) | UNVERIFIED (could not fetch: Campaign Asia paywall; WARC search hit was an unrelated page) | Search results attribute 58% to combined brand + performance marketing ($1.14bn to $482m), so "paid marketing" may be the wrong label. | Add link to Airbnb's FY2020 10-K https://www.sec.gov/Archives/edgar/data/1559720/000155972021000010/airbnb-10k.htm and say "cut total marketing spend by 58%" once you confirm it there |
+| 2 | "retained 95% of its traffic" / "retained 95% of its organic traffic" | 9, 140 | (none) | UNVERIFIED (could not fetch: as row 1) | Search results quote Airbnb as saying traffic "came back to 95%" of 2019 levels before marketing resumed. That is a recovery figure, not retained organic traffic. | After verifying the 10-K or Q4 2020 call, change to "traffic recovered to about 95% of 2019 levels before it resumed marketing spend" |
+| 3 | "68.3% … 10-20% revenue growth … 29.1%"; "52% … lose over $6M per year" | 16, 64 | https://www.digitaljournal.com/article/brand-consistency-is-the-ultimate-revenue-driver-in-2025/ (ResourceList) | NOT FOUND | The cited page has none of these figures and names no study. Its only figure is an unattributed "up to 33%" revenue increase. | Remove the 68.3%, 29.1%, 52% and $6M figures from the callout, Quick Summary (line 16) and ResourceList note |
+| 4 | "Demand Metric found that brand-marketing misalignment raises customer acquisition costs by up to 36%" | 4, 16, 70, 219 | (none) | UNSOURCED | One search found no Demand Metric source for 36%. | Remove from lessonMeta summary, Quick Summary, body and FAQ, or replace with a sourced finding. Search: "Demand Metric" brand alignment acquisition cost |
+| 5 | "Nike's brand is valued at $29.4B (Interbrand, 2024)" | 73 | (none in body; interbrand.com in ResourceList) | WEAK | Interbrand newsroom shows only 2026 (Nike $21.7B); the SGI Europe article covers only 2025 ($33.7B). Search results put Nike's 2024 value at $45.4B (14th), so $29.4B looks wrong. | Check https://learn.interbrand.com/hubfs/Best-Global-Brands-2024-Report.pdf and replace with the figure there (likely about $45.4B) |
+| 6 | "Nike spent $4.3B on demand creation" (FY2024) | 73, 144 | Nike IR (ResourceList) | VERIFIED | Income statement, twelve months to 5/31/2024: demand creation expense "4,285" ($M) (https://www.sec.gov/Archives/edgar/data/0000320187/000032018724000028/q4fy24exhibit991er.htm) | add inline link to that URL |
+| 7 | "$51.4B in revenue" (FY2024) | 73, 144 | Nike IR (ResourceList) | VERIFIED | "Full year revenues were $51.4 billion compared to $51.2 billion in the prior year" (same URL) | none |
+| 8 | DSC "single $4,500 comedic launch video" | 41 | https://www.optimonk.com/dollar-shave-club-marketing | VERIFIED | "the video cost just $4,500 to make and took only a day to shoot" (optimonk URL) | none |
+| 9 | "nearly 12,000 subscribers within 48 hours" | 42 | optimonk (InAction) | PARAPHRASE | "The next day when it was back up, they had 12,000 new subscribers" (optimonk URL). The source gives "next day", not 48 hours. | change to "12,000 subscribers the day after launch" |
+| 10 | "800,000 subscribers within a year … revenue exceeded $200M … close to 50% share of the online razor market … $1B acquisition" | 42 | optimonk (InAction) | NOT FOUND | The source has no 800,000 or $200M figure and says "take over more than a third of the razor market". It confirms only a "billion-dollar cash acquisition" by Unilever, with no year. | Cut to "a $1B cash acquisition by Unilever (2016)" with a source for the year, or cite a primary source for each figure |
+| 11 | Aldi UK "sales grew to £9.4bn and market share climbed to 7.9% by the end of 2019 … 2010-2019" | 175-181 | https://ipa.co.uk/knowledge/case-studies/aldi-the-like-brands-campaign | NOT FOUND | The IPA page names only McCann Manchester, a Gold IPA Effectiveness Award and the year 2012. It has no £9.4bn, 7.9%, 2019 or Kevin the Carrot. | Remove the £9.4bn/7.9%/2019 figures and the Kevin the Carrot mention, or cite a source that has them; set date/timeframe to match the 2012 paper |
+| 12 | Binet and Field recommend 60% brand / 40% activation | 184-189 | IPA publication (ResourceList) | VERIFIED | "In The Long and The Short of It the optimum budget ratio was 60:40 between brand building and activation" (https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/) | add inline link. The same page says a later study found 62:38 |
+
+Not checked (cap): Nike "brand position built over 50 years" (L144), the Apple example (L147), "Early-stage companies often invert it (80/20)" (L191).
+
+## seo/content-clusters: SEO Content Clusters: Audit Internal Links
+
+Claims checked: 12 · Verified 4 · Paraphrase 3 · Weak 1 · Wrong 0 · Not found 0 · Stale 0 · Unsourced 3 · Unverified 1 · Dead 0
+
+| # | Claim (short quote) | Line | Cited source | Status | Evidence / note | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | "A 2025 study of 50 B2B SaaS websites … 63% more keyword rankings within 90 days … domain authority increase of 8 points … 23% in organic visibility" | 25 | (none) | UNSOURCED | One search found these figures only on a scraped blog page with no link to a study. The nearest real study (Stratabeat 2025) covered 300 sites and reports no such result. | Remove the callout |
+| 2 | "popularized by HubSpot around 2017" / "starting in 2017" | 28, 87 | (none) | WEAK | HubSpot dates the model's foundation to "their 2015 Topics Over Keywords research" (https://blog.hubspot.com/marketing/topic-clusters-seo). No rollout year is given. | change to "grew out of HubSpot's 2015 'Topics Over Keywords' research" and link that URL |
+| 3 | "Holds roughly 2.5x longer" | 34 | (none) | UNVERIFIED (could not fetch: searchengineland.com 403) | Search results say Search Engine Land cites a HireGrowth 2025 analysis for "2.5x longer". Neither page was fetched. | Verify via https://searchengineland.com/topic-clusters-101 and the HireGrowth original before keeping it; otherwise remove |
+| 4 | "AI citation odds … Rises from about 12% to 41% with strong internal linking" | 35 | (none) | UNSOURCED | One search found no study with 12% → 41%. Vendor blogs give unrelated numbers. | Remove the table row |
+| 5 | HubSpot "Instagram marketing" cluster of 20+ articles; "Backlinko's analysis found that HubSpot's approach helped their pillar pages consistently rank on page one" | 87 | (none) | UNSOURCED | backlinko.com/topic-clusters does not mention HubSpot. HubSpot's topic-clusters page has no Instagram cluster. | Remove the Backlinko attribution and the "20+ articles" count, or cite HubSpot's https://blog.hubspot.com/marketing/pillar-cluster-model-transform-blog after verifying |
+| 6 | Drift hub "over 500 inbound links … estimated 6,400 organic visits per month" | 91 | (none inline; Ahrefs in ResourceList) | VERIFIED | "They've attracted over 500 links to their hub and grown organic traffic to an estimated 6,400 visits per month." (https://ahrefs.com/blog/content-hub) | add inline link; note the estimate is from an older Ahrefs article |
+| 7 | Planable "852 article ideas organized by topic clusters" | 95, 138 | https://surferseo.com/blog/social-media-saas-seo-case-study (redirects) | VERIFIED | "generated 852 ideas for articles segmented by related topic clusters" (https://surfer.ai/blog/social-media-saas-seo-case-study) | update source to the surfer.ai URL |
+| 8 | "From July 2024 to January 2025 … organic traffic grew by 176%" | 95, 139-140 | surfer (InAction) | VERIFIED | "roughly a 176% increase in organic traffic over these 6 months" (surfer.ai URL) | none |
+| 9 | "scaled output from 3 articles per quarter to 30+" | 138 | surfer (InAction) | PARAPHRASE | "went from publishing 3 articles per quarter to consistently delivering 30" (surfer.ai URL) | change "30+" to "30" |
+| 10 | "keyword cannibalization between overlapping articles dropped sharply" | 139 | surfer (InAction) | PARAPHRASE | "minimized the content cannibalization that had previously diluted their search visibility" (surfer.ai URL). No measure is given. | change to "and clearer keyword separation reduced cannibalization" |
+| 11 | Backlinko SEO Hub "ranks for over 29,000 keywords … almost 165,000 backlinks" | 157 | https://backlinko.com/topic-clusters | VERIFIED | "ranks for over 29K keywords" … "it has picked up almost 165K backlinks" (backlinko URL) | none |
+| 12 | "drives more than 158,000 monthly visitors" | 157 | backlinko (InAction) | PARAPHRASE | "driving more than 158K visitors to Backlinko's website". The source does not say "monthly". | drop "monthly" |
+
+Not checked (cap): "Google does not just rank pages anymore. It ranks domains with topical authority" (L20), "pillar + at least 8 articles … 3 months" tip (L42). The Google crawlable-links link (L131) resolves and supports the text ("Google can only crawl your link if it's an <a> HTML element" with "an href attribute").
+
+## psychology/mere-exposure-effect: The Mere Exposure Effect
+
+Claims checked: 8 · Verified 1 · Paraphrase 1 · Weak 1 · Wrong 0 · Not found 0 · Stale 0 · Unsourced 4 · Unverified 1 · Dead 0
+
+| # | Claim (short quote) | Line | Cited source | Status | Evidence / note | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | "Robert Zajonc's 1968 experiments linked repeated encounters with unfamiliar stimuli to more positive ratings" | 11 | (none) | UNVERIFIED (could not fetch: umich PDF 403) | Search found Zajonc (1968), "Attitudinal Effects of Mere Exposure", JPSP Monograph Supplement 9(2, Pt 2). | add link https://cdn.isr.umich.edu/pubFiles/historicPublications/Theattitudinaleffects_2360_.PDF (or DOI 10.1037/h0025848) |
+| 2 | "2017 meta-analysis of 81 articles" | 11 | https://pubmed.ncbi.nlm.nih.gov/28263645/ | VERIFIED | Abstract: drew on "81 articles", yielding 268 curve estimates (efetch PMID 28263645) | none |
+| 3 | "found an inverted U-shaped pattern on average" | 11 | PubMed 28263645 | PARAPHRASE | "positive slope and negative quadratic effect consistent with an inverted-U shaped curve". The pattern held for "all visual, but not auditory stimuli". | add "for visual stimuli" |
+| 4 | "The effect is strongest when: exposures are spaced … stimulus initially neutral … person is unaware" | 25-29 | (none) | WEAK | The Montoya 2017 abstract does not address spacing or awareness. Secondary summaries of Bornstein (1989, Psych Bull 106:265) report larger effects for brief or unaware exposures. Not fetched. | Cite Bornstein (1989) https://doi.org/10.1037/0033-2909.106.2.265 for "unaware/brief", and drop "spaced out" unless a source is found |
+| 5 | "Fluency does not require memory … influenced by a brand they do not consciously remember seeing" | 22 | (none) | UNSOURCED | Supported in the lab literature per search summaries of Bornstein (1989). Primary not fetched. | add Bornstein (1989) link as above, and limit the claim to lab findings |
+| 6 | "Scroll-past impressions have measurable effects on brand recall and preference over time" | 85 | (none) | UNSOURCED | One search found only Meta-commissioned lab work (Realeyes), not independent evidence on scroll-past impressions. | Soften to "can contribute to recall", or cite https://www.iab.com/wp-content/uploads/2023/08/Meta-Realeyes-Decoding-Digital-Video-Environments.pdf after verifying |
+| 7 | "three spaced exposures. That is the optimal condition for the mere exposure effect" | 81 | (none) | UNSOURCED | No source names an optimal count. Montoya 2017 shows the peak varies by stimulus and moderators. | change to "three spaced exposures, the kind of repetition the effect relies on" |
+| 8 | "Hubspot, Notion, and Slack all dominated awareness before they dominated revenue" | 118 | (none) | UNSOURCED | No evidence offered; not searchable as stated. | remove, or label as the author's opinion |
+
+Not checked (cap): none. The Coca-Cola section (L33-39) is illustrative only.
+
+## legal-compliance/marketing-law-101: Marketing Law 101: What Every Marketer Must Know
+
+Claims checked: 5 · Verified 1 · Paraphrase 2 · Weak 1 · Wrong 0 · Not found 0 · Stale 0 · Unsourced 1 · Unverified 0 · Dead 0
+
+| # | Claim (short quote) | Line | Cited source | Status | Evidence / note | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | "By early 2026, 19 US states will have comprehensive privacy laws in effect" | 15 | https://secureprivacy.ai/blog/us-state-privacy-laws-2026-marketing | PARAPHRASE | "Twenty states have a comprehensive consumer privacy law in effect as of today". The page adds that "some trackers count 19 states rather than 20" (Florida). | change to "about 20 US states (19 by some counts) now have comprehensive privacy laws in effect" |
+| 2 | Instacart refunds (late 2025) | 69 | https://www.ftc.gov/news-events/news/press-releases/2025/12/instacart-pay-60-million-consumer-refunds-settle-ftc-lawsuit-over-allegations-it-engaged-deceptive | VERIFIED | "will pay $60 million in refunds to consumers", dated December 18, 2025 (FTC URL) | none |
+| 3 | "late-2025 enforcement wave against … Instacart, Match Group, and MediaAlpha … totaled well over $100 million" | 69, 97 | Instacart release only | PARAPHRASE | Match: "have agreed to pay $14 million" (Aug 12, 2025, https://www.ftc.gov/news-events/news/press-releases/2025/08/match-group-agrees-pay-14-million-permanently-stop-deceptive-advertising-cancellation-billing). MediaAlpha: "a $45 million judgment" (Aug 7, 2025, https://www.ftc.gov/news-events/news/press-releases/2025/08/assurance-iq-mediaalpha-pay-total-145-million-settle-ftc-charges-they-misled-consumers-seeking). The total is about $119M, but two of the three cases are from August, not late 2025. | change "late-2025" to "2025" and add the Match and MediaAlpha links |
+| 4 | "None of those companies set out to break the law; the practices simply were not reviewed" | 69 | (none) | UNSOURCED | The FTC releases describe allegations and proposed orders. Nothing supports a claim about the companies' intent or review process. | remove the sentence, or change to "Each case turned on practices the FTC alleged were deceptive" |
+| 5 | "The FTC's own guidance treats 'unfair or deceptive' the same whether the marketer meant to mislead" | 65 | (none) | WEAK | Search found the 1983 Deception Policy Statement (an effect-based test with no intent element) and court rulings that intent is not required. The FTC training PDF fetched was unreadable. | link https://www.ftc.gov/system/files/documents/public_statements/410531/831014deceptionstmt.pdf and reword: "The FTC's deception test asks whether a claim is likely to mislead a reasonable consumer, not whether you meant to" |
+
+Not checked (cap): none. The remaining statements are generic definitions.
+
+## Batch summary
+
+The most serious problem is in brand-vs-marketing: its headline statistics in lessonMeta and the Quick Summary (the 36% CAC rise, the "$6M+ per year" loss, 68.3%/29.1%) cannot be found in the cited Digital Journal page or any Demand Metric source. Its Aldi and Dollar Shave Club InAction blocks also claim figures their own `source` pages do not contain. Nike's "$29.4B" Interbrand value looks wrong: search results show $45.4B for 2024. content-clusters repeats the same pattern of untraceable "study" numbers (63%/50 SaaS sites, 12%→41% AI citations), though its InAction case studies mostly check out. The psychology and law lessons are cleaner but contain overstated, unsourced generalizations, such as "optimal" exposure counts and claims about what companies intended.
+
+<!-- totals: {"lessons":4,"claims":37,"verified":10,"paraphrase":7,"weak":4,"wrong":0,"not_found":3,"stale":0,"unsourced":9,"unverified":4,"dead":0} -->

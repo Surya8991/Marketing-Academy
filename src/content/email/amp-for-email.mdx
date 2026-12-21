@@ -30,7 +30,7 @@ Write a version that works without the interactive form. Give readers a clear li
 
 MIME is the standard email uses to describe different kinds of content. A `multipart/alternative` section groups versions of the same message so the reader's app can choose one.
 
-The [AMP email structure guide](https://amp.dev/documentation/guides-and-tutorials/websites/learn/email-spec/amp-email-structure) requires at least one ordinary text or HTML alternative. When you offer all three, it recommends putting AMP before HTML because some clients show only the last part.
+The [AMP email structure guide](https://amp.dev/documentation/guides-and-tutorials/learn/email-spec/amp-email-structure) requires at least one text or HTML alternative. When you offer all three, put AMP before HTML as recommended because some clients show only the last part.
 
 ```
 multipart/alternative
@@ -48,7 +48,7 @@ You can try the message in your own inbox before applying. Follow [Gmail's testi
 For a public rollout, follow [Google's registration guide](https://developers.google.com/workspace/gmail/ampemail/register), updated September 3, 2026.
 
 1. Prepare a complete campaign with the AMP part and a working fallback. Remove sample text and placeholders.
-2. Check sender authentication against [Gmail's dynamic email requirements](https://developers.google.com/workspace/gmail/ampemail/security-requirements). [SPF](/learn/email/inbox-placement-science) checks the sending server's authorization and DKIM verifies a digital signature. Both must pass, and the signing domain must align with the From domain.
+2. Check [Gmail’s dynamic email requirements](https://developers.google.com/workspace/gmail/ampemail/security-requirements). SPF and DKIM must both pass, and at least one authenticated DKIM signing domain must share the organizational domain of the From address. Check the guide’s DMARC and transport requirements too.
 3. Send the full message to Google's review address listed in the guide using your production setup or one with equivalent sender and authentication headers.
 4. Submit the registration form linked in the guide. Google aims to respond to most requests within five business days, so allow extra time for review.
 
@@ -138,14 +138,26 @@ Estimate what those additional responses are worth compared with the cost of mai
 
 Before testing the inbox version, check [which form fields you can remove](/learn/cro/form-optimization) from both versions.
 
+## Frequently Asked Questions
+
+### Which version appears when AMP is unavailable?
+
+The client can use the text or HTML alternative. Keep a working link to the same task in that version.
+
+### Does my Gmail test register my sender?
+
+No. Testing lets you inspect the message in a test inbox. Use Gmail’s separate registration process for the production sender.
+
+### What should an AMP survey test measure?
+
+Compare saved responses across equivalent recipient groups and count both inbox and fallback responses.
+
 <ResourceList resources={[
   { title: "AMP for Email Official Docs", url: "https://amp.dev/documentation/guides-and-tutorials/learn/email-spec/amp-email-format/", type: "docs", free: true, note: "Official AMP email spec and component reference" },
   { title: "Google AMP Email Sender Registration", url: "https://developers.google.com/workspace/gmail/ampemail/register", type: "docs", free: true, note: "Step-by-step Google whitelist registration process" },
   { title: "AMP for Email Overview", url: "https://amp.dev/about/email/", type: "tool", free: true, note: "Official overview of AMP for Email with supported clients and dev tools" },
-  { title: "Mailmodo AMP Email Guide", url: "https://www.mailmodo.com/guides/register-amp-email/", type: "article", free: true, note: "How to register with Gmail, Yahoo, and Mail.ru" },
   { title: "Stripo AMP Whitelisting Experience", url: "https://stripo.email/blog/how-to-get-whitelisted-with-google-to-send-amp-emails-our-personal-experience/", type: "article", free: true, note: "Real-world walkthrough of the Google registration process" },
   { title: "Ultimate Guide to AMP Email 2025", url: "https://sendigram.com/blog/the-ultimate-guide-to-amp-email/", type: "article", free: true, note: "Comprehensive overview of components, use cases, and setup" },
-  { title: "Dyspatch Email Marketing Statistics 2026", url: "https://www.dyspatch.io/blog/the-highest-quality-list-of-email-marketing-statistics/", type: "article", free: true, note: "Benchmark data including interactive email engagement rates" },
   { title: "WsCube Tech, AMP for Email (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AMP+for+Email", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

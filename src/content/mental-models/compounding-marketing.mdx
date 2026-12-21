@@ -20,9 +20,9 @@ The first month brings 100 net subscribers, the second 110 and the third 121. Th
 
 ## The Principle and Its Origin
 
-Compounding describes a process where the result of one period becomes the starting point for the next, so gains stack multiplicatively instead of just adding up. In finance, this is compound interest: money earns interest, that interest is added to the principal, and the next period's interest is calculated on the new, larger total. Over enough periods, this produces a curve that looks flat at first and then bends sharply upward, the classic "hockey stick."
+Compounding occurs when a period’s gain joins the base used for the next period. Borrowing the arithmetic from compound interest, steady percentage growth gives an exponential curve. If the rate changes, calculate the next period with the new rate.
 
-The math behind it is simple to write down and easy to underestimate intuitively. A quantity growing at a steady rate over time follows exponential, not linear, growth, meaning most of the total gain arrives disproportionately late in the timeline, not spread evenly across it. This is why compounding feels slow for a long stretch and then feels sudden, the underlying growth rate never changed, only the base it's compounding on got large enough to notice.
+To forecast a constant-rate scenario, multiply the initial audience by one plus the growth rate for each period. At the end of month three the example is 1,000 × 1.10 × 1.10 × 1.10.
 
 Imagine each active subscriber brings in 0.12 new readers per month and 2% of subscribers leave. For every 1,000 readers you gain 120 and lose 20, leaving a net 100 extra readers.
 
@@ -38,7 +38,7 @@ For compounding, you need a feedback loop. If some visitors subscribe, then refe
 A one-night TV ad brings in thousands of visitors. Follow that group for several months and count subscriptions, referrals and departures before deciding whether the campaign set off compounding growth.
 </Callout>
 
-This is the core trade-off the model exposes: sporadic big swings produce a visible event, consistent small efforts produce an invisible curve, and the curve wins by a wide margin if you give it enough time.
+Compare the campaign’s immediate lift with the ongoing activity of the people it brought in. Track downstream referrals and departures before treating those gains as part of a growing base.
 
 ## The Math That Makes Patience Non-Negotiable
 
@@ -50,19 +50,34 @@ At 10% a month the original 1,000 subscribers would grow to about 3,138 in a yea
 Track net additions divided by the starting audience each month. If the list grows by a fixed 100 every month, the total rises while the percentage growth rate falls.
 </Callout>
 
-Big campaigns have their place, they can fund the next stretch of runway or announce something real. But treating them as a substitute for the boring, compounding channels usually means restarting the curve from zero every time attention moves somewhere new.
+A big campaign can expand the starting base for the next period. It can also add visits that disappear at the end of the campaign. Compare cohorts to see which pattern explains the data.
 
 For a newsletter, start by choosing [how to attract new subscribers](/learn/email/list-building) and track how many stay.
 
 ## Key Takeaways
 
-- Compounding means each period's results become the base the next period grows from, producing a curve that looks flat early and steep late, a mechanism borrowed directly from compound interest in finance.
+- In a constant-rate scenario, each period’s gain increases the base for the next period and the absolute gain grows.
 - A rising total alone can mean simple addition. Look for a mechanism that lets each gain generate more gains.
 - Three months at 10% net growth take a list from 1,000 to 1,331.
 - Check referrals and departures before projecting the pattern forward.
 
+## Frequently Asked Questions
+
+### When does audience growth compound?
+
+It compounds when new audience members join the base that can help attract the next group. Check how referrals and departures change as the audience grows.
+
+### Is a fixed gain of 100 subscribers per month compounding?
+
+A fixed monthly gain is linear. The 100 additions represent a smaller percentage of the list as it grows.
+
+### How do I test a compounding assumption?
+
+Track each cohort’s net growth, count referrals and see whether referred readers become referrers. Recalculate the forecast if those rates change.
+
+
 <ResourceList resources={[
-  { title: "Twenty-four months of SEO compounding put one property 705% above baseline (eTourism)", url: "https://www.etourism.com.au/blog/seo-compounding-24-months/", type: "article", free: true },
+  { title: "eTourism’s two-year property SEO case", url: "https://www.etourism.com.au/blog/seo-compounding-24-months/", type: "article", free: true },
   { title: "How to justify your SEO budget in 2025 (Search Engine Land)", url: "https://searchengineland.com/justify-seo-budget-459284", type: "article", free: true },
   { title: "How SEO compounds over time (The Marketing Advisor)", url: "https://www.marketingadvisor.org/what-makes-seo-compound-understanding-the-multiplicative-effects-of-search-engine-optimization/", type: "article", free: true },
   { title: "What is Compound SEO? Long-Term SEO Strategy (20North)", url: "https://www.20northmarketing.com/blog/what-is-compound-seo", type: "article", free: true },

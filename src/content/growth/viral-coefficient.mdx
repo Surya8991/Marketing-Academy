@@ -9,25 +9,12 @@ export const lessonMeta = {
 - The viral coefficient (K) measures how many new users each existing user generates through referrals or sharing.
 - K greater than 1 means exponential, self-sustaining growth; K less than 1 means growth depends entirely on paid or organic acquisition.
 - The formula is: K = (invites sent per user) x (conversion rate of those invites).
-- Most SaaS products have a K below 0.5; reaching K of 0.15 to 0.25 is considered strong for B2B (Redpoint/Gilion, 2024).
+- Use your baseline and segment performance to choose a target.
 - Optimizing the recipient experience, not just the sender incentive, is the highest-leverage lever most teams ignore.
 
 ---
 
 ## What Is the Viral Coefficient?
-
-<InAction
-  concept="Viral Coefficient (K-Factor) in a Pre-Launch Waitlist"
-  companyName="Robinhood"
-  companyId="robinhood"
-  where="Robinhood's pre-launch email waitlist, before the trading app existed"
-  why="A regulatory approval process meant Robinhood couldn't launch for nearly two years, so the team needed a way to keep demand compounding with zero product and zero ad budget"
-  what="Every signup got a real-time queue position and a referral link; moving up the line required getting friends to join, turning each new signup into an active recruiter for more signups"
-  benefit="The waitlist grew from roughly 340,000 signups in 2014 to 700,000 by March 2015, then past 1 million by launch, almost entirely through referral sharing with no paid advertising"
-  timeframe="2013 to March 2015 launch"
-  date="2015"
-  source="https://www.businessofapps.com/data/robinhood-statistics/"
-/>
 
 The viral coefficient, commonly called the K-factor, is a single number that tells you how many additional users each current user generates. It borrows the term from epidemiology, where K describes how many people an infected person infects on average.
 
@@ -45,29 +32,19 @@ If your average user sends 4 invites and 25% of recipients sign up, K = 1.0. At 
 
 ## Why K-Factor Matters More Than Referral Rate Alone
 
-Many teams track referral rate (what percentage of users share at all) but ignore conversion on the receiving end. This is a mistake. A product where 80% of users share but only 2% of recipients convert has K = 0.016. A product where 20% of users share and 40% of recipients convert has K = 0.08, five times higher.
+Many teams track referral rate (what percentage of users share at all) but ignore conversion on the receiving end. This is a mistake. Suppose each sharing user sends one invitation. Then 80% participation at 2% invite conversion gives K = 0.016, and 20% participation at 40% conversion gives K = 0.08.
 
 The math forces you to optimize both ends of the loop.
 
 <Callout type="tip">
-The single highest-leverage improvement most teams can make is to the recipient landing page, not the sender incentive. Redpoint's 2024 benchmark report found that referral landing page conversion rates vary by 3-10x across comparable SaaS products, while sender participation rates vary by only 1.5-2x. Fix the page recipients land on first.
+If invite volume is healthy but invitees rarely sign up, inspect the recipient page and signup flow. If few users share, study why sharing does not fit the workflow.
 </Callout>
 
 ---
 
 ## Benchmarks: What Is a Good K-Factor?
 
-Raw numbers give context that most articles skip:
-
-- **B2B SaaS median:** 0.1 to 0.25 (Redpoint/Gilion SaaS benchmark report, 2024)
-- **Consumer apps with explicit [referral programs](/learn/growth/referral-programs):** 0.3 to 0.7 is competitive
-- **Viral consumer breakouts (Wordle, early TikTok):** K temporarily above 1.0
-- **Prefinery 2024 data:** Referral-driven signups convert to paid at 10-30%, versus 1-3% for paid ad traffic, making even a low K-factor economically significant
-- **Innerview 2024 word-of-mouth research:** Products with structured referral programs grow 5x faster than equivalent products relying on paid acquisition alone; 92% of consumers trust peer recommendations over brand advertising
-
-The takeaway: you do not need K above 1 to make viral mechanics worthwhile. Even K of 0.2 means one in five users is free, compounding over every cohort.
-
----
+Set a target based on retained customers, referral cost, and the number of users you can reach. Above 1, cohorts can get larger in a simple model with constant rates and no saturation.
 
 ## The Viral Loop Visualized
 
@@ -106,35 +83,17 @@ The loop only compounds when both the sharing prompt and the recipient experienc
 
 ## Three Real Examples
 
-### Dropbox: The Referral Program That Defined the Category
+### Dropbox: A Reward for Both Participants
 
-Dropbox launched its two-sided referral program in 2008. Each existing user who referred a friend received 500 MB of extra storage; the recipient received the same. The result, documented in Drew Houston's 2010 startup school talk and later cited in Monetizely's 2025 analysis:
+[Dropbox documents](https://help.dropbox.com/storage-space/how-much-free-space) a referral program where both participants earn storage after the recipient completes qualifying steps. If users send 3.5 invites each and 35% convert, the hypothetical K is 1.225. Use actual invitation and signup data to estimate your own K.
 
-- Average invites sent per user: approximately 3.5
-- Invite-to-signup conversion: approximately 35%
-- Implied K-factor: **1.225**
+### Cash Rewards
 
-Signups grew 60% within the first month of the program. Dropbox scaled from 100,000 to 4,000,000 users in 15 months without meaningful paid advertising.
+A cash reward can make an invitation more attractive, but it adds costs and can pull in people who care more about the reward than the product. Compare qualifying signups, reward costs, and retention before expanding.
 
-<Callout type="example">
-Drew Houston on the referral mechanic: "We made it feel like a gift, not a sales pitch. You were giving your friend free storage, not asking them to sign up for something."
-</Callout>
+### Sharing Product Outputs
 
-The lesson is that a two-sided incentive, where both parties gain, consistently outperforms one-sided offers. ReferralCandy's 2024 meta-analysis of 500+ referral programs found two-sided incentives produce 3x higher participation rates than sender-only rewards.
-
-### PayPal: Cash as the Incentive
-
-PayPal's original referral program paid $10 to the sender and $10 to the recipient for each new account linked to a bank. At peak the program cost PayPal $60-70 million, but it drove K-factors above 1.0 through 1999 and 2000, taking the user base from 1 million to 5 million in six months. The unit economics worked because each active PayPal user generated significant transaction revenue.
-
-The key variable: the incentive must be large enough to overcome the friction of the sharing action and the skepticism of the recipient. Cash is the highest-conversion incentive in nearly every category studied, but it is only viable when lifetime value supports it.
-
-### AI Output Virality (2023-2025 Pattern)
-
-A structural shift in viral mechanics emerged between 2023 and 2025: AI-generated outputs became inherently shareable artifacts. Midjourney images, ChatGPT conversations, and Perplexity answer links all carry branding when shared. Each share functions as an invite with zero friction on the sender side.
-
-Products that leaned into this, making outputs easy to export with attribution baked in, reported organic K-factors between 0.3 and 0.6 without any formal referral program. The mechanism is different from classic referral loops (there is no explicit incentive) but the math is identical: shares x conversion = K.
-
----
+A shared report, clip, or link can introduce a product while helping the sender get work done. Count attributable signups and the number of exposed recipients where you can measure them.
 
 ## How to Calculate Your K-Factor
 
@@ -154,39 +113,27 @@ Run this calculation monthly. Track both i and c separately so you know which va
 
 ## Levers for Improving K
 
-<InAction
-  concept="Increasing i via Zero-Friction Sharing"
-  companyName="Loom"
-  where="Loom's core screen-recording and video-sharing workflow"
-  why="Every recorded video needs to reach a colleague to be useful at all, so the sending action and the sharing action are the same action, removing the extra step that kills invite volume in most products"
-  what="Recording and sharing a Loom video takes two clicks and requires no separate 'invite a friend' flow; the shared video itself carries Loom's branding and a sign-up prompt for the recipient"
-  benefit="Loom scaled to roughly 25 million users largely on the back of these branded, shared videos acting as zero-friction invites rather than a bolted-on referral program"
-  timeframe="Ongoing since Loom's 2016 launch"
-  date="2024"
-  source="https://startupshortcut.com/knowledge-base/how-loom-s-product-led-growth-and-viral-sharing-won-video-messaging"
-/>
-
 **Increase i (invites per user):**
 - Add in-product sharing prompts at high-emotion moments (first success, milestone achieved, result generated)
 - Make sharing the path of least resistance, pre-written messages, one-click copy, deep links
-- Test two-sided incentives; ReferralCandy data shows 3x lift over sender-only rewards
+- Test which incentives improve qualified referrals relative to their cost.
 
 **Increase c (conversion of invites):**
 - Personalize the recipient landing page, show the specific result or content the sender shared
-- Reduce time-to-value on the signup flow; every extra step cuts conversion by 10-20%
+- Simplify the recipient signup flow and measure where people drop out.
 - Match the landing page message to the sharing context (a shared image should land on a page about images, not a generic homepage)
 
 **Measure cycle time:**
-Viral coefficient interacts with viral cycle time, how long it takes a new user to generate their own referrals. A K of 0.5 with a 2-day cycle compounds much faster than K of 0.8 with a 30-day cycle. Shorten the time from signup to first share action.
+Viral coefficient interacts with viral cycle time, how long it takes a new user to generate their own referrals. A shorter cycle produces its next wave sooner. Below K = 1, each successive cohort still shrinks under the constant-rate model. Shorten the time from signup to first share action.
 
 ---
 
 ## Common Mistakes
 
 - **Measuring referral rate instead of K:** Knowing that 15% of users share tells you nothing about growth without the conversion rate.
-- **Ignoring recipient experience:** Most teams spend 90% of optimization effort on the sender side.
+- **Ignoring recipient experience:** Measure what invited people see and where they leave.
 - **Setting K targets without LTV context:** A high K-factor from low-quality users (who churn immediately) adds no value. Weight K by retention cohort.
-- **One-sided incentives:** Giving only the sender a reward is consistently outperformed by two-sided programs in published data.
+- **Assuming the reward works:** Test different offers against the same quality and cost measures.
 - **Not segmenting by cohort:** K-factor varies significantly by acquisition channel, user segment, and product tier. A blended K hides which segments are actually viral.
 
 ---
@@ -194,14 +141,26 @@ Viral coefficient interacts with viral cycle time, how long it takes a new user 
 ## Key Takeaways
 
 - K-factor = invites per user x conversion rate. Optimize both variables, not just sharing volume.
-- K above 1 is exponential; K of 0.15 to 0.25 is already strong for B2B SaaS.
-- Two-sided incentives outperform one-sided by 3x on participation rate.
-- The recipient landing page is usually the highest-leverage fix available.
-- Referral-driven signups convert to paid at 10-30%, making even modest K-factors economically powerful.
+- K above 1 can produce larger cohorts under stable assumptions.
+- Track invite conversion, retained users, and reward costs separately.
+
+## Frequently Asked Questions
+
+### How do I calculate the viral coefficient?
+
+Multiply invites per active user by the share of invites that become new users, using one cohort and consistent time window.
+
+### What does K greater than one mean?
+
+Each cohort generates more new users than its own size in the simplified model. Market saturation, overlap, and retention can change actual growth.
+
+### How is K different from the share rate?
+
+The share rate measures whether existing users share. K measures the new users generated, so it also reflects recipients per sender and invite conversion.
 
 <ResourceList resources={[
   { title: "Andrew Chen - The Cold Start Problem (viral chapter)", url: "https://andrewchen.com/viral-coefficient/", type: "article", free: true, note: "Foundational deep dive on K-factor math and viral loops" },
-  { title: "ReferralCandy - Two-Sided vs One-Sided Incentive Study", url: "https://www.referralcandy.com/blog/referral-program-incentives/", type: "article", free: true, note: "Meta-analysis of 500+ referral programs showing 3x lift" },
+  { title: "ReferralCandy - Two-Sided vs One-Sided Incentive Study", url: "https://www.referralcandy.com/blog/referral-program-incentives/", type: "article", free: true, note: "Merchant reward examples and data" },
   { title: "Lenny's Newsletter - Behind the Founder: Drew Houston (Dropbox)", url: "https://www.lennysnewsletter.com/p/behind-the-founder-drew-houston-dropbox", type: "article", free: true, note: "Drew Houston on Dropbox's viral referral loop and growth numbers" },
   { title: "Lenny Rachitsky - How to Increase Virality", url: "https://www.lennysnewsletter.com/p/increasing-virality", type: "article", free: false, note: "Practical breakdown of viral cycle time vs K-factor interaction" },
   { title: "Y Combinator Startup School - Drew Houston on Dropbox Growth", url: "https://www.youtube.com/watch?v=W608u6sBFpo", type: "video", free: true, note: "Primary source for Dropbox referral program data" },

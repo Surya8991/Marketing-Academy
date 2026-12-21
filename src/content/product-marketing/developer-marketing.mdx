@@ -1,96 +1,82 @@
 export const lessonMeta = {
   title: "Developer Marketing and DevRel: Reaching Technical Buyers",
   level: "Advanced",
-  summary: "How to build trust with developers who hate marketing, the strategies behind Stripe, Twilio, and Vercel's developer-led growth.",
+  summary: "Help developers evaluate a product with working examples, maintained documentation and a clear first successful task.",
 };
 
-Developers are the most sceptical buyers on the planet. They can smell a marketing campaign from three paragraphs away, and they will abandon your product the moment your docs fail them. Reaching them requires a fundamentally different playbook, one built on utility, transparency, and technical credibility.
+A developer evaluating an API needs to see what it does and make a request that works. Show the prerequisites, the result and how to recover from common errors.
 
 ## DevRel vs Developer Marketing: Not the Same Job
 
-These two functions are often confused, and conflating them kills both. **Developer Relations (DevRel)** is about relationships, [community building](/learn/social/community-building), advocacy, speaking at conferences, running Discord servers, and being the human face of your API. **Developer marketing** is about positioning, content strategy, demand generation, and conversion.
+**Developer Relations (DevRel)** is about relationships, [community building](/learn/social/community-building), advocacy, speaking at conferences, running Discord servers, and being the human face of your API. **Developer marketing** is about positioning, content strategy, demand generation, and conversion.
 
-DevRel earns trust over time. Developer marketing converts that trust into pipeline. Both are necessary, and the companies that win (Stripe, Twilio, Supabase) treat them as complementary, not interchangeable.
+Coordinate the work. Use recurring setup questions from the community to update tutorials and have the documentation team verify the example against the current API.
 
 ## The Developer Trust Pyramid
 
-<InAction
-  concept="Open-source community as the foundation of developer trust"
-  companyName="Supabase"
-  where="Supabase's open-source Postgres backend platform"
-  why="Competing against Firebase required earning developer trust without a large existing brand"
-  what="Kept the core database platform open-source on GitHub and let contributors and the community drive adoption instead of paid campaigns"
-  benefit="Grew to 1.7 million registered developers and over 81,000 GitHub stars, doubling in two years, reaching a $5B valuation"
-  timeframe="by October 2025"
-  date="2025"
-  source="https://www.prnewswire.com/news-releases/supabase-raises-100m-at-5b-valuation-co-led-by-accel-and-peak-xv-302573153.html"
-/>
+[Supabase announced a $100 million funding round at a $5 billion valuation](https://www.prnewswire.com/news-releases/supabase-raises-100m-at-5b-valuation-co-led-by-accel-and-peak-xv-302573153.html) in 2025 and describes its product as an open-source development platform. Evaluate the usefulness of onboarding directly with first successful tasks and support feedback.
 
-Before a developer buys, they evaluate you through a specific lens. Think of it as a pyramid, each layer must hold before the next one matters.
+Use these checks to see what a developer can learn before investing in an integration.
 
 - **GitHub presence**, Is the SDK open? Are issues responded to? Dead repos are a red flag.
-- **Documentation quality**, Stripe's docs are legendary because they show working code, not prose. Bad docs kill conversion faster than bad pricing.
+- **Documentation quality**, Can a developer run a minimal example and identify a successful response?
 - **Open-source contribution**, Developers trust companies that give back. A maintained open-source library signals long-term investment.
 - **Community**, Discord activity, Stack Overflow answers, GitHub discussions. Silence signals abandonment.
 - **Brand**, Only at the top. A developer will trust your brand only after the four layers beneath it are solid.
 
-Most B2B companies start at the brand layer and wonder why developers don't engage. The pyramid shows why: you have to earn the right to be believed.
+Read the issues, examples and docs as a new user would. Find the first task the materials do not explain.
 
 ## Content That Actually Works With Developers
 
-Whitepapers and [thought leadership](/learn/content/thought-leadership) don't move developers. Technical tutorials, working code samples, and honest API walkthroughs do. The shift in 2025-2026 is stark: documentation-first is now the dominant strategy, because docs are not only where developers spend their time, they are also what AI assistants pull from when developers ask how to integrate your product.
+Teach a task with a minimal example, a sample result and troubleshooting for common errors. A changelog can explain what changed and what developers need to update.
 
-Formats that work: hands-on tutorials with copy-pasteable code, YouTube walkthroughs that show real debugging, Hacker News posts that are genuinely useful rather than promotional, and changelog posts that are honest about what broke. Formats that don't: gated whitepapers, stock photo landing pages, and any content that uses the word 'seamless.'
-
-Twilio's 'Developer Voices' programme paid $650 per published tutorial and generated a library of language-specific, practical guides that drove adoption far more efficiently than any ad campaign could.
+[Twilio Developer Voices](https://www.twilio.com/en-us/voices) describes paying $650 for a published tutorial that shows how to build a Twilio-powered app. Use the format as a model for giving contributors a clear technical assignment.
 
 ## The Sandbox Strategy: Try Before You Register
 
-<InAction
-  concept="Removing friction from a developer's first API call"
-  companyName="PayPal"
-  where="PayPal's developer platform, using Postman's public workspace and collections"
-  why="Developers integrating PayPal's API were spending hours on setup before their first successful call"
-  what="Published a public Postman Collection with a 'Run in Postman' button, pre-configured sandbox credentials, and mock servers so developers could test immediately"
-  benefit="Cut time-to-first-call from hours to about 1 minute, and the collection was forked over 30,000 times"
-  timeframe="following the April 2022 launch of PayPal's public collection"
-  date="2022"
-  source="https://www.postman.com/customer-stories/paypal/"
-/>
+[Postman’s PayPal case study](https://www.postman.com/customer-stories/paypal/) reports that a public collection brought time to the first API call to about a minute and was forked more than 30,000 times by the time of the case study. Use test credentials and explain how to move from a sandbox to production.
 
-Friction is your enemy. The most effective developer marketing funnel is no funnel at all, it's a live playground where developers can send their first API call in under two minutes, without an email form, a sales call, or a credit card.
-
-Stripe's famous 'seven lines of code' integration and interactive API explorer were not afterthoughts. They were the product. The sandbox experience is the entire top of funnel: if a developer can build something real before they register, the conversion to a paid account is almost inevitable. If they hit a wall before that, no amount of retargeting will bring them back.
+Give developers a repeatable first task. Time it with users unfamiliar with your product and record where they need help.
 
 ## Community Building That Doesn't Feel Like Marketing
 
-Discord servers, Slack groups, and GitHub Discussions are where developer communities live. The trap is treating them as broadcast channels, posting product updates and announcements into a void. The communities that grow are the ones where the company's own engineers show up and answer questions.
+Discord servers, Slack groups, and GitHub Discussions are where developer communities live. The trap is treating them as broadcast channels, posting product updates and announcements into a void. Have engineers answer questions they can verify, and turn repeated questions into docs updates.
 
-GitHub stars are the most misunderstood metric in developer marketing. They measure curiosity, not commitment. Real engagement signals: SDK download velocity, questions in the community that show actual usage, and pull requests from external contributors. Supabase's open-source model turned its GitHub repo into a community asset, contributors became advocates, and advocates drove word-of-mouth that no paid campaign could replicate.
+Report stars separately from successful API calls and repeat use. Questions and contributions can point to where developers need better examples.
 
 ## Metrics That Predict Revenue (Not Vanity)
 
 Developer marketing has matured past counting stars. The metrics that actually matter:
 
-- **Documentation NPS**, do developers leave your docs feeling capable or confused?
+- **Documentation task feedback** — ask whether a developer completed the example and what blocked them.
 - **SDK download growth rate**, week-over-week trend, not absolute number
-- **Time-to-first-API-call**, the single best proxy for onboarding friction
+- **Time-to-first-API-call**, elapsed time from a defined start to the first successful response
 - **Developer-to-paid conversion rate**, what percentage of free API users become paying customers?
-- **API call growth**, a leading indicator of product-market fit and stickiness
+- **API call growth**, check whether more accounts make successful calls over time
 
-GitHub stars correlate weakly with revenue. Documentation NPS correlates strongly. Measure the things developers do after they arrive, not the things that brought them to the door.
+Compare signals with later adoption in your users. Downloads can count repeat installs, and API traffic may concentrate in one integration.
 
 ## The AI Era: LLM-Facing Developer Marketing
 
-The 2024-2026 wave of LLM APIs (OpenAI, Anthropic, Google) has introduced a new layer to developer marketing: your documentation must satisfy both human developers and the AI assistants those developers use to write code. Anthropic's Claude API, for example, competes not just on capability but on SDK ergonomics, async-friendliness, and the quality of its prompting guides and model cards.
-
-The companies winning in this space treat their docs as a product that ships on the same cadence as the API itself. Prompting guides, cookbook repositories, and model migration guides are now first-class marketing assets, because when a developer asks an AI assistant 'how do I stream responses from this API,' the answer comes from your docs.
+If you expect people to use AI assistants alongside your docs, publish versioned examples and a migration guide. Compare retrieved answers with the current API and track recurring mistakes.
 
 ## The Playbook in Practice
 
-The pattern across Stripe ($95B valuation, 3.2M active sites), Twilio ($5B+ annual revenue, 10M registered developers), and Vercel (the company behind Next.js, the dominant React framework) is consistent: ship world-class docs before you spend a dollar on ads, build a community where your own engineers participate, make the first experience frictionless, and measure what developers do rather than what they click.
+Pick a first task and ask a developer new to the tool to complete it. Note where they stop, fix the instructions and retest. Share what improved with DevRel, documentation and support.
 
-Developer trust cannot be bought. It compounds slowly when you earn it, and it evaporates instantly when you break it. The brands that understand this build developer marketing functions that look more like editorial and engineering teams than traditional demand gen.
+## Frequently Asked Questions
+
+### How does DevRel complement developer marketing?
+
+DevRel builds relationships and gathers technical feedback. Developer marketing can use those inputs to improve positioning, examples and the evaluation experience.
+
+### What does time to first API call measure?
+
+It measures the elapsed time from a defined starting point to the first successful response. State the prerequisites and whether setup time is included.
+
+### What should a sandbox example include?
+
+Provide safe test credentials or setup instructions, a minimal request, the response to expect and common errors. Explain what changes before going to production.
 
 <ResourceList resources={[
   { title: "What Is Developer Marketing? A Complete Guide", url: "https://business.daily.dev/resources/what-is-developer-marketing-a-complete-guide-for/", type: "article", free: true, note: "Comprehensive 2025 guide from daily.dev" },

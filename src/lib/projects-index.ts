@@ -492,7 +492,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "sea-limited",
     "conceptsCovered": [
       "Performance Max minimum creative input requirements",
-      "Learning-phase budget math (50 conversions in 7 days)"
+      "Projecting weekly conversions at a target CPA"
     ]
   },
   {
@@ -3022,7 +3022,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "nubank",
     "conceptsCovered": [
       "The Anatomy of a High-Converting Value Prop",
-      "The 5-Second Test: Your Only Objective Measure"
+      "The 5-Second Test"
     ]
   },
   {
@@ -4368,7 +4368,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "companyId": "zendesk",
     "conceptsCovered": [
       "Negotiation levers: pilot tiers, data-timing clauses, and multi-event bundles",
-      "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+      "Choosing a revenue review date using the sales cycle for similar deals",
       "Comparing sponsorship options and deciding renew, renegotiate, or walk"
     ]
   },
@@ -9633,7 +9633,7 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "tier": "core",
     "archetype": "audit",
     "mode": "diagnostic",
-    "title": "The Prioritization Call: Auditing a Real Keyword Export",
+    "title": "The Prioritization Call: Auditing a Sample Keyword Export",
     "timeMinutes": 40,
     "companyId": "freshworks",
     "conceptsCovered": [
@@ -9655,8 +9655,8 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "timeMinutes": 20,
     "companyId": "policybazaar",
     "conceptsCovered": [
-      "Comparing a head term against a long-tail cluster using the lesson's own realistic-target framework",
-      "Applying the Airbnb long-tail case to justify the cluster strategy"
+      "Comparing search volume, difficulty and relevance",
+      "Choosing one page or separate pages by search intent"
     ]
   },
   {
@@ -11435,12 +11435,12 @@ export const PROJECTS_INDEX: ProjectCardData[] = [
     "tier": "core",
     "archetype": "audit",
     "mode": "diagnostic",
-    "title": "The Cadence Audit: Diagnosing a Throttled Threads Account",
+    "title": "The Cadence Audit: Reviewing a Threads Posting Plan",
     "timeMinutes": 45,
     "companyId": "winc-club-w",
     "conceptsCovered": [
-      "Ranking signal order: reply depth, time spent, follows, likes, reposts",
-      "Corporate account throttling versus personal accounts"
+      "Evaluating posts that invite replies",
+      "Comparing brand and personal accounts"
     ]
   },
   {

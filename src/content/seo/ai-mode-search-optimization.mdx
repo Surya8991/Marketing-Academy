@@ -21,7 +21,7 @@ Those figures cover ordinary results pages with and without summaries. To measur
 
 ## How AI Mode Picks Its Sources
 
-[Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) lists two technical conditions for appearing in generative search. Google must index the page and be able to display a snippet from it.
+[Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) requires an indexed page eligible to appear in Search with a snippet. Google also describes a [site-level inclusion control for generative search](https://support.google.com/webmasters/answer/16908024) in Search Console.
 
 Eligibility leaves the source decision to Google. The following editorial practices also help readers assess your [experience and credibility](/learn/seo/eeat).
 
@@ -35,7 +35,7 @@ Give readers a quick answer and enough evidence to check it. Try four edits.
 - **Structured formatting**, tables, numbered steps, definition-style H2/H3 headers
 
 <Callout type="info">
-AI Mode can cite any section of your page independently. A strong FAQ section at the bottom of an article can earn a citation even if the article overall ranks on page 3.
+A useful FAQ gives a reader the answer they need and the facts they can use to check it. Measure whether your page actually appears in answers.
 </Callout>
 
 ## Follow a buyer through three turns
@@ -58,7 +58,7 @@ Repeat the final question in a new conversation with all constraints spelled out
 
 ## How to Structure Content for AI Mode Citations
 
-Structure is where most existing content fails. Long paragraphs bury citable facts. Vague headings like 'Things to Consider' give AI systems nothing to anchor a citation to.
+Use headings that help a buyer find the detail that answers their question, such as a supported model or seat limit.
 
 **Use FAQ-style H2/H3 headers.** Frame them as questions your audience actually searches: 'What is the difference between AI Mode and AI Overviews?' Not 'Overview' or 'Introduction'.
 
@@ -91,7 +91,7 @@ If a site appears in 6 of 20 sampled answers, its observed citation rate is 30%.
   where="an analysis of pages that added JSON-LD"
   why="the team wanted to test whether AI citations changed after a site added structured data"
   what="compared 1,885 pages that added markup with 4,000 matched control pages"
-  benefit="found no statistically significant citation lift in AI Mode, helping teams assess when to prioritize markup"
+  benefit="the estimated AI Mode citation change was +2.4% compared with matched controls, statistically indistinguishable from zero"
   timeframe="August 2025 to March 2026"
   date="2026"
   source="https://ahrefs.com/blog/schema-ai-citations/"
@@ -131,6 +131,20 @@ For a CRM pricing page, one useful outcome is a trial signup. Check that the pag
 </Callout>
 
 Start with the pages that already receive impressions and retest the same questions after updating the content.
+
+## Frequently Asked Questions
+
+### How does AI Mode differ from AI Overviews?
+
+An AI Overview can appear on ordinary results pages. AI Mode supports a conversational sequence with follow-up questions.
+
+### Does adding structured data guarantee an AI Mode citation?
+
+No. Google says structured data is optional for its generative search features. Use it for supported search features when appropriate.
+
+### How can you check AI Mode citations?
+
+Repeat a set of relevant questions and record which pages each answer links to. Keep the date, language, and location with your results.
 
 <ResourceList resources={[
   { title: "Google AI Mode SEO Guide, seo.com", url: "https://www.seo.com/ai/google-ai-mode/", type: "article", free: true, note: "Comprehensive breakdown of what changed and what to do" },

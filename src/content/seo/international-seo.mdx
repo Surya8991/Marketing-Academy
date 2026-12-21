@@ -18,8 +18,8 @@ Without this, Google might serve your English content to French speakers, or you
 - Tell search engines which page is meant for which country and language using `hreflang` tags
 - Choose the right URL structure (ccTLD, subfolder, or subdomain) based on your budget and goals
 - Localization means more than translation: keyword research must be done natively in each market
-- 75% of users prefer buying in their native language, so this directly affects revenue
-- Hreflang must be implemented on every page consistently, partial rollouts create confusion
+- Surveyed shoppers often prefer product information in their own language
+- Link equivalent locale pages with reciprocal hreflang annotations
 
 ---
 
@@ -28,12 +28,12 @@ Without this, Google might serve your English content to French speakers, or you
 Before diving into how-to, here is why international SEO is worth your time:
 
 <Callout type="info">
-**The numbers are clear:** 75% of internet users prefer to buy products in their native language (CSA Research). A 2025 DeepL survey found that 96% of B2B leaders reported a positive ROI from localization, and 65% said their ROI was at least 3x. If you sell globally but only optimize for English, you are leaving the majority of potential customers on the table.
+[CSA Research’s 2020 survey](https://csa-research.com/l/blog/article/cant-read-wont-buy-consumers-prefer-their-own-language-even-when-they-can-read-english) received 8,709 verified responses from consumers in 29 countries. Among the online shoppers surveyed, 76% preferred to buy products with information in their own language. [DeepL’s 2023–2024 localization survey](https://www.deepl.com/en/blog/navigating-localization-challanges-report) reported that 96% of respondents saw positive ROI and 65% reported ROI of at least 3x. These are self-reported outcomes from the surveyed marketers.
 </Callout>
 
-ActiveCampaign (a US-based email marketing platform) saw a **73% year-over-year increase in traffic to their Spanish blog** and a **111% rise in usage of their Spanish Help Center** after investing in proper SEO localization in 2024. They did not just translate content, they rewrote it for how Spanish-speaking audiences actually search.
+In a [Lokalise case study](https://lokalise.com/case-studies/activecampaign/), ActiveCampaign reported 73% more traffic to its Spanish blog in May 2024 than in May 2023, after optimizing and localizing new content. Lokalise also reported 111% more visitors to localized Help Center articles across two years.
 
-A trading platform audited by SEO firm SeoProfy had 120,000 pages with over 100 language versions, but only 40% of those pages were indexed. After fixing [duplicate content](/learn/seo/duplicate-thin-content) issues, restructuring the site, and building backlinks across all language versions, organic traffic grew from **1,200 to 4,000 daily users** (a 3x increase), and first-time deposits doubled.
+In a [SeoProfy client case](https://seoprofy.com/results/from-1200-to-4000-per-day-in-trading-niche/), the agency reported that only 40% of about 120,000 pages were indexed on a site with 100 language versions. After work on the content, structure, and backlinks, the agency reported traffic rising from 1,200 to 4,000 daily users. The case combined several changes.
 
 ---
 
@@ -43,10 +43,10 @@ A trading platform audited by SEO firm SeoProfy had 120,000 pages with over 100 
   concept="Choosing a URL structure: consolidating fragmented ccTLDs into one domain with subfolders"
   companyName="Picodi"
   where="running 23 separate country-code domains for a global coupon and cashback platform"
-  why="each ccTLD started from zero authority and needed its own SEO effort, splitting link equity 23 ways instead of building one strong domain"
+  why="the team wanted a structure it could manage and promote across markets"
   what="consolidated all 23 ccTLDs (like picodi.es and codigosdesconto.com.br) into country subfolders under one picodi.com domain, with hreflang tying every locale together"
-  benefit="average search visibility across the consolidated markets rose 841%, with Turkey's subfolder alone seeing a 40x visibility increase"
-  timeframe="within months of the migration"
+  benefit="the migration team reported an average 841% increase in its SearchMetrics visibility metric"
+  timeframe="at the time of the migration case study"
   date="2016"
   source="https://en.ryte.com/magazine/one-global-domain-vs-multiple-tlds-for-an-international-brand-841-visibility-boost-case-study/"
 />
@@ -61,9 +61,9 @@ Before you touch a single hreflang tag, you need to decide how your URLs will be
     "B": "ccTLD\nnike.fr / ikea.de",
     "C": "Subfolder\nexample.com/fr/",
     "D": "Subdomain\nfr.example.com",
-    "E": "Strongest geo signal\nMost expensive",
-    "F": "Inherits domain authority\nBest for most companies",
-    "G": "Google treats as\nseparate site: avoid"
+    "E": "Clear country signal\nSeparate domains",
+    "F": "Same host\nEasier maintenance",
+    "G": "Separate hostname\nFlexible hosting"
   }}
   edges={[
     ["A","B"],
@@ -75,11 +75,11 @@ Before you touch a single hreflang tag, you need to decide how your URLs will be
   ]}
 />
 
-**ccTLD (Country-Code Top-Level Domain):** A separate domain per country, like `amazon.fr` or `booking.de`. This sends the strongest geographic signal to Google. The downside: each domain starts with zero authority and you need a separate SEO strategy for each one. Best for large enterprises with dedicated local teams and big budgets.
+**ccTLD (country-code top-level domain).** A domain such as example.de gives Google a clear country signal. [Google’s URL structure guide](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) notes that separate country domains usually take more infrastructure and can restrict targeting to one country.
 
-**Subfolder (Recommended for most):** One domain, organized by locale folders: `example.com/fr/`, `example.com/de/`, `example.com/es/`. This is the sweet spot for most growing companies. Your international pages inherit the authority of your main domain, and everything is managed in one place. Airbnb, HubSpot, and most mid-size global brands use this approach.
+**Subfolder.** Use paths such as example.com/fr/ and example.com/de/ on one host. Google lists lower maintenance as an advantage of this structure.
 
-**Subdomain:** Separate subdomains like `fr.example.com`. Google increasingly treats these as separate sites, which splits your link authority without giving you the clear geo-targeting benefits of a ccTLD. This option has mostly fallen out of favor.
+**Subdomain.** Use hostnames such as fr.example.com. Google lists separate site management and server locations as advantages.
 
 ---
 
@@ -89,15 +89,15 @@ Before you touch a single hreflang tag, you need to decide how your URLs will be
   concept="Replacing fragmented ccTLDs with a hreflang-tagged subfolder structure"
   companyName="NFON"
   where="operating a cloud phone-system business across a dozen European countries under separate country domains"
-  why="each country domain was competing on its own with no shared authority, and the UK domain in particular was underperforming"
+  why="the team moved its country sites into one international domain"
   what="migrated its country sites into hreflang-tagged subfolders under one nfon.com domain (nfon.com/at/, nfon.com/gb/, nfon.com/de/)"
-  benefit="Austria's organic traffic grew 90% and organic leads grew 100% in the first five months after the migration, compared to the same period the year before"
+  benefit="the agency reported 90% more Austrian organic traffic and 100% more Austrian organic leads year over year in the first five months after a migration and concurrent redesign"
   timeframe="within the first five months"
   date="2015"
   source="https://www.searchviu.com/en/cctlds-to-gtld/"
 />
 
-`hreflang` is an HTML attribute that tells Google two things: (1) what language a page is written in, and (2) which country it targets. You place these tags in the `<head>` section of every page.
+[Google uses hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) to understand that URLs are alternatives for different languages or regions. The language code is required and the region code is optional. Google determines a page’s actual language from its content.
 
 Here is what a basic hreflang setup looks like for a site targeting France, Germany, and a global English default:
 
@@ -108,16 +108,16 @@ Here is what a basic hreflang setup looks like for a site targeting France, Germ
 <link rel="alternate" hreflang="x-default" href="https://example.com/product/" />
 ```
 
-The `x-default` tag tells Google which page to show when no other locale matches, usually your English or global homepage.
+The x-default value identifies a fallback page for users whose language settings have no matching alternate.
 
 <Callout type="warning">
-**The most common hreflang mistake:** Adding tags only to your homepage or a few top pages, but leaving thousands of product and blog pages untagged. Google only acts on hreflang when it is consistent across your entire site. A partial rollout can actually make things worse, it sends conflicting signals about which pages target which audience. According to SEO auditors, ignoring this can cost you 20-30% of potential international traffic.
+**Check reciprocal links.** If one alternate points to another, the other must point back for Google to process the pair. You can start with a subset of locale versions.
 </Callout>
 
 Key rules for hreflang:
 
-- Every tagged page must include tags pointing to ALL alternate versions (including itself)
-- Every alternate URL must return a 200 HTTP status code
+- Include a self-reference and use reciprocal links between the versions you annotate
+- Use fully qualified URLs that resolve to the intended localized pages
 - Language codes use ISO 639-1 format (fr, de, es) and country codes use ISO 3166-1 alpha-2 (FR, DE, ES)
 - Tags can go in the HTML `<head>`, the XML sitemap, or HTTP headers, but pick one method and be consistent
 
@@ -128,7 +128,7 @@ Key rules for hreflang:
 Translation means converting words from one language to another. Localization means making content feel native to the target market.
 
 <Callout type="example">
-**Worked example, Mexico vs. Spain:** A SaaS company expands from English into Spanish. They translate their homepage word-for-word. The English headline was "Streamline your workflows." The Spanish translation becomes "Optimice sus flujos de trabajo." This ranks for exactly zero searches in Mexico, because Mexican marketers search for "automatizar procesos de trabajo", a completely different phrase. The same product, targeting the same language, requires different keyword research for Mexico vs. Spain vs. Argentina. Running your English content through Google Translate and hitting publish is not international SEO. It is wasted effort.
+**Hypothetical example.** A SaaS company tests two Spanish phrases for “Streamline your workflows” before expanding into Mexico and Spain. It compares local search demand and checks the search results with speakers in each market before picking the words for each page.
 </Callout>
 
 Proper localization includes:
@@ -151,35 +151,35 @@ Proper localization includes:
       steps: [
         "Validate demand in the target country",
         "Choose a URL structure",
-        "Set up hreflang on all pages",
+        "Link equivalent locale pages with hreflang",
         "Research keywords in each local language",
         "Adapt content to local needs as you translate",
         "Build local backlinks",
-        "Monitor Search Console for hreflang issues",
+        "Check indexability and audit hreflang with a crawler",
       ],
       loopTo: 1,
     },
   ]}
 />
 
-**Step 1, Validate demand first:** Before building anything, check Google Search Console for organic impressions from your target countries on your existing English pages. If you are already getting 5,000+ monthly impressions from Germany with zero German content, that is proof of latent demand worth investing in.
+**Step 1, Validate demand first:** Before building anything, check Google Search Console for organic impressions from your target countries on your existing English pages. Treat existing impressions as one signal. Check related local queries and the business case before investing.
 
 Start with markets that show organic signals before creating content for markets that may not convert.
 
-**Step 2, Set up the URL structure:** Pick subfolder, ccTLD, or subdomain and configure server-side geo-targeting in Google Search Console under "International Targeting."
+**Step 2, Set up the URL structure.** Pick a subfolder, ccTLD, or subdomain. Google [retired the International Targeting report and country-targeting setting](https://support.google.com/webmasters/answer/12474899?hl=en).
 
-**Step 3, Implement hreflang across all pages:** Use a site crawler (Screaming Frog, Sitebulb, or Semrush) to audit your implementation and catch errors. Common errors include missing self-referencing tags and broken alternate URLs.
+**Step 3, Implement hreflang for equivalent locale pages:** Use a site crawler (Screaming Frog, Sitebulb, or Semrush) to audit your implementation and catch errors. Common errors include missing self-referencing tags and broken alternate URLs.
 
 **Step 4, Do native [keyword research](/learn/seo/keyword-research):** Hire a native speaker or use tools like Semrush or Ahrefs with country-specific filters. Interview local users about their terminology. Study what your local competitors rank for.
 
 **Step 5, Localize, not translate:** Rewrite content to fit local search intent, cultural context, and terminology.
 
-**Step 6, Build local backlinks:** Links from local domains (a .de site linking to your /de/ pages) send strong geographic signals to Google. Use local PR, guest posting, and directory listings.
+**Step 6, Build local backlinks:** Build relevant links where they help local audiences discover the site.
 
-**Step 7, Monitor for errors:** Set up Google Search Console properties for each locale. Check the "International Targeting" report and the "Coverage" report regularly.
+**Step 7, Monitor for errors.** Check indexability in Search Console and use a crawler to verify the alternate URLs, language codes, and reciprocal annotations.
 
 <Callout type="tip">
-**Pro tip:** Use Ahrefs' "Top Pages" feature filtered by country to find which of your existing pages already rank in target markets. These pages are your highest-ROI localization candidates because Google already sees them as relevant, they just need a translated, localized version to rank even higher.
+**Pro tip.** Look for pages that already draw impressions from a target country. Consider these as possible localization candidates and check local keyword demand before prioritizing them.
 </Callout>
 
 ---
@@ -200,6 +200,20 @@ Start this work when any of these are true:
 **International SEO is not about translating your content, it is about building a precise system of signals so Google serves the right page, in the right language, to the right person in the right country.**
 
 ---
+
+## Frequently Asked Questions
+
+### What does hreflang do?
+
+It helps Google understand which URLs are localized alternatives. Specify the language and add a region code when a page is meant for a particular market.
+
+### Can you implement hreflang in stages?
+
+Yes. Start with a subset of equivalent locale pages, use fully qualified URLs, and check that the linked pages refer back to one another.
+
+### Can you set a target country in Google Search Console?
+
+Google retired the International Targeting report and country-targeting setting. Use a URL structure that fits your markets and use hreflang for localized equivalents.
 
 <ResourceList resources={[
   {

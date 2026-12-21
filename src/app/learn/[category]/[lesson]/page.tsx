@@ -22,7 +22,10 @@ import type { Metadata } from "next";
 import { LESSON_DATES } from "@/lib/lesson-dates";
 import { AUTHOR } from "@/lib/author";
 import { parseFaq } from "@/lib/faq";
+import NarrationPlayer from "@/components/NarrationPlayer";
+import { getLessonAudio } from "@/lib/lesson-audio";
 import { fitTitle, clip, SITE_URL } from "@/lib/site";
+import { lessonSeo } from "@/lib/lesson-seo";
 import fs from "fs";
 import path from "path";
 
@@ -49,11 +52,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = mod.lessonMeta?.title ?? lesson;
     const level = mod.lessonMeta?.level ?? "";
     const summary: string = mod.lessonMeta?.summary ?? "";
+    // Search-result wording lives apart from the visible title (Rule 98).
+    const seo = lessonSeo(sourceCat, lesson);
+    const searchTitle = seo?.title ?? title;
     // Short summaries make thin snippets: add the level and topic.
-    const description = clip(summary.length < 70 ? `${summary} A free ${level ? level.toLowerCase() + " " : ""}lesson in ${cat?.title ?? "marketing"}.` : summary);
+    const description = clip(seo?.description ?? (summary.length < 70 ? `${summary} A free ${level ? level.toLowerCase() + " " : ""}lesson in ${cat?.title ?? "marketing"}.` : summary));
     const ogUrl = `${BASE}/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(cat?.title ?? "")}&level=${encodeURIComponent(level)}`;
     return {
-      title: fitTitle(title),
+      title: fitTitle(searchTitle),
       description,
       alternates: {
         // Cross-listed lessons canonicalize to their source category to avoid duplicate content
@@ -61,14 +67,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       openGraph: {
         url: canonical,
-        title,
+        title: searchTitle,
         description,
         images: [{ url: ogUrl, width: 1200, height: 630, alt: title }],
         type: "article",
       },
       twitter: {
         card: "summary_large_image",
-        title,
+        title: searchTitle,
         description,
         images: [ogUrl],
       },
@@ -99,12 +105,14 @@ export default async function LessonPage({ params }: Props) {
 
   // Estimate reading time, and pull the FAQ for FAQPage JSON-LD, from the raw MDX source
   let readTime = 5;
+  let audio = null;
   let faq: { q: string; a: string }[] = [];
   try {
     const raw = fs.readFileSync(
       path.join(process.cwd(), "src", "content", sourceCat, `${lesson}.mdx`),
       "utf-8"
     );
+    audio = getLessonAudio(sourceCat, lesson, raw);
     const text = raw
       .replace(/```[\s\S]*?```/g, "")
       .replace(/export const \w+ = \{[\s\S]*?\};/g, "")
@@ -279,6 +287,8 @@ export default async function LessonPage({ params }: Props) {
                 <ShareButtons title={lessonMeta?.title ?? lesson} url={`${BASE}/learn/${category}/${lesson}`} />
               </div>
             </header>
+
+            {audio && <NarrationPlayer kind="lesson" key={audio.src} {...audio} />}
 
             {/* Mobile ToC */}
             <TableOfContentsMobile

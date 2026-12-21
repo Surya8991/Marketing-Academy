@@ -1,88 +1,88 @@
 export const lessonMeta = {
   title: "Digital Dopamine: Reward Loops in Marketing and Product Design",
   level: "Advanced",
-  summary: "How neuroscience explains engagement: dopamine is released in anticipation of reward, not just on receiving it. Learn variable ratio reward schedules, ethical dopamine design, and why over-optimisation damages long-term brand trust.",
+  summary: "What reward prediction error means, how to distinguish it from product engagement, and how to design rewards that support a user’s goals.",
 };
 
 # Digital Dopamine: Reward Loops in Marketing and Product Design
 
-The fastest way to fail a product is to assume dopamine is released when users get rewarded. It is not. It is released *before*, when they anticipate the reward. That single misunderstanding explains why you can build engagement machines that drain joy from the people using them.
+A progress badge, a notification and an unlocked lesson can prompt different expectations. To design these features responsibly, start with what they tell the user and what behavior they recognize.
 
-## The Neuroscience (Wolfram Schultz, 1992–2025)
+## How reward prediction errors work
 
-Wolfram Schultz's landmark experiments at Cambridge University revealed that dopamine neurons fire not at the moment of reward, but at the *prediction* of reward. In his most famous study, he trained macaque monkeys to press a lever for juice. Early on, dopamine fired when the juice arrived. But after weeks, dopamine neurons stopped firing at the juice and started firing the instant the lever came into view.
+In their [1997 Science paper](https://static1.squarespace.com/static/5aee1aeb4611a046d4fd485c/t/5c59af976e9a7f245f36f9aa/1549381529558/Schultz.pdf#page=1), Wolfram Schultz, Peter Dayan and P. Read Montague connected observations of dopamine neurons in monkeys with a model of learning from predictions. A cue that reliably precedes a reward can come to elicit a response.
 
-This is critical: dopamine is the currency of *anticipation*, not satisfaction. An expected reward triggers almost no dopamine.
+Reward prediction error is the difference between what happens and what was expected. In the reported tasks, an unexpected reward could increase activity, while a missed expected reward could reduce it.
 
-An *unpredictable* reward triggers massive dopamine release, and the cue that precedes it triggers dopamine in advance. This explains why slot machines are more addictive than fixed-income jobs.
 
-The uncertainty is the drug.
 
-<Callout type="tip">
-Dopamine firing at the cue (before reward arrival) is called the dopamine prediction error. This discovery, which Schultz published in *Science* in 1992, fundamentally changed how neuroscientists think about motivation and learning. He won the 2017 Breakthrough Prize in Life Sciences for this work.
-</Callout>
 
-## Variable Ratio Rewards: The Slot Machine Principle
 
-B.F. Skinner's 1957 schedule-of-reinforcement research established that *variable ratio* schedules (rewarding after an unpredictable number of actions) create the strongest habit loops. A pigeon that pecks 100 times for one grain will peck all day long if the grain arrives on a variable schedule, sometimes after 50 pecks, sometimes after 200. Fixed schedules do not.
 
-Social media platforms weaponised this insight. On TikTok, you do not know if the next swipe reveals viral content or a friend's mundane story.
 
-On Instagram, you do not know if your post will get 10 likes or 1,000. On Snapchat, you do not know if opening a streak notification reveals a genuine message or a dead conversation.
 
-[Variable rewards](/learn/psychology/habit-loops) keep you scrolling because *this* scroll might be the jackpot.
 
-Duolingo took variable ratio rewards and made them ethical. The lesson itself is fixed (complete five sentences, get XP).
+## Predictable and variable rewards
 
-But the reward is variable: sometimes a gem chest, sometimes bonus XP, sometimes league promotion. Users do not know which, and they come back daily.
+A variable-ratio schedule gives a reward after a varying number of actions. An app feed can contain a mix of interesting and uninteresting items, but browsing a feed does not by itself establish a reinforcement schedule or show what happens in someone’s brain.
 
-According to [Duolingo's 2024 investor reports](https://s23.q4cdn.com/282398632/files/doc_news/archive/1b8d4eca-ef8c-4b71-86d4-54dd0600e8f3.pdf), daily active users grew from 40 million in Q1 2023 to over 70 million by Q4 2024. The streak mechanic alone, a simple number going up, drives 3x higher daily retention than users without streaks.
 
-## How Platforms Exploit Dopamine (and Why Users Know It)
 
-Instagram's like button is not about vanity; it is about dopamine prediction error. You post a photo.
 
-You *expect* engagement. The uncertainty of how many likes you will get triggers dopamine at the moment you hit publish.
 
-Then every time you check, hoping for more likes, dopamine fires at the *cue*, your own notification red dot.
 
-Meta's internal research, revealed in the 2023 state attorneys general lawsuit, showed that Instagram employees understood this. They designed variable-ratio feeds (you do not know what comes next), read receipts (creating anticipation), and streak counts ([loss aversion](/learn/psychology/loss-aversion) every 24 hours). They intentionally engineered the exact Skinner box that keeps teens checking the app 20–40 times per day.
 
-The dark pattern works because it exploits biology. But it also breaks trust.
 
-A 2023 Pew Research study found that 72% of US teenagers feel Instagram makes them anxious and 68% say it is unhealthy. They know they are being manipulated.
 
-The engagement is real, but the resentment is real too.
+
+
+[Duolingo’s shareholder materials](https://investors.duolingo.com/static-files/d0adccff-bfe0-4d10-a5bc-f116d746afd2#page=8) report 26.9 million daily active users in Q4 2023 and 40.5 million in Q4 2024. Company-wide activity cannot isolate the effect of streaks or other individual features.
+
+## Evaluate how a cue affects users
+
+A notification can be an important reminder, an interruption or a prompt to check something unclear. Observe what happened after it and ask users what they expected.
+
+
+
+
+
+In 2023, a coalition of US state attorneys general alleged that Meta used features such as infinite scroll and frequent notifications to keep younger users online. The [New York Attorney General announced a proposed settlement in August 2026](https://ag.ny.gov/press-release/2026/attorney-general-james-secures-171-billion-and-groundbreaking-reforms-meta), subject to court approval at the time of the announcement.
+
+
+
+
+
+
 
 ## Ethical Dopamine Design: Four Rules
 
-**1. Reward genuine progress, not manufactured urgency.**
+**1. Reward progress users chose.**
 
-Duolingo rewards you for learning a language. The streak does not actually help you speak Spanish faster; it is a pure habit cue.
+Show completed practice sessions or skills learned. Let people pause progress reminders or turn them off.
 
-But it rewards the *behaviour you want*, daily learning. Users endorse this on reflection.
 
-The app teaches better than traditional textbooks, and the reward loop makes learning consistent.
 
-Counterexample: Amazon's fake countdown timers ("Only 2 left in stock!") trigger dopamine prediction error through artificial scarcity. Users resent it because the urgency is not real. The product value has not changed. You are using dopamine to manipulate, not to reward.
 
-**2. Make the reward obvious, not hidden.**
 
-Stripe's payment confirmation dopamine hit is instant and certain. You see the green checkmark, the receipt, the confirmation email.
 
-There is no uncertainty, no suspense. This is ethical dopamine: you get what you expect, reliably.
 
-The satisfaction reinforces the behaviour.
+**2. Explain what the reward is.**
 
-Counterexample: Loot boxes in video games hide the reward behind randomness. You pay $10 for a box, not knowing if you get a rare item (dopamine jackpot) or a common one (disappointment). The variable ratio keeps you buying. But users feel cheated because the reward is *hidden* even after you have paid.
+If a receipt, badge or points balance changes, show the exact change and explain any conditions.
 
-**3. Do not reward the wrong behaviour.**
 
-Notification badges are a reward cue, they trigger dopamine at the prospect of something interesting waiting. But if half your notifications are marketing emails and 20% are two-year-old messages still marked unread, the dopamine prediction error is negative. You trained the user not to trust the cue. They stop checking.
 
-Airbnb's old system pinged you whenever a listing in your wishlist dropped price. This is ethical: the cue (price drop) predicts a reward (savings on a trip you wanted). Users endorsed it and kept the notification on.
 
-**4. The attention-to-trust ratio matters.**
+
+
+
+**3. Make notifications useful.**
+
+For example, a price alert can say what changed and let the shopper adjust how often they hear from you.
+
+
+
+**4. Measure trust alongside use.**
 
 A high return rate can hide frustration. Someone might keep using a service because friends are there or switching takes too much effort.
 
@@ -90,30 +90,44 @@ In [Pew Research Center’s 2024 survey](https://www.pewresearch.org/internet/20
 
 To learn whether people trust your product, ask them directly and compare their responses with their usage.
 
-## Where Dopamine Design Fails Long-Term
+## Check for unintended effects
 
-The best test is this: *would users endorse your habit if you told them honestly what you are doing?*
+Show users how a reminder or reward works and ask what would make it more useful. Watch whether people disable the feature, complain or return voluntarily.
 
-Duolingo's framing is: "We ping you every morning so you do not lose your streak and your brain gets dopamine from consistent progress." Users nod. It is honest, and they would choose it again.
 
-TikTok's honest framing would be: "We designed your feed with unpredictable content because variable rewards make you scroll longer. We optimise for your time, not your wellbeing." Users would balk. The engagement would collapse because the trade-off is not legitimate.
 
-Loyalty programs work because they feel fair. You get rewards for behaviours you already planned to do (buy groceries, fly on an airline).
 
-The programme makes the reward *visible*, 5,000 points per purchase, and *certain*. There is no dark pattern.
 
-A 2024 Accenture study found that 73% of consumers say loyalty programmes make them more likely to return. The engagement lasts because it does not feel manipulative.
+
+
+
+
+
 
 ## The Bottom Line
 
-Dopamine is the neurotransmitter of anticipation, not satisfaction. Platforms that maximise engagement by exploiting uncertainty and variable rewards will see short-term metrics spike and long-term trust crater. Platforms that make rewards predictable, aligned with user values, and earned through genuine progress will see stickier engagement and lower churn.
+Use cues to support an action people want to take. Check if they understand the reward and whether they can stop the reminders without difficulty.
 
-You choose: build a slot machine or build a skill-building habit. The dopamine science is the same. The ethics are not.
+
+
+## Frequently Asked Questions
+
+### What is a reward prediction error?
+
+It is the difference between what happens and what was expected. In laboratory reward tasks, activity in some dopamine neurons reflects that difference.
+
+### Does a high return rate show that customers trust a product?
+
+No. Use activity to measure return frequency and ask customers separately about trust, frustration and whether they want the reminder or feature.
+
+### How can I design useful reward cues?
+
+Tie rewards to a goal users chose. Explain what they receive, when they receive it and how they can turn off reminders.
 
 <ResourceList resources={[
-  { title: 'Schultz, W. et al. (1992), A Neural Substrate of Prediction and Reward', url: 'https://www.science.org/doi/10.1126/science.1257998', type: 'article', free: true },
+  { title: 'Schultz, Dayan and Montague (1997), A Neural Substrate of Prediction and Reward', url: 'https://static1.squarespace.com/static/5aee1aeb4611a046d4fd485c/t/5c59af976e9a7f245f36f9aa/1549381529558/Schultz.pdf#page=1', type: 'article', free: true },
   { title: 'Nir Eyal, Hooked: How to Build Habit-Forming Products (2014)', url: 'https://www.nirandfar.com/hooked/', type: 'article', free: true },
-  { title: 'Duolingo 2024 Investor Report, Daily Active Users & Engagement', url: 'https://s23.q4cdn.com/282398632/files/doc_news/archive/1b8d4eca-ef8c-4b71-86d4-54dd0600e8f3.pdf', type: 'article', free: true },
+  { title: 'Duolingo 2024 Shareholder Materials', url: 'https://investors.duolingo.com/static-files/d0adccff-bfe0-4d10-a5bc-f116d746afd2#page=8', type: 'docs', free: true },
   { title: 'Meta Lawsuit Documents, Variable Reward Loops & Teen Engagement', url: 'https://www.npr.org/2023/10/24/1208256392/meta-lawsuit-states-attorneys-general-instagram-facebook-children', type: 'article', free: true },
   { title: "Pew Research Center, Teens, Social Media and Technology 2024", url: "https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology-2024/", type: "article", free: true },
   { title: 'WsCube Tech, Digital Dopamine (Hindi)', url: 'https://www.youtube.com/@WsCubeTech/search?query=Digital+Dopamine', type: 'video', lang: 'hi', free: true, note: 'Top Hindi digital marketing channel', },

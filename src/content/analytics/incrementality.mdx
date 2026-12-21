@@ -11,10 +11,10 @@ Last-click attribution tells you which channel got credit. Incrementality testin
 ## Quick Summary
 
 - Incrementality testing is a controlled experiment that separates people who see your ad from people who do not, then compares their purchase rates.
-- The gap between what ad platforms report and what actually happened is massive, one anonymous eCommerce brand found Meta was claiming 4x more conversions than it actually caused.
+- Attribution and causal lift can differ. Compare a treatment group with a suitable control.
 - There are three test designs: user-level holdouts, geo holdouts, and time-based switchbacks. Geo holdouts are the current industry default.
 - iROAS (incremental return on ad spend) is the only metric that tells you if a channel deserves more budget.
-- A 2025 industry survey found 71% of retail media advertisers named incrementality their primary KPI, by 2026 that had translated into action, with roughly 52% of US brand and agency marketers now running incrementality tests, up from a niche practice just two years earlier.
+- [Google Ads documents both user-based and geography-based Conversion Lift](https://support.google.com/google-ads/answer/12003020?hl=en).
 
 ---
 
@@ -43,9 +43,9 @@ Attribution asks: "which channel touched this conversion?" Incrementality asks: 
   concept="iROAS from retail media search incrementality"
   companyName="Mondelez International"
   where="Mondelez's retail media team, using Walmart Connect's Search Incrementality measurement"
-  why="Mondelez wanted to know whether its Sponsored Search spend on Walmart was reaching shoppers who would have bought anyway, not just which searches its ads happened to appear next to."
-  what="Mondelez used Walmart Connect's Search Incrementality solution to measure true incremental sales from Sponsored Search, then used those reads to optimize ad frequency caps and rotate seasonal creative."
-  benefit="Ad-attributed sales grew 53% year-over-year and incremental ROI grew 29% year-over-year across calendar year 2024."
+  why="Mondelez wanted to improve the performance of its retail media investments."
+  what="Optimized onsite strategies and ran full-funnel campaigns during important seasonal periods."
+  benefit="Walmart Connect reports 53% year-over-year growth in ad-attributed sales and 29% growth in incremental ROI."
   timeframe="January 2024 - December 2024"
   date="2024"
   source="https://www.walmartconnect.com/resources/articles/2025/full-funnel-retail-media-real-results"
@@ -53,13 +53,7 @@ Attribution asks: "which channel touched this conversion?" Incrementality asks: 
 
 The gap between platform-reported performance and true incremental performance is shockingly large across the industry.
 
-**Anonymous eCommerce brand (Italy, 2024):** An online retailer spending 3,000 euros per month on Meta Ads ran a geo-based incrementality test across two Italian regions. Meta's own dashboard reported a cost per order (CPO) of 0.54 euros. The incrementality test measured the true incremental CPO at 2.07 euros, a **4x over-attribution** by the platform. Meta had been counting organic purchases that would have happened with or without the ads.
-
-**Shinola (luxury goods):** The American watchmaker ran zip-code-level geo testing on their Facebook awareness campaigns and found a **14.3% genuine increase in online conversions**. The catch: the platform had been under-reporting their true impact by 413% after iOS 14 privacy changes. The lesson cuts both ways, platforms can over-count *and* under-count, depending on your tracking setup.
-
-**ServicePro (local services):** This local services company paused Google Ads in control regions for 3 months while keeping them running in test regions. Result: only **40% of leads during the campaign were truly incremental**. The other 60% would have come in organically anyway. But the 40% that were real drove a **400% ROI** on their $25,000 monthly spend, $100,000 in incremental revenue. The test told them to keep spending, but also to stop overcounting.
-
-**Industry-wide data (2025):** Stella's platform analyzed 225 geo-based incrementality tests on DTC ecommerce brands between August 2024 and December 2025. The median incremental ROAS across all paid channels was **2.31x** (meaning every dollar of ad spend drove $2.31 in incremental revenue). Branded Google Search scored the lowest at just **0.70x**, meaning brands were losing money on ads targeting people who were already going to search for them by name. Meta came in at 2.92x median iROAS. Only 16.9% of tests came back with results below breakeven.
+A [vendor-reported ecommerce case](https://cassandra.app/blog/incrementality-testing-on-meta-ads-an-ecommerce-success-story) reported a platform cost per order of €0.54 and an estimated incremental cost per order of €2.07. The difference is specific to the retailer and test.
 
 <Callout type="warning">
 Never trust platform-run lift studies as your only source of truth. Meta and Google design and run their own tests. Their methodology has conflicts of interest built in. Run an independent geo test at least once a year to cross-check their numbers.
@@ -106,7 +100,7 @@ The ad platform randomly assigns a percentage of your eligible audience to a con
 
 **Best for:** Meta Ads, YouTube, large display buys, anywhere the platform has user-level IDs.
 
-**Minimum requirement:** Enough volume to split off a 10-20% holdout and still reach statistical significance. Small campaigns (under $5,000/month) often cannot power this type of test.
+**Minimum requirement.** Use a power calculation to choose the allocation and duration for a business-relevant effect.
 
 **Caution:** You are trusting the platform to run the experiment fairly. Meta's Conversion Lift and Google's Conversion Lift tools are the most commonly used options here. They are free, but they are also managed by the same company with an interest in showing positive results.
 
@@ -118,7 +112,7 @@ The ad platform randomly assigns a percentage of your eligible audience to a con
   where="Shinola's performance marketing team, using Measured's geo-testing platform"
   why="After Apple's App Tracking Transparency rollout degraded user-level tracking, Shinola's Facebook dashboard reporting looked suspiciously weak and the team suspected the platform was under-crediting the channel, not over-crediting it."
   what="Shinola ran a zip-code-level geo-matched market test on its Facebook prospecting and awareness campaigns, comparing matched zip codes that saw ads against zip codes that did not over a multi-week window."
-  benefit="The test measured a genuine 14.3% incremental lift in conversions from Facebook, while Facebook's own platform reporting had been under-reporting that true impact by 413%."
+  benefit="Measured reported 14.3% incremental contribution across the prospecting campaigns tested. Its estimate used the sales decline in locations where ads were withheld."
   timeframe="Post-iOS 14 ATT rollout, circa 2022"
   date="2022"
   source="https://info.measured.com/hubfs/Case%20studies/Measured%20Case%20Study_Shinola%20.pdf"
@@ -128,7 +122,7 @@ You divide your markets into matched pairs, cities or regions that are demograph
 
 **Best for:** TV, podcasts, out-of-home (OOH) billboards, radio, and any channel where you cannot track individual users. Also the gold standard for cross-platform tests.
 
-**Key innovation since 2024:** Synthetic control matching (a statistical technique that builds a "synthetic twin" market from a weighted blend of many control regions) gives up to 4x better precision than simply picking one matched city. Google has cut its minimum spend for geo experiments from around $100,000 to roughly $5,000 using this method.
+A synthetic control can combine several comparison markets to approximate the treated market’s earlier behavior. Validate the fit before the intervention.
 
 **Example structure:** Turn off Meta ads in Phoenix and Tucson. Keep them running in Austin and Denver. Run for 5 weeks. Compare unit sales per capita.
 
@@ -171,7 +165,7 @@ You alternate the channel on and off across the same geography over time, for ex
 
 **Step 1, Pre-register your hypothesis.** Before you launch, write down: expected lift percentage, minimum detectable effect (MDE), planned test duration, and the exact success/failure criteria. No changing the goalposts mid-test. This is not optional, it is what separates a real experiment from a fishing expedition.
 
-**Step 2, Power the test.** Run a sample size calculation. Your MDE should be something meaningful to the business, usually at least 10-15% lift. If your traffic volume cannot detect effects smaller than 50%, the test will not give you actionable information even if lift is real.
+**Step 2, Power the test.** Pick the smallest change that would alter the decision, and calculate the sample and duration you need to detect it.
 
 **Step 3, Hold the holdout sacred.** Do not re-target the control group with email. Do not add them to a lookalike audience. Do not run a promotion that reaches them. Any contamination ruins the experiment. Make this a team rule before the test starts.
 
@@ -184,7 +178,7 @@ You alternate the channel on and off across the same geography over time, for ex
 This is the only metric that tells you the true return on your investment. Platform ROAS is just attribution. iROAS is causation.
 
 <Callout type="example">
-Mondelez ran always-on search incrementality tests inside Walmart Connect retail media through 2024 and 2025 to optimize ad frequency caps and seasonal creative timing. The program lifted conversions 53% year-over-year and incremental ROI 29%, numbers they would never have surfaced through last-click reporting alone. The key was treating incrementality testing as a continuous discipline, not a one-time project.
+Run another experiment when a meaningful input changes, such as the audience, season or spend level.
 </Callout>
 
 ---
@@ -201,38 +195,26 @@ Let's say you run a geo holdout test on Meta Ads:
 - Incremental revenue: 60 x $80 = $4,800
 - **iROAS: $4,800 / $5,000 = 0.96x**
 
-This is a **failing test**, the channel is not paying for itself at current spend levels. Platform ROAS might have shown 4x or 5x. This is why the distinction matters.
+In this example, the point estimate is $0.96 in incremental revenue per dollar of spend. Check uncertainty and compare against your margin-based hurdle before making a decision.
 
 ---
 
 ## Channel iROAS Benchmarks (2025 Data)
 
-Based on 225 geo tests on DTC ecommerce brands (August 2024, December 2025):
+[Stella’s benchmark report](https://www.stellaheystella.com/blog/2025-dtc-digital-advertising-incrementality-benchmarks) reports a median iROAS of 2.31x across 225 tests from August 2024 to December 2025. The sample reflects self-selected DTC advertisers using its platform in U.S. markets.
 
-| Channel | Median iROAS | Verdict |
-|---|---|---|
-| CTV (Connected TV) | 3.30x | Strong |
-| Google Performance Max | 2.98x | Strong |
-| Meta Ads | 2.92x | Strong |
-| Google YouTube | 2.17x | Decent |
-| Google Shopping | 1.86x | Decent |
-| Google Search (non-branded) | 1.46x | Marginal |
-| TikTok | 0.94x | Below breakeven (high variance) |
-| Google Search (branded) | 0.70x | Losing money on brand defense |
-
-The branded search result is the most controversial finding. Spending money to show ads to people already searching for your brand name by name often produces nearly zero incremental lift, those people were going to click your organic result anyway.
-
+Benchmarks give context. Compare your result and its uncertainty with the hurdle supported by your own economics.
 ---
 
 ## Common Mistakes That Kill Tests
 
 **Trusting platform lift studies alone.** Meta and Google have a financial incentive to show you positive results. Use their tools as a starting point, not the final word. Independent geo tests give you a check.
 
-**Stopping early because numbers look promising.** Ending a test at 80% statistical significance (when the industry standard is 90-95%) dramatically increases your false positive rate. Wait for the pre-registered end date. Every day.
+**Stopping early because results look promising.** Set the stopping rule before launching. Repeatedly checking a fixed-horizon test and stopping on a favorable result can inflate false positives.
 
 **Ignoring spillover effects.** If people in your "paused" Phoenix market still see your TV ads because Phoenix and Tucson share a media market, your control is contaminated. Choose geographically isolated markets with distinct local media ecosystems.
 
-**Confusing "no significant result" with "no effect".** An underpowered test will fail to detect real effects. Before concluding a channel does not work, check whether the test had enough statistical power to detect a 10-15% lift in the first place.
+**Interpreting an inconclusive result as no effect.** Review the interval and whether the experiment could detect your business-relevant effect.
 
 **Running one test and calling the channel dead.** Incremental lift varies by creative, season, audience maturity, and competitive environment. Re-test after major creative refreshes or significant market changes.
 
@@ -243,6 +225,20 @@ The branded search result is the most controversial finding. Spending money to s
 ## The One-Line Takeaway
 
 **Your ad platform's ROAS measures what happened near your ads; incrementality testing measures what your ads actually caused, and the gap between those two numbers is where wasted budget hides.**
+
+## Frequently Asked Questions
+
+### What is a holdout?
+
+A holdout is a comparison group that does not receive the tested treatment. It helps estimate what would have happened without the campaign.
+
+### How do I calculate incremental ROAS?
+
+Divide estimated incremental revenue by the advertising spend used to generate it. Interpret the estimate with its uncertainty and contribution margin.
+
+### When is a geo test a better fit?
+
+Use it when the intervention can vary by market and you can find suitable comparison regions with limited spillover.
 
 <ResourceList resources={[
   { title: "2025 DTC Incrementality Benchmarks (Stella)", url: "https://www.stellaheystella.com/blog/2025-dtc-digital-advertising-incrementality-benchmarks", type: "article", free: true },

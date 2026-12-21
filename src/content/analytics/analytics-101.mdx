@@ -76,19 +76,19 @@ A new campaign link clicked mid-visit does not restart a GA4 session.
 
 ### 3. Engaged Session
 
-Under the default settings, a web session is engaged if it meets at least one of these criteria.
+[Google describes an engaged session](https://support.google.com/analytics/answer/12195621) as meeting at least one of these conditions under the default settings.
 
 - Lasted **longer than 10 seconds**
 - Fired at least one **key event**
 - Had at least **2 page views**
 
-This is GA4's quality filter. A user who landed and immediately hit the back button does not count as an engaged session.
+This is GA4's quality filter. A quick exit can still count as engaged if the visitor triggers a key event or reaches two pages.
 
 ### 4. User (vs. Active User)
 
 **Total users** counts distinct users who recorded an event in your date range. A browser identifier can represent one visitor, but the same person on two devices may appear twice.
 
-On the web, [Google counts an active user](https://support.google.com/analytics/answer/12253918) when it records an engaged session, a `first_visit` event or the `engagement_time_msec` parameter.
+On the web, [Google counts an active user](https://support.google.com/analytics/answer/12253918?hl=en) when it records an engaged session, a `first_visit` event or the `engagement_time_msec` parameter.
 
 A new visitor who leaves after three seconds can therefore count as active through `first_visit` even if their session was unengaged.
 
@@ -98,13 +98,13 @@ A key event is an event that matters to your business, such as `sign_up` or `pur
 
 ## The Three Questions That Replace Every Report
 
-Once you understand the five terms above, all daily reporting collapses into three questions:
+Start a routine report with these questions:
 
 1. **How many active users came?** (reach, did the marketing work?)
 2. **How engaged were their sessions?** (quality, did they care?)
 3. **How many key events fired?** (outcome, did the business win?)
 
-Everything else is a sub-question of one of these three.
+Check which metric addresses the decision your team needs to make.
 
 ## Actionable vs. Vanity Metrics
 

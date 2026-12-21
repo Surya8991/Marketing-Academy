@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "HTTPS & Security Headers for SEO",
   level: "Intermediate",
-  summary: "A confirmed ranking signal since 2014, and the browser trust layer that decides whether visitors stay long enough to convert.",
+  summary: "Migrate pages to HTTPS, verify redirects and canonical URLs, and test security headers safely.",
   category: "seo",
   slug: "https-security-seo",
   relatedConcepts: ["technical-seo", "core-web-vitals", "eeat"],
@@ -11,29 +11,29 @@ export const lessonMeta = {
 
 ## Why a "Security Topic" Belongs in an SEO Lesson
 
-<InAction
-  concept="HTTPS and Browser Trust Signals"
-  companyName="Zamberg.com"
-  where="an online retailer of premium German grooming tools struggling to earn first-time buyer trust"
-  why="new visitors had no way to visually confirm the site was safe to enter payment details on"
-  what="Zamberg deployed Comodo Extended Validation SSL certificates and a HackerProof trust seal, both visible browser-level trust signals, across its storefront"
-  benefit="an 11% improvement in overall site conversion rate and a 23% increase in average value per transaction"
-  timeframe="following the certificate rollout"
-  date="2008"
-  source="https://www.comodo.com/news/press_releases/28-08-08/"
-/>
 
-HTTPS encrypts the traffic between your site and its visitors, and Google confirmed it as a ranking signal back in 2014. That part is old news. What is less understood is how much HTTPS quietly touches everything else in this curriculum: page speed, user trust, conversion rate, and even how fast your pages can load in the first place.
 
-Security headers are extra instructions your server sends alongside the page, telling the browser to enforce specific safe behaviors. Most sites have none of them configured beyond the basic TLS certificate. That gap is cheap to close and rarely gets attention because it does not feel like "SEO work."
+
+
+
+
+
+
+
+
+
+
+HTTPS protects traffic in transit between a browser and the site. [Google’s 2014 announcement](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal) described HTTPS as a lightweight ranking signal at launch. Use HTTPS to protect the connection and follow Google’s guidance for moving URLs.
+
+Security headers instruct browsers to enforce policies for connections, resources, and data sharing. Review and test them with the people responsible for serving your site.
 
 ## Quick Summary
 
-- HTTPS has been a confirmed Google ranking signal since 2014, and it is the default expectation now, not a bonus
-- Mixed content (an HTTP image or script on an HTTPS page) breaks the padlock and creates a visible browser warning
-- HSTS (Strict-Transport-Security) tells browsers to never even attempt an insecure connection to your domain
-- Security headers do not directly move rankings, but they enable faster protocols (HTTP/2, HTTP/3) that do improve Core Web Vitals
-- A missing padlock or a browser security warning can tank conversion rate before any ranking effect is even measured
+- Verify that every canonical page and necessary asset works over HTTPS.
+- Browsers can upgrade some HTTP subresources and block others as mixed content.
+- HSTS tells a browser that receives the header over HTTPS to use HTTPS for future requests to that host.
+- Test headers for browser security and measure performance separately.
+- Check important templates and forms after migration.
 
 ---
 
@@ -44,8 +44,8 @@ Security headers are extra instructions your server sends alongside the page, te
   companyName="Pinterest"
   where="a visual discovery platform migrating its entire site from HTTP to HTTPS"
   why="the signup flow required an HTTP-to-HTTPS redirect hop, and the team wanted the security and speed benefits of a fully encrypted site"
-  what="Pinterest's engineering team removed the redirect flow by serving the signup page natively over HTTPS, and outlined plans to add HSTS to prevent SSL stripping on a user's first visit"
-  benefit="a 10 percent (max) increase in signups a day, purely from eliminating the extra redirect hop"
+  what="Pinterest Engineering removed an extra redirect in signup and described HSTS as a planned follow-up."
+  benefit="Pinterest Engineering reported up to 10% more daily signups after removing the extra redirect in its signup flow."
   timeframe="immediately after the HTTPS rollout"
   date="Mar 2015"
   source="https://medium.com/pinterest-engineering/making-pinterest-https-637ec925a8ad"
@@ -54,26 +54,26 @@ Security headers are extra instructions your server sends alongside the page, te
 Moving from HTTP to HTTPS sounds simple and is one of the most common sources of self-inflicted traffic loss when done carelessly.
 
 1. **Install a valid TLS certificate site-wide.** Let's Encrypt provides free certificates and automatic renewal, there is no longer a cost excuse for running an unencrypted site.
-2. **[301 redirect](/learn/seo/seo-site-migrations) every HTTP URL to its HTTPS equivalent.** Do this at the server level, not with a JavaScript redirect, so search engines see the redirect immediately.
+2. **Redirect HTTP URLs to their HTTPS equivalents.** [Google’s site-move guide](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) recommends server-side permanent redirects where possible.
 3. **Update your canonical tags to point to HTTPS URLs.** A canonical tag still pointing at an HTTP version tells Google to consolidate signals onto a URL that no longer exists as the "real" one.
 4. **Update your XML sitemap to list only HTTPS URLs.** A sitemap full of stale HTTP entries signals a rushed, incomplete migration.
-5. **Crawl the entire site for [internal links](/learn/seo/internal-linking) still pointing to HTTP versions.** Even after the redirect works, an HTTP internal link forces an extra redirect hop on every click, which slows down navigation and dilutes link equity.
+5. **Update [internal links](/learn/seo/internal-linking).** Link to the HTTPS destination directly so users and crawlers avoid needless redirect hops.
 
 <Callout type="warning">
-**Mixed content is the most common HTTPS migration bug.** If even one image, script, or stylesheet on an HTTPS page loads over plain HTTP, browsers show a broken or missing padlock, sometimes with an explicit warning. Run Chrome DevTools' Console tab on your key templates after any migration, mixed content warnings show up immediately and are usually a five-minute fix per asset.
+**Check for mixed content.** An HTTPS page can still request a script, image, or stylesheet over HTTP. Browsers may upgrade or block the request. Inspect key templates in DevTools, update dependencies to HTTPS, and recheck the page.
 </Callout>
 
 ## Security Headers That Actually Matter
 
-Beyond the certificate itself, a handful of HTTP response headers meaningfully harden a site and, in some cases, indirectly support SEO performance.
+These response headers help browsers apply the security behavior you intend.
 
-- **Strict-Transport-Security (HSTS):** tells the browser "never try HTTP with this domain again, even if a link points there." Example: `Strict-Transport-Security: max-age=31536000; includeSubDomains`. This closes a real attack window where a user's first visit could still be intercepted over HTTP before the redirect fires.
+- **Strict-Transport-Security (HSTS):** Instructs a browser that has seen the header over HTTPS to upgrade later requests. [MDN’s TLS guide](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/TLS) explains that preloading can also upgrade supported browsers’ initial request, before they receive the header. Test the affected hosts before including subdomains.
 - **Content-Security-Policy (CSP):** restricts which scripts, styles, and resources are allowed to load, reducing the attack surface for cross-site scripting. Start in report-only mode (`Content-Security-Policy-Report-Only`) so you can see what would have broken before enforcing it live.
 - **X-Content-Type-Options: nosniff:** stops browsers from guessing a file's type in ways that can be exploited, a small, low-risk header worth adding by default.
 - **Referrer-Policy: strict-origin-when-cross-origin:** controls how much of your URL gets shared with other sites when a user clicks an outbound link, a reasonable privacy-conscious default.
 
 <Callout type="info">
-**John Mueller has been direct about this: security headers do not move rankings by themselves.** HSTS, CSP, and similar headers are not a direct Google ranking factor. What they do is enable faster protocol negotiation (HTTP/2 and HTTP/3 both require HTTPS), reduce breach and downtime risk, and improve the user trust signals that feed into conversion rate, all of which support the SEO outcomes you actually care about.
+Use [Google’s page experience guidance](https://developers.google.com/search/docs/appearance/page-experience) to interpret search performance. Treat browser security and Core Web Vitals as distinct checks.
 </Callout>
 
 ## Testing Your Setup
@@ -82,13 +82,13 @@ Beyond the certificate itself, a handful of HTTP response headers meaningfully h
   title="Checking the HTTPS setup"
   icon="Search"
   nodes={{
-    "A": "Run securityheaders.com scan",
-    "B": "Grade B or below?",
+    "A": "Review response headers",
+    "B": "Configuration gap?",
     "C": "Add missing headers one at a time",
     "D": "Check for mixed content in DevTools Console",
     "E": "Mixed content found?",
     "F": "Fix each asset to load over HTTPS",
-    "G": "Re-test quarterly"
+    "G": "Re-test key pages"
   }}
   decisions={["B","E"]}
   edges={[
@@ -102,22 +102,36 @@ Beyond the certificate itself, a handful of HTTP response headers meaningfully h
   ]}
 />
 
-1. Run your domain through **securityheaders.com** or **Mozilla Observatory**, both give a letter grade and list exactly which headers are missing.
-2. Add headers incrementally, starting with HSTS and `X-Content-Type-Options`, then CSP in report-only mode once the basics are stable.
+1. Inspect the response headers on key pages. A header scanner can help flag differences from your intended configuration.
+2. Test each change on relevant templates. For CSP, report-only mode lets you review violations before enforcing a policy.
 3. Check Chrome DevTools' **Console tab** on your highest-traffic templates for mixed content warnings after any change.
-4. Re-scan after each deploy for a few weeks, since a single new third-party script (a chat widget, an analytics tag) can silently reintroduce mixed content.
+4. Recheck key templates when you add third-party scripts or deploy changes to asset loading.
 
 <Callout type="example">
 **Worked example: the subdomain that broke HSTS preload**
 
-A company added their domain to the HSTS preload list (a browser-maintained list that forces HTTPS before the first request, even before any redirect can happen) without confirming that every subdomain supported HTTPS. Their legacy support portal on a different subdomain still ran HTTP-only.
+In this hypothetical setup, a company preloads its domain with subdomain coverage while its legacy support portal still serves only HTTP.
 
-Because HSTS preload with `includeSubDomains` applies to the entire domain tree, browsers refused to load the support portal at all, showing users a hard security error with no way to click through. It took several days to get removed from the preload list once submitted, since removal is slow and not instant. The lesson: confirm HTTPS works on every single subdomain before ever adding `includeSubDomains` or submitting to preload.
+Browsers using a preload list will require HTTPS on the affected subdomain. Ensure the full affected set works over HTTPS before enabling subdomain coverage or requesting preload.
 </Callout>
 
 ## The One-Line Takeaway
 
-**HTTPS itself is table stakes and has been since 2014, the real 2026 opportunity is in the security headers almost nobody bothers to configure, HSTS, CSP, and clean mixed-content hygiene, which quietly support both trust and Core Web Vitals.**
+Use HTTPS throughout, point redirects and canonicals to the right destinations, and test security policies on real page templates.
+
+## Frequently Asked Questions
+
+### What should I verify first after an HTTPS migration?
+
+Check that old HTTP URLs redirect to their HTTPS equivalents and that canonical tags, the sitemap, and internal links agree.
+
+### Does a basic HSTS header protect the first ever visit?
+
+It takes effect after the browser receives the header over a secure connection. A supported preload listing can also cover the initial visit.
+
+### How should I introduce CSP on an existing site?
+
+Use report-only mode to identify requests the policy would block. Confirm essential pages, forms, and integrations still work when the validated policy is enforced.
 
 <ResourceList resources={[
   {
@@ -178,5 +192,5 @@ Because HSTS preload with `includeSubDomains` applies to the entire domain tree,
 ## Related Concepts
 
 - [Technical SEO](/learn/seo/technical-seo), HTTPS migration hygiene, redirects, canonicals, sitemaps, follows the same discipline as any other technical SEO migration.
-- [Core Web Vitals](/learn/seo/core-web-vitals), HTTPS unlocks HTTP/2 and HTTP/3, both of which reduce connection overhead and support faster LCP.
-- [E-E-A-T](/learn/seo/eeat), a broken padlock or security warning directly undermines the trustworthiness signal Google's quality raters are trained to look for.
+- [Core Web Vitals](/learn/seo/core-web-vitals), measure how quickly and smoothly key pages load and respond.
+- [E-E-A-T](/learn/seo/eeat), give readers clear evidence that a site and its content are trustworthy.

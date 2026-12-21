@@ -17,8 +17,8 @@ You bounce. So does most of that traffic. That gap between the promise and the p
 
 - Message match means the exact words in your ad (keyword, headline, offer) reappear on your landing page headline and offer.
 - Poor message match hurts you twice: it drags down Quality Score's Landing Page Experience component, and it kills conversion rate on traffic you already paid for.
-- Dedicated landing pages built per ad group convert 30-50% better than sending clicks to a generic homepage.
-- Ads rated "Above average" on landing page experience and ad relevance ran CPCs roughly 36% below average on non-branded keywords.
+- Test dedicated landing pages on comparable traffic when an ad makes a specific promise.
+- Use Quality Score to diagnose relevance and compare cost and conversion separately.
 - This lesson is the paid-media angle. For general landing page structure (hero, proof, CTA placement), see [Landing Page Anatomy](/learn/cro/landing-page-anatomy).
 
 ## What Message Match Actually Means
@@ -47,13 +47,13 @@ If it does not, their brain fires a small alarm: "wait, is this the right page?"
 Message match is not just the H1. It includes the offer (same discount, same trial length), the audience language (same industry terms), and the visual cue (same product shown in the ad's image, if there was one).
 </Callout>
 
-Google's algorithm evaluates this too. Landing Page Experience is roughly 39% of your Quality Score, and it is scored partly on relevance, meaning how closely the page content matches the keyword someone searched. A page that technically loads fast and has a privacy policy can still score "Below Average" if the content does not speak to the search intent.
+[Google Ads lists landing page experience](https://support.google.com/google-ads/answer/6167118?bbpage=1) as one of three Quality Score components. Use the ratings to identify issues with relevance and usefulness.
 
-The financial impact is real. Ads rated "Above average" for both landing page experience and ad relevance carried CPCs about 36% below average on non-branded keywords. That is a permanent discount you earn just by making your page say what your ad promised.
+Check whether the change improves conversion for comparable ad traffic and track CPC separately.
 
 ## Why This Moves Quality Score and Ad Rank
 
-Quality Score, covered in depth in [Quality Score & Ad Rank](/learn/paid-ads/quality-score), rewards you for relevance across three components. Message match is the connective tissue between two of them: Ad Relevance and Landing Page Experience.
+[Ad Rank](https://support.google.com/google-ads/answer/1722122) uses auction-time quality measurements that can include expected CTR, ad relevance, and landing page experience. The reported Quality Score is a diagnostic.
 
 Here is the chain reaction when message match breaks:
 
@@ -63,14 +63,14 @@ Here is the chain reaction when message match breaks:
   nodes={{
     "A": "Ad promises X",
     "B": "Landing page delivers X?",
-    "C": "Landing Page Experience: Above Average",
-    "D": "Landing Page Experience: Below Average",
-    "E": "Higher Quality Score",
-    "F": "Lower Quality Score",
-    "G": "Lower CPC, better Ad Rank",
-    "H": "Higher CPC, worse Ad Rank",
-    "I": "Visitor confused, bounces",
-    "J": "Conversion rate drops on paid traffic already bought"
+    "C": "Review page experience",
+    "D": "Investigate a relevance gap",
+    "E": "Review diagnostics",
+    "F": "Check related diagnostics",
+    "G": "Measure CPC and conversion",
+    "H": "Review auction and page data",
+    "I": "Visitor may leave",
+    "J": "Measure conversions and qualified visits"
   }}
   decisions={["B"]}
   edges={[
@@ -86,7 +86,7 @@ Here is the chain reaction when message match breaks:
   ]}
 />
 
-Notice the page splits into two costs, not one. A weak message match raises what you pay per click AND lowers what percentage of those clicks convert. You lose on both ends of the same transaction.
+Use the diagram to separate campaign diagnostics from the visitor’s experience. Assess both against your experiment before attributing a sale or change in CPC to the page.
 
 <Callout type="warning">
 A common mistake: rewriting only the H1 keyword to match the ad, then leaving the rest of the page generic. Google's crawler and your visitors both read past the headline. If the offer, proof, and CTA below it do not reinforce the same promise, the relevance gap reopens a few inches down the page.
@@ -100,15 +100,15 @@ A common mistake: rewriting only the H1 keyword to match the ad, then leaving th
   where="Paid advertising traffic across Google and social campaigns"
   why="Zola needed its landing pages to speak to very different visitor segments, from Pinterest users planning a wedding website to couples browsing registry ideas by home decor style, and a single generic homepage couldn't do both jobs."
   what="Built and launched over 300 landing pages, each tailored to a specific audience segment and ad theme, instead of sending all paid traffic to one shared homepage."
-  benefit="5% to 20% higher conversion rates on advertising traffic compared to sending the same traffic to generic website pages"
+  benefit="Unbounce reports 5% to 20% more conversions in its account of Zola’s targeted landing pages"
   timeframe="Ongoing program across 300+ pages"
-  date="2023"
+  date="As reported by Unbounce"
   source="https://unbounce.com/landing-pages/zola-case-study-targeted-marketing/"
 />
 
 The single biggest message-match failure is architectural, not copywriting. It happens when every ad in an account points to the same homepage.
 
-A homepage has to serve everyone: new visitors, returning customers, job seekers, investors, every product line at once. A dedicated landing page serves exactly one visitor type reacting to exactly one ad. Those are fundamentally different jobs, and asking one page to do both always loses conversions.
+A homepage has to serve everyone: new visitors, returning customers, job seekers, investors, every product line at once. A dedicated landing page serves exactly one visitor type reacting to exactly one ad. Those are fundamentally different jobs, and check whether a focused page better supports the action requested by the ad.
 
 The fix is to build your landing pages around your ad group structure, not your site navigation:
 
@@ -117,10 +117,10 @@ The fix is to build your landing pages around your ad group structure, not your 
 - **Strip the navigation on dedicated pages.** Every extra link is an exit ramp. A paid landing page has one job: convert the click you already paid for.
 - **Reuse structure, swap the specifics.** You do not need a fully custom design per ad group, just a template where the headline, offer, and top testimonial are swapped to match each theme.
 
-The payoff is measurable. Dedicated landing pages consistently outperform homepages for paid traffic by 30-50% in conversion rate, and custom pages built per campaign have shown conversion lifts as high as 42% over generic homepage redirects on identical traffic. For any account spending real budget, that gap compounds fast: the same ad spend, converting at 40% more efficiency, behaves like a 40% budget increase.
+Test a dedicated page against the current destination using the same ad and comparable traffic. Hold the offer and attribution window steady. Check conversions and resulting acquisition cost.
 
 <Callout type="tip">
-You do not need a unique landing page for every single keyword. Group keywords into tight themes (the same clusters you already use for Ad Relevance, per [Ad Copy Frameworks](/learn/paid-ads/ad-copy-frameworks)) and build one page per theme. Five to ten dedicated pages usually cover an entire mid-sized account.
+You do not need a unique landing page for every single keyword. Group keywords into tight themes (the same clusters you already use for Ad Relevance, per [Ad Copy Frameworks](/learn/paid-ads/ad-copy-frameworks)) and build one page per theme.
 </Callout>
 
 ## Before and After: A Message Match Rewrite
@@ -144,10 +144,24 @@ Nothing about the product changed. The only difference is that the page now says
 ## Key Takeaways
 
 - Message match means your ad's exact words (keyword, offer, headline) reappear on your landing page, not a paraphrase.
-- It feeds directly into Quality Score's Landing Page Experience and Ad Relevance components, which together are roughly 61% of your score.
+- Use ad relevance and landing page experience diagnostics when checking message match.
 - Skipping message match costs you twice: higher CPC from a lower Quality Score, and lower conversion rate from confused visitors.
 - Build landing pages around ad group themes, not your site's navigation. One page per theme beats one homepage for everyone.
 - A rewrite that aligns headline, offer, and CTA language with the ad is often the fastest, cheapest fix available in an underperforming account.
+
+## Frequently Asked Questions
+
+### What is message match?
+
+It is the alignment between the ad’s promise and the content, offer, and action the visitor finds after clicking.
+
+### How should I test a dedicated landing page?
+
+Use comparable traffic from the same ad and keep the offer and measurement window fixed.
+
+### Does raising Quality Score directly reduce CPC?
+
+Quality Score is a diagnostic. Ad Rank uses auction-time quality measurements and other factors. Check actual CPC in the test.
 
 <ResourceList resources={[
   {

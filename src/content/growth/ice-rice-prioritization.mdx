@@ -12,9 +12,8 @@ In 2025, top-performing growth teams run 40-50 experiments per quarter, yet gene
 
 - **ICE** = Impact x Confidence x Ease. Three scores from 1-10. Best for fast, reversible experiments you can ship in under a week.
 - **RICE** = (Reach x Impact x Confidence) / Effort. Reach is a real user count from analytics. Best when engineering time is on the line.
-- A team running 25 experiments per quarter at a 25% win rate outlearns a team running 5 "sure things" every time.
-- The variable most teams get wrong is Confidence. If you cannot cite a past test or benchmark, your confidence belongs below 60%.
-- Activation-stage experiments deliver roughly 65% of all positive ROI across growth backlogs, so Reach on those surfaces is almost always higher than teams assume.
+- Define the scoring scales before comparing ideas and record the evidence for Confidence.
+- Use observed reach for the chosen period and rescore when assumptions change.
 
 ## What It Actually Is
 
@@ -28,13 +27,7 @@ The analogy: ICE is a stopwatch, fast and easy to read. RICE is a GPS, slower to
 
 ## Why It Matters (with data)
 
-The 2025 Growth Experimentation Playbook benchmarks show top-performing organizations achieving 0.7-1.0 learnings per day. Roughly 70% of A/B tests fail to produce a statistically significant difference, which means learning velocity depends almost entirely on which ideas you choose to test, not how many you can run.
-
-Activation-stage experiments consistently deliver around 65% of all positive ROI across growth backlogs, while revenue-stage tests deliver roughly 20% ([Growth Experimentation Playbook 2025](https://maciejturek.com/resources/growth-experimentation-playbook-2025.html)). A 10% improvement in activation typically lifts SaaS revenue by 12-15%. These numbers are what make Reach critical: if an onboarding screen touches 40,000 users per quarter and a settings feature touches 800, the math should win, not the loudest voice in the room.
-
-Teams that shifted 20% of paid spend to better-scored alternative channels reported a 17% reduction in customer acquisition cost. Teams using structured prioritization systems with automation logged 35% faster experiment cycles and 60% less administrative overhead. The compounding effect across a year of structured prioritization: +18% average [activation rate](/learn/growth/activation-rate) improvement, +22% retention improvement, +15% marketing efficiency gains ([Growth Experimentation Playbook 2025](https://maciejturek.com/resources/growth-experimentation-playbook-2025.html)).
-
-Intercom's product team created RICE after their PMs were spending hours debating roadmap trade-offs. The framework gave them a common language across squads and cut prioritization meeting time roughly in half. The original RICE blog post is now the most-cited source in product management for quantitative prioritization, and the formula has been adopted as a default template in Atlassian, Asana, and Productboard ([Whatfix: RICE Scoring Model](https://whatfix.com/blog/rice-scoring-model/)).
+[Intercom’s original RICE framework](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers) gives teams a shared way to compare reach, impact, confidence and effort. If an onboarding screen touches 40,000 users per quarter and a settings feature touches 800, enter those distinct reach estimates before debating impact.
 
 ## How It Works / The Playbook
 
@@ -73,17 +66,7 @@ Have PM, designer, and engineer score each idea privately before the group sessi
 
 ### Step 4: Pull Reach from real analytics
 
-<InAction
-  concept="Pulling Reach from Real Analytics, Not Memory"
-  companyName="Air France-KLM Martinair Cargo"
-  where="Air France-KLM's cargo division digital product backlog"
-  why="Multiple candidate features competed for the same engineering quarter, and the team needed a defensible way to rank a flight-leg optimization feature against other requests without relying on which department argued loudest"
-  what="The team scored candidate features with RICE, pulling Reach from actual operational data on how many flight legs and shipments each feature would touch rather than estimating from memory"
-  benefit="The RICE-prioritized flight-leg optimization feature shipped first and reportedly saved the airline's cargo division millions of dollars in fuel costs annually"
-  timeframe="Cargo digital product prioritization cycle"
-  date="2023"
-  source="https://www.productlift.dev/blog/product-prioritization-framework-examples/"
-/>
+For example, suppose a welcome flow reaches 4,000 buyers each month, while an advanced control reaches 400. Use a consistent time window and a reliable event count for both estimates.
 
 The most common RICE mistake is estimating Reach from memory. Open GA4 or your product analytics tool, filter to the specific surface or flow, and count sessions or unique users in the last 90 days. This single step prevents the entire backlog from being skewed toward features the team personally uses.
 
@@ -135,39 +118,19 @@ Intercom's original RICE post described a real scenario where their ICE scores k
 </Callout>
 
 <Callout type="tip">
-Revenue-Weighted ICE is a 2025 refinement used by some SaaS growth teams: multiply the standard ICE score by a Revenue Weight (1x for acquisition, 1.5x for activation, 2x for retention). The logic: activation experiments deliver roughly 65% of all positive ROI, so a Revenue Weight prevents the backlog from over-indexing on top-of-funnel ideas that feel exciting but compound less.
+If the team adds a strategic weight, publish the rationale and allow it to expire. Compare the weighted and unweighted order so stakeholders can see what the assumption changes.
 </Callout>
 
 ## Real Company Examples
 
 ### Intercom: RICE replaces gut-feel roadmap debates (2017, ongoing)
 
-<InAction
-  concept="RICE Scoring (Reach x Impact x Confidence / Effort)"
-  companyName="Intercom"
-  where="Intercom's product roadmap prioritization meetings"
-  why="The team's existing scoring kept ranking a collaboration feature loved by a small, vocal power-user segment above an onboarding fix that would touch far more new signups"
-  what="Product managers added Reach, a real 90-day user count pulled from analytics, as a fourth variable and divided by Effort instead of multiplying by Ease, so a feature's actual audience size could outweigh internal enthusiasm"
-  benefit="The RICE-ranked backlog surfaced an onboarding simplification with roughly 40x the user exposure of the previously top-ranked feature, and the framework cut time spent in prioritization meetings roughly in half"
-  timeframe="Adopted in 2017, still Intercom's default framework"
-  date="2017"
-  source="https://whatfix.com/blog/rice-scoring-model/"
-/>
-
-Intercom's product team built RICE after noticing that their existing scoring kept surfacing a collaboration feature that a small vocal segment loved. When they added Reach, an onboarding simplification touching tens of thousands of new users per quarter leapfrogged it. The framework was shared publicly and has since been adopted as a default scoring template in Productboard, Asana, and Atlassian. The original blog post remains the most-cited source in product management for quantitative prioritization, more than seven years after publication ([Whatfix: RICE Scoring Model](https://whatfix.com/blog/rice-scoring-model/)).
-
-### SaaS Growth Teams: Structured prioritization compounds quarter over quarter
-
-Teams implementing structured experimentation systems using ICE or RICE as the primary backlog filter have reported consistent compounding across quarters: +18% average activation rate improvement, +22% retention improvement, and +15% marketing efficiency gains within 12 months. One specific test of shifting 20% of paid acquisition spend to an alternative channel, scored high on ICE due to low Ease cost, produced a 17% reduction in customer acquisition cost ([Growth Experimentation Playbook 2025](https://maciejturek.com/resources/growth-experimentation-playbook-2025.html)).
-
-### Product Teams Using RICE for Feature Ranking (2024-2025)
-
-In practical RICE scoring exercises shared across product communities, a Team Collaboration feature scored 5,000 on RICE while an API Integration System scored only 600 because its Reach was limited to a technical user segment. An in-app Onboarding Flow scored 1,800. The pattern holds across companies: breadth of Reach consistently separates the top of the RICE-ranked backlog from the bottom, and the features that feel most exciting to build are rarely at the top ([RICE Scoring Guide, SaasFunnelLab](https://www.saasfunnellab.com/essay/rice-scoring-prioritization-framework/)).
+In Intercom’s published method, the team discounts a high-impact idea with weak evidence by giving it a lower Confidence score. Use the framework to identify what you need to learn before committing the work.
 
 ## Common Mistakes
 
 - **Treating the score as the final decision.** The number ranks ideas: it does not replace judgment. A 9,000-point RICE idea that conflicts with company strategy still loses to a 4,000-point idea that compounds on current momentum.
-- **Inflating Confidence to win the argument.** If you cannot point to a prior test result, an industry benchmark, or qualitative evidence from user interviews, your Confidence score belongs below 60%. Inflated scores corrupt the entire backlog and cause the framework to lose trust within 2-3 quarters.
+- **Inflating Confidence.** Record the evidence for the score and what would change it.
 - **Using ICE for big-bet roadmap items.** Without Reach, ICE will rank a power-user feature above an onboarding fix that touches 50x more users. If engineering time is on the line, use RICE.
 - **Estimating Reach instead of measuring it.** "About 10,000 users" and "12,847 unique sessions in GA4 last quarter" produce very different RICE scores. Pull the number from your analytics tool every time.
 - **Never updating scores after experiments ship.** A scoring system that does not learn from results becomes political cover, not a decision tool. Schedule a quarterly calibration: compare your last 10 predicted scores against actual outcomes and adjust your scale definitions.
@@ -177,10 +140,24 @@ In practical RICE scoring exercises shared across product communities, a Team Co
 
 - ICE is your fast-lane tool for experiments that ship in under a week: low setup cost, runs in a 45-minute meeting for 30 ideas.
 - RICE is your leadership-ready tool when engineering effort is real: Reach grounds the score in actual analytics, not vibes.
-- About 70% of A/B tests produce no significant result, so learning velocity depends on choosing the right ideas to test, not just running more tests.
-- Treat Confidence below 50% as a research task, not a kill signal: one user interview or competitor teardown can move it to 70%.
-- Activation-stage experiments generate roughly 65% of all positive growth ROI: Reach on onboarding surfaces is almost always higher than teams assume.
+- Use prioritized tests to reduce uncertainty, even when results are inconclusive.
+- Turn low Confidence into a specific research task.
+- Measure reach on the surface and over the period used for scoring.
 - Re-score after every shipped experiment or your scoring system becomes theater within two quarters.
+
+## Frequently Asked Questions
+
+### When should I use ICE instead of RICE?
+
+ICE can help compare similar ideas quickly. RICE makes the difference in audience reach and work required more explicit.
+
+### What should go in the Confidence field?
+
+Record the quality of the evidence that supports the impact and reach assumptions, such as past tests or customer research.
+
+### What can change the backlog order?
+
+New results, changed effort estimates or a different audience size can all shift the order. Re-score affected items and state what changed.
 
 <ResourceList resources={[
   { title: "RICE vs ICE: Which Prioritization Framework Should You Use?", url: "https://www.productlift.dev/blog/rice-vs-ice/", type: "article", free: true },

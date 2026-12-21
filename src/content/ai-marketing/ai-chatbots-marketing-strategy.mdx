@@ -12,9 +12,8 @@ The tool is a delivery mechanism. The strategy, when to talk, what to ask, when 
 
 ## Quick Summary
 
-- AI-powered chat converts visitors to leads at 15-25%, versus 3-5% for static web forms, but only when the flow is designed well
-- 75% of consumers reported frustration with AI customer service in 2025, and 85% would rather talk to a human, so a bad bot actively damages trust
-- 63% of B2B companies now use chatbots for lead qualification, making "no bot at all" an increasingly rare choice
+- Test chat and forms with comparable visitors and the same definition of a qualified lead.
+- Give customers a clear way to reach a person.
 - A rule-based decision tree and an LLM-powered bot solve different problems, know which one your page actually needs
 - The real ROI question is not "how many chats," it is qualified pipeline generated minus visitors who bounced in frustration
 
@@ -30,16 +29,15 @@ The tool is a delivery mechanism. The strategy, when to talk, what to ask, when 
   what="Payscale switched to Lift AI's real-time buyer-intent scoring, so the chatbot engaged visitors based on behavior signals instead of just their current page."
   benefit="9x increase in Drift conversion rate, 12x more pipeline, and BDR lead conversion improved from 13% to 57%"
   timeframe="Reported in Lift AI's published customer case study"
-  date="2025"
   source="https://www.lift-ai.com/case-studies/payscale"
 />
 
 A chatbot helps when a visitor has a specific, answerable question standing between them and the next step. Pricing pages, demo request pages, and checkout flows are full of these moments: "does this work with Shopify," "what's included in the Pro plan," "can I cancel anytime."
 
-A chatbot hurts when it interrupts a visitor who is still reading, not deciding. Fire a chat popup the instant someone lands on your homepage and you have replaced browsing with an obligation to respond. That is a big part of why 75% of consumers reported frustration with AI-driven customer service in 2025, a jump largely driven by bots that show up uninvited and then can't answer the question anyway ([CXM Today, 2025](https://cxmtoday.com/news/75-of-consumers-left-frustrated-by-ai-customer-service/)).
+An unsolicited chat popup can distract someone who is still browsing. Test an optional prompt and measure how many visitors engage, leave, or reach the next useful step.
 
 <Callout type="warning">
-The line between "helpful" and "annoying" is intent, not page. A visitor scrolling a blog post is browsing; a visitor who has been on the pricing page for 90 seconds is deciding. Trigger chat on the second behavior, never the first.
+Choose the trigger based on the task the visitor is trying to complete. Test whether waiting for a question works better than an automatic prompt.
 </Callout>
 
 Here's the practical test before you turn a bot on anywhere: can this bot answer the three questions a visitor on this page is most likely to ask, in under 20 seconds, without saying "let me connect you with someone"? If not, you are shipping frustration, not conversion.
@@ -60,7 +58,7 @@ Here's the practical test before you turn a bot on anywhere: can this bot answer
   source="https://www.salesloft.com/resources/case-studies/bionic-wrike-chatbot-transformation"
 />
 
-Not every chatbot needs a language model. A rule-based flow, a fixed decision tree of buttons and branches, is faster to build, impossible to jailbreak, and perfectly reliable for narrow, predictable jobs: booking a demo, checking order status, routing by department.
+A rule-based chatbot follows preset paths and can be useful for bounded tasks such as booking a demo, checking order status, or choosing a support team. Test the responses and error paths.
 
 <VerticalFlow
   title="Routing a chatbot question"
@@ -70,8 +68,8 @@ Not every chatbot needs a language model. A rule-based flow, a fixed decision tr
     "B": "Predictable and narrow?",
     "C": "Rule-based decision tree",
     "D": "LLM-powered chat",
-    "E": "Fast, reliable, zero hallucination risk",
-    "F": "Handles novel questions, feels human",
+    "E": "Fixed paths and responses",
+    "F": "Can answer open-ended questions",
     "G": "Needs guardrails and a knowledge source"
   }}
   decisions={["B"]}
@@ -85,7 +83,7 @@ Not every chatbot needs a language model. A rule-based flow, a fixed decision tr
   ]}
 />
 
-An LLM-powered bot earns its cost when the question space is genuinely open-ended, a prospect asking "how does this compare to what we're using now" or "would this work for a 40-person team with three locations." Rule-based trees can't cover that; they either misfire on unexpected phrasing or dump the visitor into "I didn't understand that, let me get someone" ([Robylon, 2025](https://www.robylon.ai/blog/rule-based-vs-ai-powered-chatbots-2025)).
+Consider a language model when visitors ask questions that vary in wording and scope. Test whether the answers stick to approved documentation and whether failures lead to a useful next step.
 
 [Google Cloud’s Dialogflow CX guide](https://docs.cloud.google.com/dialogflow/cx/docs/generative-deterministic) describes ways to combine fixed conversation paths with generated answers. For example, a bot could follow a fixed sequence to book a demo and search approved product documentation to answer questions about multiple locations.
 
@@ -128,7 +126,7 @@ Every flow needs an exit ramp before the bot starts guessing. Build escalation t
 - **Anything outside the [knowledge base](/learn/ai-marketing/internal-gpt-knowledge-bases)**: legal, contract terms, custom pricing exceptions
 - **Explicit request**: the visitor typed "human" or "agent," honor it on the first ask, not the third
 
-That last point matters more than it looks. A rising share of the frustration data comes from bots that treat "talk to a person" as a phrase to route around rather than obey; forcing a visitor through two more bot turns before reaching a human is one of the fastest ways to lose them entirely ([Futurism, 2025](https://futurism.com/artificial-intelligence/customers-fed-up-ai-service-agents)). Consumers also react badly to bots that obscure what they are: 14% say they would lose trust in a business whose AI agent doesn't clearly disclose it's AI ([Qualtrics XM Institute, 2025](https://www.qualtrics.com/research/consumer-sentiment-ai-evolves-global/)). Label the bot as a bot, always.
+If a visitor asks for a person, route the request without forcing them through extra bot questions. Label the chatbot so visitors know what they are interacting with.
 
 ---
 
@@ -144,7 +142,7 @@ That last point matters more than it looks. A rising share of the frustration da
 | Bounce-after-chat rate | Visitors who left the site within 30 seconds of a bot interaction, a proxy for frustration |
 | Deflection accuracy | % of self-serve answers later confirmed correct, not just "resolved" |
 
-Track bounce-after-chat alongside booking rate, together they tell you whether the bot is a net gain. A bot that lifts bookings 20% but also spikes bounce-after-chat by 15% is not a clear win, it is quietly pushing some visitors out the door while pulling others in. The 15-25% conversion figure for AI chat only holds when qualification design is intentional; 58% of B2B companies now run chatbots, and 63% specifically for lead qualification, so a badly tuned flow is competing against a market that has largely figured this out ([Wonderchat 2026 Benchmark Report](https://wonderchat.io/blog/b2b-website-conversion-report-2026); [Landbase, 2026](https://www.landbase.com/blog/lead-qualification-statistics)).
+Track qualified bookings and abandonment alongside chat volume. Compare outcomes using a shared denominator and comparable visitors, and record any differences in who was offered chat.
 
 Review both sides of the ledger monthly. A chatbot that only reports its wins is hiding half the story.
 
@@ -158,10 +156,21 @@ Review both sides of the ledger monthly. A chatbot that only reports its wins is
 - Build explicit handoff rules, repeated confusion, high-value signals, complaints, and any explicit request for a human, and honor "talk to a person" on the first ask.
 - Measure qualified pipeline against bounce-after-chat, not raw conversation count, that pairing is the real ROI signal.
 
+## Frequently Asked Questions
+
+### When should you use a rule-based chatbot?
+
+Use a fixed flow for steps you can define in advance, such as routing a demo request. Test expected steps and error paths.
+
+### When should a chatbot offer a human?
+
+Offer a person if the visitor asks for one or the bot cannot answer from approved documentation.
+
+### How should you measure chatbot performance?
+
+Compare qualified bookings and abandonment for comparable visitors with the same observation window.
+
 <ResourceList resources={[
-  { title: "The B2B Website Conversion Benchmark Report 2026", url: "https://wonderchat.io/blog/b2b-website-conversion-report-2026", type: "article", free: true, note: "Chatbot vs form conversion rate benchmarks across B2B industries" },
-  { title: "35 Lead Qualification Statistics for B2B Sales, 2026", url: "https://www.landbase.com/blog/lead-qualification-statistics", type: "article", free: true, note: "Adoption rates and qualification benchmarks for B2B chatbots" },
-  { title: "75% of Consumers Left Frustrated by AI Customer Service", url: "https://cxmtoday.com/news/75-of-consumers-left-frustrated-by-ai-customer-service/", type: "article", free: true, note: "2025 survey data on AI chat frustration and trust erosion" },
   { title: "Consumer Sentiment Towards AI Evolves, 2025", url: "https://www.qualtrics.com/research/consumer-sentiment-ai-evolves-global/", type: "article", free: true, note: "Qualtrics XM Institute research on AI disclosure and trust" },
   { title: "Rule-Based vs AI-Powered Chatbots in 2026", url: "https://www.robylon.ai/blog/rule-based-vs-ai-powered-chatbots-2025", type: "article", free: true, note: "Practical comparison of decision-tree bots and LLM-powered chat" },
   { title: "HubSpot, Conversational Marketing Guide", url: "https://blog.hubspot.com/marketing/conversational-marketing", type: "article", free: true, note: "Foundational strategy guide for chat-based lead generation" },

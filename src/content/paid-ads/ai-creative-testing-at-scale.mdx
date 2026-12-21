@@ -15,9 +15,7 @@ This lesson assumes you have already read [Creative Testing](/learn/paid-ads/cre
 
 ## Quick Summary
 
-- Advertisers testing at least 15 creatives per month report 1.8x higher ROAS than the market average, AI generation is what makes that volume achievable for most teams (industry benchmarks, 2026).
-- Over 4 million advertisers now use Meta's generative AI tools, with roughly 63% of Meta advertisers scaling through Advantage+ as of early 2026.
-- AI-generated creative is projected to make up around 40% of all digital video advertisements by 2026, meaning your competitors' ad libraries are scaling faster than ever.
+- In its [2025 digital video report](https://www.iab.com/wp-content/uploads/2025/07/2025_IAB_Digital_Video_Ad_Spend_Full_Report_July_2025.pdf#page=26), IAB reported that surveyed buyers expected to produce or adjust 39% of their video creative with generative AI in 2026.
 - "Sameness fatigue" is a new failure mode: AI models trained on what already performs well tend to converge toward similar visual patterns, so testing 20 AI variants can actually mean testing one idea 20 times.
 - AI creative still needs a human quality-control gate before launch: brand safety, factual accuracy, and legal compliance checks that generation tools do not reliably perform on their own.
 
@@ -25,24 +23,14 @@ This lesson assumes you have already read [Creative Testing](/learn/paid-ads/cre
 
 ## Why AI Changes the Testing Math
 
-<InAction
-  concept="Using AI to generate structurally different creative variations, not just more copies of the same shot"
-  companyName="FULLBEAUTY Brands"
-  where="Meta Advantage+ Shopping ads for FULLBEAUTY's catalog"
-  why="Their catalog ads ran on plain, static white product backgrounds, giving Meta's delivery algorithm very little real creative variety to test against, even though the ad count looked healthy."
-  what="Swapped the plain white catalog backgrounds for multiple AI-generated background variations built from the same product shots, giving the algorithm genuinely different creative combinations to test instead of near-identical copies."
-  benefit="45% higher ROAS, a 22% higher conversion rate, and 36% higher CTR compared to their standard catalog ad setup."
-  timeframe="Reported 2025"
-  date="2025"
-  source="https://www.facebook.com/business/success/fullbeauty-brands"
-/>
+For example, compare a plain product-photo background with a generated contextual background while holding the offer and audience constant.
 
-The old constraint on creative testing was production capacity. A team could realistically produce 3-5 new creative concepts per week, so the testing methodology in the companion lesson is built around that scarcity: pick your best hypothesis, test it carefully, wait for significance.
+When producing variants is cheap, selecting meaningful comparisons becomes more important.
 
 AI generation removes that constraint almost entirely. Tools like AdCreative.ai can produce dozens of image and headline combinations from a single product photo and brand kit in minutes. Meta's Advantage+ Creative can automatically generate and test variations of an existing ad's visuals, text, and format without a human building each version by hand.
 
 <Callout type="info">
-Best practice for AI-assisted testing in 2026 is to feed the platform's delivery system 8-12 psychologically distinct angles per product, not 8-12 cosmetic variations of the same angle. Volume without distinctness just produces noisy, uninformative data faster.
+Brief distinct angles that test different audience reactions and keep the number of variants within your ability to review.
 </Callout>
 
 The bottleneck has moved. It used to be "how fast can we make creative?" It is now "how fast can we tell which of 40 AI variants are worth spending budget on, and which ones are subtly damaging the brand?"
@@ -51,17 +39,7 @@ The bottleneck has moved. It used to be "how fast can we make creative?" It is n
 
 ## Sameness Fatigue: The New Failure Mode
 
-<InAction
-  concept="Pairing structurally distinct creative formats instead of running more volume of one homogenous format"
-  companyName="Sephora"
-  where="Meta ads across Instagram Feed, Stories, and Reels, combining creator-partnership content with Advantage+ Catalog Ads"
-  why="A standard omnichannel campaign built from one ad format, however many variants, risks exactly the sameness fatigue this lesson warns about: more executions of one underlying idea instead of genuinely distinct angles."
-  what="Paired authentic creator photos and videos, a genuinely different angle from a product shot, alongside catalog-style product ads so Meta's delivery system had two structurally distinct formats to test rather than many versions of one."
-  benefit="1.56x higher incremental omnichannel ROAS and 3% higher incremental reach versus Sephora's standard omnichannel campaigns."
-  timeframe="August 19 to September 15, 2025"
-  date="2025"
-  source="https://www.facebook.com/business/success/sephora"
-/>
+A second test might compare a customer demonstration with a product-only image. This tests two different concepts rather than cosmetic variants of the same concept.
 
 Traditional [creative fatigue](/learn/paid-ads/ad-frequency-creative-fatigue) happens when the same audience sees your one ad too many times. Sameness fatigue is different: it happens when you generate 30 "different" ads that are all structurally the same idea wearing different colors.
 
@@ -77,8 +55,8 @@ The fix is to force structural diversity into the brief before generation starts
   title="Testing creative variety at scale"
   icon="Megaphone"
   nodes={{
-    "A": "Brief 8-12 distinct angles",
-    "B": "AI generates 3-5 executions per angle",
+    "A": "Brief several distinct angles",
+    "B": "AI generates a few executions per angle",
     "C": "QC gate: brand safety + accuracy",
     "D": "Launch structurally diverse test set",
     "E": "Winning angle emerges?",
@@ -121,10 +99,10 @@ AI-generated creative introduces failure modes that traditional agency-produced 
 
 A working AI creative testing pipeline has four stages, and skipping the middle two is where most teams get sameness fatigue or a compliance incident.
 
-- **Stage 1, Angle briefing**: a human defines 8-12 genuinely distinct psychological angles, not visual styles, before any generation happens.
-- **Stage 2, Generation**: AI tools (AdCreative.ai, Advantage+ Creative, or generative image/video models) produce 3-5 executions per angle.
+- **Stage 1, Angle briefing**: a human defines several distinct psychological angles, not visual styles, before any generation happens.
+- **Stage 2, Generation**: AI tools (AdCreative.ai, Advantage+ Creative, or generative image/video models) produce a few executions per angle.
 - **Stage 3, QC gate**: the five-point checklist above, performed by a human, before anything reaches the ad account.
-- **Stage 4, Structured testing**: the same one-variable, 7-14 day, statistical-significance methodology from the companion lesson, applied to the surviving, QC-passed set.
+- **Stage 4, Structured testing**: the same one-variable, preplanned methodology from the companion lesson, applied to the surviving, QC-passed set.
 
 The gap between "AI can generate creative fast" and "AI creative testing works" is almost entirely stages 1 and 3. Teams that skip straight from brief to launch get volume without insight and occasionally a brand-safety incident.
 
@@ -133,10 +111,24 @@ The gap between "AI can generate creative fast" and "AI creative testing works" 
 ## Key Takeaways
 
 - AI generation solves the volume problem in creative testing, teams testing 15+ creatives per month see meaningfully higher ROAS, but volume without structural diversity produces sameness fatigue instead of insight.
-- Brief 8-12 distinct psychological angles before generation starts, then let AI produce multiple executions within each angle, not the reverse.
+- Brief several distinct psychological angles before generation starts, then let AI produce multiple executions within each angle, not the reverse.
 - Every AI-generated variant needs a human QC pass for factual accuracy, brand safety, and legal compliance before launch, the generation tool will not reliably catch these on its own.
 - When a winning angle emerges, scale the underlying idea across new executions, not just the single winning asset, that is where the compounding insight lives.
-- The same core testing discipline from traditional creative testing (one variable, 7-14 days, statistical significance) still applies, AI just changes how fast you can feed the pipeline.
+- The same core testing discipline from traditional creative testing (a clear variable, enough data and a preplanned analysis) still applies, AI just changes how fast you can feed the pipeline.
+
+## Frequently Asked Questions
+
+### What makes two AI-generated creatives meaningfully different?
+
+They test different messages, formats or visual concepts. Minor changes to one background tell you less about which idea works.
+
+### What should a reviewer check before publishing an AI-generated ad?
+
+Check product appearance, claims, permissions and legibility. Confirm the offer and landing page are consistent.
+
+### How can I test one creative change?
+
+Keep the audience, offer and destination comparable while changing the creative element you want to evaluate.
 
 <ResourceList resources={[
   {

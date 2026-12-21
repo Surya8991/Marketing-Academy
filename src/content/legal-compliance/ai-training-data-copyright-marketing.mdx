@@ -12,7 +12,7 @@ Treat those as separate checks. A vendor’s promise to let you use its service 
 
 In the [UK High Court’s November 2025 Getty Images judgment](https://www.judiciary.uk/wp-content/uploads/2025/11/Getty-Images-v-Stability-AI.pdf#page=5), Getty abandoned its primary training and development claims at trial. The court rejected the remaining secondary copyright claim and found limited trademark infringement.
 
-That distinction matters. A claim withdrawn at trial gives you no ruling on whether the training activity was lawful.
+On December 10, 2026, the [Court of Appeal dismissed Getty’s appeal](https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599) on secondary copyright infringement. The appeal concerned electronic transmission of model weights and the provisions Getty relied on. The court did not decide whether the underlying training was lawful.
 
 <Callout type="warning">
 Review the jurisdiction, the claims actually decided and which model versions were at issue. Ask separately whether your particular ad reproduces protected material.
@@ -32,38 +32,50 @@ For example, an approved photo license for a newsletter might exclude using that
 
 Some providers offer contractual protection for specified third-party claims. Read the terms that apply to the actual account used to make the asset.
 
-- Check whether the indemnification covers the specific product tier you're actually using, free and consumer tiers are frequently excluded
-- Check whether it requires you to have used built-in safety/content filters, turning those off can void coverage
-- Check whether it covers only the AI company's own training data claims, or broader third-party IP claims generally
-- Check the cap on liability, some indemnification clauses have dollar limits far below realistic litigation costs
+- Verify coverage for the account, product and plan that created the asset.
+- Check exclusions and any required safeguards.
+- Review which third-party claims are covered and who controls the defense.
+- Check any limits on liability and deadlines for reporting a claim.
 
 A vendor's marketing page saying "we indemnify you" is not the same as the actual contract language your legal team needs to review before you scale AI asset production.
 
 <Callout type="tip">
-Keep a simple internal log: which AI tool generated which asset, on what date, under what plan tier, and whether indemnification applied. If a claim surfaces two years from now, you will not remember which of your 40 AI tools produced the image in question.
+Record the tool, creation date, account tier and terms in effect when you made the asset.
 </Callout>
 
 ## Provenance: the practical mitigation available today
 
-Provenance, being able to show where an asset came from and how it was made, is becoming the practical middle ground while the law catches up. The Coalition for Content Provenance and Authenticity (C2PA) standard, backed by Adobe, Microsoft, and others, embeds metadata showing an asset's generation history.
+[C2PA’s Content Credentials explainer](https://spec.c2pa.org/specifications/specifications/2.3/explainer/_attachments/Explainer.pdf#page=13) describes a standard for recording an asset's declared provenance. A credential can document part of a workflow. Retain licenses and source permissions separately.
 
-For marketers, the practical version of provenance discipline is simpler than adopting a full standard: keep records of which tool generated each asset, whether it was substantially human-edited afterward (which strengthens your own [copyright](/learn/legal-compliance/ip-for-marketers) claim to it), and whether any human-created reference material was used as input. This record-keeping does two things: it supports an indemnification claim if you ever need one, and it gives you an answer when a client or platform asks "was this AI-generated."
+Record which materials were used as inputs and which expressive elements a person contributed. If you rely on creative editing or arrangement for a US copyright claim, keep a record of that work.
 
 Treat provenance record-keeping the way you'd treat stock photo licensing records, boring, unglamorous, and exactly what you need the one time it matters.
 
 ## What this means for how you brief AI tools
 
-Until the litigation settles, the lowest-risk approach isn't avoiding AI tools, it's using them deliberately. Favor enterprise-tier tools with real indemnification, keep meaningful human creative input in the final asset (supporting your own copyright claim), and avoid prompting tools to mimic a specific living artist's style or reproduce recognizable branded characters, the areas where infringement claims are strongest regardless of how the training-data cases resolve.
-
-That approach doesn't eliminate risk, nothing currently does. It puts you in the most defensible position available while courts work out the rest.
+Review the reference license, avoid using recognizable protected material without permission and route uncertain outputs for clearance before publication.
 
 ## The takeaway
 
 Keep the vendor terms, source permissions and creative history with each asset. Escalate recognizable third-party content before committing the media spend.
 
+## Frequently Asked Questions
+
+### Did the UK Getty judgment decide that training was lawful?
+
+No. Getty withdrew its primary training claims. The December 2026 appeal concerned the separate secondary infringement claim.
+
+### Can human editing of AI output receive US copyright protection?
+
+Original expressive editing or arrangement may qualify. The US Copyright Office distinguishes such human contributions from prompts alone.
+
+### What records should I keep for an AI-assisted campaign asset?
+
+Keep the vendor terms, input licenses, creation history and a record of the human creative work.
+
 <ResourceList resources={[
-  { title: "Copyright Alliance: AI Copyright Lawsuit Developments in 2025", url: "https://copyrightalliance.org/ai-copyright-lawsuit-developments-2025/", type: "article", free: true },
-  { title: "Mayer Brown: Getty Images v Stability AI, What the Ruling Means", url: "https://www.mayerbrown.com/en/insights/publications/2025/11/getty-images-v-stability-ai-what-the-high-courts-decision-means-for-rights-holders-and-ai-developers", type: "article", free: true },
+  { title: "Court of Appeal, Getty Images v Stability AI", url: "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599", type: "docs", free: true },
+  { title: "High Court, Getty Images v Stability AI", url: "https://www.judiciary.uk/wp-content/uploads/2025/11/Getty-Images-v-Stability-AI.pdf", type: "docs", free: true },
   { title: "US Copyright Office, Copyright and Artificial Intelligence", url: "https://www.copyright.gov/ai/", type: "docs", free: true },
   { title: "C2PA, Coalition for Content Provenance and Authenticity", url: "https://c2pa.org/", type: "docs", free: true },
   { title: "Mesh IP Law, NYT v. OpenAI Litigation Tracker", url: "https://www.meshiplaw.com/litigation-tracker/new-york-times-microsoft", type: "article", free: true },

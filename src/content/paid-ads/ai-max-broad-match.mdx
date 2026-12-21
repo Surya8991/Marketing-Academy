@@ -1,20 +1,14 @@
 export const lessonMeta = {
   title: "Google AI Max and the New Broad Match Era",
   level: "Advanced",
-  summary: "In 2025, Google shifted from keyword-level control to AI-driven intent matching. AI Max campaigns, Smart Bidding, and broad match fundamentally changed how search works. Learn the new structure, how to avoid common pitfalls, and when to use AI Max vs traditional Search.",
+  summary: "Use AI Max as a Search campaign setting, choose where to allow broader matching, and evaluate results against a control.",
 };
 
 ## The Shift: From Keyword Control to Intent Matching
 
-For 15 years, paid search worked like this: you picked exact keywords, wrote ads, set bids, and Google showed your ad to people searching those words. You had control. You could exclude competitors, avoid brand hijackers, and know exactly what triggered your ads.
+[Google's keyword match types](https://support.google.com/google-ads/answer/7478529) control how closely a search must relate to your keyword. Exact match can include the same meaning or intent, while phrase and broad match allow broader wording or relationships.
 
-That model is dead.
-
-Starting in 2024 and accelerating through 2025, Google dismantled keyword-level control. Exact match now includes close variants and misspellings. Phrase match includes loosely related queries. Broad match, which still exists, now pulls in anything Google thinks is *intent-adjacent*, not term-adjacent.
-
-The reason: Google's AI is better at understanding what people are actually looking for than the keywords they type. A search for "affordable yoga mats" intent-matches to "budget yoga equipment," "cheap yoga setup," and "affordable fitness mats." Google says: these are the same person trying to solve the same problem.
-
-For performance brands, this is terrifying. For disciplined advertisers, it's the highest ROI era in search history. The gap between winners and losers is wider than ever.
+Smart Bidding estimates the likelihood or value of a conversion at auction time. With wider eligibility, review the queries, ads and destinations associated with changes in performance.
 
 ## AI Max Campaigns: What Changed
 
@@ -22,209 +16,103 @@ For performance brands, this is terrifying. For disciplined advertisers, it's th
   concept="AI Max search-term matching and text customization"
   companyName="Royal Canin"
   where="Google AI Max for Search campaigns, search-term matching plus dynamic text customization"
-  why="Royal Canin's global media team wanted to capture specific, long-tail pet-owner queries (like exact feeding-schedule questions) that traditional keyword lists were too rigid to anticipate."
-  what="Used AI Max's search-term matching to surface long-tail queries and text customization to tailor ad copy directly to the searcher's specific question, rather than running one generic ad across all matched terms."
-  benefit="263% surge in conversions while maintaining the same spend level, with a 73% reduction in cost per acquisition"
-  timeframe="Reported via Google's AI Max advertiser case studies"
+  why="The brand wanted to reach pet owners searching for specific advice"
+  what="Used AI Max search term matching and text customization in Search campaigns"
+  benefit="Google reported 263% more conversions and 73% lower CPA at the same level of spend in this advertiser example"
+  timeframe="Google advertiser case study"
   date="2025"
   source="https://business.google.com/ca-en/think/ai-excellence/how-brands-use-ai-max-search-campaigns/"
 />
 
-Google launched **AI Max** in late 2024 and by 2026 recommended it for 60% of search advertisers. It's not optional anymore, it's the direction.
+[Google introduced AI Max for Search campaigns in May 2025](https://blog.google/products/ads-commerce/google-ai-max-for-search-campaigns/). It is a setting on eligible Search campaigns. Your keywords, ad groups and text ads can remain in place when you turn it on.
 
-AI Max campaigns replace traditional keyword targeting with **asset groups**. Instead of keywords, you provide:
+[Google's AI Max documentation](https://support.google.com/google-ads/answer/15910187) describes these controls:
 
-- Multiple headlines and descriptions (Google tests combinations)
-- Images and videos
-- A final URL (Google generates landing page variations)
-- **Audience signals** (your existing customers, website visitors, lookalikes)
-- **Conversion data** (Google's algorithm feeds on this)
+- **Search term matching** expands eligibility using your keywords, ads and landing pages, including keywordless matching.
+- **Text customization** can create additional text assets based on your site, ads and keywords.
+- **Final URL expansion** can send traffic to a more relevant eligible page on your site. Set exclusions for destinations such as support or careers where a conversion would be unlikely.
 
-Google's AI then decides which asset combination, landing page variant, and bid to show to each person in real time. You don't pick keywords. You don't write one ad. You provide input and the algorithm outputs performance.
-
-**Placements**: AI Max shows ads on Google Search, [Google Shopping](/learn/paid-ads/google-shopping-pmax), YouTube, Gmail, Google Maps, Google Display Network, and Discover feed. You can't opt out of any placement, only set placement bid adjustments.
-
-**Relevance Logic**: Google uses search term, device, time, location, audience signals, and historical conversion data to match intent. If someone searches "best running shoes under $100" and your asset group is about marathon training shoes, Google might show your ad. It thinks the searcher has intent to buy running shoes and your content (even if not perfectly matched) addresses that need.
-
-This is why precision is impossible and attribution is harder. You no longer know exactly what triggered your ad. You only see *which terms drove conversions*, and even that's limited.
+This is different from Performance Max, which can run across multiple Google channels. AI Max for Search does not require Performance Max asset groups, images or video.
 
 ## Broad Match in 2026: Why It Works Now (But Didn't in 2019)
 
-Broad match was the worst thing in 2015–2020. You'd add "yoga mat" and Google would show your ad for "yoga studio jobs," "yoga mat cleaner," "yoga pants for men", anything tangentially related. ROI tanked. Everyone learned to add negative keywords endlessly.
+Broad match can use recent search activity, what is on the landing page, and the other keywords in the ad group, according to [Google's match-type guide](https://support.google.com/google-ads/answer/7478529). Smart Bidding can use auction-time signals to set a bid based on the goal you select.
 
-Now, broad match is different. Google's [Smart Bidding](/learn/paid-ads/bidding-strategies) algorithm is smarter. It looks at:
-
-- Query intent (derived from searcher behavior, not term matching)
-- Historical conversion patterns across millions of accounts
-- Your audience signals and conversion data
-- Seasonality and time-of-day patterns
-- Device, location, and demographic context
-
-If you add "yoga mats" on broad match now, Google still shows ads for tangentially related queries, but it bids lower on low-intent stuff and higher on high-intent variants. It learned, through millions of conversions, that someone searching "free yoga videos" has lower purchase intent than someone searching "best yoga mats for sensitive skin." It bids accordingly.
-
-**The catch**: this only works if you have conversion data. Without at least 30–50 conversions per month, Google's algorithm is half-blind. It defaults to bid high and broad, wasting your budget.
+For example, broad match on a yoga mat group may reach queries about exercise equipment. Review whether that wider traffic contributes qualified purchasers before increasing budget.
 
 ## The Correct AI Max Campaign Structure
 
 <InAction
-  concept="Asset group segmentation and controlled budget scaling"
+  concept="Testing AI Max on existing Search campaigns"
   companyName="ClickUp"
-  where="Google AI Max for Search campaigns, B2B SaaS account with $750+/day budget and 100+ monthly conversions"
-  why="ClickUp's marketing team was one of the first B2B SaaS adopters of AI Max and wanted to validate it before scaling past a single test campaign."
-  what="Combined search-term matching, text customization, and final URL expansion in a structured test campaign before scaling the approach to more than 400 campaigns."
+  where="Google AI Max for Search campaigns"
+  why="ClickUp wanted to see whether Search could reach additional high-value users"
+  what="Tested search term matching, text customization and final URL expansion"
   benefit="20% lift in incremental conversions, 16% higher incremental ROAS, a 22% lower cost per acquisition, and a 15% higher conversion rate"
   timeframe="Reported via Google's AI Max advertiser case studies"
   date="2025"
   source="https://business.google.com/ca-en/think/ai-excellence/how-brands-use-ai-max-search-campaigns/"
 />
 
-Don't just throw assets at Google and hope. Structure matters.
+Keep ad groups organized around distinct offers and landing pages. For example, separate travel yoga mats from studio bundles if they have different copy and purchase paths.
 
-**Asset Group Quality**: You need 3–5 unique asset groups per campaign. Each targets a different user intent or customer segment.
-
-- Asset Group 1: Budget-conscious buyers (headlines: "Affordable Yoga Mats," "Save on Yoga Gear")
-- Asset Group 2: Premium buyers (headlines: "Luxury Yoga Mats," "Professional-Grade Equipment")
-- Asset Group 3: Beginners (headlines: "Yoga for Beginners," "Start Your Yoga Journey")
-
-Google tests each asset group separately and allocates budget to the highest-performing combinations. If you only have one asset group, you're forcing Google to pick between cannibalizing the budget-buyer and the premium-buyer. Give it options.
-
-**Audience Signals**: Upload your customer list, website visitors, and YouTube viewers. Google uses these as lookalike seeds. Conversions from lookalike audiences often convert 2–3x better than cold search because the algorithm understands your customer profile.
-
-**Conversion Data**: You *must* have at least 30–50 monthly conversions for AI Max to optimize. Below that, the algorithm is under-trained. Start with a test budget of $1,000–$2,000/month. Once you hit 30+ conversions, increase spend.
-
-**Negative Keyword List**: Even with AI Max, you still need negatives. Add:
-
-- Competitor names (if you don't want to show when they're searched)
-- "Free," "cheap," "discount" (if your product is premium)
-- "Job," "career," "hiring" (unless you're recruiting)
-- "DIY," "homemade" (unless relevant to your offer)
-
-AI Max respects negatives. Use them to exclude the lowest-intent queries.
+Review negative keywords and brand controls before launch. Exclude jobs or free downloads when you have no relevant offer for those queries. Check that conversions record purchases or qualified leads before you widen eligibility.
 
 ## AI Max vs Standard Search vs Performance Max: The Decision Framework
 
-You now have three campaign types. Pick the right one.
+**Standard Search** keeps your current keyword-based setup without switching on the AI Max settings. It is a useful control for an experiment.
 
-**Standard Search** (old-style exact/phrase/broad match campaigns):
-- Best for: Brand terms, high-intent queries, competitors bidding high
-- Why: You need precise keyword control. Protecting brand is worth the manual overhead.
-- Example: Bidding on your brand name, protecting against affiliate bids
+**Search with AI Max** lets you test expanded matching and asset optimization on an existing campaign. Try it where you have useful conversion data and can review any new queries and destinations.
 
-**AI Max**:
-- Best for: Performance-focused campaigns, 30+ monthly conversions, multiple customer segments
-- Why: The algorithm distributes budget better than you can at scale.
-- Example: Core product campaigns, multi-intent campaigns (budget + premium buyers)
-
-**[Performance Max](/learn/paid-ads/pmax-advantage-plus)** (Google's full-funnel AI product):
-- Best for: Awareness + conversion across YouTube, Display, Gmail, Discover
-- Why: You need reach beyond search. PMax reaches cold audiences.
-- Example: New product launches, brand building, scaling to $10K+/day budgets
-
-**The decision tree**:
-1. Do you have brand traffic you want to protect? → Use Standard Search for brand terms.
-2. Do you have 30+ conversions/month? → Use AI Max for core campaigns.
-3. Do you want to scale beyond search and build awareness? → Use PMax alongside AI Max.
-
-Most winners run: Standard Search (brand) + AI Max (non-brand) + PMax (awareness).
+**[Performance Max](/learn/paid-ads/pmax-advantage-plus)** is a separate, [goal-based campaign type that can access multiple Google channels](https://support.google.com/google-ads/answer/10724817). Assess it based on your conversion goals and cross-channel overlap.
 
 ## Search Term Reporting: Monitoring & Adding Negatives
 
-With AI Max, you lose keyword-level control but gain search term visibility. Google still shows you *which search terms* drove conversions and clicks, just not in real-time.
+[Google's AI Max reporting guide](https://support.google.com/google-ads/answer/16470459) describes how to track matching, text and landing pages. Review search terms, clicks, costs and qualified outcomes together. Reporting can omit some queries.
 
-Check your search terms report weekly:
-
-1. Export search terms from the past 30 days.
-2. Sort by conversions. Look for patterns in bottom-converting terms.
-3. Add low-relevance terms as negatives (exact match).
-4. Identify high-converting term patterns and test as Standard Search brand campaigns.
-
-Example:
-- "Cheap yoga mats" → low conversion rate → add negative
-- "Best yoga mats for back pain" → high conversion rate → could be its own Standard Search campaign
-
-This feedback loop keeps AI Max focused and prevents budget waste on low-intent variants.
+Suppose you sell paid yoga mats. An irrelevant job query is a candidate for a negative. A purchase-focused query with few clicks and zero purchases could need more data before you exclude it.
 
 ## The Minimum Conversion Threshold
 
-This is critical and often missed. **Don't launch AI Max without 30 conversions/month baseline.**
+The lesson uses no universal AI Max conversion cutoff. Start by checking conversion quality, the delay from ad click to conversion, and how much uncertainty you can tolerate in a campaign test.
 
-If you have 5 conversions/month total:
-- Don't use AI Max. Use Standard Search instead.
-- Build conversion data first. Once you hit 30+, switch to AI Max.
-
-If you have 50+ conversions/month:
-- Use AI Max. The algorithm is well-trained.
-- Allocate 60–70% of budget to AI Max, 20–30% to Standard Search (brand protection).
-
-If you have 200+ conversions/month:
-- Use AI Max for non-brand. Standard Search for brand. PMax for awareness.
-- The algorithm has enough data to optimize across placements.
-
-Below the 30-conversion threshold, AI Max optimizes poorly. It guesses. You'll burn budget. Use Standard Search with tight negative keyword lists instead. Conversion data is the fuel. Without it, the engine misfires.
+With sparse purchase data, a short experiment may be inconclusive. Allow outcomes to mature or concentrate the test on a higher-volume campaign rather than assuming 30 conversions creates a sharp performance boundary.
 
 ## Common AI Max Mistakes, And How to Avoid Them
 
-**Mistake 1: Launching AI Max without conversion data.**
-You have 8 conversions/month. You turn on AI Max. Google spends your entire budget in week one because it has no data to guide it. You get 2 conversions total.
+**Optimizing to a weak event.** Check whether form fills or imported conversions match the customer outcome you want.
 
-Fix: Hit 30 conversions in Standard Search first. Then migrate to AI Max with a 20% budget increase. Let it optimize gradually.
+**Leaving destination expansion unchecked.** Review final URLs and exclusions, then test the purchase flow for promoted pages.
 
-**Mistake 2: Only one asset group.**
-You add one asset group targeting "everyone." Google has to pick between budget buyers and premium buyers. It defaults to high CPCs and wastes budget.
+**Adding negatives from tiny samples.** Exclude irrelevant meaning first. Review low-volume but relevant terms over time.
 
-Fix: Create 2–3 asset groups per campaign, each targeting a distinct customer segment. Let the algorithm allocate budget intelligently.
-
-**Mistake 3: No negative keyword list.**
-AI Max shows your ads to low-intent queries. Without negatives, you burn budget on tire-kickers.
-
-Fix: Start with a solid negative list (free, cheap, DIY, competitors, jobs). Add to it weekly based on search term reports.
-
-**Mistake 4: Weak creative assets.**
-You upload generic images and one-liner headlines. Google's algorithm can't work with thin input.
-
-Fix: Create 5–8 headlines (short, benefit-driven), 2–4 images (high contrast, clear product), and 1–2 videos. Give the algorithm something to test.
-
-**Mistake 5: Turning off exact match.**
-You think "AI Max means we don't need exact keywords." You turn off exact match and go broad-only.
-
-Fix: Keep exact and phrase match for brand and high-intent terms. Use broad match + AI Max for intent expansion. Never go full broad. It's a supplement, not a replacement.
-
-**Mistake 6: Not checking conversion data quality.**
-Your tracking is broken. Google's AI optimizes on garbage data. ROAS collapses.
-
-Fix: Audit your conversion tracking before launching AI Max. Use conversion debugging tools. Ensure all purchase events (web, app, offline) are tracked. Test it.
+**Changing bid targets and ads during the test.** Keep changes consistent across the control and treatment so results are easier to interpret.
 
 ## The New Workflow for 2026
 
-1. **Build conversion baseline**: Run Standard Search for 30–60 days until you hit 30 conversions/month in your core non-brand keywords.
-
-2. **Segment by intent**: Identify 2–3 distinct customer types (budget, premium, beginner, solution-seeker). Create one asset group per segment.
-
-3. **Launch AI Max**: Set a monthly budget 20% higher than you currently spend. Let it run for 14 days. Check daily for overspend. Adjust bids.
-
-4. **Protect brand**: Simultaneously run Standard Search campaigns on your brand name + competitor names. Bid defensively.
-
-5. **Monitor weekly**: Check search terms report. Add low-conversion patterns as negatives. Identify high-conversion patterns for future optimization.
-
-6. **Refresh creative monthly**: Asset groups fatigue. Swap out images and headlines that underperform. Keep videos and top-performing copy.
-
-7. **Test PMax for awareness**: If ROAS is stable and budget is available, allocate 20–30% to a Performance Max campaign targeting cold audiences on YouTube, Display, Gmail.
-
-The goal is never to have one lever anymore. You're orchestrating: brand protection with Standard Search, performance with AI Max, and scale with PMax. Each campaign feeds the next.
+1. Choose an established eligible Search campaign and document its goal.
+2. Check tracking, destination URLs and brand controls before expanding matching.
+3. Run a controlled comparison with a defined spending limit and meaningful outcome.
+4. Review the queries, ads and URLs that changed. Check qualified conversions after the observation window.
+5. Apply the settings where the evidence supports the change.
 
 ## The Competitive Edge
 
-AI Max campaigns are now table stakes. The brands winning in 2026 have:
+An AI Max experiment should answer whether broader matching and asset changes attract additional qualified customers at a cost you can sustain. Keep reviewing the resulting search terms and destinations when you scale.
 
-- Clean conversion tracking
-- Asset group strategy (not just one group)
-- Regular negative keyword maintenance
-- Monthly creative refresh
-- Multi-campaign orchestration (brand + AI Max + PMax)
+## Frequently Asked Questions
 
-The ones losing are still running single campaigns, ignoring conversion data, and treating AI Max like it's a set-and-forget algorithm.
+### Is AI Max a separate campaign?
 
-It's not. It's a partnership between you and Google's AI. You provide structure, data, and creative input. Google optimizes placement, bid, and audience. Both sides need to bring their A-game.
+AI Max is a set of features for Search campaigns. Performance Max is a separate campaign type.
+
+### Does AI Max remove my keywords?
+
+Your existing Search keywords can remain in place. Search term matching can extend eligibility beyond them.
+
+### Do I need 30 conversions to turn on AI Max?
+
+There is no universal 30-conversion cutoff in the cited settings documentation. Use conversion volume and lag to plan a test that can answer your question.
 
 <ResourceList resources={[
   { title: "Google Ads, About AI Max for Search campaigns", url: "https://support.google.com/google-ads/answer/15910366?hl=en", type: "docs", free: true },

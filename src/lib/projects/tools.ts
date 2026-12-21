@@ -446,7 +446,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a marketer on a small regional growth pod modeled on Duolingo's playful, high-output content style. Leadership approved a $150/month AI tool budget starting next quarter and wants a rollout plan, not a wish list.",
       brief:
-        "Sequence tool adoption across the five categories (writing, image, video, research, automation) inside a $150/month cap, following the lesson's 'one writing tool plus one automation tool covers 70% of savings' rule of thumb.",
+        "Sequence tool adoption across writing, image, video, research, and automation within the scenario's $150 monthly cap. Prioritize the tasks with the clearest expected time savings.",
       mode: "diagnostic",
       conceptsCovered: [
         "Five-category framework for mapping tools to jobs",
@@ -490,7 +490,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Start with one writing tool and one automation tool before expanding",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's rule of thumb: start with one writing tool plus one automation tool, that combination covers roughly 70% of weekly time savings before image or video tools are even considered.",
+            "Estimate time saved with one writing tool and one automation tool. Add another category when a specific workflow and expected savings justify the cost.",
           question:
             "With $150/month and writing (8 hrs) plus automation (4 hrs) as the top two unsupported categories, which specific tools from the lesson's category map fit inside budget for month 1, and what gets pushed to month 2 or 3?",
           toolName: "Google Sheets",
@@ -565,7 +565,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Data residency and PII exposure in consumer AI accounts",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson names pasting customer lists into a consumer ChatGPT account as the #1 reason 40% of marketers cite data privacy as their top AI adoption blocker. Enterprise tiers with zero-retention agreements are the fix.",
+            "Customer data belongs only in approved tools and workflows with appropriate terms, permissions, retention, and access controls. Use synthetic or de-identified data for this exercise.",
           question:
             "Of the 8 logged interactions, 2 involve pasting a customer email list into a free-tier consumer chatbot account to draft a segmented campaign. What makes this specifically a governance violation rather than just a workflow shortcut?",
           toolName: "Google Sheets",
@@ -573,12 +573,12 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "List each interaction with tool name, account tier, and data type used",
             "Flag any interaction that pastes customer PII into a free consumer-tier account",
-            "Note which of those flagged items used an account with no zero-retention agreement",
+            "Note any use of customer data outside approved tools, workflows, or retention settings.",
           ],
           outputSample:
             "Interaction                          Account tier    PII involved?   Flag\nSegment email list via ChatGPT free   Free consumer    Yes             VIOLATION\nDraft ad headline via Claude free     Free consumer    No              OK\nSummarize interview via NotebookLM    Team workspace    Yes (names)     Needs review",
           healthy:
-            "Every interaction touching customer PII runs through an enterprise or team-tier account with a zero-retention agreement on file.",
+            "Interactions use the least data necessary and comply with the organization's approved tools and data-handling settings.",
           unhealthy:
             "A customer email list gets pasted into a free consumer chatbot account with no data agreement, exactly the pattern the lesson flags as the top-cited adoption blocker.",
           interpret:
@@ -586,7 +586,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Any interaction pastes customer PII into a free-tier consumer AI account",
-              action: "Move that workflow to an enterprise/team-tier account with a signed zero-retention agreement before it repeats",
+              action: "Stop the unapproved workflow and redesign it to use approved tooling or synthetic data.",
               effort: "30 min",
             },
           ],
@@ -640,7 +640,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "An 8-row governance audit log flagging every PII-exposure and skipped-review violation, each with a specific one-line fix.",
       sampleOutput:
-        "Warby Parker regional team, AI usage audit (excerpt)\n\nInteraction                     Flag         Fix\nCustomer list segmentation      PII exposure  Move to enterprise-tier account with zero-retention agreement\nSame-day blog publish            No review     Require a named reviewer before publish, minimum 2-hour gap",
+        "Illustrative regional AI workflow audit\n\nCustomer segmentation: sensitive data risk. Use synthetic examples for testing and approved handling in production.\nSame-day blog publication: assign a named reviewer and verify claims before release.",
       successCriteria: [
         "Correctly identifies both PII-exposure interactions using account tier as the deciding factor, not just tool name",
         "Correctly flags the same-day publish gap as a review-skip risk using timestamp evidence",
@@ -658,10 +658,10 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given Freshworks' real channel count, headcount, and workflow needs, build a cost and feature comparison to decide between Hootsuite and Buffer.",
+        "Given a hypothetical social team's headcount, channel count, and workflow needs, compare Hootsuite and Buffer.",
       companyId: "freshworks",
       scenario:
-        "You're the marketing ops lead at Freshworks. Your social team just grew from 2 to 4 people and now runs 8 channels across 3 product lines. Leadership wants a scheduling tool decision by Friday.",
+        "Imagine a Freshworks social team that grew from two to four people and now runs eight channels across three product lines. Leadership needs a scheduling tool decision.",
       brief:
         "Compare the two tools on pricing model, not just headline price, then match the feature list to what the team actually needs.",
       mode: "diagnostic",
@@ -675,23 +675,23 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Per-user vs per-channel pricing model",
           lessonAnchor: "hootsuite-pricing-2026",
           theoryRecap:
-            "The lesson's Hootsuite pricing section warns that Hootsuite bills per user, not per channel, so a 5-person team can cost $500+ per month even on modest plans.",
+            "The lesson compares channel-based and seat-based pricing. Use the same currency and billing period, and check that the plans support the required accounts and approvals.",
           question:
-            "Freshworks' team is 4 people managing 8 channels. Hootsuite's Team plan caps at 3 users, so you'd need an Enterprise quote; Buffer's Team plan is $12/channel with unlimited users. Which pricing model actually favors this team, and why?",
+            "Model a four-person team with eight channels. Assume Buffer costs $10 per channel per month, with all four seats included, and a qualifying Hootsuite plan costs $80 per seat per month. These are exercise inputs, not vendor quotes.",
           toolName: "Google Sheets",
-          where: "New sheet, two columns: Hootsuite Enterprise quote vs Buffer Team monthly cost",
+          where: "Spreadsheet comparing hypothetical monthly costs for Hootsuite and Buffer.",
           procedure: [
             "List headcount (4) and channel count (8) in two cells",
-            "Buffer: multiply 8 channels x $12 = $96/month regardless of headcount",
-            "Hootsuite: note the 3-user cap on Team ($249/mo), so 4 users forces an Enterprise quote, request one and log the number when it arrives",
-            "Recompute both totals if the team grows to 6 people, same 8 channels",
+            "Buffer: multiply eight channels by the assumed $10 per channel to get $80 per month.",
+            "Hootsuite: multiply four seats by the assumed $80 per seat to get $320 per month.",
+            "Recompute costs at six seats and eight channels: Buffer remains $80 and Hootsuite becomes $480.",
           ],
           outputSample:
-            "Freshworks tool cost model\n\n            4 people / 8 ch     6 people / 8 ch\nBuffer      $96/mo              $96/mo (unlimited users)\nHootsuite   Enterprise quote     Enterprise quote (still over the 3-user Team cap)\n            (sales says $620/mo)  (sales says $620/mo, same tier)",
+            "Hypothetical cost model\n\n4 people / 8 channels: Buffer $80/mo, Hootsuite $320/mo\n6 people / 8 channels: Buffer $80/mo, Hootsuite $480/mo\nAssumes $10 per Buffer channel and $80 per Hootsuite seat, with the needed workflow available in each plan.",
           healthy:
-            "The team recognizes Buffer's cost is flat as headcount grows because it bills per channel, while Hootsuite's per-user model means every new hire is a phone call to sales.",
+            "The team sees how costs change under the assumed per-seat and per-channel rates. It checks actual billing terms before signing.",
           unhealthy:
-            "Comparing only Hootsuite Professional's $99/month sticker price to Buffer without noticing Professional is a single-user plan that can't actually serve a 4-person team.",
+            "Comparing advertised rates without matching the billing periods, currencies, seats, channel limits, and approval features.",
           interpret:
             "The published sticker price on the pricing page isn't the price your team will actually pay. Model the real headcount and channel count before comparing numbers.",
           soWhat: [
@@ -708,21 +708,21 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Matching feature checklist to team workflow needs",
           lessonAnchor: "who-should-use-what",
           theoryRecap:
-            "The lesson's 'Who Should Use What' section splits the decision by need: approval workflows and social listening point to Hootsuite, simplicity and organic-only content point to Buffer.",
+            "The lesson recommends checking each plan for approvals, social listening, and ad management instead of assuming every feature is included.",
           question:
             "Freshworks needs an approval step (an intern drafts, a manager approves before anything goes live) but has no paid ad spend and no requirement to monitor brand mentions. Which tool's feature list actually matches that?",
           toolName: "Google Sheets",
           where: "Same sheet, new tab: feature checklist with a Yes/No column per tool",
           procedure: [
             "List Freshworks' 3 real requirements: approval routing, no ad management needed, no social listening needed",
-            "Mark Hootsuite Yes/No(unneeded)/Yes(unneeded) and Buffer Yes(Team plan)/No/No against each",
-            "Cross out the two Hootsuite features (ad management, social listening) this team would pay for but never use",
-            "Circle the one feature that actually decides it: does Buffer Team's collaboration cover approval routing, or does it need Hootsuite's more granular permissions?",
+            "Check both vendors' plan grids and record which plan supports the required approvals. Mark listening and ads as out of scope in this scenario.",
+            "Test a draft and approval before selecting a plan. Check whether it can prevent an unapproved post from being published.",
+            "Circle the plan that covers the actual workflow and has the lowest comparable cost.",
           ],
           outputSample:
-            "Freshworks feature match\n\nApproval routing     Buffer Team: shared drafts, no formal approval gate\n                     Hootsuite Team: role-based approval before publish -- MATCH\nAd management        Not needed by either -- irrelevant to this decision\nSocial listening      Not needed -- irrelevant to this decision",
+            "Hypothetical feature match\n\nApproval routing: Buffer Team lists content approvals; Hootsuite Advanced lists team review and approval. Verify both against the exact workflow.\nAd management and listening: out of scope for this exercise.",
           healthy:
-            "The team pays for Hootsuite's approval routing specifically, because it's the one feature this team will actually use every week, not because Hootsuite has more features overall.",
+            "The team verifies the approval rule in a trial and selects the plan that meets its workflow at the lowest comparable cost.",
           unhealthy:
             "Choosing Hootsuite because it 'has more features' without checking whether Freshworks needs any of the features Buffer lacks.",
           interpret:
@@ -757,7 +757,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Hootsuite",
-            role: "The enterprise-tier candidate being priced for a 4-person, 8-channel team",
+            role: "Compare a plan that meets the assumed four-person, eight-channel workflow.",
             why: "Professional/Team plans cap at 3 users, so a real quote here means calling sales",
             required: false,
             lastVerified: "2026-08",
@@ -769,63 +769,63 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page recommendation memo for Freshworks leadership: recommended tool, monthly cost at current and projected headcount, and the single feature that decided it.",
       sampleOutput:
-        "Nykaa social team, tool recommendation memo (excerpt)\n\nRecommendation: Buffer Team, $12/channel\nCurrent cost: 6 channels x $12 = $72/month, unlimited users\nDeciding factor: Nykaa's team has no ad-management or listening need this quarter; Buffer's flat per-channel cost beats Hootsuite's per-user model as the team scales from 3 to 6 marketers.",
+        "Hypothetical social scheduling memo\n\nSix channels under the assumed $10 per-channel rate cost $60/month. Six seats at the assumed $80 per-seat rate cost $480/month. Check which vendor plans satisfy the approval and channel requirements before buying.",
       successCriteria: [
         "Cost model correctly reflects per-user vs per-channel billing at the team's real headcount and channel count",
         "Recommendation is tied to a specific matched feature, not a general 'has more features' claim",
       ],
       portfolioReady: true,
       stretch:
-        "Re-run the model assuming Freshworks doubles to 16 channels next year, at what channel count does Hootsuite's Enterprise quote become cheaper than Buffer's linear per-channel cost?",
+        "At fixed four-seat headcount, the assumed Hootsuite cost is $320/month. Find the number of channels where the assumed Buffer rate of $10/channel reaches that amount. Check actual channel limits before using the result.",
     },
     {
       id: "buffer-hootsuite-scaling-forecast",
       tier: "mini",
       archetype: "forecast",
-      title: "The Scaling Forecast: When Nykaa Outgrows Buffer",
+      title: "The Scaling Forecast: A Social Team Adds Channels",
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given Nykaa's 12-month channel growth plan, forecast the cost and feature point at which Buffer's per-channel model gets more expensive than Hootsuite's flat team tiers, and the point at which Hootsuite's features become necessary.",
+        "Build a hypothetical forecast at three channel counts, then compare the cost decision with the decision about required features.",
       companyId: "nykaa",
       scenario:
-        "Nykaa's beauty brand social team runs 5 channels today and plans to launch channels for each new sub-brand and market, projected to reach 15 channels within 12 months, plus a paid social ads push starting month 6.",
+        "Imagine a Nykaa social team of four people with five channels today, planning for 15 channels within a year and a paid social launch in month six.",
       brief:
-        "Forecast cost at 5, 10, and 15 channels for both tools, then flag the month the team's needs (paid ads) outgrow Buffer's feature set entirely.",
+        "Forecast cost at 5, 10, and 15 channels and flag the paid ads need separately from the cost comparison.",
       mode: "calibration",
       conceptsCovered: [
-        "Volume discount thresholds in per-channel pricing",
+        "Modeling channel and seat costs",
         "Feature growth trigger: paid ad management",
       ],
       steps: [
         {
           stepId: "step-1-volume-discount-forecast",
-          concept: "Volume discount thresholds in per-channel pricing",
+          concept: "Modeling channel and seat costs",
           lessonAnchor: "buffer-pricing-2026",
           theoryRecap:
-            "The lesson's Buffer pricing section notes volume discounts apply above 10 channels, as low as $1-4/channel for large accounts, so the flat $12/channel rate does not hold forever.",
+            "Assume a qualifying plan costs $10/month per Buffer channel and $80/month per Hootsuite seat. Apply the same rates and four seats in each row. Use these inputs for illustration only.",
           question:
-            "At 5, 10, and 15 channels, what does Nykaa actually pay Buffer's Team plan, and does the volume discount kick in before or after Nykaa's 12-month target?",
+            "How do the monthly costs compare at 5, 10, and 15 channels for a four-person team under the stated assumptions?",
           toolName: "Google Sheets",
           where: "New sheet, one row per channel milestone (5, 10, 15)",
           procedure: [
-            "Row 1: 5 channels x $12 = $60/month, no discount yet",
-            "Row 2: 10 channels, the volume-discount threshold, flag this row",
-            "Row 3: 15 channels, estimate using the lesson's stated $1-4/channel range for large accounts, so cost could land between $105-180/month above the 10-channel base",
-            "Compare the 15-channel Buffer estimate to Hootsuite Team's flat $249/month (3 users, 20 accounts) to see which is cheaper at Nykaa's ceiling",
+            "At five channels: Buffer $50/month; Hootsuite $320/month for four seats.",
+            "At ten channels: Buffer $100/month; Hootsuite $320/month if the plan covers all ten channels.",
+            "At fifteen channels: Buffer $150/month; Hootsuite $320/month if the plan covers all fifteen channels.",
+            "Check channel and approval limits in actual plans and note whether they would change the comparison.",
           ],
           outputSample:
-            "Nykaa Buffer cost forecast\n\n5 channels   $60/month   (no discount)\n10 channels  ~$90-120/month  (volume discount threshold)\n15 channels  ~$105-180/month (estimated, large-account rate)\nHootsuite Team flat rate: $249/month regardless of channel count up to 20",
+            "Hypothetical monthly cost forecast\n5 channels: Buffer $50, Hootsuite $320\n10 channels: Buffer $100, Hootsuite $320\n15 channels: Buffer $150, Hootsuite $320\nRates in this exercise assume the comparison plan has enough seats and channels.",
           healthy:
-            "The team catches that Buffer likely stays cheaper than Hootsuite Team even at 15 channels once the volume discount applies, so cost alone doesn't force a switch.",
+            "Under the exercise assumptions Buffer costs less across all three milestones. The team still tests the new ads requirement independently.",
           unhealthy:
-            "Assuming Buffer's cost scales linearly at $12/channel all the way to 15 channels and overstating the case for switching to Hootsuite on cost grounds alone.",
+            "Treating exercise rates or caps as vendor quotes, or changing the chosen plan without recalculating the estimate.",
           interpret:
-            "A pricing forecast has to account for the discount tier the lesson actually states, a flat per-unit rate rarely holds at scale.",
+            "Check the current plan terms at each channel milestone before acting on a forecast.",
           soWhat: [
             {
-              symptom: "A 'we'll outgrow this tool' argument only checks the sticker rate, not the discount tier",
-              action: "Re-price every growth milestone against the vendor's actual published discount structure before forecasting a switch",
+              symptom: "The forecast omits the assumptions or plan requirements.",
+              action: "Repeat the comparison using actual quotes and compatible plans once the scope is known.",
               effort: "30 min",
             },
           ],
@@ -890,9 +890,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 12-month forecast memo: cost at 5/10/15 channels for both tools, plus the month-6 feature trigger flagged separately from the cost trigger.",
       sampleOutput:
-        "Freshworks social team, scaling forecast (excerpt)\n\nCost forecast: Buffer stays cheaper than Hootsuite Team through 8 channels even without a volume discount\nFeature trigger: Freshworks has no paid-ads plan this year, so the ad-management gap never applies -- stay on Buffer",
+        "Hypothetical forecast conclusion\nUnder the exercise assumptions Buffer costs less through 15 channels. At month six, test a dedicated ad workflow alongside Buffer and compare it with a plan that includes integrated ad management.",
       successCriteria: [
-        "Cost forecast correctly applies the lesson's stated volume-discount range instead of a flat linear rate",
+        "Channel and seat calculations match the stated assumptions, and plan limits are verified separately.",
         "Feature-need trigger (paid ads) is identified and evaluated separately from the cost trigger",
       ],
       portfolioReady: true,
@@ -1509,7 +1509,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "Early on, before Airbnb's marketing team had automation headcount, one growth marketer had to run Google and Meta campaigns solo with almost no software budget.",
       brief:
-        "Use the lesson's own $20K/month automation threshold and its free-tools-first list to build a stack recommendation a solo marketer at this budget could actually defend.",
+        "Build a stack recommendation by comparing free tools with measured time savings and paid tool costs.",
       mode: "build",
       conceptsCovered: ["Sequencing tool adoption by spend threshold, not by feature list"],
       steps: [
@@ -1518,27 +1518,27 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Sequencing tool adoption by spend threshold, not by feature list",
           lessonAnchor: "key-takeaways",
           theoryRecap:
-            "The lesson's own Key Takeaways say five free tools cover 80% of beginner needs (Google Ads Editor, Meta Ads Manager, Microsoft Ads Editor, Keyword Planner, TikTok Creative Center), and that automation and attribution tools like Optmyzr and Triple Whale only pay for themselves past roughly $20K/month in spend.",
+            "Start with native ad tools and add third-party software when a concrete workflow or reporting improvement justifies the cost.",
           question:
-            "At $5,000/month spend and one person managing the account, which of the 10 tools go in the plan now, and which get an explicit 'defer until $20K/month' note?",
+            "At the scenario budget, which tools solve a current need and which should wait for a measured pilot?",
           toolName: "Google Sheets",
           where: "A single Google Sheet with two columns: Adopt Now (free) and Defer Until Scale",
           procedure: [
             "List every free first-party tool from the lesson: Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Ads Manager/Creative Center",
             "Mark all five 'Adopt Now,' $0 cost, no scale threshold required",
             "List the paid tools: Semrush PPC Toolkit ($139.95/mo), SpyFu ($39/mo), Optmyzr ($209/mo), AdEspresso ($49/mo), Triple Whale/Northbeam (~$129/mo)",
-            "Apply the lesson's own $20K/month automation threshold: at $5K/month spend, mark Optmyzr and Triple Whale/Northbeam 'Defer'",
+            "Defer tools whose gains you cannot yet measure. Name the evidence that would justify a purchase.",
             "Keep one low-cost competitive-intel option, SpyFu at $39/mo, as the one paid line item worth adding now, since it's the cheapest way to see a competitor's ad copy and spend",
           ],
           outputSample:
             "Solo-marketer stack plan ($5K/mo spend)\n\nADOPT NOW ($0)\n  Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Creative Center\n\nADOPT NOW (low cost)\n  SpyFu ($39/mo), competitor ad copy and spend visibility\n\nDEFER UNTIL ~$20K/mo\n  Optmyzr ($209/mo), Triple Whale/Northbeam (~$129/mo), Semrush PPC Toolkit ($139.95/mo), AdEspresso ($49/mo)",
           healthy: "Five free tools plus one $39/mo line item, total software spend under 1% of ad spend.",
           unhealthy: "Signing up for Optmyzr or Triple Whale at $5K/month spend, where the automation and attribution overhead costs more than the inefficiency it claims to fix.",
-          interpret: "Tool adoption should follow the same spend-threshold logic the lesson lays out, not a checklist of everything in the top-10 list.",
+          interpret: "Compare the cost of a tool with the time or money it could save at your current volume. Use a trial when the benefit is uncertain.",
           soWhat: [
             {
               symptom: "Software spend outpacing ad spend at a lean budget",
-              action: "Defer any tool the lesson flags as a >$20K/mo tool until spend crosses that line",
+              action: "Defer a tool if its expected monthly benefit falls below its total cost.",
               effort: "30 min",
             },
           ],
@@ -1579,7 +1579,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           },
         ],
         paidUpgradeNote:
-          "SpyFu at $39/mo is the one paid line item worth adding below the $20K/month automation threshold; Optmyzr and Triple Whale/Northbeam should wait until spend justifies their cost.",
+          "Use paid competitive research only when it answers an active question. Estimate its monthly cost in the scenario.",
       },
       deliverable:
         "A one-page Adopt Now vs Defer tool stack plan with total monthly software cost calculated against the $5,000 ad budget.",
@@ -1587,7 +1587,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         "DoorDash-style solo-marketer stack plan ($5,000/mo spend)\n\nADOPT NOW ($0)\n  Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Creative Center\n\nADOPT NOW (low cost)\n  SpyFu ($39/mo)\n\nDEFER UNTIL ~$20K/mo\n  Optmyzr, Triple Whale/Northbeam, Semrush PPC Toolkit, AdEspresso\n\nTotal software cost: $39/mo against $5,000/mo ad spend (0.78%)",
       successCriteria: [
         "Correctly places all 5 free tools in 'Adopt Now'",
-        "Applies the lesson's ~$20K/month threshold to defer Optmyzr and Triple Whale/Northbeam",
+        "Uses expected workflow and reporting gains to justify any paid tool or deferral",
         "Calculates total software cost as a percentage of ad spend",
       ],
       portfolioReady: true,
@@ -2307,7 +2307,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're advising the solo founder of a bootstrapped skincare micro-brand modeled on Drunk Elephant's early DTC playbook, before any outside funding, with $0 software budget and one quarter to prove traction.",
       brief:
-        "Pick exactly one free tool per funnel layer, rule out Mailchimp against 2026's tightened free tier, and flag the single highest-leverage move to make first.",
+        "Select one tool for each needed job, and verify expected volume, access, and exports against current limits.",
       mode: "build",
       conceptsCovered: ["Choosing free tiers across every marketing layer"],
       steps: [
@@ -2316,19 +2316,19 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing free tiers across every marketing layer",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Playbook stage maps 10 marketing layers (analytics, SEO, email, design, social, content, CRM, local, forms, link tracking) to a specific free-tier tool for each, noting the free tiers that quietly cap you (Mailchimp's 2026 drop to 250 contacts and 500 sends) versus the generous ones (Brevo's 300 sends/day with automation included).",
+            "Choose providers by use case and compare plan limits with the actual campaign volume and work required.",
           question:
             "The founder already has 400 email contacts and needs automation. Do they default to Mailchimp because it's the name they know, or pick the tier that actually supports their contact count?",
           toolName: "Google Sheets",
           where: "Build a 10-row layer-by-tool matrix, one row per funnel layer.",
           procedure: [
             "List all 10 layers from the lesson's Playbook stage down column A",
-            "For Email, compare Mailchimp's new 250-contact/500-send cap against Brevo's 300 sends/day with automation included",
+            "Check contact and send caps, automation features, and exports on each provider’s current plan.",
             "Assign one free tool per layer in column B, leave column C for the reason",
             "Flag any layer where the free tier caps below the founder's actual volume",
           ],
           outputSample:
-            "DRUNK ELEPHANT MICRO-BRAND STACK PLAN\n\nLayer -> Tool -> Reason\nAnalytics -> GA4 -> unlimited free\nSEO research -> Google Search Console -> official ranking data, free\nEmail (400 contacts) -> Brevo -> Mailchimp's 250-contact cap fails at 400; Brevo covers it with automation\nDesign -> Canva Free -> 250k+ templates, free brand kit\nSocial scheduling -> Buffer Free -> 3 channels covers launch phase\nCRM -> HubSpot CRM Free -> unlimited contacts and users\nForms -> Tally Free -> unlimited submissions vs Typeform's 10-response cap\n\nFLAG: Email is the layer where defaulting to habit (Mailchimp) breaks the plan.",
+            "Example stack: search visibility in Search Console, site events in GA4, and email with the provider that supports the scenario’s contact count and sending pattern. Check the CRM’s contact and user limits separately.",
           healthy:
             "Every layer has one tool, and the email layer explicitly rules out Mailchimp with a stated number (400 > 250).",
           unhealthy:
@@ -2338,7 +2338,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Founder already has 400 contacts sitting in a spreadsheet",
-              action: "Rule out Mailchimp immediately, import straight into Brevo",
+              action: "Verify eligible alternatives and check contact export and import before switching.",
               effort: "30 min",
             },
           ],
@@ -2367,7 +2367,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A completed 10-layer stack matrix naming one free tool per layer, with the email layer's tool choice explicitly justified against contact volume.",
       sampleOutput:
-        "BLUE BOTTLE COFFEE, seasonal roast launch stack (excerpt)\n\nAnalytics: GA4\nEmail (1,800 contacts): Brevo (Mailchimp's 250-contact free cap ruled out immediately)\nCRM: HubSpot CRM Free\nDesign: Canva Free\n\nHighest-leverage first move: connect GA4 + Search Console before spending any time on social scheduling tools.",
+        "Blue Bottle scenario: Compare email plans for 1,800 contacts and document both daily and monthly usage. Set up site measurement and confirm data export before planning the first send.",
       successCriteria: [
         "All 10 layers from the lesson's Playbook stage are assigned a tool",
         "Email layer choice is justified with a real contact-count comparison, not habit",
@@ -2397,7 +2397,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing a stack for tool overlap and stale free-tier choices",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes stage flags three failure patterns: stacking 12 tools when 5 would do, defaulting to Mailchimp out of habit as free tiers shift, and skipping the CRM layer entirely.",
+            "Find tools that duplicate work, and check any gap in ownership or data export.",
           question:
             "The founder's list has both Mailchimp AND Brevo signed up (never fully migrated), plus no CRM at all. Which two calls does the lesson's framework make immediately?",
           toolName: "Google Sheets",
@@ -2409,9 +2409,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Confirm a CRM is present; if absent, ADD HubSpot CRM Free",
           ],
           outputSample:
-            "FRAMEBRIDGE-STYLE STARTUP, 14-tool audit\n\nKEEP (6): GA4, Google Search Console, Canva Free, Buffer Free, Google Docs, Brevo\nCUT (7): Mailchimp (duplicate of Brevo, worse cap), an unused SEO trial (abandoned after week 2), 5 more redundant scheduling/design trials\nADD (1): HubSpot CRM Free -- currently zero CRM in the stack, all client data lives in someone's inbox\n\nFinal count: 14 -> 7 tools",
+            "Startup example: choose one tool per needed job. Retire redundant trials after verifying exports. Add a CRM only if a shared contact history is a real requirement.",
           healthy:
-            "Final list drops to 5-7 tools, Mailchimp is cut in favor of Brevo, and a CRM gap gets flagged and filled.",
+            "The final list covers needed jobs with owners and an export path.",
           unhealthy: "Keeping both Mailchimp and Brevo 'just in case' and never noticing there's no CRM at all.",
           interpret:
             "Every tool is a login and a place data can leak; an audit's job is subtraction as much as addition, and the CRM gap is the most expensive miss because it's invisible until a client is lost.",
@@ -2783,7 +2783,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       ],
       toolStack: {
         free: [
-          { toolName: "Google Analytics 4", role: "Review the events list, mark key events, check tagging instructions", why: "Free for any site under 10 million hits per month, no paid tier needed", required: true, lastVerified: "2026-08" },
+          { toolName: "Google Analytics 4", role: "Review the events list, mark key events, check tagging instructions", why: "Standard GA4 properties support event collection and reports. Check property limits against your needs.", required: true, lastVerified: "2026-08" },
         ],
         paid: [],
       },
@@ -2907,7 +2907,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Mailchimp",
             role: "Confirm current free-tier feature limits before ruling it out",
-            why: "Free plan (500 contacts) lets you check Premium's $350/mo segmentation gate firsthand",
+            why: "The pricing comparison lists current free-plan contact and send limits and shows which segmentation features need a paid plan.",
             required: false,
             lastVerified: "2026-08",
           },
@@ -3433,7 +3433,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Zapier",
             role: "Where the designed spec actually gets built once the logic is confirmed",
-            why: "Free plan (5 Zaps, 100 tasks/month) is enough to build and test one Zap from this spec",
+            why: "The Free plan lists 100 tasks and two-step Classic Zaps. Test a single-action version or use a plan that supports the complete multi-step workflow",
             required: true,
             lastVerified: "2026-08",
           },
@@ -3581,24 +3581,24 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing between Loom and Vidyard using the team-size and CRM-tracking decision tree",
           lessonAnchor: "loom-vs-vidyard-which-one-should-you-use",
           theoryRecap:
-            "The lesson's decision tree splits on two questions in order: team size (under 50 vs. 50+/enterprise), then whether the team needs CRM-triggered follow-ups. Vidyard's heat-map analytics and CRM triggers only pay off once a team is running outbound at real volume through a CRM.",
+            "Evaluate workflow fit, verified integrations, permissions, and current seat costs.",
           question:
-            "TBO Tek's partnerships team is 18 people, they already log every touch in Salesforce, and they want a follow-up task auto-created when a travel agency watches 80%+ of a video. Which tool does the decision tree point to, and why does team size alone not settle it here?",
+            "The team has 18 seats and uses Salesforce. It wants an automatic task after an 80% watch in this scenario. What must you verify before choosing a tool?",
           toolName: "Google Sheets",
           where: "Build a one-tab scoring sheet: columns for team size, CRM dependency, follow-up automation need, budget per seat.",
           procedure: [
-            "Score team size: 18 people falls under the lesson's 'under 50' Loom-leaning branch",
-            "Score CRM tracking need: the team explicitly wants an automated Salesforce follow-up task on 80% watch, which the lesson flags as a Vidyard-specific trigger feature",
-            "Note the branch conflict: team size alone says Loom, but the CRM-trigger requirement overrides it in the lesson's own tree ('Need CRM tracking? Yes -> Loom Business or Vidyard')",
-            "Price out both paths at 18 seats using the lesson's listed pricing ($12.50/user/mo Loom paid vs. $59/user/mo Vidyard Plus) to give the stakeholder a real budget number",
+            "Count the seats and identify the required users",
+            "Check whether the relevant plans expose the viewing events and CRM actions you need",
+            "Test viewer identification, access rules, and an end-to-end follow-up with a test record",
+            "Price both options for 18 seats using current plan details",
             "Write the one-paragraph recommendation naming the tool and the specific feature that decided it",
           ],
           outputSample:
-            "RECOMMENDATION: Vidyard (Plus plan)\n\nTeam size (18) alone would point to Loom, but the requirement for an automated Salesforce follow-up task triggered at 80% watch is a Vidyard-specific feature the lesson calls out explicitly — Loom has no CRM-trigger layer at any plan tier. Cost at 18 seats: ~$1,062/mo (Vidyard Plus) vs. ~$225/mo (Loom paid). Recommend piloting Vidyard with 5 reps for one month before rolling out to all 18, since the CRM trigger is the whole point of the ask.",
+            "Recommendation example: Pilot any plan that satisfies the required Salesforce action and privacy constraints. Document the verified trigger, total seat cost, and rollout criteria.",
           healthy:
             "The recommendation names the one deciding feature (CRM triggers) instead of just repeating 'team size says X.'",
           unhealthy:
-            "Picking Loom because it's cheaper without addressing that the team's stated requirement (auto follow-up task) doesn't exist on Loom.",
+            "Choosing a tool solely on subscription cost without verifying the required CRM action.",
           interpret:
             "The decision tree has an override condition, not just a single branch. A stated automation requirement outranks the size heuristic every time.",
           soWhat: [
@@ -3617,12 +3617,12 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           { toolName: "Loom", role: "Reference the free-tier feature list while scoring", why: "Free plan is enough to confirm what's included before recommending a paid tier", required: false, lastVerified: "2026-08" },
         ],
         paid: [
-          { toolName: "Vidyard", role: "Confirm CRM-trigger and heat-map features are on the Plus plan before recommending it", why: "The decision hinges on a feature that's only on Vidyard's paid tier", required: false, lastVerified: "2026-08" },
+          { toolName: "Vidyard", role: "Verify CRM events and plan features", why: "Use the current plan documentation for the proposed setup", required: false, lastVerified: "2026-12" },
         ],
       },
       deliverable: "A one-page scoring matrix plus a one-paragraph tool recommendation with a per-seat cost estimate.",
       sampleOutput:
-        "Go Digit General Insurance, video outreach tool decision (excerpt)\n\nTeam: 12-person renewals team, no CRM integration required, wants speed over analytics.\nScore: team size < 50 (Loom), no CRM trigger need (Loom), no analytics need (Loom).\nRECOMMENDATION: Loom Business ($12.50/user/mo). No branch override applies here — every criterion points the same direction.",
+        "Go Digit scenario: a 12-person team needs recording and sharing. Pilot the simplest plan that meets access and recording requirements. Verify total cost before rollout.",
       successCriteria: [
         "Correctly identifies which lesson criterion (size vs. CRM trigger) actually decides the recommendation",
         "Names the specific Vidyard-only feature the requirement depends on, not just 'more analytics'",
@@ -3666,7 +3666,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Runs 2:40, over the 2-minute cliff the lesson names",
               severity: "critical",
-              whyItMatters: "The lesson states watch rates fall off a cliff past 2:01. At 2:40 the video is well past the point where most recipients stop watching before the message lands.",
+              whyItMatters: "The script covers several topics before the recipient learns why the video matters. Put the main point earlier.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
@@ -3694,14 +3694,14 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Generic thumbnail identical for every recipient",
               severity: "moderate",
-              whyItMatters: "The lesson's Step 4 is specific: a personalized thumbnail (wave, whiteboard with the company name) increases watch rates from 42% to 58%. A generic logo thumbnail throws away that lift for free.",
+              whyItMatters: "A thumbnail that shows the actual topic helps viewers decide whether the video is relevant. Compare results before estimating impact.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
             {
               defect: "No plan to check analytics or follow up on high-watch viewers",
               severity: "moderate",
-              whyItMatters: "Step 5 says a follow-up within the hour of a full watch performs far better than waiting a day. Skipping the analytics check means the rep loses the single best-timed follow-up opportunity in the whole sequence.",
+              whyItMatters: "Plan how to interpret viewing data in context with replies and stated interest.",
               lessonRef: "How to Record a Great Sales Video in 5 Steps",
               owner: "you",
             },
@@ -3754,7 +3754,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Routing an analytics question to the correct tool by job-to-be-done, not by brand",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's playbook routes by question type: 'Where is traffic coming from?' goes to GA4 (session-based, tuned for channel attribution). 'Where are users dropping off in onboarding?' goes to Mixpanel or Amplitude (event-based, built for funnels and cohorts). 'Why are they dropping off?' goes to a qualitative tool, not either analytics platform.",
+            "Use GA4 for acquisition. Use Mixpanel or Amplitude when that workflow fits the product funnel and cohort analysis you need. Use qualitative research to develop a hypothesis about why users drop off.",
           question:
             "The product team asks: (1) which paid channel drove the most Move app installs last month, (2) at which onboarding step do new users abandon the app, (3) why users abandon at that step. Which tool answers each, and which question can neither GA4 nor Mixpanel/Amplitude answer alone?",
           toolName: "Google Sheets",
@@ -3766,7 +3766,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Check the lesson's Common Mistakes list before finalizing: confirm the team hasn't already tried using GA4 for question 2, which the lesson names as the single most common tool-fit mistake",
           ],
           outputSample:
-            "ROUTING TABLE\n\nQ1 (which channel drove installs) -> GA4. Session-based attribution is exactly what GA4 is tuned for.\nQ2 (where do users drop off in onboarding) -> Mixpanel or Amplitude. Needs event-based funnel/cohort analysis, not GA4's session sampling.\nQ3 (why do they drop off) -> NEITHER. This needs a qualitative tool (session recordings, heatmaps) layered on top of whichever event tool answers Q2.",
+            "ROUTING TABLE\n\nQ1 (which channel drove installs) -> GA4 acquisition reports.\nQ2 (where do users drop off in onboarding) -> Mixpanel or Amplitude for product funnels.\nQ3 (why do they drop off) -> Qualitative research, such as relevant session recordings, alongside event counts.",
           healthy: "Each question lands on a different tool category, and Q3 is correctly flagged as needing a qualitative layer neither analytics platform provides.",
           unhealthy: "Trying to answer all three questions with GA4 because it's already installed and free.",
           interpret: "A single 'analytics tool' can't answer every kind of question. The lesson's stack has four layers for a reason, and skipping straight to the free/familiar one is the most common mistake it names.",
@@ -3779,7 +3779,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       toolStack: {
         free: [
           { toolName: "Google Analytics 4", role: "Answer the channel-attribution question", why: "Free, already the default for most acquisition reporting", required: true, lastVerified: "2026-08" },
-          { toolName: "Mixpanel", role: "Answer the onboarding drop-off question with event-based funnels", why: "Free tier covers up to 20M events/month, enough for most early-stage funnel analysis", required: true, lastVerified: "2026-08" },
+          { toolName: "Mixpanel", role: "Answer the onboarding drop-off question with event-based funnels", why: "Build funnels on the defined product events and compare onboarding cohorts", required: true, lastVerified: "2026-08" },
         ],
         paid: [
           { toolName: "Amplitude", role: "Alternative to Mixpanel for the funnel question if the team already has an Amplitude contract", why: "Same job-to-be-done as Mixpanel, pick one, not both, per the lesson", required: false, lastVerified: "2026-08" },
@@ -3880,7 +3880,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A ranked mistake-diagnosis table plus a one-page fix-order memo with a week-one deliverable and a 30-day checkpoint.",
       sampleOutput:
-        "Go Digit General Insurance, analytics stack audit note (excerpt)\n\nFinding: policy-renewal team uses Hotjar's 35 free sessions/day as their sole evidence for a funnel redesign decision. Mistake 3 (treating Hotjar as a statistical tool) — 35 sessions/day is not a sample size for a decision this size. Recommend pairing with Mixpanel funnel data before committing engineering time to the redesign.",
+        "Go Digit General Insurance, synthetic analytics stack audit note (excerpt)\n\nFinding: the policy-renewal team used a small set of Hotjar recordings alone to decide on a funnel redesign. Pair those observations with funnel event data to validate how often the problem occurs.",
       successCriteria: [
         "Correctly matches all three present symptoms to their named lesson mistakes",
         "Ranks the $52K underused contract as the highest-cost issue, not just the easiest to name",
@@ -4223,7 +4223,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "For each choice, name one alternative considered and why it was rejected",
           ],
           outputSample:
-            "STACK SELECTION — Utkarsh digital savings launch\nCAPTURE: Typeform, conditional logic routes the pincode field first\nCONNECT: Zapier, chosen over n8n because the team has no DevOps resource to self-host\nCONVERT: HubSpot CRM, chosen over a raw spreadsheet because 1,105 branches need a shared, permissioned system of record\nREJECTED: HubSpot Enterprise, the launch has under 1,000 initial leads expected in month one, so Starter plus Zapier covers it at a tenth of the cost",
+            "Stack example: use a form to collect approved fields, a connector to validate and route them, and a CRM the team can access. Compare editions using current permissions, volume and prices.",
           healthy: "Every layer has one chosen tool and one explicitly rejected alternative with a stated reason.",
           unhealthy: "Team picks HubSpot Enterprise on day one for a product with no leads yet, per the lesson's named mistake.",
           interpret: "A justified rejection is proof of a real decision; an unexplained tool list is just a shopping cart.",
@@ -4331,25 +4331,25 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Comparing per-task, per-operation, and per-execution billing models",
           lessonAnchor: "n8n-vs-make-vs-zapier-the-fast-comparison",
           theoryRecap:
-            "The lesson's comparison table shows Zapier charges per task (each action in a workflow counts separately), Make charges per operation/credit, and n8n charges per execution regardless of node count.",
+            "Check tasks, credits, and executions with the actual workflow and the rules for each plan.",
           question:
-            "A 6-step workflow runs 8,000 times a month. What does it cost on each platform, and which one actually fits a $50/month budget?",
+            "Six billable actions run 8,000 times per month in this exercise. Estimate capacity and total cost for each platform using current plans.",
           toolName: "Google Sheets",
           where: "Build a 3-row comparison sheet: platform, unit price, units consumed, total cost.",
           procedure: [
             "List the workflow's 6 steps and confirm each one counts as 1 Zapier task",
             "Compute Zapier: 6 tasks x 8,000 runs = 48,000 tasks/month, check against Zapier's tiered pricing",
-            "Compute Make: 6 modules x 8,000 runs = 48,000 operations, check against Make's credit tiers",
+            "Estimate 48,000 operations at six per run. Convert to credits using the selected modules’ billing rules",
             "Compute n8n: 8,000 executions/month regardless of step count, check against n8n Cloud's execution tiers",
             "Rank the three totals against the $50/month budget",
           ],
           outputSample:
-            "DTC newsletter-to-CRM workflow, 6 steps, 8,000 runs/month\n\nZapier: 48,000 tasks -> Team plan required, ~$470/month\nMake: 48,000 operations -> Core plan, ~$59/month\nn8n Cloud: 8,000 executions -> Starter plan, ~$24/month\n\nRecommendation: n8n Cloud fits the $50 budget with headroom for growth; Zapier is roughly 9x over budget at this volume.",
-          healthy: "n8n or Make lands under budget with room to add steps without a cost jump.",
+            "Illustrative volume: 48,000 Zapier tasks if each action costs one task, 48,000 Make operations before credit conversions, and 8,000 n8n executions. Verify current capacity, billing period, and hosting costs before picking a plan.",
+          healthy: "The recommendation uses current pricing and capacity and labels assumptions.",
           unhealthy:
             "Zapier's task count multiplies with every added step, so the same budget buys a shrinking workflow over time.",
           interpret:
-            "Per-task billing punishes workflow complexity; per-execution billing rewards it. The right platform depends on how many steps the workflow actually needs, not just the sticker price.",
+            "Branching, retries, and usage rates can change the result. Compare full operating costs.",
           soWhat: [
             {
               symptom: "Monthly automation bill keeps climbing as the team adds workflow steps",
@@ -4456,7 +4456,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing between self-hosted n8n and Make based on team technical comfort",
           lessonAnchor: "where-to-start",
           theoryRecap:
-            "The lesson's rule of thumb: a team with a developer or a technical marketer should pick n8n for AI capability and long-term cost; a pure marketing/ops team without coding comfort should pick Make.",
+            "Choose a tool by verified feature fit, total cost and the team’s ability to operate it.",
           question:
             "Bansal Wire's marketing team has no developer and no plans to hire one this year. Does the spec from Step 1 belong in n8n or Make, and why?",
           toolName: "Make",
@@ -4464,7 +4464,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Check whether any node in the spec requires custom code or an unsupported integration",
             "Confirm the team has zero developer hours allocated this quarter",
-            "Match against the lesson's rule of thumb: no coding comfort -> Make",
+            "Check the named integration features and identify the person responsible for deployment and alerts",
             "Note the fallback: if volume later requires self-hosting for cost, revisit n8n",
           ],
           outputSample:
@@ -5329,7 +5329,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Sizing a stage-appropriate stack against ARR and headcount",
           lessonAnchor: "the-four-stacks",
           theoryRecap:
-            "The lesson's Stage 1 (solo founder, under $200/mo total) and Stage 2 (seed, $1,500-$4,000/mo) templates exist because buying the wrong stage's stack either wastes cash or leaks pipeline.",
+            "Use the lesson's solo and seed stages to identify jobs, then compare actual quotes, contact limits, and time to maintain each option.",
           question:
             "The pilot has 2 marketers, under 1,000 contacts, and no revenue yet. Does it fit the Stage 1 or Stage 2 template?",
           toolName: "Google Sheets",
@@ -5339,10 +5339,10 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "List the required categories: website, CRM, email, analytics, outbound, automation.",
             "For each category, pick the cheapest tool that covers under 1,000 contacts, favoring free tiers.",
             "Total the monthly cost column.",
-            "Compare the total against the Stage 1 ceiling (~$200/mo) versus the Stage 2 range ($1,500-$4,000/mo) to confirm which template actually fits.",
+            "Compare the total against the pilot’s available budget and the ongoing cost of managing the stack.",
           ],
           outputSample:
-            "category      tool                monthly cost\nCRM           HubSpot CRM Free     $0\nEmail         Mailchimp Free       $0\nAnalytics     GA4                  $0\nDocs/ops      Notion Free          $0\nTOTAL                              $0/mo  -> fits Stage 1, not Stage 2",
+            "Category | Example tool | Assumed monthly cost\nCRM | Free CRM plan | $0\nEmail | Free email plan | $0\nAnalytics | GA4 | $0\nDocumentation | Free docs plan | $0\nExample total: $0 in subscriptions. Verify limits and maintenance time.",
           healthy:
             "Total stays near or under the Stage 1 ceiling, matching a 2-person, pre-revenue, sub-1,000-contact pilot.",
           unhealthy:
@@ -5351,7 +5351,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "A stack sized for the parent company's revenue stage, not the pilot's actual stage, wastes budget the pilot doesn't have and won't get approved for.",
           soWhat: [
             {
-              symptom: "Proposed stack cost exceeds $200/mo for a pre-revenue, 2-person team",
+              symptom: "Proposed subscription costs exceed the pilot’s budget",
               action: "Cut down to free-tier tools per category and revisit paid upgrades at 1,000+ contacts",
               effort: "30 min",
             },
@@ -5363,7 +5363,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Applying the Contact Sales rule to filter out premature tools",
           lessonAnchor: "what-it-actually-is",
           theoryRecap:
-            "The lesson's rule: if a tool has a 'Contact Sales' button, you are not the customer yet at this stage.",
+            "A sales-only price is a reason to request a quote and check fit against the pilot’s needs and budget.",
           question:
             "A teammate wants to add a six-figure ABM platform to the pilot's stack. What's the fast filter?",
           toolName: "Notion",
@@ -5376,7 +5376,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "File the decision under 'revisit at Series B' instead of buying now.",
           ],
           outputSample:
-            "TOOL REQUEST: 6sense ABM platform\nPricing page: 'Contact Sales' only, no listed price\nDECISION: Reject for now\nREVISIT WHEN: pilot reaches $5M ARR or 8+ marketers (Stage 3 threshold)",
+            "TOOL REQUEST: 6sense ABM platform\nPricing: request a quote\nDECISION: Defer while the pilot lacks an ABM use case and an owner. Revisit when both are in place.",
           healthy:
             "Every rejected tool has a documented revenue/headcount trigger for when to revisit it.",
           unhealthy:
@@ -5413,9 +5413,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A one-page stack plan with total monthly cost against the Stage 1 ceiling, plus a documented reject-or-approve decision for any premature tool request.",
+        "A one-page stack plan with total monthly cost against the pilot’s budget and a documented decision on any tool request.",
       sampleOutput:
-        "TBO Tek internal pilot pod, stack plan (excerpt)\n\nCRM: HubSpot CRM Free ($0)\nEmail: Mailchimp Free ($0)\nAnalytics: GA4 + Plausible ($9/mo)\nTOTAL: $9/mo -> fits Stage 1\n\nREJECTED: 6sense ABM platform (Contact Sales only). Revisit at $5M ARR.",
+        "Hypothetical pilot stack\nCRM, email and analytics: free tiers for this exercise. Verify account limits and estimate maintenance time.\nABM platform: defer until there is a clear use case and an owner.",
       successCriteria: [
         "Stack total is compared explicitly against the correct stage's cost ceiling",
         "At least one 'Contact Sales' tool request is correctly rejected with a documented revisit trigger",
@@ -5447,9 +5447,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Counting tool sprawl versus active usage",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson cites Brinker's 2024 data: enterprise teams run an average of 120 tools, but core integrated stacks average only 8 to 12. Tool count is vanity, active usage is the real metric.",
+            "Compare the tool inventory with actual usage and workflow coverage. Check which disconnected tools serve a distinct purpose before labeling them redundant.",
           question:
-            "The inventory lists 35 tools for this business unit. How many are actually integrated and used weekly, versus redundant or dormant?",
+            "Of the 35 tools in this exercise, how many are active and connected to the CRM? Which others still have a clear purpose?",
           toolName: "Google Sheets",
           where:
             "The provided 35-row tool inventory: columns tool_name, category, last_login_date, connected_to_crm.",
@@ -5460,17 +5460,17 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Count the tools that pass both the active-login and connected-to-CRM filters.",
           ],
           outputSample:
-            "35 tools total\n14 dormant (no login in 30+ days)\n11 not connected to CRM\nOnly 9 tools pass both filters -> matches the 8-12 active-core benchmark, not the 35-tool inventory count",
+            "35 tools total\n14 dormant in the last 30 days\n11 not connected to the CRM\n9 pass both checks\nSome tools can fall in both flagged groups. Confirm each tool’s purpose before deciding what to keep.",
           healthy:
-            "8 to 12 core tools pass both the active-usage and CRM-connection filters, matching the lesson's benchmark.",
+            "Distinguish duplicated capabilities from specialist tools that serve an active workflow without connecting to the CRM.",
           unhealthy:
-            "Fewer than half the inventoried tools are actually active and connected, meaning the real spend problem is redundant, disconnected shelfware, not a genuine capability gap.",
+            "Treating the counts as sufficient to decide what to cancel, without inspecting usage, owners and dependencies.",
           interpret:
-            "A 35-tool inventory doesn't mean 35 tools are needed, it means nobody has audited usage since the team scaled, and the fix is subtraction, not more integration work.",
+            "The inventory flags tools for follow-up. Confirm recurring tasks, integration needs and contract terms before changing the stack.",
           soWhat: [
             {
-              symptom: "Fewer than 12 tools pass the active-usage and CRM-connection filters out of a much larger inventory",
-              action: "Cancel dormant/disconnected tools at next renewal and consolidate redundant categories",
+              symptom: "Several tools appear inactive, disconnected or redundant",
+              action: "Check purpose and dependencies with each owner before consolidating or canceling tools",
               effort: "half day",
             },
           ],
@@ -5951,14 +5951,14 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       id: "gsc-bing-webmaster-coverage-triage",
       tier: "mini",
       archetype: "audit",
-      title: "Triage the Coverage Report: Which Crawl Errors Actually Block Rankings",
+      title: "Triage Page Indexing Issues in Search Console",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a synthetic 12-URL GSC Coverage export mixing 404s, robots.txt blocks, redirect loops, and soft 404s, correctly sort each by whether it blocks indexing and assign a fix and an owner.",
+        "Given a synthetic 12-URL Search Console Page indexing export mixing 404s, robots.txt blocks, redirect loops, and soft 404s, correctly sort each by whether it blocks indexing and assign a fix and an owner.",
       companyId: "bansal-wire-industries",
       scenario:
-        "You're the marketing coordinator at Bansal Wire Industries, the Ghaziabad-based stainless steel wire manufacturer that exports to 60+ countries. Buyers in each export market find your product-category pages through search, and this month's Coverage report just landed with 12 flagged URLs.",
+        "For this fictional Bansal Wire Industries exercise, inspect 12 flagged URLs in the Page indexing report. Decide which pages buyers should find.",
       brief:
         "Sort each flagged URL into 'blocks indexing, fix now' vs 'does not block indexing, low priority', then assign a fix and an owner (you vs a developer) for each.",
       mode: "diagnostic",
@@ -5969,13 +5969,13 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing crawl errors by whether they block indexing",
           lessonAnchor: "step-1-fix-crawl-errors-first",
           theoryRecap:
-            "The lesson's Step 1 groups crawl errors into four types: 404s (page gone), blocked-by-robots.txt (you blocked the crawler yourself), redirect loops (A to B to A), and soft 404s (a 'not found' page returning a 200 OK status). Search engines cannot rank a page they cannot read, so these get fixed before any content or keyword work.",
+            "A crawl block can prevent Google from reading the page. A proper 404 can be intentional. Check what each URL is meant to do before assigning a fix.",
           question:
             "Of these 12 flagged URLs, which need a fix today because they block indexing, and which can wait?",
           toolName: "Google Search Console",
           where: "Index > Pages > 'Why pages aren't indexed', filtered to this month's newly flagged URLs",
           procedure: [
-            "Export the 12 flagged rows (URL, last crawled, status) from the Coverage report",
+            "Export the 12 flagged rows (URL, last crawled, status) from the Page indexing report",
             "Tag each row with its error type: 404, blocked-by-robots.txt, redirect loop, or soft 404",
             "Mark 404s and soft 404s on live product-category pages as 'blocks indexing, fix now'",
             "Mark blocked-by-robots.txt rows as 'blocks indexing, fix now' only if the URL should be public",
@@ -5990,7 +5990,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Treating every flagged row as equally urgent, or leaving an accidental robots.txt block on a live export-market page unfixed because 'it's just a warning'.",
           interpret:
-            "A Coverage flag is not automatically a problem, it's a prompt to check whether the URL is supposed to be reachable.",
+            "A report entry is a reason to check the purpose of the URL. A deleted page with no replacement may correctly return a 404.",
           soWhat: [
             {
               symptom: "An export-market landing page is blocked by robots.txt and buyers in that country can't find you in search",
@@ -6010,7 +6010,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Search Console",
-            role: "Pull the Coverage report and confirm each URL's real status",
+            role: "Pull the Page indexing report and confirm each URL's real status",
             why: "It's the direct source of truth for how Google sees each page, and it's free with no verification cost",
             required: true,
             lastVerified: "2026-08",
@@ -6070,7 +6070,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
               defect: "High Impressions, Low CTR",
               severity: "moderate",
               whyItMatters:
-                "Position 6 means the page is already on page 1, right where people are looking, but a 1.1% CTR against 8,400 monthly impressions means almost everyone scrolls past it. The generic title tag gives no reason to click over competitors.",
+                "92 clicks from 8,400 impressions give about 1.1% CTR. An average position of six does not mean every impression occurred in the same place. Compare queries and devices before testing a title.",
               lessonRef: "High Impressions, Low CTR",
               owner: "you",
             },
@@ -7264,29 +7264,29 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating the hidden engineering cost of self-hosting",
           lessonAnchor: "the-real-tradeoff-setup-cost-vs-flexibility",
           theoryRecap:
-            "The lesson states that running a self-hosted option reliably (upgrades, backups, monitoring, plugin compatibility) typically consumes 0.25 to 0.5 FTE per year, which at a senior engineer's fully-loaded cost runs roughly $50K-$100K annually, often dwarfing a managed platform's subscription price.",
+            "The lesson recommends including recurring engineering, hosting, and maintenance alongside subscription fees.",
           question:
-            "Five-Star's senior engineers are fully loaded at ₹42L (~$50K) per year. Strapi self-hosting is estimated at 0.35 FTE. Contentful's Team plan runs ~$300/month. Which is actually cheaper on paper?",
+            "Assume self-hosting needs 0.35 of a $50,000 loaded engineer year plus $2,400 in infrastructure. Assume Contentful Lite costs $300/month plus $5,000 in annual engineering work. What are the illustrative annual totals?",
           toolName: "Google Sheets",
           where: "A simple two-row cost comparison spreadsheet.",
           procedure: [
-            "Row 1: Strapi annual cost = 0.35 FTE x $50,000 fully-loaded engineer cost = $17,500/year in engineering time alone.",
-            "Row 2: Contentful annual cost = $300/month x 12 = $3,600/year in subscription fees.",
-            "Compare the two totals directly, ignoring which option 'feels' more in-house or more modern.",
+            "Self-hosting: 0.35 × $50,000 = $17,500 in labor; add $2,400 in infrastructure for $19,900.",
+            "Managed: $300 × 12 = $3,600 in subscriptions; add $5,000 in labor for $8,600.",
+            "Under the example assumptions the difference is $11,300 per year. Check which assumptions are most likely to change.",
             "Flag any qualitative factor (vendor lock-in, data residency, customization ceiling) as a separate line, not folded into the dollar comparison.",
           ],
           outputSample:
-            "SELF-HOSTING COST AUDIT (Five-Star Business Finance)\n\nOption           Annual $ cost         Notes\nStrapi (self-host)  $17,500          0.35 FTE at $50K fully-loaded engineer cost\nContentful (Team)   $3,600           $300/month subscription, no engineering FTE required\n\nDelta: Strapi costs ~$13,900/year more once engineering time is priced in, despite having no subscription fee.",
+            "HYPOTHETICAL COST AUDIT\n\nSelf-hosted: $17,500 engineering + $2,400 infrastructure = $19,900/year\nManaged: $3,600 subscription + $5,000 engineering = $8,600/year\nDifference: $11,300/year under these assumptions. Costs are illustrative, not a quote.",
           healthy:
-            "The audit prices engineering time explicitly, so 'free and open-source' gets compared on the same basis as a subscription.",
+            "The audit prices labor and hosting for both options and flags any non-cost requirements separately.",
           unhealthy:
-            "Comparing Strapi's $0 license fee directly against Contentful's $300/month without ever pricing the engineering time Strapi requires.",
+            "Treating the self-hosted license or the managed subscription as the full cost of running the system.",
           interpret:
             "'Self-hosted' is not free, it is a cost that moved from a subscription line to a headcount line, and headcount lines are usually larger.",
           soWhat: [
             {
               symptom: "Engineering proposes self-hosting to 'save money' with no cost comparison attached",
-              action: "Require the FTE-cost line before approving, using the lesson's 0.25-0.5 FTE range as the estimate floor",
+              action: "Require a labor estimate based on the team’s maintenance tasks and loaded rates before approving",
               effort: "30 min",
             },
           ],
@@ -7319,7 +7319,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "The decision tree and the cost audit disagree",
-              action: "Re-check the FTE estimate first (0.25-0.5 is a range, not a fixed number) before overriding either method",
+              action: "Re-check the maintenance tasks, estimated hours and labor rates before overriding either option",
               effort: "30 min",
             },
           ],
@@ -7343,7 +7343,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       sampleOutput:
         "RateGain Travel Technologies, self-hosting cost audit (excerpt)\n\nStrapi (self-host): $22,000/year (0.4 FTE, higher due to multi-property upgrade cadence)\nSanity (usage-based): $6,200/year projected at current traffic\n\nDecision tree path: No existing WordPress -> Strong in-house dev team available -> still routes toward self-hosting on paper, but the $15,800/year delta against Sanity was flagged for the CTO to weigh against the lock-in concern directly, rather than defaulting to 'we have the engineers, so we should.'",
       successCriteria: [
-        "Prices Strapi's engineering time explicitly using the lesson's 0.25-0.5 FTE range, not a $0 assumption",
+        "Prices Strapi’s engineering time using estimated task hours and loaded labor rates",
         "Walks the decision tree using Five-Star's actual WordPress and staffing answers, not a generic default",
         "Checks whether the cost audit and the decision tree agree before finalizing the recommendation",
       ],

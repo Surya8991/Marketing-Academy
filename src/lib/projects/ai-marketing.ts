@@ -291,7 +291,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given three candidate paragraphs written for the same factual claim, apply the lesson's citation-trigger scoring (quotations, sourced statistics, primary citations, defined terms, structure) to correctly separate the version an AI assistant is likely to cite from versions that read fine to a human but carry zero citation signal.",
+        "Given three candidate paragraphs about the same claim, score each one for the presence of quotations, sourced numbers, primary references, definitions and a clear structure.",
       companyId: "ola-electric",
       scenario:
         "You're reviewing draft paragraphs for Ola Electric's blog before publish, specifically the EV range and battery-life claims that show up whenever someone asks ChatGPT or Perplexity about electric scooter range in India.",
@@ -312,7 +312,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "No numeric range or charge time appears anywhere, 'impressive range' and 'easily handles' are unquantified claims with nothing an AI model can extract as a citable fact.",
               severity: "critical",
               whyItMatters:
-                "Citation requires an extractable fact, a number, a named source, a direct answer. This paragraph has none of the five citation triggers the lesson scores.",
+                "An analyst needs a specific claim and a source they can inspect before using it as supporting evidence.",
               lessonRef: "Step 2: Write With Citation Triggers",
               owner: "you",
             },
@@ -321,13 +321,13 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "'Riders love how far it can go' is an unattributed opinion with no named source, survey, or reviewer behind it.",
               severity: "moderate",
               whyItMatters:
-                "Quotations from named experts or customers scored +27.2 points in the underlying study; an anonymous 'riders love' claim earns none of that lift.",
+                "A named and sourced quotation gives the reader something to check.",
               lessonRef: "Step 2: Write With Citation Triggers",
               owner: "you",
             },
           ],
           distractors: [
-            "It's from a brand's own blog, brand-authored content isn't automatically a defect, HubSpot and Notion both get cited from their own blogs elsewhere in this lesson.",
+            "A brand's own page may be appropriate evidence for a product specification if the page states the specification clearly.",
             "It mentions a specific product name (S1 Pro), naming the product is fine, the issue is the missing numbers and sourcing around it, not the naming.",
           ],
           partialCredit: true,
@@ -443,7 +443,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Why AI Citation Differs From SEO Rankings",
           lessonAnchor: "why-ai-citation-differs-from-seo-rankings",
           theoryRecap:
-            "The lesson's Leapd AI analysis found only 12% of AI-cited URLs rank in Google's top 10 for the same query, and a 2026 Semrush study found organic traffic predicts AI category ownership only 48.4% of the time. Ranking well on Google is not a proxy for getting cited by an AI assistant.",
+            "Search rankings and AI citations measure different things. Use the same prompts each time and record brand mentions, linked sources and visits separately. A high search position alone cannot tell you which page an assistant cited.",
           question:
             "Of these 10 category queries, Beyond Meat ranks Google top-10 for 7 of them but gets cited by at least one AI assistant for only 2. What does that 5-query gap tell you about where to focus first?",
           toolName: "Google Sheets",
@@ -956,7 +956,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Evaluate 5 core B2B SaaS marketing workflows across task boundedness, hallucination exposure, brand voice fragility, and compliance risk to determine which operations can be automated, which require human-in-the-loop validation, and which must remain strictly human-led.",
       companyId: "freshworks",
       scenario:
-        "You are a Senior Marketing Operations Lead at Freshworks (Nasdaq: FRSH). Following executive interest in generative AI adoption across product marketing, customer success, and demand generation, you have been tasked with auditing five active team workflows. With the team aiming to recover 6+ hours per week per marketer while safeguarding against costly brand hallucinations ($67.4B global business loss risk in 2024) and regulatory exposure, you need to establish clear deployment guardrails.",
+        "In this simulated Freshworks exercise, you are a marketing operations lead evaluating five workflows. The team sets a goal of saving six hours per marketer each week while reducing the risk of publishing incorrect claims or policies.",
       brief:
         "Audit five distinct marketing workflows against the lesson's 6-step playbook and failure modes. Classify each workflow's risk tier, identify specific hallucination triggers, define mandatory human checkpoints, and build an operational triage matrix in Google Sheets.",
       mode: "diagnostic",
@@ -1012,7 +1012,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Hallucination Risk & Factual Verification",
           lessonAnchor: "where-ai-reliably-fails",
           theoryRecap:
-            "The lesson highlights that AI reliably fails at accurate statistics, citations, quotes, and pricing policies, with hallucinations costing global businesses $67.4B in 2024 and leading models hallucinating on 15% to 27% of complex prompts.",
+            "Generated statistics, citations, quotes, and pricing policies need to be checked against their original sources. Review the impact of an inaccurate answer before deciding which work can be automated.",
           question:
             "Which of the candidate workflows carry direct legal, financial, or reputation risks if the model hallucinates a statistic, citation, or commercial commitment?",
           toolName: "Google Sheets",
@@ -1025,7 +1025,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Establish mandatory source-lookup protocols for any workflow touching numbers or policy rules",
           ],
           outputSample:
-            "HALLUCINATION RISK MATRIX:\n- Pricing/Refund Bot: CRITICAL RISK | Liability: Binding contract claims | Fact-Check: 100% hardcoded deterministic rules\n- Competitor Comparison Post: HIGH RISK | Liability: False advertising/defamation | Fact-Check: Manual verification of every feature claim against live competitor docs\n- Ad Copy Generation: LOW RISK | Liability: Disapproved ad | Fact-Check: Fast human scan against approved claim sheet\n- Case Study First Draft: MODERATE RISK | Liability: Client misquote | Fact-Check: Mandatory client approval and transcript cross-reference",
+            "HALLUCINATION RISK MATRIX:\n- Pricing/Refund Bot: CRITICAL | Risk: Incorrect policy commitment | Control: Approved policy and human escalation for exceptions\n- Competitor Comparison Post: HIGH | Risk: Incorrect feature claims | Control: Verify each claim against current competitor documentation\n- Ad Copy Generation: VARIES BY CLAIM | Risk: Unsupported ad claims | Control: Review against an approved claims sheet\n- Case Study First Draft: MODERATE | Risk: Customer misquote | Control: Verify against approved source material",
           healthy:
             "Workflows with factual claims require a human reviewer to open every primary source and verify numbers against internal source-of-truth documents.",
           unhealthy:
@@ -1450,7 +1450,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "The Constraint Prompt & Negative Rules",
           lessonAnchor: "3-the-constraint-prompt",
           theoryRecap:
-            "Pattern 3 teaches that restrictions and negative constraints force the model away from generic phrasing and improve output quality by up to 76% (MIT Sloan 2024).",
+            "Pattern 3 uses clear restrictions and style constraints to guide the first draft. Compare the results with the brief and have a reviewer check claims and tone.",
           question:
             "What brand background, product differentiators, and explicit negative constraints must be included in the Context block?",
           toolName: "Google Docs",
@@ -1483,7 +1483,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "The Few-Shot Prompt & Example Grounding",
           lessonAnchor: "4-the-few-shot-prompt",
           theoryRecap:
-            "Stanford NLP research (2024) shows that few-shot prompting (providing 2-3 concrete exemplars) improves output quality by 30-50% compared to zero-shot instructions.",
+            "A few examples can clarify desired tone or structure. Compare the output from the example-based prompt with the same prompt without examples using the same briefs.",
           question:
             "What exact task instructions and few-shot examples will demonstrate the target structure and tone?",
           toolName: "ChatGPT",
@@ -2374,7 +2374,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Map Internal Links with Embeddings",
           lessonAnchor: "stage-3-map-internal-links-with-embeddings",
           theoryRecap:
-            "The lesson highlights that embeddings-based internal linking maps semantic relationships using vector similarity. RVshare achieved a 47% traffic lift and 237% more Googlebot crawls by using AI to distribute internal links to semantically relevant supporting pages.",
+            "Semantic similarity can help identify possible links for editorial review. Similar AI's published case tested increasing links to pages selected by revenue per session, in one site and market.",
           question:
             "In this 10-page Squarespace cluster, which high-similarity page pairs (>0.80 cosine similarity) currently have zero internal links connecting them?",
           toolName: "Google Sheets",
@@ -3764,7 +3764,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Visual search optimization for product images",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "Google Lens processes 20 billion visual searches a month, 20% of them shopping queries, roughly 4 billion monthly image-based purchase intents that a keyword-only brand never sees.",
+            "In October 2024 Google reported nearly 20 billion monthly Lens searches, 20% related to shopping. The figures count searches rather than purchases or shoppers.",
           question:
             "Given 15 product-listing images from TBO Tek's B2B travel marketplace, which ones lack the alt text and structured data a visual search engine needs to surface them?",
           toolName: "ChatGPT",
@@ -4085,7 +4085,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
               defect: "Headline reads 'FREE DELVIERY' instead of 'FREE DELIVERY', a transposed-letter typo",
               severity: "critical",
               whyItMatters:
-                "A misspelled headline word is the most visible trust-breaking error a brand can publish; the lesson's baseline is 2-4 wrong characters per 60 words, so a full-character proofread pass is a mandatory gate, not an occasional annoyance.",
+                "A misspelled headline is easy to see once published. Proofread generated lettering against the approved copy and use editable text when precision matters.",
               lessonRef: "The Problem Nobody Warns You About",
               owner: "you",
             },
@@ -4306,11 +4306,11 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a paid media analyst supporting Sea Limited's Shopee regional growth team, reviewing a Performance Max asset group before it goes live next week.",
       brief:
-        "Check the headline, description, image, and video asset counts against the lesson's minimums, then check the daily budget against the 50-conversions-in-7-days learning-phase requirement. Flag every gap and the specific fix.",
+        "Check the inventory against Google’s current asset specifications, then calculate whether the proposed budget can support the exercise target of 50 conversions in 7 days. Flag each gap and the information you’d need before approving launch.",
       mode: "diagnostic",
       conceptsCovered: [
         "Performance Max minimum creative input requirements",
-        "Learning-phase budget math (50 conversions in 7 days)",
+        "Projecting weekly conversions at a target CPA",
       ],
       steps: [
         {
@@ -4318,21 +4318,21 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Performance Max minimum creative input requirements",
           lessonAnchor: "step-4-platform-ai-performance-max-and-advantage",
           theoryRecap:
-            "PMax needs at least 5 headlines (up to 15), 5 descriptions (up to 4), 3-5 images in multiple aspect ratios, and 1-2 video assets, or Google auto-generates a generic video.",
+            "Google lists 3–15 headlines and 2–5 descriptions, and specifies required image and logo formats. An uploaded video is recommended. Google may generate one from existing assets if you supply none.",
           question:
-            "The asset group export shows 3 headlines, 6 descriptions, 4 images, and 0 video assets. Which requirement fails, and what happens if this launches as-is?",
+            "The asset group export shows 3 headlines, 6 descriptions, 4 images, and 0 video assets. Which count falls outside the allowed range, what would you need to check about the images, and what may Google do without video?",
           toolName: "Google Sheets",
           where: "Import the asset group export, one row per asset type with a count column.",
           procedure: [
-            "Import the export and add a 'minimum required' column next to the actual count for each asset type",
-            "Flag any row where actual count is below minimum",
+            "Import the export and record the allowed ranges, required asset formats and recommended optional assets",
+            "Flag counts outside allowed ranges and any required formats missing from the export",
             "For the video row specifically, note what happens when the count is 0",
             "Write one fix instruction per flagged row",
           ],
           outputSample:
-            "ASSET GROUP AUDIT\n\nHeadlines: 3 / min 5 — FAIL, write 2 more distinct headlines\nDescriptions: 6 / min 5 — PASS\nImages: 4 / min 3 — PASS\nVideo: 0 / min 1 — FAIL, Google will auto-generate a generic video if this ships as-is",
+            "ASSET GROUP AUDIT\n\nHeadlines: 3 / range 3–15 — meets count\nDescriptions: 6 / range 2–5 — remove at least 1\nImages: 4 total — confirm required landscape and square formats and square logo\nVideo: 0 uploaded — optional; Google may generate one",
           healthy: "Every asset type meets or exceeds its minimum before the campaign is approved to launch.",
-          unhealthy: "Launching with 0 video assets and letting Google's auto-generated video represent the brand.",
+          unhealthy: "Approving the export without checking required formats or reviewing the option to upload a branded video.",
           interpret:
             "PMax optimizes delivery of whatever creative it's given; it does not fix a weak or missing input, so the audit has to happen before launch, not after performance drops.",
           soWhat: [
@@ -4346,30 +4346,30 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-learning-phase-budget-math",
-          concept: "Learning-phase budget math (50 conversions in 7 days)",
-          lessonAnchor: "meta-advantage",
+          concept: "Projecting weekly conversions at a target CPA",
+          lessonAnchor: "google-performance-max",
           theoryRecap:
-            "The learning phase requires roughly 50 conversion events in 7 days; if the daily budget cannot generate that volume at the target CPA, the algorithm never optimizes.",
+            "For this exercise use a planning target of 50 conversions in seven days. Weekly budget divided by assumed CPA gives a projection subject to actual CPA and demand.",
           question:
-            "Target CPA is $8. The proposed daily budget is $40/day ($280/week). Does this campaign exit the learning phase on schedule?",
+            "Target CPA is $8. The proposed daily budget is $40/day ($280/week). Does this budget meet the exercise target at the assumed CPA?",
           toolName: "Google Sheets",
           where: "The same sheet, a second tab for the budget math.",
           procedure: [
             "Divide weekly budget by target CPA to get projected weekly conversions",
-            "Compare projected conversions against the 50-conversion learning-phase target",
+            "Compare projected conversions against the exercise target of 50 conversions",
             "If short, calculate the daily budget needed to hit 50 conversions in 7 days at the same target CPA",
             "Write the specific budget change as the fix",
           ],
           outputSample:
-            "LEARNING PHASE BUDGET CHECK\n\n$280/week ÷ $8 target CPA = 35 projected conversions/week\n35 < 50 required — FAIL, underfunded\nFix: raise to $57/day ($400/week) to reach 50 conversions in 7 days at the same target CPA",
+            "WEEKLY BUDGET CHECK\n\n$280/week ÷ $8 target CPA = 35 projected conversions/week\n35 falls short of the exercise target of 50\nBudget for the target: $400/week or at least $57.15/day at the assumed CPA",
           healthy: "Weekly budget divided by target CPA meets or exceeds 50 projected conversions before launch.",
-          unhealthy: "Launching at $40/day, watching the learning phase stall for weeks, and blaming the algorithm instead of the budget.",
+          unhealthy: "Treating 50 weekly conversions as guaranteed when actual CPA and demand can change.",
           interpret:
-            "Underfunding the learning phase is the single most common reason PMax and Advantage+ campaigns underperform, and it's a budget problem, not a targeting or creative problem.",
+            "Use the projection as a planning check. Compare actual CPA, delivery and tracking with your assumptions before making a budget change.",
           soWhat: [
             {
               symptom: "Projected weekly conversions fall short of 50",
-              action: "Raise the daily budget to close the gap for at least the first 2 weeks, then re-evaluate",
+              action: "Check the CPA assumption, then increase budget only if the economics support the exercise target",
               effort: "30 min",
             },
           ],
@@ -4389,12 +4389,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A go/no-go audit memo listing every PMax input gap and the exact budget change needed to complete the learning phase in 7 days.",
+        "A go/no-go audit memo listing every PMax input gap and the budget implied by the exercise target at the assumed CPA.",
       sampleOutput:
-        "HelloFresh Shopping campaign — PMax audit memo (excerpt)\n\nHeadlines: 7 / min 5 — PASS\nVideo: 1 / min 1 — PASS\nBudget: $60/day ÷ $12 target CPA = 35 conversions/week — FAIL, underfunded\nFix: raise to $86/day for weeks 1-2 to reach 50 conversions in 7 days, then reassess against actual CPA.",
+        "HelloFresh Shopping campaign — PMax audit memo (excerpt)\n\nHeadlines: 7 / range 3–15 — meets count\nVideo: 1 / optional — uploaded\nBudget: $420/week ÷ $12 target CPA = 35 projected conversions/week, short of 50\nPlanning option: $600/week (about $86/day) at the assumed CPA. Check the actual CPA before scaling.",
       successCriteria: [
         "Correctly flags every asset type below its minimum",
-        "Correctly computes whether the proposed budget clears 50 conversions in 7 days at the stated target CPA",
+        "Correctly computes whether the proposed budget supports the exercise target of 50 conversions in 7 days at the stated CPA",
         "States a specific numeric fix, not a vague 'increase budget' recommendation",
       ],
       portfolioReady: true,
@@ -4428,8 +4428,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Learning-phase budget funding",
           lessonAnchor: "meta-advantage",
           situation:
-            "Day 7 of launch. The dashboard shows 31 conversions logged against the 50-conversion learning-phase target, on a $220 electronics accessory.",
-          dashboard: "Conversions: 31/50 | Daily budget: $35 | CPA so far: $19 | Learning phase: not exited",
+            "Day 7 of launch. The dashboard shows 31 conversions logged against the simulation’s 50-conversion planning target, on a $220 electronics accessory.",
+          dashboard: "Conversions: 31/50 | Daily budget: $35 | Average CPA so far: $7.90 | Learning phase: not exited",
           spendToDate: "$245",
           budgetRemaining: "$4,755 of $5,000 campaign budget",
           decision: {
@@ -4440,8 +4440,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Double the daily budget to $70/day for week 2",
                 verdict: "optimal",
                 outcome:
-                  "Week 2 spend of roughly $490 pushes total conversions past 50 by day 10; the campaign formally exits the learning phase and the algorithm starts optimizing placement and audience automatically.",
-                why: "The lesson's rule is direct: if the daily budget cannot generate 50 conversions in 7 days, the algorithm never optimizes, so funding the exit is the highest-leverage move available.",
+                  "In this simulation, the additional week 2 budget helps the ad set reach its planning target. Your next check is whether CPA and delivery remain within the campaign targets.",
+                why: "At the observed CPA, additional budget can buy more opportunities if demand and CPA hold. Learning can continue before the ad set reaches any particular event count.",
                 lessonRef: "Step 4, Platform AI: Performance Max and Advantage+",
                 nextStageId: "week-2-optimization",
               },
@@ -5435,7 +5435,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           outputSample: "AUDIT FINDING 2\nStep: Trigger-to-send pipeline\nGap: No daily send cap; no audience-size checkpoint\nFix: Add 5,000/day hard cap; require marketer sign-off before any send over 10,000 recipients; log every send action",
           healthy: "The rewritten spec has a hard send cap and a named approval step before any large-audience send.",
           unhealthy: "The workflow can send to the entire CRM list overnight with no human ever reviewing volume or targeting.",
-          interpret: "A 45% executive-reported barrier to agent adoption is lack of visibility into agent decisions; a spend or reach cap plus a log is the minimum fix for that visibility gap.",
+          interpret: "For a spend or reach limit to be useful, record the proposed action, who approved it, the amount consumed and what happens when the limit is reached.",
           soWhat: [
             { symptom: "Agent workflow can send to an unbounded audience with no review", action: "Add a hard daily cap and a mandatory approval step above a defined audience size", effort: "30 min" },
           ],
@@ -5517,7 +5517,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Specifying a structured output format the next node can parse",
           lessonAnchor: "what-an-llm-node-actually-does",
           theoryRecap:
-            "Structured output modes constrain the model to return valid JSON matching a schema, guaranteeing the field names and types the next node expects, instead of a paragraph you have to regex apart.",
+            "A supported JSON schema constrains completed, non-refusal output. Handle incomplete results and refusals, and verify meaning separately.",
           question:
             "The Slack-posting node downstream needs a category string and a numeric quantity field. Write the JSON schema the LLM node should be told to return.",
           toolName: "Zapier",
@@ -5599,7 +5599,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Keeping a human approval step on anything that sends, publishes, or routes to someone outside the team",
           lessonAnchor: "building-this-without-breaking-things",
           theoryRecap:
-            "The lesson's guardrail is explicit: keep a human approval step on anything that sends, publishes, or routes to a person outside your team, at least until accuracy is verified on 50+ real runs.",
+            "Use human review for consequential external actions and define the evidence needed to approve them.",
           question:
             "The diagram shows: form submitted -> LLM drafts a reply -> reply auto-sends via email, no approval node anywhere. Where does the fix go, and what does it change?",
           toolName: "n8n",
@@ -6851,14 +6851,14 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Social ad copy: \"'Five-Star Finance got me my loan in 24 hours, no paperwork hassle at all!' - Rajesh K., Coimbatore\" (No disclosure that the testimonial was AI-generated based on aggregated customer feedback themes, not an actual quoted customer.)",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This testimonial ad is scheduled for a paid social campaign. What defect(s) does it have under Stage 4's disclosure rules?",
+            "What is misleading about presenting this synthetic composite as a named customer’s testimonial, and what should the reviewer do?",
           answerKey: [
             {
               defect:
-                "The testimonial is presented as a real customer quote with a name and location but was AI-synthesized from aggregated feedback themes, with no AI disclosure, this is precisely what the FTC's 2026 rules prohibit: AI-generated testimonials must be labeled as such even if the underlying sentiment reflects real feedback.",
+                "The quotation invents a named customer and a firsthand loan experience. Remove the fabricated testimonial and use a verified quote with permission or a substantiated summary of customer feedback.",
               severity: "critical",
               whyItMatters:
-                "Penalties run up to $53,088 per violation, and each undisclosed ad impression can count as a separate violation, a single campaign could carry significant exposure.",
+                "The FTC’s Consumer Reviews and Testimonials Rule addresses fake or false testimonials. A label alone does not turn this invented customer statement into a verified experience.",
               lessonRef: "stage-4-disclosure",
               owner: "developer",
             },
@@ -6912,7 +6912,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Go Digit General Insurance, AI-output review log (excerpt)\n\nSpecimen: Claims chatbot response guaranteeing a payout amount before adjuster review\nVerdict: FAIL, critical\nDefect: States a specific payout figure as guaranteed before assessment is complete, mirrors the Air Canada liability pattern\n\nSpecimen: AI-drafted policy-comparison blog post, disclosed AI-assistance byline, hedged claims\nVerdict: PASS\nNote: Disclosure present, claims appropriately hedged, no fabricated statistics",
       successCriteria: [
         "Correctly identifies the chatbot's guaranteed-rate claim as a critical liability defect",
-        "Correctly identifies the undisclosed AI testimonial as a disclosure violation",
+        "Identifies the fabricated customer experience and replaces it with a substantiated statement or a verified testimonial",
         "Correctly passes the third specimen instead of over-flagging appropriately hedged, disclosed content",
       ],
       portfolioReady: true,
@@ -7017,7 +7017,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A pillar-by-pillar audit table (Present/Vague/Missing) plus a rewritten review-gate clause with a named role, checklist reference, and risk tiering.",
       sampleOutput:
-        "Utkarsh Small Finance Bank, draft AI policy audit (excerpt)\n\nPillar 4, disclosure triggers: MISSING. Draft never states when or how AI-use must be disclosed to customers. Recommend adding: 'Any AI-generated testimonial, chatbot response, or synthetic media must carry a visible AI-use disclosure per FTC and EU AI Act Article 50 requirements.'\n\nReview gate: Original line 'content gets reviewed' rewritten to name a Compliance Marketing Lead as owner and reference the 5-item fact-audit checklist for all customer-facing claims.",
+        "Utkarsh Small Finance Bank, draft AI policy audit (excerpt)\n\nPillar 4, disclosure triggers: MISSING. Assign an owner to verify disclosure obligations for each use, audience and platform. Remove fabricated customer testimonials. Document which disclosures apply to chatbot interactions or synthetic media and where they must appear.\n\nReview gate: Assign the compliance lead to verify factual claims before customer-facing publication.",
       successCriteria: [
         "Correctly marks at least 2 of the 5 governance pillars as Vague or Missing with a specific reason",
         "Rewrites the review-gate clause to include a named role, the fact-audit checklist, and risk-tiered depth",
@@ -7123,7 +7123,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Mapping documents to roles before building retrieval-layer access control",
           lessonAnchor: "data-governance-and-access-control",
           theoryRecap:
-            "The lesson's governance section says RBAC has to sit at the retrieval layer, not just the app layer, so the AI itself only searches documents a given user is cleared to see, and that unrestricted retrieval is the top cited barrier to broader AI adoption at 73% of enterprises.",
+            "The lesson’s governance section recommends restricting retrieval to documents the requesting user is authorized to read and testing the policy with different roles.",
           question:
             "Given four document categories (public case studies, current pricing sheets, unreleased product roadmaps, internal sales scripts) and three roles (content marketer, sales rep, marketing lead), who gets retrieval access to what?",
           toolName: "Notion",
@@ -7535,7 +7535,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Formatting fine-tuning data as input/output pairs",
           lessonAnchor: "the-fine-tuning-data-pipeline",
           theoryRecap:
-            "The lesson specifies fine-tuning needs input/output pairs (a prompt paired with the exact on-brand response), 50-200 words per output, then a shuffle and a 10-20% eval reserve so you can test whether the model actually learned anything.",
+            "Pair each prompt with the response you want. Keep related examples together when you split the data, so the evaluation includes genuinely new requests. This eight-row exercise practices data preparation only.",
           question:
             "Turn the 8 kept samples into input/output pairs, then decide which samples go into the eval set instead of training.",
           toolName: "Google Sheets",
@@ -7544,7 +7544,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Write a realistic instruction prompt for each kept sample (e.g. 'Write a tasting note for a Shiraz release')",
             "Paste the approved copy as the output_text for that row",
             "Randomize row order (avoid grouping all tasting notes together, which would bias early training)",
-            "Assign 1 of the 8 rows (12.5%, inside the lesson's 10-20% range) to eval, the other 7 to train",
+            "For this exercise, reserve one independent example for evaluation and label the remaining seven as training candidates.",
           ],
           outputSample:
             "Sula fine-tuning pairs (excerpt, post-shuffle)\n\n" +
@@ -7560,14 +7560,14 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "EVAL (held out, 1 of 8)\n" +
             "  input: \"Write a landing page snippet for the wine club.\"\n" +
             "  output: \"Six bottles, four seasons, one story each. Join the club, skip the guesswork.\"",
-          healthy: "7 rows in train, 1 in eval, each row a complete input/output pair, order randomized.",
+          healthy: "Each prompt has a complete target response. The held-out row has no close duplicate among the seven candidates.",
           unhealthy: "Skipping the eval split entirely and training on all 8 rows, leaving no way to check afterward whether the fine-tune actually generalized.",
           interpret:
-            "The eval row is deliberately never shown to the model during training. If the fine-tuned model can write a convincing wine-club snippet on a topic it never saw, that's evidence the fine-tune learned Sula's voice, not just memorized 7 sentences.",
+            "One held-out row can reveal a failure, but it cannot establish that a model generalizes. Check the provider’s training requirements and prepare a larger evaluation covering different tasks before training.",
           soWhat: [
             {
               symptom: "No way to tell if the fine-tune actually worked after training finishes",
-              action: "Reserve 10-20% of pairs as an untouched eval set before training starts, never after",
+              action: "Set aside representative evaluation requests and their close variants before training.",
               effort: "5 min",
             },
           ],
@@ -7597,7 +7597,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Correctly separates approved, intentional samples from experiments/duplicates/unapproved drafts",
         "Every kept sample is reshaped into a complete input/output pair",
-        "An eval split is reserved and excluded from training, matching the lesson's 10-20% range",
+        "Keeps the held-out example separate and explains why one result cannot establish quality across tasks.",
       ],
       portfolioReady: true,
     },
@@ -8094,7 +8094,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Given a data-grounded synthetic persona's simulated reactions to three subject lines, forecast which line is safest to send to a real list and identify which of the lesson's hard limits still apply before trusting the result.",
       companyId: "five-star-business-finance",
       scenario:
-        "You're the marketing analyst at Five-Star Business Finance, the Chennai-based MSME secured-lending NBFC, launching a new working-capital loan product to its existing small-business customer base. You built a synthetic persona from 40 support-ticket transcripts and 15 renewal-call notes, and asked it to react to three subject line candidates before the real send to 60,000 borrowers.",
+        "In this fictional exercise, use a synthetic profile of an existing borrower to review three subject lines. Base the profile on invented constraints. Test comprehension with real participants before a wider send.",
       brief:
         "Read the persona's synthetic reactions, forecast which subject line the real list is least likely to flag as spam or confusing, and name the one thing the synthetic test cannot tell you.",
       mode: "diagnostic",
@@ -8176,7 +8176,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're the marketing analyst at Concord Biotech, the Ahmedabad-founded fermentation-based API manufacturer, three weeks after testing a new value proposition against a synthetic 'R&D Director evaluating a new API supplier' persona. A real 8-account customer survey has just come back, and you need to decide whether the synthetic panel is trustworthy enough to run solo on the next three campaigns.",
       brief:
-        "Score the synthetic-vs-real agreement rate against the industry benchmark cited in the lesson, and recommend scale-up, re-grounding, or another real round.",
+        "Report the agreement count, describe disagreements and propose a follow-up check.",
       mode: "calibration",
       conceptsCovered: [
         "Validating synthetic feedback against a real benchmark before scaling trust in it",
@@ -8187,24 +8187,24 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Validating synthetic feedback against a real benchmark before scaling trust in it",
           lessonAnchor: "when-to-trust-synthetic-feedback-vs-when-to-run-real-research",
           theoryRecap:
-            "The lesson's hybrid workflow is explicit: start with synthetic testing to iterate fast, then run one small real validation round and compare, if synthetic and real feedback align you've validated the setup; if they diverge wildly, the personas need more grounding data before you scale.",
+            "Compare independent responses under a predefined rule and examine disagreements before relying on a simulation.",
           question:
-            "6 of 8 synthetic predictions matched what the real survey respondents actually said (75% agreement). One platform in this lesson claims a 78% correlation benchmark from its own validation study. Does 75% clear the bar to trust this persona for the next three campaigns solo?",
+            "Six of eight simulated answers matched the human responses. What did the two disagreements concern, and what should the team test next?",
           toolName: "Google Sheets",
           where: "Build a two-column comparison table (synthetic prediction vs. real answer) and a match/mismatch flag column.",
           procedure: [
             "List the 8 questions asked, with the synthetic persona's predicted top objection in column B and the real survey respondent's actual top objection in column C",
             "Flag each row MATCH or MISMATCH in column D",
             "Calculate the percentage of MATCH rows (=COUNTIF(D:D,\"MATCH\")/8)",
-            "Compare the calculated rate against the 78% benchmark the lesson cites for a mature synthetic-testing platform",
+            "Report the match count and denominator. Explain why agreement on eight questions cannot establish a sales forecast.",
             "Read the 2 mismatched rows for a pattern, not just a number",
           ],
           outputSample:
             "Synthetic vs. real, 8-question comparison (Concord Biotech, R&D Director persona)\n\n1. Top switching objection: synthetic=\"regulatory filing continuity\" real=\"regulatory filing continuity\" MATCH\n2. Price sensitivity: synthetic=\"moderate, tied to volume\" real=\"moderate, tied to volume\" MATCH\n3. Preferred contact channel: synthetic=\"technical webinar\" real=\"in-person plant audit\" MISMATCH\n4. Sample-review timeline: synthetic=\"2 weeks acceptable\" real=\"2 weeks acceptable\" MATCH\n5. Compliance documentation priority: synthetic=\"DMF status first\" real=\"DMF status first\" MATCH\n6. Emotional response to new-vendor risk: synthetic=\"neutral, data-driven\" real=\"cautious, wants a plant visit\" MISMATCH\n7. Contract length preference: synthetic=\"annual\" real=\"annual\" MATCH\n8. Deal-breaker: synthetic=\"missed regulatory deadline\" real=\"missed regulatory deadline\" MATCH\n\nAgreement: 6/8 = 75%. Both mismatches involve in-person, sensory trust signals (plant visits, audits), not documented in the persona's training data.",
-          healthy: "75% agreement, below the 78% benchmark, with mismatches concentrated in exactly the emotional/sensory category the lesson already flags as a synthetic-testing blind spot.",
+          healthy: "Report six matches among eight questions. The two mismatches concerned in-person contact and deserve a follow-up.",
           unhealthy: "Treating 75% as 'close enough' and running the next three campaigns on synthetic feedback alone with no real check.",
           interpret:
-            "A below-benchmark agreement rate with mismatches clustered in one known blind spot is a specific, fixable gap, not a reason to abandon synthetic testing entirely.",
+            "Investigate the disagreements and test the revised prompt against new human responses.",
           soWhat: [
             {
               symptom: "Team wants to skip the next real validation round to save two weeks",
@@ -8234,12 +8234,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         ],
         paid: [],
       },
-      deliverable: "A calibration memo stating the measured agreement rate against the cited benchmark, the pattern in the mismatches, and a scale-up-or-revalidate recommendation.",
+      deliverable: "A calibration memo with the observed match count, disagreements and the next validation step.",
       sampleOutput:
-        "Five-Star Business Finance, calibration memo (excerpt)\n\nAgreement rate: 7/8 = 87.5% vs. 78% platform benchmark. Persona cleared the threshold.\n\nRecommendation: Scale this persona to the next two campaign tests without a real validation round; re-check calibration again after the third campaign.",
+        "Practice calibration memo\nSeven of eight answers matched (87.5%). Review the disagreement, then check the revised profile against new participants before extending its use.",
       successCriteria: [
         "Correctly calculates the agreement rate from the comparison table",
-        "Compares the calculated rate against the lesson's cited benchmark rather than judging it in isolation",
+        "Reports the denominator and distinguishes agreement from correlation",
         "Recommendation follows from where the mismatches cluster, not just the raw percentage",
       ],
       portfolioReady: true,
@@ -8956,12 +8956,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a synthetic list of 10 active pricing rules from a mattress ecommerce pricing engine, classify each as aggregate-market signal or individual-profile signal, per the lesson's regulatory line, and apply the disclosure test.",
+        "Classify 10 fictional pricing rules by their data inputs and identify offers that need a disclosure or other compliance review before launch.",
       companyId: "casper-sleep",
       scenario:
-        "Casper Sleep's growth team is reviewing its AI pricing engine's active rule set ahead of a compliance review, after the Delta and Instacart headlines put legal on edge.",
+        "In a fictional Casper Sleep exercise, review inventory-based and shopper-specific pricing rules before a compliance review.",
       brief:
-        "Classify all 10 rules as aggregate or individual-profile signals, flag which would fail the lesson's disclosure test, and recommend which to keep, disclose, or kill.",
+        "For each rule, record whether it uses market conditions, individual data or both. Document any disclosure requirement and recommend whether to proceed, pause or redesign.",
       mode: "diagnostic",
       conceptsCovered: [
         "Classifying a pricing rule as aggregate market signal vs individual profile",
@@ -8972,7 +8972,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Classifying a pricing rule as aggregate market signal vs individual profile",
           lessonAnchor: "the-regulatory-and-backlash-risk",
           theoryRecap:
-            "The lesson draws one legal line: adjusting price on market-wide signals (inventory, competitor price, time of day) is standard and unrestricted; adjusting price on who the specific person is (device, browsing history, inferred income) is what the FTC calls surveillance pricing.",
+            "New York’s GBS § 349-a addresses certain personalized algorithmic price offers made to consumers in New York. It focuses on the use of personal data to set price and has specific statutory exceptions.",
           question:
             "Rule 4 raises price 8% when a shopper's device is flagged high-income by a third-party data broker. Rule 7 raises price 8% when warehouse inventory for that mattress model drops below 50 units. Same 8%, same trigger size, different legal risk. Why?",
           toolName: "Google Sheets",
@@ -8980,19 +8980,19 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "List all 10 active pricing rules with their plain-language trigger description.",
             "For each rule, ask: does the trigger depend on market conditions (inventory, competitor price, season) or on data about a specific shopper (device, location, browsing, inferred income)?",
-            "Classify each rule Aggregate or Individual-Profile based on that single test.",
-            "For every Individual-Profile rule, apply the disclosure test: would a visible 'this price was personalized' label change the offer's economics?",
-            "Recommend Keep for Aggregate rules, Disclose-or-Kill for any Individual-Profile rule that fails the disclosure test.",
+            "Record whether each rule uses only aggregate data or includes individual data. Flag mixed rules for review.",
+            "For each rule using individual data, document the audience, what sets the price and any applicable statutory exception. Check the required wording and placement for covered New York offers.",
+            "If the label is required, include it regardless of the predicted effect on conversion. Pause unreviewed offers and evaluate other obligations for all rules.",
           ],
           outputSample:
-            "Casper pricing rule audit (excerpt)\n\nRule 4: +8% when device flagged high-income by data broker\n  Classification: Individual-Profile\n  Disclosure test: FAILS, conversion drops if shopper sees why price is higher\n  Recommendation: KILL\n\nRule 7: +8% when warehouse inventory drops below 50 units\n  Classification: Aggregate\n  Disclosure test: N/A, no personal data used\n  Recommendation: KEEP",
+            "Fictional Casper pricing-rule audit\n\nRule 4: +8% when a data broker flags the shopper’s device as high-income. Individual data. Pause for privacy, fairness and disclosure review.\n\nRule 7: +8% when inventory drops below 50 units. Aggregate inventory only. Review ordinary pricing requirements before launch.",
           healthy: "Two rules with an identical 8% price move classified differently, correctly, because the trigger data source differs.",
           unhealthy: "Classifying by price-change size instead of by what data triggers the change.",
-          interpret: "The legal line is about the input signal, not the output price or its size.",
+          interpret: "The two rules change price by the same amount. Their inputs differ, which matters when checking whether personalized-pricing disclosure rules apply.",
           soWhat: [
             {
               symptom: "A rule using device or location data is left active because 'the increase is small'",
-              action: "Reclassify by trigger type, not by the size of the price change, then apply the disclosure test",
+              action: "Document the data used and the affected audience, then check the applicable disclosure requirements before launch",
               effort: "30 min",
             },
           ],
@@ -9004,7 +9004,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Google Sheets",
             role: "Classify and score all 10 rules",
-            why: "Free, tabular, sufficient for a 10-row legal classification exercise",
+            why: "Free, tabular, and sufficient to document a review of ten fictional pricing rules",
             required: true,
             lastVerified: "2026-08",
           },
@@ -9012,13 +9012,13 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A pricing rule audit memo classifying all 10 rules as Aggregate or Individual-Profile, with a Keep/Disclose/Kill recommendation for each.",
+        "A memo classifying all ten rules, recording disclosure requirements where established, and recommending whether to proceed, pause or redesign.",
       sampleOutput:
-        "Robinhood, Gold subscription pricing rule audit (excerpt)\n\nRule 2: 20% discount shown after 3rd cart abandonment on Gold signup\n  Classification: Individual-Profile (based on this user's own behavior history)\n  Disclosure test: PASSES, a visible 'loyalty discount' label doesn't hurt conversion\n  Recommendation: KEEP, discounting down from a public price is the safe direction\n\nRule 9: Price shown 6% higher for users on iOS vs Android\n  Classification: Individual-Profile (device-based)\n  Disclosure test: FAILS\n  Recommendation: KILL",
+        "Fictional pricing audit\n\nRule 2: A 20% discount is triggered by a shopper’s cart history. Individual data. Pause to verify disclosure requirements and whether an exception applies.\n\nRule 9: A 6% price increase is triggered by the shopper’s device. Individual data. Pause for privacy, fairness and disclosure review.",
       successCriteria: [
         "Classifies all 10 rules correctly as Aggregate or Individual-Profile based on trigger data, not price size",
-        "Applies the disclosure test to every Individual-Profile rule",
-        "Reaches a Keep/Disclose/Kill call for each",
+        "Separately assesses disclosure requirements and the commercial effect of displaying a label",
+        "Recommends proceeding, pausing or redesigning each fictional offer and explains the reason",
       ],
       portfolioReady: true,
     },
@@ -9035,7 +9035,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "Robinhood's growth team has built a model that predicts which free-tier users are most price-sensitive and can serve them a personalized Robinhood Gold trial discount. Legal, growth, and comms all have a stake in how it ships.",
       brief:
-        "At each stage, pick the option that best balances conversion lift against the lesson's aggregate-vs-individual line and disclosure test, not the option with the highest modeled lift.",
+        "At each stage, assess applicable requirements before weighing modeled conversion lift. Treat scenario figures as assumptions.",
       mode: "simulation",
       conceptsCovered: [
         "Choosing aggregate vs individual signals to feed a personalized pricing model",
@@ -9100,7 +9100,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           situation:
             "The chosen model is built. Comms asks: if the discount showed a visible 'this offer was personalized for you' label, would conversion hold?",
           dashboard:
-            "A/B test with the label present: conversion lift drops to roughly half the modeled figure. Without the label: full modeled lift, no disclosure.",
+            "The model estimates half as much lift with a visible label. Use the unlabeled estimate only as a scenario comparison. Confirm the required wording and placement before any live test.",
           spendToDate: "$65,000 of the $180,000 engineering budget",
           budgetRemaining: "$115,000",
           decision: {
@@ -9111,8 +9111,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Ship without the disclosure label to protect full lift",
                 verdict: "costly",
                 outcome:
-                  "Full lift short-term, but this is precisely the lesson's disclosure-test failure condition, the offer depends on the customer not knowing.",
-                why: "If the honest explanation would embarrass the company in a Senate letter, that is the letter waiting to happen.",
+                  "If the offer requires a disclosure, omitting it creates a compliance problem even if the model predicts more conversions.",
+                why: "Commercial projections do not determine whether the statutory disclosure applies.",
                 lessonRef: "A Practical Line for Marketers to Hold, the disclosure test",
                 nextStageId: "stage-3-launch-decision",
               },
@@ -9121,8 +9121,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Ship with the disclosure label and accept the lower lift",
                 verdict: "optimal",
                 outcome:
-                  "Half the modeled lift, but the offer is now legally and reputationally defensible, and New York's disclosure law already requires this label for New York users regardless.",
-                why: "Building compliance in from the start avoids a costlier retrofit once more states pass similar laws.",
+                  "For a covered New York offer, use the mandated wording and placement. The modeled lift is lower, and the offer still needs review for other applicable requirements.",
+                why: "Verify the disclosure and data handling before publishing or testing with consumers.",
                 lessonRef: "A Practical Line for Marketers to Hold, New York's Algorithmic Pricing Disclosure Act",
                 nextStageId: "stage-3-launch-decision",
               },
@@ -9131,9 +9131,9 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Redesign as a plain loyalty-tier discount instead of a modeled personalized offer",
                 verdict: "acceptable",
                 outcome:
-                  "Sacrifices most of the personalization lift, but converts the whole feature into an ordinary loyalty discount that never needed a disclosure label in the first place.",
-                why: "Removes the regulatory question entirely, at the cost of most of the original business case for building the model.",
-                lessonRef: "A Practical Line for Marketers to Hold, discounting down from a public price",
+                  "A public offer that uses no shopper-specific data to set price changes the analysis. Check the data use and applicable rules before calling any loyalty offer exempt.",
+                why: "A redesign can simplify how prices are set. Recheck the revised offer before launch.",
+                lessonRef: "The Regulatory and Backlash Risk, check the disclosure scope and exceptions",
                 nextStageId: "stage-3-launch-decision",
               },
             ],
@@ -9179,8 +9179,8 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 label: "Delay launch pending outside legal review of the New York disclosure requirements",
                 verdict: "costly",
                 outcome:
-                  "Zero risk, zero revenue impact, and after already following the lesson's own framework (aggregate-leaning signals, disclosed label), further delay has diminishing legal value.",
-                why: "The framework was already applied correctly at stages 1 and 2; an indefinite delay past that point is caution without a specific open question to resolve.",
+                  "The launch waits while counsel resolves the specific questions about the audience, data use, exceptions and disclosure placement.",
+                why: "Define which issues are open and what would allow a pilot after review.",
                 lessonRef: "The Regulatory and Backlash Risk, New York's Algorithmic Pricing Disclosure Act",
                 nextStageId: "end",
               },
@@ -9212,11 +9212,11 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 3-stage decision log recording the chosen option, verdict, and reasoning at each stage, ending in a specific launch recommendation (scale, percentage, and monitoring window).",
       sampleOutput:
-        "Casper Sleep, personalized-offer launch decision log (excerpt)\n\nStage 1: Signal selection -> Chose loyalty tier + engagement (+6% modeled lift), rejected device/location/browsing despite higher lift\nStage 2: Disclosure test -> Ship with visible label, accepted lift drop to roughly half\nStage 3: Launch call -> 10% rollout, 4-week monitoring window before scaling\n\nRecommendation to leadership: Launch limited, disclosed, and monitored. Full-scale undisclosed launch was rejected at every stage it was offered.",
+        "Fictional launch decision log\n\nStage 1: Compare aggregate and individual signals.\nStage 2: Check whether New York’s rule applies and use the prescribed disclosure for a covered offer.\nStage 3: Run a limited pilot only after review and monitor support and conversion.",
       successCriteria: [
         "Chooses the optimal-verdict option at least twice across the 3 stages",
         "Final recommendation includes a specific rollout percentage and monitoring window, not just 'launch' or 'don't launch'",
-        "Reasoning at each stage references the lesson's aggregate-vs-individual line or disclosure test by name",
+        "Documents the data inputs, disclosure decision and conditions for a limited launch",
       ],
       portfolioReady: true,
       stretch: "Rewrite Stage 3's leadership briefing as a one-page memo a comms team could actually publish if the feature is later reported on by a journalist.",

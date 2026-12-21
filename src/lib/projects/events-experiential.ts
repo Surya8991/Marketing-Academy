@@ -60,7 +60,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Reading cost-per-lead as a stage-of-funnel signal, not a pure efficiency score",
           lessonAnchor: "the-four-event-types",
           theoryRecap:
-            "The lesson notes trade shows return roughly $20.98 per $1 spent at $112 cost per lead, but also that owned events trade reach for depth, and experiential trades lead volume for brand memory.",
+            "The lesson compares event formats by what you need to achieve: owned meetings with customers, access to an industry audience, discussions with named accounts, or an experiential encounter.",
           question:
             "The CMO points out that trade-show cost-per-lead ($112) beats the owned event's cost-per-attendee ($850) by a wide margin, and asks why that alone doesn't settle the allocation debate. What's the answer?",
           toolName: "Google Sheets",
@@ -398,7 +398,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "Visitor stops jump to roughly 9/hour within 30 minutes as passersby stop to try the AR feature before deciding whether to talk to staff.",
                 why:
-                  "Matches the lesson's documented pattern: interactive elements like AR try-on gave booths a 45% lift in lead capture over static displays.",
+                  "The hands-on demo gives passersby a reason to stop. Check how many of those conversations produce qualified leads.",
                 lessonRef: "booth-design-that-actually-pulls-foot-traffic",
                 nextStageId: "stage-2-midday-staffing",
               },
@@ -717,7 +717,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
       mode: "simulation",
       conceptsCovered: [
         "Negotiation levers: pilot tiers, data-timing clauses, and multi-event bundles",
-        "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+        "Choosing a revenue review date using the sales cycle for similar deals",
         "Comparing sponsorship options and deciding renew, renegotiate, or walk",
       ],
       stages: [
@@ -773,10 +773,10 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           stageId: "day30",
           label: "The 30-Day Report",
           elapsed: "Day 30",
-          concept: "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+          concept: "Choosing a revenue review date using the sales cycle for similar deals",
           lessonAnchor: "the-roi-framework-cost-per-qualified-meeting",
           situation:
-            "Finance wants a sponsorship ROI number for the monthly close. The CRM dashboard shows only 3 qualified meetings booked so far and zero closed-won revenue attributed.",
+            "Finance wants a sponsorship ROI number for the monthly close. Similar deals here usually take six months. The CRM shows three qualified meetings and no closed revenue yet.",
           dashboard: "Qualified meetings booked: 3 | Opportunities created: 1 | Closed-won revenue: $0",
           spendToDate: "$25,000 (pilot) or $60,000 (full price)",
           budgetRemaining: "Pilot: $35,000 uncommitted this quarter | Full price: $0 uncommitted this quarter",
@@ -785,13 +785,13 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             options: [
               {
                 id: "wait-for-window",
-                label: "Report that ROI won't be reliable until the 60-180 day window, per how B2B deal cycles actually move",
+                label: "Report meetings and open pipeline now, then review revenue at day 180 based on past deals",
                 verdict: "optimal",
                 outcome:
                   "Finance agrees to hold judgment. Over the following weeks, 2 more qualified meetings convert to opportunities as sales continues working the pipeline quietly in the background.",
-                why: "A 30-day snapshot makes every sponsorship look like a failure because the in-person-to-closed-won gap averages 60-180 days.",
+                why: "This team usually needs six months to close similar deals. The opportunity is still open.",
                 lessonRef:
-                  "\"Never report sponsorship ROI at the 30-day mark and call it final. The gap between an in-person conversation and a closed-won deal averages 60 to 180 days for B2B.\"",
+                  "Choose your review date using the sales cycle for similar deals.",
                 nextStageId: "day180",
               },
               {
@@ -800,9 +800,9 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 verdict: "costly",
                 outcome:
                   "Finance flags the line item for cancellation next year before the pipeline that was already in motion has a chance to close. Two deals that eventually would have closed get written off as 'unattributed.'",
-                why: "A 30-day snapshot is a lagging-indicator trap for a channel whose whole value shows up 2-6 months later.",
+                why: "One opportunity is still open and this team’s usual sales cycle is six months.",
                 lessonRef:
-                  "\"A 30-day snapshot will make every sponsorship look like it failed.\"",
+                  "Report early meetings separately from closed revenue.",
                 nextStageId: "end",
               },
             ],
@@ -812,10 +812,10 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           stageId: "day30-overpaid",
           label: "The 30-Day Report, No Leverage",
           elapsed: "Day 30",
-          concept: "Measuring ROI on the deal's actual 60-180 day timeline, not the 30-day mark",
+          concept: "Choosing a revenue review date using the sales cycle for similar deals",
           lessonAnchor: "the-roi-framework-cost-per-qualified-meeting",
           situation:
-            "You paid the full $60,000 upfront with no pilot upgrade path. The dashboard shows the same 3 qualified meetings, but the entire budget is already spent with zero flexibility left this quarter.",
+            "You paid the full $60,000 upfront with no pilot upgrade path. Similar deals here usually take six months. The dashboard shows the same 3 qualified meetings, but the entire budget is already spent with zero flexibility left this quarter.",
           dashboard: "Qualified meetings booked: 3 | Opportunities created: 1 | Closed-won revenue: $0",
           spendToDate: "$60,000",
           budgetRemaining: "$0 uncommitted this quarter",
@@ -824,12 +824,12 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             options: [
               {
                 id: "wait-anyway",
-                label: "Still report that ROI needs the 60-180 day window, even without pilot flexibility to fall back on",
+                label: "Report the open pipeline now and review revenue at day 180, even without a pilot",
                 verdict: "acceptable",
                 outcome:
                   "Finance reluctantly agrees to wait, but flags the full-price, no-upgrade structure as a concern for next year's renewal conversation.",
                 why: "The measurement timeline argument still holds regardless of how the deal was structured, but overpaying upfront removes your negotiating room for the follow-up conversation.",
-                lessonRef: "\"Never report sponsorship ROI at the 30-day mark and call it final.\"",
+                lessonRef: "Set the revenue review date using the time similar opportunities take to close.",
                 nextStageId: "day180",
               },
               {
@@ -839,7 +839,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "The 3 qualified meetings already booked get abandoned mid-cycle. Sales confirms two of them were close to scheduling a second call when the account team pulled back.",
                 why: "Cutting a channel before its deal cycle completes throws away pipeline that was already paid for.",
-                lessonRef: "\"The gap between an in-person conversation and a closed-won deal averages 60 to 180 days for B2B.\"",
+                lessonRef: "Report early meetings separately from closed revenue.",
                 nextStageId: "end",
               },
             ],
@@ -1397,7 +1397,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "50 minutes",
       timeMinutes: 50,
       objective:
-        "Play out a 4-week activation planning window for a $15,000 regional budget, making the seeding, artifact, and measurement calls the lesson frames as the difference between a 3:1 and a sub-1:1 return.",
+        "Plan a four-week activation with a hypothetical $15,000 budget and compare the effects of participation, creator outreach, and measurement choices.",
       companyId: "chewy",
       scenario:
         "You're running experiential marketing for Chewy at a regional pet-adoption partner event. You have a $15,000 budget, four weeks of lead time, and a mandate to beat the brand's historical 2:1 earned-media-to-production ratio.",
@@ -1456,7 +1456,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Seeding the first wave with micro-creators",
           lessonAnchor: "a-framework-for-realistic-budgets",
           situation:
-            "With $6,000 left after the stage build, you can afford to brief only 4 micro-creators, well under the lesson's 10-20 range, or skip seeding and hope for organic discovery.",
+            "With $6,000 left after the stage build, your simulated options are to brief four creators or reserve funds for other distribution.",
           dashboard: "Total budget: $15,000 | Spent so far: $9,000 | Weeks remaining: 3",
           spendToDate: "$9,000",
           budgetRemaining: "$6,000",
@@ -1468,7 +1468,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 label: "Skip seeding, save the budget for day-of staff",
                 verdict: "costly",
                 outcome:
-                  "With no first wave, the static stage generates a handful of organic posts and finishes near a 1:1 earned-media ratio, well under the 3:1 target.",
+                  "In this simulation, the static stage yields an estimated earned-media ratio near 1:1, below the project's illustrative 3:1 target.",
                 why:
                   "The lesson's own callout warns an unseeded activation with a strong artifact can die quietly; this is a weak artifact with no seeding at all.",
                 lessonRef: "Callout tip: 'An unseeded activation with a great artifact can still die quietly'",
@@ -1479,10 +1479,10 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 label: "Brief 4 micro-creators with the remaining budget",
                 verdict: "acceptable",
                 outcome:
-                  "4 creators produce a modest first wave, better than nothing, but well below the 10-20 range the lesson recommends, and the ratio lands around 2:1.",
+                  "Four creators generate a first wave. With the estimated reach in this simulation, the ratio is about 2:1.",
                 why:
                   "Partial seeding beats none, but the stage-build overspend already capped the ceiling on this run.",
-                lessonRef: "A Framework for Realistic Budgets: 'Brief 10-20 micro-creators or loyal customers'",
+                lessonRef: "A Framework for Realistic Budgets: Invite early participants",
                 nextStageId: "end",
               },
             ],
@@ -1510,7 +1510,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                   "One post generates a spike, but there's no crowd reacting in real time and no budget left for measurement, so leadership can't verify the ratio at all.",
                 why:
                   "The lesson's framework is about a seeded first wave of many small creators reacting together, not a single paid post.",
-                lessonRef: "A Framework for Realistic Budgets: 'Brief 10-20 micro-creators or loyal customers'",
+                lessonRef: "A Framework for Realistic Budgets: Invite early participants",
                 nextStageId: "end",
               },
               {
@@ -1520,7 +1520,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 outcome:
                   "15 creators post within the first hour, giving the algorithm and the crowd something to react to, and $3,500 remains for measurement.",
                 why:
-                  "This lands inside the lesson's specified 10-20 creator range, funded from the budget freed by the cheaper artifact choice.",
+                  "This simulation funds creator outreach with budget saved by choosing a less expensive artifact.",
                 lessonRef: "A Framework for Realistic Budgets: 'Seed the first wave yourself'",
                 nextStageId: "stage-3-measurement",
               },
@@ -1557,7 +1557,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
                 label: "Report earned media value against production cost as the primary ratio",
                 verdict: "optimal",
                 outcome:
-                  "The activation closes at roughly 3.4:1, above the lesson's 3:1 minimum, and the number becomes the case for next quarter's budget.",
+                  "The simulated result is 3.4:1 in estimated media value to production cost, above the scenario's illustrative 3:1 target. Report the estimate separately from revenue.",
                 why:
                   "Tracking this ratio directly is what the lesson names as the primary win condition, and the cheaper artifact plus full seeding is what got the ratio there.",
                 lessonRef: "Measuring What Actually Happened: 'Track earned media value against production cost as your primary ratio'",
@@ -1598,7 +1598,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
         "Headline metric reported to leadership: 3.9:1 earned-media ratio, not foot traffic",
       successCriteria: [
         "Chooses the interactive artifact over the static backdrop in stage 1",
-        "Funds seeding within the lesson's 10-20 creator range in stage 2 or 3",
+        "Allocates creator outreach funds and explains the audience fit",
         "Reports earned media value against production cost, not foot traffic, as the final metric",
       ],
       portfolioReady: true,
@@ -1893,7 +1893,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Building a follow-up SLA queue from the tiered list",
           lessonAnchor: "the-follow-up-window-data-on-response-decay",
           theoryRecap:
-            "The lesson's decay data shows a 5-minute response converts 21x better than a 30-minute one, and connection odds fall 10x after 48 hours, so the SLA has to be attached to the tier immediately, not decided later.",
+            "Assign an owner and response deadline while each conversation is fresh. Use the resulting data to evaluate response timing by lead tier.",
           question:
             "Using your Hot/Warm/Cold tiers from step 1, what SLA (call today, email in 24h, nurture in 48h) does each tier get, and which 3 rows are you personally calling before lunch?",
           toolName: "Google Sheets",
@@ -1914,7 +1914,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             "11   COLD  Nurture in 48h   +2 days, auto-enroll",
           healthy: "The 3 Hot rows are called before the sales team leaves the show floor, not emailed to them for 'whenever.'",
           unhealthy: "The whole 18-row sheet gets forwarded to sales as one flat list with no SLA column, and they work top to bottom by row number.",
-          interpret: "A tier without an attached deadline is just a label. The SLA column is what actually protects the 21x response-speed advantage.",
+          interpret: "A deadline linked to a named owner makes the response target actionable and measurable.",
           soWhat: [
             { symptom: "Hot leads sit in the same queue as Cold leads with no visible deadline", action: "Split Hot rows into their own 'Call Now' tab the moment scoring is done", effort: "5 min" },
           ],
@@ -2047,7 +2047,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
             "'Hi [Name], thanks for stopping by our booth at [Show]. Here's the same customer-support benchmarks guide we were handing out, no strings attached.'\n" +
             "CTA: a link to the guide only, no meeting request.",
           healthy: "Cold leads get automatically enrolled in a low-touch sequence within 48 hours instead of sitting in a spreadsheet until the next show.",
-          unhealthy: "Cold leads are exported to a CSV and never touched again, which is exactly the 80%-never-followed-up failure the lesson opens with.",
+          unhealthy: "Cold leads sit in a CSV without a named owner, follow-up date or decision about whether to contact them.",
           interpret: "The Cold tier isn't a discard pile, it's the tier most likely to be abandoned entirely, which is why it needs its own pre-written, automated opener.",
           soWhat: [
             { symptom: "Cold-tier rows have no follow-up plan at all", action: "Auto-enroll every Cold row into the nurture opener the moment scoring is done", effort: "5 min" },

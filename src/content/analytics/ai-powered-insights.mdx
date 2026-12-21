@@ -6,19 +6,19 @@ export const lessonMeta = {
 
 ## The Dashboard Problem Nobody Talks About
 
-A dashboard is only useful if you know what question to ask. You open Google Analytics, see 47 metrics, and decide to check the ones you always check. Whatever you did not check stays invisible until a stakeholder forwards you a screenshot and asks 'did you see this?'
+Suppose a team checks revenue every day but rarely examines checkout by browser. A browser-specific drop can be hard to spot in the overall total.
 
-This is not a data problem, it is an attention problem. There is more signal in your analytics stack than any human can scan daily, and the important signal almost never shows up in the widget you are watching.
+An alert can point the team toward a metric or segment worth checking.
 
 ## What AI Insight Engines Actually Do
 
-[AI analytics](/learn/ai-marketing/ai-analytics) systems flip the model: instead of you reading the data, the system reads it and tells you what matters. Three capabilities make this work.
+[AI analytics](/learn/ai-marketing/ai-analytics) tools can flag unusual changes, compare segments and draft a summary for review.
 
 **Anomaly detection** flags unusual changes against an expected range. [Google’s Analytics Intelligence guide](https://support.google.com/analytics/answer/9443595) distinguishes automatically generated insights from custom insights that monitor conditions you select.
 
-**Segment comparisons** help narrow the investigation. If checkout completions fall 18% and the drop is concentrated on one mobile browser, reproduce the issue and check payment logs before naming the cause.
+**Segment comparisons** help narrow the investigation. Suppose checkout completions fall 18% and the drop is concentrated on one mobile browser, reproduce the issue and check payment logs before naming the cause.
 
-**Natural language explanation** turns the statistical output into a sentence a non-analyst can act on. The system does not output a table, it outputs a paragraph: 'Checkout completions dropped 18% on Tuesday. The drop is isolated to mobile Safari users on the payment step. Desktop and Android were flat. This pattern matches a similar incident in February linked to a form rendering bug.'
+**Natural language explanation** turns the statistical output into a sentence a non-analyst can act on. A hypothetical summary might state that Tuesday’s checkout completions fell 18% and that the decline appears concentrated at payment for mobile Safari. Check event counts and reproducibility before attributing it to a bug.
 
 ## The Tools Leading This Shift
 
@@ -32,7 +32,7 @@ Compare the same sequence and dates across devices. Changing from an open funnel
 
 Pre-built dashboards answer the questions you had when you built them. Ask-your-data interfaces answer the questions you have right now. Both have a place, but the distinction matters for team design.
 
-Dashboards are best for recurring operational checks, daily active users, weekly revenue, monthly churn. Ask-your-data is best for investigation: you see an anomaly in the dashboard, and you need to drill in without waiting for a data analyst to build a new query. The most effective teams use dashboards as the front door and conversational AI as the investigation layer behind it.
+Dashboards are best for recurring operational checks, daily active users, weekly revenue, monthly churn. Ask-your-data is best for investigation: you see an anomaly in the dashboard, and you need to drill in without waiting for a data analyst to build a new query. Try a saved dashboard for the recurring checks and compare questions from an investigation against the underlying report.
 
 ## Automated Alerts That Find You First
 
@@ -52,7 +52,7 @@ AI insight engines are powerful exactly to the degree that your underlying data 
 
 Before deploying alerts, check for duplicate events, missing properties and inconsistent naming. If an event drops from 10,000 daily occurrences to 200, compare it with an independent source such as completed orders.
 
-The rule of thumb: AI insights should be trusted only when your data validation layer shows green. A weekly [data quality](/learn/analytics/marketing-data-governance) check is not optional once you start acting on automated alerts.
+The rule of thumb: AI insights should be trusted only when your data validation layer shows green. Set a regular [data quality](/learn/analytics/marketing-data-governance) check and validate alerts individually before acting.
 
 ## The Analyst-AI Collaboration Model
 
@@ -83,10 +83,24 @@ Never act on an AI-generated anomaly alert without checking data quality first. 
         "They require SQL knowledge to build",
       ],
       correct: 1,
-      explanation: "Traditional dashboards surface the metrics you already thought to track. AI insight engines monitor all metrics continuously and surface anomalies you would not have checked, solving the attention problem, not the data problem.",
+      explanation: "Traditional dashboards surface the metrics you already thought to track. Alerts can surface unusual changes in metrics you configured or that the tool monitors automatically. Confirm coverage and validate the finding before acting.",
     },
   ]}
 />
+
+## Frequently Asked Questions
+
+### What does an anomaly alert tell you?
+
+It points to an unusual result against a baseline or condition. Check the source numbers before interpreting it.
+
+### When can an open funnel count more users?
+
+An open funnel can count people who entered after the first step. A closed funnel requires them to enter at step one.
+
+### What belongs in a weekly insight summary?
+
+Include the metric, baseline, current value, group size and a link to the source. Label possible explanations for further investigation.
 
 <ResourceList resources={[
   { title: "Amplitude AI Agents: Smarter Product Decisions in 2025", url: "https://www.adasight.com/blog/how-to-use-amplitude-ai-agents-in-2025-smarter-product-decisions-powered-by-adasight", type: "article", free: true, note: "Practical walkthrough of Amplitude AI features" },

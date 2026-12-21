@@ -10,21 +10,21 @@ You launched a great ad. Week one it crushed. Week three the CPA doubled and nob
 
 ## Quick Summary
 
-- Creative fatigue is a real, measurable curve: CTR drops 20-30% from baseline once an audience has seen an ad too many times.
+- Compare reach, frequency and response over time to investigate fatigue.
 - [Meta ads](/learn/paid-ads/meta-ads) follow roughly a 10-day decay curve; TikTok fatigues in days, not weeks, because the algorithm concentrates delivery fast.
 - Frequency caps differ sharply by platform and by whether a human or an automated system (Advantage+, PMax) is buying the media.
-- [Refresh cadences in 2026 run 7-10 days on Meta, 5-7 days on TikTok, and 14-21 days on YouTube](https://goodmorningco.com/blog/how-often-refresh-meta-ads-creative) before fatigue sets in.
-- Dynamic Creative Optimization (DCO) is now table-stakes: it delivers 2-5x higher CTR by rotating components automatically instead of waiting for a human to notice decay.
+- Refresh when comparable campaign data shows a sustained drop and a new version can test a different idea.
+- Dynamic Creative Optimization can rotate prepared components. Review the resulting combinations and delivery.
 
 ## What Creative Fatigue Actually Looks Like
 
-Creative fatigue is not a vibe, it is a curve you can plot. On Meta, [most concepts follow a 10-day arc: peak performance days 1-3, warning signs days 4-7, and a 30-50% CTR drop by days 8-10](https://strikesocial.com/blog/what-causes-ad-fatigue-in-meta-and-tiktok-and-how-to-prevent/).
+If the same audience sees an ad more often and response falls, investigate creative fatigue. Compare like audiences, placements and offers before attributing the change to repeated exposure.
 
-The earliest signal is not CPA. It is CTR sliding 15-20% week over week while impressions stay flat, meaning the same eyeballs are seeing the ad and tuning it out.
+Review CTR and CPA alongside frequency and new reach. Any one metric can move for other reasons.
 
-TikTok compresses that entire curve into days. [The platform's optimal frequency sits around 4 impressions per user per week: below 3 and conversion rates fall 22%, above 6 and CTR drops 31%](https://sagum.com/2026/05/14/what-are-indicators-of-ad-fatigue-in-tiktok-advertising-campaigns-2/). TikTok's own Smart Creative tool auto-pauses videos that show fatigue signals within the first 3-5 days, faster than any human reviewer could react.
+[TikTok Smart Creative](https://ads.tiktok.com/resources/help/article/smart-creative) describes observing initial asset performance for three to five days and replacing videos that show fatigue under that feature. This timing describes the feature, rather than a universal ad lifespan.
 
-On Meta, watch **frequency** directly: once it crosses 3.0 over a rolling 7-day window, First-Time Impression Ratio (the share of impressions reaching someone new) falls below 20%. That number tells you the campaign is now mostly re-showing the same faces, not finding fresh ones.
+On Meta, compare frequency over the same period for each audience and look for changes in reach and response.
 
 <LessonFlow
   title="When creative fatigue sets in"
@@ -33,9 +33,9 @@ On Meta, watch **frequency** directly: once it crosses 3.0 over a rolling 7-day 
     {
       symbols: ["ChartNoAxesCombined", "Activity", "Gauge", "RefreshCw"],
       steps: [
-        ["Days 1–3", "Peak click-through rate"],
-        ["Days 4–7", "CTR drifts down 15–20%"],
-        ["Days 8–10", "CTR drops 30–50% and CPA climbs"],
+        ["Early period", "Measure starting response"],
+        ["Later period", "CTR drifts below baseline"],
+        ["After sustained decline", "Compare with a fresh concept"],
         ["Refresh", "Try new creative or a new audience"],
       ],
       loopTo: 1,
@@ -53,7 +53,7 @@ Momentum insight: fatigue is not a failure of the creative, it is a failure of e
   where="TikTok Smart+ Catalog Ads"
   why="Manual campaign management couldn't keep pace with creative fatigue and audience targeting at the scale Ray-Ban needed for catalog sales."
   what="Automated campaign setup, creative selection, and catalog ad rotation through TikTok's Smart+ system instead of manually managing frequency and swapping creative by hand."
-  benefit="50% lower cost per acquisition, a 47% higher conversion rate, and 42% higher ROAS versus its prior manual approach"
+  benefit="TikTok reports 50% lower acquisition cost, 47% higher conversion rate and 42% higher ROAS for the U.S. campaign."
   timeframe="Reported campaign results"
   date="2024"
   source="https://ads.tiktok.com/business/en-US/inspiration/ray-ban-automation-tiktok-success-story"
@@ -61,7 +61,7 @@ Momentum insight: fatigue is not a failure of the creative, it is a failure of e
 
 Every platform gives you frequency levers, but automated bidding systems use them differently than manual campaigns because they optimize across much broader inventory.
 
-**Meta manual campaigns** let you set a hard frequency cap per ad set, useful for brand-awareness objectives where [2 impressions per week is often the sweet spot](https://improvado.io/blog/understanding-frequency-capping), versus higher for direct response.
+**Meta campaigns:** Check which controls your objective and campaign type support. Review frequency with incremental reach and response.
 
 **Meta Advantage+** removes that manual dial. The system optimizes audience, placement, and bidding together, spreading delivery across a wider inventory pool automatically rather than hammering one segment. That reduces fatigue risk but also removes your ability to force a hard cap, so watching CTR trend lines matters more, not less.
 
@@ -83,21 +83,21 @@ The practical takeaway: manual campaigns give you a frequency dial, automated on
   where="Meta and Instagram, via a feed-based DCO platform (Hunch, a Meta Business Partner)"
   why="Vitapur sells across multiple international markets and manual creative refreshes couldn't keep pace with fatigue across that many regional campaigns at once."
   what="Connected its product feed directly into a feed-based DCO system, turning a single spreadsheet into thousands of automatically-generated, contextually-varied image and video ad combinations instead of a handful of manually resized creatives."
-  benefit="47% higher CTR and 25% higher ROAS, with campaigns still running profitably after 3+ years on the same approach"
+  benefit="Hunch quotes Vitapur reporting 47% higher CTR and 25% higher ROAS."
   timeframe="Ongoing partnership since 2019"
   date="2022"
   source="https://www.hunchads.com/customers/vitapur-success-story"
 />
 
-You do not need to guess when to refresh. [2026 benchmarks give concrete windows](https://goodmorningco.com/blog/how-often-refresh-meta-ads-creative): Meta and Instagram at 7-10 days once frequency exceeds 2.5, TikTok at 5-7 days, YouTube at a longer 14-21 days.
+Let recent delivery and creative-level results guide your review schedule. Use a comparable baseline before deciding which concepts to refresh.
 
 Three moves keep a campaign fresh without constant manual intervention:
 
-1. **Build a rotation pool, not a single hero ad.** [The 2026 standard is 6-8 active creatives per campaign](https://addict-mobile.com/en/blog-ad-fatigue-2026-how-to-fix-it/), up from 3-4 just two years ago, because platform algorithms now concentrate delivery more aggressively.
-2. **Feed Dynamic Creative Optimization enough raw material.** [Meta's DCO wants a minimum of 10 variants per ad set: 3-4 videos, 3 images, 3 headlines, 2 CTAs](https://www.admetrics.io/en/post/creative-scaling-the-ultimate-guide), fewer than that starves the algorithm of signal.
-3. **Refresh the laggards, not the whole set.** Swap the bottom 20-30% of underperforming components every two weeks rather than rebuilding everything, this is cheaper and keeps winners running.
+1. **Build a rotation pool.** Prepare distinct concepts so you can replace a weak ad without pausing everything.
+2. **Check asset requirements.** Verify the platform and format limits before building variations.
+3. **Refresh weak concepts.** Compare the replacement with the earlier creative on closely matched delivery.
 
-The payoff is measurable. [Meta's own data shows advertisers refreshing weekly see 20-30% lower cost-per-purchase](https://www.admetrics.io/en/post/creative-scaling-the-ultimate-guide) than accounts running static creative for a month.
+Measure whether the new version changes frequency, response and acquisition cost.
 
 <Callout type="tip">
 Set a recurring calendar trigger the moment frequency crosses 2.5 (Meta) or after 5 days live (TikTok), not a fixed "review ads monthly" habit. Fatigue does not wait for your calendar.
@@ -108,10 +108,24 @@ That one habit, watching the trigger instead of the calendar, closes most of the
 ## Key Takeaways
 
 - Fatigue is measurable: watch CTR trend and First-Time Impression Ratio, not just gut feel.
-- Meta decays over about 10 days, TikTok in days, YouTube holds up 14-21 days.
+- Compare response and repeat exposure over a consistent window for each campaign.
 - Manual campaigns give you a hard frequency cap; Advantage+ and PMax spread delivery across broader inventory but reduce your visibility into per-user frequency.
-- Run 6-8 active creatives, feed DCO at least 10 variants, and refresh the bottom 20-30% every two weeks.
+- Keep enough distinct assets to replace lagging concepts and test the change.
 - Trigger refreshes off frequency thresholds, not a fixed monthly calendar review.
+
+## Frequently Asked Questions
+
+### How do I check for creative fatigue?
+
+Review frequency, reach and response over comparable periods. Check whether the offer, audience or placement changed before blaming the creative.
+
+### How often should I refresh ads?
+
+Set a review schedule based on your traffic and volume. Refresh a concept when comparable delivery shows sustained weakening.
+
+### What does a frequency cap do?
+
+It limits how often an eligible audience member can receive an impression over a period. Check availability for your campaign type.
 
 <ResourceList resources={[
   { title: "What Causes Ad Fatigue and How Can You Prevent It? (Strike Social)", url: "https://strikesocial.com/blog/what-causes-ad-fatigue-in-meta-and-tiktok-and-how-to-prevent/", type: "article", free: true },

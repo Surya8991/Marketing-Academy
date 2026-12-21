@@ -2086,7 +2086,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
               defect: "UTM tags added to an internal, same-site navigation link",
               severity: "critical",
               whyItMatters:
-                "When a visitor arrives from Google and then clicks this nav link, GA4 starts a new session and credits it to the internal tag, erasing the original campaign attribution entirely.",
+                "An internal campaign tag can be attached to events and affect event attribution. GA4 does not start a new session simply because of a new campaign value.",
               lessonRef: "The internal link trap.",
               owner: "you",
             },
@@ -2317,7 +2317,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Deduplicating browser and server events with a shared event_id",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes list warns that firing the same conversion from both the browser pixel and the server container without a shared event_id inflates the count, sometimes by up to 2x.",
+            "A browser tag and a server integration may both report the same purchase. Compare timestamps and order identifiers, then check the destination’s deduplication rules before changing the integration.",
           question:
             "plan_upgraded shows 19 rows/day in the key-event report, but the export's raw event log shows 34 rows for the same day. What does the timestamp/event_id pattern tell you?",
           toolName: "Google Analytics 4",
@@ -2617,10 +2617,10 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Given ThredUp's current stage conversion rates, traffic volume, and average order value, forecast the revenue impact of closing the gap between the worst-performing stage and a realistic industry benchmark, and build the business case for prioritizing that fix.",
+        "Use the simulated funnel to forecast the value of a checkout improvement. Compare current results with a prior period, then explain what must hold true for the forecast to be useful.",
       companyId: "thredup",
       scenario:
-        "You're a growth analyst at ThredUp building the Q3 roadmap pitch. Three teams each want dev resources for a different funnel fix, and you have to make the revenue case for the one that matters most.",
+        "In this ThredUp simulation, start with a site-wide snapshot. Then study the subset of customers who use the cart. The site-wide order count also includes orders from other purchase paths.",
       brief:
         "Calculate the overall funnel conversion rate, compare the worst stage to a realistic benchmark, then translate the gap into a dollar forecast.",
       mode: "diagnostic",
@@ -2635,27 +2635,27 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating overall funnel conversion rate",
           lessonAnchor: "key-metrics-in-funnel-analysis",
           theoryRecap:
-            "The lesson defines overall funnel conversion rate as the percentage of users at the top of the funnel who complete the final goal, noting the 2025 industry average was 3.1%, with top performers reaching 9.2%.",
+            "Overall conversion is completed orders divided by eligible visitors in the period.",
           question:
-            "ThredUp's funnel shows 500,000 monthly visitors and 9,500 completed orders. What's the overall funnel conversion rate, and how does it compare to the 3.1% industry average?",
+            "What is the overall conversion rate for 9,500 orders from 500,000 visitors?",
           toolName: "Google Sheets",
           where: "A funnel-summary sheet with visitor count, order count, and a conversion-rate formula.",
           procedure: [
             "Divide 9,500 completed orders by 500,000 visitors, multiply by 100",
-            "Compare the result against the 3.1% industry average and 9.2% top-performer benchmark cited in the lesson",
-            "Note whether ThredUp is below, at, or above the industry average",
+            "Compare the rate with a previous period using the same entry rules",
+            "Report the direction and size of the change",
           ],
-          outputSample: "Overall funnel conversion rate: 9,500 / 500,000 x 100 = 1.9%\nIndustry average: 3.1%   Top 10%: 9.2%\nThredUp is below the industry average",
+          outputSample: "Overall conversion: 9,500 / 500,000 = 1.9%\nIllustrative prior period: 2.2%\nDifference: 0.3 percentage points lower",
           healthy:
-            "The 1.9% figure becomes the baseline for the forecast, anchored against a real published benchmark instead of an arbitrary target.",
+            "The 1.9% rate gives a measured baseline for the forecast.",
           unhealthy:
             "The team picks an aspirational target like 'let's hit 5%' with no benchmark backing it, and the forecast has no credible anchor when finance pushes back.",
           interpret:
-            "1.9% against a 3.1% published average means there's a real, sourceable gap, not just an internal opinion that the funnel 'feels slow.'",
+            "A comparison with a prior period works best when definitions and traffic mix are comparable.",
           soWhat: [
             {
               symptom: "Roadmap pitches get rejected for lacking a credible target number",
-              action: "Anchor every funnel-fix pitch to a published industry benchmark, not an internal guess",
+              action: "Use a measured baseline and explain how you selected the target",
               effort: "5 min",
             },
           ],
@@ -2666,28 +2666,28 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Comparing a stage conversion rate against a realistic benchmark",
           lessonAnchor: "key-metrics-in-funnel-analysis",
           theoryRecap:
-            "The lesson notes a healthy e-commerce cart-to-checkout rate is typically 40-60%, and that B2C funnels often reach 5-15% overall, giving a realistic comparison point instead of a generic global average.",
+            "Compare each stage with a prior period using the same definition and audience.",
           question:
-            "ThredUp's cart-to-checkout stage converts at 22%. The lesson's healthy range for this exact stage is 40-60%. Is this the stage worth fixing first, or is 1.9% overall too low to pin on one stage?",
+            "Cart-to-checkout converts at 22% now. If the comparable earlier rate was 40%, how many final orders could an improvement recover?",
           toolName: "Google Sheets",
           where: "The same funnel-summary sheet, add each stage's rate next to its benchmark range.",
           procedure: [
-            "List every stage's actual conversion rate next to the lesson's cited benchmark range",
-            "Identify which stage has the largest gap below its benchmark, not just the lowest raw number",
-            "Confirm cart-to-checkout at 22% (versus a 40-60% healthy range) is the largest gap in the funnel",
+            "List each current stage rate next to the comparable prior rate",
+            "Estimate how many final orders each gap represents",
+            "Carry cart-to-checkout forward as the exercise\u2019s candidate for a test",
           ],
           outputSample:
-            "STAGE vs BENCHMARK\n  browse -> product page: 58% (no strong published benchmark)\n  add to cart -> checkout: 22% vs 40-60% healthy   <- largest gap\n  checkout -> order: 71% vs no major benchmark concern",
+            "STAGE COMPARISON\nCart to checkout: 22% now versus 40% in the illustrative prior period\nCheckout to order: 71% now",
           healthy:
-            "Cart-to-checkout gets prioritized because it's the stage furthest below its own benchmark, not just the stage with the smallest raw number.",
+            "The team prioritizes a test based on estimated recovered orders.",
           unhealthy:
-            "The team fixes the top-of-funnel browse stage because its raw traffic loss looks biggest in absolute terms, while the benchmark-relative gap at cart-to-checkout goes unaddressed.",
+            "The team ranks fixes by the biggest raw loss without checking expected completed orders.",
           interpret:
-            "A stage-specific benchmark, not a top-of-funnel volume number, is what tells you which gap is actually abnormal.",
+            "Stage conversion is useful for diagnosis. Translate a stage improvement into expected final outcomes before choosing a fix.",
           soWhat: [
             {
               symptom: "Roadmap debates stall over which stage 'feels' most broken",
-              action: "Replace the debate with a benchmark-gap table ranked by percentage points below range",
+              action: "Compare the expected final orders recovered by each proposed fix",
               effort: "30 min",
             },
           ],
@@ -2698,22 +2698,22 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Translating a conversion-rate fix into a revenue forecast",
           lessonAnchor: "the-one-line-takeaway",
           theoryRecap:
-            "The lesson's one-line takeaway is to find the single step where most people leave, fix that one thing first. The revenue case is what makes that priority visible to non-analytics stakeholders.",
+            "Estimate how many extra orders a change could generate. Keep the starting volume, later conversion rate and average order value visible so the team can challenge those assumptions.",
           question:
-            "If cart-to-checkout moves from 22% to the low end of the healthy range (40%), and average order value is $65, how much additional monthly revenue does that represent, using the same top-of-funnel traffic?",
+            "For the segment with 28,000 monthly cart starts, model checkout start rates of 30% and 40% against a baseline of 22%. Use a 71% checkout completion rate and a $65 average order value.",
           toolName: "Google Sheets",
           where: "The same sheet, model the forecast with a before/after column.",
           procedure: [
-            "Hold add-to-cart volume constant and apply the current 22% and target 40% checkout rates",
+            "Hold cart volume constant and multiply the additional checkout starts by the 71% checkout-to-order rate",
             "Multiply the difference in checkout completions by average order value ($65)",
             "Present the forecast as a monthly revenue range, not a single overstated point estimate",
           ],
           outputSample:
-            "Add to cart volume: 28,000/month\nCurrent checkout completions (22%): 6,160  x  $65 = $400,400\nTarget checkout completions (40%): 11,200  x  $65 = $728,000\nForecasted monthly lift: ~$327,600",
+            "At 30%, the extra 2,240 checkout starts yield an estimated 1,590.4 orders. At 40%, the extra 5,040 starts yield 3,578.4 orders. Multiply the unrounded estimates by $65 for a monthly revenue range of $103,376 to $232,596.",
           healthy:
             "The forecast ships as a range with the calculation shown, so finance can sanity-check the assumption instead of taking the number on faith.",
           unhealthy:
-            "The team presents a single flashy number ($327,600/month!) with no visible math, and it gets torn apart in the first roadmap review.",
+            "The team presents the revenue estimate without explaining the stage rates, order value or assumptions behind it.",
           interpret:
             "A forecast is only as credible as the assumptions a stakeholder can see and challenge.",
           soWhat: [
@@ -2757,10 +2757,10 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page revenue forecast memo with a before/after funnel model, a shown-math dollar estimate, and a prioritization recommendation for the Q3 roadmap.",
       sampleOutput:
-        "Instacart, revenue forecast memo (excerpt)\n\nTARGET STAGE: browse -> item page, 41% vs a realistic 55-60% benchmark\nFORECAST: closing the gap at current traffic volume adds an estimated $184,000-$210,000 in monthly order value\nRECOMMENDATION: prioritize this over the checkout-page redesign, which has a smaller benchmark gap",
+        "Sample Q3 memo. For 28,000 monthly cart starts, moving from 22% to 30–40% would add 2,240–5,040 checkout starts. At 71% completion and $65 per order, that represents $103,376–$232,596 in additional monthly revenue. Test the change before treating the forecast as realized revenue.",
       successCriteria: [
-        "Correctly calculates overall funnel conversion rate and compares it to the cited industry benchmark",
-        "Identifies the stage with the largest benchmark-relative gap, not just the largest raw drop",
+        "Calculates the site-wide order rate and compares it with the stated earlier period.",
+        "Explains why a gap in cart progression matters using the number of additional orders it could produce.",
         "Produces a shown-math revenue forecast, not an unexplained point estimate",
       ],
       portfolioReady: true,
@@ -2930,7 +2930,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Reporting a credible interval instead of a point estimate",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes section: Bayesian MMM gives posterior distributions for a reason, report the 80% credible interval, not the point estimate, to finance.",
+            "The lesson explains how to communicate plausible ranges and uncertainty alongside model point estimates.",
           question:
             "The calibrated model now reports TV's contribution as a posterior with an 80% credible interval of 11%-25% (point estimate 18%). Finance asks for 'the number'. What do you send?",
           toolName: "Google Sheets",
@@ -3157,21 +3157,21 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-branded-search-pattern",
-          concept: "Recognizing why branded search often shows near-zero incrementality",
+          concept: "Interpreting a branded-search incrementality result",
           lessonAnchor: "channel-iroas-benchmarks-2025-data",
           theoryRecap:
-            "The lesson's benchmark table shows branded search scoring lowest (0.70x) industry-wide, people already searching for your brand by name were going to click the organic result anyway.",
+            "Compare measured incremental revenue per dollar with the decision threshold implied by your margins. Platform conversion counts cannot answer this question.",
           question:
             "Branded search's iROAS came back at 0.7x for Sea Limited. Marketing wants to double the branded search budget because it 'converts so well'. What's the response?",
           toolName: "Google Sheets",
-          where: "Cross-reference branded search's iROAS against the lesson's industry benchmark row for the same category.",
+          where: "Compare the branded-search estimate with the exercise\u2019s revenue-per-dollar hurdle.",
           procedure: [
-            "Compare Sea Limited's branded search iROAS (0.7x) to the lesson's industry median for branded search (0.70x)",
-            "Confirm the pattern matches, not an anomaly specific to this test",
-            "Recommend a spend cut, not an increase, for branded search",
+            "Compare Sea Limited\u2019s exercise estimate of 0.7x with the practice hurdle of 1.0x",
+            "Review the interval and design before acting on the point estimate",
+            "Hold the proposed increase and decide whether a follow-up test is needed",
           ],
-          outputSample: "Category               SeaLimited iROAS   Industry median\nBranded search         0.7x               0.70x  <- matches, not an anomaly\nNon-branded search     1.6x               1.46x",
-          healthy: "Branded search spend gets cut, not doubled, once the near-zero iROAS is confirmed against the industry pattern.",
+          outputSample: "Category               Exercise iROAS   Practice hurdle\nBranded search         0.7x             1.0x\nNon-branded search     1.6x             1.0x",
+          healthy: "The team holds the increase and checks uncertainty and cost assumptions before reallocating spend.",
           unhealthy: "Doubling branded search budget because its platform ROAS and conversion rate both look strong.",
           interpret: "A high-converting channel and a high-incrementality channel are not the same thing; branded search is the textbook example of the gap.",
           soWhat: [
@@ -3451,7 +3451,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
       companyId: "mapmyindia",
       scenario:
         "You're a marketing analyst at MapmyIndia. The quarterly report lists 12 numbers and your VP asks which ones actually predict revenue.",
-      brief: "Apply the '10x' vanity test to each metric, and use the lesson's vanity-to-KPI replacement logic where it applies.",
+      brief: "Use a hypothetical tenfold increase to check which metrics could rise without helping the business. Pair those metrics with outcomes.",
       mode: "diagnostic",
       conceptsCovered: ["What Is a KPI?", "The Vanity Metric Trap"],
       steps: [
@@ -3485,7 +3485,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "The Vanity Metric Trap",
           lessonAnchor: "the-vanity-metric-trap",
           theoryRecap:
-            "Test: 'If this number went up 10x tomorrow, would it guarantee the business grew?' If the answer is 'not necessarily,' it's a vanity metric, replace it with the metric one step closer to revenue.",
+            "Ask whether this number could grow tenfold while revenue or retention stayed flat. If it could, explain what it measures and add a second metric closer to the outcome.",
           question:
             "Apply the 10x test to app downloads, total map views, ad impressions, page views, and social followers. Which replacement KPI should sit next to each on the final report?",
           toolName: "Google Sheets",
@@ -4078,7 +4078,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Using GA4's built-in predictive metrics as a free starting point",
           lessonAnchor: "step-1-use-what-you-already-have",
           theoryRecap:
-            "The lesson notes GA4 activates free predictive metrics, including churn probability, automatically once a property has at least 1,000 returning users who triggered the conversion event in the past 28 days.",
+            "GA4 predictive eligibility requires sufficient examples both with and without the outcome, eligible event data and sustained model quality.",
           question:
             "GA4's churn-probability export for the same 20 customers flags 7 as high risk. The rule-based score flags 9. Comparing both to actual 30-day outcomes, which one should the team operate on this week?",
           toolName: "Google Sheets",
@@ -4521,7 +4521,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Treating DDA as ground truth",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson warns that DDA is a model trained on your leaky tracking data, not a measurement of reality, and needs volume (historically around 600 conversions and 400 non-converting paths in 30 days per property) to be reliable.",
+            "The lesson emphasizes that data-driven credit is based on observed paths and depends on tracking coverage. Attribution does not establish incrementality.",
           question:
             "GA4's DDA report shows Email getting 22% credit this month, but the property only logged 140 total conversions in the last 30 days. Should that number be trusted for a budget decision?",
           toolName: "Google Analytics 4",

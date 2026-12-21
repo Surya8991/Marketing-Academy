@@ -884,23 +884,23 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "tiktok-content-calendar-teardown",
       tier: "mini",
       archetype: "teardown",
-      title: "Spot the Reasons This Content Calendar Won't Get Distribution",
+      title: "Review a TikTok Content Calendar Before Filming",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a real-style draft TikTok content calendar (script + posting notes) for a mattress brand launch, find the specific platform-fit mistakes that will suppress FYP distribution before a single video is filmed.",
+        "Review a draft TikTok calendar for clear openings, useful captions, audio fit, and a cadence the team can sustain.",
       companyId: "casper-sleep",
       scenario:
         "You're the social lead at Casper Sleep reviewing a freelancer's draft TikTok plan before the team commits budget to filming.",
       brief:
-        "Read each planned video's script and posting notes against the playbook's native-content and search-first rules, flag what will tank distribution before it's shot.",
+        "Review the scripts and posting notes and recommend edits before filming.",
       mode: "teardown",
       conceptsCovered: [
-        "Shoot Native, Not 'TV-on-Phone'",
+        "Film for the format",
         "Write for Search (TikTok SEO)",
-        "Ride Sounds Inside the Rising Window",
-        "Post 3-5 Times Per Week, Not Daily",
-        "Optimize the First 15 Minutes After Posting",
+        "Pick audio that serves the idea",
+        "Choose a sustainable cadence",
+        "Review early results and respond",
       ],
       teardownItems: [
         {
@@ -908,37 +908,37 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           specimen:
             "VIDEO 1 — \"The Casper Difference\"\n0:00-0:03: Casper logo animation, upbeat brand jingle\n0:03-0:15: Studio-shot 16:9 footage of the mattress (cropped to vertical with black bars), voiceover by hired VO talent: \"Introducing the all-new Casper mattress.\"\n0:15-0:28: Product shots, professional lighting, no on-screen captions\nCaption: \"New mattress, who dis? 🛏️\"\nHashtags: #ad #mattress\nSound: original brand jingle (0 uses)",
           specimenSource: "synthetic-realistic",
-          prompt: "Which of this script's choices will suppress FYP distribution, and why?",
+          prompt: "Which choices would you revise to help the audience understand and watch the video?",
           answerKey: [
             {
               defect: "Brand logo and jingle open the video (seconds 0-3)",
               severity: "critical",
               whyItMatters:
-                "Front-loading the logo in seconds 0-3 is a retention killer; viewers trained by the FYP skip anything that reads as an ad in the first moment.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "The logo delays the first useful product detail. Try starting with a question or demonstration.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
               defect: "16:9 footage cropped to vertical with black bars",
               severity: "critical",
               whyItMatters:
-                "Letterboxed horizontal video signals \"repurposed ad\" to both the algorithm and the audience; completion collapses because the format mismatch is visible in the first frame.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "The black bars use space the product demonstration could fill.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
-              defect: "Hired VO talent instead of creator voiceover, no on-screen captions",
+              defect: "The voiceover is the only way to understand the demonstration",
               severity: "moderate",
               whyItMatters:
-                "Professional VO and missing native-style captions read as broadcast content, not native TikTok texture; native-looking content outperforms polished ads by 47%.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "Captions and on-screen text help viewers follow with the sound off.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
               defect: "Caption and hashtags carry no target keyword, only #ad #mattress",
               severity: "moderate",
               whyItMatters:
-                "Over 40% of U.S. users search TikTok before Google; a caption with no spoken or on-screen keyword gets zero search-index weight.",
+                "Use recognizable topic terms in the script and caption so the intended audience can understand the subject.",
               lessonRef: "step-4-write-for-search-tiktok-seo",
               owner: "you",
             },
@@ -956,30 +956,30 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
             "POSTING PLAN, WEEK 1\nMon: Video A (sound: trending, 3.4M uses)\nTue: Video B\nWed: Video C\nThu: Video D\nFri: Video E\nSat: Video F\nSun: Video G\nNote: \"Post daily so the algorithm knows we're active. Reply to comments once a week on Fridays.\"",
           specimenSource: "synthetic-realistic",
           prompt:
-            "Two decisions in this posting plan work against the lesson's distribution rules. Which two, and why?",
+            "Which assumptions would you test or revise in this posting plan?",
           answerKey: [
             {
-              defect: "Posting daily (7x/week) instead of 3-5x/week",
+              defect: "Daily cadence chosen solely to signal activity",
               severity: "moderate",
               whyItMatters:
-                "Posting too often with mixed-quality videos confuses the algorithm's topic clustering and dilutes niche authority; optimal frequency is 3-5x/week, quality of retention signals beats volume.",
-              lessonRef: "step-6-post-3-5-times-per-week-not-daily",
+                "Choose the cadence based on production capacity and what you can learn from comparable posts.",
+              lessonRef: "step-6-choose-a-sustainable-cadence",
               owner: "you",
             },
             {
-              defect: "Chosen sound already has 3.4M uses",
+              defect: "Sound selected by popularity alone",
               severity: "critical",
               whyItMatters:
-                "Above 1 million uses a sound's trend is decaying and carries no novelty signal; the rising window is roughly 5,000-100,000 uses.",
-              lessonRef: "step-3-ride-sounds-inside-the-rising-window",
+                "Check audience fit and usage rights before producing the video.",
+              lessonRef: "step-3-pick-audio-that-serves-the-idea",
               owner: "you",
             },
             {
               defect: "Replying to comments only once a week",
               severity: "moderate",
               whyItMatters:
-                "The first hour of comments is a live ranking signal; replying fast increases comment velocity, which the algorithm reads as engagement momentum.",
-              lessonRef: "step-5-optimize-the-first-15-minutes-after-posting",
+                "Weekly comment review can delay answers to recurring product questions.",
+              lessonRef: "step-5-review-early-results-and-respond",
               owner: "you",
             },
           ],
@@ -995,8 +995,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "TikTok Ads",
-            role: "Check a sound's current use count in Creative Center before scheduling it",
-            why: "Free to use (you only pay if you run paid ads); Creative Center inside it shows real-time rising/peaked sound data",
+            role: "Review audio ideas in TikTok Creative Center",
+            why: "Use available charts as inspiration and check rights for the planned use.",
             required: true,
             lastVerified: "2026-08",
           },
@@ -1011,13 +1011,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A defect list for both draft videos, each tagged critical/moderate/cosmetic, with the fix needed before filming starts.",
+        "A prioritized revision list for the draft video and posting plan.",
       sampleOutput:
-        "Chewy, TikTok script review (excerpt)\n\nVIDEO 2 — \"Autoship Unboxing\"\nCRITICAL: opens on Chewy logo sting (0:00-0:04) — cut, open on the dog reacting to the box instead\nMODERATE: caption has no keyword — add \"dog food autoship\" spoken in first 5 seconds\nOK: native vertical footage, creator voiceover, sound at 42K uses (inside rising window)",
+        "Chewy, TikTok review (excerpt)\n\nVIDEO 2 — Autoship Unboxing\nCRITICAL: logo delays the payoff. Open on the dog reacting to the box.\nMODERATE: explain the demonstration in the caption.\nOK: vertical framing and audio fit the footage.",
       successCriteria: [
         "Correctly flags both critical native-vs-ad mistakes in Video 1",
-        "Identifies the stale sound and posting-cadence issues in the posting plan",
-        "Does not flag either distractor as a real defect",
+        "Checks audio fit and posting capacity separately.",
+        "Distinguishes the issues from the distractors.",
       ],
       portfolioReady: true,
     },
@@ -1029,41 +1029,41 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "35 minutes",
       timeMinutes: 35,
       objective:
-        "Produce a real 6-video, 2-week TikTok content plan for a subscription pet-products launch, applying hook patterns, native shooting rules, sound timing, and search captions from the playbook.",
+        "Produce a six-video TikTok plan for a pet-products launch, with opening, format, audio, and caption choices.",
       companyId: "chewy",
       scenario:
         "Chewy is launching a new Autoship flavor line and wants an organic TikTok plan before any paid spend; you're the freelance social strategist pitching the plan.",
       brief:
-        "Plan 6 videos across 2 weeks (3/week), each with a hook pattern, native shooting note, a sound inside the rising window, and a search-optimized caption.",
+        "Plan six videos across two weeks. Give each a clear opening, filming note, audio choice, and caption.",
       mode: "build",
       conceptsCovered: [
-        "Engineer the First 3 Seconds",
+        "Test the opening",
         "Write for Search (TikTok SEO)",
-        "Post 3-5 Times Per Week, Not Daily",
+        "Choose a sustainable cadence",
       ],
       steps: [
         {
           stepId: "step-1-hook-patterns",
-          concept: "Engineer the First 3 Seconds",
-          lessonAnchor: "step-1-engineer-the-first-3-seconds",
+          concept: "Test the opening",
+          lessonAnchor: "step-1-test-the-opening",
           theoryRecap:
-            "The lesson's Step 1 gives four hook patterns, pattern interrupt, contrarian claim, visual reveal, question loop, because if retention dips before second 5 the FYP buries the video immediately.",
+            "Use distinct openings so you can compare where viewers leave and which creative choices are worth revisiting.",
           question:
             "For a video about the new Autoship flavor line, which hook pattern fits video 1 of 6, and what's the exact opening line?",
           toolName: "Google Sheets",
           where: "Build the 6-video grid: column for hook pattern, opening line, format note.",
           procedure: [
             "List all 6 planned videos in rows",
-            "Assign one of the 4 hook patterns per video, no pattern repeated twice in a row",
+            "Assign a hook pattern per video and vary it across the series",
             "Write the literal first line of dialogue for each hook",
-            "Flag any video whose hook takes longer than 3 seconds to land",
+            "Flag any opening that delays the subject or payoff",
           ],
           outputSample:
             "VIDEO 1 (contrarian claim): \"Stop buying the same dog food flavor every month.\"\nVIDEO 2 (visual reveal): opens mid-unboxing, box already torn open, dog already sniffing",
           healthy:
-            "Every video's hook lands a claim, question, or visual before the 3-second mark, no logo, no brand name yet.",
-          unhealthy: "A hook that spends the first 3 seconds on a brand intro or slow establishing shot.",
-          interpret: "The hook is the only gate that matters before the algorithm even starts testing retention.",
+            "Every opening promptly makes the subject and reason to watch clear.",
+          unhealthy: "A brand intro or establishing shot delays the subject.",
+          interpret: "Use early retention and comparable videos to test the opening.",
           soWhat: [
             {
               symptom: "Two videos in the plan use the same hook pattern back to back",
@@ -1078,7 +1078,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Write for Search (TikTok SEO)",
           lessonAnchor: "step-4-write-for-search-tiktok-seo",
           theoryRecap:
-            "TikTok indexes spoken words, on-screen text, captions and descriptions; the target keyword should be said aloud in the first 5 seconds and placed in the caption.",
+            "Use recognizable topic language in the script and caption to make the subject clear.",
           question:
             "What is the one search keyword each of the 6 videos should say aloud and caption, and does it match something a dog owner would actually type into TikTok search?",
           toolName: "TikTok Ads",
@@ -1086,19 +1086,19 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Pull 3-5 pet-category search terms from Creative Center",
             "Assign one keyword per video, no duplicates across the 6",
-            "Write the exact spoken sentence containing the keyword for the first 5 seconds",
+            "Write a spoken sentence that introduces the topic naturally",
             "Add the same keyword into the caption plus 1-2 related hashtags",
           ],
           outputSample:
             "VIDEO 3 keyword: \"dog food subscription\" — spoken line: \"This is the easiest dog food subscription I've tried.\" Caption: \"The easiest dog food subscription, no more forgetting to reorder #dogfoodsubscription #chewy\"",
           healthy:
             "Every video's spoken keyword also appears in the caption, and the 6 keywords cover different search intents (not 6 videos chasing the same term).",
-          unhealthy: "A caption with only hashtags and no spoken or written keyword the algorithm can index.",
+          unhealthy: "A caption that leaves the subject unclear.",
           interpret:
-            "A hook earns the first 3 seconds; the keyword earns the search index. Both are required, neither substitutes for the other.",
+            "The opening and caption help viewers understand the topic and what they will learn.",
           soWhat: [
             {
-              symptom: "A video's caption has hashtags but no keyword said aloud",
+              symptom: "The subject is unclear from the script and caption",
               action: "Rewrite the first line of dialogue to include the keyword naturally",
               effort: "5 min",
             },
@@ -1107,31 +1107,31 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-3-cadence-sounds",
-          concept: "Post 3-5 Times Per Week, Not Daily",
-          lessonAnchor: "step-6-post-3-5-times-per-week-not-daily",
+          concept: "Choose a sustainable cadence",
+          lessonAnchor: "step-6-choose-a-sustainable-cadence",
           theoryRecap:
-            "Optimal posting frequency is 3-5 times per week; posting more with mixed quality dilutes the algorithm's topic clustering, so each of the 6 videos also needs a sound inside the 5,000-100,000-use rising window.",
+            "Three videos per week is the exercise constraint. Choose audio for each video based on fit and usage rights.",
           question:
-            "Spread across 2 weeks, which 3 days per week get a video, and which currently-rising sound (checked in Creative Center) pairs with each?",
+            "Which three publishing days fit the team each week, and what audio fits each video?",
           toolName: "TikTok Ads",
-          where: "TikTok Ads' Creative Center trending sounds tab, filtered to 'rising' and the pet/lifestyle category.",
+          where: "Browse audio ideas in TikTok Creative Center and check usage rights.",
           procedure: [
-            "Pick 3 posting days per week, spaced out, not three in a row",
-            "Filter Creative Center sounds to 'rising' with use counts between roughly 5,000 and 100,000",
-            "Assign one sound per video, checking the use count the day before filming, not the day the plan was written",
-            "Note a backup sound for any video whose assigned sound crosses 100,000 uses before filming",
+            "Choose three publishing days per week that fit the production schedule",
+            "Shortlist audio that fits the topic, audience, and production format",
+            "Check permission for each selected sound before filming",
+            "Note a rights-cleared backup if the first choice becomes unavailable",
           ],
           outputSample:
-            "Week 1: Mon/Wed/Fri. Video 1 sound: 34,200 uses (rising). Video 2 sound: 61,800 uses (rising). Video 3 sound: 12,100 uses (rising, backup ready).",
+            "Week 1: Mon/Wed/Fri. Video 1: original voiceover. Video 2: cleared instrumental. Video 3: recorded unboxing audio.",
           healthy:
-            "6 videos land on 6 non-consecutive days across 2 weeks, each paired to a sound still under 100,000 uses at filming time.",
+            "Six videos fit the publishing schedule, each with audio appropriate for its format and intended use.",
           unhealthy:
-            "A sound picked 2 weeks in advance that has since crossed 1 million uses and gone stale by the time it's filmed.",
+            "The team has no rights-cleared backup for a video that depends on licensed audio.",
           interpret:
-            "Cadence and sound freshness are both time-sensitive constraints, the plan has to be checked again right before filming, not just written once.",
+            "Review production capacity and audio availability before filming.",
           soWhat: [
             {
-              symptom: "A previously-rising sound has crossed 1M uses since the plan was written",
+              symptom: "The intended audio is unavailable for the use",
               action: "Swap in the backup sound noted for that video",
               effort: "5 min",
             },
@@ -1143,8 +1143,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "TikTok Ads",
-            role: "Find rising sounds and category keywords in Creative Center",
-            why: "Free, official first-party data on sound age and keyword search",
+            role: "Explore audio ideas and category language in Creative Center",
+            why: "First-party inspiration for creative planning.",
             required: true,
             lastVerified: "2026-08",
           },
@@ -1170,16 +1170,16 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 6-video, 2-week TikTok content grid with hook pattern, opening line, target keyword, assigned sound, and posting day for each video.",
       sampleOutput:
-        "Casper Sleep, TikTok launch grid (excerpt)\n\nVIDEO 1 (Mon, contrarian claim): \"Stop breaking in a new mattress for 90 days.\" Keyword: \"mattress trial period\", sound at 28K uses.",
+        "Casper Sleep, TikTok launch grid (excerpt)\n\nVIDEO 1 (Mon, contrarian claim): Stop breaking in a new mattress for 90 days. Topic: mattress trial period. Audio: original voiceover.",
       successCriteria: [
-        "6 videos assigned across 3 non-consecutive days per week for 2 weeks",
+        "Six videos are assigned across two weeks with three planned per week.",
         "No hook pattern repeated on consecutive videos",
         "Every video's caption contains the spoken keyword",
-        "Every assigned sound is under 100,000 uses",
+        "The chosen audio suits each video and has been cleared for the intended use.",
       ],
       portfolioReady: true,
       stretch:
-        "Add a 7th 'reactive' video slot held open for whatever sound breaks into the rising window mid-campaign.",
+        "Reserve a seventh slot for a relevant audience question that comes up during the campaign.",
     },
   ],
   "youtube": [
@@ -1486,25 +1486,25 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "community-power-member-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The 14/70 Power-Member Audit",
+      title: "The Power-Member Audit",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real 60-row member activity log, apply the 14/70 rule to find the power members who deserve a visible role before your top contributors churn unnoticed.",
+        "Given a sample 60-row member activity log, identify active contributors and plan outreach.",
       companyId: "zomato",
       scenario:
         "You're the community manager for Zomato's new Foodie Circle community, six weeks post-launch. Leadership wants to know who is actually driving the discussion before the community team decides who gets ambassador badges.",
       brief:
-        "Rank members by contribution, identify the 14% carrying 70% of meaningful discussion, and flag which of them show early churn risk.",
+        "Rank members by contribution, identify the cohort crossing the exercise's 70% contribution cutoff, and assess disengagement risk.",
       mode: "diagnostic",
-      conceptsCovered: ["Identifying power members using the 14/70 rule"],
+      conceptsCovered: ["Identifying consistently active contributors"],
       steps: [
         {
           stepId: "step-1-rank-by-contribution",
-          concept: "Identifying power members using the 14/70 rule",
+          concept: "Identifying consistently active contributors",
           lessonAnchor: "step-7-identify-and-elevate-power-members",
           theoryRecap:
-            "The lesson's 14/70 rule holds across platforms: roughly 14% of members generate 70% of all meaningful discussion, and finding them early is the highest-leverage move a community manager can make.",
+            "Use activity from the community itself. In this practice exercise, mark the smallest cohort responsible for at least 70% of counted contributions.",
           question:
             "Sorted by comments-started plus unprompted answers to other members, 8 of 60 members account for 71% of all discussion activity. Two of those 8 haven't posted in 9 days. What do you do first?",
           toolName: "Google Sheets",
@@ -1543,7 +1543,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Rank members and compute the 14/70 cutoff",
+            role: "Rank members and compute the cumulative contribution cutoff",
             why: "Free, no account friction, handles a 60-row export easily",
             required: true,
             lastVerified: "2026-08",
@@ -1552,9 +1552,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A ranked power-member list with the 14/70 cutoff marked, plus a churn-risk flag and a one-line outreach plan for each flagged member.",
+        "A ranked contributor list with the practice cutoff marked, plus an outreach plan for each flagged member.",
       sampleOutput:
-        "Swiggy Foodie Table community, Week 6 power-member audit (excerpt)\n\nTOP 14% (5 of 34 active members)\n  1. tiffin_reviews_k   score 88   ACTIVE\n  2. hyd_biryani_fan     score 79   CHURN RISK, last post 11 days ago -> outreach DM sent\n  3. plateful_priya      score 74   ACTIVE\n\nAction: 1 personal outreach DM sent, 1 ambassador badge offered",
+        "Sample community audit, week 6\n\nCohort crossing the exercise cutoff: 5 of 34 active members.\nExample rows: first rank score 88, second rank score 79 with no post in 11 days, third rank score 74.\nAction: offer the flagged member a personal check-in.",
       successCriteria: [
         "Correctly computes a contribution score and ranks all members",
         "Identifies the group crossing the 70% cumulative-contribution threshold",
@@ -1589,7 +1589,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing a platform based on audience fit, not trend",
           lessonAnchor: "step-2-choose-the-right-platform",
           theoryRecap:
-            "The lesson's platform comparison shows private communities outperform public ones by 57% on engagement, and the right platform depends on audience behavior, not what's trending.",
+            "Choose public or private access based on what members need to discuss and how they discover the community.",
           question:
             "Website Designers plan subscribers are professional freelancers who work async, in different time zones, and want to show off finished sites. Which platform fits: Discord, Circle, or a branded forum?",
           toolName: "Google Sheets",
@@ -1648,7 +1648,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Designing a high-energy launch event",
           lessonAnchor: "step-5-launch-with-a-high-energy-event",
           theoryRecap:
-            "AMA sessions boost weekly engagement by 42% in the weeks that follow, and the lesson recommends planting 10 to 20 questions and responses so the space doesn't feel empty at launch.",
+            "An AMA gives members a reason to show up together. Prepare a short list of useful starter questions and check whether participants return.",
           question:
             "Your launch is a founder AMA. What do you prepare before a single real member has posted?",
           toolName: "Google Sheets",
@@ -1677,7 +1677,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Building a repeating content calendar",
           lessonAnchor: "step-6-build-a-content-calendar",
           theoryRecap:
-            "Most communities die because content becomes inconsistent after the launch high, and the lesson notes polls generate 3.8x more interactions than standard posts.",
+            "Use a sustainable content rhythm. Test optional polls as a low-effort way for members to weigh in and review their follow-through.",
           question:
             "Design a 4-week repeating weekly cadence that won't run out of ideas by week 5.",
           toolName: "Canva for Social",
@@ -1745,7 +1745,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Add a 48-hour onboarding automation (welcome DM or prompt) and project its impact using the lesson's stat that unengaged-in-48-hours members are 3x more likely to churn.",
+        "Add an early onboarding prompt and define how you will compare first actions and subsequent retention across cohorts.",
     },
   ],
   "influencer-marketing": [
@@ -1853,9 +1853,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Allocating budget across creator tiers before outreach",
           lessonAnchor: "step-1-define-your-creator-portfolio-before-outreach",
           theoryRecap:
-            "The lesson's benchmark allocation is 60% to micro-creators (10k-100k), 30% to mid-tier (100k-500k), and 10% to one hero partnership, decided before a single creator is contacted.",
+            "This exercise allocates 60% to micro-creators, 30% to mid-tier creators and 10% to one larger partnership. Use these shares to build the practice budget.",
           question:
-            "With $60,000 total, how many micro-creators can you realistically fund at the lesson's $500-$5,000 per-creator range while staying inside the 60% micro allocation?",
+            "With $60,000 total, how many micro-creators can you fund at the exercise\u2019s assumed $3,000 average fee within a $36,000 allocation?",
           toolName: "Google Sheets",
           where: "Build a 3-row budget split with a creator-count estimate per tier.",
           procedure: [
@@ -1865,7 +1865,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Tier allocation ($60,000 total)\n  Micro (60%):    $36,000  ->  12 creators @ ~$3,000 avg\n  Mid-tier (30%): $18,000  ->  2 creators @ ~$9,000 avg\n  Hero (10%):     $6,000   ->  1 creator (gifted + small fee)",
-          healthy: "The micro tier gets the largest creator count and the largest dollar share, matching the lesson's benchmark.",
+          healthy: "The micro tier gets the largest creator count and largest dollar share in the practice budget.",
           unhealthy: "Spending the entire budget on one 500k-follower creator because it feels like the 'safe' choice.",
           interpret: "Tier allocation set in advance prevents outreach from drifting toward whoever responds first.",
           soWhat: [
@@ -1972,7 +1972,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Model the CPA impact of whitelisting using the lesson's 20-50% CPA improvement range against your own campaign's target CPA.",
+        "Model hypothetical cost-per-acquisition improvements at 10%, 20% and 30% against your target, then identify what evidence would justify paying for creator ad usage.",
     },
   ],
 
@@ -2323,7 +2323,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Every slot in the 4-week shell already has content assigned before week 1",
-              action: "Clear 2-3 slots per week back to empty and label them Reactive, resist filling them until the week arrives",
+              action: "Clear two or three slots across the 12-post month and label them Reactive. Fill them during the week they run.",
               effort: "5 min",
             },
           ],
@@ -2414,7 +2414,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Reserved reactive slots",
           lessonAnchor: "step-3-set-the-702010-content-split",
           theoryRecap:
-            "The lesson requires the 20% reactive bucket to stay genuinely empty until the week arrives; locking 100% of slots to planned evergreen content removes the ability to respond to anything.",
+            "For this exercise, leave about 20% of the slots open until the week they run. That gives the team room to cover a timely customer story or trend.",
           question:
             "All 21 slots in this 3-week calendar were filled with evergreen pillar content the month before, none left blank. What happens when something worth reacting to comes up?",
           toolName: "Google Sheets",
@@ -2446,7 +2446,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Replying to comments after posting",
           lessonAnchor: "step-7-reply-to-comments-within-the-first-60-minutes",
           theoryRecap:
-            "The lesson cites a documented engagement lift, up to 42% on Threads and 30% on LinkedIn, from replying to comments within the first 60 minutes after a post goes live, and says the calendar must budget time for this.",
+            "The lesson cites Buffer's observed association between replies and engagement. Reserve time to check comments and learn what response coverage works for the account.",
           question:
             "Nowhere in this spreadsheet is there a task, block, or column for post-publish replies. What's the calendar missing?",
           toolName: "Google Sheets",
@@ -2532,13 +2532,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Import both exports into separate sheet tabs, keep the date range identical",
             "On the organic tab, ignore the reach column entirely and rank posts by saves-to-reach ratio",
-            "On the paid tab, ignore CPM and rank campaigns by ROAS against the 3x profitability floor",
+            "On the paid tab compare reported ROAS with the exercise’s 3× break-even threshold. The hypothetical contribution margin before ad costs is one-third.",
             "Write one verdict per channel, never a single combined verdict",
           ],
-          outputSample: "ORGANIC\n  Reach: -9% WoW (not the metric that matters)\n  Saves: +22% WoW <- real signal, creative is resonating\n  Verdict: working, keep testing this format\n\nPAID\n  CPA: +15% WoW (creative fatigue, watch closely)\n  ROAS: 3.2x (above 3x floor)\n  Verdict: working, but flag CPA trend for next week",
+          outputSample: "ORGANIC\n  Reach: -9% WoW\n  Saves: +22% WoW\n  Verdict: compare which posts earned more saves and test the format again.\n\nPAID\n  CPA: +15% WoW\n  ROAS: 3.2x versus 3x exercise break-even\n  Verdict: investigate the CPA increase before adding budget.",
           healthy: "Two separate verdicts, each grounded in that channel's own KPI set.",
           unhealthy: "One combined 'social is up/down' number that averages reach and ROAS together.",
-          interpret: "A reach dip with a saves increase is a healthy sign, not a red flag; a rising CPA with ROAS still above floor is a watch item, not a crisis.",
+          interpret: "Reach and saves moved in opposite directions. The paid result clears this exercise’s threshold, but the CPA increase warrants a separate check.",
           soWhat: [
             { symptom: "Leadership asks for one social media score", action: "Present organic and paid verdicts side by side instead of blending them", effort: "5 min" },
             { symptom: "CPA keeps climbing while ROAS is still above floor", action: "Flag it now and refresh the ad creative before ROAS actually drops", effort: "30 min" },
@@ -2554,11 +2554,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable: "A one-page channel scorecard with two independent verdicts (organic, paid) and the specific metric that drove each verdict.",
-      sampleOutput: "HelloFresh, Instagram week-of-8/11 scorecard\n\nORGANIC\n  Reach: 1.1% of followers (expected, not a red flag)\n  Saves: +18% WoW on the new recipe-hack Reel format\n  Verdict: Working. Scale the recipe-hack format next week.\n\nPAID\n  ROAS: 2.7x (below 3x floor)\n  CPA: $34, up from $29\n  Verdict: Not working. Pause the underperforming ad set before adding budget.",
+      sampleOutput: "Hypothetical Instagram scorecard\nOrganic: reach 1.1% of followers; saves +18% WoW on recipe-hack Reels. Check whether the same format repeats the result.\nPaid: ROAS 2.7x versus a 3x exercise threshold; CPA $34 versus $29. Investigate costs and conversion trends before adding budget.",
       successCriteria: [
         "Produces two separate verdicts, one per channel, never a blended score",
         "Correctly identifies that a reach drop with rising saves is not a failure signal",
-        "Flags the paid campaign by ROAS against the 3x floor, not by CPM or impressions",
+        "Checks the paid campaign against the exercise’s break-even ROAS while investigating the change in CPA.",
       ],
       portfolioReady: true,
     },
@@ -2683,12 +2683,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-build-affiliate-brief",
           concept: "Starting with the affiliate model before paid collaborations",
           lessonAnchor: "creator-partnerships-three-models",
-          theoryRecap: "The lesson's Creator Partnerships section recommends starting with affiliate (commission-based, zero upfront cost) to let performance decide who to invest in further, then graduating top performers to paid collaborations.",
+          theoryRecap: "Affiliate creators earn a commission on qualifying sales. Account for any sample costs and separate creator fees.",
           question: "What does a complete affiliate brief need to contain so a creator can say yes and start posting the same day, without a back-and-forth on commission or product access?",
           toolName: "Google Sheets",
           where: "A single-tab brief template listing product details, commission rate, sample-request process, and content guidelines.",
           procedure: [
-            "State the commission rate as a specific number within the 10-20% standard range, never 'negotiable'",
+            "State a specific commission rate that the practice campaign\u2019s contribution margin can support",
             "List exactly what the creator receives: free sample, product specs, 2-3 approved talking points",
             "Set a clear performance bar for graduating to a paid collaboration, e.g. 3+ tracked sales in 30 days",
             "Specify what NOT to say, matching brand positioning guidelines, without scripting the whole video",
@@ -2713,7 +2713,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable: "A one-page affiliate creator brief with a fixed commission rate, sample-request process, content guidelines, and a graduation bar to paid collaboration.",
       sampleOutput: "HelloFresh, affiliate brief excerpt for a new recipe-box tier\n\nCommission: 18% per tracked sale, first 60 days\nWhat you get: 1 free box, ingredient sourcing one-pager, unique promo code\nGraduation bar: 5+ tracked codes redeemed in 30 days moves you to a paid collab",
       successCriteria: [
-        "Commission rate is a fixed number within the 10-20% standard range, not left open",
+        "The brief gives a specific commission rate and explains which purchases qualify",
         "Includes a specific graduation bar for moving a creator from affiliate to paid collaboration",
         "Brief is short enough a creator can act on it without follow-up questions",
       ],
@@ -2742,9 +2742,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-format-performance-classification",
           concept: "Classifying posts by format performance signals before allocating content budget",
-          lessonAnchor: "format-performance-why-single-images-are-dying",
+          lessonAnchor: "format-performance-what-the-benchmarks-measure",
           theoryRecap:
-            "The lesson's format-performance data shows single images down double digits year-over-year on reach, interactions, and engagement rate, while carousels and Reels have split the format landscape between them.",
+            "Metricool observed year-over-year declines for single images in its sample. Compare each format against the current account's goals and available production budget.",
           question:
             "13 carousel rows, 5 Reel rows, 2 single-image rows in the export. Reach, saves, and sends-per-reach all trail on the single-image rows. Where does next quarter's budget go?",
           toolName: "Google Sheets",
@@ -2966,11 +2966,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-length-band-classification",
           concept: "Classifying posts by character-length band before judging performance",
-          lessonAnchor: "length-the-rule-actually-changed",
+          lessonAnchor: "how-to-test-post-length",
           theoryRecap:
-            "Three independent 2026 studies agree engagement rises with length up to roughly 2,500 characters, well past the old 800-1,000 character guidance.",
+            "The lesson compares post-length bands using comparable subjects and formats. The exercise uses band medians and sample sizes to choose a follow-up test.",
           question:
-            "The export has posts ranging from 180 to 2,700 characters. Which length band should the team standardize on next quarter?",
+            "The export has posts ranging from 180 to 2,700 characters. Which length band should the team test next quarter?",
           toolName: "Google Sheets",
           where: "Import the export, freeze the header row, add a computed `length_band` column.",
           procedure: [
@@ -2981,10 +2981,10 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "LENGTH BAND MEDIANS (20 posts)\n  Under 400 chars (6 rows): 2,100 median impressions\n  400-1,300 chars (8 rows): 3,400 median impressions\n  1,301-2,500 chars (5 rows): 4,950 median impressions\n  Over 2,500 chars (1 row): 3,600 median impressions",
-          healthy: "The 1,301-2,500 band leads on both impressions and engagement rate, so next quarter's guidance targets that band.",
+          healthy: "Use the leading band as a test candidate and check whether topic and format account for the gap.",
           unhealthy: "Standardizing on 'keep it short' because that's the inherited house style, with no export ever checked.",
           interpret:
-            "Length is a distribution lever with real ceiling data behind it now, not a stylistic preference to default to the shortest option.",
+            "The export shows a descriptive difference between bands. The team can test length with comparable topics before treating it as a cause.",
           soWhat: [
             {
               symptom: "Team keeps posts under 400 characters out of habit",
@@ -3093,7 +3093,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           specimen:
             "Post opens: 'Today I wanted to take a moment to share some thoughts on something that's been on my mind lately as we think about how our industry continues to evolve in interesting ways, particularly around...' (the actual claim doesn't appear until character 260)",
           specimenSource: "synthetic-realistic",
-          prompt: "LinkedIn truncates at roughly 140 characters on mobile. Evaluate whether this opening survives that truncation.",
+          prompt: "Preview this opening on a mobile screen. Check whether the visible text gives readers a concrete reason to expand the post.",
           answerKey: [
             {
               defect: "The concrete claim doesn't appear until character 260, well past the ~140-character mobile truncation point, so the visible preview shows only throat-clearing",
@@ -3313,7 +3313,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "The hook must name a stake, not a topic, in roughly 140 characters",
           lessonAnchor: "part-1-the-hook-up-to-140-characters",
           theoryRecap:
-            "The lesson's Part 1 requires the hook to state what the reader loses or gets wrong if they scroll past, standalone, with no prior context assumed. Parts 2 and 3 then make that claim concrete and credible before the framework starts.",
+            "Part 1 places the reason to read in the opening lines and uses 140 characters as a drafting target. The next two parts add context and cite the evidence.",
           question:
             "Given the fact pattern (in-store try-on customers return 40% fewer pairs than online-only buyers), what's a hook that names the stake without giving away the fix?",
           toolName: "Google Docs",
@@ -3329,7 +3329,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "The hook states a consequence a stranger can grasp with zero prior context, and the credibility line names a real data source.",
           unhealthy: "A hook like 'Let's talk about why try-on matters' names a topic, not a stake, and gives a reader no reason to keep reading.",
           interpret:
-            "A topic-shaped hook and a stake-shaped hook can describe the exact same post, only one earns the click, because only one implies a cost to skipping it.",
+            "Compare a topic-only opening with one that names a concrete consequence, and preview both versions on the device you expect readers to use.",
           soWhat: [
             {
               symptom: "Hook reads like a headline for a blog post, not a LinkedIn hook",
@@ -3344,7 +3344,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "The analogy and reframe are mandatory devices, never optional",
           lessonAnchor: "part-6-the-reframe-mandatory-device",
           theoryRecap:
-            "Part 4 needs a short framework body with one question per section. Part 5's analogy and Part 6's reframe are both mandatory, the analogy makes the structure memorable, the reframe swaps the reader's underlying question for a better one. Part 7 closes with a genuinely answerable question.",
+            "For this exercise, use an analogy to show how the steps fit together, then reframe the problem with a more useful question. Close with a question readers can answer from experience.",
           question:
             "Using the returns data from Step 1, what physical analogy makes 'try before you buy reduces returns' memorable, and what's a reframe that changes the question a reader thought they were asking?",
           toolName: "Google Docs",
@@ -3414,48 +3414,48 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "x-twitter-cadence-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The Cadence Audit: Scoring a Week of Posts Against the 70/20/10 Rule",
+      title: "The Cadence Audit: Compare a Sample Week With a 70/20/10 Mix",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real week's posting log for a B2B SaaS X account, classify every post by format, calculate the actual content mix against the 70/20/10 rule, and flag every post that breaks the no-link-in-the-main-post rule.",
+        "Use a fictional posting log to calculate the mix and design a test of link placement.",
       companyId: "mailchimp",
       scenario:
-        "You're auditing the X account for a secondary product line at Mailchimp before next week's content calendar gets locked in.",
+        "Imagine you are planning next week’s posts for a Mailchimp product team. The log is fictional.",
       brief:
-        "Classify each of the 12 posts by format (text-only, multimedia, quote/reply), calculate the real mix, and find the fastest single fix.",
+        "Classify all 12 posts, calculate the mix, and design a link placement test for posts meant to drive visits.",
       mode: "diagnostic",
       conceptsCovered: [
-        "The 70/20/10 content mix",
-        "Links in the main post suppress reach",
+        "A sample 70/20/10 format mix",
+        "Testing link placement",
       ],
       steps: [
         {
           stepId: "step-1-classify-and-calculate-mix",
-          concept: "The 70/20/10 content mix",
-          lessonAnchor: "step-2-content-mix-the-702010-rule-for-x",
+          concept: "A sample 70/20/10 format mix",
+          lessonAnchor: "step-2-test-a-sample-content-mix",
           theoryRecap:
-            "The lesson's Step 2 sets a target mix of 70% text-only posts, 20% multimedia (short video, charts, screenshots), and 10% quote-posts or replies as original content.",
+            "Step 2 gives one starting mix: 70% text-led, 20% multimedia, and 10% quote-posts or replies. Record link placement separately from format.",
           question:
-            "Of 12 posts logged this week (7 text-only, 1 short video, 1 screenshot, 2 link posts, 1 quote-post), what's the actual mix in percentages, and which category is furthest off target?",
+            "The sample week has 12 posts: seven text posts without links, two text posts with links, one short video, one screenshot and one quote-post. What was the mix, and which share differed most from the sample mix?",
           toolName: "Google Sheets",
           where: "Import the 12-row posting log, add a 'format' column",
           procedure: [
-            "Tag each row: text-only, multimedia, or quote/reply-as-content",
-            "Note that the 2 link posts don't fit any of the three categories at all, since link posts aren't part of the 70/20/10 mix",
-            "Calculate the percentage for each of the three legitimate categories out of the 10 posts that do fit the framework",
-            "Compare against the 70/20/10 target and flag the largest gap",
+            "Assign one format per row: quote/reply first, then multimedia, then text-led",
+            "Record whether a post has a link and where it appears in a separate column",
+            "Divide each format count by all 12 posts",
+            "Compare each share with the sample split and report the largest percentage-point difference",
           ],
           outputSample:
-            "10 posts fit the framework (2 link posts excluded, see Step 2):\nText-only: 7/10 = 70% (on target)\nMultimedia: 2/10 = 20% (on target)\nQuote/reply-as-content: 1/10 = 10% (on target)\n\nThe format mix is actually healthy. The real problem is the 2 posts that don't belong in any category.",
-          healthy: "The three legitimate categories land close to 70/20/10, and any posts outside the framework get flagged separately rather than folded into the mix.",
-          unhealthy: "Counting link posts as 'text-only' because they contain some text hides the real problem, that those posts shouldn't exist in this format at all.",
+            "Text-led: 9/12 = 75.0%\nMultimedia: 2/12 = 16.7%\nQuote/reply: 1/12 = 8.3%\nText-led differs most from the sample mix, by 5 percentage points. The two text-led posts with links are included in the denominator.",
+          healthy: "Each post has one format, the percentages use all 12 posts, and link placement is recorded separately.",
+          unhealthy: "Removing the two linked posts from the denominator changes the reported mix and hides what was actually published.",
           interpret:
-            "A healthy-looking content mix can still hide a structural problem if the wrong posts get folded into the wrong bucket during counting.",
+            "Compare the mix with the sample plan to see what differs. Check the results against your goals before changing formats.",
           soWhat: [
             {
-              symptom: "Content mix percentages look fine but engagement is still flat",
-              action: "Check whether posts outside the three legitimate formats are being miscounted into the mix instead of flagged separately",
+              symptom: "Format totals do not add up to the 12 posts in the log",
+              action: "Check for missing or duplicate format labels and record links in a separate column",
               effort: "5 min",
             },
           ],
@@ -3463,29 +3463,29 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-flag-link-posts",
-          concept: "Links in the main post suppress reach",
+          concept: "Testing link placement",
           lessonAnchor: "step-5-timing-and-cadence",
           theoryRecap:
-            "The lesson's Step 5 and Common Mistakes sections both name the same rule: never post a link in the main tweet, since external links suppress reach. The fix is to post the hook alone, then add the link in the first reply.",
+            "Step 5 compares a link in the main post with a link in a follow-up reply for posts designed to drive visits.",
           question:
-            "The 2 link posts both put the URL directly in the main post. What's the single fastest fix, and does it require rewriting the post copy at all?",
+            "How would you compare these placements using comparable product-update posts? Which metric would guide your decision?",
           toolName: "Google Sheets",
-          where: "Same sheet, filter to the 2 flagged link posts",
+          where: "In the same sheet, tag the two example URLs and add columns for the planned test",
           procedure: [
-            "Confirm both flagged posts have a URL inside the main post body, not in a reply",
-            "Note the fix requires no new copy, only moving the existing URL out of the main post and into a pinned first reply",
-            "Estimate the impression lift using the lesson's own framing (this one change alone can double impressions on the same content)",
+            "Record where the URL appeared in each of the two example posts",
+            "Draft matching versions for future posts with the URL either in the post or in a follow-up reply, using tagged URLs",
+            "Use comparable posting windows, then record impressions, outbound clicks and qualified visits after the same interval",
           ],
           outputSample:
-            "Post 4 (product update): URL in main post -> move to first reply, pin it, no copy change needed.\nPost 9 (blog link): URL in main post -> same fix.\nEstimated fix effort: under 5 minutes per post, zero new writing required.",
-          healthy: "Every post with a URL keeps the URL out of the main post entirely, in a pinned first reply instead.",
-          unhealthy: "A post reads fine and gets engagement, but its reach is quietly capped because the algorithm suppresses any post carrying an external link.",
+            "Posts 4 and 9 put their URLs in the post. Plan comparable future product updates with the URL in the post versus a clearly labeled reply. Compare qualified visits over the same window and retain impressions and clicks for context.",
+          healthy: "Both placements are easy to find and the test has a defined traffic metric and observation window.",
+          unhealthy: "Comparing raw impressions on unrelated posts can mistake a topic or timing difference for a placement effect.",
           interpret:
-            "This is the single highest-leverage fix in the whole audit: it costs no new writing time and the lesson itself calls out that it can double impressions on unchanged content.",
+            "Keep the placement that serves the traffic goal in your test. Treat a small or uneven comparison as provisional.",
           soWhat: [
             {
-              symptom: "Product-update posts consistently underperform text-only posts of similar quality",
-              action: "Check whether the underperforming posts carry a URL in the main post instead of the first reply",
+              symptom: "One placement has more impressions but fewer qualified visits",
+              action: "Use the traffic goal to interpret the result and repeat the comparison if the posts differed substantially",
               effort: "5 min",
             },
           ],
@@ -3496,7 +3496,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Import the posting log, tag formats, and calculate the real content mix",
+            role: "Classify the fictional log, calculate format shares and plan a link placement comparison",
             why: "Free, filtering and percentage formulas are all this audit needs",
             required: true,
             lastVerified: "2026-08",
@@ -3505,13 +3505,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A completed content-mix scorecard (percentages against the 70/20/10 target) plus a list of every post that breaks the no-link-in-main-post rule and its one-line fix.",
+        "A format scorecard with all 12 posts, a comparison with the sample mix, and a link placement test plan with a metric and observation window.",
       sampleOutput:
-        "MVMT posting log audit (excerpt)\n\nContent mix: 6/9 text-only (67%), 2/9 multimedia (22%), 1/9 quote-post (11%) -- close to target.\n\nFlagged: 3 posts carry a URL in the main post body.\nFix: move each URL to a pinned first reply, no copy rewrite needed, estimated to roughly double impressions on those 3 posts.",
+        "Fictional Mailchimp practice log\n\nText-led: 9/12 (75.0%). Multimedia: 2/12 (16.7%). Quote/reply: 1/12 (8.3%).\n\nTwo text-led posts carry links. Compare in-post links with links in clearly labeled replies on future posts about similar topics. Record qualified visits after the same observation window.",
       successCriteria: [
-        "Correctly separates link posts from the three legitimate 70/20/10 categories instead of folding them in",
-        "Calculates accurate percentages against the target mix",
-        "Identifies the link-in-main-post issue as the fastest, lowest-effort fix",
+        "Classifies all 12 posts by format and tracks links separately",
+        "Calculates the correct percentages and identifies the largest difference from the sample mix",
+        "Compares link placements with a traffic metric and a consistent observation window",
       ],
       portfolioReady: true,
     },
@@ -3523,12 +3523,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Given a content brief for a DTC watch brand's new product angle, write a complete 4-post X thread using the hook/body/payoff structure per post, staying inside the text-only sweet spot and obeying the link-in-first-reply rule.",
+        "Write a four-post X thread for a fictional watch campaign. Give each post a hook, body and payoff and place the product link in a follow-up reply for this brief.",
       companyId: "mvmt-watches",
       scenario:
-        "You're the freelance X ghostwriter for MVMT, briefed to launch a thread about why the brand skips traditional watch marketing entirely.",
+        "Imagine MVMT asks you to write a watch thread around helping customers compare fit before they buy. This is a fictional brief.",
       brief:
-        "Write 4 posts, each with its own hook/body/payoff, that also work as a connected thread. Keep the main posts text-only, no images or links, and put any URL in the first reply.",
+        "Write four connected text posts without images or links, then put the product link in a separate reply. These are creative constraints for this exercise.",
       mode: "build",
       conceptsCovered: [
         "Posting Structure: hook, body, payoff",
@@ -3540,27 +3540,27 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Lock In Your Niche and POV",
           lessonAnchor: "step-1-lock-in-your-niche-and-pov",
           theoryRecap:
-            "The lesson's Step 1 argues a specific, contrarian angle beats a broad topic, 'marketing tips' loses, a precise stance wins, because the For You algorithm improves targeting only with a consistent topical signal.",
+            "Step 1 suggests choosing a topic your audience cares about and stating a specific angle you can support.",
           question:
-            "Given the brief (MVMT skips celebrity ambassadors and traditional watch-industry marketing entirely), what's a specific, contrarian angle for post 1's hook, one sentence, no more than 280 characters?",
+            "For this fictional watch brief, write a hook about using case size and strap length to compare fit, in one sentence under 280 characters.",
           toolName: "Google Docs",
           where: "A blank Google Doc, four posts drafted as separate numbered blocks",
           procedure: [
-            "State the contrarian angle in one sentence: what MVMT does differently, not a generic brand statement",
-            "Write post 1's hook as a pattern-interrupt or bold claim, under 280 characters, no link, no image",
-            "Add 2-4 lines of body evidence directly under the hook",
-            "Close post 1 with a payoff, a question, contrarian conclusion, or 'save this' prompt, never a link",
+            "State the angle in one sentence and explain which question about fit the thread will answer",
+            "Write a specific hook under 280 characters. Keep the draft text-only as requested in the brief",
+            "Add two to four lines with a practical example or a verified product detail",
+            "Close with a takeaway or question that helps people compare fit",
           ],
           outputSample:
-            "POST 1:\nHook: We've never paid a celebrity to wear our watches. Not once, in over a decade.\nBody: Every competitor's margin math includes an ambassador fee. Ours includes better materials instead. That's the entire pricing story in one sentence.\nPayoff: What's a marketing line item your industry treats as mandatory that you think is actually optional?",
-          healthy: "The hook is a specific, contrarian claim, not a generic brand statement, and the whole post stays text-only with the payoff driving a reply, not a link click.",
-          unhealthy: "A hook like 'We believe in quality watches for everyone' names no stance and invites no reaction, it's marketing copy, not an X post.",
+            "POST 1:\nHook: Two watches with the same case width can fit differently.\nBody: Compare the distance between the ends of the case and check the strap’s adjustment range. Use the watch you already wear as a reference.\nPayoff: Which measurement would help you choose between two watches online?",
+          healthy: "The hook names a specific fit question, the body gives a useful comparison and the payoff invites a relevant response.",
+          unhealthy: "A hook such as “Quality watches for everyone” leaves the reader without a concrete question to consider.",
           interpret:
-            "A niche-specific contrarian claim gives the algorithm a clear topical signal and gives a stranger a real reason to reply; a generic brand statement gives it neither.",
+            "A specific angle helps readers decide whether the thread answers a question they have.",
           soWhat: [
             {
               symptom: "Thread opener reads like an About Us page",
-              action: "Rewrite the hook as a specific claim someone could disagree with",
+              action: "Open with a practical question about fit or a product detail you can support",
               effort: "5 min",
             },
           ],
@@ -3571,27 +3571,27 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Posting Structure: hook, body, payoff",
           lessonAnchor: "step-4-posting-structure",
           theoryRecap:
-            "The lesson's Step 4 requires every post in a thread to carry its own hook, body, and payoff, not just the first one. Any link belongs in the first reply of the thread, never the main posts.",
+            "Step 4 presents hook, body and payoff as a drafting structure. This practice brief also asks for the product link in a separate reply.",
           question:
             "Write posts 2 through 4, each with its own complete hook/body/payoff, continuing the angle from post 1, then draft the first-reply link post separately.",
           toolName: "Google Docs",
           where: "Same doc, continuing the numbered blocks below post 1",
           procedure: [
             "Write post 2's hook as a follow-on claim, not a recap of post 1",
-            "Write post 3 as the evidence post, one concrete number or comparison",
+            "Write post 3 with a verified comparison or a clearly labeled hypothetical example",
             "Write post 4 as the closing payoff post, the strongest single takeaway",
-            "Draft a separate first-reply post containing the product link, pinned to the thread",
+            "Draft a separate reply with the product link and tell readers what it opens",
           ],
           outputSample:
-            "POST 2:\nHook: The math is simple once you see it laid out.\nBody: A typical ambassador deal runs 8-15% of a watch brand's marketing budget. We put that into the movement and the strap hardware instead.\nPayoff: Would you rather pay for a name on a billboard or a part inside the watch?\n\nPOST 4:\nHook: Here's the actual tradeoff, stated plainly.\nBody: You're not getting a famous wrist in an ad. You're getting a better watch for the same price.\nPayoff: Save this thread if you're deciding between a hyped brand and a better-built one.\n\nFIRST REPLY: Full lineup here -> [link]",
-          healthy: "Every main post is self-contained with its own hook/body/payoff and zero links; the link lives only in the first reply.",
-          unhealthy: "Post 3 or 4 drops a link directly into the main post 'just this once' because it felt natural, which suppresses reach on the whole thread.",
+            "POST 2:\nHook: Case width is one of several fit measurements.\nBody: The distance between the ends of the case affects how much of your wrist the watch covers.\nPayoff: Measure a watch you already wear before comparing another size.\n\nPOST 4:\nHook: Take two measurements before opening a product page.\nBody: Write down the case length and the strap setting on a comfortable watch.\nPayoff: Compare those measurements with the product details.\n\nFOLLOW-UP REPLY: See the watch dimensions and strap details here: [link].",
+          healthy: "Every post follows the structure, and the reply makes the product details easy to find.",
+          unhealthy: "The link is easy to overlook because the reply gives no indication of what the reader will find.",
           interpret:
-            "One link inside any main post in the thread caps the reach of that post specifically, threads don't get a pass on the no-link rule just because they're already multi-post.",
+            "The separate reply is a choice for this exercise. If you publish, use qualified visits to compare it with a link in the post.",
           soWhat: [
             {
-              symptom: "Thread's later posts get noticeably less reach than the opener",
-              action: "Check every post in the thread individually for an embedded link, not just the first one",
+              symptom: "Readers ask where to find the dimensions",
+              action: "Label the link clearly and point readers to the product details",
               effort: "5 min",
             },
           ],
@@ -3611,28 +3611,28 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Buffer",
-            role: "Schedule the full thread to post in immediate sequence and queue the first reply",
-            why: "Ensures the thread posts back-to-back without manual timing, which matters since reply velocity in the first 30-60 minutes drives reach",
+            role: "Schedule the draft thread if your plan supports it",
+            why: "Scheduling can help coordinate when the team is ready to publish and answer questions",
             required: false,
-            fallback: "Post manually in sequence, then immediately add the link as the first reply and pin it",
+            fallback: "Publish manually in order and add the labeled product link in a separate reply",
             lastVerified: "2026-08",
           },
         ],
         paidUpgradeNote:
-          "The free path (drafting in Google Docs, posting and replying manually) works fine for one thread. Buffer's free tier caps scheduled posts; a paid tier only matters once you're threading multiple times a week.",
+          "Drafting in Google Docs and publishing manually is sufficient for this exercise. Compare scheduling options if you need to coordinate a calendar.",
       },
       deliverable:
-        "A complete 4-post thread, each post with its own hook/body/payoff, plus a separate first-reply post carrying the product link.",
+        "A complete four-post thread with a hook, body and payoff in each post, plus a separate reply with a labeled product link.",
       sampleOutput:
-        "ThredUp thread, sample (excerpt)\n\nPOST 1:\nHook: We list secondhand condition grades that most resale apps don't bother to define.\nBody: 'Good' means something different on every resale app. Ours means the same thing every single time, because we wrote the actual rubric down.\nPayoff: What's a term your industry uses constantly but never actually defines?\n\nFIRST REPLY: Full condition-grade rubric here -> [link]",
+        "Fictional watch-fit thread (excerpt)\n\nPOST 1:\nHook: Two watches with the same case width can fit differently.\nBody: Compare the distance between the ends of the case and the strap’s adjustment range.\nPayoff: Measure a watch you already wear before choosing a size online.\n\nFOLLOW-UP REPLY: Watch dimensions and strap details: [link].",
       successCriteria: [
         "All 4 posts have a distinct hook, body, and payoff, not a recap of the previous post",
-        "No main post contains a link, the link appears only in the first reply",
+        "The draft follows the creative brief and includes a separate reply that labels the linked product details",
         "The angle from post 1 stays consistent through post 4 rather than drifting topic",
       ],
       portfolioReady: true,
       stretch:
-        "Rewrite post 3 (the evidence post) as a short vertical video script instead of text, per the 20% multimedia slice of the content mix, and note what changes about the hook when it has to work as a video opener instead of a text line.",
+        "Rewrite post 3 as a short vertical video script. Identify which measurement is clearer on camera and how you would compare useful replies or qualified visits.",
     },
   ],
 
@@ -3861,7 +3861,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Designing posts for reply depth, not likes",
           lessonAnchor: "the-core-tactics",
           theoryRecap:
-            "The Core Tactics section ranks Threads signals as reply depth, time spent, follows generated, likes, then reposts. Every post should end with a specific, answerable question, and personal founder accounts pull 10-15x the reach of a corporate handle.",
+            "The lesson recommends testing posts that invite substantive replies. Compare a founder’s firsthand perspective with the brand’s official updates and measure how each format performs.",
           question:
             "For a 7-day Halo Top launch sprint, what does each day's post look like if it is designed to generate replies from a personal, founder-voiced account instead of a brand broadcast?",
           toolName: "Google Sheets",
@@ -3878,7 +3878,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "All 7 posts end in a specific question and run mostly from the personal account.",
           unhealthy: "Posts written as product announcements from @HaloTop with no question.",
           interpret:
-            "A launch week built for replies establishes the account's baseline reach before the algorithm has any history to judge it on.",
+            "A reply-focused launch week gives you a baseline for comparing topics, prompts, and subsequent posts.",
           soWhat: [
             {
               symptom: "3 of 7 draft posts are announcements with no question",
@@ -3924,7 +3924,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "threads-posting-cadence-audit",
       tier: "core",
       archetype: "audit",
-      title: "The Cadence Audit: Diagnosing a Throttled Threads Account",
+      title: "The Cadence Audit: Reviewing a Threads Posting Plan",
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
@@ -3936,16 +3936,16 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         "Categorize 30 days of posts by account type and format, diagnose which of the lesson's Common Mistakes are present, and rebuild the next 30 days.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Ranking signal order: reply depth, time spent, follows, likes, reposts",
-        "Corporate account throttling versus personal accounts",
+        "Evaluating posts that invite replies",
+        "Comparing brand and personal accounts",
       ],
       steps: [
         {
           stepId: "threads-cadence-audit-step-1",
-          concept: "Ranking signal order: reply depth, time spent, follows, likes, reposts",
+          concept: "Evaluating posts that invite replies",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's ranking model weights reply depth, time spent reading the post, follows generated, likes, then reposts, with recency only as a tiebreaker. A post's first 30 minutes of reply activity determines whether the algorithm boosts it into the For You feed at all.",
+            "Threads recommendations consider several predicted actions, including replies and time spent. Track replies by post format and account type to learn what works for your audience.",
           question:
             "Of Winc's 30 logged posts, how many end in a question versus how many are one-way product announcements with no reply prompt?",
           toolName: "Google Sheets",
@@ -3961,7 +3961,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "Question-ending, personal-account posts show a clear reply advantage over brand broadcasts.",
           unhealthy: "24 of 30 posts are one-way brand announcements with zero self-replies.",
           interpret:
-            "The account isn't underperforming randomly, it's structurally mismatched to every signal the algorithm actually weights.",
+            "Post format and account type changed together. Try similar posts from both account types to see which difference might explain the reply gap.",
           soWhat: [
             {
               symptom: "80% of posts are brand-handle announcements with no question",
@@ -3973,10 +3973,10 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "threads-cadence-audit-step-2",
-          concept: "Corporate account throttling versus personal accounts",
+          concept: "Comparing brand and personal accounts",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Common Mistake in the lesson: running only the brand account caps the ceiling before content quality even matters, since corporate accounts are demonstrably throttled relative to personal accounts.",
+            "Test firsthand perspectives from team members alongside official brand updates. Compare posts with similar topics and formats.",
           question: "What would the next 30 days look like if posting volume shifted from the brand handle to 2-3 personal accounts in the wine niche?",
           toolName: "Google Sheets",
           where: "A rebuild tab in the same sheet.",
@@ -3991,7 +3991,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "Majority of posting volume moved to personal accounts, brand handle repositioned to amplify.",
           unhealthy: "No change to account mix; brand handle still carries the majority of posts.",
           interpret:
-            "Restructuring who posts, not just what gets posted, is the actual fix for a throttled account.",
+            "The new account mix gives you a way to test whether firsthand perspectives earn more replies for similar posts.",
           soWhat: [
             {
               symptom: "Brand handle still posting daily announcements",
@@ -4035,18 +4035,18 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       title: "The 90-Day Cadence Plan: Building a Daily Notes Content Calendar",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
-      objective: "Build a 7-day rotating Notes content calendar using the lesson's four proven formats, sized to a realistic 1-to-3-Notes-per-day cadence, so a newsletter never faces a blank page.",
+      objective: "Build a seven-day Notes schedule around formats you can draft and review consistently.",
       companyId: "ustraa",
       scenario: "You run growth for Ustraa, the Gurugram-founded men's grooming D2C brand VLCC Health Care acquired in 2023 for roughly ₹61 crore. Leadership wants a Substack newsletter for grooming education content, and you have to prove daily Notes posting is sustainable before committing budget to it.",
       brief: "Build a 7-day rotating calendar mapping each day to one of the four Notes formats (contrarian take, vulnerable confession, generosity Note, behind-the-scenes), so posting never depends on daily inspiration.",
       mode: "build",
-      conceptsCovered: ["Posting cadence as the entry ticket for algorithmic distribution", "Rotating through the four proven Notes formats"],
+      conceptsCovered: ["Planning a sustainable posting cadence", "Rotating through four Notes formats"],
       steps: [
         {
           stepId: "step-1-cadence-calendar",
-          concept: "Posting cadence as the entry ticket for algorithmic distribution",
+          concept: "Planning a sustainable posting cadence",
           lessonAnchor: "the-daily-operational-playbook",
-          theoryRecap: "The lesson's Step 1 states creators who post weekly stall while daily posters compound, because each Note trains the algorithm on what the audience looks like. Step 2 gives four repeatable formats so daily output doesn't mean daily invention.",
+          theoryRecap: "Choose a cadence you can maintain and rotate a few formats so you can compare results across the same observation window.",
           question: "You have one week and four formats. How do you distribute them across 7 days at 1 to 3 Notes per day without repeating a format twice in a row?",
           toolName: "Google Sheets",
           where: "Open a new sheet with columns Day, Time Slot, Format, Draft Hook, Restack Target.",
@@ -4060,7 +4060,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           outputSample: "Mon: Contrarian take, 'Everyone says beard oil needs 10 ingredients. Here's why 3 is enough.', Restack: @groomingscience\nTue: Behind-the-scenes, screenshot of a failed 2019 product batch, Restack: @menshealthindia\nWed: Generosity Note, recommend 6 grooming/skincare writers, Restack: (n/a, this IS the generosity Note)\nThu: Vulnerable confession, 'Our first Notes month got 40 subscribers, here's the mistake', Restack: @d2cindia\nFri: Data-backed industry insight, one stat from the newsletter's last issue, Restack: @beautyops\nSat: Contrarian take, restack-with-comment only (lighter day), Restack: @groomingscience\nSun: Behind-the-scenes, weekly analytics screenshot, Restack: @menshealthindia",
           healthy: "Every day has an assigned format before the week starts, and no two consecutive days share a format.",
           unhealthy: "A blank calendar with only 'post something' as the plan, which is how creators stall after week one.",
-          interpret: "A pre-built rotation removes the daily decision of what to post, the single biggest reason creators quit before day 30 per the lesson's Common Mistakes section.",
+          interpret: "Drafting the next week's hooks makes the calendar easier to maintain and gives the team time to review the mix.",
           soWhat: [
             { symptom: "Team keeps missing days because no one knows what to post", action: "Pre-fill the 7-day rotation one week ahead every Sunday", effort: "30 min" },
             { symptom: "Same format posted 3 days running, engagement flattening", action: "Enforce the no-repeat-adjacent-day rule in the calendar", effort: "5 min" },
@@ -4101,8 +4101,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-subscriber-ranking",
           concept: "Subscriber-conversion rate per impression as the real success metric",
-          lessonAnchor: "the-core-signals-the-algorithm-rewards",
-          theoryRecap: "The lesson's algorithm-signals section states Notes that drive subscribe clicks get more distribution than Notes that just collect likes, and the Key Takeaways section warns a 500-like Note that drives 5 subscribers loses to a 50-like Note that drives 30.",
+          lessonAnchor: "the-core-signals-to-review",
+          theoryRecap: "The lesson separates likes, followers and subscriptions. This diagnostic compares subscribers per 100 likes as a descriptive ratio, since the supplied data does not include impressions.",
           question: "Note #7 has 940 likes but only 6 new subscribers. Note #3 has 180 likes and 61 new subscribers. Which one gets repeated next month?",
           toolName: "Google Sheets",
           where: "Import the 12-row Notes export, add a calculated Subscribers-per-100-Likes column.",
@@ -4116,7 +4116,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           outputSample: "Note #7 (Poll, meme format): 940 likes, 55 restacks, 6 subscribers -> 0.6 per 100 likes. FALSE POSITIVE, high likes, low conversion.\nNote #3 (Generosity Note): 180 likes, 41 restacks, 61 subscribers -> 33.9 per 100 likes. TOP PERFORMER.\nNote #9 (Vulnerable confession): 210 likes, 18 restacks, 44 subscribers -> 20.9 per 100 likes.\nNote #1 (Contrarian take): 305 likes, 29 restacks, 38 subscribers -> 12.5 per 100 likes.\n... 8 more rows, sorted by conversion rate",
           healthy: "The repeat list is built from the conversion-rate ranking, generosity Notes and vulnerable confessions dominate the top 3.",
           unhealthy: "The repeat list is built from raw like counts, which would put the poll-meme Note back in rotation next month.",
-          interpret: "Likes measure attention, subscribers-per-100-likes measures whether that attention converts to the platform's actual currency, an owned email address.",
+          interpret: "Subscribers per 100 likes is a descriptive ratio. It does not show which people liked and subscribed, so do not treat it as a conversion rate.",
           soWhat: [
             { symptom: "Team keeps making poll and meme Notes because they get the most likes", action: "Switch the monthly reporting metric from total likes to subscribers-per-100-likes", effort: "5 min" },
             { symptom: "No one can tell which format to double down on", action: "Sort the export by conversion rate before every monthly content review", effort: "30 min" },
@@ -4135,7 +4135,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Correctly identifies the high-like, low-conversion Note as a false positive",
         "Ranks all 12 Notes by the calculated subscribers-per-100-likes metric",
-        "Recommends exactly 3 formats to repeat, matching the top 3 by conversion rate",
+        "Recommends exactly three formats to test again based on the sample results",
       ],
       portfolioReady: true,
     },
@@ -4546,7 +4546,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing creator tier fit against engagement benchmarks",
           lessonAnchor: "finding-and-vetting-creators",
           theoryRecap:
-            "The lesson sets tier benchmarks (nano ~18% TikTok engagement, micro ~12%, macro ~8%) and warns that a creator with 200K followers and 1% engagement, or a sudden follower spike, is a bot-inflation red flag worth a fake-follower scan before signing.",
+            "Compare a creator's historical engagement and reach with recent posts of a similar format. Ask for platform data when performance changes sharply; follower counts and spikes alone do not establish fraud.",
           question:
             "Of the six creators in the export, which pass their tier's engagement benchmark, which show inflation red flags, and which need a 90-day brand-safety check before any offer goes out?",
           toolName: "Google Sheets",
@@ -4598,7 +4598,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A six-row audit table with tier, benchmark comparison, red-flag status, and a go/no-go recommendation per creator.",
       sampleOutput:
-        "Zillow home-content creator audit (excerpt)\n\nCreator: @firsttimehomebuyerdiaries, 28K followers (micro), 13.2% engagement, clean 90-day history\nVerdict: SIGN, recommend affiliate/commission tied to mortgage-partner referral link\n\nCreator: @luxurylistings_official, 310K followers (macro), 1.1% engagement, no recent controversy but engagement well below the 8% macro benchmark\nVerdict: HOLD, request platform-level reach data before any offer",
+        "Synthetic Zillow-style creator audit\n\nCreator A: 28K followers, 13.2% engagement in the sample. Request audience location and campaign history before a test.\nCreator B: 310K followers, 1.1% engagement in the sample. Ask for recent platform reach by format and audience fit before making an offer.",
       successCriteria: [
         "Correctly benchmarks each creator's engagement against their tier",
         "Flags the follower-spike account as a bot-inflation risk, not just a low performer",
@@ -4662,7 +4662,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Negotiating whitelisting rights before the deal closes",
           lessonAnchor: "whitelisting-your-paid-ads-secret-weapon",
           theoryRecap:
-            "The lesson shows whitelisted creator ads deliver 1.5-2x higher ROAS than standard brand creative, but activating it requires explicit written permission and account access agreed in the partnership agreement, negotiated upfront, since it is far harder to add after a deal closes.",
+            "Obtain written permission before using creator content in paid ads. Record permitted platforms, access, duration, and spend, then compare paid performance with your other creative.",
           question:
             "The contract is being drafted. What has to be in it now so the paid-media team can whitelist this creator's content in six weeks without going back to renegotiate?",
           toolName: "Google Docs",
@@ -4730,47 +4730,47 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "algorithm-basics-signal-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The Weak-Signal Audit: Diagnosing Why a Post Underperformed",
+      title: "Compare Five Reels Against a Content Goal",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real 5-post Instagram Reels export with completion rate, saves, shares, comments, and likes, apply the lesson's signal-weighting table to identify the algorithmically weakest post and prescribe the fix, instead of ranking posts by raw engagement.",
+        "Use a five-post export to compare completion and saves with likes, then propose a creative test.",
       companyId: "go-digit-insurance",
       scenario:
         "You're the social media analyst at Go Digit General Insurance, the Bengaluru-headquartered, BSE/NSE-listed general insurer (543527), reviewing last month's Instagram Reels before the next content sprint.",
       brief:
-        "Score each post against the lesson's signal-weighting table (saves highest on Instagram, likes weakest everywhere), find the post with strong likes but weak saves/completion, and recommend the specific fix.",
+        "Use saves and completion as the exercise’s indicators for a tutorial people finish and want to revisit.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Completion rate, saves, and shares outrank likes as ranking signals",
+        "Choose measurements that match the content goal",
       ],
       steps: [
         {
           stepId: "step-1-signal-weighting",
-          concept: "Completion rate, saves, and shares outrank likes as ranking signals",
-          lessonAnchor: "content-signals-to-optimize",
+          concept: "Choose measurements that match the content goal",
+          lessonAnchor: "test-formats-on-your-own-account",
           theoryRecap:
-            "The lesson's Content Signals table shows likes as the weakest signal on every platform, while saves are Instagram's strongest and completion rate is Instagram's second-strongest.",
+            "The team wants people to finish tutorials and refer to them later. Completion and saves help assess that goal.",
           question:
             "Post 3 has the most likes (2,400) of the 5 posts but the lowest completion rate (18%) and almost no saves (12). Is it the strongest post?",
           toolName: "Google Sheets",
-          where: "Import the 5-post export, freeze the header row, add a computed 'algorithmic strength' column.",
+          where: "Import the five-post export and add a column for observations.",
           procedure: [
             "Import the export: post_id, likes, comments, shares, saves, completion_rate",
             "Rank posts by likes alone first, note the order",
-            "Re-rank posts weighting saves and completion rate highest, likes lowest, per the lesson's table",
+            "Rank by saves and compare completion rate. Note whether reach differs.",
             "Compare the two rankings; flag any post where the rankings diverge sharply",
           ],
           outputSample:
-            "POST PERFORMANCE, RAW LIKES RANK\n  1. Post 3 -- 2,400 likes, 18% completion, 12 saves\n  2. Post 1 -- 1,900 likes, 61% completion, 340 saves\n\nRE-RANKED BY ALGORITHMIC SIGNAL WEIGHT\n  1. Post 1 -- 340 saves, 61% completion (STRONG)\n  2. Post 3 -- 12 saves, 18% completion (WEAK, despite likes)",
-          healthy: "A post with high saves and completion rate, even with modest likes, gets flagged as the strongest performer.",
+            "Post 3: 2,400 likes, 18% completion, 12 saves.\nPost 1: 1,900 likes, 61% completion, 340 saves.\nPost 1 better matches the exercise’s tutorial goal on the provided measures.",
+          healthy: "The learner links the recommendation to the stated tutorial goal and notes reach differences.",
           unhealthy: "The content calendar keeps repeating Post 3's format because its like count looks impressive on a screenshot.",
           interpret:
-            "Likes are a vanity signal the algorithm barely weighs; saves and completion predict future distribution far better.",
+            "The measures describe observed behavior and guide creative tests. Ranking weights remain unknown.",
           soWhat: [
             {
               symptom: "A high-like, low-save post gets scheduled for a repeat next month",
-              action: "Re-score the content calendar using saves and completion rate before reusing any format",
+              action: "Review saves, completion, and exposure before deciding which format to test again.",
               effort: "30 min",
             },
           ],
@@ -4790,11 +4790,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A one-page signal diagnosis memo ranking all 5 posts by algorithmic strength (not raw engagement), with a specific fix recommended for the weakest post.",
+        "A one-page comparison of the five posts with a specific creative test and the measures that would evaluate it.",
       sampleOutput:
         "Acko General Insurance, Reels signal audit (excerpt)\n\nSTRONGEST: 'Claim in 3 taps' demo -- 410 saves, 58% completion, 890 likes\n  Why: viewers wanted to reference it later; hook lands in first 2 seconds.\n\nWEAKEST: 'Meet our new mascot' -- 2,100 likes, 9% completion, 6 saves\n  Fix: the mascot reveal has no reason to save or rewatch; rebuild around a problem the viewer can solve, not a brand moment.",
       successCriteria: [
-        "Correctly re-ranks all 5 posts by save rate and completion rate, not likes",
+        "Uses saves and completion to evaluate the tutorial goal.",
         "Identifies the specific post where the like-based and signal-based rankings diverge",
         "Recommends a concrete content fix, not a generic 'post more' suggestion",
       ],
@@ -4808,44 +4808,44 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Using the lesson's consistency-builds-predictable-history mechanic, LinkedIn's -34% YoY organic reach decline, and its 15x comment-weighting, forecast 90-day cumulative reach for a B2B company page under three posting strategies (pre-event burst, sparse, steady 3x/week) and recommend one with numbers.",
+        "Compare 90-day cumulative reach estimates for a B2B company page under a pre-event burst, a sparse schedule, and steady posting. State the assumptions and recommend one using the scenario inputs.",
       companyId: "jyoti-cnc-automation",
       scenario:
         "You run organic social for Jyoti CNC Automation, the Rajkot-founded, NSE-listed CNC and precision-engineering manufacturer (JYOTICNC), ahead of a decision on next quarter's LinkedIn posting cadence.",
       brief:
-        "Model reach under 3 strategies using the lesson's first-60-minutes velocity mechanic and consistency-beats-volume principle, then recommend one with a projected number, not a vibe.",
+        "Estimate cumulative exposures under three schedules using explicit assumptions, then recommend one and explain the tradeoffs.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Consistency beats volume for distribution",
-        "Early engagement velocity determines whether a post's initial test distribution expands",
+        "Model posting frequency and expected exposures",
+        "Compare engagement in matched observation windows",
       ],
       steps: [
         {
           stepId: "step-1-consistency-model",
-          concept: "Consistency beats volume for distribution",
+          concept: "Model posting frequency and expected exposures",
           lessonAnchor: "posting-consistency",
           theoryRecap:
-            "The lesson explains that predictable posting histories make the algorithm's engagement-probability estimates more accurate, so it distributes more willingly. Three posts/week every week beats seven one week and none the next.",
+            "This exercise uses fictional per-post multipliers for the three schedules. Vary them to see how the recommendation changes.",
           question:
-            "Strategy A posts 12x in the 2 weeks before a trade show then goes silent for 10 weeks. Strategy B posts 3x/week for all 12 weeks. Both total roughly the same post count. Which builds more reach?",
+            "Compare 12 posts concentrated before a trade show, six sparse posts, and 36 steady posts. Which plan produces more modeled exposures?",
           toolName: "Google Sheets",
-          where: "Build a 12-week grid with columns for posts/week and a 'history predictability' multiplier.",
+          where: "Build a 12-week grid with posting volume and assumed exposures per post.",
           procedure: [
             "List all 3 strategies across 12 weeks: burst, sparse (1x every 2 weeks), steady (3x/week)",
-            "Apply a 1.0x baseline reach-per-post multiplier to steady, 0.6x to burst (post-history reset after the silent gap), 0.75x to sparse",
-            "Sum total projected reach per strategy across 12 weeks using LinkedIn's current 5-7% organic reach-per-follower baseline",
-            "Flag which strategy the lesson's mechanic favors even before adding real numbers",
+            "For this simulation use 1.0x for steady, 0.6x for burst, and 0.75x for sparse.",
+            "Calculate projected exposures using a fictional baseline of 500 per post.",
+            "Vary the baseline and multipliers and note which inputs would change your choice.",
           ],
           outputSample:
             "12-WEEK REACH FORECAST (10,000 follower base)\n  Burst (12 posts, 2 weeks): 12 x 500 x 0.6 = 3,600 total reach\n  Sparse (6 posts, spread): 6 x 500 x 0.75 = 2,250 total reach\n  Steady (36 posts, 3x/week): 36 x 500 x 1.0 = 18,000 total reach",
-          healthy: "Steady posting projects the highest cumulative reach despite the lowest per-post ceiling.",
-          unhealthy: "Leadership approves a 12-post pre-show burst expecting it to outperform a quieter, steady cadence.",
+          healthy: "The learner states the assumed multipliers and distinguishes cumulative exposures from unique viewers.",
+          unhealthy: "The learner presents the example projection as a guarantee.",
           interpret:
-            "Total post count matters less than the shape of the posting history the algorithm has learned to predict.",
+            "Under the example inputs, the volume and per-post assumptions determine projected exposures.",
           soWhat: [
             {
               symptom: "Marketing wants to save posts for a pre-trade-show burst",
-              action: "Redistribute the same post budget into a steady 3x/week cadence instead",
+              action: "Compare the options with the same post budget as a sensitivity check.",
               effort: "30 min",
             },
           ],
@@ -4853,28 +4853,28 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-velocity-check",
-          concept: "Early engagement velocity determines whether a post's initial test distribution expands",
-          lessonAnchor: "the-first-60-minutes",
+          concept: "Compare engagement in matched observation windows",
+          lessonAnchor: "use-consistent-measurement-windows",
           theoryRecap:
-            "LinkedIn's initial test distribution is small; if engagement in the first 60 minutes is flat, the post rarely recovers. Comments carry 15x the weight of likes.",
+            "Use a fictional planning score that counts each comment as 15 likes. Treat this as an exercise input and compare it with actual reach, which the score cannot predict.",
           question:
-            "A steady-cadence post gets 40 likes and 0 comments in the first hour. A less-liked post gets 8 likes and 6 comments. Which one is more likely to expand past the test audience?",
+            "In the first hour, Post A has 40 likes and zero comments. Post B has eight likes and six comments. Which has the higher exercise score?",
           toolName: "Google Sheets",
           where: "Add a weighted-engagement column: comments x 15 + likes x 1.",
           procedure: [
-            "Compute weighted engagement score for both posts using the 15x comment multiplier",
+            "Compute the two scores using the exercise’s 15x comment multiplier",
             "Compare against a same-account historical median weighted score",
-            "Flag which post clears the expansion threshold",
+            "Record which score exceeds the account’s example median.",
           ],
           outputSample:
             "Post A: (0 comments x 15) + (40 likes x 1) = 40\nPost B: (6 comments x 15) + (8 likes x 1) = 98\n\nPost B clears the account's median weighted score (75); Post A does not.",
-          healthy: "The team seeds a question in the first comment on every steady post to manufacture early comment velocity.",
-          unhealthy: "The team judges the first-hour success of a post by like count alone and stops promoting a comment-rich but like-poor post.",
-          interpret: "A quieter-looking post with real comment threads is outperforming algorithmically, even if it looks weaker on a dashboard sorted by likes.",
+          healthy: "The team uses the same observation window and checks the actual reach available for each post.",
+          unhealthy: "The team changes cadence solely because one post exceeded the example score.",
+          interpret: "The example score reflects the exercise’s assumptions. Compare it with observed reach before drawing conclusions.",
           soWhat: [
             {
               symptom: "Weekly reporting sorts posts by like count",
-              action: "Re-sort the reporting view by the weighted comment-first score before making cadence decisions",
+              action: "Report the engagement measures with the same observation window and reach.",
               effort: "5 min",
             },
           ],
@@ -4894,12 +4894,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A 90-day (12-week) reach forecast comparing burst, sparse, and steady posting strategies, plus a first-60-minutes weighted-engagement scoring method, ending in a single cadence recommendation.",
+        "A 12-week forecast comparing three posting strategies plus a matched-window engagement comparison and a cadence recommendation.",
       sampleOutput:
-        "TBO Tek, LinkedIn Q3 cadence recommendation (excerpt)\n\nRECOMMENDATION: Steady 3x/week cadence\nProjected 12-week reach: 18,400 vs. 3,900 for a pre-conference burst\n\nFIRST-HOUR RULE: seed a question in comment #1 on every post; team replies to every comment within 60 minutes.",
+        "TBO Tek, LinkedIn cadence exercise\n\nRECOMMENDATION: Test the steady three-per-week schedule. It has the highest modeled cumulative exposures at 18,000. Compare observed reach and engagement over matched windows.",
       successCriteria: [
-        "Correctly applies a higher multiplier to steady posting than burst posting, tied to the lesson's mechanic",
-        "Computes a weighted engagement score using the 15x comment multiplier, not raw likes",
+        "Labels all forecast multipliers as hypothetical.",
+        "Uses the fictional comment multiplier consistently and explains why the score does not establish reach",
         "Delivers one clear cadence recommendation backed by the forecast numbers",
       ],
       portfolioReady: true,
@@ -5124,23 +5124,23 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Domain-verified identity as the foundation for feed discovery",
           lessonAnchor: "step-1-establish-your-identity-layer",
           theoryRecap:
-            "A `@yourbrand.com` handle via DNS TXT record is free, takes under 10 minutes, and functions as instant verification. Unverified `@username.bsky.social` handles get flagged as potential impersonation by community labelers, and curators are less likely to include an unverified account in a niche feed.",
+            "A domain handle links a profile to the domain an organization controls. Bluesky documents separate verification badges. Evaluate feed entry against each maintainer’s rules.",
           question:
             "Awfis posts as @awfis.bsky.social today and wants to launch a coworking-membership campaign next quarter. What has to happen before the first campaign post, and which five custom feeds should the brief target?",
           toolName: "Google Sheets",
           where: "A shared launch-brief tab, one row per action item and one row per candidate feed.",
           procedure: [
-            "Row 1: flag the handle switch to a DNS-verified @awfis.com, owner marked as 'developer' (needs DNS access), effort 5 minutes of actual TXT-record work plus propagation wait.",
+            "Row 1: assign the domain-handle setup to an owner with DNS access and allow time for verification.",
             "List five candidate custom feed categories relevant to a coworking brand: 'Startup India', 'Remote Work / WFH', 'SaaS Founders', 'Freelancer Life', a regional feed like 'Bangalore Tech'.",
             "For each candidate feed, note whether it uses keyword-matching or human curation (visible in the feed's own description on the app), since promotional posts rarely survive human-curated feeds.",
             "Rank the five feeds by estimated subscriber relevance to Awfis's target buyer (startup founders and remote teams), not by raw subscriber count alone.",
           ],
           outputSample:
-            "AWFIS BLUESKY LAUNCH BRIEF (excerpt)\n\nIDENTITY\n  Current: @awfis.bsky.social (unverified) -> flagged risk\n  Target: @awfis.com via DNS TXT record, owner: developer, effort: 5 min config + propagation\n\nFEED TARGETS (ranked)\n  1. Startup India (keyword-matched, high founder overlap)\n  2. Remote Work / WFH (human-curated, strong topical fit)\n  3. SaaS Founders (keyword-matched, adjacent audience)\n  4. Freelancer Life (human-curated, direct buyer overlap)\n  5. Bangalore Tech (keyword-matched, regional relevance)",
+            "FICTIONAL LAUNCH BRIEF\n\nIDENTITY\n  Domain handle: assign DNS access and verification to an owner\n\nFEED TARGETS TO VERIFY\n  1. Startup India\n  2. Remote Work / WFH\n  3. SaaS Founders\n  4. Freelancer Life\n  5. Bangalore Tech",
           healthy: "A ranked five-feed list plus a scheduled DNS verification task, both dated before the first campaign post.",
           unhealthy: "Posting campaign content from an unverified handle into no mapped feed, hoping the general timeline surfaces it.",
           interpret:
-            "Identity and feed mapping are prerequisites, not parallel workstreams. An unverified handle undermines trust in curated feeds even when the content itself would otherwise qualify.",
+            "Verify the identity and check feed eligibility as separate launch tasks. The feed maintainer sets the inclusion criteria.",
           soWhat: [
             {
               symptom: "Campaign launch date is set but the handle is still unverified",
@@ -5171,9 +5171,9 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page Bluesky launch brief: a domain-verification action item plus five candidate custom feeds ranked by relevance to the campaign audience.",
       sampleOutput:
-        "SULA VINEYARDS BLUESKY LAUNCH BRIEF (excerpt)\n\nIDENTITY\n  Current: @sulavineyards.bsky.social (unverified)\n  Target: @sulavineyards.com via DNS TXT record, owner: developer, effort: 5 min\n\nFEED TARGETS (ranked)\n  1. Wine & Spirits India (human-curated, direct category fit)\n  2. Slow Travel India (keyword-matched, tasting-room tourism overlap)\n  3. Maharashtra Tourism (regional, human-curated)\n  4. Food & Beverage Founders (keyword-matched, trade audience)\n  5. Weekend Getaways (keyword-matched, broad consumer reach)",
+        "FICTIONAL WINERY LAUNCH BRIEF\n\nIDENTITY\n  Confirm the organization’s domain and assign DNS verification\n\nFEED TOPICS TO VERIFY\n  1. Wine and spirits\n  2. Slow travel\n  3. Maharashtra tourism\n  4. Food and beverage founders\n  5. Weekend getaways",
       successCriteria: [
-        "Flags the unverified handle as a blocking issue before any campaign content ships",
+        "Assigns an owner to the domain-handle task and checks candidate feeds against their published criteria",
         "Ranks exactly five candidate feeds with a stated reason for each",
       ],
       portfolioReady: true,
@@ -5203,7 +5203,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Matching content to a feed's explicit curation rules",
           lessonAnchor: "step-3-post-content-that-earns-feed-inclusion",
           theoryRecap:
-            "Each custom feed has curation rules, keyword matching, human curation, or engagement signals. Promotional content rarely survives human curation; educational, opinionated, or data-driven posts do.",
+            "Custom feeds may implement different selection rules. In this fictional exercise the curator accepts practical travel guidance and excludes direct sales offers.",
           question:
             "Given five draft posts queued for the human-curated 'Slow Travel India' feed, which ones would a human curator actually include?",
           toolName: "Google Sheets",
@@ -5219,7 +5219,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           healthy: "3 of 5 drafts rewritten or held back before queueing, only genuinely educational posts sent to a human-curated feed.",
           unhealthy: "All five drafts queued as written, with promotional posts silently filtered out by curators and never explained to the team.",
           interpret:
-            "A human-curated feed is not a paid placement, it is earned inclusion. Posts that read as ads get filtered regardless of how well-targeted the audience is.",
+            "These verdicts follow the criteria assumed for the exercise. Verify a live feed’s criteria with the maintainer.",
           soWhat: [
             {
               symptom: "Promotional drafts keep getting silently excluded from curated feeds",
@@ -5231,30 +5231,30 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-reply-engagement-health",
-          concept: "Reading reply-to-like ratio as the real amplification signal",
+          concept: "Comparing reply and like activity without inferring reach",
           lessonAnchor: "step-6-invest-30-minutes-of-reply-time-per-post",
           theoryRecap:
-            "A post with 50 replies and 10 likes signals more community health than a post with 200 likes and 2 replies, because the default Following feed surfaces conversation threads. Reply time is not optional, it is the primary amplification mechanism.",
+            "Reply and like counts capture different interactions. Check post objectives, conversation quality and downstream actions before allocating reply time.",
           question:
-            "Yatra's top post this week has 340 likes and 4 replies. A smaller post has 28 likes and 31 replies. Which one is the actual distribution win, and what should next week's reply-time budget look like?",
+            "One fictional post has 340 likes and 4 replies. Another has 28 likes and 31 replies. What do those counts show, and what should you measure next week?",
           toolName: "Google Sheets",
           where: "A weekly post-performance tab with likes, replies, and reply-time-invested columns.",
           procedure: [
             "Log both posts' like and reply counts side by side.",
             "Compute reply-to-like ratio for each: 4/340 = 0.01 vs. 31/28 = 1.1.",
             "Cross-check reply-time-invested: the high-like post got 0 minutes of team reply engagement, the high-reply post got 35 minutes.",
-            "Decide the following week's reply-time allocation based on which pattern actually built thread surfacing, not raw like count.",
+            "Choose next week’s allocation based on the post goal and the replies the team can usefully address.",
           ],
           outputSample:
-            "REPLY ENGAGEMENT AUDIT, week 3\n\nPost A: 340 likes, 4 replies, 0 min team reply time -> ratio 0.01\nPost B: 28 likes, 31 replies, 35 min team reply time -> ratio 1.1\n\nVERDICT: Post B is the real amplification win despite fewer likes.\nNEXT WEEK: budget 30 min reply time per post, prioritize threads already showing early replies within the first hour.",
-          healthy: "Reply-time budget scales with early reply signals, not with which post already has the most likes.",
+            "FICTIONAL REPLY AUDIT\n\nPost A: 340 likes, 4 replies, 0 min team reply time\nPost B: 28 likes, 31 replies, 35 min team reply time\nNext: review the substance of replies and tag outbound links. Evaluate whether conversation and visits change.",
+          healthy: "The team allocates time to answer substantive questions and checks outcomes against its goal.",
           unhealthy: "Team spends reply time on the highest-like post regardless of whether it's generating conversation.",
           interpret:
-            "Likes are a passive signal Bluesky's algorithm barely rewards. Replies are the mechanism that surfaces content to a repliers' entire follower graph.",
+            "The example distinguishes conversation activity from clicks and distribution. More replies can be useful without establishing how many people saw the post.",
           soWhat: [
             {
               symptom: "High-like posts get all the team's attention while high-reply posts are ignored",
-              action: "Reallocate the 30-minute reply budget to whichever post shows early reply momentum, not highest likes",
+              action: "Reserve time for useful replies and record qualified visits and recurring interactions",
               effort: "30 min",
             },
           ],
@@ -5279,7 +5279,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         "AWFIS SPACE SOLUTIONS, WEEK 2 FEED + REPLY AUDIT (excerpt)\n\nFEED FIT\n  Survives curation: 'How hot-desking actually changes your commute math' (educational)\n  Filtered out: 'Sign up this week for a free day pass' (promotional)\n\nREPLY HEALTH\n  Post A: 210 likes, 3 replies -> ratio 0.01, low priority next week\n  Post B: 19 likes, 22 replies -> ratio 1.16, reply-time budget reallocated here",
       successCriteria: [
         "Correctly separates promotional from educational drafts using the lesson's curation framework",
-        "Identifies the higher reply-to-like ratio post as the real amplification win, not the higher-like post",
+        "Compares conversation activity with likes and chooses an additional outcome to measure",
       ],
       portfolioReady: true,
     },
@@ -6674,7 +6674,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
                 verdict: "costly",
                 outcome:
                   "Engineering doesn't confirm the cause for another 3 hours, well past the window, and the thread crosses onto Reddit in the meantime.",
-                why: "The public narrative typically hardens within 2-4 hours, waiting for perfect facts is the exact trap the golden-window rule exists to prevent.",
+                why: "While the cause is being investigated, a holding statement can acknowledge the issue with verified details and set a time for the next update.",
                 lessonRef: "The First-Hour Response Playbook",
                 nextStageId: "hour-3-narrative-window",
               },

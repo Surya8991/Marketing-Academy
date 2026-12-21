@@ -72,17 +72,7 @@ Forwarding may change the sending IP address and cause SPF to fail. A DKIM signa
 
 ### DMARC (Domain-based Message Authentication, Reporting, and Conformance)
 
-<InAction
-  concept="DMARC Alignment and Enforcement"
-  companyName="Rakuten Card"
-  where="Rakuten Card's email domain, a frequent target of phishing campaigns impersonating the brand to Rakuten's Japanese customer base"
-  why="Customer support was fielding a steady stream of calls from customers who had received spoofed 'Rakuten Card' phishing emails and could not tell them apart from real account notices"
-  what="Rakuten's security team moved the Rakuten Card domain from DMARC monitoring to p=reject, asking receivers to reject messages when neither SPF nor DKIM produced an aligned pass"
-  benefit="Phishing-related customer support call volume dropped by roughly 50% after enforcement went live"
-  timeframe="Presented at Rakuten Technology Conference 2019, reflecting the rollout completed that year"
-  date="2019"
-  source="https://www.slideshare.net/kitaurakenji/rtc-2019-emailsecuritycasestudy"
-/>
+Compare authentication results with the From address a recipient sees. DMARC can pass when SPF or DKIM passes with the relevant domain aligned, as documented in [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html).
 
 [DMARC alignment](https://www.rfc-editor.org/rfc/rfc9989.html) compares the domain in the visible From address with a domain that passed SPF or DKIM. Under relaxed alignment, those domains can share an organizational domain. Strict alignment requires the same domain.
 
@@ -147,18 +137,7 @@ Reputation reflects the provider’s experience of your mail. Track signals you 
 
 ### List Hygiene
 
-<InAction
-  concept="Double Opt-In for List Quality"
-  companyName="Mailchimp"
-  companyId="mailchimp"
-  where="Mailchimp's own platform-wide engagement data, sampled across roughly 30,000 accounts that had each sent at least 10 campaigns, list sizes ranging from 500 to 1.5 million subscribers"
-  why="Mailchimp wanted to settle, with its own send data instead of anecdote, whether requiring subscribers to confirm their email address at signup (double opt-in) actually produced a healthier list than accepting addresses immediately (single opt-in)"
-  what="Mailchimp compared engagement metrics between accounts using double opt-in confirmation versus single opt-in signup across its full sample"
-  benefit="Double opt-in lists showed a 72.2% increase in unique opens, a 75.6% increase in total opens, and a 114% increase in click rates versus single opt-in lists, with meaningfully lower bounce and unsubscribe rates"
-  timeframe="Study conducted on 2011 send data, still cited industry-wide as the reference benchmark for opt-in method"
-  date="2011"
-  source="https://www.toptal.com/external-blogs/growth-collective/double-opt-in"
-/>
+A confirmation link helps verify that the person signing up can access the address. Review activation, invalid addresses and unsubscribes using your own signup sources.
 
 Review how you acquired each address and whether the person still wants these messages.
 
@@ -229,6 +208,20 @@ Aggregate reports arrive as XML files. A dedicated mailbox and a reporting tool 
 
 **Verify each sending service, check alignment and use delivery evidence before changing policy.**
 
+## Frequently Asked Questions
+
+### Does successful delivery mean the message appeared in the inbox?
+
+Delivery means the receiving server accepted the message. Inbox placement requires separate evidence.
+
+### Which passes can satisfy DMARC?
+
+A passing authentication result with aligned SPF or aligned DKIM can satisfy DMARC. Check the relevant domains for each sending service.
+
+### Why start by monitoring DMARC?
+
+Reports can identify legitimate senders that still need alignment changes before stricter policy is requested.
+
 <ResourceList resources={[
   { title: "Gmail Bulk Sender Requirements (official Google documentation)", url: "https://support.google.com/a/answer/81126", type: "docs", free: true, note: "The official source for Gmail's SPF, DKIM, and DMARC requirements for bulk senders. Start here before anything else." },
   { title: "Postmark DMARC Setup Guide", url: "https://postmarkapp.com/guides/dmarc", type: "article", lang: "en", free: true, note: "Step-by-step implementation guide from the team behind one of the best free DMARC report analyzers." },
@@ -236,7 +229,6 @@ Aggregate reports arrive as XML files. A dedicated mailbox and a reporting tool 
   { title: "Selzy Free Email Deliverability Course", url: "https://selzy.com/en/courses/email-deliverability-course/", type: "course", free: true, note: "Short, focused free course covering the core deliverability concepts for beginners." },
   { title: "MXToolbox SPF and DMARC Checker", url: "https://mxtoolbox.com/SuperTool.aspx", type: "tool", free: true, note: "Free diagnostic tool to check SPF, DKIM, DMARC, and blacklist status for any domain. Use after every DNS change." },
   { title: "Gmail Postmaster Tools dashboards", url: "https://support.google.com/a/answer/14668346", type: "docs", free: true, note: "Interpret authentication, spam rate and delivery errors for mail sent to personal Gmail accounts." },
-  { title: "Mailreach Email Deliverability Statistics 2025", url: "https://www.mailreach.co/blog/email-deliverability-statistics", type: "article", free: true, note: "Data-heavy breakdown with ISP-specific inbox rates, authentication impact stats, and regional benchmarks." },
   { title: "WsCube Tech, Deliverability (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Deliverability", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

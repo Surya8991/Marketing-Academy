@@ -1,5 +1,11 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-21 for Session 121. All local branches were integrated into local `main` at `da44609`. The [fix plan](FIX_PLAN_2026-12-21.md) separates completed work from pending evidence and release checks. Nothing was pushed or deployed.
+
+> Last audited on 2026-12-21 for Session 120. Worked through the [fix plan](FIX_PLAN_2026-12-21.md): blog posts got Key takeaways boxes, the audit's wording fixes and two diagrams; each post now has two incoming lesson links; `/learn` and `/learn/seo` have distinct intro copy (new optional `intro` field on categories); README points to the live domain. Search-only titles and descriptions now cover 264 lessons (233 added in wave B). TypeScript, ESLint, tests and the production build pass.
+
+> Last audited on 2026-12-21 for Session 119. [Lesson fact-check pilot](fact-check/PILOT_SUMMARY.md): 60 lessons, 589 claims, 241 problems (41%; 4.0 per lesson), all fixed with 109 matching quiz, catalog and project edits. Added search-only titles and descriptions for 31 lessons and two categories (`src/lib/lesson-seo.ts`). New reports: [blog audit](BLOG_AUDIT_2026-12-20.md), [Search Console review](SEARCH_CONSOLE_REVIEW_2026-12-20.md), [content improvement plan](SITE_CONTENT_IMPROVEMENT_PLAN_2026-12-20.md). TypeScript, ESLint, 154 tests and the production build pass.
+
 > Last audited on 2026-12-17 for Session 118. The [release checks](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification) cover 62 revised lessons, 68 aligned headings, 64 rewritten questions and the quiz completion flow. The 642 canonical lesson URLs are unchanged.
 
 > Previously audited on 2026-12-17 for Session 117. [Heading follow-up](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#heading-follow-up) resolved all 68 catalog and lesson title discrepancies.
@@ -10,9 +16,13 @@
 
 > Last audited on 2026-12-16 for Session 114. The [release review](SEO_GEO_AUDIT_2026-12-16.md#release-verification) covers links across 642 lessons, shared sitemaps, navigation, diagrams and the lesson reader.
 
+> Last audited on 2026-12-16 for Session 113. The [local lesson narration queue](LESSON_AUDIO.md) was limited to the 38 SEO lessons. See Session 121 for the current state.
+
 > Last audited on 2026-12-16 for Session 112. [Phase 5](LESSON_READER_REVIEW.md) addresses the seven lesson reader findings. The route owns grading and inline practice is ungraded.
 
 > Last audited on 2026-12-16 for Session 111. All [517 lesson diagram replacements](LESSON_SVG_CHECKLIST.md) are complete locally. The [reader review](LESSON_READER_REVIEW.md) records the remaining quiz and layout issues.
+
+> Last audited on 2026-12-16 for Session 110. The blog reader now offers [locally generated Kokoro narration](BLOG_AUDIO_RESEARCH.md) below the byline.
 
 > Last audited on 2026-12-16 for Session 109. All 387 vertical flowcharts use the [responsive figure system](LESSON_SVG_PLAN.md).
 
@@ -101,6 +111,10 @@
 ---
 
 ## 60-Second Resume
+
+All five blog posts and 642 canonical lessons have been reviewed locally. The [latest evidence review](fact-check/rechecks/README.md) leaves 631 groups partially supported and 233 unverified. These are historical claims, many already removed or qualified. Consult each action before restoring a figure.
+
+The five blog tracks are in Git. Nine [lesson recordings](LESSON_AUDIO.md) are local, with both queues paused. The [original audit](../reports/blog-audit-2026-12-21.md) describes the earlier baseline.
 
 Lesson diagrams · 517 of 517 replacements complete in the [checklist](LESSON_SVG_CHECKLIST.md). No Mermaid components or fences remain in the 642 canonical lesson files.
 
@@ -727,6 +741,8 @@ Session 99 additions on `codex/blog-articles-hub`
 
 - `src/lib/blog.ts` reads the five launch articles under `src/content/blog/`. The lesson date generator and SEO checks exclude the blog directory. See `tests/blog.test.ts` and `tests/search.test.ts`.
 - `src/app/blog/` contains the index, reader and tag archives. `ArticleIndex` and `PostList` handle topic selection, search and pagination. `RoadmapCover` illustrates the 30-day calendar. `ArticleMeta` formats dates, reading times and topics.
+- `scripts/narrate-blog.py` generates Kokoro narration locally. `public/audio/blog/` holds mastered MP3s. `src/lib/article-audio.ts` checks the source hash in `src/lib/blog-audio.json`. The reader mounts `src/components/NarrationPlayer.tsx` only for matching posts. `tests/blog-audio.test.ts` checks the recording index, MP3s and player markup.
+- Session 113 moved the shared controls to `src/components/NarrationPlayer.tsx`. `src/lib/lesson-audio.ts` reads local lesson metadata. `scripts/prepare-lesson-audio.mjs`, `scripts/lesson-speech.mjs` and `scripts/narrate-lessons.py` prepare, render and verify the queue. See `tests/lesson-audio.test.ts` and [the workflow](LESSON_AUDIO.md).
 - `LatestArticles` shows the latest three on the homepage. Nav and Footer link to the hub under Resources. The search page and command palette include articles. The sitemap, RSS and llms.txt expose the new content.
 - Local Chrome checks covered mobile and desktop reading, theme changes, topic filters, empty searches, canonical links, structured data, unknown routes and all 647 RSS items. All seven topic archives and the articles’ internal destinations returned HTTP 200. A separate test with 25 synthetic posts verified pagination and search reset. Publication dates are provisional. See [the four-phase roadmap](ACADEMY_ROADMAP.md).
 
@@ -946,13 +962,18 @@ Full review by 5 personas (CMO, Junior Marketer, SEO Specialist, UX Designer, Fr
 
 | Session | Date | Local verification |
 |---|---|---|
+| 121 | 2026-12-21 | Merged local narration, content, audits and project fixes into main. [Evidence records](fact-check/rechecks/README.md) cover 1,165 original groups and a further 930 follow-ups. TypeScript, lint, 301 tests and the 1,001-page build passed. Checked 1,976 FAQ answers, 2,263 body citation links, nine lesson players and 3,285 graded answer positions. |
+| 120 | 2026-12-21 | Updated all five blog posts, added incoming lesson links, distinguished the learning hub introductions and expanded search metadata to 264 lessons. |
+| 119 | 2026-12-21 | Fact-checked 60 lessons (every cited source fetched, exact passage quoted) and fixed all [241 problems](fact-check/PILOT_SUMMARY.md), with logs in `docs/fact-check/fixes-B*.md`. Applied 109 shared edits (quizzes, catalog summaries, two project texts) without changing any `correct` index. Removed stray Mermaid text from `analytics/server-side-tracking`. Added `src/lib/lesson-seo.ts` and category `seoTitle` with `tests/lesson-seo.test.ts`. Verified TypeScript, ESLint, 154 tests and a production build. |
 | 118 | 2026-12-17 | Prepared the [lesson release](LESSON_DUPLICATE_REVISIONS_2026-12-17.md#release-verification). Regenerated 82 lesson dates from Git history, checked 1,727 sitemap URLs, ran 150 tests and verified the quiz gate, linked lessons, project title and phone layouts in Chrome. |
 | 117 | 2026-12-17 | Aligned [68 lesson titles](lesson-duplicates-2026-12-17/heading-changes.csv) and synchronized track and project labels. Added a regression check in `tests/seo-data.test.ts`. Verified TypeScript, ESLint, 150 tests, a production build and 655 rendered lesson routes. |
 | 116 | 2026-12-17 | Completed the [duplicate audit](LESSON_DUPLICATE_AUDIT_2026-12-17.md) and [revised all 62 P1 and P2 lessons](LESSON_DUPLICATE_REVISIONS_2026-12-17.md). Updated 64 quiz questions, project links and catalog labels. Verified TypeScript, ESLint, 149 tests and the production build. |
 | 115 | 2026-12-17 | Technical SEO pass from the live Search Console coverage audit ([TECHNICAL_SEO_AUDIT_2026-12-17.md](TECHNICAL_SEO_AUDIT_2026-12-17.md)). Confirmed canonicals and index tags are already correct site-wide. Fixed two crawlability defects: `/tracks/[slug]/quiz` pages are now `noindex, follow` and removed from the sitemap directory; the `/projects` hub now server-renders a crawlable index of all 807 project links (was 9), closing the orphan-inlink gap behind much of the "crawled – currently not indexed" set. Differentiated five near-duplicate lessons (`social/content-calendar` retitled to "Building a Social Media Content Calendar"; `tools/seo-tools`, `content/repurposing`, `ai-marketing/ai-crm-automation` sharpened with distinguishing intros/cross-links; `press-release-writing` already cross-linked). Updated `tests/seo-data.test.ts` assertions. TypeScript, ESLint and 149 tests pass; production build verified. |
 | 114 | 2026-12-16 | Prepared the site release with 1,163 new contextual links, a searchable sitemap, refreshed menus and footer, 517 diagram replacements and separate practice and graded questions. Corrected the GEO audit article’s provider description. npm 10 clean install, TypeScript, ESLint, 149 tests and 1,000 static generation tasks passed. Chrome confirmed 1,753 matching sitemap paths, all 642 lesson dates and the quiz gate. See the [audit](SEO_GEO_AUDIT_2026-12-16.md) for evidence and outstanding external checks. |
+| 113 | 2026-12-16 | Prepared 642 narration scripts, then stopped the full run and limited Kokoro to 38 SEO lessons with 369 chapters. Kept the earlier Fundamentals recording, verified its 11 chapter entries, browser playback and resume. Corrected SEO pronunciations and checked sample clips. The production build excludes static lesson MP3s from the server bundle. TypeScript, ESLint, 155 tests and 1,000 static generation tasks passed before the category change. See the local progress file for the batch count. |
 | 112 | 2026-12-16 | Implemented seven reader improvements. Kept all prior pass records and moved seven inline questions into practice. TypeScript, focused ESLint, 151 tests and 1,000 static generation tasks passed. |
 | 111 | 2026-12-16 | Converted S01–S02. Fixed a missing Sparkles registry entry caught during prerender. TypeScript, focused ESLint, 148 tests and 1,000 static generation tasks passed. Reviewed quiz completion, reading navigation, code and tables. |
+| 110 | 2026-12-16 | Added on-demand Kokoro narration for five articles with timed chapters, speed control, keyboard seeking, rewind and local resume. Adapted tables, quotations and daily roadmap instructions for listening. Corrected the GEO article’s description of the separate auditor. Verified playback and resume in the browser. |
 | 109 | 2026-12-16 | Converted V01–V33, preserving 3,305 nodes, 3,382 directed connections and 15 captions. Corrected the starting step for closed decision loops. TypeScript, focused ESLint, 145 tests and 1,000 static generation tasks passed. Chrome verified 387 diagrams and 13 cross-listed copies at five widths in both themes. |
 | 108 | 2026-12-16 | Completed H01–H09. Fixed a malformed loop target in the email overview and added a regression check. TypeScript, focused ESLint, 142 tests and 1,000 static generation tasks passed. Verified all 104 diagrams at five viewport widths in both themes. |
 | 107 | 2026-12-16 | Added /sitemap to the 1,752 existing public URLs, refreshed desktop and mobile navigation, and fixed the stale logo in the header and footer. TypeScript, ESLint, all 141 tests and 1,000 static generation tasks passed. Both served sitemaps contained the same 1,753 URLs. Browser checks covered search, keyboard focus, mobile topic labels and both themes. After adjusting footer spacing, verified the floating button cleared the links at 320, 669 and 1,280 pixels. |

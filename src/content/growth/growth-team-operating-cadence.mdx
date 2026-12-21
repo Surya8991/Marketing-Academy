@@ -10,28 +10,26 @@ You can have the sharpest ICE scores and the smartest [experimentation program](
 
 ## Quick Summary
 
-- Cadence, not headcount, is the biggest lever on shipped experiments per quarter. A five-person team with a tight weekly rhythm outships a fifteen-person team that meets 'whenever needed'.
-- Twitter's growth team reportedly went from one test every other week to 10 tests per week largely by fixing its operating rhythm, not by hiring.
-- Booking.com runs [over 1,000 experiments concurrently, at all times](https://leanconvert.com/insights/how-to-get-as-good-at-experimentation-as-booking-com/), a scale only possible because reviewing an experiment is routine, not a special event.
-- The weekly growth meeting should spend most of its time on learnings, not status updates. [Brian Balfour's format](https://brianbalfour.com/essays/growth-meeting) allocates roughly 40 of 45 minutes to interrogating what experiments taught the team.
+- [Booking.com’s experimentation team](https://arxiv.org/abs/1710.08217) describes how it built tools for teams to run experiments independently.
+- The weekly growth meeting should spend most of its time on learnings, not status updates. [Brian Balfour's format](https://brianbalfour.com/essays/growth-meeting) allocates the first 40 minutes of a 45–50 minute agenda to interrogating what experiments taught the team.
 - Most cadence failures are not "too few meetings," they are the wrong meeting: status theater instead of decisions, or prioritization happening live instead of async beforehand.
 
-## Why Cadence Beats Headcount
+## What a review cadence changes
 
 <InAction
   concept="High experiment cadence from process, not headcount"
   companyName="Duolingo"
   companyId="duolingo"
   where="Android app performance team"
-  why="Rather than hiring more engineers to chase performance, the team ran a disciplined, ongoing testing cadence against a fixed set of startup and reliability metrics throughout 2024."
-  what="The team ran 200+ A/B tests on Android performance improvements over the year, each shipped and measured through the same testing rhythm rather than as one-off fixes."
+  why="Duolingo’s Android team wanted to improve startup performance and reliability."
+  what="Duolingo reports running more than 200 Android performance A/B tests in 2024."
   benefit="App-open conversion on entry-level devices rose from 91% to 94.7%, and the share of users hitting 5+ second startup delays fell from 39% to 8%, with hundreds of thousands of DAU gains attributed to the work."
   timeframe="Throughout 2024"
   date="2025-06-11"
   source="https://blog.duolingo.com/android-app-performance/"
 />
 
-Growth teams love to solve slow velocity by hiring. It rarely works, because the bottleneck usually is not people, it is the handoffs between people.
+Check whether handoffs, missing data or a long decision queue are holding up the work.
 
 A backlog that only gets groomed "when someone remembers" bleeds a week every cycle. An experiment that ships but never gets reviewed teaches nothing, so the same mistake gets repeated by the next person who touches that surface.
 
@@ -50,15 +48,15 @@ Cadence is the multiplier. Get it right and a small team compounds. Get it wrong
   companyName="HubSpot"
   companyId="hubspot"
   where="Growth team, weekly experiment review"
-  why="The team ran far more experiments than it could productize, so the weekly review's real job was deciding which results were strong enough to build out, not just tallying results."
-  what="In 2018, HubSpot's growth team ran about 150 experiments across the year but implemented just 30 of them, a roughly 20% implementation rate driven by the review's decision-making, not by running fewer tests."
-  benefit="Those 30 implemented experiments brought in one-third of HubSpot's new business revenue that year."
+  why="The growth team distinguished between the tests it ran and the changes it chose to adopt."
+  what="A HubSpot growth team member reported about 150 tests and 30 implementations in 2018."
+  benefit="The same account credits the team with one-third of new-business revenue. It does not isolate how much each implementation contributed."
   timeframe="Full year 2018"
   date="2019"
   source="https://product.hubspot.com/blog/building-a-team-of-growth"
 />
 
-Most growth teams need exactly four recurring touchpoints, no more. Adding a fifth almost always means someone is duplicating another meeting's job.
+Try four recurring touchpoints and adjust them when your team needs a different schedule.
 
 **Monday, backlog grooming (30 min, async-first).** The backlog gets re-scored using your ICE or [RICE framework](/learn/growth/ice-rice-prioritization) *before* the meeting, not during it. The meeting itself is 10 minutes confirming the top 3 to 5 items for the week, the rest is silent reading time on a shared doc.
 
@@ -99,14 +97,14 @@ Send the experiment-review doc out 24 hours before the meeting and require every
 
 **Live prioritization.** Debating ICE scores in the meeting burns the room's attention on math that one person could have done alone beforehand. Score async, discuss the top items only.
 
-**The variable schedule.** Moving the Friday review "just this once" because of a launch teaches the team that cadence is optional. [Balfour is explicit about this](https://brianbalfour.com/essays/growth-meeting): protect the recurring slot even when it feels inconvenient.
+**The variable schedule.** Moving the Friday review "just this once" because of a launch teaches the team that cadence is optional. Agree in advance on how to preserve the review when a launch changes the schedule.
 
 **No portfolio zoom-out.** Weekly reviews without a monthly rebalance let a team run twenty small experiments on the same low-leverage page while a bigger funnel leak goes untouched for a quarter.
 
-**Confusing volume with cadence.** Booking.com's [culture minimizes bureaucracy per experiment](https://www.hustlebadger.com/what-do-product-teams-do/booking-com-experimentation-culture/) so employees can test without defending a hypothesis to a committee first. High cadence does not mean high ceremony, it means the ceremony that exists happens reliably.
+**Confusing volume with cadence.** Booking.com describes tooling that supports decentralized experiments. High cadence does not mean high ceremony, it means the ceremony that exists happens reliably.
 
 <Callout type="warning">
-A realistic target for most teams is 3 to 5 shipped experiments per week, not the hundreds you read about at Booking.com or Airbnb. Those numbers come from years of tooling investment and dedicated experimentation platforms. Copying their meeting cadence is useful; copying their raw experiment count as a benchmark will just demoralize your team.
+Choose a test volume your team can instrument, review and act on. Compare your results and decisions across weeks before changing the target.
 </Callout>
 
 ## Key Takeaways
@@ -116,6 +114,20 @@ A realistic target for most teams is 3 to 5 shipped experiments per week, not th
 - Score and prioritize asynchronously; spend meeting time on decisions and learnings, not status.
 - Protect the recurring slot. A cadence that moves whenever something feels urgent stops being a cadence.
 - Benchmark your own velocity trend over time, not Booking.com's raw experiment count.
+
+## Frequently Asked Questions
+
+### What belongs in a weekly experiment review?
+
+Review whether results are trustworthy, what you learned and which decision the result supports. Share status and data before the meeting.
+
+### What counts as a useful experiment result?
+
+A trustworthy result is useful when it informs the next decision. A result can support stopping or revising a test.
+
+### How many experiments should a team run?
+
+Set a volume your team can instrument, review and act on. Compare the trend with your own earlier work.
 
 <ResourceList resources={[
   { title: "How To Run A Weekly Growth Meeting That Gets Results (Brian Balfour)", url: "https://brianbalfour.com/essays/growth-meeting", type: "article", free: true },

@@ -28,14 +28,14 @@ Compare complaint rates, opt-outs and orders for each signup source. If a group 
 
 ## Defining "Unengaged" and Setting a Sunset Timeline
 
-"Inactive" is not a fixed number, it scales with how often you send. A subscriber silent for 90 days means something different to a daily newsletter than to a monthly digest.
+[Mailchimp’s guidance](https://mailchimp.com/help/identify-inactive-subscribers/) ties inactivity to how often you send and the product or service you offer. A subscriber silent for 90 days means something different to a daily newsletter than to a monthly digest.
 
 **Example windows to test against your own data**
 - Daily senders: 60-90 days of zero engagement
 - Weekly senders: 90-120 days
 - Monthly senders: 150-180 days
 
-[Apple Mail Privacy Protection](https://mailchimp.com/help/apple-privacy-faq/) can load remote images in the background. [Automated scanners](https://mailchimp.com/help/about-bot-activity/) can also follow links.
+[Apple Mail Privacy Protection](https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/) can load remote images in the background. [Automated scanners](https://mailchimp.com/help/about-bot-activity/) can also follow links.
 
 Recorded opens can be inflated. Review clicks alongside replies and purchases because automated security scanners can also follow links.
 
@@ -86,7 +86,9 @@ Count people who respond and compare repeat purchases with a group that received
 [Klaviyo’s list cleaning guide](https://help.klaviyo.com/hc/en-us/articles/360044054732) describes suppressing inactive profiles after a sunset sequence. Its email suppression blocks email marketing across the account while SMS and push permissions remain separate.
 
 <Callout type="tip">
-Segment the sunset sequence by how long someone has been gone. A subscriber inactive for 60 days responds to a different message than one inactive for a year, the first still remembers you, the second needs to be reminded why they subscribed at all. One generic win-back email for both groups under-performs a tailored pair.
+Try separate messages for people inactive for 60 days and for a year. For the longer gap, explain why they originally signed up.
+
+Compare each version with the same general reminder within its own group. Check clicks, unsubscribes and complaints before keeping the split.
 </Callout>
 
 ## Making Sunset a Routine, Not a One-Time Cleanup
@@ -106,8 +108,22 @@ A customer may still buy without clicking a newsletter, and an automated scanner
 - For eligible dormant contacts, test a short reminder sequence and suppress those who remain inactive. Honor existing opt-outs immediately.
 - Suppress, do not delete, non-responders, and repeat this check on a recurring monthly or quarterly schedule rather than as a one-off cleanup.
 
+## Frequently Asked Questions
+
+### What is a sunset policy in email marketing?
+
+A sunset policy defines how you identify inactive subscribers, decide whether to send a re-engagement message and suppress ongoing marketing sends for people who stay inactive.
+
+### Why should I use more than email opens?
+
+Mail privacy features can load remote content and automated tools can follow links. Use several signals such as replies, recent purchases or confirmed preference choices.
+
+### What happens when I suppress inactive profiles in Klaviyo?
+
+Bulk email suppression stops marketing email to those profiles across the account. SMS and push permissions are separate.
+
 <ResourceList resources={[
-  { title: "Google Bulk Sender Guidelines (official)", url: "https://support.google.com/a/answer/81126", type: "docs", free: true, note: "The 0.3% spam complaint threshold and engagement expectations that make sunset policies necessary." },
+  { title: "Google Bulk Sender Guidelines (official)", url: "https://support.google.com/a/answer/81126", type: "docs", free: true, note: "Official sending requirements for personal Gmail accounts." },
   { title: "Mailjet - Understanding Email Sunset Policies", url: "https://www.mailjet.com/blog/deliverability/understanding-email-sunset-policies/", type: "article", free: true, note: "Clear walkthrough of sunset segmentation and suppression versus deletion." },
   { title: "Litmus - Why They're Not That Into Your Emails", url: "https://www.litmus.com/blog/why-theyre-just-not-that-into-your-emails-and-how-to-fix-it", type: "article", free: true, note: "Diagnosing disengagement and structuring a win-back approach." },
   { title: "Mailchimp - Re-Engagement Email Best Practices", url: "https://mailchimp.com/resources/re-engagement-emails/", type: "article", free: true, note: "Sequence structure and subject-line guidance for win-back campaigns." },

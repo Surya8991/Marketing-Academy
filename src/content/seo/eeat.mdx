@@ -9,28 +9,19 @@ export const lessonMeta = {
 
 # E-E-A-T
 
-When Google decides which pages deserve to rank, it does not simply count keywords or backlinks. It asks a deeper question: should a real person trust this content? The answer comes from a framework called E-E-A-T, Experience, Expertise, Authoritativeness, and Trustworthiness. These four signals tell Google how credible a page (and the site behind it) actually is.
+E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness. Use it to ask whether readers have enough evidence to rely on a page for the decision it helps them make.
 
 ## Quick Summary
-- E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness, Google's quality checklist for content
-- It is not a direct ranking switch, but it shapes how Google's algorithms score your content quality
-- Trust is the most important of the four letters, according to Google's own guidelines
-- The "Experience" E was added in December 2022, meaning credentials alone are no longer enough, you need firsthand involvement with the topic
-- YMYL topics (health, finance, legal, safety) face the strictest EEAT scrutiny because bad advice causes real harm
 
----
+- Google uses E-E-A-T in its quality rater guidelines. Its ranking systems use a mix of factors.
+- Trust matters most. Experience and expertise can contribute in different ways.
+- Topics that can affect health, financial stability, or safety call for stronger evidence and qualified review.
 
 ## What Exactly Is E-E-A-T?
 
-Google's Search Quality Rater Guidelines is a document used by thousands of human contractors who evaluate search results. It lays out E-E-A-T in detail. Quality raters do not directly change rankings, but their feedback trains the algorithms that do. So when the guidelines say a medical article written by an anonymous author with no credentials is "low quality," that judgment eventually shapes what ranks for health queries.
+[Google added Experience to its guidelines in December 2022](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t). The announcement compares tax advice, which calls for expertise, with tax-software reviews, where firsthand use can help answer a reader’s question.
 
-The framework started as E-A-T (no first E) and gained the "Experience" dimension in December 2022. That addition was intentional: Google now wants to see that content creators have firsthand, lived experience with the topic, not just academic knowledge.
-
-<Callout type="info">
-A December 2025 study by Wellows analyzed 15,847 AI Overview citations across 63 industries and found that **96% of citations came from sources with strong E-E-A-T signals** (a 0.81 correlation), with citation-quality verification roughly **27% stricter** than in 2024. A separate 2024 SEMrush study found pages with strong E-E-A-T signals had a **30% higher chance of ranking in the top 3 positions** compared to pages with weak signals.
-</Callout>
-
----
+According to [Google’s helpful content guide](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), raters help assess whether ranking systems produce helpful results. Their ratings do not directly determine where an individual page ranks.
 
 ## Breaking Down Each Letter
 
@@ -46,8 +37,7 @@ A December 2025 study by Wellows analyzed 15,847 AI Overview citations across 63
     "F": "YMYL Topic?",
     "G": "Very High Bar Applied",
     "H": "Standard Bar Applied",
-    "I": "Quality Rating Sent to Algorithm",
-    "J": "Ranking Potential Determined"
+    "I": "Assess whether readers can rely on the page"
   }}
   decisions={["F"]}
   edges={[
@@ -62,29 +52,14 @@ A December 2025 study by Wellows analyzed 15,847 AI Overview citations across 63
     ["F","G","Yes"],
     ["F","H","No"],
     ["G","I"],
-    ["H","I"],
-    ["I","J"]
+    ["H","I"]
   ]}
-  caption="How each EEAT signal feeds into Google's quality evaluation before influencing rankings"
+  caption="Use the topic and the reader’s decision to check what evidence the page needs"
 />
 
 ### Experience: Have You Actually Done This?
 
-<InAction
-  concept="Experience"
-  companyName="Wirecutter (The New York Times)"
-  where="Wirecutter's newsroom of 160 journalists hand-tests products before publishing a recommendation, rather than compiling summaries of other sites' reviews."
-  why="Google's Experience signal rewards first-hand, lived involvement with a topic over secondhand research, and Wirecutter built its entire editorial model around that distinction years before the term 'E-E-A-T' existed."
-  what="Every review documents specific testing conditions, timeframes, and comparison products the reviewer actually used."
-  benefit="Wirecutter drove more than $1 billion in gross merchandise value in both 2023 and 2024 and reaches 15 million monthly visitors."
-  timeframe="measured across 2023 and 2024"
-  date="2025"
-  source="https://www.forbes.com/sites/andymeek/2025/10/07/wirecutters-path-to-1-billion-in-commerce-one-product-review-at-a-time/"
-/>
-
-Experience is the newest and most personal letter. It asks whether the author has direct, first-person involvement with the subject. A review of a hiking boot written by someone who wore it for six months carries more weight than a summary compiled from other reviews online.
-
-This distinction matters enormously for content strategy. Credentials alone are no longer enough. You need to demonstrate that you have actually done the thing you are writing about.
+Experience means direct involvement with the subject. For a hiking boot review, show how you tested fit, grip, and comfort under relevant conditions. Describe the terrain and length of use so readers can decide whether the observations apply to them.
 
 **Examples of strong Experience signals:**
 - A product reviewer who includes personal photos or videos of them using the item
@@ -93,31 +68,13 @@ This distinction matters enormously for content strategy. Credentials alone are 
 
 ### Expertise: Do You Know Your Subject?
 
-<InAction
-  concept="Expertise"
-  companyName="Investopedia"
-  where="Every Investopedia article displays three separate editorial roles: an author, a reviewer, and a fact-checker, not just a single byline."
-  why="On YMYL finance content, a single unnamed byline cannot demonstrate formal expertise, so Investopedia layers a credentialed reviewer on top of the writer to make the expertise verifiable."
-  what="Readers (and Google's raters) can see who wrote the explanation, which credentialed expert checked its accuracy, and who verified the facts, three distinct, named accountability layers."
-  benefit="Investopedia reached roughly 80 million monthly visits per Ahrefs while operating almost entirely in the strict YMYL finance category."
-  timeframe="as of November 2022"
-  date="2022"
-  source="https://www.spicymargarita.co/archive/investopedia-seo-case-study"
-/>
-
 Expertise is the formal or demonstrated knowledge dimension. For a doctor writing about drug interactions, this means medical credentials. For a software engineer writing a tutorial, it means verifiable professional background or a body of published technical work.
 
-Google's raters are trained to distinguish genuine expertise from the appearance of it. A page with a fake "MD" suffix in the author name but no linkable credentials will not fool the system.
-
-<Callout type="warning">
-**Expertise is NOT just a title in the author box.** Adding "Dr." or "MBA" to a byline without linking to verifiable credentials, a LinkedIn profile, a university page, a published paper, provides almost no benefit. Google and its raters look for an off-site paper trail, not just a label.
-</Callout>
+Name the reviewer, explain which parts they assessed, and link to credible background when it helps the reader verify relevant training or experience.
 
 ### Authoritativeness: Does the Web Treat You as a Reference?
 
-Authoritativeness is measured at the site level as much as the author level. It asks: does the broader web cite this source as a reference? This is where backlinks (links from other websites pointing to yours), brand mentions, Wikipedia citations, and press coverage come in.
-
-A single expert writing for an unknown domain carries less authority than the same expert writing for a well-linked institution. Building authoritativeness is slow work, it accrues from consistent publishing, earning editorial links, and being cited by peers.
+An authoritative source is recognized as a reliable reference for the topic. Ask where readers would go to verify the information and whether independent experts cite your work. Build that reputation by publishing work peers can use and verify.
 
 ### Trustworthiness: The Most Important Letter
 
@@ -138,7 +95,7 @@ YMYL stands for "Your Money or Your Life." It is Google's label for topics where
 <LessonFlow
   title="How the topic changes trust requirements"
   icon="BadgeCheck"
-  caption="YMYL topics face stricter EEAT scrutiny. Non-YMYL content benefits from EEAT but is not penalised as severely for gaps."
+  caption="Match the review process to the consequences of a reader relying on the page"
   blocks={[
     {
       heading: "Does the content affect someone’s money or life?",
@@ -154,36 +111,29 @@ YMYL stands for "Your Money or Your Life." It is Google's label for topics where
 
 ## Real-World Examples
 
-### Healthline: Rebuilding After the 2018 Medic Update
+<span id="healthline-rebuilding-after-the-2018-medic-update" />
 
-<Callout type="example" title="Case Study: Healthline's E-E-A-T Overhaul">
-Google's Medic Update in August 2018 devastated many health and finance websites that lacked clear author credentials. An unnamed cosmetic health website tracked by Digivate lost rankings for over 500 keywords overnight, dropping from 600+ ranked keywords to fewer than 100. After implementing a full EEAT strategy (adding a verified medical team page, earning backlinks from authoritative health sites, and improving site credibility signals), the same site climbed to approximately 6,000 ranked keywords.
+### Healthline’s Medical Review Process
 
-Healthline took the same lesson at scale. The site invested heavily in named medical reviewers (MDs, RNs, and relevant specialists), clear publication and review dates, and author bios linking to external credentials. By 2021, Healthline had grown to over 200 million monthly visitors, surpassing WebMD in some traffic estimates, and consistently holds top-3 rankings for high-competition health queries like "symptoms of diabetes."
-</Callout>
+[Healthline describes](https://www.healthline.com/about/medical-team) a network of healthcare professionals that evaluates content before publication and monitors changes in the field. The editorial process is the part you can learn from. Give reviewers a clear remit and assign someone to update pages when the evidence changes.
 
-### NerdWallet: A Warning About Algorithm Volatility
+<span id="nerdwallet-a-warning-about-algorithm-volatility" />
 
-NerdWallet is a well-established personal finance site with strong EEAT signals, named authors with financial credentials, clear sourcing, and years of editorial reputation. Yet in 2024, NerdWallet lost an estimated 6 million organic visits in just three months (a 23.6% drop) following Google algorithm changes. The case illustrates an important point: strong EEAT signals help, but Google's algorithm updates can shift what "strong" means. EEAT maintenance is not a one-time audit, it is ongoing.
+### Diagnosing a Drop in Finance Search Traffic
 
----
+A finance page can have visible sourcing and still lose search traffic. If your rankings change, examine the affected queries, demand, and search results alongside editorial quality. A traffic chart alone cannot tell you which part of the publishing process needs attention.
 
 ## How to Build E-E-A-T in Practice
 
-### Author Entity Building (Highest Leverage)
+<span id="author-entity-building-highest-leverage" />
 
-The single highest-leverage move most sites skip is building a consistent digital footprint for each author: a LinkedIn profile with verifiable work history, a Google Scholar profile if applicable, guest articles on recognised industry publications, and a Wikipedia mention if warranted.
+### Author Entity Building
 
-When Google's [Knowledge Graph](/learn/seo/entity-seo) can connect your on-site author bio to a coherent off-site entity (a "knowledge panel"), the trust signal multiplies. This is especially powerful for YMYL topics where one credible author with a strong entity can lift an entire content cluster.
+Give each author a stable bio that explains their role and relevant work. Link verifiable publications or credentials where they help readers assess expertise for the topic.
 
 ### Schema Markup for EEAT
 
-Schema markup ([structured data](/learn/seo/schema-structured-data) you add to your HTML) is one of the most direct ways to communicate EEAT signals to search engines. Key schema types:
-
-- **Author schema:** connects your author bio to their credentials and other published work
-- **Organization schema:** signals business legitimacy (address, contact, founding date)
-- **Article schema:** includes publication date, author, and review date
-- **MedicalWebPage schema:** for health content, signals medical review status
+Use [structured data](/learn/seo/schema-structured-data) to describe the author, publisher, and dates already visible on the page. For an article, make sure the author details point to the correct person and the modification date reflects a genuine update. Trust depends on the underlying content and editorial process.
 
 ### Content-Level Tactics
 
@@ -208,15 +158,29 @@ Schema markup ([structured data](/learn/seo/schema-structured-data) you add to y
 
 2. **Publishing thin YMYL content.** A 300-word article about tax deductions with no author credentials and no sources will struggle regardless of how many backlinks you build to it.
 
-3. **Ignoring off-site reputation.** EEAT is partly a measure of what the broader web thinks of you. If no credible publication has ever mentioned your brand or linked to your content, your authoritativeness score is low by definition.
+3. **Ignoring off-site reputation.** EEAT is partly a measure of what the broader web thinks of you. Independent references give readers another way to evaluate your reputation.
 
-4. **Using AI content without a human experience layer.** AI-assisted writing is fine. But AI cannot demonstrate first-hand experience. Every AI-drafted article needs a subject-matter expert to add personal observations, correct errors, and stake their name on the content.
+4. **Using AI content without a human experience layer.** AI-assisted writing is fine. But AI cannot demonstrate first-hand experience. Check AI-assisted drafts against credible sources and add firsthand observations where they help answer the reader’s question.
 
 ---
 
 ## The One-Line Takeaway
 
 **Build content that a named expert would stake their professional reputation on, because that is exactly what Google is checking for.**
+
+## Frequently Asked Questions
+
+### Is E-E-A-T a Google ranking factor?
+
+Google describes E-E-A-T as a set of qualities and says its systems use a mix of factors to identify them.
+
+### When does firsthand experience matter most?
+
+It helps when readers need observations from someone who used a product, visited a place, or carried out a task.
+
+### What does YMYL mean?
+
+Your Money or Your Life describes topics that can significantly affect health, financial stability, safety, or societal well-being.
 
 <ResourceList resources={[
   {
@@ -241,10 +205,10 @@ Schema markup ([structured data](/learn/seo/schema-structured-data) you add to y
     free: true,
   },
   {
-    title: "E-E-A-T Strategies That Guarantee Google's Trust in 2025, Single Grain",
-    url: "https://www.singlegrain.com/seo/e-e-a-t-strategies-that-guarantee-googles-trust-in-2025/",
+    title: "Creating Helpful, Reliable, People-First Content, Google Search Central",
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
     type: "article",
-    note: "Detailed playbook for building EEAT signals in 2025, including schema markup implementation and author entity strategies.",
+    note: "Google describes how quality raters use E-E-A-T and how to assess the content you publish.",
     free: true,
   },
   {

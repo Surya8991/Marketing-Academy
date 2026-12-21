@@ -16,22 +16,22 @@ Time on a page can reflect interest, confusion or an idle tab. Pair it with an o
 
 ## What the Brain Notices Before You Think
 
-Your visual cortex processes incoming stimuli before conscious awareness activates. In under 250ms, the brain flags objects based on pre-attentive attributes, visual properties so fundamental that the visual system detects them in parallel across the entire scene, with no deliberate scanning required.
+[Wolfe and Horowitz’s review of visual search](https://search.bwh.harvard.edu/new/pubs/FiveFactors_Wolfe-Horowitz_2017.pdf?source=post_page---------------------------#page=2) describes how properties such as colour and orientation can guide attention. Whether something stands out depends in part on the surrounding items and the task.
 
-The four primary pre-attentive attributes are: **colour**, **motion**, **size**, and **orientation**. A single red element in a field of grey objects is spotted instantly. A moving element on a static page draws the eye reflexively. Larger elements are weighted as more important before the viewer has formed any opinion. This is not learned behaviour, it is hardwired neural architecture.
+A distinctly coloured button might stand out among otherwise similar elements. Compare whether people locate it quickly and understand what it does.
 
 <Callout type="tip">
-Pre-attentive attributes are your first 250ms. If nothing in your creative triggers them, the viewer's conscious mind never gets a chance to engage.
+Use emphasis to make the next action findable and pair it with a clear label.
 </Callout>
 
 ## How Users Scan: F-Pattern and Z-Pattern
 
 In [Nielsen Norman Group’s eye-tracking research](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/), some readers moved horizontally near the top of a text block, then scanned down its left edge. This F-shaped pattern was one of several observed ways of reading.
 
-The **Z-pattern** appears on sparse or visual-first layouts: the eye moves left to right across the top, diagonally down to the bottom-left, then right again across the bottom. These are not habits, they are the visual system optimising for information density. Understanding them means placing your headline, value proposition, and CTA in the exact positions where eyes travel naturally.
+Treat a **Z-pattern** as a layout sketch to test. Watch where participants look and whether they find the information the task requires.
 
 <Callout type="example">
-For landing pages: headline top-left, supporting visual top-right, CTA bottom-right along the Z diagonal. For blog posts: lead with your strongest idea in the first two lines of every section, the F-pattern means the rest is seen less.
+On a landing page, test whether people can locate the value proposition and primary action. On a long article, use descriptive headings and put the central idea early in each section.
 </Callout>
 
 ## Pattern Interrupts and the Orienting Reflex
@@ -57,7 +57,7 @@ Working memory lets you hold information while using it. Capacity depends on the
 A visitor comparing plans may have to remember several prices, limits and billing terms at once. Put those details side by side so they can compare without switching screens.
 
 <Callout type="info">
-Design principle: count the decisions your page asks visitors to make. Every additional choice adds cognitive load. Remove, consolidate, and prioritise until the single most important action is obvious.
+Count the details visitors have to remember as they move through a task. Put related information together and test the revised journey.
 </Callout>
 
 ## Emotional Salience and Long-Term Memory
@@ -70,17 +70,31 @@ For example, ask a group of viewers which brand they remember a day after seeing
 
 Apply this lens to any ad, landing page, or video before it goes live.
 
-- **Pre-attentive layer**: Does the creative contain at least one colour, motion, size, or orientation trigger in the first visual frame?
-- **Scan pattern alignment**: Is the headline, hero image, and primary CTA placed in the F or Z path for the layout type?
-- **Pattern interrupt**: Does the first 2 seconds break something the viewer expects to see in this context?
-- **Amygdala hook**: Does the opening frame contain novelty, an unresolved question, or direct relevance to a known desire or fear?
-- **[Cognitive load](/learn/cro/progressive-disclosure-cognitive-load) count**: How many distinct elements compete for attention above the fold? Aim for fewer than 5.
-- **Emotional encoding**: Does any moment in the creative produce an emotional response, delight, surprise, recognition, urgency? If not, reconsider the concept.
-- **Memory anchor**: Is there one single image or phrase designed to be the retrieval cue when the viewer encounters the product category later?
+- **Visual emphasis.** Can viewers locate the main element in context?
+- **Reading and scanning.** Can someone find the headline and the action without an assumed eye path?
+- **Opening.** Does the opening make the content clear and give the target viewer a reason to continue?
+- **Relevance.** Does the opening match the promise in the title, ad or thumbnail?
+- **[Cognitive load](/learn/cro/progressive-disclosure-cognitive-load).** Can someone compare the necessary details without remembering them across screens?
+- **Recall.** Can viewers remember what the ad said as well as whether it felt engaging?
+- **Brand identification.** Can viewers say who made the ad?
 
 <Callout type="success">
-A creative that passes all 7 checks is not guaranteed to convert, but it is aligned with how the brain actually processes information. Most ads fail at check 1 or 2.
+Choose an outcome such as first-action success or unaided brand recall and compare two variants.
 </Callout>
+
+## Frequently Asked Questions
+
+### Does everyone scan pages in an F pattern?
+
+No. The F pattern is an observed way of scanning some text, and reading also depends on the layout and the person’s task.
+
+### What does YouTube’s Intro metric measure?
+
+It shows the percentage of viewers still watching after the first 30 seconds.
+
+### How can I measure whether the ad’s brand stuck?
+
+Ask people which brand they remember and compare responses across similar groups that saw different versions.
 
 <ResourceList resources={[
   { title: "Frontiers in Neuroergonomics - Neuro-insights systematic review", url: "https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2025.1542847/full", type: "article", free: true, note: "Peer-reviewed 2025 systematic review of neuromarketing across consumer buying stages" },

@@ -4,7 +4,7 @@ export const lessonMeta = {
   summary: "How to A/B test affiliate banners, landing pages, and offer copy across a partner network, and why it works differently than testing your own paid ads.",
 };
 
-You can't run a clean A/B test on an affiliate's traffic the way you would on your own Meta or Google campaign. You don't own the placement, you don't control the audience split, and half your "affiliates" are really dozens of independent publishers each sending a trickle of visitors. Testing still matters, it just needs a different playbook.
+An affiliate often chooses where and how to use your creative. Agree on the test design with the publisher so you can interpret the traffic and results.
 
 ## Why affiliate testing isn't paid-ads testing
 
@@ -38,8 +38,7 @@ Two workable approaches:
 
 1. **Sequential testing on your own traffic**, run variant A for two weeks, then variant B for two weeks, and compare against a stable baseline of total affiliate volume across both periods.
 2. **Cohort testing**, ask a subset of affiliates to run variant A while another subset runs variant B, matched roughly on audience size and type.
-
-Neither is a true randomized experiment, but both beat guessing. The goal is directional confidence, not academic rigor, since you're optimizing a channel where publisher variance already dwarfs most creative differences.
+With a sequential comparison, note changes in offers and traffic between periods. When groups of publishers differ, even matched groups can produce an association that reflects audience or placement mix. Treat those comparisons as evidence to follow up.
 
 ## Reading the results correctly
 
@@ -49,7 +48,7 @@ Click-through rate on the banner and conversion rate on the landing page are two
 
 Click-through rate multiplied by conversion rate gives conversions per impression, a different measure. Keep all three denominators visible in your test report.
 
-Once you find a winning combination, don't retire the losing variant immediately. Some affiliates' audiences may respond better to it, so offering 2-3 proven variants long-term often outperforms forcing everyone onto a single "best" creative.
+Before retiring a variant, check results by publisher and placement. Keep it if you have evidence it serves a part of the program better.
 
 <Callout type="info">
 Schedule a creative review after the test. Refresh an asset when the offer changes or when comparable placements show a sustained decline, then measure the replacement.
@@ -62,16 +61,30 @@ Suppose two banners run across 12 affiliates. Banner A earns 4,200 clicks, a 2.1
 
 Banner B earns 3,100 clicks, a 1.6% click-through rate and 93 conversions at $5.20 commission per sale, or $483.60. The data alone can't tell you why average commission differs.
 
-Banner A wins on CTR by a wide margin. But EPC tells the real story: Banner A earned $0.07 per click ($294 divided by 4,200), while Banner B earned $0.156 per click ($483.60 divided by 3,100), more than double. If the team had scaled Banner A to every affiliate based on CTR alone, they would have pushed the weaker earner across the whole program.
+Banner A's EPC is $0.07 ($294 divided by 4,200). Banner B's EPC is $0.156 ($483.60 divided by 3,100). For this sample, B earned more per click. The comparison alone cannot establish what the banner changes caused.
 </Callout>
 
 ## Common mistakes that skew affiliate test results
 
-- **Testing during a sitewide sale or holiday push.** A seasonal discount overwhelms whatever creative difference you're trying to measure, so results reflect the calendar, not the creative.
-- **Trusting a test with too few conversions per variant.** Twenty total sales across a test isn't enough volume to call a real winner; wait for at least 30-50 conversions per variant before deciding.
-- **Confusing precision with causation.** A narrow confidence interval cannot fix biased assignment of offers to publishers.
-- **Forgetting that old creative doesn't disappear when you "retire" it.** Some affiliates cache banners or don't refresh their site for months, so set a firm cutoff date and follow up individually with your top partners.
-- **Skipping compliance checks on new creative.** A banner claiming "up to 50% off" needs the same substantiation and disclosure compliance as any other ad, regardless of who's hosting it.
+- **Ignoring offer changes.** A sale or product launch during only one test period can affect the result.
+- **Stopping after a handful of sales.** Plan sample size based on baseline conversion and the smallest difference worth detecting.
+- **Confusing precision with causation.** A narrow interval cannot repair biased assignment.
+- **Losing track of old assets.** Agree on replacement dates and check live placements after updating.
+- **Skipping compliance checks.** In the US, [FTC substantiation guidance](https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation) calls for a reasonable basis for objective claims before publication. Check [material-connection disclosures](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) for endorsements using affiliate links.
+
+## Frequently Asked Questions
+
+### Which metric compares affiliate payouts per click?
+
+Earnings per click divides total commission by the number of clicks. Use the same tracking window and payout rules across variants.
+
+### How can an affiliate publisher run a controlled creative test?
+
+Ask the publisher to randomly show comparable visitors the two variants within the same placement. Keep the offer and tracking definitions fixed.
+
+### Why can a banner with lower CTR earn more per click?
+
+A greater share of its clickers may convert, or each conversion may earn a higher commission. Check both before deciding why.
 
 <ResourceList resources={[
   { title: "8 Top Affiliate Landing Page Best Practices for Maximum Conversions", url: "https://landingi.com/landing-page/affiliate-best-practices/", type: "article", free: true },

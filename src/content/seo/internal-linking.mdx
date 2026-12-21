@@ -16,20 +16,20 @@ Think of your website as a city. Each page is a building. Internal links are the
 ## Quick Summary
 - Internal links help search engines discover and rank your pages, no link pointing to a page means Google may ignore it entirely
 - Links pass "authority" (called PageRank or link equity) from one page to another, use this to boost your most important pages
-- The topic cluster model (one big pillar page, many linked subtopic pages) is the most effective internal linking architecture today
+- A topic cluster connects a broad guide to pages that answer more specific questions
 - Anchor text (the clickable words) is a relevance signal, "email marketing guide" tells Google more than "click here"
-- Any important page should be reachable within 3 clicks from your homepage, deeper than that and crawlers often skip it
+- Use three clicks as a navigation check and investigate important pages that are hard to reach
 
 ---
 
 ## Why This Matters More Than You Think
 
-Google's own Search Advocate John Mueller said in 2021: "Internal linking is one of the biggest things that you can do on a website to guide Google and guide visitors to the pages that you think are important."
+[Google’s link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) recommends linking to each important page from at least one other page on your site. A page with no incoming internal links is called an orphan page.
 
-That quote matters because [backlinks](/learn/seo/link-building) (links from other websites) are outside your control, you have to earn them. Internal links are entirely within your control. You can add them today, right now, with no one else's permission. That makes internal linking one of the highest-leverage activities in SEO.
+You have to earn [backlinks](/learn/seo/link-building) from other sites. On your own site, you can add a useful route to an orphan page as soon as you find one.
 
 <Callout type="info">
-Every major ranking improvement in 2024 and 2025 that SEO analysts studied came from reorganising internal link structure, not just from acquiring new external links. According to data from Semrush's 2025 case studies, a software marketplace startup that used contextually relevant internal linking achieved over 4x the monthly organic traffic of a competitor with similar domain authority scores but weak internal structure.
+Pick one page that matters to your readers. Find a related article where the reader is likely to need it and add a descriptive link there.
 </Callout>
 
 ---
@@ -42,7 +42,7 @@ Every major ranking improvement in 2024 and 2025 that SEO analysts studied came 
   where="during a yearlong SEO overhaul of its blog and product content"
   why="broken links and disconnected blog posts were limiting crawl efficiency and page authority flow"
   what="removed dead links across the site and added internal links between related blog posts so pages were interconnected instead of isolated"
-  benefit="organic traffic grew from 23,000 to 82,000 monthly users, a 252% increase"
+  benefit="Monthly organic traffic grew from about 23,000 to 82,000 users during the project"
   timeframe="within one year"
   date="2022-2023"
   source="https://www.factors.ai/guides/cloudeagle-organic-traffic-playbook"
@@ -107,21 +107,21 @@ This creates a dense web of internal links in one topic area. It concentrates au
 
 ---
 
-## Real Company Examples
+## A Worked Topic Cluster
 
-### HubSpot, Topic Cluster Rebuild (2017)
+### Start With a Reader’s Task
 
-HubSpot completely restructured their blog in 2017 around the topic cluster model. They identified "pillar pages" for broad topics like "email marketing" and "Instagram marketing," then linked every related blog post to the relevant pillar.
+Imagine an email marketing guide that links to a newsletter checklist. A separate article explains how to authenticate a sending domain, but the checklist never mentions it.
 
-Within 8 months of rolling out this structure, HubSpot reported a significant increase in organic traffic. Their blog now drives over 7 million monthly organic visits. Their pillar page for "Instagram marketing" earned top-3 rankings for dozens of competitive keywords, largely because the internal linking architecture concentrated authority onto one authoritative page instead of scattering it across loosely connected posts.
+Add a link from the setup step in the checklist to the authentication guide. Link back to the checklist at the end of the guide so readers can resume the original task.
 
 <Callout type="example">
-**Backlinko's new content launch strategy (2023):** Brian Dean at Backlinko used Semrush to identify his highest-authority existing pages. When he published a new guide on Google RankBrain, he added internal links from those high-authority pages to the new post using keyword-rich anchor text. The new guide reached page one of Google despite starting with zero backlinks from other websites. The only boost it received was from strategic internal links from Backlinko's own strongest pages.
+Before publishing the next article, find two existing pages where it answers a natural follow-up question. In this example, a guide to bounced messages could also link to the authentication steps.
 </Callout>
 
-### General Site Audit Data (Semrush, 2025)
+### Measure the Change
 
-Semrush analyzed sites that implemented structured internal linking strategies. Sites that reorganised content into topic clusters with deliberate pillar-to-cluster linking saw up to 40% improvement in organic visibility within a few months. A blog that added 3 or more contextual links per article (with varied anchor text linking to and from cornerstone content) saw a 30% increase in organic traffic.
+Crawl the site again to confirm the new incoming links. Compare clicks from the checklist to the setup guide before and after the change. Record other changes to the pages so you can interpret any shift in search traffic.
 
 ---
 
@@ -146,9 +146,9 @@ Rules for anchor text:
 
 ## The Three-Click Rule
 
-Any important page on your site should be reachable within 3 clicks from the homepage. This is called the three-click rule (or crawl depth limit).
+The three-click rule is a design heuristic. Try reaching each important page within three clicks of the homepage.
 
-Why? Google's crawlers prioritise pages that are close to the homepage in link distance. A page that requires 7 clicks to reach gets crawled rarely and receives almost no internal authority flow.
+If you need seven clicks, check whether a shorter path would help readers. Click count alone cannot tell you how often a crawler visits a page.
 
 How to fix deep pages:
 - Add contextual links to deep pages from high-traffic, well-linked pages
@@ -194,7 +194,7 @@ Other common mistakes:
 - **Generic anchor text everywhere**: "click here" and "learn more" are wasted opportunities. Every internal link should use descriptive anchor text.
 - **Only linking forward, never backward**: most teams add links from a new post to older content but forget to go into older posts and link back to the new one. Incoming links from established pages are what immediately signal importance.
 - **Linking irrelevant pages together**: every internal link should make topical sense. Linking your pricing page from a tutorial post about a related tool is good. Linking it from a blog post about company culture is not.
-- **Too many links per page**: Google's John Mueller has said that having hundreds of links on a single page dilutes the value passed to each destination. Keep it to the most useful, relevant links on each page.
+- **Too many links per page**. Check whether a reader can pick out the next useful step. Cut redundant links that make the choice harder.
 - **Using nofollow on internal links**: nofollow (a link tag that tells Google not to pass authority) is for external links to untrusted sources. Never apply it to internal links on your own site.
 
 ---
@@ -226,6 +226,20 @@ The fastest single internal linking win: open Google and search `site:yourwebsit
 ## The One-Line Takeaway
 
 **Internal linking is free PageRank redistribution, the deliberate link architecture you build today decides which of your pages Google chooses to rank tomorrow.**
+
+## Frequently Asked Questions
+
+### What is an orphan page?
+
+It is a page with no incoming internal links. Add a link from a related page where a reader would naturally need it.
+
+### What makes good internal link text?
+
+Name the topic or task the destination covers so readers can predict what they will find.
+
+### Do important pages have to be within three clicks of the homepage?
+
+Treat three clicks as a navigation check. A longer route is worth reviewing, but it does not establish a crawling cutoff.
 
 <ResourceList resources={[
   {

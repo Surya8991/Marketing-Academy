@@ -1,20 +1,19 @@
 export const lessonMeta = {
   title: "Mobile CRO: Convert More on the Small Screen",
   level: "Intermediate",
-  summary: "Mobile drives 79% of landing page visits but converts at nearly half the desktop rate. Learn the 2025 playbook for closing that gap with speed, UX, and systematic testing.",
+  summary: "Find and test mobile-specific conversion problems with device-level reporting, performance checks and checkout usability.",
 };
 
 # Mobile CRO: Convert More on the Small Screen
 
-Mobile devices now account for **79% of all landing page visits** globally, yet they still convert at a fraction of the desktop rate. In 2025, the single biggest untapped revenue opportunity for most businesses is not finding more traffic, it is converting the mobile traffic they already have.
+Before buying more traffic, check how often visitors on phones complete the action you want. Compare by source and landing page so a campaign mix change does not look like a design problem.
 
 ## Quick Summary
 
-- Mobile ecommerce converts at roughly **2.3%** versus **2.8% on desktop**: a gap that narrows every year as one-tap payments go mainstream.
-- **53% of mobile visitors abandon** any page that takes more than 3 seconds to load. Speed is always the first fix.
-- Walmart Canada increased mobile orders by **98%** with a touch-first responsive redesign, no new traffic required.
-- One-tap checkout (Apple Pay, Google Pay, Shop Pay) is the single highest-ROI change most stores can make in 2025.
-- Mobile CRO is a loop: measure, diagnose, fix, test, then repeat on the next drop-off point.
+- Measure conversions and funnel steps separately by device.
+- Check page performance, form friction, touch controls and information near the point of decision.
+- Choose fixes based on the mobile behavior you observe.
+- Test the impact of a change before drawing conclusions.
 
 ---
 
@@ -24,60 +23,49 @@ Mobile devices now account for **79% of all landing page visits** globally, yet 
 
 Think of it like this: your desktop site is a wide, well-lit shop with large shelves and easy navigation. Your mobile site is the same shop, but customers are browsing in the dark with one thumb while standing on a train. Mobile CRO is about redesigning the shop for that specific context, not just making the shelves smaller.
 
-The core insight is that mobile abandonment is almost never about intent. Visitors who leave are often ready to buy. They leave because the experience made it harder than it should be.
+A mobile exit can reflect a slow page, an awkward interaction, a mismatch between the offer and the visitor's intent, or something else. Diagnose the problem before choosing a fix.
 
 ---
 
 ## Why It Matters (with data)
 
-The scale of the mobile gap makes it the highest-leverage CRO category available to most businesses.
-
-- Mobile ecommerce is projected to reach **$2.12 trillion by 2030**, up from $1.54 trillion in 2025, according to [CROPink's 2025 CRO Statistics report](https://cropink.com/conversion-rate-optimization-statistics).
-- Mobile conversion rates average **2.3%** versus **2.8% on desktop** and **3.1% on tablet**, per [2025 benchmark data aggregated by Marketing LTB](https://marketingltb.com/blog/statistics/conversion-rate-optimization-cro-statistics/).
-- A [good mobile ecommerce conversion rate in 2025](https://www.skailama.com/blog/good-mobile-ecommerce-conversion-rate-2025) is considered 2.5-3%, with anything above 5% classed as excellent.
-- **53% of mobile visitors** leave a page that takes longer than 3 seconds to load, meaning speed issues alone can cut your audience in half before they see your offer.
-- Mobile-friendly, optimized sites convert **30-45% higher** than non-optimized equivalents, and mobile optimization triples the chance of achieving a 5%+ conversion rate.
-- Businesses that add digital wallet support (Apple Pay, Google Pay) see measurable checkout lift, [a 2024 PYMNTS survey](https://nchstats.com/apple-pay-vs-google-pay/) found 52% of U.S. iPhone users with Apple Pay enabled use it regularly at checkout.
-
-The gap is narrowing, driven by one-tap payments and better mobile-native design patterns. Teams that move now will outpace those who wait.
+[Unbounce's 2024 benchmark report](https://unbounce.com/conversion-benchmark-report/) says 83% of the landing page visits in its sample came from mobile devices. It reports that desktop converted 8% better in the aggregate, with variation by industry. Use the sample to frame a question about your own pages.
 
 ---
 
 ## How It Works: The Mobile CRO Playbook
 
-Mobile CRO works in four sequential layers. Fix them in order: speed first, then UX, then trust, then testing.
+Review four areas: loading, forms, touch targets and trust. Prioritise whichever issue the evidence points to.
 
 ### Layer 1: Speed
 
-Speed is the most impactful variable because it affects every visitor before they see a single word of your content.
+Check field data for the pages that matter most. [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp) measures when the largest visible image or text block is rendered. Google recommends 2.5 seconds or less at the 75th percentile of visits, assessed separately for mobile and desktop.
 
-- **Target LCP (Largest Contentful Paint) under 2.5 seconds.** This is Google's threshold for a "good" experience. LCP measures how long until the main content element is visible.
-- **Compress and lazy-load images.** Use WebP or AVIF format. Set `loading="lazy"` on all below-fold images. Images are typically the largest contributor to slow LCP.
-- **Eliminate render-blocking scripts.** Move non-critical JavaScript to `defer` or `async`. Third-party scripts (chat widgets, analytics, retargeting pixels) are common culprits.
-- **Use a CDN.** Serve assets from edge nodes geographically close to users. This alone can cut 300-800ms from load times for international audiences.
-- **Preconnect to critical third parties.** Add `<link rel="preconnect">` for Google Fonts, analytics domains, and payment providers.
+- Compress large images and lazy-load below-the-fold images. Load the main visible image promptly.
+- Defer nonessential scripts when it does not break needed interactions.
+- Check whether delivery time or rendering time is the largest part of the delay.
 
 <Callout type="tip">
-Run your key landing pages through PageSpeed Insights at pagespeed.web.dev right now. The "Opportunities" section gives a prioritized list of fixes with estimated time savings in milliseconds. Work through the top item first. Most teams can cut 1-2 seconds of [load time](/learn/cro/speed-and-cro) in a single afternoon of image compression and script deferral alone.
+Use PageSpeed Insights to compare field measurements where available and diagnose potential improvements with lab data. Review the relevant issue before committing a sprint.
 </Callout>
 
 ### Layer 2: Forms and Checkout
 
-Forms are where the conversion gap is sharpest. Every unnecessary field is a drop-off point. Every wrong keyboard type is a micro-frustration that compounds.
+Walk through the form on a phone and record where people have to switch input modes, wait, or correct errors.
 
-- **Use the correct HTML input type.** `type="email"` shows the email keyboard. `type="tel"` triggers the number pad. `type="number"` enables numeric input. Wrong types force users to switch keyboards manually, most will not bother.
-- **Enable autocomplete attributes.** Use standard values: `autocomplete="name"`, `autocomplete="email"`, `autocomplete="street-address"`, `autocomplete="cc-number"`. This allows browsers and password managers to fill fields instantly.
-- **Remove optional fields from the critical path.** Ask for a phone number after the sale, not before. Every extra field reduces completion rates.
-- **Show inline validation.** Confirm correct input in real time. Do not wait until form submission to surface errors, by then the user is already frustrated.
-- **Add one-tap payment options.** Apple Pay, Google Pay, and Shop Pay skip the checkout form entirely for enrolled users. This is the single highest-conversion change most ecommerce stores can make in 2025.
+- **Use the relevant input type.** Choose email for addresses and telephone for phone numbers. Use an appropriate input mode for numeric identifiers.
+- **Enable autocomplete.** Use standard values for names and addresses.
+- **Review optional fields.** Ask whether each field contributes to fulfilment or another necessary step.
+- **Show clear validation errors.** Tell users which field to fix and retain valid input.
+- **Try a digital wallet.** Check whether supported devices can complete payment with fewer steps and whether the flow meets your shipping and payment requirements.
 
 ### Layer 3: Tap Targets and Visual Hierarchy
 
 On desktop, users click with a precise cursor. On mobile, they tap with a thumb. These are fundamentally different interaction models.
 
-- **Minimum tap target size: 44x44 CSS pixels.** This is the standard set by Apple's Human Interface Guidelines and WCAG 2.5.5. Smaller targets cause mis-taps, and mis-taps cause exits.
-- **Place CTAs within thumb reach.** On a phone held one-handed, the lower third of the screen is the easiest zone. A sticky bottom bar keeps "Add to Cart" or "Book Now" visible throughout a long scroll.
-- **Increase line height and font size.** Body text below 16px forces users to pinch-zoom. That interrupts flow and correlates strongly with bounce.
+- **Make controls easy to tap.** [WCAG 2.2 enhanced target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) uses 44 by 44 CSS pixels for applicable targets at Level AAA. [Level AA target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) uses 24 by 24 CSS pixels with exceptions such as sufficient spacing.
+- **Check reach and visibility.** Try the page one-handed and check that a sticky action does not hide useful content.
+- **Check readability.** Use a legible font and test the page at larger text sizes.
 - **Remove navigation clutter.** Hamburger menus and inline nav links that work fine on desktop compete with the CTA on a narrow viewport. Simplify or collapse everything that is not the primary action.
 
 ### Layer 4: Trust Signals at Mobile Scale
@@ -86,10 +74,10 @@ Desktop pages have space for sidebars, wide header bars, and full badge rows. Mo
 
 - **Star rating and review count** near the product title, above the fold if possible.
 - **"Secure Checkout" label** inline in the checkout form, not only in the footer.
-- **Return policy summary** written out in plain copy ("30-day free returns") within one scroll of the Add to Cart button. A link to a policy page does not perform the same job.
-- **Social proof numbers** ("Trusted by 14,000 customers") in the hero or directly next to the CTA.
+- **Return policy summary** near the purchase action when returns matter to the decision.
+- **Verified social proof** where it answers a question on the page.
 
-The rule: any trust signal that pushes your CTA below the fold is worse than no trust signal at all.
+Test the order of action and trust information on a small screen.
 
 ---
 
@@ -107,8 +95,8 @@ Mobile CRO is iterative. Run this loop on every page or flow you want to improve
     "D": "Fixable in one sprint?",
     "E": "Implement fix",
     "F": "Prioritize and schedule fix",
-    "G": "Run A/B test or before-after measurement",
-    "H": "Statistically significant lift?",
+    "G": "Run a controlled test when possible",
+    "H": "Does the evidence support shipping?",
     "I": "Ship and document"
   }}
   decisions={["D","H"]}
@@ -131,26 +119,20 @@ Mobile CRO is iterative. Run this loop on every page or flow you want to improve
 
 ## Real Company Examples
 
-### Walmart Canada, 98% More Mobile Orders (2023)
+<span id="walmart-canada-98-more-mobile-orders-2023" />
 
-Walmart Canada ran a full tablet-first responsive redesign focused on touch-friendly navigation and reduced checkout friction. The results were documented in [CRO case studies by Fibr AI](https://fibr.ai/conversion-rate-optimization/cro-case-studies):
+### Walmart Canada: Testing a Responsive Redesign
 
-- **98% increase in mobile orders**
-- **20% overall conversion lift** across all devices
+In 2013, [Walmart Canada and its design partner Nurun](https://www.digitalcommerce360.com/2013/11/12/nurun-launches-transactional-platform-walmart-canada/) announced a responsive storefront that let shoppers browse across devices. When you redesign navigation, compare whether mobile users reach the right product with fewer steps.
 
-The team discovered that removing a "View Details" button and replacing it with clear inventory messaging above "Add to Cart" was one of the highest-impact individual changes. The lesson: small UX changes compound across millions of sessions, and the same change that helped desktop users helped mobile users even more.
+<span id="vodafone-8-sales-increase-from-speed-alone-2022" />
 
-### Vodafone, 8% Sales Increase from Speed Alone (2022)
+### Vodafone, 8% Sales Increase in a Landing Page Test
 
-Vodafone's engineering team focused specifically on Largest Contentful Paint for their mobile product pages. No redesign. No new content. Only performance improvements to existing assets. The result, documented on [Google Web Dev](https://web.dev/case-studies/vodafone):
-
-- **31% improvement in LCP**
-- **8% increase in sales** directly attributable to the speed improvement
-
-This is the clearest available proof that speed is not a technical nicety, it is a revenue driver. An 8% sales lift from a performance sprint that required zero marketing spend or creative work.
+The [2021 case study](https://web.dev/case-studies/vodafone) describes a 50/50 test on a landing page using traffic from several paid channels. The variant optimised for Web Vitals had 31% better LCP and 8% more sales. That result belongs to the tested campaign and page.
 
 <Callout type="example">
-Broomberg, a home services company, introduced timed popups on their blog content triggered after 100 seconds of reading, matching the popup to the moment users were most engaged. The result: a 72% increase in leads from blog traffic, with the popup accounting for 27% of painting service leads. On mobile, where intent is harder to capture through passive browsing, timing your conversion ask to match engagement depth can replicate this lift.
+For a hypothetical sales test, a page with 100 purchases per 5,000 visitors converts at 2%. A test with 108 purchases per 5,000 converts at 2.16%, an 8% relative lift. Estimate uncertainty before deciding whether the effect is reliable.
 </Callout>
 
 ---
@@ -160,16 +142,16 @@ Broomberg, a home services company, introduced timed popups on their blog conten
 You cannot improve what you cannot measure. Configure these reports and segments before running any tests.
 
 - **Mobile vs. desktop conversion rate** segmented by channel, product category, and individual page.
-- **Funnel drop-off by device type**: where exactly do mobile users exit compared to desktop users? The answer is usually one specific step.
-- **Rage-click and scroll-depth heatmaps** on mobile viewport dimensions. Microsoft Clarity and Hotjar both offer free plans that cover this.
-- **Form field abandonment tracking**: which specific field causes users to stop? This is almost always more revealing than overall form completion data.
-- **Core Web Vitals by device** in Google Search Console under Performance, filtered to Mobile. This shows real-user data, not lab simulations.
+- **Funnel drop-off by device type** to locate steps worth investigating.
+- **Page behavior** using an approved heatmap or session research tool.
+- **Form interactions** using aggregate event counts. Keep field contents out of tracking.
+- **Core Web Vitals by device** in Search Console's Core Web Vitals report or field data in PageSpeed Insights.
 
 ---
 
 ## Prioritisation Framework
 
-You will always find more issues than you can fix at once. Score issues by traffic affected, conversion impact, and effort to fix.
+Score issues by affected traffic, anticipated impact and effort. The table shows one hypothetical triage. Replace those estimates with observations from your site.
 
 | Issue | Traffic affected | Conversion impact | Effort | Priority |
 |---|---|---|---|---|
@@ -180,7 +162,7 @@ You will always find more issues than you can fix at once. Score issues by traff
 | No inline form validation | Medium | Medium | Medium | P2 |
 | No sticky CTA on long-form landing pages | Low | Medium | Low | P2 |
 
-Fix all P1 issues first. Run A/B tests or before-after measurements to confirm each lift before moving to P2.
+Prioritise the most supported issue. Use a controlled experiment when you need to estimate the effect of a change. Record other changes if you can only compare periods.
 
 ---
 
@@ -190,38 +172,48 @@ Fix all P1 issues first. Run A/B tests or before-after measurements to confirm e
 
 2. **Testing only on emulators.** Chrome DevTools device emulation does not replicate real network conditions, real rendering quirks, or real tap behavior on mid-range Android devices. Always test on physical hardware before launch.
 
-3. **Treating speed as an IT problem.** Page speed is a revenue problem. An 8% sales increase from LCP improvements (as Vodafone achieved) is a marketing and growth outcome. Speed work belongs on your CRO roadmap, not just your engineering backlog.
+3. **Leaving performance out of the roadmap.** Test slow templates against your user and business measures.
 
-4. **Hiding trust signals in the footer.** On mobile, almost nobody scrolls to the footer. Security badges, return policies, and review counts must appear near the point of decision, within one scroll of the CTA.
+4. **Hiding key purchase information.** Put delivery and returns information where readers can find it near the action.
 
-5. **Skipping one-tap payments to prioritize other fixes.** In 2025, adding Apple Pay and Google Pay is a low-effort, high-impact change for any ecommerce store. It should be P1 on almost every mobile CRO roadmap because it removes the entire checkout form for enrolled users.
+5. **Skipping checkout usability tests.** Test a short form and a supported wallet on real devices.
 
 <Callout type="warning">
-The cart abandonment rate on mobile is around 85-86% across most industries. That is not a sign that mobile users do not want to buy. It is a sign that the checkout experience is making them stop. Most of that abandonment is recoverable with speed fixes, one-tap payments, and reduced form friction, not with more aggressive retargeting.
+A lower mobile conversion rate can come from channel mix or buyer intent as well as usability. Compare like groups before proposing a fix.
 </Callout>
 
 ---
 
 ## Key Takeaways
 
-- Mobile drives the majority of traffic but still underperforms desktop on conversions, this is the highest-ROI gap to close in 2025.
-- Speed is always the first fix: 53% of visitors abandon pages that take more than 3 seconds to load.
-- One-tap payments (Apple Pay, Google Pay) are the single fastest route to checkout conversion lift for most ecommerce stores.
-- Tap targets must be at least 44x44px. Mis-taps kill conversions just as effectively as bad copy.
-- Trust signals that push your CTA below the fold are worse than no trust signals at all, be ruthless about what earns vertical space.
-- Measure mobile separately from desktop in your analytics. Aggregate numbers hide mobile-specific drop-offs that are otherwise invisible.
+- Diagnose the step people leave on phones.
+- Check field performance and test the actual flow.
+- Size controls for touch and provide clear feedback after interaction.
+- Validate changes against conversion and guardrail measures.
 
 ---
 
 ## Resources
 
+
+## Frequently Asked Questions
+
+### What should I check first in mobile CRO?
+
+Compare conversion rates and funnel steps on phones and desktops for similar traffic. Investigate the step with evidence of a specific problem.
+
+### What is a good LCP target?
+
+Google recommends 2.5 seconds or less at the 75th percentile of visits, measured separately for mobile and desktop.
+
+### Does a digital wallet guarantee more sales?
+
+Treat wallet support as a change to test. Verify eligibility and usability, then compare purchases using consistent measurement.
+
 <ResourceList resources={[
   { title: "Google PageSpeed Insights", url: "https://pagespeed.web.dev/", type: "tool", free: true },
   { title: "Microsoft Clarity - Free Heatmaps and Session Recordings", url: "https://clarity.microsoft.com/", type: "tool", free: true },
   { title: "Vodafone LCP Case Study - Google Web Dev", url: "https://web.dev/case-studies/vodafone", type: "article", free: true },
-  { title: "Good Mobile eCommerce Conversion Rate 2025 - Benchmarks", url: "https://www.skailama.com/blog/good-mobile-ecommerce-conversion-rate-2025", type: "article", free: true },
-  { title: "97+ CRO Statistics 2025 - CROPink", url: "https://cropink.com/conversion-rate-optimization-statistics", type: "article", free: true },
-  { title: "9 CRO Case Studies with Proven Results - Fibr AI", url: "https://fibr.ai/conversion-rate-optimization/cro-case-studies", type: "article", free: true },
   { title: "Web.dev - Core Web Vitals Guide", url: "https://web.dev/explore/learn-core-web-vitals", type: "docs", free: true },
   { title: "Baymard Institute - Mobile Commerce Usability Research", url: "https://baymard.com/research/mcommerce-usability", type: "article", free: false },
   { title: "WsCube Tech, Mobile CRO (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Mobile+CRO", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

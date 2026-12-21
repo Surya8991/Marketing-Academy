@@ -10,22 +10,21 @@ Choosing tools is the fun part. Moving between them is where marketing teams act
 
 ## Quick Summary
 
-- Migrations fail more from planning gaps than technical bugs, over 80% of technology migrations run late or over budget.
-- More than half of CRM migrations are delayed or derailed by poor data quality, not the software itself.
-- Switching email providers resets your IP reputation even when your domain reputation survives, skip warmup and inboxing collapses.
+- Audit data, field mappings, and automations before moving production activity.
+- Plan a gradual warmup when your email migration adds a new sending IP or domain.
 - A parallel-run period, running old and new systems side by side, is the single best insurance against silent data loss.
 - Deduplicating and cleaning data before migration costs far less than cleaning it after, once duplicates replicate into the new system they are much harder to untangle.
 
 ## Why Migrations Are Riskier Than They Look
 
-A new tool announcement feels exciting. A migration feels like "just moving data," so teams schedule it like a weekend task. That assumption is the root cause of most failures.
+A tool migration includes data cleanup, field mapping, and checking that workflows still work in the new system. Allow time to rehearse the move before setting the cutover date.
 
 Your CRM is not a spreadsheet, it holds relationship history: every email opened, every deal stage change, every automation trigger tied to a specific field name. When you migrate, you are not copying rows, you are rebuilding the logic that made those rows meaningful in the first place.
 
-More than half of CRM platform migrations are delayed or derailed due to poor [data quality](/learn/analytics/marketing-data-governance), inadequate planning, or underestimated complexity, according to migration specialists tracking 2026 projects. The pattern repeats everywhere: 64% of organizations cite data quality as their top data integrity challenge, and teams with weak data quality see 60% higher project failure rates than teams with strong data hygiene.
+Audit [data quality](/learn/analytics/marketing-data-governance) before setting the cutover date. Look for coverage gaps, inconsistent stages, and duplicate records.
 
 <Callout type="warning">
-The most common migration mistake is starting with the software instead of the data. Teams pick the new tool, sign the contract, then ask "how do we move our data?" as an afterthought. By then the migration deadline is already fixed, and there is no time left to clean duplicates or fix broken field mappings. Reverse the order, audit your data first, THEN set a go-live date.
+Audit your data before committing to a go-live date. Look for duplicates and field mappings that need review so you can include that work in the schedule.
 </Callout>
 
 Every connected system compounds the risk. Your CRM talks to your ESP, your ESP talks to your ad platforms for audience syncing, and your CDP stitches all of it into one customer view. Move one piece and every connection needs re-testing, not just the piece you touched.
@@ -36,17 +35,18 @@ Every connected system compounds the risk. Your CRM talks to your ESP, your ESP 
   concept="Phased migration with parallel-run and automation consolidation"
   companyName="Checkpoint GTM"
   where="Checkpoint GTM, running a Salesforce-to-HubSpot migration for a 120-person Series B B2B SaaS client"
-  why="The client's 200 accumulated Salesforce automations and undocumented field mappings risked the months-long, data-losing migration teams typically expect."
-  what="Ran the migration in structured phases, data audit, field mapping, sandbox test load, parallel run, then consolidated 200 Salesforce automations into 34 clean HubSpot workflows."
+  why="The starting setup included duplicate data and more than 200 workflow and automation rules."
+  what="Checkpoint reports mapping each record type, running three test migrations, and using five business days of automated parallel sync at launch."
   benefit="Zero downtime across 50,000+ migrated records, a 40% cut in annual tooling cost, and CRM adoption rising from 48% to 94% within 60 days of cutover."
   timeframe="8-week migration project"
-  date="2026"
   source="https://checkpointgtm.com/case-studies/crm-migration.html"
 />
 
-Treat a tool migration like a project with phases, not a single cutover event. Most successful migrations follow this shape:
+Treat a tool migration like a project with phases, not a single cutover event. Use this illustrative timeline to plan the work and adjust it to your results.
 
-**Phase 0, Data audit and cleanup (2-4 weeks before build).** Deduplicate contacts, standardize field formats, and decide what history actually needs to move versus what can be archived. Skipping this step is the single biggest predictor of a messy migration.
+The phase durations and record counts below are planning examples. Adjust them to the data volume, integration risks, and time required to observe complete workflows.
+
+**Phase 0, Data audit and cleanup (example window: 2–4 weeks before build).** Deduplicate contacts, standardize field formats, and decide what history needs to move and what can be archived.
 
 **Phase 1, Field mapping (1-2 weeks).** Document every field in the old system and where it lands in the new one. Note any field that needs transformation, for example a free-text "industry" field becoming a picklist. Nothing moves until its destination is approved on paper.
 
@@ -66,12 +66,11 @@ Build in buffer time between phases. A field mapping doc that "looks done" on Fr
   concept="Protecting IP and domain reputation through ESP migrations"
   companyName="J.Jill"
   where="J.Jill, a US apparel retailer, across three separate ESP migrations"
-  why="Switching ESPs typically resets IP reputation and craters inbox placement, even when domain reputation carries over cleanly."
+  why="The retailer wanted to protect inbox placement while switching sending platforms."
   what="Used a managed deliverability-monitoring and warmup partner to plan and pace each ESP switch instead of cutting over at full volume on day one."
-  benefit="Maintained roughly 100% inbox placement rate across all three ESP migrations over a three-year span, avoiding the typical post-migration open-rate collapse."
+  benefit="Validity reported 99.7% inbox placement during the latest migration, with a temporary decline to 96.8%."
   timeframe="Three ESP migrations across a 3-year span"
-  date="2026"
-  source="https://www.validity.com/blog/how-to-survive-your-next-esp-migration-without-damaging-email-performance/"
+  source="https://www.validity.com/customers/j-jill-case-study/"
 />
 
 Three mistakes account for most migration disasters, and each one is preventable if you know to look for it.
@@ -82,10 +81,10 @@ Three mistakes account for most migration disasters, and each one is preventable
 
 **Email IP warmup, the deliverability trap.** This is the failure point unique to ESP migrations, and it catches even experienced teams off guard. Your domain reputation (tied to your sending domain) usually carries over to a new provider. Your IP reputation does not, if your new ESP assigns you new sending IPs, mailbox providers see you as a stranger with zero sending history.
 
-Senders who move their full volume to a new platform overnight almost always see deliverability drop, because inbox providers interpret sudden high volume from unfamiliar IPs as a spam signal. The standard fix is a gradual warmup: start by sending only to your most engaged subscribers, then scale volume up over four to eight weeks depending on list size, before resuming full sends.
+[Amazon SES recommends planning a gradual increase](https://aws.amazon.com/blogs/messaging-and-targeting/guide-to-ip-and-domain-warming-and-migrating-to-amazon-ses/) and monitoring response for each new sending identity.
 
 <Callout type="example">
-A 50,000-subscriber SaaS company switches ESPs on a Monday and blasts its full list that afternoon. Gmail and Outlook, seeing a brand-new IP suddenly sending 50,000 emails, throttle and spam-box most of it. Open rates crater from 28% to 6% within a week, recovery takes two months. The fix would have cost nothing, just an eight-week gradual ramp starting with the most engaged 10% of the list.
+Imagine migrating 50,000 subscribers to a new dedicated IP. Begin with a limited group of engaged subscribers, then check delivery, bounces, and complaints before expanding sends.
 </Callout>
 
 Plan the warmup schedule into your migration timeline from day one, not as a surprise you discover after open rates crash.
@@ -96,7 +95,21 @@ Plan the warmup schedule into your migration timeline from day one, not as a sur
 - Document every field mapping on paper before any data moves.
 - Run old and new systems in parallel for at least a few weeks as your safety net.
 - Test every automation against sandbox data, field renames break triggers silently.
-- Budget four to eight weeks of IP warmup whenever you switch email providers, never send full volume on day one.
+- Plan a gradual, monitored ramp when you add a new sending IP or domain.
+
+## Frequently Asked Questions
+
+### What should you audit before a tool migration?
+
+Identify required records, field definitions, historical data, automations, and integrations.
+
+### Why run the old and new tools in parallel?
+
+Use the overlap to compare records, activity, and automation results.
+
+### When do you need an email warmup plan?
+
+Plan gradual, monitored sending when introducing a new sending IP or domain.
 
 <ResourceList resources={[
   { title: "CRM Data Migration Checklist 2026 (DigitalApplied)", url: "https://www.digitalapplied.com/blog/crm-data-migration-checklist-2026-zero-downtime-playbook", type: "article", free: true, note: "Zero-downtime migration playbook with phase-by-phase checklist" },

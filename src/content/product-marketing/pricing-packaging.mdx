@@ -14,11 +14,8 @@ This lesson covers how to design pricing and packaging that reflects real custom
 
 ## Quick Summary
 
-- Value-based pricing is now the default: 78% of SaaS companies use it as their primary model, per the 2025 Monetizely SaaS Pricing Benchmark Study of 100+ companies
-- Companies in the top quartile for pricing strategy report 32% higher Net Revenue Retention (NRR) and 41% lower Customer Acquisition Cost (CAC)
-- 61% of SaaS companies now use hybrid pricing models combining multiple approaches, up from 38% in 2022 (Invesp 2025)
-- The average SaaS pricing page converts at 2.8%; top-quartile pages convert at 6.5-12% (Hotjar 2025 analysis of 3,000 pricing pages)
-- Annual billing toggles, when surfaced correctly, increase revenue per customer by 25-30%
+- Set prices with reference to the buyer’s use case, alternatives and expected value.
+- Make tiers and billing terms clear. Test annual and monthly presentation against conversion, retention and revenue.
 
 ---
 
@@ -38,12 +35,7 @@ The two are inseparable. A perfectly priced product in the wrong package still f
 
 ## Why It Matters
 
-Pricing is the highest-leverage lever in your entire business. A 1% improvement in price realization produces a larger profit impact than a 1% improvement in volume or cost reduction, according to McKinsey research.
-
-The 2025 Monetizely benchmark found that companies actively running pricing experiments report:
-- 28% higher expansion revenue from existing customers
-- 41% lower CAC because better packaging reduces friction at the evaluation stage
-- 32% higher NRR because customers are on plans that match their actual usage
+In a published [McKinsey income-statement example](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-power-of-pricing), an average S&P 1500 company would see operating profits rise 8% from a 1% price rise if volume held steady. Model the effect of changes in demand before assuming the same result.
 
 Most companies set prices once at launch, then freeze them out of fear. The top quartile reviews pricing every 6-12 months and runs structured experiments continuously.
 
@@ -53,17 +45,7 @@ Most companies set prices once at launch, then freeze them out of fear. The top 
 
 ### Step 1: Identify Your Value Metric
 
-<InAction
-  concept="Choosing a value metric that scales with customer success"
-  companyName="Mailchimp"
-  where="Mailchimp's pricing and product team"
-  why="Mailchimp priced on subscriber count, but customers with large inactive or duplicate subscriber lists paid more without seeing more value, capping willingness to upgrade."
-  what="In May 2019 Mailchimp switched its core value metric from subscriber count to total contacts in the account, restructured into Essentials, Standard, and Premium tiers, and layered in monthly send limits per tier."
-  benefit="Revenue reached roughly $800 million in 2020, up about 20% year over year, with half of that revenue coming from non-email services the new packaging made easier to attach"
-  timeframe="12 months after the May 2019 repricing"
-  date="2019-05"
-  source="https://www.getmonetizely.com/blogs/5-in-depth-pricing-transformation-case-studies"
-/>
+For example, an email tool could charge by active contacts while an analytics tool could charge by data volume. Ask which unit customers can forecast and which tracks the value they receive.
 
 A value metric is the unit your customer's success scales with. It is also the ideal basis for your pricing.
 
@@ -82,7 +64,7 @@ Do not guess at price points. Use structured research methods:
 
 - **Van Westendorp Price Sensitivity Meter:** Ask four questions about prices that feel too cheap, a bargain, expensive, and too expensive. The acceptable range sits between the 'too cheap' and 'too expensive' intersections.
 - **Conjoint analysis:** Present trade-offs between features and prices to reveal implicit preferences.
-- **[Cohort analysis](/learn/analytics/cohort-analysis):** 63% of top-quartile SaaS companies use cohort analysis to identify which plan cohorts retain best, then reverse-engineer the packaging that drove it (Invesp 2025).
+- **[Cohort analysis](/learn/analytics/cohort-analysis).** Compare retention and expansion by plan, and account for differences in how customers entered each cohort.
 
 ### Step 3: Design Your Tier Architecture
 
@@ -110,19 +92,9 @@ The trigger must feel fair, not punitive. If customers feel trapped rather than 
 
 ### Step 5: Choose Your Billing Model
 
-<InAction
-  concept="Choosing a flexible billing model over a single rigid metric"
-  companyName="Splunk"
-  where="Splunk's pricing and packaging team"
-  why="Splunk's strict per-gigabyte ingestion pricing punished customers for sending more data, so security and IT teams under-ingested logs to control cost, undermining the product's own value proposition."
-  what="In September 2019 Splunk replaced flat per-GB pricing with multiple billing options: predictive pricing tiers, infrastructure-based pricing, and unlimited-ingest cloud plans, letting customers pick the model that matched their usage pattern."
-  benefit="ARR grew 41% year over year to $2.36 billion by Q4 FY2021, cloud ARR grew 72% YoY, and customers on unlimited-ingest plans ingested 2-3x more data than before"
-  timeframe="18 months after the September 2019 pricing overhaul"
-  date="2019-09"
-  source="https://www.getmonetizely.com/blogs/5-in-depth-pricing-transformation-case-studies"
-/>
+[Splunk reported](https://www.splunk.com/en_us/newsroom/press-releases/2021/splunk-inc-announces-fiscal-fourth-quarter-and-full-year-2021-financial-results.html) that total annual recurring revenue reached $2.36 billion in Q4 FY2021, up 41% year over year, alongside cloud ARR growth of 83%. The financial release does not isolate the effect of billing-model changes.
 
-The 2025 Invesp report found 91% of enterprise SaaS companies now use some form of dynamic or hybrid pricing. Common models:
+Common billing models include:
 
 - **Flat rate:** Simple, predictable, easy to sell. Scales poorly with customer size.
 - **Per seat:** Scales with team growth. Incentivizes customers to limit seats.
@@ -133,7 +105,7 @@ Most mature companies land on hybrid: a seat or base fee that covers predictable
 
 ### Step 6: Present Pricing to Maximize Conversion
 
-The Hotjar 2025 analysis of 3,000 pricing pages found the gap between average (2.8%) and top-quartile (6.5-12%) conversion is almost entirely explained by presentation, not price level:
+Check whether buyers can understand what they pay and how charges grow as they use the product. Compare designs with a planned test.
 
 - Highlight the recommended plan with visual contrast and a "Most Popular" label
 - Show annual pricing by default, or use a toggle that defaults to annual
@@ -186,19 +158,11 @@ The Hotjar 2025 analysis of 3,000 pricing pages found the gap between average (2
 
 ### Notion (2020-2024)
 
-Notion relaunched its pricing in 2020 with a permanent free tier that allowed unlimited personal pages but limited block history for teams. This created a natural upgrade trigger: teams that wanted to see edit history had to pay. The result was a viral free tier that drove acquisition while the team seat model generated [expansion revenue](/learn/product-marketing/expansion-cross-sell-messaging) as organizations grew. By 2023, Notion reported that over 70% of its enterprise deals originated from bottom-up free adoption in the same organization.
+In a free-to-paid workspace model, an edit-history limit can give teams a clear reason to evaluate a paid plan.
 
-### Figma (2019-2022)
+### Seat and usage examples
 
-Figma's original pricing charged per seat on the editor role while viewers were always free. This was a calculated packaging decision: unlimited free viewers meant design files spread virally through organizations, and every stakeholder who wanted to comment or edit became a potential seat. The "free viewer, paid editor" model drove Figma to a $10 billion valuation and is credited with its displacement of Sketch, which charged all users equally.
-
-### Linear (2022-2025)
-
-Linear took a contrarian approach: flat pricing at a single Pro tier with no feature gating between team sizes, only a seat count. This reduced sales friction dramatically and appealed to engineering teams that resented feature-gated enterprise upsells. Linear reported that its simplified pricing increased annual plan adoption by over 40% in 2023 compared to the prior tiered model, because engineering buyers could approve it without procurement review.
-
-<Callout type="example">
-The Figma viewer model is one of the clearest examples of packaging as a distribution strategy. The product spread because the pricing made spreading it the rational choice for editors. Before designing your tiers, ask: what packaging decision would make your users want to invite more people?
-</Callout>
+A design team might understand a price per editor when only a subset of colleagues edits files. A company that bills by usage can add alerts or caps so customers can forecast their bill.
 
 ---
 
@@ -217,7 +181,7 @@ If a feature is necessary for a customer to achieve the outcome they bought your
 Most early-stage companies are underpriced. Customers who were acquired at low prices are often the best candidates for price increases because they already love the product. Grandfathering existing customers while raising prices for new customers is a standard and customer-friendly approach.
 
 **5. Ignoring the annual plan lever**
-Annual plans improve cash flow, reduce churn, and increase commitment. A 25-30% revenue-per-customer increase is available simply by making annual the default presentation with a meaningful discount (typically 15-20%). Most companies bury the annual toggle instead of leading with it.
+Annual billing collects cash earlier and commits the customer for a longer term. Test the discount and page presentation using conversion, renewals, and revenue metrics.
 
 **6. Setting prices once and forgetting**
 Pricing is not a launch decision; it is an ongoing strategy. Companies that review pricing annually grow faster than those that do not. Schedule a pricing review every 6-12 months as a standing company process.
@@ -231,11 +195,25 @@ Before raising a price, estimate [how demand might respond](/learn/mental-models
 - Your value metric is the foundation of everything: price what scales with customer success
 - Packaging is a distribution strategy, not just a monetization structure
 - The gap between average and top-quartile pricing page conversion is presentation, not price level
-- Annual billing is a 25-30% revenue lever that most companies leave on the table
+- Explain annual and monthly billing terms clearly, and evaluate their effects on cohorts.
 - Pricing set once and never revisited is pricing that slowly becomes wrong
 - The best upgrade trigger feels inevitable, not punitive
 
 ---
+
+## Frequently Asked Questions
+
+### What is a value metric?
+
+It is the unit that determines what the customer pays, such as seats, active contacts or data volume.
+
+### How can I test an annual billing option?
+
+Show the full price, billing period and discount. Compare plan choice, overall conversion and later renewals across comparable cohorts.
+
+### How do I choose features for each plan?
+
+Group features around what each customer segment needs to accomplish. Check whether buyers understand the tradeoffs and recognize when to upgrade.
 
 <ResourceList resources={[
   { title: "Monetizely SaaS Pricing Benchmark Study 2025", url: "https://www.getmonetizely.com/articles/saas-pricing-benchmark-study-2025-insights-from-100-companies", type: "article", free: true, note: "Primary research cited in this lesson" },

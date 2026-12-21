@@ -2669,7 +2669,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given two real-world-realistic specimens, an HTML snippet and an HSTS header configuration, find the defect in each that would break the padlock or lock out a legitimate subdomain.",
+        "Review two specimens for mixed content and the risk of enforcing HTTPS on an unprepared subdomain.",
       companyId: "adyen",
       scenario:
         "Adyen's marketing site team is finalizing a merchant-facing landing page redesign and a new site-wide HSTS policy. You're the pre-launch technical SEO reviewer checking both for exactly the mistakes this lesson warns about.",
@@ -2678,13 +2678,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       mode: "teardown",
       conceptsCovered: ["HTTPS Migration, Done Right", "Testing Your Setup"],
       skills: ["HTTPS Security", "Mixed Content Auditing", "HSTS Configuration"],
-      keyQuestion: "Which line in each specimen would break the padlock or lock out a legitimate subdomain, and why does it matter more than the distractors around it?",
+      keyQuestion: "Which resource may a browser block or upgrade, and which policy could prevent access to an HTTP-only subdomain?",
       prerequisites: [
         "Basic understanding of how HTTPS and the browser padlock indicator work",
         "Familiarity with reading HTML head tags and HTTP response headers",
       ],
       terminology: [
-        { term: "Mixed content", definition: "an HTTPS page that loads at least one resource, image, script, or stylesheet, over plain HTTP, which breaks or hides the browser's padlock." },
+        { term: "Mixed content", definition: "an HTTPS page requests a resource over HTTP, which a browser may upgrade or block." },
         { term: "HSTS (Strict-Transport-Security)", definition: "a header that tells browsers to only ever connect to a domain over HTTPS, refusing HTTP entirely once set." },
         { term: "HSTS preload", definition: "a browser-maintained list that hard-codes HSTS enforcement before the first visit, with slow removal if a mistake ships." },
       ],
@@ -2705,8 +2705,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The legacy chat widget script loads over plain http:// on an otherwise fully HTTPS page",
               severity: "critical",
               whyItMatters:
-                "The lesson: 'If even one image, script, or stylesheet on an HTTPS page loads over plain HTTP, browsers show a broken or missing padlock, sometimes with an explicit warning.' A merchant landing page with a visibly broken padlock undermines exactly the trust signal HTTPS exists to provide, right at the point merchants are deciding whether to sign up.",
-              lessonRef: "HTTPS Migration, Done Right: Mixed content is the most common HTTPS migration bug",
+                "A browser can block an insecure script request on an HTTPS page. Confirm that the widget loads securely and still works.",
+              lessonRef: "HTTPS Migration, Done Right",
               owner: "developer",
             },
           ],
@@ -2767,7 +2767,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "The same pre-launch review on Flipkart's seller-onboarding microsite (illustrative) caught an identical mixed-content defect: a legacy PDF-viewer script still loading over HTTP after a subdomain consolidation. Same fix, swap the script source to HTTPS before launch.",
       successCriteria: [
         "Identified the http:// chat widget script as the mixed-content defect, not the same-domain distractors",
-        "Explained specifically why one insecure script breaks the padlock even though every other asset is HTTPS",
+        "Explained why a browser may block the insecure script on an HTTPS page",
         "Identified the unconfirmed legacy-support subdomain as the HSTS preload risk, not the correctly-formatted header syntax",
         "Explained the hard-failure consequence (subdomain becomes completely inaccessible, not just 'less secure')",
       ],
@@ -2792,13 +2792,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       professionalRecommendation: {
         priority: "High",
         text:
-          "Both specimens should be blocked from launch. The merchant landing page's legacy chat widget script must be updated to load over HTTPS before deploy, since a single HTTP resource breaks the padlock on the entire page at the exact moment merchants are evaluating trust. The HSTS preload submission should be held until legacy-support.adyen-example.com either supports HTTPS or is explicitly excluded from includeSubDomains, since preload removal is slow and the failure mode is a hard, unrecoverable connection error, not a warning.",
+          "Serve the chat widget over HTTPS and verify that it works. Hold the preload request until all affected subdomains support HTTPS.",
       },
       commonMistakes: [
         { mistake: "Assuming a same-domain resource is automatically safe", explanation: "the protocol (http:// vs https://) matters independently of which domain a resource loads from." },
         { mistake: "Treating correct header syntax as proof the header is safe to ship", explanation: "a syntactically valid HSTS header can still be operationally dangerous if the subdomain inventory isn't ready for it." },
         { mistake: "Missing the domain-wide blast radius of includeSubDomains", explanation: "a policy written for the main domain silently applies to every subdomain, including ones the reviewer didn't check." },
-        { mistake: "Confusing a soft warning with a hard failure", explanation: "mixed content shows a broken padlock (soft); an HSTS-enforced HTTP-only subdomain refuses to load at all (hard), and the review priority should reflect that difference." },
+        { mistake: "Assuming mixed content only affects an icon", explanation: "A browser can block an insecure script entirely. Test actual functionality and affected subdomains." },
       ],
       keyTakeaway:
         "A pre-launch HTTPS review has to check both the page's own resources and the domain-wide policies that will apply after launch. The mixed-content bug and the HSTS blast radius look unrelated but share the same root cause: a change that's correct in isolation but wasn't checked against every dependency it actually touches.",
@@ -2811,12 +2811,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Run a three-part audit, redirect integrity, response headers, and mixed content, on a completed HTTP-to-HTTPS migration to confirm no ranking signal or user trust was quietly lost in the process.",
+        "Run a three-part audit of redirect integrity, response headers, and mixed content on a completed HTTPS migration.",
       companyId: "flipkart",
       scenario:
         "Flipkart's technical SEO team completed an HTTPS migration on a secondary microsite (seller-help documentation) six weeks ago. Organic traffic to the microsite is flat instead of recovering. You're auditing whether the migration itself introduced the problem.",
       brief:
-        "Three checks: confirm every old HTTP URL 301-redirects in a single hop, confirm the response carries the expected security headers, and confirm no mixed content is quietly breaking the padlock on migrated pages.",
+        "Check permanent redirects, configured headers, and requests for insecure resources.",
       mode: "diagnostic",
       conceptsCovered: ["HTTPS Migration, Done Right", "Security Headers That Actually Matter", "Testing Your Setup"],
       skills: ["HTTPS Migration Auditing", "Security Headers", "Technical SEO"],
@@ -2827,7 +2827,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       terminology: [
         { term: "Redirect chain", definition: "when a URL redirects through more than one hop before reaching its final destination, diluting link equity and slowing navigation at each extra hop." },
-        { term: "Security headers", definition: "response headers like HSTS, CSP, and X-Content-Type-Options that don't move rankings directly but support the trust signals that feed conversion." },
+        { term: "Security headers", definition: "response headers that tell browsers how to handle connections and resources." },
       ],
       steps: [
         {
@@ -4076,7 +4076,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Basic spreadsheet skills for sorting and sampling",
       ],
       terminology: [
-        { term: "Crawled, currently not indexed", definition: "Google's indexing status for a page it has read but chosen not to add to the index, often an early content-quality signal." },
+        { term: "Crawled, currently not indexed", definition: "An indexing status for a crawled URL that is not currently indexed. Inspect the URL before diagnosing the cause." },
         { term: "Duplicate, no user-selected canonical", definition: "an indexing status meaning Google found multiple similar URLs and no canonical tag told it which one to prefer." },
       ],
       steps: [
@@ -4085,32 +4085,32 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Watch for 'Crawled, currently not indexed'",
           lessonAnchor: "auditing-your-own-site",
           theoryRecap:
-            "The lesson flags a rising 'Crawled, currently not indexed' count in Search Console's Coverage report as an increasingly reliable early warning sign of a thin or duplicate content problem, since Google's Helpful Content system is now fully built into core ranking and evaluates continuously rather than in periodic waves.",
+            "The Pages report tells you which URLs Google crawled without indexing and which it identified as duplicates. The status alone does not explain why a URL was excluded or diagnose content quality.",
           question:
-            "Of the six exclusion reasons in this export, which two are actually driven by content quality rather than a routine crawl or server issue, and how many pages does each represent?",
+            "Which two statuses should you sample in this audit, and how many URLs does each represent?",
           toolName: "Google Search Console",
           where: "Search Console > Indexing > Pages report, or the exported gsc-indexing-export.csv opened in a spreadsheet.",
           procedure: [
             "Open gsc-indexing-export.csv in a spreadsheet",
             "Sort the reason column by page count, descending",
-            "Isolate 'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' as the two content-quality-driven reasons",
+            "Group 'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' separately for manual sampling",
             "Set aside 'Blocked by robots.txt', 'Not found (404)', and 'Server error (5xx)' as separate technical issues outside this audit's scope",
           ],
           outputSample:
             "Google Search Console Indexing Export - HelloFresh\n" +
             "-----------------------------------------------\n" +
             "Indexed:                                       3,891 pages\n" +
-            "Crawled, currently not indexed:                   690 pages  <- content-quality signal\n" +
+            "Crawled, currently not indexed:                   690 pages  (sample before diagnosing)\n" +
             "Blocked by robots.txt:                            412 pages  (technical, out of scope)\n" +
-            "Duplicate, no user-selected canonical:            182 pages  <- content-quality signal\n" +
+            "Duplicate, no user-selected canonical:            182 pages  (inspect duplicate URLs)\n" +
             "Not found (404):                                   94 pages  (technical, out of scope)\n" +
             "Server error (5xx):                                11 pages  (technical, out of scope)",
           healthy:
             "'Crawled, currently not indexed' and 'Duplicate, no user-selected canonical' together represent a small, stable fraction of total pages, tracked quarter over quarter.",
           unhealthy:
-            "690 pages sit in 'Crawled, currently not indexed', more than double the site's server errors and 404s combined, meaning Google is actively choosing not to index nearly 700 recipe and meal-plan pages it has already read.",
+            "No one has sampled the 690 crawled URLs to see whether any important pages lack indexing and why they might be excluded.",
           interpret:
-            "The lesson is explicit that this specific reason is Google's own quality system quietly flagging pages it doesn't think are worth indexing, which makes 690 the number that actually needs a content decision, not just a technical fix.",
+            "Use the count to prioritize a sample. Inspect the intended indexable URLs, their content and technical signals before proposing changes.",
           soWhat: [
             {
               symptom: "690 pages sit in 'Crawled, currently not indexed' with no plan to address them",
@@ -4119,7 +4119,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
             {
               symptom: "The team has been treating all six Coverage reasons as one undifferentiated 'indexing problem'",
-              action: "Split the Coverage report into content-quality reasons and technical reasons before assigning any fix",
+              action: "Separate exclusion categories to guide inspection, then choose a fix based on findings for each sampled URL",
               effort: "5 min",
             },
           ],
@@ -4130,9 +4130,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Fixing It: Canonicalize, Noindex, or Consolidate",
           lessonAnchor: "fixing-it-canonicalize-noindex-or-consolidate",
           theoryRecap:
-            "The lesson's framework: use a canonical tag for legitimate technical duplicates, noindex for pages needed by users but not search, and consolidation when several thin or overlapping pages could genuinely become one comprehensive resource, the fix Google's Helpful Content system rewards most directly.",
+            "Use canonical signals for confirmed duplicates, noindex for pages intentionally kept out of Search, and consolidation where overlapping pages can serve users better together.",
           question:
-            "182 pages are flagged as duplicate with no canonical, and 690 are crawled but not indexed. Which fix applies to which group, and why isn't it the same fix for both?",
+            "For each group, what would you check before assigning a fix? Use the sample to explain how the appropriate action may vary.",
           toolName: "Google Search Console",
           where: "Same spreadsheet, cross-referenced against a manual sample check of URLs from each group.",
           procedure: [
@@ -4154,7 +4154,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Noindexing all 872 pages in one bulk operation because it's the fastest fix, including the near-duplicate recipe pages that would have made a genuinely stronger consolidated page.",
           interpret:
-            "The lesson's framework exists precisely because these two groups need different fixes: the 182 are a canonical-tag problem, cheap and mechanical, while a meaningful share of the 690 are a content-strategy problem that a canonical tag alone can't solve.",
+            "The sample supports different fixes for the URLs inspected. Verify that other URLs share the same issue before applying a fix to a group.",
           soWhat: [
             {
               symptom: "182 pages lack a canonical tag on legitimate sort/filter duplicates",
@@ -4239,7 +4239,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         { mistake: "Treating all six Coverage exclusion reasons as one undifferentiated 'indexing problem'", explanation: "robots.txt blocks, 404s, and server errors are technical issues, distinct from the content-quality signal 'Crawled, currently not indexed' actually represents." },
         { mistake: "Applying one fix to an entire flagged group without sampling", explanation: "the 690 'not indexed' pages contained two genuinely different sub-groups, seasonal duplicates and internal test pages, that needed opposite fixes." },
         { mistake: "Defaulting to noindex as the fast universal fix", explanation: "noindexing near-duplicate seasonal recipes throws away pages that could have been consolidated into one stronger, more valuable resource." },
-        { mistake: "Ignoring 'Crawled, currently not indexed' because it isn't a hard error", explanation: "the lesson treats this specific status as an early content-quality warning sign, not a benign technicality to deprioritize." },
+        { mistake: "Treating an indexing status as a diagnosis", explanation: "Sample important URLs and check their content and technical signals before choosing a fix." },
       ],
       keyTakeaway:
         "A Search Console Coverage report mixes technical issues and content-quality signals under one list, and treating them the same wastes effort. Sampling real URLs from each flagged group, rather than acting on the reason label and count alone, is what reveals whether a canonical tag, a noindex, or a genuine consolidation is the right fix.",
@@ -4890,7 +4890,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Exactly which AI crawlers visit, how often, and which pages they touch, data that exists nowhere else",
           lessonAnchor: "the-2026-reason-this-matters-more-than-ever",
           theoryRecap:
-            "The lesson's 2026 callout: non-Google AI crawler traffic now averages roughly 4% of all HTML requests network-wide, and Search Console cannot show you anything about GPTBot, ClaudeBot, or PerplexityBot activity. Only raw logs can confirm whether a robots.txt rule meant for one bot accidentally blocks another.",
+            "Use CDN or origin logs to measure verified non-Google crawler requests and confirm what responses were served. Record logging gaps before drawing conclusions about missing requests.",
           question:
             "412 pages (29.7% of the not-indexed total) are 'Blocked by robots.txt'. Before assuming this is fine because it was written for Googlebot, what does a raw-log check need to confirm about GPTBot, ClaudeBot, and PerplexityBot traffic to the same 412 URLs?",
           toolName: "Google Search Console",
@@ -5116,7 +5116,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       terminology: [
         {
           term: "Training Bot vs Retrieval Bot",
-          definition: "a training bot (e.g. GPTBot) collects content to train a model on; a retrieval bot (e.g. OAI-SearchBot) fetches a page live to answer a specific user question. The same AI company runs both under different user-agent names, and blocking one does not block the other.",
+          definition: "A training crawler such as GPTBot requests content for possible model training. A search crawler such as OAI-SearchBot supports search discovery. User-initiated fetchers are a separate class, with controls documented by each provider.",
         },
         {
           term: "llms.txt",
@@ -5136,7 +5136,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "User-agent: ChatGPT-User\n" +
             "Disallow: /research/\n\n" +
             "User-agent: ClaudeBot\n" +
-            "User-agent: Claude-User\n" +
+            "User-agent: Claude-SearchBot\n" +
             "Disallow: /research/\n\n" +
             "User-agent: PerplexityBot\n" +
             "Disallow: /\n\n" +
@@ -5144,10 +5144,10 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Allow: /",
           answerKey: [
             {
-              defect: "GPTBot, OAI-SearchBot, and ChatGPT-User are grouped under one shared Disallow rule for /research/",
+              defect: "The shared /research/ rules block both training crawlers and the OpenAI and Claude search crawlers",
               severity: "critical",
               whyItMatters:
-                "OAI-SearchBot and ChatGPT-User are live retrieval agents, not training crawlers. Grouping them with GPTBot means /research/ can never be cited when a user asks ChatGPT a live question about it, the opposite of what a training-block-only policy is meant to achieve.",
+                "OAI-SearchBot and Claude-SearchBot provide search discovery, unlike GPTBot and ClaudeBot. Separate these rule groups. ChatGPT-User is a user-initiated fetcher and does not determine Search eligibility.",
               lessonRef: "robots.txt: Where Real Control Lives, training bots and retrieval bots are different user-agents",
               owner: "developer",
             },
@@ -5155,7 +5155,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "PerplexityBot is disallowed site-wide ('Disallow: /'), including /learn/, the exact hub the team wants cited",
               severity: "critical",
               whyItMatters:
-                "This directly blocks the pages meant to build citation visibility. Combined with the lesson's caveat that Perplexity has been caught ignoring declared user-agents anyway, this rule both fails its own stated goal and can't be fully trusted to hold in the first place.",
+                "PerplexityBot supports Perplexity search discovery and does not collect content for foundation model training. A sitewide block removes its crawler access to the /learn/ pages.",
               lessonRef: "robots.txt: Where Real Control Lives",
               owner: "developer",
             },
@@ -5248,17 +5248,17 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Coinbase's robots.txt groups GPTBot, OAI-SearchBot, and ChatGPT-User under one shared Disallow rule for /research/. The stated goal is: block AI training, stay citable when a user asks a live question. What's the correct fix?",
         options: [
           { id: "a", label: "Leave the rule as-is, since blocking all three is the safest way to protect proprietary research content", correct: false },
-          { id: "b", label: "Split the rule: Disallow GPTBot (training) for /research/, but Allow OAI-SearchBot and ChatGPT-User (retrieval) so live citation still works", correct: true },
+          { id: "b", label: "Split GPTBot from OAI-SearchBot. Disallow GPTBot for /research/ and allow OAI-SearchBot there so the search crawler can access it.", correct: true },
           { id: "c", label: "Remove the Disallow rule entirely so all three bots can access /research/", correct: false },
           { id: "d", label: "Move the rule from /research/ to /learn/ instead, since /learn/ is the hub the team wants cited", correct: false },
         ],
         explanation:
-          "The lesson's core distinction is that training bots and retrieval bots from the same AI company are different user-agents that can be controlled independently. Grouping all three under one Disallow rule blocks live citation along with training, the opposite of the stated goal. Leaving the rule as-is or removing it entirely both fail to serve both goals at once; only naming each bot separately achieves 'block training, stay citable.'",
+          "Separate GPTBot training access from OAI-SearchBot search access. ChatGPT-User handles some user-initiated visits and has no role in determining Search eligibility. Apply the same training/search distinction to ClaudeBot and Claude-SearchBot. Crawl access cannot guarantee citation.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Split the robots.txt rule for /research/ so GPTBot remains disallowed for training while OAI-SearchBot and ChatGPT-User are explicitly allowed for retrieval, and remove the site-wide PerplexityBot block since it currently disallows the very /learn/ pages the team wants cited. Separately, fix the dead link in llms.txt and add the #1-traffic 2FA setup page, which is currently missing entirely. Both files currently work against the stated AI-visibility goal rather than for it.",
+          "Keep /research/ disallowed for GPTBot and ClaudeBot, and make that path accessible to OAI-SearchBot and Claude-SearchBot. Allow PerplexityBot to reach the public /learn/ hub. Review user-initiated fetches separately. Then repair the dead link and add the missing 2FA page to the optional llms.txt file.",
       },
       commonMistakes: [
         { mistake: "Grouping all bots from one AI company under a single rule", explanation: "training and retrieval crawlers serve different purposes and can be controlled independently; grouping them collapses a nuanced policy into an all-or-nothing block." },
@@ -5300,16 +5300,16 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Training bots and retrieval bots from the same AI company are different user-agents, you can allow one and block the other",
           lessonAnchor: "robotstxt-where-real-control-lives",
           theoryRecap:
-            "The lesson's own robots.txt example splits GPTBot/ClaudeBot/PerplexityBot/Google-Extended (training) from OAI-SearchBot/Claude-User/ChatGPT-User (retrieval), naming each bot individually rather than using a wildcard rule.",
+            "The lesson separates crawler controls by purpose and notes that providers handle user-initiated requests separately. Google-Extended is a use-control token for certain training and non-Search grounding.",
           question:
             "Robinhood's live robots.txt currently has zero AI-bot-specific rules. Following the lesson's 'decide your training-data stance first' step, which bots get Disallowed for training and which get Allowed for retrieval on the investing-education blog?",
           toolName: "Screaming Frog SEO Spider",
           where: "The site's live robots.txt at robinhood.com/robots.txt, or Configuration > robots.txt > Custom in Screaming Frog.",
           procedure: [
             "Fetch the live robots.txt and confirm it currently has no AI-bot-specific rules",
-            "List the 8 named bots from the lesson's checklist: GPTBot, ClaudeBot, PerplexityBot, Google-Extended (training) and OAI-SearchBot, Claude-User, ChatGPT-User, Perplexity-User (retrieval)",
-            "Decide the training-data stance first, block all four training bots, matching the goal of not feeding proprietary investing-education content into model training",
-            "Explicitly Allow the four retrieval bots so citation and live answers stay possible",
+            "Identify training crawlers GPTBot and ClaudeBot, search crawlers OAI-SearchBot, Claude-SearchBot and PerplexityBot, and the separate Google-Extended token and user fetchers.",
+            "Apply the site's training policy to GPTBot and ClaudeBot. Set Google-Extended separately after considering its non-Search grounding effect.",
+            "Keep the three search crawlers able to access eligible public pages. Review the three user-initiated fetchers according to each provider's documented controls.",
           ],
           outputSample:
             "robots.txt, before (no AI-bot rules exist)\n" +
@@ -5323,7 +5323,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  User-agent: ChatGPT-User\n" +
             "  Allow: /\n\n" +
             "  User-agent: ClaudeBot\n" +
-            "  Disallow: /\n\n" +
+            "  Disallow: /\n\n  User-agent: Claude-SearchBot\n  Allow: /\n\n" +
             "  User-agent: Claude-User\n" +
             "  Allow: /\n\n" +
             "  User-agent: PerplexityBot\n" +
@@ -5331,13 +5331,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  User-agent: Google-Extended\n" +
             "  Disallow: /",
           healthy: "A robots.txt file that names each bot individually and matches every rule to a stated training-vs-retrieval decision.",
-          unhealthy: "Leaving the file with no AI-bot rules at all, which defaults to every bot, training and retrieval alike, being fully allowed by omission.",
+          unhealthy: "Assuming that no named AI-bot rules means either full access or no access without checking the wildcard fallback and other controls.",
           interpret:
             "Silence in robots.txt is itself a decision, it just isn't an intentional one. Naming each bot explicitly turns an accidental default into a policy someone can actually defend to legal or leadership.",
           soWhat: [
             {
               symptom: "robots.txt has no AI-bot rules and nobody remembers deciding that on purpose",
-              action: "Publish the 8-bot split above, scoped to the education blog section specifically",
+              action: "Apply the provider-specific controls above to the education blog and retain the site's existing rules for other sections.",
               effort: "30 min",
             },
             {
@@ -5381,7 +5381,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
             {
               symptom: "A new AI bot user-agent shows up in logs with no matching robots.txt rule",
-              action: "Add an explicit Allow/Disallow rule for it within the week, following the same training-vs-retrieval logic as Step 1",
+              action: "Check the provider's documentation and decide whether an explicit rule is warranted for the documented role.",
               effort: "30 min",
             },
           ],
@@ -5410,18 +5410,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A dated robots.txt training/retrieval split for the education blog, plus a recurring quarterly-recheck log template.",
       sampleOutput:
-        "The same 8-bot split applied to a different fintech's blog (illustrative, TBO Tek's agent-training resources hub): the Q2 recheck caught 'Applebot-Extended' showing up in logs with no matching rule, closing the gap within the week instead of letting it sit uncovered for another quarter.",
+        "An illustrative quarterly review identifies a new user-agent in logs. Check its documented role before changing any permission, and remember that product tokens such as Google-Extended need not appear as distinct crawlers in logs.",
       successCriteria: [
-        "Names all 8 bots individually rather than using a wildcard rule",
-        "Correctly pairs each training bot with its own separate retrieval-bot counterpart from the same AI company",
+        "Documents each relevant crawler separately wherever the provider offers separate controls",
+        "Classifies training crawlers, search crawlers, user-requested fetchers and product tokens by their distinct roles",
         "Defines a concrete quarterly recheck procedure, not just 'check it sometimes'",
         "Includes a plan for handling a newly discovered AI bot user-agent found in logs",
       ],
       portfolioReady: true,
-      stretch: "Check your own site's real robots.txt against the 8-bot list and note which ones are currently uncovered.",
+      stretch: "Check your own site's robots.txt against the provider documentation and note any mismatch with the intended policy.",
       whatToLookFor: [
-        { label: "Individual bot naming", detail: "Does the policy name each of the 8 bots explicitly, or rely on a wildcard that can't distinguish training from retrieval?" },
-        { label: "Stance consistency", detail: "Does every training bot get the same Disallow decision, and every retrieval bot get the same Allow decision, based on one clear stance?" },
+        { label: "Individual bot naming", detail: "Does the policy separate documented training and search roles where the provider supports distinct controls?" },
+        { label: "Stance consistency", detail: "Are Google-Extended and user-initiated requests considered separately from search and training crawlers?" },
         { label: "Silence as a default", detail: "Is the absence of AI-bot rules being treated as a real decision, or as an accident nobody noticed?" },
         { label: "Recheck evidence", detail: "Does the quarterly process check actual log traffic for new bot user-agents, or just re-read the same static file?" },
       ],
@@ -5430,20 +5430,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Robinhood's robots.txt currently has zero AI-bot-specific rules. What does that silence actually mean for AI training access to the investing-education blog?",
         options: [
           { id: "a", label: "It means AI bots are blocked by default until an explicit Allow rule is added", correct: false },
-          { id: "b", label: "It means every bot, training and retrieval alike, is fully allowed by default, an unintentional decision rather than a deliberate one", correct: true },
+          { id: "b", label: "Without a named group, a conforming crawler uses the wildcard group if one exists. Check which paths it allows.", correct: true },
           { id: "c", label: "It has no effect either way since robots.txt only applies to Googlebot", correct: false },
           { id: "d", label: "It means the site is automatically opted out of AI training under current industry norms", correct: false },
         ],
         explanation:
-          "robots.txt works on an opt-out basis: without an explicit Disallow rule, a bot is free to crawl. Robinhood's empty AI-bot section means every training and retrieval bot currently has full access by omission, not by choice. That's the gap the 8-bot split closes, turning an accidental default into a documented, defensible policy.",
+          "Without a matching named group, a conforming crawler applies the wildcard group when available. If neither group exists, robots.txt adds no restriction for that crawler. Check other access controls and each provider's documented policy separately.",
       },
       professionalRecommendation: {
         priority: "Medium",
         text:
-          "Publish the 8-bot training-vs-retrieval split (Disallow GPTBot, ClaudeBot, PerplexityBot, and Google-Extended; Allow OAI-SearchBot, Claude-User, Perplexity-User, and ChatGPT-User) scoped to the education blog, so the current silent-allow-by-default state becomes a documented, defensible policy. Pair it with a recurring quarterly calendar reminder to check server logs for new, uncovered AI-bot user-agents, since this space adds new bots and sub-agents faster than a policy written once can track.",
+          "Apply the education-blog policy by restricting GPTBot and ClaudeBot for training, keeping OAI-SearchBot, Claude-SearchBot and PerplexityBot able to reach the public pages, and deciding Google-Extended separately. Document how each provider treats its user-initiated fetcher. Recheck the rules and crawler logs quarterly.",
       },
       commonMistakes: [
-        { mistake: "Assuming no AI-bot rules means AI bots are already blocked", explanation: "robots.txt is opt-out, not opt-in; an empty AI-bot section means full access by default, not protection." },
+        { mistake: "Assuming an absent named group fully permits or blocks an AI crawler", explanation: "Check the wildcard fallback and any server-side access controls separately." },
         { mistake: "Using a single wildcard rule instead of naming each bot", explanation: "a wildcard can't express 'block training but allow retrieval' from the same company; only naming each user-agent individually can." },
         { mistake: "Publishing the policy once and treating it as permanent", explanation: "new AI bots and sub-agents appear regularly; a policy that isn't rechecked quarterly against real log traffic goes stale within months." },
       ],
@@ -5461,7 +5461,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given the actual hreflang blocks from a rushed regional launch, spot the reciprocity break, the invalid language code, and the partial-rollout gap before they cost the site 20-30% of potential international traffic.",
+        "Given hreflang blocks from a rushed regional launch, spot a reciprocity break, an invalid language code, and a missing market relationship.",
       companyId: "grab",
       scenario:
         "Grab's Indonesia and Thailand city-guide pages just went live under a rushed rollout ahead of a regional promo. You're handed the actual hreflang blocks from both pages, plus the homepage, to sign off before the promo goes live in 48 hours.",
@@ -5513,15 +5513,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The Indonesia page (grab.com/id/) has no self-referencing hreflang tag pointing to itself",
               severity: "critical",
               whyItMatters:
-                "The lesson's key rule is that every tagged page must include tags pointing to ALL alternate versions, including itself. A missing self-reference breaks the reciprocity Google requires and puts the whole cluster at risk of being ignored.",
-              lessonRef: "How hreflang Tags Work: every tagged page must include tags pointing to ALL alternate versions (including itself)",
+                "Add the page itself to the set of locale links and check separately that every included alternate links back.",
+              lessonRef: "How hreflang Tags Work, including self-references and return links",
               owner: "developer",
             },
             {
-              defect: "The Thailand page uses 'in-TH' instead of 'th-TH' for its own language code",
+              defect: "The Thailand page labels the Indonesian URL /id/ as in-TH instead of id-ID.",
               severity: "critical",
               whyItMatters:
-                "'in' is not a valid ISO 639-1 language code (it's not a real code at all; Thai is 'th'). An invalid hreflang value is typically ignored entirely by Google, silently dropping this page from the cluster right before a promo.",
+                "This link points to the Indonesian version for Indonesia. Use id-ID for that target and keep th-TH for the Thai page itself.",
               lessonRef: "How hreflang Tags Work: language codes use ISO 639-1 format",
               owner: "developer",
             },
@@ -5549,7 +5549,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
                 "hreflang tags exist only on the homepage; 2,847 category and city-guide pages, including the /id/food-delivery/ page going live for the promo, have none",
               severity: "critical",
               whyItMatters:
-                "The lesson calls this the most common hreflang mistake: Google only acts on hreflang when it's consistent site-wide, and a partial rollout can send conflicting signals that make things worse than having no hreflang at all, an estimated 20-30% of potential international traffic at stake.",
+                "Missing reciprocal links can prevent Google from processing the affected pair. A staged rollout can cover a subset of locales if the links between them are reciprocal.",
               lessonRef: "How hreflang Tags Work: the most common hreflang mistake",
               owner: "developer",
             },
@@ -5572,7 +5572,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           },
           {
             toolName: "Google Search Console",
-            role: "Check the International Targeting report for hreflang errors Google has already detected",
+            role: "Inspect the locale URLs for indexing in Search Console and use a crawler to verify hreflang links",
             why: "Free, and surfaces reciprocity and invalid-code errors Google itself has flagged, a useful second opinion on the crawl findings.",
             required: false,
             lastVerified: "2026-08-12",
@@ -5595,8 +5595,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "The same three-page check applied to a different Southeast Asian superapp's rollout (illustrative, GoTo/Gojek): the homepage and two of three regional pages reciprocated correctly, but the third used 'jv-ID' (a real but wrong code for a Javanese-language page meant to target Indonesian more broadly) instead of 'id-ID', caught only by checking the code against the ISO 639-1 list directly.",
       successCriteria: [
         "Identifies the missing self-referencing tag on the Indonesia page as critical, not cosmetic",
-        "Catches 'in-TH' as an invalid ISO 639-1 code, not just 'a typo'",
-        "Flags the 2,847-page rollout gap as the single biggest risk in the whole review, bigger than either single-page defect",
+        "Matches id-ID to the Indonesian URL and th-TH to the Thai URL.",
+        "Checks which of the 2,847 untagged pages need locale links for the promotion.",
         "Does not flag the homepage's tag order or the canonical tag as defects",
       ],
       portfolioReady: true,
@@ -5609,20 +5609,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       decision: {
         prompt:
-          "With 48 hours to launch, the homepage and both regional pages have hreflang issues, but a site crawl also shows only 1 of 2,848 total pages carries any hreflang tags at all. What's the single highest-priority fix before the go/no-go call?",
+          "The proposed regional templates contain two tagging errors. The live crawl shows 2,847 pages without annotations. How should you prioritize the next 48 hours?",
         options: [
-          { id: "a", label: "Fix the 'in-TH' invalid language code first, since an invalid code is silently ignored by Google", correct: false },
-          { id: "b", label: "Add the missing self-referencing tag to the Indonesia page first, since reciprocity is the most fundamental requirement", correct: false },
-          { id: "c", label: "Treat the 2,847-page rollout gap as the top priority, since the lesson calls partial rollouts worse than no hreflang at all, and the individual page defects don't matter if the rollout itself doesn't happen", correct: true },
+          { id: "a", label: "Change only the code on the Thai page and skip the crawl review", correct: false },
+          { id: "b", label: "Fix only the self-reference and assume all return links work", correct: false },
+          { id: "c", label: "Prioritize the promotional pages and fix each affected group of alternate URLs before release", correct: true },
           { id: "d", label: "Launch as planned and fix all three issues in a post-launch patch within the first week", correct: false },
         ],
         explanation:
-          "The individual defects (missing self-reference, invalid language code) matter, but they affect two pages. The 2,847-page rollout gap affects the entire site and is the exact pattern the lesson warns is worse than having no hreflang at all, since it sends conflicting signals rather than a clean absence of signals. Fixing the two-page defects without addressing rollout scope still leaves the site in the higher-risk partial-rollout state; launching as-is risks the estimated 20-30% international traffic hit the lesson describes.",
+          "Check the promotional pages and their regional equivalents first. The crawl count alone cannot establish traffic loss. Include a self-reference and reciprocal links within each selected group.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Recommend holding the 48-hour launch, or narrowing it to only the pages with correct hreflang, until the rollout gap closes. Fix the Indonesia page's missing self-reference and the Thailand page's invalid 'in-TH' code as immediate two-page corrections, but treat the 2,847-page missing-hreflang gap as the primary go/no-go blocker, since a partial rollout risks the estimated 20-30% international traffic loss the lesson describes, worse than shipping with no hreflang at all.",
+          "Correct the Indonesian self-reference and the link from the Thai page to the Indonesian URL. Test the promotional URLs in both directions. Release complete groups first and schedule the other pages separately.",
       },
       commonMistakes: [
         { mistake: "Fixing the two visible page-level defects and declaring the audit done", explanation: "the 2,847-page rollout gap is the larger risk by far and is easy to miss if the review stops at the pages already reviewed by hand." },
@@ -5713,33 +5713,33 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-validate-demand",
-          concept: "Validate demand first: check Google Search Console for organic impressions from target countries before building anything",
+          concept: "Compare Search Console impressions from target countries and validate local keyword demand before committing budget",
           lessonAnchor: "the-international-seo-workflow",
           theoryRecap:
-            "Step 1 of the lesson's workflow: check Search Console for organic impressions from target countries on existing English pages first. 5,000+ monthly impressions from a country with zero localized content is proof of latent demand worth investing in.",
+            "Compare impressions on existing pages across candidate countries. Impressions show where your pages already appear in search results. Check the queries and local keyword demand before treating that visibility as evidence for a launch.",
           question:
-            "A Search Console country-impressions export (illustrative, unmeasured) shows Poland at 6,400 monthly impressions with zero Polish content, versus Portugal at 900 monthly impressions with zero Portuguese content. Which market does the lesson's demand-validation step say to prioritize this quarter?",
+            "An illustrative Search Console export shows Poland at 6,400 monthly impressions and Portugal at 900, with no localized pages in either market. Which market would you investigate first, and what would you check before committing funds?",
           toolName: "Google Search Console",
           where: "Performance report, filtered by Country, compared against Pages carrying zero /pl/ or /pt/ content.",
           procedure: [
             "Open Search Console Performance, filter by Country",
-            "Compare monthly impressions for candidate markets against existing localized content (should be zero for a true demand-validation test)",
-            "Apply the lesson's 5,000+ impressions threshold as the 'worth investing in' signal",
-            "Prioritize the market clearing that threshold over the one that doesn't",
+            "Compare monthly impressions on comparable pages over the same period in each candidate country",
+            "Inspect the queries that drove the impressions for relevance and commercial intent",
+            "Investigate the stronger candidate first and corroborate the signal with native-language keyword research",
           ],
           outputSample:
             "Search Console, Performance by Country (illustrative, unmeasured)\n" +
             "  Poland    6,400 monthly impressions   0 Polish-language pages\n" +
             "  Portugal    900 monthly impressions   0 Portuguese-language pages\n\n" +
-            "Poland clears the lesson's 5,000+ impressions latent-demand threshold; Portugal does not.",
-          healthy: "Poland gets this quarter's localization budget; Portugal gets logged as a market to re-check once Poland's impressions data updates.",
+            "Poland has higher existing visibility in this example, making it the first market to investigate.",
+          healthy: "Investigate Poland first and check relevant local queries before committing to localization. Keep Portugal as a candidate for later comparison.",
           unhealthy: "Splitting the budget evenly across both markets because 'we should expand into Europe broadly', without checking which one already shows demand.",
           interpret:
-            "6,400 impressions with zero localized content means people are already searching and finding an English page that isn't built for them. That's a stronger signal than any competitor analysis or market-size report for where this quarter's content budget goes first.",
+            "The Polish audience saw the existing pages more often in this example. Check whether those impressions came from queries the localized pages would serve before deciding whether to invest.",
           soWhat: [
             {
               symptom: "Two markets are both 'on the roadmap' with no clear sequencing",
-              action: "Sequence Poland first based on the impressions data; revisit Portugal once it clears a similar threshold",
+              action: "Investigate Poland first and revisit Portugal when comparable impression and local keyword data are available",
               effort: "30 min",
             },
             {
@@ -5875,32 +5875,32 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A go/no-go launch memo: the chosen URL structure with justification, the higher-priority market by demand evidence, the correct native commercial keyword, and whether hreflang coverage clears the bar for launch.",
       sampleOutput:
-        "Applying the same four-step lens to a different Southeast Asian superapp's European test market (illustrative, Grab): the demand-validation step showed France clearing the impressions threshold while Belgium didn't, and a native keyword check found 'livraison gratuite' outperforming a literal translation by nearly 2x, the same shape of finding as Shopee's Poland case, different market.",
+        "In a hypothetical Grab expansion exercise, France shows more impressions on comparable pages than Belgium. The team investigates France first and checks relevant native-language phrases before recommending a launch.",
       successCriteria: [
         "Chooses subfolder over ccTLD or subdomain with an explicit budget/team justification, not a default preference",
-        "Prioritizes Poland over Portugal using the 5,000+ impressions threshold, not a subjective market-size argument",
+        "Prioritizes Poland for research using the comparable impressions data and names the native keyword checks needed before investment",
         "Selects 'wysyłka gratis' over the literal translation based on the volume comparison, not assumption",
         "Recommends holding or narrowing launch given 11.8% hreflang coverage, rather than shipping all 340 pages on schedule",
       ],
       portfolioReady: true,
-      stretch: "Pull your own site's real Search Console country-impressions data and apply the same demand-validation threshold to a market you're considering.",
+      stretch: "Pull your site's Search Console impressions by country and use relevant local query data to assess a market you are considering.",
       whatToLookFor: [
         { label: "Fit to constraint, not abstract best option", detail: "Does the recommended URL structure actually fit this quarter's budget and team, not just theoretically outperform the alternatives?" },
-        { label: "Real demand evidence", detail: "Is the market prioritized because of a measured impressions threshold, or a subjective sense of which market 'feels' bigger?" },
+        { label: "Search demand evidence", detail: "Does the recommendation combine comparable impressions with a check of the local queries and their relevance?" },
         { label: "Native vs. literal", detail: "Was the core commercial keyword validated against native search volume, or just translated?" },
         { label: "Coverage percentage vs. plan", detail: "Does the staging hreflang coverage match the full launch scope, or only a fraction of it?" },
       ],
       decision: {
         prompt:
-          "Poland shows 6,400 monthly impressions with zero Polish content (clearing the 5,000+ threshold); Portugal shows 900. The team has budget for one market this quarter. Which market should get it, and why?",
+          "In this exercise, Poland shows 6,400 monthly impressions and Portugal shows 900 on comparable pages, with no localized content in either market. Which should the team investigate first before committing its one-market budget?",
         options: [
           { id: "a", label: "Portugal, because launching in a smaller market first reduces risk", correct: false },
-          { id: "b", label: "Poland, because it clears the lesson's 5,000+ impressions latent-demand threshold while Portugal does not", correct: true },
+          { id: "b", label: "Poland, because it has higher existing visibility in the comparison. Confirm demand with relevant local queries before committing.", correct: true },
           { id: "c", label: "Split the budget evenly across both markets to hedge the bet", correct: false },
           { id: "d", label: "Neither, since impressions on English-language pages don't indicate real demand for localized content", correct: false },
         ],
         explanation:
-          "The lesson's demand-validation step treats organic impressions from a target country on existing (unlocalized) pages as the clearest signal of latent demand, and sets 5,000+ as the threshold worth investing in. Poland's 6,400 clears it; Portugal's 900 does not. Splitting the budget ignores the evidence in favor of hedging, and dismissing impressions data entirely throws away the strongest signal available before any content exists.",
+          "Poland has more existing visibility in the scenario. Check the queries behind the impressions and validate demand for relevant local phrases before allocating budget.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -5909,7 +5909,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       commonMistakes: [
         { mistake: "Choosing a URL structure based on what looks most 'official' rather than what fits the budget", explanation: "a ccTLD sends the strongest geo signal in theory, but starting from zero authority without a dedicated team is a cost this quarter's budget doesn't support." },
-        { mistake: "Prioritizing a market by gut feel about its size or importance", explanation: "the lesson's impressions threshold is a measurable, evidence-based test; skipping it in favor of intuition risks investing in the market with weaker latent demand." },
+        { mistake: "Prioritizing a market by gut feel about its size or importance", explanation: "compare existing visibility and relevant native-language queries before deciding where to invest." },
         { mistake: "Trusting a literal translation for the core commercial keyword", explanation: "as the 2.6x volume gap between 'darmowa wysyłka' and 'wysyłka gratis' shows, translation and native usage frequently diverge on exactly the highest-value commercial phrase." },
         { mistake: "Treating 11.8% hreflang coverage as 'in progress, close enough'", explanation: "the lesson is explicit that a partial rollout is worse than none at all; launching with most pages untagged risks sending conflicting signals rather than a clean absence of signals." },
       ],
@@ -6100,7 +6100,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a real 5,280-page Search Console indexing export six weeks after a migration, determine which of the four not-indexed reasons is normal settling and which needs escalation today, using the lesson's own volatility-vs-hangover thresholds.",
+        "Given a simulated 5,280-page Search Console indexing export six weeks after a migration, determine which of the four not-indexed reasons is normal settling and which needs escalation today, using the lesson's own volatility-vs-hangover thresholds.",
       companyId: "stoneco",
       scenario:
         "StoneCo just moved its merchant-education hub, Stone Educa, from a standalone subdomain to a subfolder of stone.com.br ahead of a broader Latin America merchant push. Six weeks post-launch, someone asks in standup whether the dip they're seeing is normal migration volatility or a hangover in progress. You have the Search Console indexing export to answer that.",
@@ -6110,7 +6110,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       conceptsCovered: [
         "Build a 1:1 redirect map for every indexed URL; never redirect multiple pages to one destination",
         "Leftover staging noindex tags or a robots.txt Disallow rule that was fine on staging but never got removed for production",
-        "A 10-30% dip that stabilizes within 2-6 weeks is normal volatility; still falling after 4 weeks is a hangover in progress",
+        "Assess post-migration indexing trends against the site’s baseline",
         "Use Google Search Console's Change of Address tool and add the new property alongside the old one, don't delete the old property",
       ],
       skills: ["Post-Migration Health Triage", "Search Console Trend Analysis", "Canonical Conflict Diagnosis", "Migration Volatility Thresholds"],
@@ -6210,18 +6210,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-3-crawled-not-indexed-volatility",
-          concept: "A 10-30% dip that stabilizes within 2-6 weeks is normal volatility; still falling after 4 weeks is a hangover in progress",
+          concept: "Assess post-migration indexing trends against the site’s baseline",
           lessonAnchor: "the-three-phase-migration-checklist",
           theoryRecap:
-            "The lesson's explicit threshold: normal post-launch volatility is a 10-30% dip settling within 2-6 weeks. Anything still falling after 4 weeks needs intervention now, not next quarter.",
+            "Compare the same group of URLs over time. Check whether important pages remain excluded and inspect a sample before you assign a cause.",
           question:
             "690 pages (49.7% of not-indexed, the single largest bucket) are 'Crawled, currently not indexed.' At week 6 post-launch, does a bucket this large still fall inside 'normal settling', or does it cross into hangover territory needing escalation today?",
           toolName: "Google Search Console",
           where: "Compare this week's Crawled-not-indexed count against the count logged at week 2 and week 4 post-launch.",
           procedure: [
             "Pull the week-2, week-4, and week-6 Crawled-not-indexed counts from saved exports (or Search Console's historical trend)",
-            "Compare the week-6 count against the lesson's 2-6 week normal-settling window",
-            "If the count is still the largest bucket and hasn't meaningfully shrunk by week 6, treat it as a hangover in progress",
+            "Compare the change since week 2 with the pre-migration baseline if available. Identify affected templates and important pages.",
+            "Sample affected URLs if the group remains large. Check canonical choices, crawl access and content quality.",
             "Escalate rather than wait for 'next quarter's review'",
           ],
           outputSample:
@@ -6229,15 +6229,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "  Week 2:  740 pages\n" +
             "  Week 4:  705 pages\n" +
             "  Week 6:  690 pages (still 49.7% of all not-indexed pages)\n\n" +
-            "6.8% decline over 4 weeks is far short of the lesson's normal-settling pace; the bucket is still the largest one in the export at week 6.",
-          healthy: "A bucket that shrinks substantially week over week, on track to normal levels by week 6-8.",
+            "The count fell only 6.8% over four weeks. It still represents nearly half the excluded pages, so inspect a sample.",
+          healthy: "Priority pages return to the index and the remaining exclusions match pages the team meant to leave out.",
           unhealthy: "A bucket that barely moves (6.8% over a month) while still being described in standup as 'normal migration volatility.'",
           interpret:
-            "A 6.8% decline over four weeks, on a bucket that's still the single largest problem in the export, doesn't match the lesson's definition of normal settling. This is the escalation the standup conversation needed, not another 'let's keep watching it' cycle.",
+            "The export shows a decline from 740 to 690 pages. Determine how many of those 690 pages should be indexed and look for a common cause.",
           soWhat: [
             {
-              symptom: "The team has been calling this 'normal migration volatility' for six weeks without checking it against the lesson's actual thresholds",
-              action: "Present the week 2/4/6 trend in today's standup as evidence this has crossed into hangover territory",
+              symptom: "The team assumes these exclusions will clear up without checking which URLs they affect.",
+              action: "Present the weekly counts and assign someone to inspect a sample of priority URLs.",
               effort: "30 min",
             },
             {
@@ -6324,7 +6324,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Applying the same four-step triage to a different fintech's own subdomain consolidation (illustrative, TAC Security moving its research hub under the main domain): the 'Blocked by robots.txt' bucket turned out to be intentional and correctly scoped, closing that line of inquiry in ten minutes, while the Crawled-not-indexed bucket was the real problem, traced to a batch of pages that lost their original publish dates during the CMS move.",
       successCriteria: [
         "Correctly identifies the leftover robots.txt Disallow rule (412 pages, confirmed via dev team) as the single highest-priority fix",
-        "Judges the 690-page 'Crawled, currently not indexed' bucket as having crossed into hangover territory using the week 2/4/6 trend, not just its raw size",
+        "Flags the 690-page group for investigation and explains why the counts alone cannot establish recovery.",
         "Distinguishes never-mapped 404s from broken-redirect-target 404s within the 94-page bucket",
         "Connects the 182 duplicate-canonical pages to the old subdomain still resolving live, not a vague 'canonical issue'",
       ],
@@ -6341,20 +6341,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "At week 6, the 'Crawled, currently not indexed' bucket has declined only 6.8% since week 2 (740 to 690 pages) and is still the largest bucket in the export. The team has been calling this normal migration volatility. Is that assessment correct?",
         options: [
           { id: "a", label: "Yes, any dip after a migration is expected and doesn't need escalation until at least 3 months have passed", correct: false },
-          { id: "b", label: "No, the lesson's threshold is that a dip still falling or not meaningfully improving after 4 weeks is a hangover in progress needing escalation now", correct: true },
+          { id: "b", label: "No. The largest group has barely changed. Sample its priority URLs and compare them with the pre-migration baseline now.", correct: true },
           { id: "c", label: "Yes, since the bucket did shrink slightly (from 740 to 690), any decrease at all counts as normal settling", correct: false },
           { id: "d", label: "No, but the fix is to wait one more month before doing anything, since migrations typically take 8 weeks to settle", correct: false },
         ],
         explanation:
-          "The lesson sets an explicit threshold: a 10-30% dip settling within 2-6 weeks is normal, but a bucket still falling (or barely moving) after 4 weeks is a hangover in progress that needs intervention now. A 6.8% decline over four weeks on a bucket still 49.7% of the whole not-indexed total misses that threshold by a wide margin. Any nonzero shrinkage isn't the same as being on track, and waiting passively for another month contradicts the lesson's guidance to escalate once the 4-week mark is crossed without real progress.",
+          "The group shrank by 50 out of 740 pages, about 6.8%. It still accounts for nearly half the exclusions. Inspect important URLs before treating the migration as healthy.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Escalate today: the 690-page 'Crawled, currently not indexed' bucket has crossed from normal volatility into a hangover in progress by the lesson's own 4-week threshold, and needs a content-quality sample check this week. In parallel, remove the confirmed staging-leftover robots.txt Disallow rule blocking 412 pages (the single highest-priority fix, since dev has already confirmed it was never meant to reach production), close the 94-page 404 gap starting with the 70% that were never in the original redirect map, and deploy the missing 301 redirects from the old subdomain, which is still resolving live and causing the 182-page canonical conflict.",
+          "Escalate today: the 690-page 'Crawled, currently not indexed' bucket still accounts for almost half of the exclusions. Inspect a sample of priority pages this week. In parallel, remove the confirmed staging-leftover robots.txt Disallow rule blocking 412 pages (the single highest-priority fix, since dev has already confirmed it was never meant to reach production), close the 94-page 404 gap starting with the 70% that were never in the original redirect map, and deploy the missing 301 redirects from the old subdomain, which is still resolving live and causing the 182-page canonical conflict.",
       },
       commonMistakes: [
-        { mistake: "Calling any decline in a bucket's size 'on track', regardless of pace", explanation: "the lesson's threshold is about the rate and timing of the decline, not whether the number went down at all; 6.8% over four weeks on the largest bucket is a hangover, not progress." },
+        { mistake: "Calling any decline in a bucket's size 'on track', regardless of pace", explanation: "A falling count can hide important pages that remain excluded. Check those pages before closing the investigation." },
         { mistake: "Assuming a robots.txt Disallow rule is intentional without confirming with the team that wrote it", explanation: "a blanket rule blocking an entire migrated section is exactly the pattern the lesson calls the most common fatal migration mistake, and needs explicit confirmation, not an assumption either way." },
         { mistake: "Treating all 94 of the 404 pages as the same problem", explanation: "URLs never included in the redirect map at all need a different fix (add them) than URLs whose redirect target itself now 404s (fix the destination)." },
         { mistake: "Deleting the old subdomain's Search Console property once the new one is set up", explanation: "the lesson is explicit that the old property should stay registered since Google still needs to see the redirects coming from it." },
@@ -6724,9 +6724,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a local SEO consultant helping a Yelp-listed restaurant chain understand why competitors get picked when customers ask their phone 'best sushi near me'. You need a diagnostic, not a redesign, this week.",
       brief:
-        "Run 5 local voice-style queries, check whether the business's Google Business Profile and site content answer them in the 25-35 word plain-prose shape voice assistants extract, and flag the gap.",
+        "Run 5 local voice-style queries and assess whether the business profile and site provide concise answers for each intent.",
       mode: "diagnostic",
-      conceptsCovered: ["Local intent as the dominant voice search pattern", "The 25-35 word plain-prose answer shape"],
+      conceptsCovered: ["Local voice search intent", "Writing direct answers for spoken queries"],
       skills: ["Local SEO auditing", "Voice search diagnostics", "Google Business Profile review"],
       keyQuestion: "Is the business's Google Business Profile and on-page content structured to win the spoken answer for common local voice queries?",
       prerequisites: [
@@ -6735,15 +6735,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       terminology: [
         { term: "Google Business Profile (GBP)", definition: "the free Google-hosted listing showing a business's hours, location, and attributes, a primary data source voice assistants pull from for local answers." },
-        { term: "Plain-prose answer shape", definition: "a 25-35 word answer written as a normal spoken sentence, with no bullets or bold text, matching how a voice assistant reads answers aloud." },
+        { term: "Direct spoken answer", definition: "A concise response that makes sense on its own when read aloud." },
       ],
       steps: [
         {
           stepId: "step-1-near-me-answer-shape-check",
-          concept: "The 25-35 word plain-prose answer shape",
+          concept: "Writing direct answers for spoken queries",
           lessonAnchor: "how-voice-search-actually-works",
           theoryRecap:
-            "The lesson's 'How Voice Search Actually Works' section explains that assistants read one short passage aloud, usually 25-35 words in plain prose with no bullets or bold text, pulled from a featured snippet or a page's own content.",
+            "The lesson’s How Voice Search Actually Works section explains why concise, plain-language passages are easier to read aloud. Assistants can use different sources and answer lengths.",
           question:
             "You ask Google Assistant 'what sushi restaurant is open near me right now' for a Yelp-listed client and a competitor's answer gets read aloud instead. The client's About page has 3 paragraphs about their restaurant's history and philosophy but never states hours or location in plain sentences. What's the fix, in order?",
           toolName: "AnswerThePublic",
@@ -6853,18 +6853,18 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're on Delhivery's content team ahead of a push into voice-assistant order-tracking answers ('Alexa, where's my Delhivery package'). Support content exists but nobody has audited it against the voice-answer shape.",
       brief:
-        "Score 5 specimen support-page passages against the lesson's 25-35 word plain-prose answer shape, question-format heading rule, and technical fundamentals, correctly separating real defects from the 2 distractor prompts per item.",
+        "Score 5 support-page passages for direct answers, useful headings and technical fundamentals. Identify the material defect in each specimen.",
       mode: "teardown",
       conceptsCovered: [
         "Question-format headings for voice eligibility",
-        "The 25-35 word plain-prose answer shape",
+        "Direct answers to spoken questions",
         "Technical fundamentals as a voice-ranking gate",
         "Local intent resolution in voice answers",
       ],
       skills: ["Voice search content auditing", "Technical SEO gating", "Cross-index diagnosis"],
       keyQuestion: "For each specimen, is the defect in the content's structure, in the page's technical performance, or in missing schema, and which owner should fix it?",
       prerequisites: [
-        "Familiarity with the 25-35 word plain-prose answer shape and question-format headings",
+        "Familiarity with concise answers and question-format headings",
         "Basic understanding of page speed and schema markup as separate technical signals",
       ],
       terminology: [
@@ -6906,7 +6906,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           answerKey: [
             {
               defect:
-                "The answer is a 5-item bulleted list instead of a 25-35 word plain-prose sentence. Assistants read prose aloud, not bullet fragments, so the passage doesn't fit the spoken answer format even though the heading is right.",
+                "The opening is generic and the list gives several alternatives before identifying the main tracking method. Put the main instruction first.",
               severity: "critical",
               whyItMatters:
                 "The lesson's snippet-block template requires plain prose immediately under the heading, with lists and detail moved below that first paragraph.",
@@ -6926,7 +6926,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "H2: 'How Long Does Delhivery Delivery Take?'\n\nMost Delhivery shipments arrive within 3 to 7 business days depending on distance, with express options delivering in 24 to 48 hours in serviceable metro areas.",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This is a textbook 25-35 word plain-prose answer under a perfect question heading. It still isn't read aloud, and a page-speed test shows the page takes 7.8 seconds to load on mobile. Is the content the problem?",
+            "The answer is concise and the heading matches the question. A mobile test shows the page takes 7.8 seconds to load. Which issue can the team address first?",
           answerKey: [
             {
               defect:
@@ -7015,7 +7015,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A defect log across all 5 specimens with defect type, severity, and whether the fix is a content edit (owner: you) or a technical or schema fix (owner: developer).",
       sampleOutput:
-        "Yelp voice-answer defect log (excerpt)\n\nItem | Verdict | Defect | Owner\n1 | Keyword heading | Not phrased as a spoken question | You\n2 | Bulleted answer | List instead of 25-35 word prose | You\n3 | No defect (technical gap) | Page loads in 7.8s, fails the speed gate | Developer\n4 | Missing schema | No HowTo markup for Alexa's index | Developer\n5 | Non-local answer | Footprint stat instead of a specific location | You",
+        "Yelp voice-answer practice log (excerpt)\n\nItem | Verdict | Defect | Owner\n1 | Keyword heading | Misses the question’s intent | You\n2 | Delayed answer | Main tracking instruction is buried | You\n3 | Technical gap | Page takes 7.8 seconds to load in the test | Developer\n4 | Structured data review | Check relevant supported markup | Developer\n5 | Non-local answer | Footprint stat instead of a specific location | You",
       successCriteria: [
         "Correctly diagnoses at least 4 of 5 specimen defects",
         "Correctly identifies item 3 as a technical-performance gap rather than a content-structure defect",
@@ -7026,13 +7026,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Run a real page-speed test against your own site's top voice-eligible page and compare its load time to the lesson's 4.6-second benchmark.",
       whatToLookFor: [
         { label: "Heading phrasing", detail: "Is the heading a question a person would actually speak aloud, or a keyword phrase?" },
-        { label: "Answer format", detail: "Is the answer written as 25-35 words of plain prose, or as a bulleted/numbered list?" },
+        { label: "Answer format", detail: "Does the opening answer the question directly in concise plain prose or a short list suited to the query?" },
         { label: "Technical gate", detail: "Does the page load fast enough to be a candidate at all, independent of how the content reads?" },
         { label: "Schema markup", detail: "Is a procedural answer marked up with HowTo schema for indexes (like Bing/Alexa) that rely on it?" },
         { label: "Local resolution", detail: "Does a 'where' question actually resolve to a specific place, or answer with an unrelated company-wide statistic?" },
       ],
       decision: {
-        prompt: "Item 3's passage is a textbook 25-35 word plain-prose answer under a perfect question heading, yet it's never read aloud, and the page takes 7.8 seconds to load on mobile. What should the team fix first?",
+        prompt: "Item 3 opens with a direct answer and the page takes 7.8 seconds to load on mobile. Which documented issue should the team investigate first?",
         options: [
           { id: "a", label: "Rewrite the answer to be even more concise", correct: false },
           { id: "b", label: "Fix the page's load speed, since the content itself already meets the answer-shape requirement", correct: true },
@@ -7575,7 +7575,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a real-style robots.txt snippet with a mix of AI-crawler directives, correctly identify which rules block LLM citation, which merely throttle it, and which are already fine, before recommending fixes.",
+        "Given a synthetic robots.txt excerpt, identify search crawler access blocks and supported rate limits, then propose changes that fit the site's stated policy.",
       companyId: "slack",
       scenario:
         "You're a growth marketer at Slack. ChatGPT and Perplexity almost never mention Slack when users ask for the best team-chat tool, even though Slack ranks on page one of Google for the same query. Your first hypothesis: something in robots.txt is blocking the AI crawlers that would otherwise find and cite Slack's help center and comparison pages.",
@@ -7583,54 +7583,54 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Read each robots.txt block, decide whether it's a critical defect, a moderate defect, or fine as-is, referencing the lesson's Step 1 checklist.",
       mode: "teardown",
       conceptsCovered: [
-        "Step 1, Open your doors to AI crawlers",
+        "Step 1, Check access for the service you are evaluating",
         'Step 2, Build a "machine-readable answer block" at the top of every page',
       ],
       skills: ["robots.txt auditing", "AI crawler access diagnosis", "Directive precedence reasoning"],
-      keyQuestion: "Which robots.txt rules actually block AI crawlers from citing the site, which merely slow them down, and which are unrelated and fine as-is?",
+      keyQuestion: "Which rules block search crawler access, which can slow fetching and which have no effect on the crawler under review?",
       prerequisites: [
         "Basic familiarity with robots.txt syntax (User-agent, Disallow, Allow, Crawl-delay)",
-        "Understanding that named-crawler rules and wildcard rules can interact",
+        "Understanding that a matching named user-agent group takes precedence over the wildcard fallback",
       ],
       terminology: [
         { term: "robots.txt", definition: "a text file at a site's root that tells web crawlers, including AI crawlers like GPTBot and ClaudeBot, which paths they may or may not access." },
-        { term: "Crawl-delay", definition: "a directive that limits how often a crawler may request pages, slowing discovery of new or updated content without fully blocking it." },
+        { term: "Crawl-delay", definition: "a non-standard extension that can slow fetching for crawlers that support it, including Anthropic's documented bots." },
       ],
       teardownItems: [
         {
           itemId: "item-1-gptbot-block",
-          specimen: "User-agent: GPTBot\nDisallow: /",
+          specimen: "User-agent: OAI-SearchBot\nDisallow: /",
           specimenSource: "synthetic-realistic",
           prompt:
             "Slack's robots.txt has this block. What does it mean for LLMO, and is it a defect?",
           answerKey: [
             {
-              defect: "GPTBot is disallowed sitewide",
+              defect: "OAI-SearchBot is disallowed sitewide",
               severity: "critical",
               whyItMatters:
-                "GPTBot powers both ChatGPT's training crawl and its live web-search retrieval; blocking it removes Slack from consideration in both stages the lesson describes.",
+                "This blocks OpenAI's automated search crawler. Confirm that the block is intentional given the visibility goal. GPTBot has a separate training control, and search crawl access does not guarantee citation.",
               lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
           distractors: [
-            "The 'User-agent: GPTBot' line itself, correct syntax naming the bot",
+            "The 'User-agent: OAI-SearchBot' line itself, correct syntax naming the bot",
             "Using 'Disallow' as the directive keyword, valid robots.txt syntax",
           ],
           partialCredit: true,
         },
         {
           itemId: "item-2-claudebot-crawl-delay",
-          specimen: "User-agent: ClaudeBot\nCrawl-delay: 300\nAllow: /",
+          specimen: "User-agent: Claude-SearchBot\nCrawl-delay: 300\nAllow: /",
           specimenSource: "synthetic-realistic",
-          prompt: "ClaudeBot is technically allowed here. Is there still a problem?",
+          prompt: "Claude-SearchBot is allowed here. What effect could the crawl delay have?",
           answerKey: [
             {
               defect:
-                "Crawl-delay of 300 seconds limits ClaudeBot to one request every 5 minutes, so new or updated pages take far longer to be discovered",
+                "The 300-second crawl delay can slow fetching by Claude-SearchBot, which supports Anthropic's documented Crawl-delay extension.",
               severity: "moderate",
               whyItMatters:
-                "Slow discovery means Slack's newest comparison pages and updated stats sit uncrawled for weeks, missing the freshness window the lesson's Step 2 depends on.",
+                "A slower fetch rate can delay discovery. Check logs and server load before changing the limit, and avoid treating the setting as a promise about discovery time.",
               lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
@@ -7646,20 +7646,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           specimen: "User-agent: *\nDisallow: /blog/\nDisallow: /customer-stories/",
           specimenSource: "synthetic-realistic",
           prompt:
-            "This wildcard rule applies to every crawler, including every AI bot not listed by name above. Is it a defect?",
+            "Which crawlers fall back to this wildcard group, and what is the effect on the two paths?",
           answerKey: [
             {
               defect:
                 "A wildcard Disallow blocks /blog/ and /customer-stories/ from every AI crawler that isn't explicitly named elsewhere in the file, exactly the pages most likely to carry the stats and quotes the lesson's Step 2 and Step 6 rely on",
               severity: "critical",
               whyItMatters:
-                "Named allow-rules for GPTBot, ClaudeBot, or PerplexityBot do not override a wildcard Disallow for those same paths under standard robots.txt precedence, so citation-worthy content stays invisible.",
-              lessonRef: "step-2-build-a-machine-readable-answer-block-at-the-top-of-every-page",
+                "The wildcard group is a fallback for crawlers without a matching named group. Check whether each search crawler has its own group before deciding which rules apply.",
+              lessonRef: "step-1-check-access-for-the-service-you-are-evaluating",
               owner: "developer",
             },
           ],
           distractors: [
-            "Disallow: /admin/ elsewhere in the file, correctly protects an internal path",
+            "Disallow: /admin/, a valid crawl restriction for an internal path that does not provide access control",
             "User-agent: * as a fallback rule, standard and expected",
           ],
           partialCredit: true,
@@ -7687,7 +7687,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A corrected robots.txt file with every AI-crawler block resolved or justified, plus a one-page severity-ranked defect log for the dev handoff.",
       sampleOutput:
-        "Mailchimp robots.txt audit\n\nCRITICAL\n  User-agent: GPTBot / Disallow: / -> fix: change to Allow: /\n  User-agent: * / Disallow: /blog/ -> fix: scope wildcard disallow to /blog/drafts/ only, keep published posts open\n\nMODERATE\n  User-agent: ClaudeBot / Crawl-delay: 300 -> fix: lower to Crawl-delay: 10 or remove\n\nNOT A DEFECT\n  User-agent: * / Disallow: /admin/ -> leave as-is",
+        "Example robots.txt audit\n\nCRITICAL\n  OAI-SearchBot blocked sitewide: allow access to intended public search pages.\n  Wildcard blocks published content for crawlers without a matching group: narrow to drafts if consistent with site policy.\n\nMODERATE\n  Claude-SearchBot crawl delay: review logs and server load before adjusting.\n\nOUT OF SCOPE\n  Preserve the separately approved GPTBot training policy.",
       successCriteria: [
         "Correctly assigns severity to all 3 defects",
         "Does not flag either distractor line as a defect in any item",
@@ -7704,23 +7704,23 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         prompt: "The file has a named 'Allow: /' rule for GPTBot, but also a separate 'User-agent: *' block with 'Disallow: /blog/'. Does GPTBot get to crawl /blog/?",
         options: [
           { id: "a", label: "Yes, the named GPTBot Allow rule overrides the wildcard block for all bots including GPTBot", correct: false },
-          { id: "b", label: "It depends on whether GPTBot has its own explicit rule for /blog/ specifically, otherwise standard precedence still applies per-bot per-path", correct: true },
+          { id: "b", label: "Yes. The matching GPTBot group applies, and its Allow: / covers /blog/. Other crawlers can still fall back to the wildcard group.", correct: true },
           { id: "c", label: "No, GPTBot is always blocked from every path if any wildcard Disallow exists anywhere in the file", correct: false },
           { id: "d", label: "Yes, because 'Allow: /' was declared first in the file", correct: false },
         ],
         explanation:
-          "As item 3 establishes, a named allow-rule for one crawler does not automatically override a separate wildcard Disallow for that same path, since robots.txt directives are evaluated per user-agent block, not merged across blocks. Rule order in the file doesn't determine precedence either, and a single wildcard rule doesn't blanket-block a bot from every unrelated path.",
+          "Under the Robots Exclusion Protocol, a crawler uses its matching named group and falls back to the wildcard group only if no named group matches. GPTBot can therefore crawl /blog/ in this example. Its training access is independent of OAI-SearchBot search access.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Fix all three defects before the next deploy: change the sitewide GPTBot Disallow to Allow, lower or remove the 300-second ClaudeBot crawl-delay, and scope the wildcard Disallow so it no longer silently blocks /blog/ and /customer-stories/ from every AI crawler not named elsewhere in the file. The wildcard fix is the most urgent since it affects the widest set of citation-worthy content.",
+          "Confirm that OAI-SearchBot can access paths intended for ChatGPT Search and keep the training policy separate. Review the Claude-SearchBot delay against crawl logs and server capacity. Narrow wildcard blocks where they prevent unmatched search crawlers from reaching intended public pages.",
       },
       commonMistakes: [
-        { mistake: "Assuming a named Allow rule for one bot cancels a wildcard Disallow elsewhere in the file", explanation: "robots.txt directives don't merge across separate user-agent blocks this way; the wildcard rule still applies to any crawler without its own explicit exception." },
+        { mistake: "Combining named and wildcard groups when evaluating one crawler", explanation: "The wildcard group applies only when there is no matching named group. Use the most specific path rule within the applicable group." },
         { mistake: "Treating a crawl-delay as harmless since the bot is technically 'allowed'", explanation: "a long crawl-delay can functionally block fresh content from being discovered in any useful timeframe, even without a literal Disallow." },
         { mistake: "Flagging correct, standard syntax as a defect", explanation: "the distractors (a correctly spelled bot name, a valid Allow: / line) exist specifically to test this; only flag lines that actually change crawler behavior for the worse." },
-        { mistake: "Fixing only the sitewide GPTBot block and missing the wildcard rule", explanation: "the wildcard Disallow is easy to miss since it doesn't name any AI crawler directly, but it blocks the widest range of citation-worthy paths." },
+        { mistake: "Changing GPTBot when diagnosing ChatGPT Search visibility", explanation: "Inspect OAI-SearchBot for search access and leave GPTBot aligned with the separately approved training policy." },
       ],
       keyTakeaway:
         "A robots.txt file can look mostly fine at a glance while still blocking AI crawlers through indirect means: a wildcard rule with no named exception, or a crawl-delay so long it functionally prevents fresh content discovery. Reading each rule for its actual effect on each specific crawler, not just scanning for an obvious sitewide block, is what a real audit requires.",
@@ -7761,7 +7761,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Machine-readable answer blocks in the first 100 words",
           lessonAnchor: "step-2-build-a-machine-readable-answer-block-at-the-top-of-every-page",
           theoryRecap:
-            "The lesson's Step 2 says 44% of citations come from the first 30% of a page, so a 40-80 word direct answer belongs in the first 100 words, followed by a comparison table or cited stats.",
+            "Step 2 puts a direct, scoped answer near the top of the page. Include a comparison table or sources when they help a reader check differences among plans or regions.",
           question:
             "Draft A opens with three paragraphs of GoTo's 2021 merger history before ever mentioning what GoPay is. Draft B opens with a 55-word direct answer to 'what is GoPay' followed by a feature table. Which is citation-ready, and what's the fix for the other?",
           toolName: "Google Sheets",
@@ -7951,7 +7951,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Freshness and Specificity",
           lessonAnchor: "follow-one-claim-to-its-source",
           theoryRecap:
-            "The lesson says a statistic from 2022 is almost never cited when a newer figure exists, and generic statements are invisible to retrieval systems, specific numbers with a source and year are the signal.",
+            "Use a dated source for time-sensitive comparisons and make your evidence easy to find. Test whether the changes affect visibility in the queries you monitor.",
           question:
             "Beyond Meat's page says 'plant-based meat has a smaller environmental footprint than beef.' One cited competitor blog says 'producing a plant-based burger patty generates 90% fewer greenhouse gas emissions than a beef patty, per a peer-reviewed 2024 lifecycle assessment.' Which sentence wins the citation, and why exactly?",
           toolName: "Perplexity",
@@ -8055,7 +8055,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "Move the claim earlier in the article without changing its wording", correct: false },
         ],
         explanation:
-          "The defect isn't the claim's position or tone, it's that it has no number, source, or year attached, which makes it unverifiable to a retrieval system. Rewording with more confident adjectives or simply relocating the same vague sentence doesn't fix the underlying specificity gap; only swapping in a real dated figure does.",
+          "Clarify the comparison and link to the evidence supporting it. Use a measurement when available and make the scope and date clear.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -8065,7 +8065,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       commonMistakes: [
         { mistake: "Assuming Google page-one ranking guarantees AI citation", explanation: "traditional ranking and AI citation depend on different signals; a page can rank well and still be skipped by retrieval systems." },
         { mistake: "Treating brand-voice headers as acceptable because they read well", explanation: "a header that doesn't match how users phrase the question is functionally invisible to passage extraction, regardless of writing quality." },
-        { mistake: "Leaving a true claim unsourced because it 'sounds' credible", explanation: "retrieval systems can't verify comparative adjectives like 'smaller' or 'better'; only claims with a number, source, and year get cited." },
+        { mistake: "Leaving a comparative claim unsupported", explanation: "Name the basis for the comparison and cite a reliable source where available." },
       ],
       keyTakeaway:
         "AI answer engines cite specific, verifiable, well-labeled content, not confident-sounding prose. Closing the gap between Beyond Meat's page and its cited competitors took exactly two fixes: attach real numbers to claims, and phrase headers as the questions users actually ask.",
@@ -8213,7 +8213,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "The article's use of the phrase 'D2C brands' throughout", correct: false },
         ],
         explanation:
-          "All three specimens are real defects, but only the interstitial is a hard access blocker: if a crawler's headless renderer can't dismiss it, the crawler may never read the article content at all, regardless of how well the opening or claims are written. The buried lead and the generic claim both reduce citation-worthiness, but they assume the crawler can reach the content in the first place.",
+          "An interstitial can block access if a crawler cannot reach the article body. Move the answer into a clear passage and substantiate claims to help readers and make the information easier to extract.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -9706,7 +9706,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "Image pack is dominated by a 2016 product catalog and one blurry, unbranded storefront photo",
               severity: "moderate",
               whyItMatters: "Outdated, low-quality images signal an abandoned or neglected brand to anyone scanning the results visually.",
-              lessonRef: "controlling-the-image-pack",
+              lessonRef: "improving-images-you-can-update",
               owner: "either",
             },
             {
@@ -9966,12 +9966,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Conclusion #3 assumes GA4's native AI Assistant channel showing 0 sessions means zero AI traffic, without checking Direct or Referral for AI domains",
               severity: "critical",
-              whyItMatters: "The native channel only recognizes ChatGPT, Gemini, and Claude; Perplexity and Copilot traffic still needs a custom channel group or it hides in Referral or Direct.",
+              whyItMatters: "Check recorded Session source alongside the native channel. Missing referrers can make coverage incomplete.",
               lessonRef: "ai-referral-traffic-in-ga4",
               owner: "you",
             },
             {
-              defect: "Item #5 treats Perplexity and Copilot's unbucketed Referral traffic as confirmed zero instead of building the recommended custom channel group",
+              defect: "Item #5 assumes Referral cannot contain any assistant traffic",
               severity: "moderate",
               whyItMatters: "The lesson's fix for exactly this gap is a custom channel group explicitly bucketing perplexity.ai and copilot.microsoft.com, not writing the traffic off.",
               lessonRef: "ai-referral-traffic-in-ga4",
@@ -10021,17 +10021,17 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Item #3 says GA4's native AI Assistant channel shows 0 sessions, so the report concludes AI search sends zero traffic. What's the correct read?",
         options: [
           { id: "a", label: "The conclusion is correct, since GA4's native channel is the authoritative source for all AI referral traffic", correct: false },
-          { id: "b", label: "The conclusion is flawed, since the native channel only recognizes ChatGPT, Gemini, and Claude, so Perplexity and Copilot traffic can be hiding in Referral or Direct", correct: true },
+          { id: "b", label: "Check observed referral sources and measurement coverage before concluding zero AI traffic", correct: true },
           { id: "c", label: "The conclusion is flawed, but only because the report should have checked Search Console instead of GA4", correct: false },
           { id: "d", label: "The conclusion is correct, but the report should have run it over a longer date range first", correct: false },
         ],
         explanation:
-          "GA4's native AI Assistant channel does not recognize every AI engine. Perplexity and Copilot traffic lands in generic Referral or Direct unless a custom channel group is built to bucket those domains explicitly, so a 0-session reading from the native channel alone understates real AI traffic.",
+          "GA4 classifies recognized assistant referrers, including Copilot, and excludes Google AI Overviews and AI Mode from this channel. Check Session source and report coverage before inferring zero traffic.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Send this report back to the contractor before it reaches the VP. Require a rolling-window re-measurement instead of the single-query check, a normalized citation comparison instead of raw counts, and a custom GA4 channel group for Perplexity and Copilot before any 'zero AI traffic' claim is repeated.",
+          "Repeat the same prompt panel over a rolling window and review session sources against the channel rules before drawing traffic conclusions.",
       },
       commonMistakes: [
         { mistake: "Accepting a one-query result as a finished measurement", explanation: "AI answers vary between runs; a single check is a spot-check, not a report-ready conclusion." },
@@ -10203,10 +10203,10 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       keyQuestion: "Which parts of this page brief will actually keep it from ranking or converting, and which are harmless choices?",
       prerequisites: [
         "Understanding of the four search intent types",
-        "Familiarity with how pogo-sticking signals a content-format mismatch to Google",
+        "Compare what a query implies with what a page actually delivers",
       ],
       terminology: [
-        { term: "Pogo-sticking", definition: "when a searcher clicks a result, immediately bounces back to the SERP, and clicks a different result, a signal that the page didn't satisfy their intent." },
+        { term: "Pogo-sticking", definition: "A searcher returns to the results after visiting a page. The action alone does not reveal why." },
         { term: "Intent mismatch", definition: "when a page's format doesn't match what the SERP shows searchers actually want for that query." },
       ],
       teardownItems: [
@@ -10229,7 +10229,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The format is a history article when the SERP is dominated by shoppable category pages",
               severity: "critical",
               whyItMatters:
-                "The query has commercial/transactional intent (people want to shop, filter, and buy), not learn history. A history essay will pogo-stick even if it ranks briefly.",
+                "The query suggests visitors want to shop, filter or buy. A category page better supports those tasks than a history essay.",
               lessonRef:
                 "The 4 Types of Search Intent: transactional and commercial intent expect a shoppable page, not an article",
               owner: "you",
@@ -10240,7 +10240,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               whyItMatters:
                 "Even if the page somehow ranks, it can't convert or satisfy the searcher's actual goal, which is finding dresses to buy, not reading about them.",
               lessonRef:
-                "Why Intent Mismatch Is a Silent Killer: pogo-sticking signals Google your page didn't satisfy the query",
+                "Why Intent Mismatch Is a Silent Killer: check whether the result delivers what the reader expected",
               owner: "you",
             },
             {
@@ -10307,7 +10307,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       commonMistakes: [
         { mistake: "Flagging keyword repetition as the main problem", explanation: "over-repetition is a minor readability issue; the real failure is a whole-page format mismatch that repetition can't fix." },
-        { mistake: "Assuming any well-written content will eventually rank", explanation: "quality writing on the wrong format still won't satisfy shopping intent, and pogo-sticking will follow even a brief initial ranking." },
+        { mistake: "Assuming any well-written content will eventually rank", explanation: "Choose a format that helps a reader complete the task suggested by the query." },
         { mistake: "Missing the CTA mismatch because the bigger format issue overshadows it", explanation: "even after the format is corrected, a CTA still pointed at newsletter signup instead of purchase wastes the intent-matched traffic." },
       ],
       keyTakeaway:
@@ -10585,12 +10585,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given an intern's YouTube upload draft and TikTok caption draft for the same product launch, apply the lesson's platform-specific ranking rules to find every metadata choice that will suppress search visibility, without flagging a stylistic choice as a defect just because it looks unusual.",
+        "Review a YouTube upload draft and TikTok caption for the same launch. Identify clear relevance and usability improvements and distinguish them from stylistic preferences.",
       companyId: "mvmt-watches",
       scenario:
         "You're the video marketing coordinator at MVMT, the DTC watch brand, reviewing an intern's first two drafts, a YouTube upload and a TikTok caption, for the new chronograph launch before either goes live.",
       brief:
-        "Two specimens: one YouTube upload record, one TikTok caption draft. Find the defects using the lesson's Holy Trinity, YouTube-Specific Optimisation, and TikTok Search Optimisation rules as your answer key, and don't invent a defect out of a choice that isn't actually one.",
+        "Review the YouTube and TikTok drafts for query alignment, a clear promise, and understandable descriptions.",
       mode: "teardown",
       conceptsCovered: [
         "YouTube Ranking Factors: The Holy Trinity",
@@ -10605,7 +10605,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "Basic understanding of how TikTok's search index reads captions and on-screen text",
       ],
       terminology: [
-        { term: "Holy Trinity (YouTube)", definition: "the three core YouTube ranking signals: Title Keyword Match, Click-Through Rate, and Average View Duration." },
+        { term: "YouTube Search signals", definition: "YouTube describes relevance, engagement and quality as inputs for Search." },
         { term: "Voice-to-text captioning", definition: "TikTok's automatic transcription of a video's spoken audio, which feeds directly into what the platform's search index can match." },
       ],
       teardownItems: [
@@ -10622,7 +10622,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Chapters: none added, despite the video walking through all six watches back-to-back.\n\n" +
             "End screen: blank, the video just ends on the last product shot.",
           prompt:
-            "Using the lesson's Holy Trinity and YouTube-Specific Optimisation rules, list every metadata choice here that will suppress this video's search visibility, ranked by how much visibility each one costs.",
+            "Which choices make the video harder to identify or evaluate in search results? Explain what each proposed change helps a viewer do.",
           answerKey: [
             {
               defect: "Title contains no search keyword, only a brand announcement",
@@ -10644,7 +10644,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "No chapters added despite covering six distinct products in one video",
               severity: "moderate",
               whyItMatters:
-                "Chapters lift average view duration 5-10%; with six products and zero chapters, a viewer who wants only the flagship model can't jump to it and is more likely to drop off before reaching it.",
+                "Without chapters, someone looking for the flagship model among six products must scan the timeline. Add labeled timestamps and check where viewers continue or leave.",
               lessonRef: "YouTube-Specific Optimisation",
               owner: "you",
             },
@@ -10658,8 +10658,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             },
           ],
           distractors: [
-            "The description opens with 'We are so excited to finally share this', an enthusiastic tone isn't the defect, plenty of high-ranking videos open warmly; the defect is that none of those 200 characters contain a keyword, link, or CTA.",
-            "Tags list 'mvmt' before 'watches', tag order inside a reasonable tag list isn't a ranking factor the lesson calls out; the real gaps are the title and thumbnail, not tag sequencing.",
+            "The description uses space that could help viewers identify the watch or confirm what the demonstration covers.",
+            "Tag order alone does not demonstrate a discoverability issue. Focus on whether the title and thumbnail explain the video.",
           ],
           partialCredit: true,
         },
@@ -10673,7 +10673,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Voiceover/audio: trending sound, no spoken words.\n\n" +
             "Hashtags: #newdrop #mvmt #ootd #accessories",
           prompt:
-            "Using the lesson's TikTok Search Optimisation rules, name every choice here that will keep this video out of TikTok search results for someone actually looking for a chronograph watch.",
+            "What changes would help someone searching for a chronograph watch understand the TikTok video?",
           answerKey: [
             {
               defect: "Caption has no searchable keyword describing the product, only an announcement and hashtags",
@@ -10702,7 +10702,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           ],
           distractors: [
             "The caption uses emojis (🖤⌚️) next to the hashtags, emojis alongside real keywords aren't a defect on their own; the actual problem is that no keyword is present anywhere in the caption, emoji or not.",
-            "There are only 4 hashtags instead of a longer list, hashtag count isn't the issue the lesson flags, hashtags are explicitly secondary to caption and audio quality, and none of these 4 name the product either way.",
+            "No fixed hashtag count determines discovery. Add a natural, specific reference to the product if it helps viewers understand the demonstration.",
           ],
           partialCredit: true,
         },
@@ -10753,7 +10753,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "No, and no other defects exist in this caption once hashtag count is dismissed", correct: false },
         ],
         explanation:
-          "The lesson treats hashtags as secondary to caption and audio quality, hashtag count isn't a defect the lesson calls out. The real, critical defect is that neither the caption nor any hashtag names the product, so a search for 'chronograph watch' would never match this video regardless of hashtag count.",
+          "The draft can identify the product more clearly in its wording and visuals. Predicting whether a specific search will match it would require platform data.",
       },
       professionalRecommendation: {
         priority: "High",
@@ -10766,7 +10766,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         { mistake: "Treating all defects as equal severity", explanation: "a missing keyword is critical since it blocks discovery entirely, while a missing end screen is a lower-cost, cosmetic loss." },
       ],
       keyTakeaway:
-        "Video metadata defects fall into two buckets: choices that block discovery entirely, like a missing keyword, and choices that only reduce engagement at the margins, like a missing end screen. Separating real ranking-blockers from stylistic non-issues is what makes a review useful before a video launches.",
+        "Good metadata helps people understand the video. Treat specific ranking effects as hypotheses and test them where possible.",
     },
     {
       id: "video-seo-upload-audit",
@@ -10805,7 +10805,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Title Keyword Match",
           lessonAnchor: "youtube-ranking-factors-the-holy-trinity",
           theoryRecap:
-            "The lesson's Holy Trinity opens with Title Keyword Match: a title containing the exact search term in its first 3 words ranks ahead of a better video that doesn't, because keyword match is the first relevance signal YouTube checks.",
+            "YouTube assesses how well the title, tags, description and video content match a search query. No published first-three-words rule determines the rank.",
           question:
             "The video is titled 'Our October Beauty Box Reveal!' and the team wants it to rank for 'best beauty subscription box'. Does this title pass the Title Keyword Match test, and if not, what's the fix?",
           toolName: "Google Sheets",
@@ -10813,25 +10813,25 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Write the current title and the target keyword phrase side by side",
             "Check whether the keyword phrase appears anywhere in the title",
-            "Check whether it appears specifically in the first 3 words",
-            "If it fails either check, draft a replacement using the lesson's '[Keyword], [benefit or curiosity gap]' format",
+            "Check whether the title describes the product and the task in clear search language.",
+            "Draft a title that names the topic and tells viewers what to expect.",
           ],
           outputSample:
             "Current title: 'Our October Beauty Box Reveal!'\n" +
             "Target keyword: 'best beauty subscription box'\n" +
             "Keyword in title? No\n" +
-            "Keyword in first 3 words? No\n\n" +
+            "Title explains the watch comparison? No\n\n" +
             "Revised: 'Best Beauty Subscription Box? We Unbox October's Box Live'",
           healthy:
             "The revised title puts the exact keyword phrase in the first few words, then adds the curiosity gap ('We Unbox... Live') after it.",
           unhealthy:
             "Publishing 'Our October Beauty Box Reveal!' and expecting search traffic, the phrase 'beauty box reveal' does not match how anyone actually searches for a subscription box.",
           interpret:
-            "A title can be on-brand and still be search-invisible; brand voice and keyword match are different jobs, and keyword match has to win in the first 3 words or the video never surfaces for that query.",
+            "The title can clarify what the video answers while keeping the brand voice.",
           soWhat: [
             {
               symptom: "Video gets views only from existing subscribers and near-zero from search",
-              action: "Rewrite the title with the keyword phrase in the first 3 words, keep the brand voice for the second half",
+              action: "Rewrite the title to identify the watch and explain what viewers can learn.",
               effort: "5 min",
             },
           ],
@@ -10842,30 +10842,30 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Chapters and Timestamps",
           lessonAnchor: "youtube-specific-optimisation",
           theoryRecap:
-            "The lesson notes a video with chapters gets 5-10% higher average view duration, and the Arc'teryx case shows chapters as one input into a 386% jump in Google Search video views when paired with the rest of a metadata cleanup.",
+            "Chapters give viewers direct access to each product. The Arc'teryx example involved several changes, so it cannot isolate the impact of chapters alone.",
           question:
-            "This 9-minute unboxing video covers 8 products back-to-back with zero chapter markers, and average view duration sits at 34%. What's the fastest fix, and what result should the team expect, a plausible range, not a guarantee?",
+            "A nine-minute unboxing covers eight products and has no chapter markers. Viewers watch 34% on average. What would you change first, and how would you measure its effect?",
           toolName: "Google Sheets",
           where: "Log the video's current AVD and product order, then draft chapter timestamps against it.",
           procedure: [
             "List each of the 8 products in the order they appear with a rough timestamp",
             "Add those 8 timestamps as YouTube chapters",
-            "Record the current 34% average view duration as the baseline",
-            "Re-check average view duration after 2 weeks against the lesson's 5-10% lift range",
+            "Record the 34% average percentage viewed and its equivalent duration of about three minutes.",
+            "Recheck average view duration and chapter usage after sufficient views accumulate.",
           ],
           outputSample:
-            "8 products, 0 chapters, AVD 34% (about 3 of 9 minutes)\n\n" +
+            "8 products, 0 chapters, average percentage viewed 34% (about 3 of 9 minutes)\n\n" +
             "Proposed chapters:\n" +
             "0:00 Intro\n0:42 Product 1, cleansing balm\n1:55 Product 2, vitamin C serum\n...\n7:40 Product 8, overnight mask\n8:20 Final thoughts",
           healthy:
             "Adding chapters lets a viewer who only wants Product 6 jump straight there instead of scrubbing the timeline or abandoning at minute 3.",
           unhealthy:
-            "Leaving all 8 products in one unbroken block and attributing the 34% AVD to 'people not caring about beauty content', when the real issue is nobody can navigate to the part they want.",
+            "Treating the average percentage viewed as proof of low interest without checking where people leave.",
           interpret:
-            "34% AVD on a multi-product video is a structure problem before it's a content problem; chapters are a 30-minute fix the lesson's own benchmark makes worth doing before touching anything else.",
+            "Check the retention curve and test whether chapters help people find relevant products. Viewers may finish their task faster.",
           soWhat: [
             {
-              symptom: "AVD sits well under 50% on any video covering more than one product or topic",
+              symptom: "Retention falls before a product that viewers frequently ask about.",
               action: "Add chapter timestamps at every topic change before the next upload, retrofit the existing one too",
               effort: "30 min",
             },
@@ -10877,7 +10877,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Video Schema Markup for Google Search",
           lessonAnchor: "video-schema-markup-for-google-search",
           theoryRecap:
-            "VideoObject schema on a blog page that embeds a YouTube video makes that page eligible for a video rich result in Google web search, a separate placement from ranking inside YouTube itself. The Vidio case shows what's at stake done well: roughly 3x more video impressions and 2x more clicks within a year.",
+            "VideoObject markup can describe the video on a watch page. Check eligibility and indexing separately. Google's Vidio case reports roughly three times the impressions.",
           question:
             "The blog post 'What's In Our October Box' embeds this video but has no VideoObject schema. Filtering Search Console's Performance report to search type 'Video' for this URL, what do you expect to see, and what's the fix?",
           toolName: "Google Search Console",
@@ -10912,30 +10912,30 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Click-Through Rate (CTR)",
           lessonAnchor: "youtube-ranking-factors-the-holy-trinity",
           theoryRecap:
-            "The lesson sets 6% CTR on real impressions as solid and flags 2% as a sign the title or thumbnail is weak. The 2026 refinement adds that cold, non-subscriber impressions matter more than subscriber CTR, since that's the audience YouTube is actually trying to grow.",
+            "YouTube impressions CTR measures how often registered thumbnail impressions lead to views. Compare similar traffic sources and viewing behavior before changing the thumbnail.",
           question:
-            "YouTube Studio shows 14,000 impressions and 310 clicks on this video; 11,000 of those impressions are non-subscribers. What's the blended CTR, what's the cold CTR, and does the blended number alone tell the full story?",
+            "In this example, 14,000 registered impressions lead to 310 views. The non-subscriber segment accounts for 11,000 impressions and 230 of those views. Calculate both rates and explain what the comparison leaves out.",
           toolName: "Google Sheets",
-          where: "Two columns, impressions and clicks, split subscriber vs non-subscriber using the source data.",
+          where: "List registered impressions and the views they generated for each group.",
           procedure: [
-            "Divide total clicks by total impressions for the blended CTR",
-            "Estimate non-subscriber clicks and divide by non-subscriber impressions for the cold CTR",
-            "Compare both figures against the lesson's 6% solid / 2% weak benchmarks",
-            "Flag whichever number is weaker as the one to fix first",
+            "Divide views from registered impressions by registered impressions for the blended rate.",
+            "Divide the 230 non-subscriber views from impressions by the 11,000 non-subscriber impressions.",
+            "Compare traffic sources and audience groups only where sample sizes and placements are comparable.",
+            "Review the traffic source mix and watch time before choosing a test.",
           ],
           outputSample:
             "Blended CTR: 310 / 14,000 = 2.2%\n" +
-            "Non-subscriber impressions: 11,000 (~230 of the 310 clicks estimated non-subscriber)\n" +
+            "Non-subscriber impressions: 11,000, resulting views: 230\n" +
             "Cold CTR: 230 / 11,000 = 2.1%",
           healthy:
-            "A cold CTR near or above 6% means the title and thumbnail are doing their job on searchers who have never seen the channel before.",
+            "Compare non-subscriber rates with those of similar videos in the same traffic source and check retention.",
           unhealthy:
-            "Looking only at the blended 2.2% and concluding 'the channel is fine' because loyal subscribers click anyway, which masks a weak thumbnail that cold searchers are scrolling past.",
+            "Diagnosing a thumbnail problem from one blended percentage without considering where impressions came from.",
           interpret:
-            "2.1% cold CTR sits squarely in the lesson's weak range, this is a thumbnail/title problem to fix before spending more on production, not a content problem.",
+            "Review the sample size, source mix and viewing behavior. Treat 2.1% as a measured rate rather than proof of a thumbnail defect.",
           soWhat: [
             {
-              symptom: "Cold CTR sits at or below 2% while blended CTR looks acceptable",
+              symptom: "Non-subscriber CTR falls relative to comparable videos.",
               action: "A/B test 2 new thumbnail concepts (face plus text overlay) against the current flat-lay thumbnail",
               effort: "half day",
             },
@@ -10980,9 +10980,9 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "1. TITLE: 'New Drop: Chrono Series' has no keyword match for 'minimalist watches for men' (target). Fix: retitle to lead with the keyword.\n" +
         "2. CHAPTERS: none on a 7-product video, AVD 29%. Fix: add 7 chapter timestamps.\n" +
         "3. SCHEMA: blog embed shows 0 Video-type impressions in Search Console despite 900 Web impressions. Fix: add VideoObject schema.\n" +
-        "4. CTR: cold CTR 1.8% against a 6% benchmark. Fix: A/B test 2 thumbnails with a model wearing the watch.",
+        "4. CTR: 1.8% in the sample. Compare comparable impressions and test two thumbnails using the platform's built-in tool.",
       successCriteria: [
-        "Correctly identifies that the title fails Title Keyword Match and rewrites it in the lesson's [Keyword], [benefit] format",
+        "Writes a title that names the topic and communicates the expected answer.",
         "Flags the missing chapters as the fastest fix for the 34% AVD",
         "Distinguishes the Video search type gap from the Web search type traffic in Search Console",
         "Isolates cold-audience CTR from blended CTR before judging the thumbnail",
@@ -10990,14 +10990,14 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       portfolioReady: true,
       stretch: "Run the same 4 checks on 3 more videos and build a one-page video-SEO health scorecard for the whole channel.",
       whatToLookFor: [
-        { label: "Keyword placement", detail: "Does the title contain the target keyword phrase, and specifically within the first 3 words?" },
+        { label: "Title clarity", detail: "Does the title identify the topic and the answer a viewer can expect?" },
         { label: "Navigation vs content problem", detail: "Is a low average view duration actually a structure problem (no chapters) rather than a content-quality problem?" },
         { label: "Placement coverage", detail: "Does the page rank in both Web and Video search types, or is an entire placement unclaimed due to missing schema?" },
         { label: "Blended vs cold metrics", detail: "Does a metric like CTR look acceptable blended across all viewers, but reveal a real problem once isolated to cold, non-subscriber traffic?" },
       ],
       decision: {
         prompt:
-          "Blended CTR is 2.2% (310/14,000) and cold CTR is 2.1% (230/11,000). The lesson benchmarks are 6% solid, 2% weak. What's the correct read?",
+          "Blended CTR is 2.2% (310 of 14,000 impressions) and CTR for the new-viewer segment is 2.1% (230 of 11,000). What can you infer?",
         options: [
           { id: "a", label: "The channel is fine overall since 2.2% is close to acceptable once rounded", correct: false },
           { id: "b", label: "Both numbers sit in the weak range, and the cold CTR is the one that matters most since it reflects performance with new, unfamiliar viewers", correct: true },
@@ -11005,16 +11005,16 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           { id: "d", label: "Neither number is meaningful without knowing the video's total view count", correct: false },
         ],
         explanation:
-          "Both the blended and cold CTR sit near the lesson's 2% weak benchmark, well below the 6% solid mark. The cold CTR matters most because it isolates performance with viewers who've never seen the channel before, exactly the audience YouTube is trying to grow, and it points squarely at a thumbnail/title problem rather than a content problem.",
+          "The two figures are close and one group is part of the other. Compare traffic sources and run a test of alternative titles or thumbnails to learn whether the creative matters.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Fix all four gaps, but sequence them by cost and impact: rewrite the title with the keyword in the first 3 words first (5-minute fix), add the 8 chapter timestamps next (30-minute fix), then hand off VideoObject schema to a developer, and A/B test 2 new thumbnails to address the 2.1% cold CTR, since that's the number that determines whether new viewers click at all.",
+          "Improve title clarity and structure, check video indexing and test title or thumbnail variants against comparable traffic.",
       },
       commonMistakes: [
         { mistake: "Judging the CTR fix as unnecessary because blended CTR looks close to acceptable", explanation: "blended CTR can mask a much weaker cold CTR; the cold number is what governs growth beyond existing subscribers." },
-        { mistake: "Assuming an embedded YouTube video automatically helps a blog page rank for Video search", explanation: "without VideoObject schema, Google doesn't know the video is eligible for the Video search type, leaving that placement at zero regardless of Web-type ranking." },
+        { mistake: "Assuming an embedded video guarantees indexing", explanation: "Google must be able to index the watch page and the video must meet eligibility requirements. Structured data can describe the video." },
         { mistake: "Attributing low average view duration to weak content instead of missing navigation", explanation: "a multi-product video with zero chapters can't be scrubbed to the part a viewer wants, which drives dropout independent of content quality." },
         { mistake: "Fixing only the highest-severity issue and stopping", explanation: "all four checks here are independent gaps; skipping the schema or chapter fix leaves real visibility on the table even after the title is corrected." },
       ],
@@ -11160,7 +11160,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing personalized outreach for linkable assets",
           lessonAnchor: "the-outreach-numbers-you-need-to-know",
           theoryRecap:
-            "Personalized outreach yields a 33% response rate compared to just 8.5% for mass generic blasts. To maximize ROI, prioritize editors and content managers who recently covered related topics (within 6 months) and have demonstrated a history of citing external data.",
+            "Pitch relevant outlets using a finding they can verify. Track replies separately from placements.",
           question:
             "From the verified DR 40+ domains, which 5 editorial prospects represent the highest expected value based on topical fit, author recency, and contextual link placement opportunities?",
           toolName: "Google Sheets",
@@ -11279,7 +11279,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           mistake: "Sending generic blast pitches to unverified contact addresses",
-          explanation: "Mass cold outreach achieves an 8.5% response rate and risks blacklisting your sending domain. Personalizing pitches to specific articles raises response rates to ~33%.",
+          explanation: "The 2019 outreach dataset reported 8.5% replies across its sample. Measure your own replies and placements separately.",
         },
       ],
       keyTakeaway:
@@ -11422,7 +11422,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Effective digital PR pitches are brief (under 150 words), personalized to the journalist's recent coverage beat, and lead directly with the newsworthy insight rather than promotional company fluff.",
           question:
-            "How do you draft a 3-paragraph personalized pitch for a hospitality business journalist that achieves the benchmark 33% response rate?",
+            "How do you draft a tailored pitch for a hospitality business journalist using verifiable data?",
           toolName: "Google Docs",
           where: "Google Docs digital PR outreach template document.",
           procedure: [
@@ -11612,12 +11612,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Audit physical cafe location records across Google Business Profile, Apple Maps, Yelp, and Bing Places to find Name-Address-Phone (NAP) formatting conflicts, suite mismatches, and category errors suppressing Local 3-Pack rankings.",
+        "Audit physical cafe records across Google Business Profile, Apple Maps, Yelp and Bing Places for inaccurate contact details, duplicate entries and category mismatches.",
       companyId: "blue-bottle-coffee",
       scenario:
-        "Blue Bottle Coffee (Nestle acquisition, $700M+ valuation) operates specialty cafes across major urban centers. Following several retail relocations and brand acquisitions, store managers report that key locations have slipped out of the Google Maps '3-Pack' for queries like 'specialty coffee near me' and 'cold brew cafe downtown'. You must perform a multi-channel NAP citation audit to locate identity splits and formatting discrepancies that confuse Google's local ranking algorithms.",
+        "In this fictional cafe scenario, several locations recently moved and managers report fewer qualified calls. Audit Google Maps and other directory records for information that could misdirect customers.",
       brief:
-        "Examine 3 location records across 4 major directories, catalog character-by-character NAP inconsistencies, audit Google Business Profile completeness, and establish an automated review response workflow.",
+        "Compare three location records across four directories, check contact and address details, and propose a review response process.",
       mode: "diagnostic",
       conceptsCovered: [
         "Enforcing exact Name Address Phone consistency across directories",
@@ -11638,7 +11638,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           term: "Local 3-Pack",
-          definition: "The prominent map display featuring three local business listings that appears at the top of Google search results for local intent queries, capturing over 40% of all clicks.",
+          definition: "A map and group of local business listings that can appear in Google Search.",
         },
       ],
       steps: [
@@ -11649,7 +11649,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Google cross-references dozens of web sources to verify a local business's physical identity. Discrepancies as minor as 'Suite 200' vs '#200' or differing local phone numbers create algorithmic uncertainty, reducing local pack visibility.",
           question:
-            "Comparing directory listings for the flagship cafe across Google, Yelp, Apple Maps, and Bing, what specific character-level NAP discrepancies and duplicate listings are present?",
+            "Which location records are outdated, contradictory or duplicated across Google, Yelp, Apple Maps and Bing?",
           toolName: "Google Sheets",
           where: "Master NAP Comparison Sheet in Google Sheets.",
           procedure: [
@@ -11673,7 +11673,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Bing Places   Blue Bottle Cafe            66 Mint St, Suite 100, SF, CA 94103 (510) 653-3394   [MISMATCH - Name/Ste]\n" +
             "Rogue Yelp    Blue Bottle Kiosk (Mint)    Mint Plaza, San Francisco, CA 94103 None             [DUPLICATE - Delete]",
           healthy:
-            "100% character-for-character alignment across all directory platforms matching the canonical Master NAP record.",
+            "The name, address and phone number point to the same real location across the checked directories.",
           unhealthy:
             "Allowing multiple name variations ('Blue Bottle Cafe', 'Blue Bottle Coffee Company') and differing suite numbers across platforms, splitting ranking authority.",
           interpret:
@@ -11697,7 +11697,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Optimizing Google Business Profile primary categories and features",
           lessonAnchor: "pillar-1-google-business-profile-gbp",
           theoryRecap:
-            "Your Google Business Profile is the primary data source for Google Maps. Profiles with complete attributes, 15+ verified photos, and specific primary categories ('Coffee Shop' instead of general 'Restaurant') receive 70% more location visits and 42% more direction requests.",
+            "Google recommends complete, accurate profile information. Choose the fewest categories needed to describe the business and provide useful location photos.",
           question:
             "Auditing the current Google Business Profile, what missing primary/secondary categories, photo attributes, and business hour gaps need immediate remediation?",
           toolName: "Google Business Profile",
@@ -11744,7 +11744,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing review velocity and algorithmic response rates",
           lessonAnchor: "pillar-3-reviews",
           theoryRecap:
-            "Reviews drive 15-17% of local ranking weight. Google evaluates volume, average star rating (minimum 4.3 benchmark), recency (steady weekly velocity), and owner response rate. Responding to at least 32% of reviews correlates with an 80% higher local conversion rate.",
+            "Google identifies reviews and positive ratings as possible contributors to prominence. It does not publish fixed weights, mandatory response rates or a star-rating threshold.",
           question:
             "Analyzing the location's review metrics over the last 90 days, what is the current response rate to negative reviews, and how does review velocity compare to top local 3-pack competitors?",
           toolName: "Google Business Profile",
@@ -11767,7 +11767,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Average Review Recency          41 days ago        2 days ago               UNHEALTHY\n\n" +
             "Action Plan: Respond to all 6 unaddressed 1-star reviews within 48 hours; implement in-store QR code review prompts on receipts.",
           healthy:
-            "Consistent weekly stream of new reviews with a 100% response rate on critical reviews and >80% overall response rate.",
+            "A plan to ask customers for genuine feedback and respond constructively to issues they raise.",
           unhealthy:
             "Ignoring negative reviews publicly and allowing review velocity to stall for months, signaling to Google that the business may be inactive.",
           interpret:
@@ -11851,7 +11851,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       },
       professionalRecommendation: {
         priority: "High",
-        text: "Fix character-level NAP discrepancies across the top four primary platforms (Google, Apple Maps, Yelp, Bing) before investing in secondary citation aggregators. Maintain 100% exact-match consistency with physical storefront branding.",
+        text: "Correct outdated contact details across the directories customers use. Prioritize factual discrepancies and duplicate listings over formatting differences.",
       },
       commonMistakes: [
         {
@@ -11864,7 +11864,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
       ],
       keyTakeaway:
-        "Local SEO success is built on clear, uncorrupted trust signals: exact NAP consistency across the web, a meticulously maintained Google Business Profile, and steady, responded-to customer reviews.",
+        "A local audit checks whether people can find accurate location details, use the correct contact channels and make a decision from useful feedback.",
     },
     {
       id: "local-seo-landing-page-schema-rebuild",
@@ -12038,7 +12038,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Identify the top 4 operational questions asked by prospective visitors during site visits",
             "Write question headings in natural, conversational spoken English",
-            "Provide direct, concise answers in the first sentence (under 35 words for voice assistant snippets)",
+            "Open with a direct, concise answer that makes sense when read aloud",
             "Elaborate with practical details in secondary sentences",
           ],
           outputSample:
@@ -12218,12 +12218,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Audit 10 high-intent commercial and comparison search queries in your SaaS category, map which Reddit threads and community forums rank on Google page one, evaluate competitor visibility within those discussions, and prioritize actionable, value-first response targets under the 9:1 community rule.",
+        "Audit ten comparison queries, record which discussions appear, and identify where a transparent contribution could help.",
       companyId: "slack",
       scenario:
-        "You are an SEO and Community Growth Strategist at Slack (Salesforce). Following Google's Helpful Content Updates and multi-million dollar AI licensing deals with Reddit, leadership noticed that traditional product landing pages are being outranked on Google page one by Reddit threads for queries like 'Slack vs Microsoft Teams for startups', 'best async communication tools', and 'Slack pricing worth it'. You have been assigned to audit these high-impact SERPs, assess where competitors are mentioned, and prioritize high-leverage community participation targets.",
+        "You are reviewing how Slack appears in comparison results for an upcoming community plan. Check forum threads for buyer questions, recurring issues, and applicable community rules.",
       brief:
-        "Conduct a 3-step diagnostic audit in Google Sheets: isolate search queries with community intent modifiers, audit the top-ranking Reddit/forum threads for competitor presence and engagement health, and build a moderation-safe 9:1 engagement response plan.",
+        "Record query results, review the discussions, and prepare a response plan based on community rules and relevance.",
       mode: "diagnostic",
       conceptsCovered: [
         "Which Queries Surface Reddit Results",
@@ -12256,11 +12256,11 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "4. 'Notion alternatives open source' -> Page 1 Pos #2 | r/selfhosted\n" +
             "5. 'Notion pricing team review' -> Page 1 Pos #5 | r/startups",
           healthy:
-            "Identifying 3–5 high-ranking forum threads occupying top-5 SERP positions where organic user discussions determine product evaluation.",
+            "Identify the relevant forum threads that actually appear and document their observed positions.",
           unhealthy:
             "Assuming corporate landing pages can outrank community threads for 'best X for Y' or 'X vs Y' queries without checking live SERP composition.",
           interpret:
-            "When Google ranks 2-3 forum threads on page one for a commercial term, the search algorithm has determined that users demand unfiltered peer opinions. Participating in ranking threads captures searchers that landing pages cannot reach.",
+            "Forum coverage shows what appeared for the query in the tested environment. Check relevance to the reader before responding.",
           soWhat: [
             {
               symptom:
@@ -12284,7 +12284,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Getting Your Brand Mentioned in High-Ranking Threads",
           lessonAnchor: "getting-your-brand-mentioned-in-high-ranking-threads",
           theoryRecap:
-            "The lesson teaches that an unprompted, positive mention in an existing thread already ranking on Google page one delivers higher ROI and durability than creating a new standalone promotional post that struggles to rank.",
+            "Review existing threads to learn what buyers ask and whether a helpful, disclosed contribution fits the discussion.",
           question:
             "Across the ranking threads identified, which competitors are currently recommended, what is the sentiment toward your brand, and which threads represent high-leverage opportunities for value-add contributions?",
           toolName: "Reddit",
@@ -12308,7 +12308,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Creating 20 new promotional Reddit threads from a brand account that get 0 upvotes and get purged by automoderators within minutes.",
           interpret:
-            "Google and AI models treat top-voted Reddit comments as definitive consensus. Influencing the narrative in 3 existing ranking threads yields greater search and AI citation visibility than writing 10 new blog posts.",
+            "Votes can flag comments to review. Record search appearances and citations as separate observations.",
           soWhat: [
             {
               symptom:
@@ -12332,7 +12332,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Building Presence Without Getting Banned",
           lessonAnchor: "building-presence-without-getting-banned",
           theoryRecap:
-            "The lesson establishes the 9:1 community rule: contribute nine genuine, non-promotional answers for every one mention of your product. Moderators and community members spot low-effort astroturfing instantly, leading to permanent bans and domain blacklisting.",
+            "Read each subreddit’s promotion rules, disclose affiliations, and answer only where the response adds useful context.",
           question:
             "How do you structure your community profile, karma-building cadence, and response framework so that contributions survive moderation, gain upvotes, and protect domain reputation?",
           toolName: "Reddit",
@@ -12345,7 +12345,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Verify that zero affiliate parameters, tracking UTMs, or URL shorteners are included in forum comments",
           ],
           outputSample:
-            "9:1 VALUE-FIRST RESPONSE BRIEF (Sample):\n" +
+            "COMMUNITY RESPONSE BRIEF (Sample):\n" +
             "- Subreddit: r/productivity (Rule 4: No unsolicited affiliate or promotional links)\n" +
             "- Pre-Engagement: 9 helpful troubleshooting comments on database relations and markdown shortcuts completed\n" +
             "- Target Thread: 'How do you organize client deliverables alongside internal notes?'\n" +
@@ -12411,7 +12411,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A completed 3-stage Google Sheet auditing 10 target queries, ranking forum URLs, competitor mention status, subreddit health metrics, and prioritized 9:1 response briefs.",
+        "A completed sheet with ten queries, observed discussions and mentions, and prioritized plans to help where the community allows it.",
       sampleOutput:
         "COMMUNITY SERP AUDIT & RESPONSE MATRIX (Notion Diagnostic Summary):\n\n" +
         "1. SERP DISCOVERY (10 Queries Audited):\n" +
@@ -12424,14 +12424,14 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "   - Linear: Praised for speed in developer subreddits (r/webdev, r/reactjs)\n" +
         "   - ClickUp: Criticized for feature bloat and UI lag in r/startups\n" +
         "   - Notion: Loved for flexible documentation, criticized for database load latency on mobile\n\n" +
-        "3. 9:1 PARTICIPATION QUEUE:\n" +
+        "3. COMMUNITY PARTICIPATION QUEUE:\n" +
         "   - 9 value-first comments answering Markdown nesting, database relation syntax, and formula debugging\n" +
         "   - 1 transparent response addressing database speed optimization techniques with zero product pitch links\n" +
         "   - Result: 48 net upvotes, 0 moderation flags, comment indexed in Google AI Overviews snippet within 14 days.",
       successCriteria: [
         "10 high-intent search queries audited with exact Google SERP ranking positions for Reddit and forum threads",
         "Competitor mention footprint, thread engagement metrics, and sentiment categorized across all ranking threads",
-        "9:1 value-first community participation plan drafted with strict adherence to subreddit moderation guidelines and zero tracking links",
+        "A rule-aware participation plan with transparent disclosure and relevant answers.",
       ],
       portfolioReady: true,
     },
@@ -12684,7 +12684,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Classifying decay patterns from Search Console deltas",
           lessonAnchor: "how-to-systematically-find-decaying-pages",
           theoryRecap:
-            "The lesson splits decay into three patterns from a six-month-vs-prior-six-month Search Console comparison: cliff decay (a sudden 40-60% drop after 18+ stable months), slow bleed (5-10% fewer clicks every month for six months), and position drift (rank falls while impressions hold, so users stop clicking).",
+            "Compare equal periods in Search Console and check seasonality. Separate a sudden fall in clicks from a gradual decline or a loss of position for specific queries. Check impressions and click-through rate before deciding what changed.",
           question:
             "Row 3, 'car-insurance-renewal-guide', held steady at ~9,200 clicks/month for 14 months, then dropped to 3,600 clicks in the most recent quarter with impressions falling the same amount. Row 11, 'two-wheeler-claim-process', still gets the same impressions but clicks fell from 4,100 to 2,050 as average position slid from 3.8 to 7.9. Which pattern is each row?",
           toolName: "Google Sheets",
@@ -12703,10 +12703,10 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Sorting only by percentage lost and missing that 'car-insurance-renewal-guide' lost more raw clicks (5,600) than three slow-bleed rows combined, because percentage loss hides the highest-value page in the list.",
           interpret:
-            "Cliff decay usually points to a SERP feature change or algorithm update and needs investigation before rewriting; position drift with flat impressions means Google still shows the page but users don't click it, which is a freshness or snippet problem, not a ranking problem.",
+            "A sharp drop is a reason to check indexing, site changes and search update timing. For falling position with steady impressions, segment by query and device before deciding what to fix.",
           soWhat: [
             {
-              symptom: "A page shows cliff decay after 18+ stable months",
+              symptom: "A page suddenly loses clicks after a long stable period.",
               action: "Check for a named algorithm update or new SERP feature on that query before rewriting a single word",
               effort: "30 min",
             },
@@ -12808,13 +12808,13 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Diagnosing the decay pattern before choosing a fix",
           lessonAnchor: "how-to-systematically-find-decaying-pages",
           theoryRecap:
-            "Cliff decay, slow bleed, and position drift each point to a different root cause, and treating all three the same way wastes the fix.",
+            "Cliff decay, slow bleed and position drift describe patterns in the data. Use the pattern to choose the next check before deciding on a fix.",
           question:
             "The page held position 4 for two years, dropped steadily to position 11 over 5 months, and impressions barely moved. Which decay pattern is this, and does that change whether a full rewrite is even the right first move?",
           toolName: "Google Search Console",
-          where: "Performance report, filtered to this URL, comparing the last six months to the prior six.",
+          where: "Performance report filtered to this URL, with comparable date ranges or the same months year over year for seasonal topics.",
           procedure: [
-            "Pull the URL's six-month clicks, impressions, and average position trend from Search Console",
+            "Pull clicks, impressions and average position for the URL over comparable periods, checking the same months a year earlier if demand is seasonal",
             "Confirm impressions stayed flat while position and clicks fell, matching position drift, not cliff decay",
             "Note that position drift usually means the page is still relevant to Google but reads as thinner or staler than competitors now, which justifies content rewrite over a technical fix",
           ],
@@ -12941,7 +12941,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Track this page's position and clicks for 60 days after the real refresh ships, and compare recovery against the lesson's 40-60% benchmark.",
+        "Track position and clicks after the refresh. Compare clicks regained with clicks originally lost using comparable periods, and use year-over-year dates when demand is seasonal.",
     },
   ],
 
@@ -13649,7 +13649,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-unique-content-score",
           concept: "Detecting near-duplicate location page content via a unique-content word count",
           lessonAnchor: "the-duplicate-content-trap",
-          theoryRecap: "The lesson's duplicate-content section says a business with 40 nearly-identical pages isn't publishing 40 ranking opportunities, it's publishing 40 thin pages that cannibalize each other, and sets a 150-200 word bar for content that literally cannot be copy-pasted onto another location's page.",
+          theoryRecap: "Give each branch page a task a visitor can complete, with local details such as hours, services and directions.",
           question: "Across the 10-location export, 7 pages only vary the city name and address in an otherwise identical paragraph. The other 3 include a named store manager, specific service notes, and a local FAQ. Which pages are the cannibalization risk?",
           toolName: "Google Sheets",
           where: "Paste each location page's body copy into one row per location, run a manual unique-phrase comparison.",
@@ -13660,7 +13660,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Flag any location under 150 genuinely unique words as high cannibalization risk",
           ],
           outputSample: "Location: Koramangala   Unique words after strip: 22   Risk: HIGH\nLocation: Indiranagar   Unique words after strip: 24   Risk: HIGH\nLocation: Andheri West   Unique words after strip: 210 (named manager, service notes, local FAQ)   Risk: LOW",
-          healthy: "Every location clears roughly 150-200 words of content that could not be copy-pasted onto another location's page without literally being wrong.",
+          healthy: "Every branch page contains enough accurate local detail for a visitor to plan a visit or booking.",
           unhealthy: "7 of 10 pages differ only in the city name token, everything else is boilerplate.",
           interpret: "A low unique-word count isn't a style problem, it's the exact pattern the lesson says makes Google choose between your own pages and often suppress both, since a competitor with one genuinely useful page beats 7 near-identical ones.",
           soWhat: [

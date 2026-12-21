@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 ## The Last-Click Problem
 
-Last-click attribution is broken, and you probably know it without realizing. When a customer converts on your website after seeing 7 different touchpoints (organic search, email, paid ad, social, referral, direct, blog), last-click attribution credits 100% of that conversion to whichever channel brought them in the door last, usually the cheapest, most bottom-funnel channel.
+Last-click attribution gives all measured credit to the final eligible interaction. Earlier touchpoints may have helped the customer reach that step.
 
 Suppose a buyer first sees your product on YouTube, reads an email and finally clicks a retargeting ad. Last-click gives that ad all the credit, even if the video and email helped the buyer decide.
 
@@ -36,7 +36,7 @@ Before we get to AI, understand the traditional models:
   where="AAA Club Alliance's Google Analytics setup and Google Tag Manager configuration across its member acquisition and services marketing"
   why="Out-of-the-box channel grouping settings and default UTM parameters didn't match ACA's actual marketing channels, leaving leadership unable to see where traffic and conversions really came from"
   what="Audited the analytics and tag manager setup, reconfigured goal tracking and customized channel groupings to reflect ACA's real marketing mix, then verified tag firing"
-  benefit="Cut unattributed traffic from 76.7% to 34.5%, a 55% improvement in attribution accuracy, restoring visibility into which channels actually drove results"
+  benefit="Trust Insights reports unattributed traffic fell from 76.7% to 34.5%, a 42.2 percentage-point decline."
   timeframe="4-week audit with ongoing optimization"
   date="2024"
   source="https://www.trustinsights.ai/expertise/case-studies/google-analytics-audit-and-attribution/"
@@ -62,23 +62,13 @@ Each platform works by collecting data from multiple sources (ad pixels, Google 
 
 ## Incrementality: The Ground Truth
 
-<InAction
-  concept="Incrementality testing to validate and optimize channel spend"
-  companyName="Mondelez"
-  where="Mondelez's retail media campaigns on Walmart Connect"
-  why="Standard attribution and platform-reported ROAS made it hard to tell how much of Walmart Connect's reported performance was truly incremental versus sales that would have happened anyway"
-  what="Used Walmart Connect's Search Incrementality feature alongside ad frequency optimization and seasonal creative rotation to measure true incremental lift from the campaigns"
-  benefit="Increased engagement and conversions by 53% year-over-year and improved incremental ROI by 29%"
-  timeframe="Year-over-year campaign review"
-  date="2025"
-  source="https://www.dataslayer.ai/blog/incrementality-becomes-the-primary-kpi-for-retail-media-advertisers"
-/>
+Use a randomized holdout to estimate the incremental effect of a campaign against a control group. Track the same sales measure over the same period.
 
 Attribution models are smart guesses. **Incrementality testing** is the ground truth. It answers the question: "If I turn off this channel entirely, how much revenue do I lose?"
 
 Incrementality testing works through:
 
-**Holdout groups:** You run your campaign to 80% of your audience and completely pause it for 20% (the control group). Compare conversion rates between the two. The difference is the true incremental lift from that channel.
+**Holdout groups:** Randomly assign eligible customers to treatment and control. Compare outcomes by assignment and check uncertainty and spillover.
 
 **Geo-experiments:** You turn off a channel in some geographies and run it normally in others, then compare conversion rates. Geographically isolated markets let you measure impact without cross-contamination.
 
@@ -92,7 +82,7 @@ Incrementality tests are expensive (you're intentionally not reaching some custo
 
 MMM asks how total sales changed when spend changed. It can work with weekly totals for sales and channel spend without linking individual browsing histories.
 
-The downside: MMM requires at least 52 weeks of historical data (ideally 2–3 years) to train properly. It can't tell you about individual customer journeys. It works best with stable, seasonal businesses. And the models are harder to interpret, explaining "the coefficient for email is 1.2" to a marketer is tougher than "email gets 25% of credit."
+MMM uses aggregate data and does not identify individual paths. The amount of history needed depends on data quality, seasonality, model complexity and spending variation.
 
 That makes MMM useful when individual journeys are incomplete. Check that the analysis accounts for other drivers of demand such as seasonal promotions or changes in price.
 
@@ -121,6 +111,20 @@ Server-side reporting can help reconcile permitted events. Respect choices about
 Use a disagreement between models to choose the next experiment. If the last click favors retargeting, compare purchases in a randomized holdout with those in the group eligible to receive ads.
 
 The best attribution system combines DDA for day-to-day insights, incrementality tests for validation, and MMM for strategic planning. It takes time to build, but the payoff is a budget allocation that reflects reality instead of statistical artifacts.
+
+## Frequently Asked Questions
+
+### Does attribution measure incrementality?
+
+Attribution assigns credit to observed interactions. A holdout can estimate what changed compared with withholding the campaign.
+
+### Does Google Ads require 200 conversions to qualify for DDA?
+
+Google recommends at least 200 conversions and 2,000 supported interactions within 30 days for better modelling. Lower volume can still be eligible.
+
+### What does a fall in unattributed traffic show?
+
+A greater share of visits has an identified source. Use additional tests to evaluate how much a channel changes sales.
 
 <ResourceList resources={[
   { title: "Google Analytics 4 Data-Driven Attribution Guide", url: "https://support.google.com/analytics/answer/10596866", type: "docs", free: true },

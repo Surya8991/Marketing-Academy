@@ -754,7 +754,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "All 5 pass on the surface because no one actually tried to name the decision each would force, generic language sails through unchallenged.",
           interpret:
-            "A pillar that survives to the style guide without a named example of a decision it forces will sit unused, exactly the gap the lesson's data shows between the 95% who write guidelines and the 25% who enforce them.",
+            "A useful pillar should change a decision. Give the team an example of a choice it would make differently after reading the guide.",
           soWhat: [
             {
               symptom: "A pillar has no concrete example of a decision it would force",
@@ -1297,38 +1297,38 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           stepId: "step-2-clearance-triage",
           concept: "Triaging trademark clearance risk before paying for a legal opinion",
           lessonAnchor: "step-4-trademark-clearance",
-          theoryRecap: "The lesson's Step 4 recommends a free USPTO TESS search before spending $500-$2,000 per name on a full attorney clearance opinion.",
-          question: "Of the names surviving the four-filter cut, which show an exact or close match in a free USPTO TESS search, and should be dropped before paying for legal review?",
+          theoryRecap: "Start with the current USPTO Trademark Search system and extend the preliminary review beyond federal records. Counsel assesses legal availability.",
+          question: "Which surviving names show similar marks for related goods or services, and what should you flag for counsel?",
           toolName: "Google Sheets",
-          where: "Add a 'TESS search result' column to the same shortlist sheet.",
+          where: "Add a preliminary search results column to the shortlist.",
           procedure: [
-            "Run each surviving name through a free USPTO TESS search",
-            "Mark CLEAR, CLOSE MATCH, or CONFLICT for each",
-            "Drop any CONFLICT names regardless of how well they scored on the four-filter test",
-            "Send only CLEAR or CLOSE MATCH names to the paid clearance opinion",
+            "Search the current USPTO Trademark Search database for identical and similar marks",
+            "Log obvious conflicts, possible matches, and no match found separately",
+            "Identify which results warrant holding or revising a candidate",
+            "Document the search limitations and send the shortlist to counsel",
           ],
-          outputSample: "CLEARANCE TRIAGE (3 survivors)\n  MaternaCare: TESS = CLOSE MATCH (registered in an adjacent class) -> hold, needs attorney opinion\n  Nestlingo: TESS = CLEAR -> send to attorney\n  BabyBloom: TESS = CONFLICT (exact match, active registration) -> DROP, do not pay for opinion",
-          healthy: "Only 2-3 names go to the paid attorney opinion, each already cleared or close-matched via free search.",
-          unhealthy: "All 5 surviving names go to the attorney sight-unseen, spending $2,500-$10,000 on names a free search would have eliminated.",
-          interpret: "The free TESS search is a triage filter, not a substitute for legal opinion, but it should always run first to avoid paying for names with an obvious conflict.",
+          outputSample: "CLEARANCE TRIAGE (exercise)\nMaternaCare: possible match for related goods, ask counsel.\nNestlingo: no match in preliminary search, send to counsel.\nBabyBloom: exact match in the exercise, hold for review.",
+          healthy: "The shortlist includes the search terms, possible matches, and the limits of the preliminary search.",
+          unhealthy: "Treating no match in a preliminary federal search as legal clearance.",
+          interpret: "A database search helps triage the shortlist. It cannot determine whether a name is legally available.",
           soWhat: [
-            { symptom: "Budget for legal clearance opinions is fixed at 3 names but 5 survived the four-filter test", action: "Run the free TESS triage before sending any names to counsel, cut CONFLICT results immediately", effort: "5 min" },
+            { symptom: "More names survived than counsel can review this round", action: "Document preliminary search findings and agree with counsel which names to prioritize", effort: "5 min" },
           ],
           owner: "you",
         },
       ],
       toolStack: {
         free: [
-          { toolName: "Google Sheets", role: "Track filter results and TESS triage across the shortlist", why: "Free, sortable, easy to share with the legal team", required: true, lastVerified: "2026-08" },
+          { toolName: "Google Sheets", role: "Track naming filters and preliminary search results", why: "Free, sortable, easy to share with counsel", required: true, lastVerified: "2026-12" },
         ],
         paid: [],
       },
-      deliverable: "A filtered shortlist of 2-3 names with a documented pass/fail on all four filters plus a TESS clearance triage result for each, ready to hand to outside counsel.",
-      sampleOutput: "Robinhood Retirement Add-On, clearance triage (excerpt)\n\nSURVIVOR 1: VaultAge\n  4-filter: 0 fails   TESS: CLEAR   Recommendation: send to attorney\n\nDROPPED: NestEgg Direct\n  4-filter: 1 fail (scale)   TESS: CONFLICT (registered by a competing broker)   Recommendation: do not pursue",
+      deliverable: "A shortlist with the four filters and a documented preliminary trademark search for counsel.",
+      sampleOutput: "Robinhood example: VaultAge passed the four filters and had no match in the initial search. Send to counsel. NestEgg Direct had an exact match in the scenario and is on hold.",
       successCriteria: [
         "All 10 names scored against all 4 filters with pass/fail documented",
-        "Names failing 2+ filters are cut before the TESS triage step",
-        "TESS triage completed for every filter-surviving name, with CONFLICT names dropped before recommending a legal spend",
+        "Candidates with two or more filter failures are removed before the preliminary search.",
+        "Document search findings for surviving names and flag conflicts for review.",
       ],
       portfolioReady: true,
     },
@@ -1597,10 +1597,10 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       title: "Teardown: Sorting a Distinctive Asset Portfolio into Protect, Build, or Drop",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
-      objective: "Apply the lesson's Fame/Uniqueness thresholds to classify four real-style brand assets into Protect, Build, or Drop, and correctly identify one asset that can't be classified yet.",
+      objective: "Apply the fictional classification thresholds for this exercise and flag an asset with missing evidence.",
       companyId: "wise",
       scenario: "You're a brand analyst asked to review Wise's asset portfolio ahead of a planning cycle, using Fame and Uniqueness scores from a category buyer study.",
-      brief: "Classify each asset card using the lesson's thresholds, and flag any asset the study didn't actually measure.",
+      brief: "Classify each asset using the exercise thresholds and flag missing measures.",
       mode: "teardown",
       conceptsCovered: ["Stage 3: Classify and Prioritize", "Stage 2: Test Fame and Uniqueness"],
       teardownItems: [
@@ -1608,7 +1608,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           itemId: "item-1-primary-color",
           specimen: "ASSET CARD — Primary Color\nWise's signature bright green, applied consistently across the app, debit cards, marketing site, and out-of-home ads since the 2021 rebrand.\nMeasured Fame: 74% (correctly linked to Wise by category buyers)\nMeasured Uniqueness: 68% (not confused with any competitor)",
           specimenSource: "synthetic-realistic",
-          prompt: "Using the lesson's Stage 3 thresholds (Fame above 70%, Uniqueness above 60% = Protect), classify this asset and justify the call.",
+          prompt: "For this exercise, classify a cue above 70% fame and 60% uniqueness as Protect. Which category applies?",
           answerKey: [
             {
               defect: "Asset sits above both thresholds and is at risk of being treated as a routine design element rather than a protected moat",
@@ -1716,7 +1716,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-forecast-survival",
           concept: "Stage 2: Test Fame and Uniqueness",
           lessonAnchor: "stage-2-test-fame-and-uniqueness",
-          theoryRecap: "The Ehrenberg-Bass benchmark for a genuine competitive moat is Fame above 70% and Uniqueness above 60%; anything below is still being built.",
+          theoryRecap: "For this exercise, use 70% fame and 60% uniqueness as the planning thresholds. Real decisions also depend on audience, sample, and alternatives.",
           question: "Nubank's purple brand color tests at 81% Fame and 76% Uniqueness in a category study. Its app's rounded-card visual style tests at 45% Fame and 58% Uniqueness. If leadership proposes a full visual refresh next quarter, which asset should you forecast as 'do not touch' and which as 'safe to redesign'?",
           toolName: "Google Sheets",
           where: "Log both assets and their scores in a simple table, then apply the two thresholds.",
@@ -1747,7 +1747,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
             "Estimate the cost of a possible reversal (design hours, PR, re-issued assets) versus the cost of not changing it at all",
             "Write the forecast as a short risk note for leadership",
           ],
-          outputSample: "FORECAST RISK NOTE\nPrecedent: GAP 2010 logo change reversed in 6 days after public backlash\nNubank purple: Fame 81%, Uniqueness 76%, well above both protect thresholds\nForecast: High probability of visible backlash within days of launch; reversal cost (design + PR + re-issued cards) likely exceeds the cost of never changing it\nRECOMMENDATION: Do not proceed without a separate, dedicated equity-risk review",
+          outputSample: "Forecast example: a cue with 81% fame and 76% uniqueness deserves a redesign comparison. Test the proposed update with category buyers before approving the rollout.",
           healthy: "Leadership sees a concrete forecast with a real precedent before greenlighting, not just a designer's opinion.",
           unhealthy: "Presenting the risk only after the redesign has shipped, when reversal is expensive and public.",
           interpret: "A Protect-bucket asset carries real reversal cost if changed; forecasting that cost before launch is cheaper than discovering it after.",
@@ -1794,7 +1794,7 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Reporting trend lines instead of single-wave snapshots",
           lessonAnchor: "step-5-report-trends-not-snapshots",
           theoryRecap:
-            "The lesson's Step 5 is explicit: a single wave number means nothing on its own. A consideration score only becomes actionable once you can see it move against a competitor's score over at least three waves.",
+            "A single wave can establish a baseline. Compare waves with the same questions and screening, and check sample precision before interpreting a change against a competitor.",
           question:
             "Below are four quarterly waves for Zendesk vs. Freshdesk and Intercom, aided awareness through preference. Which stage is actually breaking down, and is it real or noise?",
           toolName: "Google Sheets",
@@ -1855,50 +1855,50 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       id: "brand-tracking-consideration-forecast",
       tier: "core",
       archetype: "forecast",
-      title: "The Six-Month Warning: Forecasting Revenue Risk from a Consideration Trend",
+      title: "Forecasting Revenue Risk from a Consideration Trend",
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a rolling four-quarter brand tracking trend and the lesson's 6-12 month lead-lag principle, forecast when a consideration decline is likely to hit renewal revenue and decide how urgently to escalate.",
+        "Given fictional survey data for a four-quarter brand tracking trend, model a revenue-risk window under an explicit lag assumption and decide when to escalate.",
       companyId: "grab",
       scenario:
         "You're the brand insights lead at Grab Holdings. Consideration for Grab's ride-hailing vertical has been sliding since Q1 while a regional competitor gains ground. Leadership wants to know if this is worth interrupting the roadmap for.",
       brief:
-        "Use the lesson's 6-12 month lead-lag window and the cadence guidance to forecast the revenue-risk window and recommend an escalation timeline.",
+        "Model a hypothetical 6–12 month lag, describe the evidence needed to test it and plan an escalation.",
       mode: "calibration",
       conceptsCovered: [
-        "Brand metrics leading sales by 6-12 months",
+        "Testing whether brand metrics lead sales",
         "Choosing tracking cadence to catch trend shifts early",
       ],
       steps: [
         {
           stepId: "step-1-lead-lag-forecast",
-          concept: "Brand metrics leading sales by 6-12 months",
+          concept: "Testing whether brand metrics lead sales",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "Research cited in the lesson shows brand metrics like consideration typically precede sales figures by 6-12 months in consumer categories, giving teams an early warning window before revenue is hit.",
+            "Historical survey and sales data can help a team test whether consideration consistently moves ahead of revenue. This exercise uses a scenario assumption.",
           question:
-            "Grab's consideration score dropped from 52% (Q1) to 43% (Q4), a 9-point decline over three quarters. Using the 6-12 month lead-lag window, by when should leadership expect to see this show up in renewal or repeat-usage revenue if nothing changes?",
+            "Suppose the score fell from 52% in Q1 to 43% in Q4. If the lag is 6–12 months and the decline began during Q2, what is the projected risk window?",
           toolName: "Google Sheets",
-          where: "Build a simple timeline model: plot the Q1-Q4 consideration trend, then project a 6-12 month forward window from the quarter the decline started.",
+          where: "Plot Q1–Q4 consideration and project a 6–12 month scenario window from Q2, the first observed decline.",
           procedure: [
-            "Chart the consideration trend by quarter and mark the quarter the decline began (Q1)",
-            "Apply the 6-12 month lead window to that starting quarter to calculate the earliest and latest revenue-impact dates",
+            "Chart quarterly consideration and mark Q2, the first observed decline",
+            "Apply the assumed 6–12 month lag to Q2 to calculate the scenario window",
             "Cross-check against the competitor's rising trend over the identical period to confirm this is a relative, not just absolute, decline",
-            "Write the forecast window as a date range, not a single date",
+            "Report the window and identify the historical evidence needed to validate the lag",
           ],
           outputSample:
-            "Consideration: Q1 52%, Q2 49%, Q3 46%, Q4 43% (decline started Q1)\nCompetitor (GoJek): Q1 46%, Q2 47%, Q3 49%, Q4 50%\nLead-lag window: 6-12 months from Q1 start = revenue impact expected between Q3 and Q1 of next year",
+            "Fictional data\nConsideration: Q1 52%, Q2 49%, Q3 46%, Q4 43%\nCompetitor: Q1 46%, Q2 47%, Q3 49%, Q4 50%\nAssumed lag from the first lower reading in Q2: 6–12 months. Scenario window: Q4 through Q2 next year.",
           healthy:
-            "The forecast window is flagged to leadership at least one full quarter before the earliest revenue-impact date, giving time to adjust creative or spend before the income statement shows it.",
+            "Share the sustained trend, competitor comparison and assumed window with leadership while gathering sales data to test the premise.",
           unhealthy:
-            "Waiting for the actual renewal-rate dip to appear before escalating, which per the lesson's 6-12 month lag means the decision window to cheaply course-correct has already closed.",
+            "Delay investigation until the renewal rate drops, or treat the assumed window as a confirmed forecast.",
           interpret:
-            "A 9-point relative consideration swing over three consecutive quarters, with the decline starting in Q1, means the revenue-risk window opens as early as Q3 this year. Escalating now, not after Q3 numbers land, is what makes the forecast useful.",
+            "Consideration fell 9 points and the competitor gained 4 points. Escalate the divergence now and present the modeled risk window as conditional.",
           soWhat: [
             {
-              symptom: "Consideration decline exceeds 5 points over 3+ quarters relative to the named competitor",
-              action: "Escalate to leadership immediately with the forecast window, not after the next wave",
+              symptom: "Consideration shows a sustained decline across comparable waves",
+              action: "Share the trend and the assumptions behind the forecast with leadership",
               effort: "half day",
             },
           ],
@@ -1909,25 +1909,25 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing tracking cadence to catch trend shifts early",
           lessonAnchor: "step-3-choose-your-cadence",
           theoryRecap:
-            "The lesson's cadence table recommends monthly tracking for fast-moving consumer categories and notes that monthly cadence catches trust erosion roughly two reporting cycles earlier than quarterly.",
+            "More frequent waves can surface emerging changes earlier. Sample precision, collection cost and the time needed to act determine whether an increase makes sense.",
           question:
-            "Grab is currently tracking quarterly. Given the recommended cadence table, should the ride-hailing vertical move to monthly tracking, and what does that change about the forecast window?",
+            "How would monthly collection affect how soon this team could flag a change, assuming comparable samples?",
           toolName: "Google Sheets",
-          where: "Compare the cadence table's recommendation for Grab's category against its current quarterly schedule.",
+          where: "Compare the current quarterly schedule with a feasible monthly schedule for the same audience.",
           procedure: [
-            "Check the lesson's cadence table for Grab's category (fast-moving consumer/superapp usage)",
-            "Compare current quarterly cadence to the monthly recommendation",
-            "Recalculate how much earlier a monthly cadence would have caught the Q1 inflection point",
+            "Check decision dates and sample requirements for both schedules",
+            "Compare the potential time to the first reading under quarterly and monthly collection",
+            "Note how much data is needed before escalating a sustained change",
           ],
           outputSample:
-            "Current cadence: quarterly (4 waves/year)\nRecommended: monthly for fast-moving consumer categories\nEstimated earlier detection: ~2 reporting cycles, meaning the Q1 inflection could have been flagged in month 2 instead of the Q1 wave",
-          healthy: "The team moves to monthly tracking for the affected vertical after this incident, shortening future detection windows.",
-          unhealthy: "The team stays quarterly and re-discovers the same lag problem on the next slow-moving trend.",
-          interpret: "Cadence is not a formality, it directly sets how much of the 6-12 month lead time is actually usable before revenue impact.",
+            "Quarterly: first scheduled reading at month 3. Monthly: a possible first signal at month 1. A second comparable wave can help confirm whether the signal persists.",
+          healthy: "The team chooses a cadence that provides usable data before spending decisions.",
+          unhealthy: "The team increases frequency without a plan to keep samples comparable or use the results.",
+          interpret: "Survey cadence changes how soon a signal can be observed. Validate the sales relationship separately.",
           soWhat: [
             {
-              symptom: "A category matching the table's 'monthly' recommendation is still tracked quarterly",
-              action: "Propose moving that vertical to monthly cadence in the next budget cycle",
+              symptom: "Quarterly results arrive after the team makes spending decisions",
+              action: "Compare a monthly pilot with the current cadence and evaluate sample precision",
               effort: "30 min",
             },
           ],
@@ -1969,12 +1969,12 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a five-metric Brand Strength Index scorecard with real weights, calculate the weighted BSI score, determine which royalty-rate band it falls into, and identify the single metric dragging the score down.",
+        "Calculate the weighted score using the exercise weights and identify the largest weighted shortfall from 100.",
       companyId: "snowflake",
       scenario:
         "You're on the brand team at Snowflake ahead of the annual royalty-relief valuation refresh. The consumer BSI survey just came back and the data team needs the weighted score before the finance meeting.",
       brief:
-        "Score the five BSI metrics against their weights, determine whether the brand clears the 75-point top-royalty-rate threshold, and flag which single metric is costing the most points.",
+        "Apply the example weights and identify which metric contributes the largest weighted shortfall.",
       mode: "diagnostic",
       conceptsCovered: ["Scoring the Brand Strength Index across five weighted metrics"],
       steps: [
@@ -1983,34 +1983,34 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring the Brand Strength Index across five weighted metrics",
           lessonAnchor: "the-brand-strength-index-bsi",
           theoryRecap:
-            "The lesson's BSI table weights five metrics: Familiarity (20%), Consideration (20%), Preference (20%), Loyalty (25%), and Advocacy (15%). A score above 75 pushes the royalty rate to the sector ceiling; below 40 compresses it below the floor.",
+            "The lesson's example scorecard assigns 20% each to familiarity, consideration and preference, 25% to loyalty and 15% to advocacy. These weights are for this exercise.",
           question:
-            "Snowflake's raw BSI sub-scores came back as Familiarity 82, Consideration 79, Preference 68, Loyalty 61, Advocacy 74. What is the weighted BSI, which royalty band does it land in, and which metric is dragging it down the most?",
+            "Hypothetical scores are familiarity 82, consideration 79, preference 68, loyalty 61 and advocacy 74. What is the weighted score and which metric has the largest weighted shortfall?",
           toolName: "Google Sheets",
           where: "Build a five-row table with metric, raw score, weight, and weighted contribution, then sum the contributions.",
           procedure: [
-            "List the five metrics with their raw scores and the lesson's fixed weights",
+            "List the five metrics and the example weights.",
             "Multiply each raw score by its weight to get the weighted contribution",
             "Sum the five weighted contributions to get the final BSI",
-            "Compare each raw score to the category's typical range to spot the biggest underperformer relative to the others",
+            "Compare each weighted contribution with the maximum contribution for that metric.",
           ],
           outputSample:
             "Familiarity: 82 x 20% = 16.4\nConsideration: 79 x 20% = 15.8\nPreference: 68 x 20% = 13.6\nLoyalty: 61 x 25% = 15.25\nAdvocacy: 74 x 15% = 11.1\nWeighted BSI = 72.15",
           healthy:
-            "The weighted BSI lands close to but below 75, and the audit correctly names Loyalty as the largest drag both because its raw score (61) is the lowest and because it carries the heaviest weight (25%).",
+            "The weighted result is 72.15. Loyalty contributes the largest weighted shortfall from 100 in this example.",
           unhealthy:
             "Treating Familiarity as the concern because it 'sounds important,' when the raw data shows Familiarity is the strongest metric at 82, or averaging the five raw scores unweighted (72.8) instead of applying the weights.",
           interpret:
-            "At 72.15, Snowflake sits just under the 75-point top-royalty-rate threshold. Loyalty is both the lowest raw score and the highest-weighted metric, so it has an outsized effect on the final number, closing even a 5-point gap there would likely clear the threshold.",
+            "A five-point improvement in loyalty would add 1.25 points to the weighted score.",
           soWhat: [
             {
-              symptom: "Weighted BSI sits within 5 points of the 75 threshold",
+              symptom: "The largest weighted shortfall is in loyalty",
               action: "Prioritize research into the lowest-scoring, highest-weighted metric before the next survey wave",
               effort: "half day",
             },
             {
               symptom: "BSI calculated as a simple average instead of weighted",
-              action: "Rebuild the scorecard with the lesson's fixed weights before presenting to finance",
+              action: "Rebuild the scorecard with the exercise weights before presenting to finance",
               effort: "5 min",
             },
           ],
@@ -2030,12 +2030,12 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A completed weighted BSI scorecard with the final score, the royalty-band determination, and a one-line note identifying the biggest drag metric.",
+        "A weighted scorecard with its final score and an explanation of the largest weighted shortfall.",
       sampleOutput:
-        "Grab Holdings BSI scorecard (excerpt)\n\nFamiliarity 74 x 20% = 14.8\nConsideration 58 x 20% = 11.6\nPreference 55 x 20% = 11.0\nLoyalty 49 x 25% = 12.25\nAdvocacy 62 x 15% = 9.3\nWeighted BSI = 58.95, mid-band, below the 75 ceiling and above the 40 floor. Loyalty is the biggest drag at 49.",
+        "Hypothetical Grab scorecard\nFamiliarity 74 × 20% = 14.8\nConsideration 58 × 20% = 11.6\nPreference 55 × 20% = 11.0\nLoyalty 49 × 25% = 12.25\nAdvocacy 62 × 15% = 9.3\nWeighted score: 58.95. Loyalty has the largest weighted shortfall.",
       successCriteria: [
         "Uses the correct fixed weights (20/20/20/25/15), not an unweighted average",
-        "Correctly determines whether the score clears 75 or falls below 40",
+        "Correctly calculates the weighted score and identifies the largest weighted shortfall",
         "Identifies the metric with the largest combined effect of low score and high weight, not just the lowest raw number",
       ],
       portfolioReady: true,
@@ -2067,20 +2067,20 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson's royalty-relief method forecasts branded revenue, applies a sector royalty rate adjusted by the BSI score, then discounts the resulting royalty stream to present value.",
           question:
-            "Grab's super-app segment projects $2.1B in branded revenue next year. The consumer-tech sector royalty range is 3-6%, and Grab's current BSI is 71. What royalty rate applies, and what is the undiscounted annual brand earnings figure?",
+            "In this hypothetical forecast, branded revenue is $2.1 billion, the comparable royalty range is 3–6% and BSI is 71. Estimate the rate and annual royalties before tax and discounting.",
           toolName: "Google Sheets",
-          where: "Build a simple royalty calculator: revenue x royalty rate = annual brand earnings, with the rate chosen based on the BSI band.",
+          where: "Build a royalty calculator with a score, rate range and branded revenue.",
           procedure: [
-            "Confirm the BSI band: 71 is below the 75 ceiling but well above the 40 floor, so the rate lands mid-to-upper range, not at the sector ceiling",
-            "Select a royalty rate within the 3-6% range reflecting a BSI just under the top threshold (e.g. 5%)",
+            "Apply the BSI as a fraction of the comparable range.",
+            "Calculate 3% + 0.71 × (6% − 3%) = 5.13%.",
             "Multiply $2.1B revenue by the selected rate to get annual brand earnings before discounting",
           ],
           outputSample:
-            "BSI: 71 (below 75 ceiling, upper-mid band)\nSelected royalty rate: 5% of the 3-6% sector range\nAnnual brand earnings = $2.1B x 5% = $105M (pre-discount)",
+            "BSI: 71\nRoyalty rate: 5.13%\nAnnual royalty savings before tax and discounting: $2.1B × 5.13% = $107.73M",
           healthy:
-            "The selected rate reflects the BSI band honestly, a 71 score justifies a rate near but not at the top of the range, not the full 6% ceiling reserved for scores above 75.",
+            "The estimated rate uses linear interpolation across the assumed comparable range.",
           unhealthy:
-            "Applying the sector ceiling rate (6%) regardless of the BSI score, which overstates the valuation and misrepresents what the consumer data actually supports.",
+            "Using a 6% rate without applying the score would overstate the exercise's estimated royalties.",
           interpret:
             "A BSI of 71 earns a strong but not maximum royalty rate. The valuation output is only as credible as the honesty of this rate selection, this is the step most likely to get fudged under pressure to hit a target number.",
           soWhat: [
@@ -2097,24 +2097,24 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting equity decay after a crisis",
           lessonAnchor: "brand-equity-decay-the-three-mechanisms",
           theoryRecap:
-            "The lesson identifies three equity-decay mechanisms after a crisis, social amplification, substitution availability, and earned media compounding, and notes equity can collapse in 24 hours but takes two to three years to fully recover.",
+            "The lesson describes possible amplification, substitution and recurring coverage. The actual trust effects and recovery time require measurement.",
           question:
-            "Finance wants a stress-test: if a service outage drops Grab's BSI from 71 to 52 (a 19-point fall, still above the 40 floor), how does the royalty rate and resulting valuation change?",
+            "Stress-test the hypothetical scenario at BSI 52. Estimate the revised royalty rate and change to one year of royalty savings.",
           toolName: "Google Sheets",
           where: "Rerun the same royalty calculator with the stressed BSI score and a correspondingly lower rate.",
           procedure: [
-            "Re-map the stressed BSI of 52 to a lower point in the 3-6% sector range (e.g. 3.5%, closer to the floor)",
-            "Recalculate annual brand earnings at $2.1B x 3.5%",
+            "Calculate 3% + 0.52 × (6% − 3%) = 4.56%.",
+            "Calculate annual royalty savings at $2.1B × 4.56%.",
             "State the dollar and percentage difference versus the base case",
           ],
           outputSample:
-            "Stressed BSI: 52 (well below 71, still above the 40 floor)\nStressed royalty rate: 3.5%\nStressed annual brand earnings = $2.1B x 3.5% = $73.5M\nDelta vs. base case: -$31.5M, a 30% drop in annual brand earnings from a 19-point BSI fall",
+            "Stressed BSI: 52\nRoyalty rate: 4.56%\nAnnual royalty savings: $95.76M\nDifference from base case: −$11.97M, about 11.1% lower.",
           healthy:
             "The forecast shows a meaningful but proportionate valuation drop tied directly to the BSI fall, giving finance a real number to plan a contingency reserve or crisis-communications budget around.",
           unhealthy:
             "Presenting only the base case to finance and leaving the crisis scenario as a vague verbal caveat instead of a modeled number.",
           interpret:
-            "A 19-point BSI drop translates to a 30% cut in annual brand earnings in this model, that is the kind of concrete, board-legible number the lesson says CFOs actually respond to, not a qualitative warning about reputational risk.",
+            "Hold revenue and other assumptions fixed. The modeled decline shows the sensitivity of annual royalties to the change in the exercise score.",
           soWhat: [
             {
               symptom: "Leadership treats brand-crisis risk as unquantified",
@@ -2140,15 +2140,15 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A two-scenario royalty-relief valuation summary (base case and crisis-stressed case) with the BSI, royalty rate, and resulting annual brand earnings for each.",
       sampleOutput:
-        "Zendesk royalty-relief scenario summary (excerpt)\n\nBase case: BSI 68, rate 4.5% of a 3-7% SaaS sector range, revenue $1.3B, annual brand earnings $58.5M.\nCrisis case: BSI drops to 45 after a data-security incident, rate falls to 3.2%, annual brand earnings $41.6M, a 29% decline.",
+        "Hypothetical example\nBase case: BSI 68, rate 5.72% in assumed range of 3–7%, annual revenue $1.3B, royalties $74.36M.\nStress case: BSI 45, rate 4.8%, annual royalties $62.4M, about 16.1% lower.",
       successCriteria: [
-        "Royalty rate selection in both scenarios is justified by the BSI band, not picked arbitrarily",
+        "Applies the score consistently within the assumed comparable royalty range",
         "Crisis scenario recalculates from the stressed BSI, not just an assumed percentage cut",
         "States the dollar and percentage delta between base and stressed cases explicitly",
       ],
       portfolioReady: true,
       stretch:
-        "Add a third scenario modeling the 2-3 year recovery timeline the lesson describes, and forecast at what point the BSI, and therefore the valuation, returns to the base case.",
+        "Add a third scenario with a stated recovery assumption and rerun the same royalty calculation.",
     },
   ],
 
@@ -2663,49 +2663,49 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
       id: "predict-before-you-peek-ai-visibility-stats",
       tier: "core",
       archetype: "forecast",
-      title: "Predict Before You Peek: Calibrating on 2025's AI-Visibility Research",
+      title: "Predict Before You Peek: Which Source Gets Cited?",
       timeEstimate: "35 minutes",
       timeMinutes: 35,
       objective:
-        "Predict the size of two real, measured AI-visibility effects before revealing the actual research numbers, then use the gap between your guess and reality to calibrate how much brand-content investment actually moves AI citation.",
+        "Predict two citation rates, compare your forecast with a simulated result and recommend a small experiment.",
       companyId: "coinbase",
       scenario:
-        "You're presenting a content-budget shift to Coinbase's marketing leadership, moving spend from paid performance toward citation-worthy content. Before you present, you want to know if your own intuition about what actually moves AI visibility is calibrated.",
+        "Imagine presenting a budget request at Coinbase. You want to find out whether a page with a statistic or a page with a quotation gets cited more often for the same questions.",
       brief:
-        "Write down your prediction for each stat before revealing it, then compare, then translate the real numbers into one budget-shift recommendation.",
+        "Write your forecasts before reading the example results. Explain the difference and propose a follow-up test.",
       mode: "calibration",
       conceptsCovered: [
-        "Statistics and quotations increase AI visibility",
-        "Community content compounds LLM equity",
+        "Compare citation rates in a simulated experiment",
+        "Test the case for a community budget",
       ],
       steps: [
         {
           stepId: "step-1-predict-stat-lift",
-          concept: "Statistics and quotations increase AI visibility",
+          concept: "Compare citation rates in a simulated experiment",
           lessonAnchor: "byron-sharp-in-the-ai-index",
           theoryRecap:
-            "The lesson states that adding statistics to content increases AI visibility by a measured percentage, and adding direct quotations boosts it by a larger measured percentage, per 2025 research cited in the lesson.",
+            "A citation rate measures the share of sampled answers that link to the page. Use the same prompt list and model for each comparison. Results can vary between runs.",
           question:
-            "Before looking back at the lesson: do you predict adding statistics or adding direct quotations produces the bigger AI-visibility lift, and by roughly how many percentage points each?",
+            "For each page, how many of 100 answers do you expect to cite it? Write down your predictions before opening the example.",
           toolName: "Google Docs",
-          where: "Open a blank Google Doc and write your two numeric predictions before scrolling back to the lesson.",
+          where: "Record two predictions in a blank document.",
           procedure: [
-            "Write your predicted percentage lift for adding statistics to content",
-            "Write your predicted percentage lift for adding direct quotations to content",
-            "Only after both are written, check the lesson's actual figures (22% for statistics, 37% for quotations) and record the gap",
+            "Predict how many answers will cite the page with statistics.",
+            "Predict the count for the page with quotations.",
+            "Reveal the simulated counts below and calculate each forecast error in percentage points.",
           ],
           outputSample:
-            "MY PREDICTION: statistics +15%, quotations +20%\nACTUAL (per lesson): statistics +22%, quotations +37%\nGAP: underestimated both, and underestimated quotations by more than double my guess for statistics",
+            "Prediction per 100 answers: statistics 15, quotations 20. Simulated results: statistics 22, quotations 37. The forecasts fell short by 7 and 17 percentage points respectively.",
           healthy:
-            "A prediction within roughly 10 points of the real figures, and correctly guessing which lever (quotations) is bigger.",
+            "You report both errors and explain what would change your prediction on a second run.",
           unhealthy:
-            "Guessing statistics as the bigger lever, which is the more common intuitive mistake since numbers feel more 'objective' than quotes.",
+            "You declare one format universally better based on these simulated counts.",
           interpret:
-            "Direct quotations outperforming raw statistics is counterintuitive if you assume AI models weight numeric precision most heavily. In practice, a quotable, attributable sentence is easier for a model to lift into an answer verbatim.",
+            "The quotation page received more citations in this example. Repeat the comparison with other questions and pages before recommending a change in format.",
           soWhat: [
             {
               symptom: "Content briefs ask writers to 'add data' but never ask for a quotable, attributable line",
-              action: "Add a required 'quotable sentence' field to the content brief template, not just a stats requirement",
+              action: "Ask the writer to record a source for each statistic and quotation and explain why it helps the reader.",
               effort: "5 min",
             },
           ],
@@ -2713,30 +2713,30 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-community-content-budget-case",
-          concept: "Community content compounds LLM equity",
+          concept: "Test the case for a community budget",
           lessonAnchor: "the-3-brand-building-moves-that-matter-in-2026",
           theoryRecap:
-            "The lesson's Move 3 argues that community-generated content, forum threads, a Slack group, a subreddit, compounds because every post becomes an ongoing training signal for the next model generation, unlike a one-time blog post.",
+            "Public community answers can help customers and provide material for a searchable support library. Track actual visits and citations. You cannot assume that a model will train on a post.",
           question:
-            "Given that most marketers still allocate close to 70% of spend to performance channels per the lesson, write a two-sentence case for leadership on why a small, recurring community-content budget line is worth adding this quarter.",
+            "Write a two-sentence case for a limited community-content pilot with a decision date and a measurable outcome.",
           toolName: "Google Docs",
           where: "Continue in the same Google Doc, add a short recommendation section.",
           procedure: [
-            "State the current allocation problem in one sentence (most budget chases clicks that are shrinking as AI answers replace search)",
-            "State the community-content case in one sentence, tying it to the compounding mechanic from the lesson, not just 'engagement'",
+            "Name a recurring customer question that current content fails to answer.",
+            "Explain how you will measure the usefulness of the answers and decide whether to continue.",
           ],
           outputSample:
-            "Nearly 70% of our spend still targets clicks that a growing share of buyers never make. Investing even a small recurring budget in community, a moderated subreddit or user forum, creates human-authored mentions that compound with every future model training cycle, unlike a blog post that only exists once.",
+            "Customers repeatedly ask how to export account history. Fund a four-week series of public answers and compare repeat support requests and qualified referral visits with the previous four weeks.",
           healthy:
-            "The recommendation names the specific compounding mechanic (training signal for future models) rather than a generic 'community is good' argument.",
+            "The proposal identifies an audience, a question, a cost limit and an outcome.",
           unhealthy:
-            "A recommendation that describes community content as good for 'engagement' or 'brand love' without connecting it to the AI-citation mechanism the lesson actually explains.",
+            "The proposal promises AI visibility without a measurement plan.",
           interpret:
-            "Leadership will fund what they understand the mechanism for. 'It compounds because every post is a future training signal' is a specific, defensible budget argument; 'community builds brand love' is not.",
+            "The team can observe referrals and support requests. It usually cannot tell whether a model used a particular post for training.",
           soWhat: [
             {
               symptom: "Budget proposals for community content get deprioritized against performance channels with clearer immediate ROI",
-              action: "Reframe the pitch around the compounding training-signal mechanic, not soft engagement metrics",
+              action: "Propose a pilot with a fixed budget and an outcome the team can observe.",
               effort: "5 min",
             },
           ],
@@ -2756,13 +2756,13 @@ export const BRAND_STRATEGY_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A recorded prediction-versus-actual comparison for the statistics/quotation lift, plus a two-sentence budget-shift recommendation grounded in the community-content compounding mechanic.",
+        "Two forecasts, their errors against the simulated citation counts and a two-sentence pilot recommendation.",
       sampleOutput:
-        "ThredUp calibration doc (excerpt)\n\nMY PREDICTION: statistics +25%, quotations +25%\nACTUAL: statistics +22%, quotations +37%\nGAP: overestimated statistics slightly, significantly underestimated quotations\n\nBudget case: Nearly 70% of spend still chases clicks fewer buyers make. A small recurring community-content line compounds because every user post becomes a training signal for the next model generation.",
+        "Sample forecast: 25 citations each per 100 answers. The simulated counts were 22 and 37, so the first forecast was 3 points high and the second was 12 points low. Test more prompts before changing the budget.",
       successCriteria: [
-        "Prediction recorded in writing before the actual figures were checked",
-        "Gap between prediction and actual figures explicitly stated",
-        "Budget recommendation names the compounding training-signal mechanic, not a generic engagement argument",
+        "Predictions recorded before the simulated counts were revealed",
+        "Both forecast errors stated in percentage points",
+        "Budget recommendation includes a measurable outcome and a review date",
       ],
       portfolioReady: true,
     },

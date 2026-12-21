@@ -22,7 +22,7 @@ That means the entire measurement toolkit has to shift, from rank position to pr
   why="HubSpot's SEO team needed to know whether a traffic decline on a subsection of blog keywords came from losing rank position or from something AI-specific, since the two require completely different fixes."
   what="Compared keyword-level ranking data against AI Overview appearance data for the same keyword set, instead of reading rank position alone."
   benefit="Found that 46.7% of the affected keyword subset had simultaneously lost ranking position AND gained an AI Overview, meaning classic rank tracking alone could not isolate which factor actually caused the traffic drop."
-  timeframe="2025 analysis, alongside a rise from under 10% to nearly 50% of HubSpot's ranking keywords showing an AI Overview"
+  timeframe="HubSpot keyword analysis following a Google update"
   date="2025"
   source="https://blog.hubspot.com/marketing/is-ai-killing-web-traffic"
 />
@@ -31,7 +31,6 @@ That means the entire measurement toolkit has to shift, from rank position to pr
 
 - Citation rate measures the percent of a defined prompt set where an AI engine links to your content, share of voice measures your mentions relative to competitors
 - Different AI models mention brands at very different baseline rates, so raw citation counts must be normalized per model, not compared directly
-- GA4 added a native "AI Assistant" channel in 2026, but it only recognizes ChatGPT, Gemini, and Claude, Perplexity and Copilot still need a manual custom channel group
 - A citation is not automatically positive, sentiment tracking is what turns a raw mention count into something you can actually act on
 - AI answers are non-deterministic, always measure on a rolling window across repeated prompts, never trust a single query's result
 
@@ -47,18 +46,14 @@ That means the entire measurement toolkit has to shift, from rank position to pr
 
 ### Brand Mention Tracking Across Models
 
-Different models mention brands at wildly different baseline rates. One large-scale 2025 analysis found Claude mentioned some brand in over 97% of relevant responses, while Google AI Overviews did so in under half. Comparing your raw citation count across models without accounting for this baseline leads to the wrong conclusion about where you are actually winning or losing ground.
-
-<Callout type="warning">
-**Normalize before you compare.** If you get cited by Claude in 40% of your test prompts but only 10% by Google AI Overviews, that does not necessarily mean Claude likes you more, it might just mean Claude cites more brands overall for every query type. Always compare your rate against that model's own baseline mention rate for the category, not against your rate on a different model.
-</Callout>
+Compare the same prompt panel over time within each product. Record which attempts show an answer, a brand mention or a link. Report each product’s baseline and preserve the raw counts.
 
 ### Don't Confuse a Tactic with the Cause of a Citation
 
-Measuring citation rate is only useful if you can tell what actually moved it. A rigorous 2026 Ahrefs study tracked 1,885 pages that added JSON-LD schema markup against 4,000 matched control pages that didn't, using a difference-in-differences design specifically to strip out platform-wide trends.
+Measuring citation rate is only useful if you can tell what actually moved it. A [2026 Ahrefs observational study](https://ahrefs.com/blog/schema-ai-citations/) tracked 1,885 pages that added JSON-LD schema markup against 4,000 matched control pages that didn't, using a difference-in-differences design to estimate the change relative to a matching comparison group.
 
 <Callout type="example">
-**The result contradicted a popular assumption.** Adding schema moved AI Mode citations by +2.4% and ChatGPT citations by +2.2%, both statistically indistinguishable from zero across thousands of tracked pages. Google AI Overview citations actually fell 4.6%, a real decline. The lesson isn't "schema is useless", it's that a single before-and-after number on your own site proves nothing without a control group, since page-level and platform-wide swings can easily look like a tactic working when they aren't related at all.
+**The result contradicted a popular assumption.** Adding schema moved AI Mode citations by +2.4% and ChatGPT citations by +2.2%, both statistically indistinguishable from zero across thousands of tracked pages. AI Overview citations fell 4.6% relative to matched controls. Ahrefs did not identify why. The lesson isn't "schema is useless", it's that a single before-and-after number on your own site proves nothing without a control group, since page-level and platform-wide swings can easily look like a tactic working when they aren't related at all.
 </Callout>
 
 ### Classic KPI vs. AI-Search KPI
@@ -69,11 +64,11 @@ Measuring citation rate is only useful if you can tell what actually moved it. A
 | How much of the SERP do I own vs. competitors? | Share of impressions | How much of the conversation do I own vs. competitors? | Share of voice |
 | How many clicks did this page get? | Organic CTR | How many attributable sessions came from an AI platform? | AI-referral sessions (GA4) |
 | Is my listing accurate and appealing? | SERP snippet / rich result | Is the AI's summary of me accurate and favorable? | Sentiment score |
-| Is my page indexed and crawlable? | Search Console coverage | Can AI crawlers even reach the page? | Bot-access log audit (GPTBot, ClaudeBot, PerplexityBot) |
+| Is my page indexed and crawlable? | Search Console coverage | Can the relevant search crawler reach the page? | Bot-access log audit (OAI-SearchBot, Claude-SearchBot, PerplexityBot) |
 
 ## AI-Referral Traffic in GA4
 
-GA4 added a native "AI Assistant" channel to its Default Channel Group in 2026, automatically tagging sessions from a recognized AI domain with `medium: ai-assistant`. This is the first real first-party proof point most teams get that [AI search](/learn/seo/seo-for-ai-platforms) sends attributable traffic, before this existed, that traffic was invisibly bucketed as generic Referral or Direct.
+[Google’s default channel documentation](https://support.google.com/analytics/answer/9756891) describes the AI Assistant channel for recognized referrers, including Copilot. It excludes AI Overviews and AI Mode. GA4 sets the medium to ai-assistant when a referrer matches its list.
 
 <InAction
   concept="AI-Referral Traffic in GA4"
@@ -87,51 +82,25 @@ GA4 added a native "AI Assistant" channel to its Default Channel Group in 2026, 
   source="https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/"
 />
 
-**The gap:** the native channel only recognizes ChatGPT, Gemini, and Claude. Perplexity and Copilot referrals still fall into generic Referral unless you build your own custom channel group.
-
-<VerticalFlow
-  title="Finding AI referrals in GA4"
-  icon="ChartColumn"
-  nodes={{
-    "A": "Reports > Acquisition > Traffic acquisition",
-    "B": "Check for native AI Assistant row",
-    "C": "Build custom channel group for perplexity.ai, copilot.microsoft.com",
-    "D": "Spot-check Session source for each AI domain manually",
-    "E": "Tag content links with UTMs so AI-cited clicks are attributable"
-  }}
-  edges={[
-    ["A","B"],
-    ["B","C"],
-    ["C","D"],
-    ["D","E"]
-  ]}
-/>
-
-1. Go to **Reports > Acquisition > Traffic acquisition**, set the primary dimension to Session default channel group, and check whether an "AI Assistant" row already appears.
-2. Build a **custom channel group** under Admin > Data display > Channel groups, explicitly bucketing `perplexity.ai`, `chatgpt.com`, `gemini.google.com`, and `copilot.microsoft.com` as sources.
-3. Spot-check today's volume via **Traffic acquisition > Session source**, searching each AI domain manually while the custom group backfills historical data.
-4. **Tag links inside content** that an AI answer might quote with UTM parameters, so a click-through from a cited passage is attributable end-to-end into your CRM.
+1. In Traffic acquisition, check the session-level AI Assistant channel.
+2. Compare its counts with the observed Session source values for the same date range. Referrers may be missing.
+3. Use [custom channel groups](https://support.google.com/analytics/answer/13051316) for an additional view when you need a documented list of sources. GA4 applies custom groups in reporting and they can be used retroactively.
+4. Use campaign parameters on links you control. A citation can link to an untagged URL and may never produce a session.
 
 ## Sentiment: The Layer Citation Rate Alone Misses
 
-A citation can still be a negative mention. One large 2025 analysis across 1.8 million brand-mentioning AI responses found the overwhelming majority were neutral, with only a small negative share, meaning most AI brand mentions are simply factual. That makes any negative-sentiment result disproportionately worth investigating, since it is rare enough to signal a real problem rather than noise.
+Inspect the sentence containing each mention. Record whether it describes the product accurately and where it links.
 
-<Callout type="example">
-**Worked example: a citation that was actually a warning sign**
-
-A financial services company was thrilled to discover ChatGPT cited their comparison page for "best budgeting apps." On closer reading, the AI's summary paraphrased their own content to say the product "lacks features competitors offer standard," a factually accurate but unflattering framing pulled directly from an honest limitations section on the page.
-
-The fix was not to hide the limitations, since AI systems reward candor and E-E-A-T. Instead, the team added a "who this is and is not right for" framing near the limitations, giving the AI a more balanced sentence to lift instead of the most negative one available on the page.
-</Callout>
+Suppose an answer includes your budgeting app but says it lacks a feature customers expect. Check the claim against the current comparison page and product documentation. Make the limitations and intended customer clear to readers and monitor later answers.
 
 ## Proxy Metrics When You Cannot Afford a Paid Tool
 
 Dedicated AI-visibility platforms (Profound, Peec AI, Otterly.AI, Semrush's AI toolkit, and similar) automate most of this, but a few free proxies work as a stopgap.
 
-- **[Branded search](/learn/seo/brand-serp-control) volume trend** in Search Console or GA4, since AI answer exposure often drives a "let me look this up directly" branded search afterward.
-- **Direct and unattributed traffic upticks** correlated with a specific content publish date, a rough proxy for zero-click AI exposure that never generates a referral.
-- **Server log audits** confirming GPTBot, PerplexityBot, ClaudeBot, and Google-Extended can actually reach your key pages, since no citation is possible if the crawler is blocked in the first place.
-- **A manual weekly prompt panel**, the same 20 to 30 question spreadsheet from earlier, run by hand, free but genuinely time-boxed.
+- **[Branded search](/learn/seo/brand-serp-control) volume trend** in Search Console or GA4, as separate context. This measure does not identify the discovery channel.
+- **Direct and unattributed traffic upticks** correlated with a specific content publish date, a diagnostic signal that could have many causes.
+- **Server log audits** showing whether the relevant search crawler reached key pages. Check [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) or [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) for the matching search agent. Google-Extended is a separate product token, so a dedicated visit does not appear in logs.
+- **A manual weekly prompt panel**, the same 20 to 30 question spreadsheet from earlier, run by hand, free but genuinely time-boxed. [How to measure your brand's visibility in AI search](/blog/measure-ai-search-visibility) shows how to set one up and report the results.
 
 <Callout type="success">
 **None of these proxies are as clean as a direct citation report, but together they give a real signal.** Teams that cannot yet justify a paid AI-visibility subscription can still build a defensible, if rougher, picture of where they stand.
@@ -140,6 +109,20 @@ Dedicated AI-visibility platforms (Profound, Peec AI, Otterly.AI, Semrush's AI t
 ## The One-Line Takeaway
 
 **Classic rank tracking answers "where do I sit," AI search visibility has to answer "do I show up, how much of the conversation do I own, and is the mention actually helping," track citation rate, share of voice, AI-referral traffic, and sentiment together, on a rolling window, never off a single prompt run.**
+
+## Frequently Asked Questions
+
+### What is the difference between a mention and a citation?
+
+A mention names a brand or product. A citation links to a source in the response.
+
+### Does the AI Assistant channel include AI Overviews?
+
+Google excludes AI Overviews and AI Mode from that channel. The channel includes traffic with recognized assistant referrers.
+
+### How do I compare citation rates across weeks?
+
+Use a consistent set of prompts and settings, record successful attempts and specify the denominator for the citation rate.
 
 <ResourceList resources={[
   {

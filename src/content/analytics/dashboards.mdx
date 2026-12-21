@@ -11,7 +11,7 @@ Most marketing dashboards are graveyards. Forty tiles, three filters, and nobody
 ## Quick Summary
 
 - A good marketing dashboard answers 5-7 recurring questions with live data, nothing more.
-- 72% of marketers export dashboard data to Excel when the dashboard fails them. Your goal is to make that unnecessary.
+- Identify the decisions users make before choosing charts or filters.
 - Build two separate dashboards: one for executives (revenue, ROI, pacing) and one for operators (channel details, creatives, conversion rates).
 - Every chart must map to a pre-written decision. If you cannot complete "if this number does X, we will do Y," cut the chart.
 - Trust beats sophistication. Stale data and undefined metrics kill dashboards faster than bad design.
@@ -25,24 +25,12 @@ Think of it like a car's instrument cluster. Your speedometer, fuel gauge, and e
 In tools like Looker Studio (formerly Google Data Studio), Tableau, or Power BI, you connect data sources (like Google Analytics 4, Meta Ads, your CRM) and build visual summaries on top. The tool does the math. You make the decisions.
 
 <Callout type="info">
-Looker Studio is 100% free from Google. It connects to GA4, Google Ads, Search Console, and hundreds of other sources via free connectors. It is the best starting point for any marketer learning dashboards.
+[Google renamed Looker Studio to Data Studio in April 2026](https://docs.cloud.google.com/data-studio/welcome). Choose connectors based on required data, refresh cadence, access and costs.
 </Callout>
 
 ## Why This Skill Matters (With Real Numbers)
 
-The [marketing analytics](/learn/analytics/analytics-101) market hit $7.12 billion in 2025 and is forecast to reach $14.55 billion by 2031, growing at 12.65% per year. AI-driven analytics adoption jumped from 31% of organizations in 2024 to 56% in 2025, and is projected to hit 78% by 2028.
-
-But here is the trust gap: 87% of marketers say data-driven decisions are critical. Only 32% actually trust their data. The result? Most dashboards become "definition fights" in meetings instead of decision tools.
-
-Key stats that explain the opportunity:
-
-- Companies using effective dashboards make decisions **5x faster** than competitors
-- Effective dashboards cut reporting time by **80%**
-- **72% of users regularly export data to Excel** when their dashboard fails to answer their question
-- **40% of users rate their dashboards 3 out of 5 or lower**
-- Most marketing dashboards fail within **90 days**: not because of bad data, but because nobody opens them
-
-**ASUS** unified marketing data across all global regions using a centralized dashboard setup and now saves **90 hours per week** on manual reporting, work that used to take days now takes minutes. **Admiral Media** moved from weekly reporting cycles to real-time reporting and saves **35-40 hours per week** via automation.
+A dashboard helps when a specific team can answer a recurring decision from the same definitions and review period. Test it with a real question from that team.
 
 ## The Two Types of Dashboards You Need
 
@@ -127,7 +115,7 @@ Before you open Looker Studio, write this sentence for every chart you plan to b
 
 Example: "If CAC from Meta exceeds $95, we will pause broad audience campaigns and shift budget to retargeting."
 
-If you cannot finish the sentence, the chart does not belong on the dashboard. This rule alone eliminates 60% of the clutter in most dashboards.
+If you cannot finish the sentence, review whether the chart belongs on the main dashboard.
 
 ### Step 2: Pick Your 5-7 Core Metrics
 
@@ -152,7 +140,7 @@ MQL = Marketing Qualified Lead (a lead that meets your scoring criteria). SQL = 
   where="FIFCO's in-house marketing agency, unifying campaign and spend data across 50+ brands and multiple countries into one reporting layer"
   why="Before automating the data layer, analysts spent weeks each month manually pulling exports from dozens of separate country- and brand-level ad accounts just to assemble one report"
   what="Connected every regional ad platform into Looker Studio via Supermetrics so campaign data across all brands flowed into a single automatically refreshed dashboard instead of manual CSV pulls"
-  benefit="Saved over 160 hours of data-ingestion work a month and eliminated roughly $70,000 a year in compensation and tax costs tied to manual reporting"
+  benefit="Supermetrics reports that FIFCO saved over 160 hours per month on data ingestion and $70,000 in compensation and taxes."
   timeframe="ongoing, reported in a 2024-2025 customer case study"
   date="2024"
   source="https://supermetrics.com/case-studies/fifco"
@@ -165,7 +153,7 @@ In Looker Studio, click "Add data" and connect:
 - Your CRM (HubSpot, Salesforce) for pipeline and revenue data
 
 <Callout type="warning">
-The biggest dashboard mistake is treating all your numbers as equally fresh. Google Ads data updates hourly. CRM pipeline data might only sync nightly. Always show a "last updated" timestamp next to every major metric. Stale data displayed without a warning destroys credibility. 67% of marketers lose confidence in analytics when dashboards show stale data.
+Show each data source’s refresh time. Explain how to interpret a metric when a source is delayed.
 </Callout>
 
 ### Step 4: Design for 5 Seconds
@@ -177,7 +165,7 @@ Research shows dashboards must communicate their main message in under 5 seconds
 3. **Third row:** Breakdown charts (by channel, by audience, by campaign)
 4. **Bottom:** Tables for sorting and drilling down
 
-Limit your color palette to 2-3 colors. Use green for "on track," red for "off track," and one accent color for highlighted numbers. Test with 8% of your users in mind, that is the share of people with some form of color blindness.
+Use text labels or icons alongside color so users can identify status without distinguishing colors.
 
 ### Step 5: Add Context to Every Number
 
@@ -188,7 +176,7 @@ A number without context is meaningless. Instead of showing "CAC: $67," show:
 That single line tells three stories: the absolute value, the trend, and the performance vs. goal. Add a tooltip explaining how the metric is calculated (for example, "CAC = Total marketing spend / New customers acquired, last 30 days").
 
 <Callout type="example">
-HubSpot's internal marketing team replaced a 30-tab reporting deck with a single Looker dashboard tracking four metrics: pipeline sourced, pipeline influenced, CAC payback period, and channel ROAS. The result, per their 2024 State of Marketing report, was a measurable shift in meeting time, from "what is the number?" to "what do we do about it?" High-performing marketing teams are 1.7x more likely to use a unified analytics platform than their lower-performing peers.
+In a practice example, a team replaces separate weekly decks with a shared scorecard and checks whether meetings spend less time reconciling figures.
 </Callout>
 
 ## Choosing the Right Tool
@@ -225,12 +213,12 @@ HubSpot's internal marketing team replaced a 30-tab reporting deck with a single
 | Tool | Cost | Best For |
 |---|---|---|
 | Looker Studio | Free | Any marketer starting out |
-| Power BI | $10-20/user/month | Teams already using Microsoft |
-| Tableau | $15-70/user/month | Best-in-class visualizations |
-| Databox | $47-249/month | Pre-built marketing templates |
-| Klipfolio | $100-800/month | Agencies managing multiple clients |
+| Power BI | Check plan and connector costs | Teams already using Microsoft |
+| Tableau | Check plan and connector costs | Visual exploration and reporting |
+| Databox | Check plan and connector costs | Marketing templates |
+| Klipfolio | Check plan and connector costs | Teams managing multiple dashboards |
 
-For 90% of marketers, Looker Studio is the right answer. It is free, connects to all major ad platforms and analytics tools, and produces professional outputs. Start there before paying for anything.
+Check connector coverage, cost and user access before choosing a tool.
 
 ## Common Mistakes That Kill Dashboards
 
@@ -238,7 +226,7 @@ For 90% of marketers, Looker Studio is the right answer. It is free, connects to
 - **No definitions:** If three people define "conversion" differently, every meeting becomes an argument. Put the formula in a tooltip on every KPI.
 - **Vanity metrics at the top:** Impressions and page views belong below the fold. CAC, ROAS, and pipeline belong at the top.
 - **No comparison anchor:** A number alone says nothing. Always show vs. previous period, vs. target, or vs. last year.
-- **Building without user input:** The B2B SaaS company that bumped dashboard adoption from 23% to 87% in two weeks did one thing: they interviewed five stakeholders before building a single chart.
+- **Building without user input.** Ask stakeholders to show you the questions they try to answer before selecting charts.
 - **The "set and forget" trap:** Dashboards that are not reviewed quarterly become the "dashboard graveyard", reports nobody opens. Schedule a 30-minute review every quarter to remove unused charts and add new decision questions.
 
 <Callout type="tip">
@@ -248,6 +236,20 @@ Name your campaigns consistently across every platform before you build any dash
 ## The One-Line Takeaway
 
 **A dashboard is not a data display, it is a decision machine, and every chart that does not trigger a specific action is dead weight slowing your team down.**
+
+## Frequently Asked Questions
+
+### What goes in an executive dashboard?
+
+Include the main outcomes, their targets, the reporting period and relevant context for decisions.
+
+### What is a useful data freshness label?
+
+Show when the metric was updated and which period it covers, especially when sources refresh at different intervals.
+
+### Is Looker Studio now Data Studio?
+
+Google restored the Data Studio name in April 2026. Existing report URLs redirect to the new domain.
 
 <ResourceList resources={[
   { title: "Marketing Dashboard Best Practices 2025 (Dataslayer)", url: "https://www.dataslayer.ai/blog/marketing-dashboard-best-practices-2025", type: "article", free: true },

@@ -6,25 +6,25 @@ export const lessonMeta = {
 
 # Product Analytics vs. Marketing Analytics
 
-To build a high-performing product-led growth engine, you must bridge the gap between traffic and usage. If your marketing and product teams look at separate data silos, you will waste budget acquiring users who never activate.
+To build a high-performing product-led growth engine, you must bridge the gap between traffic and usage. Compare what campaigns promise with what customers do after they sign up.
 
 ## Quick Summary
 
 - Marketing Analytics tracks top-of-funnel acquisition, focusing on traffic sources, campaigns, and conversions.
 - Product Analytics tracks behavioral events inside the application, focusing on activation, retention, and feature usage.
-- Product Qualified Leads (PQLs) are users who experience the core value of your product, making them ready for sales.
-- Integrating Google Analytics 4 (GA4) with Amplitude or Mixpanel allows you to connect an ad click to a product activation event.
+- Product Qualified Leads (PQLs) are users who experience the core value of your product, making them candidates for qualification under a rule you define.
+- Integrating Google Analytics 4 (GA4) with Amplitude or Mixpanel can help connect acquisition with product activity where a permitted common identifier and relevant events are available.
 - [Google’s GA4 BigQuery Export](https://support.google.com/analytics/answer/9358801) makes raw events available for analysis. To join them to product events, you still need a permitted shared identifier.
 
 ## Understanding the Analytic Divide
 
 [Marketing analytics](/learn/analytics/analytics-101) tools are built to measure sessions and attribution. They answer where your users come from and which campaign brought them to your page.
 
-Product analytics tools are built to measure users and events. They answer what your users do after they sign up and why they keep coming back.
+Product analytics tools are built to measure users and events. They help show what people do after signup and which behaviors are associated with returning.
 
 If you only use marketing tools, you cannot optimize for user value. You might see a campaign with a low Cost Per Lead (CPL) and think it is successful.
 
-However, product data might reveal that none of those leads ever invite a team member. You are paying to acquire users who churn immediately.
+However, product data might reveal that none of those leads ever invite a team member. Check other activation behaviors and the outcome window before deciding the campaign failed.
 
 Let us map how these two data streams combine in a modern data pipeline.
 
@@ -50,13 +50,13 @@ Let us map how these two data streams combine in a modern data pipeline.
   ]}
 />
 
-This pipeline allows you to trace a user from their first ad impression to their actual product usage. Let us look at how to define and score these leads.
+This pipeline can connect eligible acquisition and product events when a permitted identifier joins the records. Let us look at how to define and score these leads.
 
 ## Scoring Product Qualified Leads (PQLs)
 
 A Product Qualified Lead, or PQL, is a user who has completed specific actions inside your application. These actions show they have reached their 'aha moment' and are getting real value.
 
-For example, a PQL for Slack is an account that has sent 2,000 messages. A PQL for Zoom is a user who hosts their first 45-minute meeting.
+For a hypothetical scheduling tool, a qualification rule could flag an account after it publishes a scheduling link and books a meeting. Validate the rule against a later cohort.
 
 You cannot score PQLs using marketing metrics like email opens or page views. You must track product events like integrations connected or files uploaded.
 
@@ -66,7 +66,7 @@ To find your PQL triggers, perform a [cohort analysis](/learn/analytics/cohort-a
 
 Once you identify these events, assign them a point value. Combine this usage score with firmographic data from your CRM, such as company size and industry.
 
-When a user crosses your scoring threshold, trigger an alert for your sales team. This ensures sales only contacts prospects who are already active.
+When a user crosses your scoring threshold, trigger an alert for your sales team. Check contact permission and account eligibility before sending the alert.
 
 ## Worked Example 1 — Comparing Scheduling Campaigns
 
@@ -90,10 +90,10 @@ Compare subsequent paid conversion for accounts above and below that threshold. 
 
 - **Optimizing marketing campaigns for signups.** Signups are a vanity metric if users do not activate the product.
 - **Keeping product and marketing data siloed.** When teams use different databases, they cannot trace the full user journey.
-- **Scoring leads on email opens.** Email opens do not correlate with product adoption or long-term retention.
+- **Scoring leads on email opens.** Use observed product behaviors to construct the qualification rule.
 - **Failing to clean event names.** If your product events have messy naming conventions, your analytics reports will be incorrect.
-- **Contacting users too early.** Reaching out to signups before they experience product value increases sales rejection rates.
-- **Ignoring warehouse latency.** If your data takes 24 hours to sync, your sales team will contact leads after they have already gone cold.
+- **Contacting users too early.** Test timing against the buyer’s activity and preferences.
+- **Ignoring warehouse latency.** Measure the time from a qualifying event to the alert so sales knows whether the activity is recent.
 
 ## Key Takeaways
 
@@ -103,6 +103,20 @@ Compare subsequent paid conversion for accounts above and below that threshold. 
 - Export raw GA4 and product events to a central warehouse like BigQuery to unify the customer profile.
 - Optimize your marketing budgets for active users rather than cheap, low-intent signups.
 - Route PQL alerts to your sales team in real-time to capture prospect intent when it peaks.
+
+## Frequently Asked Questions
+
+### How does product analytics differ from marketing analytics?
+
+Marketing analytics helps explain how people reach you. Product analytics follows how they use the application and whether they return.
+
+### What is a product-qualified lead?
+
+A lead that meets a qualification rule based on observed product activity.
+
+### What do you need to join marketing and product data?
+
+Use a permitted shared identifier and the events needed for the comparison. Check for records you cannot match.
 
 <ResourceList resources={[
   { title: "Amplitude Product Analytics Certification Course", url: "https://academy.amplitude.com", type: "course", free: false },

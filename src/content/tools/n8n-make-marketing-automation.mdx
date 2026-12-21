@@ -1,48 +1,48 @@
 export const lessonMeta = {
   title: "n8n and Make: Advanced Marketing Automation Beyond Zapier",
   level: "Intermediate",
-  summary: "Why savvy marketing teams are moving from Zapier to n8n and Make, and the five workflows that prove it.",
+  summary: "Compare n8n, Make, and Zapier by workflow, billing, and operational needs. Build and test five marketing automations.",
 };
 
 ## The Zapier Ceiling Is Real
 
-Zapier built the automation habit for marketers. Simple two-step zaps, thousands of integrations, no code required, it was a genuine unlock. Then your stack got bigger, your workflows got branchy, and the task-based billing turned every clever automation into a surprise invoice.
+As workflows add branches and retries, their cost and maintenance can change. Compare what each platform counts and what the workflow needs before moving it.
 
-The problem is structural. Zapier charges per *task*, each action inside a workflow counts separately. A five-step zap that runs 10,000 times per month burns 50,000 tasks. Add a loop or a conditional branch and the math gets worse fast.
+[Zapier’s Classic Zap documentation](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) counts successful billable actions, with different rates for some products. A run with five actions billed at one task each uses five tasks. Repeating that run 10,000 times would use 50,000 tasks under those assumptions.
 
 <Callout type="info">
-n8n charges per workflow *execution*, not per step. A 20-node workflow that runs 10,000 times still counts as 10,000 executions, not 200,000 tasks. That single pricing shift is why technical marketing teams are migrating.
+[n8n’s plan page](https://n8n.io/pricing/) describes its listed plans in terms of workflow executions. A 20-node workflow with 10,000 counted executions uses 10,000 executions. Include hosting, model charges, concurrency, and limits when comparing costs.
 </Callout>
 
-The other gap: AI. Native AI nodes in Zapier remain an add-on layer bolted onto a platform built for linear triggers. n8n shipped 70+ LangChain-native AI nodes in its 2.0 release, including a full AI Agent node, LLM chains, and vector store connectors for RAG workflows. The architecture was built *for* AI from the start.
+Compare available workflow features directly. An AI node can propose a decision or draft, and your workflow can validate the result and require approval before taking an action.
 
 ---
 
-## n8n: The Open-Source Powerhouse
+## n8n: Hosted and self-hosted workflows
 
 <InAction
   concept="n8n workflow automation for marketing and content operations"
   companyName="Huel"
-  where="Huel's digital marketing and content team, via n8n Enterprise"
+  where="Huel’s internal automation program, using n8n Enterprise"
   why="Manual data pipelines and reporting across content and digital marketing were consuming days of an SEO manager's week"
-  what="An SEO manager and Huel's automation team built and ran nearly 200 live n8n workflows across digital marketing and content operations, with the SEO manager eventually spending 3-4 days a week on automation work"
-  benefit="Saved 1,000+ hours of manual work in nine months and let Huel cancel roughly £100,000 in annual software licenses"
+  what="Built workflows for digital marketing and other internal teams."
+  benefit="n8n reports about 1,000 manual hours saved in nine months and about £100,000 in software costs avoided."
   timeframe="9 months"
-  date="2026"
+  date="Date unstated"
   source="https://n8n.io/case-studies/huel/"
 />
 
-n8n (pronounced "nodemation") is open-source, self-hostable, and has 400+ integrations. You can run it on your own server, which means zero per-execution cost and full data residency control. This matters if your team handles personal data or operates under GDPR.
+n8n offers hosted and self-hosted options. Read the current license and account for hosting, staffing, and the locations where integrations and AI services process data.
 
 The visual workflow builder uses a node-based canvas. Each node is an action: fetch a webhook, call an API, transform data, call Claude or OpenAI, write to a database. You connect them like a flowchart and n8n handles the execution order.
 
-The AI capability is the real differentiator. n8n's AI Agent node can reason across tool calls, it decides *which* downstream node to invoke based on context, not a hardcoded branch. It supports persistent memory across executions, vector database lookups for context retrieval, and human-in-the-loop pauses where a Slack message or email approval gates the next step.
+In n8n, an AI Agent node can call connected tools. [n8n’s approval guide](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools.md) explains how to require human review for designated tool calls.
 
 <Callout type="tip">
-n8n Cloud's paid plans start at roughly $24/month for 2,500 executions; the old permanent free Cloud tier is gone, replaced by a 14-day trial. Self-hosting the Community Edition is still free forever, you pay only for the server. A $10/month VPS handles most small-to-mid marketing teams with ease.
+Check n8n’s plan details for allowed executions, concurrency, and deployment options. Include maintenance and backup costs when evaluating self-hosting.
 </Callout>
 
-Best for: developer-adjacent marketing teams, AI-heavy workflows, data-sensitive orgs, teams that want unlimited branching without cost explosions.
+Consider n8n if your workflow needs a supported integration and you have a team able to maintain the version and deployment you select.
 
 ---
 
@@ -54,17 +54,17 @@ Best for: developer-adjacent marketing teams, AI-heavy workflows, data-sensitive
   where="FranklinCovey's operations team, replacing a 15-year-old service bus"
   why="The legacy middleware was costly to maintain, and one annual HR process took 30 days to run every time"
   what="FranklinCovey used Make as both an integration platform and an automation layer, connecting existing tools without buying new applications or writing custom code"
-  benefit="Cut a $60,000 annual software expense and reduced a 30-day HR workflow to 2 hours"
+  benefit="Make reports $60,000 in annual software spending avoided and one HR process reduced from 30 days to two hours."
   timeframe="Ongoing since rollout"
-  date="2026"
+  date="Date unstated"
   source="https://www.make.com/en/success-stories/franklin-covey-make-success-story"
 />
 
-Make (formerly Integromat) sits between Zapier and n8n on the complexity spectrum. It is not open-source and not self-hostable, but it is dramatically cheaper than Zapier, typically 60% less for equivalent operation counts.
+Make’s visual scenario builder supports workflows with routers and modules. Compare costs using the same example inputs and runs across platforms.
 
 Make's visual interface uses a circular scenario builder with modules (their term for nodes). It excels at complex branching, routing, and data transformation, things Zapier handles awkwardly. If you need to parse a JSON payload, filter by 12 conditions, loop through an array of records, and fan out to three different APIs, Make handles that cleanly without code.
 
-Make's free tier gives you 1,000 credits per month (Make renamed "operations" to "credits" in 2025), enough to test a workflow but not to run one in production. Their Maia AI assistant lets you describe a workflow in plain English and builds the scenario structure for you.
+[Make’s credits guide](https://help.make.com/credits) distinguishes operations from credits. Costs can vary by operation, token usage, or feature.
 
 Best for: operations and marketing teams who want power without touching code, complex data transformation, budget-conscious teams migrating off Zapier.
 
@@ -74,68 +74,82 @@ Best for: operations and marketing teams who want power without touching code, c
 
 | | Zapier | Make | n8n |
 |---|---|---|---|
-| Pricing model | Per task | Per operation/credit | Per execution |
-| Free tier | 100 tasks/month | 1,000 credits/month | Free (self-hosted only, Cloud requires a paid plan) |
+| Usage unit to check | Tasks | Credits | Workflow executions on listed plans |
+| Entry option | Check the current free allowance | Check included credits | Compare cloud trial and the self-hosted option |
 | Self-hosting | No | No | Yes |
-| AI nodes | Add-on | Maia assistant | 70+ native (LangChain) |
-| Complexity ceiling | Low-medium | High | Very high |
+| AI features to test | Drafting and tool actions | Scenario building and supported AI modules | AI nodes, tools, and review |
+| Workflow fit | Test the required branches and integrations | Test the required routes and transformations | Test deployment and workload limits |
 | Best for | Simple, fast setup | Ops/marketing teams | Dev-adjacent, AI workflows |
 
 ---
 
 ## 5 Marketing Workflows to Build First
 
-These are battle-tested workflows that map directly to revenue or pipeline outcomes.
+Use these five examples to design small workflows with observable results.
 
 **1. Social mention → Slack alert → CRM note**
-Trigger: brand mention detected via a Mention.com or Brandwatch webhook. n8n runs a sentiment analysis via an LLM node, posts the result to a Slack channel with context, and writes a note to the contact record in HubSpot or Salesforce. Total nodes: 6. Time to build: under an hour.
+A public brand mention creates an internal notification with the source link. If a model proposes a sentiment label, preserve the original text so a reviewer can correct it.
 
 **2. New lead → enrich via Clay → sequence via Instantly**
-Trigger: form submission hits a webhook. n8n calls Clay to enrich the contact with company size, tech stack, and LinkedIn data. A conditional node checks enrichment quality, high-fit leads go into Instantly for an AI-personalised cold sequence, low-fit leads get tagged in the CRM and deprioritised. This workflow replaces a manual SDR task that typically takes 15–20 minutes per lead.
+A form submission creates or updates a contact. Check field provenance and communication permission before you put an eligible record into a reviewed outreach sequence.
 
 **3. Blog publish → auto-post to LinkedIn, X, and newsletter**
-Trigger: a new post appears in your CMS RSS feed or a webhook fires on publish. n8n fetches the post, passes the title and first 200 words to an LLM node that writes a platform-appropriate caption for each channel, then posts to LinkedIn via API, X via API, and drafts a Beehiiv or ConvertKit newsletter entry. One publish, three channels, zero manual effort.
+A new CMS item triggers draft social posts and a newsletter excerpt. Put the drafts into a review queue and have a person approve anything public.
 
 **4. Form submission → personalised AI email → CRM update**
-Trigger: Typeform or Tally webhook. An AI Agent node reads the form responses, pulls company context from a vector store of your product docs, and writes a personalised reply that references the prospect's specific situation. The email sends via SendGrid, and the CRM record is created and tagged, all within 90 seconds of form submission.
+A form submission triggers an approved draft workflow using relevant fields. Verify the draft and approval before sending, and update the CRM status after delivery.
 
 **5. Weekly analytics digest → AI narrative → Slack/email report**
-Trigger: cron job every Monday at 8am. n8n pulls data from Google Analytics, your ad platform, and CRM via APIs. An LLM chain reads the numbers, compares them to the prior week, and writes a three-paragraph narrative summary with highlights and one recommended action. The report posts to Slack and emails the leadership team. This one alone saves a junior analyst two hours per week.
+Combine weekly analytics in a shared internal digest. Let a model write a draft narrative, verify totals, then send the reviewed summary.
 
 ---
 
 ## The AI Agent Node in Depth
 
-n8n's AI Agent node is different from a simple 'call ChatGPT' step. It behaves like a ReAct agent, it receives a goal, decides which tools to call, calls them, reads the results, and loops until the goal is complete.
+An AI Agent node can select from configured tools within the workflow. Validate outputs and define when a run should stop or request review.
 
-You define which tools the agent can access (any other n8n node can be a tool), set a system prompt, and wire in a memory node if you want context to persist across sessions. This is the foundation for autonomous outbound sequences, dynamic content pipelines, and real-time customer support bots, all built inside n8n without writing agent framework code.
+Limit tool access to what the task requires and retain approval for actions that publish, contact someone, or change important records.
 
 <Callout type="example">
-A practical example: an AI Agent node receives a new LinkedIn connection request notification, looks up the person's company in your CRM, checks if they match your ICP criteria, and either sends a personalised intro message or adds them to a nurture sequence, entirely autonomously.
+For example, a model drafts an internal lead summary from approved fields. A reviewer checks the summary before the workflow updates the CRM.
 </Callout>
 
 ---
 
 ## Where to Start
 
-For n8n: sign up for n8n Cloud and build the blog-to-social workflow first. It has a clear trigger, a clear output, and teaches you LLM nodes without high stakes. Then graduate to lead enrichment once you are comfortable with conditional branching.
+For n8n, start with a blog-to-social-draft workflow. Check the source link and review each draft before publishing.
 
-For Make: start with their free tier and rebuild your most expensive Zapier zap. The operation count will be a fraction of your Zapier task count for the same workflow. If you save money in week one, the migration pays for itself.
+For Make, recreate one representative workflow in a test account. Measure credits, failure handling, and how much work the team does to maintain it.
 
-The rule of thumb: if your team has a developer or a technical marketer, n8n wins on AI capability and long-term cost. If you are a pure marketing/ops team without coding comfort, Make delivers 90% of n8n's power with a gentler learning curve.
+Choose the platform whose measured cost, required integrations, deployment options, and ownership fit the workflow.
 
 For a simpler workflow, compare the same trigger and action with [a Zapier automation](/learn/tools/zapier-automation).
+
+## Frequently Asked Questions
+
+### How do billed tasks, credits, and executions differ?
+
+Check each vendor’s rules. Compare the count for the same workflow on representative inputs, including unusual branches and retries.
+
+### Is a self-hosted workflow free to operate?
+
+Include infrastructure, upgrades, backups, monitoring, and the time spent maintaining it. Check the applicable license and paid features.
+
+### When should an AI workflow ask for review?
+
+Require approval before outputs reach customers, are published, or update important records. Test how the workflow behaves when approval is denied or missing.
 
 <ResourceList resources={[
   { title: "n8n Official Documentation", url: "https://docs.n8n.io/", type: "docs", free: true, note: "Start with the Quickstart and AI Agent sections" },
   { title: "Make.com Official Documentation", url: "https://www.make.com/en/help/home", type: "docs", free: true },
-  { title: "n8n Community Workflows, Marketing Category", url: "https://n8n.io/workflows/categories/marketing/", type: "tool", free: true, note: "3,000+ community-built marketing workflow templates" },
+  { title: "n8n Marketing Workflow Templates", url: "https://n8n.io/workflows/categories/marketing/", type: "tool", free: true },
   { title: "n8n vs Zapier, Definitive 2026 Comparison (Hatchworks)", url: "https://hatchworks.com/blog/ai-agents/n8n-vs-zapier/", type: "article", free: true },
   { title: "Make vs n8n vs Zapier Detailed Guide 2026 (Intuz)", url: "https://www.intuz.com/blog/make-vs-n8n-vs-zapier-detailed-comparison", type: "article", free: true },
   { title: "Advanced n8n Workflows: AI Agents and Marketing Guide 2026", url: "https://koanthic.com/en/advanced-n8n-workflows-ai-agents-marketing-guide-2026/", type: "article", free: true },
   { title: "n8n AI Automation Examples for Business Teams", url: "https://www.codegeeks.solutions/blog/n8n-ai-workflow-automation-examples-10-ideas-that-work", type: "article", free: true },
-  { title: "n8n Cloud Pricing", url: "https://n8n.io/pricing/", type: "tool", free: false, note: "Paid plans start ~$24/month; self-hosted Community Edition is free" },
-  { title: "Make.com Pricing", url: "https://www.make.com/en/pricing", type: "tool", free: true, note: "Free tier: 1,000 credits/month" },
+  { title: "n8n Pricing and Deployment Options", url: "https://n8n.io/pricing/", type: "tool", free: true },
+  { title: "Make Pricing", url: "https://www.make.com/pricing", type: "tool", free: true },
   { title: "WsCube Tech, n8n and Make (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=n8n+and+Make", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Marketing Tools", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Marketing+Tools", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Marketing Tools", url: "https://www.youtube.com/@ODMTtelugu/search?query=Marketing+Tools", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

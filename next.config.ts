@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
   // runtime, so excluding them lowers Vercel Functions Storage. Safe list only —
   // do NOT add "@swc/helpers" here (that IS a runtime dependency).
   outputFileTracingExcludes: {
+    // Static lesson pages check for the MP3 at build time. Serve it once from
+    // public/ without copying the entire audio library into the server bundle.
+    "/learn/**": ["public/audio/lessons/**/*.mp3"],
     "*": [
       "node_modules/typescript/**",
       "node_modules/@swc/core/**",

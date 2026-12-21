@@ -18,7 +18,7 @@ Your pricing guide says that a plan supports ten users. An answer engine links t
 3. Inspect the rendered page for the price and seat limit. A collapsed control might fetch the answer only after login.
 4. Check the applicable crawler and snippet controls. Respect intentional restrictions on private material.
 
-[Google’s AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) requires a page to be indexed and eligible for a search snippet to appear as a supporting link in its generative features. Other services have their own policies. Avoid assuming a single ranking formula applies to all of them.
+[Google’s AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) calls for an indexed page eligible for a search snippet and site inclusion under the Search Console setting for generative AI features. Other services have their own policies.
 
 ## Follow one claim to its source
 
@@ -28,24 +28,24 @@ If the help center says five and the pricing table says ten, identify which rule
 
 ### Original Data and Direct Authorship
 
-Content with original research, proprietary surveys, or first-party case studies is a citation magnet. AI engines cite sources that cannot be paraphrased away, your data is yours alone.
+Original research or a first-party case can give readers a specific source to check. Include the method, date and relevant population.
 
-Clear authorship matters too. A byline with credentials, an author bio page, and consistent publishing under a real name all reinforce the expertise signals that Perplexity and others use to evaluate trust.
+Include a byline or team contact when that helps readers understand who produced or reviewed the material.
 
 ### Structured Headers and Direct Answers
 
-Put your answer in the first sentence of each section, not at the end after three sentences of context. Retrieval systems extract passages, not full articles. If the answer is buried, it will not be found.
+Put the answer near the start of the section. Add the scope and source where a reader can see them.
 
-Use H2 and H3 headers that mirror how users phrase questions. A section titled "How does Perplexity choose sources?" is far more citable than one titled "Our Approach to Research."
+Use headings that describe the questions readers are trying to answer.
 
 <InAction
   concept="Structured Headers and Direct Answers"
   companyName="HubSpot"
-  where="A batch of existing product pages across HubSpot's site"
-  why="Product pages ranked fine on Google but read like marketing copy, not like something an AI engine could extract a clean answer from."
+  where="Existing product feature pages on HubSpot’s website"
+  why="The team wanted pages to answer common buyer questions directly."
   what="Added FAQ sections answering real buyer questions, rewrote headlines into question form, improved table and list formatting, and added structured data."
-  benefit="Citations on those pages rose 56%, and average AI-answer position improved from 1.5 to 1"
-  timeframe="June-December 2025"
+  benefit="HubSpot reported 56% more citations and a shift in its tracked average ranking position from 1.5 to 1 after several edits."
+  timeframe="Product-page update described in HubSpot’s case report"
   date="2026-04-14"
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
 />
@@ -59,22 +59,22 @@ Use H2 and H3 headers that mirror how users phrase questions. A section titled "
 [Ahrefs studied 1,885 pages](https://ahrefs.com/blog/schema-ai-citations/) that added JSON-LD between August 2025 and March 2026 and compared them with 4,000 matched controls. The analysis covered multiple schema types and found no statistically significant citation lift in AI Mode.
 
 <InAction
-  concept="Add an FAQ section to every major article"
+  concept="Questions that comparison pages should answer"
   companyName="HubSpot"
   where="A new set of software comparison articles for target industries, e.g. 'best CRMs for construction businesses'"
-  why="Buyers researching category comparisons ask AI engines direct comparative questions, and generic listicle formatting wasn't answering them cleanly."
-  what="Published comparison articles built specifically around real buyer questions, with breadcrumb and FAQ schema layered on top of properly structured Q&A prose."
-  benefit="Citations on this content type rose 642%, with a 58% increase in overall brand mentions"
-  timeframe="June-December 2025"
+  why="The team wanted to answer questions specific to buyers in different industries."
+  what="HubSpot published comparison articles for target industries."
+  benefit="HubSpot reported 642% more citations for those posts and a 58% increase in overall mentions."
+  timeframe="Comparison content described in HubSpot’s case report"
   date="2026-04-14"
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
 />
 
-**Cite your sources explicitly.** When you include a statistic, link to the original study and name it inline. AI engines trust content that demonstrates its own epistemics, showing where your data came from signals you are a reliable node in the information graph.
+**Cite your sources explicitly.** Link each statistic to the study or filing that contains it. Readers should be able to check the scope and definition.
 
-**Remove friction for bots.** Paywalls, cookie consent overlays that block rendering, and aggressive interstitials prevent [AI crawlers](/learn/seo/llms-txt-ai-crawler-management) from reading your content. If a bot cannot access the page, it cannot cite the page.
+**Review access.** Test what each applicable crawler can render on a public URL and respect intentional restrictions on private information.
 
-**Publish on platforms AI engines trust.** Authentic participation in relevant Reddit communities is one of the highest-leverage GEO tactics because Reddit has enormous trust signals with every major AI platform. LinkedIn articles and industry publication bylines carry similar weight.
+**Check external references.** Read community discussions or trade articles that cite your product and flag outdated details that a reader could misunderstand.
 
 ---
 
@@ -95,8 +95,10 @@ Request the public page again, confirm the visible text and follow every evidenc
 
 Use a [fixed brand prompt panel](/learn/ai-marketing/ai-search-ranking) to observe later answers and [visibility metrics](/learn/seo/ai-search-visibility-metrics) to separate citations from visits. An answer can show a source without the reader clicking it.
 
+[How to run a GEO audit](/blog/run-a-geo-audit) applies the same checks to a single page, from access to a retest after publishing.
+
 <Callout type="info">
-The academic foundation for GEO comes from a 2024 paper by researchers at Princeton, Georgia Tech, and IIT Delhi, the first rigorous study of how content modifications affect citation rates in generative AI systems.
+The authors of [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) introduced a benchmark for studying visibility in generated answers. The paper was initially posted in 2023 and revised in 2024.
 </Callout>
 
 ---
@@ -106,11 +108,25 @@ The academic foundation for GEO comes from a 2024 paper by researchers at Prince
 Before publishing any content you want AI engines to cite:
 
 - Answer the primary question in the first sentence of the relevant section
-- Include at least one dated, sourced statistic
+- Source statistics when the question calls for them.
 - Include a brief answer to a genuine follow-up question when it clarifies a limit
 - Verify the page loads without popups or login walls blocking crawlers
-- Add or update the author bio with relevant credentials
+- Identify who produced or reviewed the answer when it helps readers assess the evidence.
 - Link out to primary sources for all key claims
+
+## Frequently Asked Questions
+
+### What should I check before rewriting a page?
+
+Confirm public access, the intended canonical, the relevant crawl and snippet settings and whether the answer is visible.
+
+### Does adding schema guarantee more citations?
+
+No. Ahrefs found no statistically significant lift in AI Mode in its matched comparison, and any report should be interpreted in its own scope.
+
+### How should I verify a corrected claim?
+
+Check the current public page, follow the source and confirm that it supports the specific plan, date and figures.
 
 <ResourceList resources={[
   { title: "GEO: The Complete 2026 Guide, Enrich Labs", url: "https://www.enrichlabs.ai/blog/generative-engine-optimization-geo-complete-guide-2026", type: "article", free: true, note: "Comprehensive breakdown of GEO tactics and ranking signals" },

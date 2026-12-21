@@ -1,101 +1,62 @@
 export const lessonMeta = {
   title: "Choosing an Affiliate Network: ShareASale, Impact, CJ, and Direct Programs",
   level: "Intermediate",
-  summary: "The tradeoffs between joining an established affiliate network and running your own in-house program, plus how ShareASale, Impact, and CJ actually differ.",
+  summary: "Compare affiliate networks with a direct program and account for the ShareASale migration to Awin.",
 };
 
 # Choosing an Affiliate Network: ShareASale, Impact, CJ, and Direct Programs
 
-Every merchant launching an affiliate program hits the same fork in the road: join an existing network, or build the program yourself. Both paths work, but they trade different costs for different control.
+Choose what your program needs before shopping for a platform. Start with the kinds of affiliates you want to reach, the action you will pay for and the people who will run the program.
 
 ## Quick Summary
 
-- Networks (ShareASale, Impact, CJ) give you an existing pool of affiliates to discover, but they take a cut and add a layer between you and your partners.
-- Direct, in-house programs give full control over data, relationships, and terms, at the cost of building your own recruiting and tracking.
-- ShareASale suits mid-market ecommerce and budget-conscious programs; Impact suits enterprise programs needing broader partnership types; CJ suits consumer brands prioritizing scale and tracking depth.
-- [A $200,000/month ShareASale program pays roughly $40,000/month in network fees alone](https://track360.io/blog/shareasale-alternative-operator-affiliate-platform-comparison-2026), and CJ's percentage model can cost a $5M/year program $75k to $150k annually.
-- The right choice depends less on brand size and more on how much affiliate-relationship work you're willing to own yourself.
+- Compare each network’s discovery, tracking and payment services against its contract.
+- A direct program gives the merchant responsibility for recruiting partners and running those services.
+- [Awin announced](https://www.awin.com/ca/news-and-events/awin-news/awin-shareasale-new-era) that ShareASale would close on October 6, 2025 as part of migration to Awin.
 
 ## Network vs. Direct Program: The Real Tradeoff
 
-Joining a network means plugging into infrastructure that already exists. Tracking, invoicing, [tax forms](/learn/affiliate-marketing/affiliate-tax-1099-compliance), and a searchable directory of thousands of active affiliates come bundled in, so you can launch in days instead of months.
+For a network, ask how to find publishers with an audience that fits the offer. Check how the operator records referrals, handles returns and validates commission claims. Ask what data your team can export before signing.
 
-The cost of that convenience is twofold: a recurring platform fee plus a percentage cut of every commission you pay out. On top of that, the network sits between you and your affiliates, meaning some relationship nuance gets lost in a shared dashboard built for thousands of other merchants too.
-
-Running your own in-house program (using a tool like Rewardful, Tapfiliate, or a custom-built tracker) flips that equation. You own the affiliate relationships directly, negotiate custom terms per partner, and keep 100% of what would have been the network's cut.
-
-<VerticalFlow
-  title="Choosing an affiliate network"
-  icon="Link2"
-  nodes={{
-    "A": "Launching an affiliate program",
-    "B": "Need fast discovery of affiliates?",
-    "C": "Join a network ShareASale, Impact, CJ",
-    "D": "Run direct program Rewardful, Tapfiliate, custom",
-    "E": "Pay platform fee + commission cut",
-    "F": "Own the tooling own the relationships"
-  }}
-  decisions={["B"]}
-  edges={[
-    ["A","B"],
-    ["B","C","Yes, limited time/team"],
-    ["B","D","No, have time to recruit"],
-    ["C","E"],
-    ["D","F"]
-  ]}
-/>
-
-The tradeoff is not really about company size. A well-funded startup with strong affiliate relationships already (from founder networks or past partnerships) can go direct on day one; a large brand with no affiliate experience might still want a network's training wheels.
+For a direct program, plan how you’ll recruit and communicate with affiliates. Identify the person who checks attribution and approves payouts. Both approaches can have software and staff costs.
 
 ## What You Lose Going Direct
 
-Direct programs are not just "networks minus the fee." You take on real work that the network used to handle invisibly.
+Direct recruitment takes time. If you already have relationships with creators or publishers, start with a small group and check whether the people responsible for payments and support can keep up. Without those relationships, trial an existing directory against your target publisher criteria.
 
-You now own affiliate recruiting from scratch, no searchable directory of pre-vetted publishers to browse. You also own fraud detection, tax compliance (1099s in the US), payment processing across currencies, and dispute resolution when an affiliate claims a sale you don't see in your data.
-
-<Callout type="warning">
-Underestimating the operational load of a direct program is the single most common mistake first-time affiliate managers make. Budget for a part-time affiliate manager role, or dedicated hours, well before you launch in-house; the tracking software is the easy 20% of the job.
-</Callout>
-
-Most teams land on a hybrid: start on a network to learn the mechanics and find early partners, then migrate your top 10-20 affiliates to direct deals once the relationship (and the data proving it's profitable) is proven.
+A mixed program can combine network discovery and separately negotiated partnerships where the agreements permit it. Decide how to handle a purchase credited to both routes before approving commissions.
 
 ## Comparing the Big Three Networks
 
-ShareASale, Impact, and CJ Affiliate all do the same core job, connect merchants and affiliates, track clicks, pay commissions, but they're built for different scales.
+Compare Awin, impact.com and CJ by looking at the publishers or partner types you actually need. Ask each for a quote covering tracking, payments, reporting, currencies and year-two pricing.
 
-**ShareASale** is the accessible entry point. [It fits mid-market ecommerce, with a low platform fee that makes it the natural starting network for brands earlier in their affiliate journey](https://www.peakviewmarketing.com/affiliate-marketing/shareasale-vs-cj-vs-impact-comparison/); it also tends to post strong average order values.
-
-**Impact** targets enterprise programs that need more than a plain affiliate link. It supports broader partnership types, referral, influencer, and B2B partner deals, plus deeper attribution reporting, which is why larger multi-vertical brands with bigger tooling budgets tend to land here.
-
-**CJ Affiliate** is built for consumer brands operating at real scale. It's known for sophisticated tracking and a premium publisher network, and [tends to lead on conversion rate among the three](https://www.tryreadable.ai/analysis/best-affiliate-networks-for-advertisers-impact-vs-cj-affiliate-vs-shareasale), though its percentage-of-commission pricing gets expensive fast once volume climbs.
-
-<Callout type="tip">
-Ask any network for a live demo with your actual projected commission volume plugged in before signing. Percentage-based fee models (like CJ's) look cheap at low volume and expensive at scale, flat platform fees (like ShareASale's) do the opposite. Run the math for your Year 2 volume, not just launch-month volume.
-</Callout>
+For a hypothetical program paying $20,000 in monthly partner commissions, a separate platform charge of 10% of commissions would cost $2,000. A $1,500 fixed fee would cost less at that volume before any other charges. Compare the fee basis carefully because a percentage of sales differs from a percentage of commissions.
 
 ## A Simple Decision Framework
 
-Ask three questions before committing to a network or a direct build.
-
-First, do you have any existing affiliate relationships to seed the program? If yes, direct is more viable immediately. Second, how much monthly commission volume do you expect at scale? Higher volume makes percentage-fee networks (CJ) proportionally more expensive, favoring flat-fee networks or direct.
-
-Third, do you need non-traditional partnership types, influencers, referral partners, B2B resellers? If yes, lean toward Impact or a direct program built for flexible partner types rather than a classic coupon-and-content network.
-
-If a partner recruits publishers of its own, trace [how a sub-affiliate network pays each tier](/learn/affiliate-marketing/sub-affiliate-networks) before approving commissions.
+Ask whether you already know motivated partners, who would run daily operations, and how costs change as commissions grow. If you move a program, check that partners receive new tracking links and that pending transactions reconcile during the handoff.
 
 ## Key Takeaways
 
-- Networks trade a fee for speed: instant access to a discovery pool, tracking infrastructure, and payments handling.
-- Direct programs trade setup work for control: no fee cut, full relationship ownership, but you own recruiting, fraud checks, and payouts.
-- ShareASale fits budget-conscious, mid-market programs; Impact fits enterprise programs needing broad partner types; CJ fits consumer brands prioritizing scale and conversion rate.
-- Run the fee math against your projected Year 2 volume, not launch-month volume, before picking a pricing model.
-- A hybrid path, network first, migrate top affiliates to direct deals later, is the most common real-world outcome.
+- Compare network fees and services with the staffing and tooling costs of running a direct program.
+- Ask how affiliates are discovered, verified, paid and supported.
+- Check data access and reporting before changing providers.
+
+## Frequently Asked Questions
+
+### Can I still open a ShareASale program?
+
+Awin announced it would close the standalone platform in October 2025 and migrate accounts to Awin.
+
+### What should I compare across network contracts?
+
+Compare fixed charges, variable fees, currency and payment costs, validation rules and publisher discovery.
+
+### How can I compare a percentage fee with a fixed price?
+
+Apply the percentage to its stated basis at realistic volumes, then add any other fees and operating costs.
 
 <ResourceList resources={[
-  { title: "ShareASale Alternative: 5 Platforms Compared for Operators in 2026 (Track360)", url: "https://track360.io/blog/shareasale-alternative-operator-affiliate-platform-comparison-2026", type: "article", free: true },
-  { title: "CJ Affiliate Alternative: 2026 Comparison for Regulated Verticals (Track360)", url: "https://track360.io/blog/cj-affiliate-alternative-regulated-vertical-operator-2026", type: "article", free: true },
-  { title: "Affiliate Marketing Platforms, ShareASale vs CJ vs Impact (Peakview Marketing)", url: "https://www.peakviewmarketing.com/affiliate-marketing/shareasale-vs-cj-vs-impact-comparison/", type: "article", free: true },
-  { title: "Best Affiliate Networks for Advertisers, Impact vs CJ vs ShareASale (Readable AI Answers 2026)", url: "https://www.tryreadable.ai/analysis/best-affiliate-networks-for-advertisers-impact-vs-cj-affiliate-vs-shareasale", type: "article", free: true },
   { title: "Affiliate Networks: 11 Best Options for Marketers (Shopify)", url: "https://www.shopify.com/blog/affiliate-networks", type: "article", free: true },
   { title: "Which Affiliate Network Is Right for Your Brand (Surge Affiliate Marketing)", url: "https://surgeaffiliate.com/blog/affiliate-network-comparison-2026/", type: "article", free: true },
   { title: "Impact.com Partnership Management Platform", url: "https://impact.com/", type: "tool", free: false },

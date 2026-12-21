@@ -6,13 +6,13 @@ export const lessonMeta = {
 
 Suppose a business handles [personal data](/learn/legal-compliance/global-privacy-law-marketers) from 30,000 Indiana customers each year. Is it covered by the state’s consumer privacy law? You need another fact before you can answer.
 
-Start with an [up-to-date state tracker](https://www.iapp.org/resources/article/us-state-privacy-legislation-tracker), then check the relevant statutes and regulator guidance. Federal rules for particular sectors and data types can apply alongside state law.
+Start with an [state legislation tracker for IAPP members](https://iapp.org/resources/article/us-state-privacy-legislation-tracker/), then check the relevant statutes and regulator guidance. Federal rules for particular sectors and data types can apply alongside state law.
 
 ## Why "just comply with California" doesn't work anymore
 
 A privacy notice written for California may miss a different state’s coverage test, request process or definition of sensitive data.
 
-[Indiana’s attorney general](https://www.in.gov/attorneygeneral/files/Consumer_Data-Bill-of-Rights.pdf#page=7) describes two thresholds for businesses in scope. One is handling at least 100,000 Indiana consumers’ data.
+[Indiana Code § 24-15-1-1](https://iga.in.gov/ic/2025/Title_24/Article_15/Chapter_1.pdf#page=1) sets out two thresholds for businesses in scope. One is handling at least 100,000 Indiana consumers’ data.
 
 The other combines at least 25,000 consumers with **more than 50%** of gross revenue from selling personal data.
 
@@ -20,7 +20,7 @@ For the example above, selling data for 60% of gross revenue would meet the seco
 
 Check the other coverage conditions and exemptions before concluding the law applies.
 
-Compare this with [California’s criteria](https://oag.ca.gov/privacy/ccpa). Annual gross revenue is one way a qualifying business can fall within scope, and [the 2025 adjustment](https://cppa.ca.gov/announcements/2024/20241217.html) raised that threshold to more than $26,625,000.
+Compare this with [California’s criteria](https://oag.ca.gov/privacy/ccpa). Annual gross revenue is one way a qualifying business can fall within scope. The [California Privacy Protection Agency’s threshold table](https://cppa.ca.gov/regulations/cpi_adjustment) lists more than $26,625,000 for 2025–2026 and more than $28,488,750 starting January 1, 2027.
 
 <Callout type="warning">
 California distinguishes a sale for monetary or other valuable consideration from sharing for cross-context behavioral advertising. Check both definitions and their exceptions before promising that no data is sold or shared.
@@ -28,12 +28,12 @@ California distinguishes a sale for monetary or other valuable consideration fro
 
 ## Where the real differences show up for marketers
 
-Four areas consistently trip up marketing teams operating across states.
+For each market, check the rules that affect the data you collect and the requests you receive.
 
 - **Advertising opt-outs.** [Colorado’s attorney general](https://coag.gov/opt-out/) explains how covered controllers must honor recognized opt-out signals for targeted advertising and sales.
-- **Sensitive data and consent.** States increasingly require opt-in consent, not just opt-out, before processing sensitive categories like precise geolocation, health data, or data about minors, with Connecticut and Arkansas tightening minors' protections further in 2025-2026 updates (MultiState).
+- **Sensitive data and consent.** Check what the relevant law considers sensitive, when consent applies and what rules govern minors’ data.
 - **Universal opt-out mechanisms.** Some states mandate recognizing these signals starting on specific dates; missing the technical implementation is a compliance gap even if your privacy policy language is perfect.
-- **Right to cure.** Several early laws gave companies a window to fix violations before facing penalties; newer laws increasingly drop that grace period entirely, meaning first offenses can now draw fines with no warning shot.
+- **Right to cure.** Confirm whether the state provides an opportunity to remedy the specific violation before enforcement and check any expiration date.
 
 For example, Colorado’s recognition requirement began July 1, 2024. Test it with a browser sending a recognized opt-out signal before the first page loads.
 
@@ -52,7 +52,7 @@ Your team could adopt opt-in for sensitive data and honor recognized opt-out sig
 Test the process with a synthetic request. Confirm the relevant data stops flowing to downstream ad platforms.
 
 <Callout type="tip">
-Assign one person or a rotating quarterly owner to track state privacy law changes. New states and amendments are arriving multiple times a year now; a static compliance doc from 2024 is already out of date.
+Assign an owner to update the matrix when a law or regulator’s guidance changes. Record any separately scheduled effective dates.
 </Callout>
 
 ## How this differs from GDPR and why that still matters
@@ -64,6 +64,20 @@ For example, an EU cookie choice may stop a browser tag without affecting a sepa
 ## The takeaway
 
 Start with the states where you have customers. Record the date and source for each coverage decision, then update the matrix when your business or the law changes.
+
+## Frequently Asked Questions
+
+### Why can coverage differ across states?
+
+States can use different definitions, thresholds and exemptions. Check the applicable statute and the activities your business conducts in that state.
+
+### What changes in California on January 1, 2027?
+
+The annual gross revenue threshold in one CCPA coverage test moves from more than $26,625,000 to more than $28,488,750. Other coverage criteria can also apply.
+
+### How can I test a Colorado advertising opt-out?
+
+Use a synthetic profile and repeat the visit with Global Privacy Control enabled. Check the preference, live advertising data and subsequent audience exports.
 
 <ResourceList resources={[
   { title: "MultiState: 20 State Privacy Laws in Effect in 2026", url: "https://www.multistate.us/insider/2026/2/4/all-of-the-comprehensive-privacy-laws-that-take-effect-in-2026", type: "article", free: true },

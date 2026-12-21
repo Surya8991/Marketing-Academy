@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Website Accessibility (ADA/WCAG) for Marketers
 
-Accessibility used to sound like a developer's problem. It is now a marketer's problem too, because most ADA website lawsuits target the pages marketing owns: the homepage, the landing pages, the [checkout flow](/learn/cro/checkout-optimization).
+Test accessibility on the pages where customers take action, including your homepage, landing pages and [checkout flow](/learn/cro/checkout-optimization).
 
 Start with a campaign someone can finish using a keyboard or a screen reader. An accessible home page won't help if the registration form blocks the final step.
 
@@ -16,7 +16,7 @@ Start with a campaign someone can finish using a keyboard or a screen reader. An
 - A previous audit covers the version you tested. Recheck new pages and templates.
 - WCAG gives teams testable criteria. Which legal requirements apply depends on who runs the service.
 - Retest forms, checkout and navigation as well as landing pages.
-- New York and California account for the large majority of state-level filings, but any US business with a public website can be sued regardless of where it is based.
+- For legal review, identify which organization operates the page and which rule applies.
 
 <Callout type="warning">
 This lesson is educational content for marketers, not legal advice. Accessibility law varies by jurisdiction and courts interpret it differently. Consult a qualified attorney or accessibility auditor before treating any specific page as compliant.
@@ -26,7 +26,7 @@ This lesson is educational content for marketers, not legal advice. Accessibilit
 
 The [US Department of Justice explains](https://www.ada.gov/resources/web-guidance/) how the Americans with Disabilities Act applies to businesses open to the public. Barriers to accessing those businesses’ goods and services online can raise issues under Title III.
 
-Public entities have a separate Title II rule for web content and mobile apps. Its technical baseline is WCAG 2.1 Level AA, with specific exceptions.
+The [DOJ’s Title II fact sheet](https://www.ada.gov/resources/2024-03-08-web-rule/) explains that the separate rule for covered state and local government web content and apps uses WCAG 2.1 Level AA, with specific exceptions.
 
 <Callout type="info">
 Under the [2026 deadline extension](https://www.ada.gov/assets/pdfs/2026-ifr.pdf#page=1), state and local governments serving 50,000 or more people generally have until April 26, 2027. Smaller entities and special district governments have until April 26, 2028.
@@ -40,7 +40,7 @@ The [W3C’s WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) gives design, dev
 
 **Text alternatives.** Describe the purpose of a meaningful image. Give purely decorative images empty alt text so screen readers can skip them.
 
-**Color contrast on text.** WCAG 2.2 requires a 4.5:1 contrast ratio for normal text against its background, and 3:1 for large text (18pt and above, or 14pt bold and above). Marketing teams break this constantly with light gray text on white backgrounds because it looks "clean."
+**Color contrast on text.** For WCAG 2.2 Level AA, covered normal text needs a ratio of at least 4.5:1 and covered large text at least 3:1. Large text generally means at least 18 point, or 14 point if bold.
 
 **Readable structure.** Use headings that describe the page hierarchy. Make each link’s purpose clear in context.
 
@@ -49,13 +49,13 @@ The [W3C’s WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) gives design, dev
   icon="PanelsTopLeft"
   nodes={{
     "A": "Marketing publishes a page",
-    "B": "Does every image have alt text?",
-    "C": "Does text pass 4.5:1 contrast?",
+    "B": "Do meaningful images have text alternatives?",
+    "C": "Does text meet the applicable contrast ratio?",
     "D": "Are headings in order, links descriptive?",
-    "E": "Screen reader users can understand content",
-    "F": "Low-vision users can read text",
-    "G": "Keyboard and screen reader users can navigate",
-    "H": "Lower legal exposure"
+    "E": "Check the image equivalent",
+    "F": "Check legibility",
+    "G": "Test headings, links and keyboard navigation",
+    "H": "Test the full customer journey"
   }}
   decisions={["B","C","D"]}
   edges={[
@@ -82,13 +82,13 @@ Promotional graphics can hide prices or deadlines from screen reader users. Put 
 You do not need to become an accessibility engineer. You need a five-item checklist run on every page and campaign before it ships.
 
 1. **Write [alt text](/learn/seo/image-seo-visual-search) for every image that carries information.** Purely decorative images can have empty alt text, informative ones cannot skip it.
-2. **Run new landing pages through a free contrast checker** before publishing. WebAIM's Contrast Checker takes under a minute per page.
+2. **Measure contrast** for text and backgrounds before publishing. Test any states visitors see after the page first loads.
 3. **Keep heading order sequential** in your CMS: H1, then H2s, then H3s under those. Do not skip levels for visual sizing, style them with CSS instead.
 4. **Write link text that describes the destination.** Replace every "click here" and "learn more" with text that makes sense out of context.
-5. **Re-check campaign microsites and one-off landing pages** on the same schedule as your main site. These get built fast and skipped in reviews more than any other page type.
+5. **Test campaign microsites and one-off landing pages** before release and after substantial changes.
 
 <Callout type="tip">
-Free tools cover almost all of this: WebAIM's Contrast Checker for color, the WAVE browser extension for a full-page scan, and your CMS's built-in heading outline view. None of these require a developer or a budget line item.
+Use a contrast checker, an automated accessibility scan and the CMS heading outline to find issues. Then complete the task with a keyboard and check the important screens with a screen reader.
 </Callout>
 
 ## Key Takeaways
@@ -99,13 +99,27 @@ Free tools cover almost all of this: WebAIM's Contrast Checker for color, the WA
 - Test again when the campaign changes.
 - Combine automated tools with keyboard and screen reader checks.
 
+## Frequently Asked Questions
+
+### Which WCAG version does the Title II rule specify?
+
+The technical standard for covered state and local government sites and apps is WCAG 2.1 Level AA, subject to the rule’s exceptions.
+
+### When is empty alt text appropriate?
+
+Use empty alt text for a purely decorative image so it can be skipped by assistive technology. Meaningful content needs a text equivalent.
+
+### What is the WCAG 2.2 AA minimum contrast for text?
+
+Covered normal text needs at least 4.5 to 1 and covered large text needs at least 3 to 1.
+
 <ResourceList resources={[
-  { title: "ADA Web Lawsuit Trends for 2026: What 2025 Filings Reveal (UsableNet)", url: "https://blog.usablenet.com/ada-web-lawsuit-trends-2026", type: "article", free: true, note: "Primary source for 2025 filing statistics" },
+  { title: "DOJ: Title II web and mobile accessibility rule", url: "https://www.ada.gov/resources/2024-03-08-web-rule/", type: "docs", free: true },
   { title: "Federal Court Website Accessibility Lawsuit Filings Bounce Back in 2025 (ADA Title III)", url: "https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/", type: "article", free: true },
   { title: "WebAIM: Contrast and Color Accessibility", url: "https://webaim.org/articles/contrast/", type: "article", free: true, note: "Explains WCAG contrast math in plain language" },
   { title: "WebAIM Contrast Checker (free tool)", url: "https://webaim.org/resources/contrastchecker/", type: "tool", free: true },
   { title: "WAVE Web Accessibility Evaluation Tool (free browser extension)", url: "https://wave.webaim.org/", type: "tool", free: true, note: "Full-page accessibility scan, no code access needed" },
-  { title: "W3C WCAG 2.2 Official Specification", url: "https://www.w3.org/TR/WCAG22/", type: "docs", free: true, note: "The primary standard courts reference" },
+  { title: "W3C WCAG 2.2 Official Specification", url: "https://www.w3.org/TR/WCAG22/", type: "docs", free: true, note: "Technical guidance for testing web accessibility" },
   { title: "Deque University: Web Accessibility Fundamentals", url: "https://dequeuniversity.com/curriculum/courses/wa11y", type: "course", free: false, note: "Paid but industry-standard training, worth it for teams shipping frequent landing pages" },
   { title: "WsCube Tech, Website Accessibility for Marketers (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Website+Accessibility+for+Marketers", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Legal & Compliance for Marketers", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Legal+%26+Compliance+for+Marketers", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

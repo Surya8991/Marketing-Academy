@@ -10,13 +10,13 @@ export const lessonMeta = {
 
 ETL stands for Extract, Transform, Load. Traditional ETL moves data from your business tools (CRM, ad platforms, website) into a central [data warehouse](/learn/analytics/data-warehouses) like Snowflake, BigQuery, or Databricks. Reverse ETL flips that direction: it takes processed data sitting in your warehouse and pushes it back out to the tools your marketing, sales, and customer success teams actually use every day.
 
-Think of your warehouse as a brain. It holds every customer event, purchase, lifetime value score, and churn prediction your data team has built. Without Reverse ETL, that intelligence stays locked inside dashboards that only analysts can read. With Reverse ETL, that same intelligence flows directly into Salesforce, HubSpot, Facebook Ads, or Braze, where your team can act on it.
+A warehouse can hold modeled records such as lifetime value or product usage tiers. Reverse ETL makes selected fields available in the tools teams use for day-to-day work.
 
 [Hightouch’s guide to reverse ETL](https://hightouch.com/blog/reverse-etl) describes syncing modeled warehouse data to operational systems. A sales rep could see an account’s latest usage tier directly in the customer relationship management tool.
 
 ## Real-World Example
 
-In [RudderStack’s Wyze case study](https://www.rudderstack.com/customers/wyze-complete-profiles-rudderstack-snowflake/), the team brought data from six sources into Snowflake. Models scored churn risk and lifetime value, and the team synced those scores into Braze for campaigns.
+In [RudderStack’s Wyze case study](https://www.rudderstack.com/customers/wyze-complete-profiles-rudderstack-snowflake/), the team joined data from several sources in Snowflake and routed modeled customer metrics to Braze for marketing campaigns.
 
 <Callout type="example">
 Suppose a customer moves from high to low churn risk. Test whether the next sync removes them from the retention campaign as well as updating the score on their profile.
@@ -24,9 +24,7 @@ Suppose a customer moves from high to low churn risk. Test whether the next sync
 
 ## Why It Matters
 
-Before Reverse ETL, there were two bad options. Option one: data engineers write custom scripts to push warehouse data into each tool manually. This breaks constantly and takes weeks to build. Option two: marketing teams work with incomplete, siloed data inside each tool and get inconsistent results.
-
-Reverse ETL solves the "last mile" problem in the modern data stack. Your data team spends months building clean, accurate customer models. Reverse ETL is the pipe that connects those models to the campaigns you actually run.
+You can build and maintain your own integration or use a connector. Compare mapping support and how each option handles updates, removals and failures.
 
 Key use cases for marketing teams:
 
@@ -39,7 +37,7 @@ Measure the effect by comparing conversions in eligible accounts randomly assign
 
 ## How It Works
 
-The process has four distinct steps. First, a data team builds a model (a SQL query or dbt model) inside the warehouse that defines a segment or computes a score. Second, the Reverse ETL tool reads that model on a schedule or in real time. Third, it maps warehouse columns to fields in the destination tool. Fourth, it syncs only the records that changed (called incremental sync) so you are not re-sending millions of rows every hour.
+Build a warehouse model with the fields the destination needs. Pick a sync schedule, map fields and identifiers, and configure which changes the destination should apply.
 
 <VerticalFlow
   title="Moving warehouse data into tools"
@@ -65,23 +63,36 @@ The process has four distinct steps. First, a data team builds a model (a SQL qu
   ]}
 />
 
-The key technical concept is **incremental sync**. A good Reverse ETL tool tracks which rows changed since the last run and only syncs those. Without this, every sync would push your entire customer table to Salesforce, slow, expensive, and likely to hit API rate limits.
+**Incremental sync** processes records that changed since the previous run. Check what happens when a row disappears from the source or when the destination rejects an update.
 
 ## Common Mistakes
 
 <Callout type="warning">
-The most common mistake is treating Reverse ETL as a data pipeline problem instead of a [data quality](/learn/analytics/marketing-data-governance) problem. Teams spend weeks setting up the sync, then discover the warehouse data itself is wrong, duplicate customer IDs, missing email addresses, or inconsistent segment definitions. Fix your data models first, then pipe them out. Also: do not sync raw, untransformed tables. Only sync models your team has validated and documented. Garbage in, garbage out, but now it is garbage inside your CRM too.
+Validate customer identifiers and the audience definition before syncing. Review duplicates, no-longer-eligible records and the consent state of test profiles.
 </Callout>
 
-A second common mistake is syncing too frequently without checking API limits. Facebook Ads, Salesforce, and HubSpot all have rate limits. If your Reverse ETL job fires every 5 minutes on a 2-million-row table, you will hit those limits fast. Start with hourly or daily syncs, then increase cadence only where real-time data actually changes campaign outcomes.
+Check destination limits for requests and rows before increasing frequency. Test actual volume, failed updates and the time to remove an ineligible profile.
 
 ## The One-Line Takeaway
 
 **Reverse ETL turns your data warehouse from a reporting tool into a marketing engine by piping clean, computed customer intelligence directly into the tools where your team takes action.**
 
+## Frequently Asked Questions
+
+### What does reverse ETL send?
+
+It sends selected modeled warehouse data to operational tools, such as eligible audience memberships or account scores.
+
+### What does an incremental sync do?
+
+It processes changes since a prior run. Verify how the connector handles additions, updates and removals.
+
+### What should I test before syncing an audience?
+
+Check identifiers, staged updates, removal of ineligible records and failure handling in the destination.
+
 <ResourceList resources={[
   { title: "Hightouch - What is Reverse ETL? The Definitive Guide", url: "https://hightouch.com/blog/reverse-etl", type: "article", free: true, note: "Comprehensive guide from the leading Reverse ETL vendor" },
-  { title: "Integrate.io - Reverse ETL Usage Statistics 2024", url: "https://www.integrate.io/blog/reverse-etl-usage-statistics/", type: "article", free: true, note: "40+ data points on Reverse ETL adoption and outcomes" },
   { title: "RudderStack - Top Reverse ETL Use Cases", url: "https://www.rudderstack.com/knowledge-base/top-reverse-etl-use-cases/", type: "article", free: true, note: "Practical use cases with real examples" },
   { title: "Fivetran Activations, formerly Census", url: "https://www.fivetran.com/blog/census-joins-fivetrans-consumption-based-pricing", type: "article", free: true, note: "How Fivetran incorporated Census into its platform" },
   { title: "MessageGears - Reverse ETL Use Cases and Examples", url: "https://messagegears.com/resources/blog/reverse-etl-use-cases/", type: "article", free: true, note: "Email and messaging-focused Reverse ETL applications" },

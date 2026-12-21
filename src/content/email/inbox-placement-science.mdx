@@ -30,7 +30,7 @@ Check the certificate requirements and cost with your provider. Measure recognit
 
 ## DMARC Progression: From None to Reject
 
-DMARC (Domain-based Message Authentication, Reporting, and Conformance) is the glue that binds SPF and DKIM into a coherent authentication story. Your DMARC policy tells receiving ISPs what to do when a message fails authentication.
+In [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html), Domain-based Message Authentication, Reporting, and Conformance (DMARC) lets a domain owner state how it prefers receivers to handle messages that fail validation. Mailbox providers make their own handling decisions.
 
 Start with `p=none` and configure aggregate reports. Identify every service sending for the domain, including receipts, password resets and newsletters.
 
@@ -42,7 +42,7 @@ Review results after each change. A forgotten invoicing service could lose deliv
 
 ## Gmail's February 2024 Changes: What Actually Shifted
 
-[Gmail’s sender guidelines](https://support.google.com/a/answer/81126) introduced bulk requirements in February 2024. Think of a sender reaching roughly 5,000 messages in 24 hours to personal Gmail accounts across one primary domain.
+[Gmail’s sender guidelines](https://support.google.com/a/answer/81126) introduced bulk requirements in February 2024. In [Google’s bulk sender FAQ](https://support.google.com/a/answer/14229414), the threshold is close to 5,000 messages in 24 hours to personal Gmail accounts across one primary domain.
 
 - Set up **both SPF and DKIM** and publish DMARC. For direct mail, the From domain must align with a passing SPF or DKIM domain.
 - For marketing and subscribed messages, implement one-click unsubscribe using the `List-Unsubscribe` and `List-Unsubscribe-Post` headers. Include a visible [unsubscribe link](/learn/legal-compliance/email-unsubscribe-mechanics-law) in the message too.
@@ -70,16 +70,30 @@ For people who still expect your mail, test a lower frequency or ask whether the
 
 Placement problems surface in three places: bounce codes, spam filter verdicts, and engagement metrics.
 
-A 4xx response generally indicates a temporary failure, while a 5xx response indicates a permanent failure for that request. Read the accompanying explanation before assuming the address is invalid.
+An [SMTP](https://www.rfc-editor.org/info/rfc5321/) 4xx response generally indicates a temporary failure, while a 5xx response indicates a permanent failure for that request. Read the accompanying explanation before assuming the address is invalid.
 
 If the provider accepted the mail, compare the authentication results on a received message with your seed inboxes. Check for the same issue at a second provider.
 
 If opens fall from 15% to 5% while bounces stay flat, investigate placement, tracking changes and shifts in the audience. Check clicks and purchases before concluding that delivery changed.
 
+## Frequently Asked Questions
+
+### What is the difference between delivery and inbox placement?
+
+Delivery means the receiving server accepted the message. Placement describes where the recipient can find it, such as the inbox or spam folder.
+
+### Can a seed list tell me my inbox placement rate?
+
+It can show the outcome for the specific test accounts. Use their results to investigate issues rather than treating them as an estimate for your entire audience.
+
+### Why might Gmail Postmaster Tools show no spam rate?
+
+Low sending volume can leave gaps in the data, and updates can be delayed. Review the available days and compare them with your sending records.
+
 <ResourceList resources={[
   { title: "Google Postmaster Tools dashboards", url: "https://support.google.com/a/answer/14668346", type: "docs", free: true, note: "How to interpret delayed data, missing values and authentication reports." },
-  { title: "Mail-Tester, Inbox Placement Testing", url: "https://www.mail-tester.com", type: "tool", free: true, note: "Quick 10/10 inbox placement score checker" },
-  { title: "Litmus, Advanced Email Testing & Analytics", url: "https://www.litmus.com", type: "tool", free: false, note: "Professional placement testing across 100+ ISPs" },
+  { title: "Mail-Tester, message configuration checks", url: "https://www.mail-tester.com", type: "tool", free: true, note: "Checks a test message for configuration issues." },
+  { title: "Litmus, Advanced Email Testing & Analytics", url: "https://www.litmus.com", type: "tool", free: false, note: "Email testing and analytics" },
   { title: "GlockApps, Email Deliverability Monitoring", url: "https://www.glockapps.com", type: "tool", free: false, note: "Continuous inbox placement monitoring and alerts" },
   { title: "BIMI Group, Specification & Implementation Guide", url: "https://bimigroup.org", type: "docs", free: true, note: "Official BIMI specification and setup resources" },
   { title: "DMARC: What is it and why do you need it?, Postmark", url: "https://postmarkapp.com/guides/dmarc", type: "article", free: true, note: "DMARC policy progression best practices" },

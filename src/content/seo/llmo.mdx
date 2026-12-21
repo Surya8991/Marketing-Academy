@@ -14,19 +14,18 @@ A French answer says your product offers weekend support. A German answer says i
 ## Quick Summary
 
 - LLMO means getting AI chatbots to mention your brand when users ask relevant questions, it's different from classic SEO.
-- AI-referred site visitors convert at roughly 9x the rate of traditional organic visitors, 15.9% versus 1.76%, per Seer Interactive's 2025 analysis.
-- 28.3% of pages cited most by ChatGPT have zero Google organic visibility, old SEO rules don't fully apply.
-- Adding statistics, quotes, and source citations to your content lifts AI visibility by up to 40% (Princeton/IIT Delhi research, replicated by the 2026 GEO-bench study).
-- You must unblock AI crawlers (GPTBot, ClaudeBot, PerplexityBot) in your robots.txt file, or none of this matters, a 2025-2026 Rutgers/Wharton study found publishers who block them anyway still lose real human traffic.
+- Compare equivalent buyer questions in each language and trace the sources behind each answer.
+- Treat visibility and accuracy as separate measures.
+- Check search access service by service and preserve deliberate training restrictions.
 
 ## What is LLMO, Exactly?
 
-Classic SEO (Search Engine Optimization) gets your page to rank on Google's list. LLMO gets your brand remembered and quoted by an AI model that has read most of the public internet and is now writing prose answers.
+Search engine optimization (SEO) helps people find pages in search. Large language model optimization (LLMO) is a term marketers use for work on how AI assistants discover, describe and cite information about a brand.
 
 Think of it this way: Google shows a menu. AI models write a recommendation. You want to be in the recommendation.
 
 <Callout type="info">
-LLMO sits next to two related disciplines. GEO (Generative Engine Optimization), formalized by Princeton and Georgia Tech researchers at KDD 2024, covers the page-level tactics, what to put in your document. AEO (Answer Engine Optimization) covers question-and-answer formatting. LLMO is the umbrella: brand presence, citation surface area, and machine-readable proof, optimized across every AI model a buyer might use.
+The authors of the 2024 GEO study defined a way to measure visibility in generated responses. The terms GEO, AEO and LLMO overlap in practice. Here, LLMO is the label for the broader brand and source audit.
 </Callout>
 
 ### LLMO vs GEO vs AEO vs SEO
@@ -40,72 +39,48 @@ The four terms get used almost interchangeably online, which is why brand-new ma
 | GEO | Will an AI model quote this specific page? | The page itself, on-page tactics |
 | LLMO | Does the model know and trust my brand at all? | Every AI surface, training data and live retrieval combined |
 
-You need all four working together. GEO without LLMO gets one page cited once. LLMO without GEO means the model likes your brand but can't find anything current to quote.
+Use whichever lens helps you diagnose the problem. A missing citation and an outdated product description call for different checks.
 
 ## Why This Matters Right Now
 
-The numbers make a compelling case for acting now rather than later.
-
-- ChatGPT reached roughly 900 million weekly active users by early 2026, and Google AI Overviews now appear on 25-30% of U.S. informational queries, up from about 8% in early 2024.
-- AI-referred visitors generated 12.1% of signups on sites Ahrefs tracked in 2025, despite being just 0.5% of total traffic, a 23x higher conversion rate than average organic traffic.
-- Brands cited inside an AI answer see roughly 35% higher organic click-through-rate on the adjacent listing for that same query (Seer Interactive, 2025).
-- Only 11% of domains earn citations from both ChatGPT and Perplexity, per a 2026 analysis of 680 million citations, each platform is judging sources by a genuinely different rubric.
-- 92% of marketers now say they plan to implement GEO or LLMO, but only about 41% are actually executing on it, per 2026 industry benchmarking, the gap between planning and doing is the opportunity.
-
-The cost of doing nothing is asymmetric. Once an AI model "knows" a competitor as the default answer, that pattern repeats across millions of conversations before you even notice.
+An AI answer can surface an old announcement even while the correct help page is available. Start with questions that affect a buyer's decision, such as whether a plan includes a feature or whether your service operates in their market.
 
 ## How AI Models Decide Who to Cite
 
-There are two stages you need to win.
+An assistant may answer from what its model learned during training, from documents it retrieves when answering or from both. A source link gives you something you can inspect directly.
 
-**Stage 1, Training-time presence.** The model must have seen your brand repeatedly and consistently across the text it was trained on: Wikipedia, Reddit, YouTube transcripts, GitHub, major publications, and your own docs. This is a long-game brand-building task.
-
-**Stage 2, Inference-time retrieval.** When an AI runs a live search (Perplexity always does; ChatGPT and Gemini do when grounded), your page must be crawlable, extractable, and shaped like an answer.
+This diagram sketches a search-assisted response. Each service decides how to retrieve and display sources.
 
 <VerticalFlow
-  title="How AI models find brands to cite"
+  title="How a search-assisted answer can cite a page"
   icon="Search"
   nodes={{
-    "A": "Brand visible across web",
-    "B": "AI training corpus",
-    "C": "Live retrieval at query time",
-    "D": "Model picks 3 to 5 sources",
-    "E": "On-page: stats, quotes, tables",
-    "F": "Crawl access: robots.txt open",
-    "G": "Your brand cited in answer"
+    "A": "Buyer asks a question",
+    "C": "Service may search for sources",
+    "E": "Public pages give facts and evidence",
+    "F": "Search access depends on the service",
+    "D": "Service selects material for the answer",
+    "G": "Answer may link to a source"
   }}
   edges={[
-    ["A","B"],
     ["A","C"],
-    ["B","D"],
-    ["C","D"],
     ["E","C"],
     ["F","C"],
+    ["C","D"],
     ["D","G"]
   ]}
 />
 
-The Princeton/IIT Delhi GEO study tested 10,000 queries and nine different optimization strategies. Key findings:
+The [2024 GEO study](https://arxiv.org/abs/2311.09735) reported visibility improvements of up to 40% on its evaluation and said the effects differed across domains. Treat that maximum as a benchmark result for its visibility measure. Save your own baseline before testing an edit.
 
-- Adding statistics, source citations, and direct quotations lifted visibility in AI-generated answers by up to 40%. Broken down by tactic: quotations alone lifted visibility about 41%, statistics about 32%, and citations about 30% (2026 GEO-bench replication of the original study).
-- 44.2% of all LLM citations come from the first 30% of a page. Your intro and first section do most of the work.
-- Pages cited by ChatGPT use sequential heading structure (H1 then H2 then H3) nearly 3x more than average pages.
-- Nearly 80% of ChatGPT-cited articles include list sections, versus 28.6% of Google's top results.
-
-The third layer is cross-source agreement. AI models triangulate. If your positioning on your homepage matches what Reddit threads, G2 reviews, YouTube tutorials, and Wikipedia all say about you, the model's confidence rises and it names you.
-
-If those sources contradict each other, the model hedges or picks a competitor. This is also why earned media matters so much, a December 2025 Muck Rack analysis found 82% of AI citations trace back to earned or third-party media rather than a brand's own website.
+When sources disagree, trace each one back to the current product documentation. A correction to an old help page gives readers a clearer answer even if the assistant takes time to pick up the change.
 
 ## Real Company Examples
 
 <Callout type="example">
-**Calendly, original research as citation bait (2024)**
+**Calendly published research that readers can check**
 
-In 2024, Calendly published their "State of Meetings" report with original data about scheduling habits and meeting culture. The report was picked up and cited by McKinsey and Deel, among others. Those authoritative backlinks and third-party citations then fed directly into their LLM visibility: when AI tools answer questions about meeting scheduling or calendar tools, Calendly appears in the answer because multiple trusted sources reference their research. This is the LLMO flywheel: original data earns press mentions, press mentions earn citations, citations earn AI visibility.
-
-**Investopedia, entity authority across two decades (ongoing)**
-
-Investopedia ranks first on Google for "what is a Roth IRA" and is consistently cited by ChatGPT for personal finance questions. Their edge is not just SEO, it's that every finance definition they publish follows a rigid format: clear H2/H3 structure, a one-line answer in the first paragraph, bullet-pointed key takeaways, and cited external sources. That format matches exactly what the Princeton study identifies as highest-yield for AI extraction. Investopedia has been building this pattern since 2005, which means the training corpus is saturated with their content.
+Calendly's [2024 State of Meetings release](https://calendly.com/newsroom/press-release/report-state-of-meetings-2024) gives the field dates and says the survey included 1,244 workers in the US and UK. Include this kind of scope when publishing research so a person following the link can see who the finding describes.
 </Callout>
 
 ## The 7-Step LLMO Checklist
@@ -115,14 +90,14 @@ Investopedia ranks first on Google for "what is a Roth IRA" and is consistently 
 Review [AI crawler controls](/learn/seo/llms-txt-ai-crawler-management) with the site owner. Separate public search access from permissions for training and preserve deliberate restrictions. [Google’s AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) describes its own search features. Other services can use different controls.
 
 <Callout type="warning">
-Set your expectations on `llms.txt` correctly. Adoption is real, Stripe, Zapier, Anthropic, Cloudflare, and Vercel all publish one, but measured impact so far is close to zero: one 2026 audit found 97% of published `llms.txt` files receive zero AI requests, and a separate OtterlyAI test recorded only 0.1% of AI bot visits targeting the file directly. Publish it if it's cheap for your stack, a curated Markdown map of your key pages is harmless, but treat robots.txt access and on-page structure as the two levers that actually move citations, not this one.
+Google says Search ignores llms.txt files for ranking and visibility, including its generative AI features. Check the documentation for any other service before making decisions about a file or crawler.
 </Callout>
 
 ### Step 2, Build a "machine-readable answer block" at the top of every page
 
-Put a 40-80 word direct answer to the buyer's question within the first 100 words of the page. Follow it with a comparison table and 2-3 cited statistics with linked sources. This single pattern lifts citation rate more than any other on-page change.
+Put a direct answer and its scope near the top of the page. If the answer varies across plans or markets, use a table with one row per case and link to the authoritative policy.
 
-Why? Because 44% of citations come from the first 30% of a page, and tables are extracted near-verbatim while prose comparisons rarely are. One caveat worth knowing: a 2026 Ahrefs study of 1,885 pages that added FAQ schema markup (the JSON-LD code, not the visible text) found no statistically significant citation lift. The machine-readable answer block works because of what a reader (and a model) can actually see and parse as prose, not because of hidden markup.
+Use only figures and quotes that help answer the question. In your follow-up test, score whether the answer kept the qualifiers a buyer would need.
 
 ### Step 3, Use entities consistently
 
@@ -133,7 +108,7 @@ Entities are the specific nouns AI models track:
 - Your product names
 - Your locations
 
-Use them consistently everywhere. Maintain the same NAP (Name, Address, Phone number) across your website, [Google Business Profile](/learn/seo/local-seo), and third-party directories. Inconsistency confuses the model's entity graph.
+Use stable names for your products and make plan, region and version labels visible. Check whether a location address, phone number or opening time has changed when an answer lists conflicting details.
 
 ### Step 4, Answer question-shaped queries
 
@@ -158,73 +133,70 @@ Keep accuracy and visibility separate. A prominent mention with the wrong openin
 
 Check public conversations for recurring questions or old claims. Participate transparently and follow each community’s disclosure rules.
 
-Build a YouTube presence or support creators who cover your category. Ahrefs' 2025 data found YouTube mentions correlate 0.737 with AI search appearances.
+Record which public threads or videos show up in your audit. Read the thread and assess whether it answers the buyer's question before replying.
 
 <InAction
   concept="Seed authentic off-site conversation"
   companyName="HubSpot"
   where="Localized Reddit community campaigns in the French and German markets"
-  why="Reddit is co-cited alongside brand websites in most AI-generated answers, but HubSpot had almost no organic presence there outside English-language subreddits."
-  what="Ran a deliberate, localized Reddit growth push in each market rather than relying on their existing English-language community presence."
-  benefit="Reddit-driven citations grew from 178 in May 2025 to 146,000 by December 2025; France's brand mention rate went from 0% to 33.5%"
+  why="The team found Reddit among the most cited sources for the questions it tracked, with no HubSpot mentions in two target markets"
+  what="Tracked gaps in Reddit citations and asked community advocates to address buyer questions"
+  benefit="HubSpot reports Reddit-driven citations rose from 178 in May 2025 to about 146,000 in December 2025. Its tracked mention rate in France reached 33.5% within one month of the localized campaign."
   timeframe="May-December 2025"
-  date="2026-04-14"
+  date="2026"
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
 />
 
 ### Step 6, Publish original research
 
-Brands with original data get cited by journalists, analysts, and other sites. Those citations then feed into AI training corpora and live retrieval.
-
-Calendly's State of Meetings report is a perfect example. Even a small survey of 200 customers with two or three interesting findings is more citation-worthy than the best thought-leadership essay.
+Publish original research if it answers a real buyer question. Follow Calendly's example by stating the survey population, field dates and who conducted the work. Link to the methodology whenever you quote a result.
 
 ### Step 7, Build your Wikipedia and Knowledge Panel presence
 
-Sites with 32,000+ referring domains are 3.5x more likely to be cited by ChatGPT than sites with under 200 (Ahrefs, 2025). Wikipedia entries and Google Knowledge Panels are strong signals of entity authority.
-
-If your brand qualifies for a Wikipedia article, build it. Claim your Google Business Profile and submit feedback to the [Knowledge Panel](/learn/seo/entity-seo).
+Inspect which public profiles and third-party pages the response actually cites. Fix factual errors through the appropriate channel and follow each site's editorial rules.
 
 ## Each AI Model is a Different Channel
 
-One strategy does not cover all four platforms equally.
-
-- **ChatGPT** leans heavily on Reddit, Wikipedia, and high-domain-authority publications. It holds roughly 60% of the global AI-chat assistant market by early 2026, and processes 250-500 million weekly search queries.
-- **Perplexity** does real-time retrieval, so crawlability and freshness matter most. It's smaller in raw volume, around 50 million weekly queries, but grew about 370% year-over-year by positioning itself purely as an AI-first search engine.
-- **Gemini** blends Google's search index, so classic SEO and Google entity signals carry more weight. It holds roughly 15% of the AI-chat assistant market.
-- **Claude** (the AI behind this platform) leans toward high-trust editorial sources and structured, cited content.
-
-A full LLMO strategy covers all four with a shared foundation: entity clarity, crawl access, and structured content. Worth remembering: only 11% of domains get cited by both ChatGPT and Perplexity, so optimizing for one does not automatically win you the other.
+Keep results by platform, mode and language so you can reproduce what you tested. Run the same equivalent prompts independently and note when an assistant includes a citation or gives an unlinked answer.
 
 ## How to Measure LLMO Performance
 
 Track your LLM visibility with these methods:
 
-1. **Google Analytics 4 regex filter**, Set up a custom channel group using a regex formula to capture traffic from ChatGPT, Perplexity, and other AI referrers.
+1. **Referral reporting**. Group traffic from known assistant referrers where your analytics captures a source. Measure sessions and conversions with the same window and event definitions.
 2. **Dedicated tools**, Platforms like Profound, Otterly, and Ahrefs Brand Radar now report which prompts cite your brand versus a competitor.
-3. **Manual prompt testing**, Ask ChatGPT, Perplexity, Gemini, and Claude your 10 most important buyer questions monthly. Screenshot the answers. Track whether your brand appears.
+3. **Manual prompt testing**, Ask ChatGPT, Perplexity, Gemini, and Claude your 10 most important buyer questions monthly. Screenshot the answers. Track whether your brand appears. [How to measure your brand's visibility in AI search](/blog/measure-ai-search-visibility) shows a simple way to log and score those answers.
 
 <Callout type="warning">
-**The two most common LLMO mistakes:**
-
-1. Blocking the bots you want citations from. Audit your robots.txt and WAF (Web Application Firewall) rules before doing anything else.
-
-2. Optimizing only your own website. LLMO is a brand graph problem, not a page problem. If your only signal is your own domain, you're competing against Reddit threads, Wikipedia entries, and YouTube videos that the model trusts far more. Off-site presence is not optional.
+**Review consistency across sources.** Start with your current help pages. Follow the citations in the answer and record each conflicting claim, the source date and the applicable plan.
 </Callout>
 
 ## The One-Line Takeaway
 
-**If you let the crawlers in, shape your content like an answer, and plant your brand all over the web, AI models will start doing your marketing for you.**
+**Compare the same buyer question across languages, trace discrepancies to their sources and retest after a correction.**
+
+## Frequently Asked Questions
+
+### What should I compare across languages?
+
+Use equivalent questions for the same product, plan and market. Record the answer, linked sources and date for each test.
+
+### What should I fix when an outdated source is cited?
+
+Check the currently applicable policy with its owner. Update outdated owned pages with the current terms or label historical updates so readers can recognize them.
+
+### Does Google Search require llms.txt for generative features?
+
+Google says it ignores llms.txt for Search visibility, including its generative features. Check the documentation for the specific service you are evaluating.
 
 <ResourceList resources={[
-  { title: "GEO: Generative Engine Optimization (Princeton/Georgia Tech, KDD 2024)", url: "https://arxiv.org/abs/2311.09735", type: "article", note: "The foundational academic paper. Quantifies which on-page tactics move the needle - statistics, citations, and quotes lift AI visibility up to 40%.", free: true },
-  { title: "Why ChatGPT Cites One Page Over Another - Ahrefs study of 1.4M prompts", url: "https://ahrefs.com/blog/why-chatgpt-cites-pages/", type: "article", note: "The most useful 2025 dataset on what correlates with ChatGPT citations. Domain authority, position-on-page, and the YouTube correlation (0.737) are all here.", free: true },
+  { title: "GEO: Generative Engine Optimization", url: "https://arxiv.org/abs/2311.09735", type: "article", note: "Research benchmark for measuring visibility in generative responses", free: true },
   { title: "LLMO Explained: The Complete Guide - BlogSEO", url: "https://www.blogseo.io/blog/llmo-explained-the-complete-guide-to-large-language-model-optimization-for-seo", type: "article", note: "Thorough beginner-to-advanced guide covering entities, structured data, and off-site strategies.", free: true },
   { title: "AI Visibility Essentials - Semrush Academy", url: "https://www.semrush.com/academy/courses/ai-visibility-essentials-with-semrush/", type: "course", note: "Free course from Semrush on optimizing content for LLM search results. Includes tracking and reporting methods.", free: true },
-  { title: "7 LLM Optimization Strategies - Surfer SEO", url: "https://surferseo.com/blog/llm-optimization-seo/", type: "article", note: "Practical 7-step breakdown with the traffic growth stats (1,200% AI traffic surge) and concrete robots.txt and entity tactics.", free: true },
   { title: "2025 State of AI Discovery Report - Previsible", url: "https://previsible.io/seo-strategy/ai-seo-study-2025/", type: "article", note: "Analysis of 1.96 million LLM sessions. Solid data on how users interact with AI search and what gets cited.", free: true },
   { title: "Ahrefs Brand Radar - cited domains and pages docs", url: "https://ahrefs.com/academy/how-to-use-brand-radar/cited-domains", type: "docs", note: "How to measure your LLM visibility using Ahrefs. Tracks which prompts cite your brand versus competitors.", free: true },
   { title: "Best LLMO Software Guide 2025 - NoGood", url: "https://nogood.io/blog/best-llmo-software/", type: "tool", note: "Comparison of LLMO tracking and optimization tools including Profound, Otterly, AthenaHQ, and Goodie.", free: true },
-  { title: "How HubSpot Became the #1 CRM in AI Search - HubSpot AEO Case Study (2026)", url: "https://blog.hubspot.com/marketing/hubspot-aeo-case-study", type: "article", note: "The exact tactics behind a 433% increase in AI citations and 1,850% increase in AI-sourced qualified leads, broken down by content type.", free: true },
+  { title: "HubSpot AI Search Case Study", url: "https://blog.hubspot.com/marketing/hubspot-aeo-case-study", type: "article", note: "First-party example of tracking citations and localized mentions", free: true },
   { title: "5 AI Search Trends for 2026 - Ahrefs", url: "https://ahrefs.com/blog/ai-search-trends/", type: "article", note: "Ahrefs' own 2026 data on AI Overview growth, citation volatility, and what correlates with getting cited.", free: true },
   { title: "WsCube Tech, LLM Optimization (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=LLM+Optimization", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, SEO", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=SEO", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

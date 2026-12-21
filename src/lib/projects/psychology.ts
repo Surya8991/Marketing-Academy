@@ -27,7 +27,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Identifying which persuasion principle a page element uses",
           lessonAnchor: "how-it-actually-works",
           theoryRecap:
-            "The lesson frames every page element as a signal sent to System 1 before System 2 ever gets a turn, and names Cialdini's principles, reciprocity, commitment, social proof, authority, liking, scarcity, unity, as the specific levers that move it.",
+            "Use the principles to identify testable cues. Quick judgments and deliberate review can both happen during buying.",
           question:
             "Looking at a real product page element, 'Booked 4 times in the last 6 hours' next to 'Only 2 left at this price', which two principles are stacked here, and is stacking two at once still honest?",
           toolName: "Google Sheets",
@@ -994,7 +994,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Anchoring Bias Verification",
           lessonAnchor: "1-anchoring-bias",
           theoryRecap:
-            "The lesson's Anchoring Bias section shows Apple projecting $999 before revealing $499 for the original iPad, then repeating the tactic with the 2024 Vision Pro at $3,499. The anchor works, but only stays inside the ethics line when the anchor number was ever a real price.",
+            "An initial price can influence how people evaluate the next one. For every comparison, check that the two offers cover the same product and terms and that records support the reference price.",
           question:
             "Your pricing/product page shows a 'was $X, now $Y' claim, or a highest-tier-first layout. Was $X ever the real price this exact SKU sold at, or the real un-bundled price?",
           toolName: "Google Sheets",
@@ -1160,7 +1160,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Social Proof and Authority",
           lessonAnchor: "why-marketers-care-20242025-examples",
           theoryRecap:
-            "The lesson cites a Northwestern Spiegel Research Center study showing reviews can lift purchase likelihood up to 270% on higher-priced products, and notes that real 2024 authority claims cite named experts and peer-reviewed studies, not stock-photo doctors.",
+            "The lesson cites a Northwestern Spiegel Research Center study finding that a product with five reviews had a 270% higher purchase likelihood than one with no reviews, and notes that real 2024 authority claims cite named experts and peer-reviewed studies, not stock-photo doctors.",
           question: "For every review count and every 'expert-backed' or 'dermatologist-tested' claim on your page, can you name the source?",
           toolName: "Google Sheets",
           where: "List every social-proof and authority claim on your top product page.",
@@ -1245,7 +1245,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
               defect: "Bonus countdown timer restarts if the user leaves and returns",
               severity: "critical",
               whyItMatters:
-                "The lesson's ethical-limits section names fake countdown timers that reset as the exact dark pattern the FTC's 2023 'Bringing Dark Patterns to Light' report and the DMCC Act both penalize.",
+                "The lesson's ethical-limits section names fake countdown timers that reset as the exact dark pattern the FTC's 2022 'Bringing Dark Patterns to Light' report and the DMCC Act both penalize.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },
@@ -1327,7 +1327,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Anchor order determines whether a price feels generous or greedy",
           lessonAnchor: "how-it-actually-works",
           theoryRecap:
-            "The lesson explains that the brain doesn't independently evaluate a price, it evaluates the price relative to whatever anchor it saw first. $999 next to $499 reads as a deal; $499 alone reads as an expense.",
+            "The premium price gives buyers a reference point. Explain how that point might influence how they evaluate the entry price.",
           question:
             "Which of the three subscription tiers on the page functions as the anchor, and does its position make the plan you actually want to sell look proportionate, or does the page need reordering?",
           toolName: "Google Sheets",
@@ -1414,15 +1414,15 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         {
           itemId: "specimen-2-recyclable-frame",
           specimen:
-            "Product page hero claim: '95% Recyclable Packaging!' The product ships in a box that is 90% single-use plastic clamshell and 5% recyclable cardboard insert, which is disclosed only in a materials PDF linked at the bottom of the page.",
+            "The hero claims 95% of the packaging is recyclable by weight. The specification lists 90% non-recyclable plastic, 5% non-recyclable adhesive and 5% recyclable cardboard.",
           specimenSource: "synthetic-realistic",
           prompt: "Is the '95% Recyclable' framing on this page a legitimate frame or a defect? What's the defect, if any?",
           answerKey: [
             {
               defect:
-                "The positive frame ('95% Recyclable') conceals the dominant negative attribute (90% single-use plastic), the same pattern as the lesson's '95% fat free' example on a 90%-sugar product",
+                "Only the 5% cardboard fraction is recyclable in the stated specification. The claim reverses the proportions.",
               severity: "moderate",
-              whyItMatters: "Framing crosses the line when it hides material information; if the frame collapses the moment a customer reads the fine print, it's a refund engine, not a marketing strategy",
+              whyItMatters: "A positive frame should preserve the underlying facts. Verify the fraction and make the basis of comparison clear.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "either",
             },
@@ -1890,7 +1890,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 label: "Keep it running as-is, citing the 18% conversion lift to leadership",
                 verdict: "costly",
                 outcome:
-                  "A consumer-protection complaint gets filed within the month, echoing the same 'made-up scarcity claims' language regulators used against Booking.com's EUR 413 million fine.",
+                  "A customer files a complaint after seeing the same supposedly final deadline reset on a second visit.",
                 why: "Optimizing for conversion alone while refund rate and public complaints both climb is the exact failure mode the lesson's funnel-testing section warns against.",
                 lessonRef: "Where It Backfires",
                 nextStageId: "end",
@@ -2169,7 +2169,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "The cue-routine-reward loop",
           lessonAnchor: "how-it-actually-works",
           theoryRecap:
-            "Duhigg's habit loop splits every automatic behavior into a cue (trigger), a routine (the behavior), and a reward (payoff), synthesizing Ann Graybiel's 1999 basal-ganglia research at MIT.",
+            "Use Duhigg’s cue, routine and reward framework to describe what happened and what the user valued.",
           question:
             "Over one day, Duolingo pings you at least once. For each ping, what is the cue, what is the routine, and what is the reward, and does the cue reliably precede the routine every time?",
           toolName: "Google Sheets",
@@ -2196,26 +2196,26 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-2-rate-reward-variability",
           concept: "Variable reward strength",
-          lessonAnchor: "why-marketers-care-20242025-examples",
+          lessonAnchor: "why-marketers-care",
           theoryRecap:
-            "Per B.F. Skinner's reinforcement-schedule research (cited in the lesson), variable rewards are the strongest reinforcement type, stronger than a fixed reward every time.",
+            "A fixed reward stays predictable. A variable reward changes across sessions. Use your log to compare responses to each.",
           question:
-            "Across the rewards you logged, how many were an identical fixed amount versus a randomized one (gem chest, league jump, unexpected bonus)? What does that ratio predict about how compulsive this loop feels?",
+            "How many logged rewards were fixed or variable, and which did you find useful?",
           toolName: "Google Sheets",
           where: "Same sheet, add a Reward Type column.",
           procedure: [
             "Tag every logged reward as Fixed (same every time) or Variable (randomized in type/size/timing)",
             "Count the ratio of Fixed to Variable rewards across your log",
-            "Compare against the lesson's Duolingo stat: streak-active users are 3x more likely to return daily",
+            "Compare how often you completed the next routine after each type. Flag sessions without a follow-up.",
             "Write one sentence on which specific reward row felt most compelling and why",
           ],
           outputSample: "Reward Type tally: Fixed 4, Variable 3\nMost compelling row: 1:15pm gem chest (Variable) - unknown contents until opened",
-          healthy: "At least some rewards are variable; variable rows report as the most compelling in the written reflection.",
-          unhealthy: "All rewards are fixed and identical every day; the loop still runs but produces boredom, not craving.",
+          healthy: "The log records what happened and describes a specific reward the user valued.",
+          unhealthy: "The log assumes every variable reward is valuable without checking how the user responded.",
           interpret:
-            "A pure fixed-reward loop can sustain a habit but rarely accelerates it. Mixing in variable rewards is what turns compliance into craving.",
+            "A short observation log can suggest a test. It cannot establish whether varying the reward will increase retention.",
           soWhat: [
-            { symptom: "All logged rewards are identical fixed amounts", action: "Introduce one randomized reward tier without changing the core routine", effort: "half day" },
+            { symptom: "The same reward appears in every session", action: "Ask users whether it remains useful before testing a change", effort: "half day" },
           ],
           owner: "you",
         },
@@ -2228,7 +2228,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A one-day cue/routine/reward event log with a written diagnosis of which stage of the loop is strongest and weakest.",
       sampleOutput:
-        "Nykaa app, one-day loop log (excerpt)\n\nTime | Cue | Routine | Reward | Cue->Routine?\n10:30am | Push: \"Your wishlist item is back in stock\" | Opened app, viewed item | Free sample offer at checkout | Yes\n6:00pm | Push: \"Flash sale ends in 2 hours\" | Ignored | none | No\n\nReward Type tally: Fixed 1, Variable 1\nDiagnosis: Cue is reliable for restock alerts (contextual, specific) but weak for generic urgency pushes (ignored). Reward is under-variable, both instances were predictable discounts.",
+        "Hypothetical Nykaa log, two events from a longer day\n10:30 am, restock alert. Opened the item and saw a promised free sample. Fixed reward.\n6 pm, sale announcement. Ignored. No reward observed.\nTally for these rows = one fixed and zero variable. Test whether timing affects completion.",
       successCriteria: [
         "Logs at least 3 real cue-to-routine events with all 4 columns filled",
         "Correctly tags each reward as fixed or variable",
@@ -2342,7 +2342,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           label: "Day 60: Setting the Reward for Habitual Renewers",
           elapsed: "Day 60",
           concept: "Variable reward reinforcement",
-          lessonAnchor: "why-marketers-care-20242025-examples",
+          lessonAnchor: "why-marketers-care",
           situation:
             "The reminder cue is stable. Now leadership wants a reward layer to push customers from 3 renewals to 6+ before they'd consider cancelling.",
           dashboard: "3-renewal retention: 71%. 6-renewal retention (customers who reach it): 89%. Budget approved for a loyalty reward.",
@@ -2356,18 +2356,18 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 label: "A flat, always-the-same 5% discount on every renewal",
                 verdict: "acceptable",
                 outcome: "Renewal rate holds steady but the discount becomes an expected baseline, customers stop noticing it within two cycles.",
-                why: "A fixed reward is predictable and fine, but per Skinner's reinforcement research cited in the lesson, it is the weakest reinforcement type.",
+                why: "A predictable discount is easy to explain. Compare retained orders and contribution after the cost of the discount.",
                 lessonRef: "Why Marketers Care (2024/2025 examples)",
                 nextStageId: "end",
               },
               {
                 id: "variable-bonus",
                 label:
-                  "A randomized bonus each renewal, sometimes a free treat sample, sometimes a surprise discount, sometimes nothing but an early-access perk",
+                  "Offer an optional rotating bonus with clear terms. Compare retained orders and customer feedback against the fixed discount.",
                 verdict: "optimal",
-                outcome: "6-renewal reach rate climbs from 41% to 58% over the next quarter as customers start anticipating what the surprise will be.",
+                outcome: "Suppose 58% reach six renewals in the trial group and 41% in the comparison group. Check the group sizes, cancellations and bonus costs before deciding.",
                 why:
-                  "Variable rewards are the strongest reinforcement schedule; pairing them with an already-honest cue is exactly the loop the lesson describes as the strongest and most defensible version.",
+                  "This choice includes a comparison and checks customer feedback. The test can reveal whether a changing bonus helps this audience.",
                 lessonRef: "Why Marketers Care (2024/2025 examples)",
                 nextStageId: "end",
               },
@@ -2375,8 +2375,8 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 id: "no-reward",
                 label: "No added reward, rely on the reminder cue alone",
                 verdict: "costly",
-                outcome: "6-renewal reach rate stays flat at 41%; the loop plateaus because a cue without a reinforcing reward stops compounding into a stronger habit.",
-                why: "The lesson's loop has three parts, not two. Dropping the reward stage leaves craving with nothing to reinforce it.",
+                outcome: "In this scenario the six-renewal rate remains at 41%. Ask what customers find useful about the service.",
+                why: "Check whether the routine itself already gives customers a useful reward before adding a perk.",
                 lessonRef: "How It Actually Works",
                 nextStageId: "end",
               },
@@ -2393,10 +2393,10 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 90-day Autoship habit-loop rollout plan documenting the cue, recovery step (if needed), and reward chosen at each checkpoint, with the resulting retention numbers.",
       sampleOutput:
-        "HelloFresh Weekly-Box Reminder, 90-day rollout log (excerpt)\n\nDay 0: Cue chosen - dated reminder 'Your box ships Tuesday, skip or swap by Sunday 11pm'. Verdict: optimal.\nDay 60: Reward chosen - variable recipe-card bonus (sometimes a chef video, sometimes a free side). Verdict: optimal.\nResult: 6-box retention projected to rise from 44% to 55% based on the variable-reward stage.",
+        "Hypothetical weekly box pilot\nDay 0. Show the shipping date and how to skip or swap.\nDay 60. Offer an optional rotating recipe bonus to a randomized group.\nCompare six-box retention, cost and opt-outs with the fixed offer before rolling it out.",
       successCriteria: [
         "Chooses the honest, dated cue over the fake-urgency option at stage 1",
-        "Correctly identifies the variable reward as stronger than the fixed discount at stage 2b",
+        "Explains how to compare changing and fixed rewards without assuming a winner",
         "Rollout log names the actual retention numbers changed by each choice, not just the choice made",
       ],
       portfolioReady: true,
@@ -2501,7 +2501,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         "Given two synthetic-but-realistic screens from a resale subscription's signup and cancellation flow, separate legitimate choice-architecture nudges from dark-pattern sludge, and correctly reject two plausible-looking distractors.",
       companyId: "thredup",
       scenario:
-        "ThredUp's resale subscription is under a UX audit ahead of a compliance review triggered by the FTC's Click-to-Cancel rule. You've been handed two flow screens (recreated from common patterns seen across resale/subscription apps) to grade.",
+        "ThredUp's resale subscription is the context for a UX audit. You've been handed two hypothetical flow screens inspired by common resale and subscription patterns to grade.",
       brief: "For each screen, list every real defect with severity, then explain why the listed distractors are NOT actually violations.",
       mode: "teardown",
       conceptsCovered: ["How It Actually Works", "Where It Backfires / Ethical Limits"],
@@ -2558,7 +2558,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Cancellation requires a phone call during limited business hours with no online option, despite signup being fully self-serve online",
               severity: "critical",
-              whyItMatters: "This is the textbook roach-motel pattern, easy in, deliberately hard out, and is exactly what the FTC's 2023 Click-to-Cancel rule targets.",
+              whyItMatters: "This is a roach-motel pattern: signing up is easy while cancelling is deliberately difficult.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },
@@ -2765,7 +2765,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 "Removing the self-serve cancel path entirely, forcing a phone call during limited business hours with a stated 22-minute hold",
               severity: "critical",
               whyItMatters:
-                "Creates deliberate asymmetric friction: signup was one click, cancellation requires a scheduled phone call, exactly the pattern the FTC's 2024 Click-to-Cancel rule was built to stop.",
+                "Creates deliberate asymmetric friction: signup was one click, while cancellation requires a scheduled phone call.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },

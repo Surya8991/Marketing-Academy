@@ -1,19 +1,17 @@
 export const lessonMeta = {
   title: "AI for Analytics and Insights",
   level: "Intermediate",
-  summary: "Ask your data questions in plain English and get answers in seconds. No SQL, no data analyst, no waiting.",
+  summary: "Use plain-language analytics queries and verify results against known data.",
 };
 
 # AI for Analytics and Insights
 
-By 2026, 56% of organizations use AI analytics, up from just 31% in 2024, and 87% of marketers use generative AI in at least one workflow. The bottleneck is no longer collecting data. It is understanding it fast enough to act.
+Analytics assistants can help draft queries and summarize results. The data source, definitions and review still determine whether an answer is usable.
 
 ## Quick Summary
 
-- AI analytics tools let you ask data questions in plain English and get charts, tables, and summaries back in seconds
-- The NLP (natural language processing) market powering these tools is projected to grow from $38.55 billion in 2025 to $114.44 billion by 2029
-- Organizations using AI analytics report a 37% reduction in training costs and a 52% decrease in support tickets related to data access
-- Non-technical marketers can now self-serve insights that previously required a data analyst and multiple days
+- Ask questions about approved data and review the queries and answers.
+- Measure task time and errors before expanding access.
 - The biggest risk is trusting AI-generated numbers without a sanity check, since confident-looking charts can be subtly wrong
 
 ## What It Actually Is
@@ -22,52 +20,27 @@ By 2026, 56% of organizations use AI analytics, up from just 31% in 2024, and 87
   concept="Natural Language Querying (NLQ)"
   companyName="Act-On Software"
   where="Act-On's marketing automation analytics platform and internal customer reporting workflows"
-  why="Marketing teams and non-technical account managers faced multi-day turnaround backlogs waiting for data engineering to write custom SQL queries and build manual reports"
-  what="Integrated ThoughtSpot Sage's natural language search interface over user engagement and campaign databases, allowing non-technical teams to type plain-English questions directly against raw data tables"
-  benefit="Boosted customer report usage by 60%, doubled user engagement time on analytics dashboards, and cut time-to-deliver for custom industry reporting to under 2 months"
-  timeframe="Production deployment"
-  date="2024"
-  source="https://www.thoughtspot.com/customers/act-on"
+  why="Act-On wanted to improve reporting for customers using its marketing platform."
+  what="Act-On embedded ThoughtSpot reporting in its product."
+  benefit="ThoughtSpot reports over 60% higher report usage than the old reports within 30 days. It also reports nearly double time on page among Advanced Analytics users and at most two months to create industry-specific Liveboards."
+  timeframe="Usage measured within 30 days of the September 2023 launch"
+  date="2023"
+  source="https://www.thoughtspot.com/resources/case-study/act-on"
 />
 
 AI analytics is the ability to ask your data a question in everyday language and receive an answer, a chart, or a recommendation without writing a single line of SQL or configuring a dashboard.
 
-Think of it like having a very fast, very literal intern sitting inside your data warehouse. You say "Show me which email campaigns drove the most repeat purchases in Q1," and within ten seconds you have a ranked chart with a plain-English explanation. The intern does not get tired, does not need to be trained on SQL, and never complains about the Monday morning report queue.
+A marketer might ask which email campaigns drove repeat purchases in Q1. Check whether the system’s definition of “drove” matches the attribution rule used in your reports.
 
-The underlying technology is called Natural Language Query (NLQ). It combines [large language models](/learn/ai-marketing/ai-marketing-101) (LLMs) with a semantic layer that maps your plain-English question onto your actual data schema, the structure of tables, fields, and relationships inside your database. The AI translates intent into a precise database query, runs it, and formats the result as something a non-technical person can read and act on.
+The underlying technology is called Natural Language Query (NLQ). It combines [large language models](/learn/ai-marketing/ai-marketing-101) (LLMs) with a semantic layer that maps your plain-English question onto your actual data schema, the structure of tables, fields, and relationships inside your database. The AI drafts a database query, runs it, and formats the result as something a non-technical person can read and act on.
 
-## Why It Matters (with data)
+## What to measure in a pilot
 
-The core problem AI analytics solves is not a technology problem. It is a speed-of-decision problem. Most marketing teams have more data than they know what to do with, sitting in dashboards no one opens, or in databases only two people on the team can query.
-
-Key numbers from research through 2026:
-
-- **56% of organizations** used AI analytics in 2026, up from 31% in 2024, with AI-driven automation delivering **64% faster insights** and 28-35% better forecast accuracy, per [Coupler.io's 2026 marketing analytics trends](https://blog.coupler.io/marketing-analytics-trends/)
-- **74% of B2B marketing teams** leverage AI marketing analytics in 2026, and companies using [predictive analytics](/learn/analytics/predictive-analytics) report 32% higher lead quality and 27% faster sales cycles
-- **87% of marketers** use generative AI in at least one workflow as of Q1 2026, up from 51% in 2024, per [Digital Applied](https://www.digitalapplied.com/blog/ai-marketing-statistics-2026-adoption-data-points)
-- **37% reduction** in analytics training costs has been reported by organizations adopting NLQ tools, alongside a **52% decrease** in support tickets related to data access, per [Querio AI's 2025 Enterprise Guide](https://querio.ai/articles/natural-language-processing-business-intelligence-guide-enterprises)
-- **JPMorgan Chase** reduced time spent on data analysis by **40%** after deploying a natural language interface across their business intelligence platform
-- The **NLP market** supporting these tools is projected to grow from $38.55 billion in 2025 to $114.44 billion by 2029, per [Symbolic Data](https://www.symbolicdata.org/natural-language-querying/)
-
-Three forces are converging to make this a priority right now:
-
-1. **Speed**: The gap between data being available and a decision being made has always been measured in days or weeks. AI analytics compresses it to minutes.
-2. **Access**: Non-technical team members, marketers, account managers, founders, can explore data without waiting for an analyst or filing a request ticket.
-3. **Scale**: AI can surface patterns across thousands of data points simultaneously, flagging anomalies a human analyst scanning rows manually would likely miss.
+Choose an analytics task your team already performs and record baseline time, revisions and errors. Compare the two processes against the same definitions and data.
 
 ## How It Works: The Playbook
 
-<InAction
-  concept="Semantic Layer & Natural Language Reporting"
-  companyName="Gruve AI"
-  where="Gruve AI's enterprise marketing and operational KPI reporting workflows in Microsoft Power BI and Microsoft 365"
-  why="Operations and marketing managers were spending 5 to 10 hours every week manually gathering CSVs, computing formulas, and building slide deck summaries"
-  what="Deployed Microsoft Copilot for Power BI mapped to a governed semantic layer, enabling conversational queries that generate DAX formulas, interactive visual cards, and narrative summaries automatically"
-  benefit="Achieved a 60% reduction in time spent on routine data gathering and reporting tasks, saving an estimated 3 to 5 hours per team member each week"
-  timeframe="6-month deployment review"
-  date="2025"
-  source="https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction"
-/>
+[Microsoft’s Power BI documentation](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction) describes Copilot features for querying data and generating DAX. Check the scope and validate the output before publishing.
 
 The flow from question to action follows five stages:
 
@@ -77,7 +50,7 @@ The flow from question to action follows five stages:
   nodes={{
     "A": "You type a plain-English question",
     "B": "AI maps your question to the data schema",
-    "C": "LLM generates a precise database query",
+    "C": "LLM generates a draft database query",
     "D": "Query runs against your connected data source",
     "E": "AI returns chart, table, and plain-language summary",
     "F": "You ask a follow-up or export the insight"
@@ -91,54 +64,26 @@ The flow from question to action follows five stages:
   ]}
 />
 
-**Stage 1, Connect your data sources.** The AI tool needs live access to your data. Most platforms support direct connectors to GA4, Salesforce, HubSpot, Shopify, BigQuery, Snowflake, and common ad platforms. Setup is typically a guided OAuth flow, not a developer task.
+**Stage 1, Connect your data sources.** Use an approved connection or limited data sample. Check which tables the assistant can access.
 
 **Stage 2, Define a semantic layer.** This is the step most teams skip and later regret. A semantic layer tells the AI what your fields actually mean. "Revenue" in your CRM might be a forecast. "Revenue" in your finance table is actual closed deals. Without a semantic layer, the AI guesses, and it guesses wrong in ways that look right.
 
-**Stage 3, Ask your first question.** Start with something you already know the answer to. Type "What was our total email revenue in March?" and compare the AI's answer to your ESP dashboard. If they match, your setup is reliable. If they do not, fix the connection before you trust anything else.
+**Stage 3, Ask your first question.** Start with something you already know the answer to. Type "What was our total email revenue in March?" and compare the AI's answer to your ESP dashboard. If they match, test additional periods and segments. If they do not, fix the connection before you trust anything else.
 
 **Stage 4, Iterate conversationally.** AI analytics tools are designed for follow-ups. After "Which campaign had the highest click rate last quarter?", you can ask "Now break that down by device type" or "How does that compare to the same period last year?" without starting over.
 
-**Stage 5, Export and act.** Most tools let you pin insights to a shared dashboard, export to a slide, or schedule a recurring summary to land in Slack or email every Monday.
+**Stage 5, Export and act.** Check the source, time period and definition before sharing a result.
 
-<Callout type="info">
-**Tools to know in 2026:** ThoughtSpot Sage (AI-first BI platform), Microsoft Copilot for Power BI (best for Microsoft-heavy orgs), Google Looker with Gemini (strong for Google Cloud stacks), Tableau Pulse (automated insight digests), and Julius AI (upload a CSV and start chatting, no setup required). Most major BI platforms now include an AI query layer. Check your existing plan before buying a new tool.
-</Callout>
+## A worked example
 
-### Choosing the Right Tool by Team Size
-
-| Team type | Recommended starting point | Why |
-|---|---|---|
-| Solo marketer or small team | Julius AI or ChatGPT with data plugins | Zero setup, works with spreadsheets |
-| Mid-market with existing BI | Power BI Copilot or Looker + Gemini | Adds AI to your existing stack |
-| Enterprise with data warehouse | ThoughtSpot Sage or Tableau Pulse | Handles complex schemas at scale |
-
-## Real Company Examples
-
-<Callout type="example">
-**JPMorgan Chase: 40% Reduction in Analysis Time (2024)**
-
-JPMorgan Chase deployed a natural language interface across their business intelligence platform, allowing executives and analysts to query complex financial and campaign data using plain English questions instead of submitting tickets to data teams. The result: a 40% reduction in time spent on data analysis. The business case was straightforward. Every hour an analyst spent building a custom query was an hour not spent interpreting results and making recommendations. By shifting the querying burden to AI, the team shifted the analyst's role toward higher-value interpretation work.
-</Callout>
-
-<Callout type="example">
-**KPMG Ignite Platform: 60% Faster Document Processing (2024)**
-
-KPMG built an internal AI analytics platform called Ignite, combining NLP with their structured audit and financial data. The result was a 60% reduction in document processing time and a 40% improvement in audit accuracy, according to [Coherent Solutions' 2024 NLP case study analysis](https://www.coherentsolutions.com/insights/nlp-in-business-intelligence-7-success-stories-benefits-and-future-trends). For a firm billing by the hour, the productivity gain translated directly into margin improvement. The key was not replacing analysts but giving them faster access to patterns across large document sets that would previously take days to manually review.
-
-The marketing lesson: the same principle applies when your team reviews campaign performance across hundreds of ad variations, landing pages, or email sequences.
-</Callout>
-
-**American Express (2024):** Deployed real-time NLP analysis across customer interaction data, resulting in a 20% improvement in Net Promoter Score and a 15% reduction in customer churn. The AI flagged friction patterns in customer journeys that manual review had missed for over a year.
-
-**Stitch Fix (ongoing):** Uses NLP-driven recommendation analytics to personalize styling at scale. Outcome: 30% increase in customer retention and a 15% boost in average order value, per [Coherent Solutions](https://www.coherentsolutions.com/insights/nlp-in-business-intelligence-7-success-stories-benefits-and-future-trends).
+Suppose a question asks for March email revenue. Compare the result with the existing report using the same period and attribution rule. If totals differ, check how the query handles refunded orders and timezones.
 
 ## Common Mistakes
 
 **Mistake 1: Trusting confident-looking charts without verification.**
 
 <Callout type="warning">
-AI analytics tools can return wrong answers with complete visual confidence. This happens when the AI misinterprets a field name, uses the wrong date range, or joins two tables in a way that inflates numbers. Always sanity-check one number you can verify manually before presenting AI-generated insights in a meeting. If the tool says you had 10,000 email opens last month and your ESP shows 8,000, stop and investigate. The AI is a starting point, not a final source of truth. 43% of businesses report being put off by AI inaccuracies, per [SEO.com's 2025 AI marketing statistics](https://www.seo.com/ai/marketing-statistics/).
+AI analytics tools can return wrong answers with complete visual confidence. This happens when the AI misinterprets a field name, uses the wrong date range, or joins two tables in a way that inflates numbers. Always sanity-check one number you can verify manually before presenting AI-generated insights in a meeting. If the tool says you had 10,000 email opens last month and your ESP shows 8,000, stop and investigate. The AI is a starting point, not a final source of truth.
 </Callout>
 
 **Mistake 2: Skipping the semantic layer setup.**
@@ -156,18 +101,29 @@ AI analytics is conversational by design. The first answer is rarely the most us
 ## Key Takeaways
 
 - AI analytics removes the middleman between your question and your data, cutting time-to-insight from days to minutes
-- AI analytics adoption nearly doubled between 2024 and 2026 (31% to 56% of organizations), and the tools keep improving
+- Measure accuracy and time on recurring tasks before expanding access.
 - The setup that matters most is not the tool, it is defining your semantic layer: what your key metrics actually mean in your specific data
 - Always verify AI-generated numbers against one known value before trusting them for decisions
 - Ask follow-up questions: the first answer is the beginning of the conversation, not the end
 - The NLQ market is growing fast, from $38.55B in 2025 to a projected $114.44B by 2029. Teams that build this habit now will compound the advantage
 
+## Frequently Asked Questions
+
+### What is natural-language querying?
+
+It lets you write a question in ordinary language and have a system draft or run a query over permitted data.
+
+### What is a semantic layer?
+
+A semantic layer defines metrics and relationships so the system can distinguish similar fields, such as forecast revenue and realized revenue.
+
+### How do I check an AI-generated analysis?
+
+Compare results with a trusted report using the same date range and definitions. Review the query and test more than one case.
+
 <ResourceList resources={[
   { title: "CoSchedule: State of AI in Marketing Report 2025", url: "https://coschedule.com/ai-marketing-statistics", type: "article", free: true, note: "Benchmark data on how marketers use AI for analytics and content in 2025" },
-  { title: "Querio AI: Natural Language Processing in Business Intelligence 2025 Guide", url: "https://querio.ai/articles/natural-language-processing-business-intelligence-guide-enterprises", type: "article", free: true, note: "Enterprise guide with adoption data, implementation steps, and ROI benchmarks" },
-  { title: "Coherent Solutions: NLP in Business Intelligence - 7 Success Stories", url: "https://www.coherentsolutions.com/insights/nlp-in-business-intelligence-7-success-stories-benefits-and-future-trends", type: "article", free: true, note: "Verified case studies from JPMorgan, KPMG, American Express, and Stitch Fix" },
   { title: "ThoughtSpot: AI in Business Intelligence - Tools and Trends", url: "https://www.thoughtspot.com/data-trends/ai/ai-in-business-intelligence", type: "article", free: true, note: "Overview of AI-native BI capabilities and how ThoughtSpot Sage works" },
-  { title: "Symbolic Data: Natural Language Querying - Practical Guide for Data Teams 2025", url: "https://www.symbolicdata.org/natural-language-querying/", type: "article", free: true, note: "Technical walkthrough of NLQ architecture with market growth projections" },
   { title: "Julius AI - Chat with Your Data", url: "https://julius.ai", type: "tool", free: true, note: "Upload a CSV or connect a spreadsheet and ask questions in plain English. Best entry point for beginners" },
   { title: "Microsoft Copilot for Power BI - Getting Started", url: "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction", type: "docs", free: true, note: "Official Microsoft docs for AI-powered natural language reporting inside Power BI" },
   { title: "Google Looker with Gemini AI - Overview", url: "https://docs.cloud.google.com/looker/docs/gemini-overview-looker", type: "docs", free: true, note: "Official docs for Googles AI-integrated analytics platform built on Gemini" },

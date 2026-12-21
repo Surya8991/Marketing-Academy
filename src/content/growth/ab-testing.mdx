@@ -60,10 +60,10 @@ Repeatedly checking the same fixed-sample test and stopping at the first favorab
     "G": "Launch test, set end date in advance",
     "H": "Monitor quality and guardrails",
     "I": "Test reaches sample size and duration",
-    "J": "Statistically significant?",
-    "K": "Declare inconclusive, learn and iterate",
-    "L": "Practically significant?",
-    "M": "Not worth shipping, document and move on",
+    "J": "Evidence of a difference?",
+    "K": "Review the interval and record uncertainty",
+    "L": "Is the effect beneficial and worthwhile?",
+    "M": "Keep the control and document the result",
     "N": "Ship variant, monitor guardrails"
   }}
   decisions={["D","J","L"]}
@@ -119,11 +119,11 @@ At 100,000 eligible visitors a month, a change from 4.0% to 4.4% would mean 400 
 
 **Netflix and playback quality**
 
-In [February 2024](https://netflixtechblog.com/sequential-a-b-testing-keeps-the-world-streaming-netflix-part-1-continuous-data-cba6c7ed49df), Netflix engineers reported that one simulation of repeated checks flagged a difference in 70% of runs even though the groups were identical by design. They described a sequential approach for monitoring how long viewers waited for playback to start.
+In [February 2024](https://netflixtechblog.com/sequential-a-b-testing-keeps-the-world-streaming-netflix-part-1-continuous-data-cba6c7ed49df), Netflix engineers reported that a simulation flagged a difference at some point in 70% of runs even though the groups were identical by design. Their sequential approach addressed repeated checks while monitoring playback delays.
 
 **Booking.com and shared learning**
 
-[Booking.com's researchers](https://arxiv.org/abs/1710.08217) described storing unsuccessful experiments alongside successful ones. Recording a failed checkout test could save another team from spending a month repeating it.
+[Booking.com's researchers](https://arxiv.org/pdf/1710.08217) described storing unsuccessful experiments alongside successful ones. Recording a failed checkout test could save another team from spending a month repeating it.
 
 <Callout type="example">
 In [the Obama campaign's 2007 sign-up experiment](https://www.optimizely.com/field-notes/articles/how-obama-raised-60-million-by-running-a-simple-experiment), the team compared combinations of images, videos and buttons across 310,382 visitors. The original page converted at 8.26% and the winning combination at 11.6%.
@@ -136,10 +136,10 @@ The measured outcome was sign-ups. The campaign's later fundraising estimate dep
 <InAction
   concept="Guardrail metrics catch a win that is actually a loss"
   companyName="LinkedIn"
-  where="LinkedIn's messaging and notifications team, testing send frequency and content on the internal XLNT experimentation platform"
-  why="An algorithm optimizing purely for email click-through was pushing send volume up, and complaint rates were rising even as some individual emails drove clicks"
-  what="Ran a series of A/B tests that balanced the optimization objective against explicit guardrail metrics for total volume and complaint rate, not just the primary engagement metric"
-  benefit="Cut total email volume by 40% and cut email complaints in half, while engagement rates on the emails that remained still increased"
+  where="LinkedIn's messaging and notifications team and its XLNT experimentation platform"
+  why="Email experiments can affect deliveries, clicks, downstream visits and complaints at the same time"
+  what="Used its experimentation platform to measure the effects of its email optimization efforts"
+  benefit="LinkedIn reported sending 40% less email and halving complaints while email engagement rates increased"
   timeframe="2015"
   date="2015-10-28"
   source="https://www.linkedin.com/blog/engineering/messaging-notifications/how-experimentation-helped-linkedin-improve-email-communication"
@@ -159,11 +159,11 @@ A test designed to detect a 20% lift can miss a real 2% improvement. Check wheth
 
 **Changing the test mid-flight.**
 
-Tweaking the variant copy, adjusting audience targeting, or changing traffic allocation after launch invalidates the test entirely. The randomization is broken and the sample is no longer comparable. If you discover a bug in the variant, stop the test, fix it, and restart with a fresh sample.
+An unplanned change to the experience, audience, or allocation can make the estimate hard to interpret. If a bug made one variant behave differently from the design, record what happened and use a clean run to answer the original question.
 
 **No guardrail metrics.**
 
-A signup test that lifts new registrations 8% but tanks 30-day retention by 15% is a net loss. Always define guardrail metrics before launch: revenue per session, downstream retention, customer support ticket volume. A win on the primary metric that breaks a guardrail is not a win.
+If a sign-up test lifts registrations by 8% and lowers 30-day retention by 15% relative, check the number of retained users per assigned visitor. Decide before launch which guardrail changes would block rollout.
 
 **Confusing correlation in segment analysis with causation.**
 
@@ -175,6 +175,20 @@ Post-hoc slicing (finding that the variant 'won' for mobile users in the UK on W
 - Include only eligible visitors when estimating how long the test will take.
 - Monitor data quality and follow the planned decision rule.
 - Check both the uncertainty around the effect and its business value.
+
+## Frequently Asked Questions
+
+### What does an A/B test measure?
+
+It estimates the difference in an outcome between randomly assigned versions for the population exposed during the test.
+
+### How long should an A/B test run?
+
+Use the planned sample size, allow time for outcomes to mature, and cover the business cycles relevant to your audience.
+
+### Can I look at results before the test ends?
+
+Monitor data quality throughout. Use a prespecified sequential analysis if you want interim outcomes to inform an early stop.
 
 <ResourceList resources={[
   { title: "How Booking.com runs 25,000 A/B tests per year", url: "https://vwo.com/blog/how-to-run-25000-a-b-tests/", type: "article", free: true },

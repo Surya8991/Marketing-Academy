@@ -13,8 +13,8 @@ In 2026, the gap between generic AI content and brand-accurate AI content has be
 
 - RAG connects an AI model to your private documents before it writes anything, so every output is grounded in your approved content.
 - Without RAG, AI tools have no access to your brand guidelines, current pricing, product specs, or compliance rules.
-- RAG reduces AI hallucination rates by 70-90% compared to standard large language models, according to enterprise deployment data.
-- The global RAG market was valued at roughly $1.94 billion in 2025 ([MarketsandMarkets, 2025](https://www.marketsandmarkets.com/PressReleases/retrieval-augmented-generation-rag.asp)), and a separate analysis puts the 2026 figure at $3.33 billion on the way to $81.51 billion by 2035 at a 42.7% CAGR ([Next Move Strategy Consulting, 2026](https://www.nextmsc.com/report/retrieval-augmented-generation-rag-market-ic3918)).
+- Retrieval can still return outdated or irrelevant material. Check that the answer follows the source and that the source is current.
+- [MarketsandMarkets](https://www.marketsandmarkets.com/PressReleases/retrieval-augmented-generation-rag.asp) estimated the 2025 RAG market at $1.94 billion. A different analyst, [Next Move](https://www.nextmsc.com/report/retrieval-augmented-generation-rag-market-ic3918), estimated $2.33 billion for the same year. Compare each forecast with its own baseline.
 - You do not need an engineering team to start: no-code RAG tools are mature and widely available in 2026.
 
 ## What It Actually Is
@@ -43,14 +43,11 @@ RAG is a technique that gives an AI model access to a private [knowledge base](/
 
 Generic AI content has a consistency problem at scale. If five people on your team prompt the same AI to describe your product, you get five different versions of your brand voice, five different feature descriptions, and at least one factual error. Multiply that across dozens of campaigns and hundreds of assets and you have a brand trust problem.
 
-The business case for RAG is backed by real numbers from enterprise deployments through 2026:
+When someone promises a reduction in errors, ask what they compared. Uber changed an existing retrieval system, so its results cannot tell you how much any team will gain by adding retrieval from scratch.
 
-- **70-90% reduction in hallucinations** when RAG is implemented versus standard LLMs, based on enterprise deployment benchmarks compiled by Vectara.
-- **42% of organizations** reported significant gains in productivity, efficiency, and cost from generative AI implementations in a 2024 Deloitte survey, with RAG identified as the dominant architecture.
-- **30-60% of enterprise AI use cases** now utilize RAG as the primary grounding mechanism, according to [Vectara's 2025 Enterprise RAG analysis](https://www.vectara.com/blog/top-enterprise-rag-predictions).
-- **51% of enterprise AI implementations** have adopted RAG, making it the most widely deployed AI grounding technique in large organizations.
-- **70% of companies using generative AI** now augment base models with retrieval systems and vector databases rather than relying on off-the-shelf LLMs alone, per [2026 enterprise adoption data](https://coderslab.io/blog/47-ai-adoption-statistics-that-define-enterprise-technology-in-2026/).
-- **25-40% productivity gains** and **60-80% cost reductions** are the reported ranges from leading organizations that have fully deployed RAG systems at scale.
+- **Use cases.** [Vectara’s predictions for 2025](https://www.vectara.com/blog/top-enterprise-rag-predictions) put RAG at 30–60% of enterprise use cases. Treat this as a vendor estimate. A share of use cases is different from a share of companies.
+- **Retrieval quality.** For each test question, record whether the search returned the relevant policy and its effective date.
+- **Answer quality.** Even with the right passage in hand, the model can omit a restriction. Check the response against the passage before releasing it.
 
 The business case is especially strong in three situations:
 
@@ -111,18 +108,18 @@ The AI model receives both the original query AND the retrieved text chunks as c
 - Raw customer data without proper anonymization. Privacy regulations apply here.
 - Inconsistent documents where different files contradict each other on the same fact.
 
-## Real Company Examples
+## Worked examples and a real support deployment
 
 <Callout type="example">
-**E-commerce [Personalization](/learn/ai-marketing/ai-personalization): 2024 Retail RAG Deployment**
+**Illustrative retail example · [Personalization](/learn/ai-marketing/ai-personalization)**
 
-A major retail brand deployed RAG to power their product recommendation emails. The system was connected to live product catalog data, customer purchase history summaries, and approved promotional copy frameworks. Email subject lines and body copy were generated using retrieved product details and customer segment profiles rather than generic prompts. The result: a 23% increase in email click-through rates over the control group receiving standard AI-generated emails. The critical difference was product accuracy: every featured item was in stock, correctly priced, and described using the exact brand-approved language from the catalog. Source: reported in the 2024 e-commerce AI personalization analysis by market researchers tracking RAG retail deployments.
+Imagine a store that offers free shipping only on full-price shoes. Retrieve both the shipping policy and each shoe’s discount status before drafting a product email. Test with a sale item and check whether the email incorrectly promises free shipping.
 </Callout>
 
 <Callout type="example">
-**SaaS Content Team: Consistency at Scale**
+**Illustrative example · A software content team**
 
-A B2B SaaS company with a 12-person content team was producing 40+ pieces of content per month using multiple AI tools. Each writer was prompting differently, producing inconsistent feature descriptions and brand voice. After implementing a RAG system connected to their product documentation, brand style guide, and approved competitor comparison talking points, the team reported a 35% reduction in editorial revision time. More importantly, zero compliance violations were flagged in the following quarter, compared to four in the previous quarter with generic AI tools. The product marketing manager noted that the AI could no longer invent features that did not exist because the only features it could reference were the ones in the connected product database.
+Suppose two writers describe a feature that is available only on the enterprise plan. Ask each to retrieve the current plan comparison before drafting. Track editing time and missed restrictions separately, since faster review can still let a wrong claim through.
 </Callout>
 
 ### The Broader Enterprise Picture
@@ -133,19 +130,19 @@ A B2B SaaS company with a 12-person content team was producing 40+ pieces of con
   where="DoorDash's Dasher support automation system"
   why="Dashers need accurate, compliant answers about delivery issues in the middle of an active order, where a wrong or non-compliant answer creates real operational and legal risk, not just an annoyed reader"
   what="DoorDash paired a RAG pipeline, grounded in support knowledge-base articles and resolved historical cases, with an LLM Guardrail for real-time response validation and an LLM Judge for ongoing quality monitoring"
-  benefit="A 90% reduction in hallucinated responses and a 99% reduction in compliance issues compared to the prior flow-based automation, while serving thousands of Dashers daily"
+  benefit="DoorDash reported 90% fewer hallucinations overall and 99% fewer potentially severe compliance issues with its guardrail system. These figures apply to that deployment."
   timeframe="Documented in DoorDash's engineering blog on LLM-based Dasher support automation"
   date="2024"
   source="https://careersatdoordash.com/blog/large-language-modules-based-dasher-support-automation/"
 />
 
-According to a 2024 analysis by [Glean](https://www.glean.com/blog/rag-models-enterprise-ai), enterprise teams using RAG for marketing and sales content are seeing three specific workflow improvements:
+Try the following checks on a small set of questions with answers your team has already verified.
 
-- Sales reps surface real-time product specs and case studies to tailor outreach, shortening sales cycles.
-- Marketing teams auto-generate campaign briefs and onboarding guides grounded in the latest approved materials.
-- In retail and e-commerce, RAG-powered personalization generated the largest market revenue share among all RAG application segments in 2024.
+- Ask for a current product specification. Did the system retrieve the latest version?
+- Ask for a brief about a discontinued offer. Does it flag the expired terms?
+- Ask a question the knowledge base cannot answer. Does it explain what information is missing?
 
-A 2026 hybrid-retrieval benchmark found combining keyword and semantic search, rather than semantic search alone, boosts retrieval precision by 30% and cuts irrelevant results by 40%. For a marketing knowledge base mixing exact product names with conceptual brand language, that hybrid approach is often the difference between a retrieval audit that passes and one that doesn't.
+To test hybrid retrieval, combine exact keyword matching with search by meaning. Compare the passages each method returns for the same questions, including product codes and paraphrased requests.
 
 ## Common Mistakes
 
@@ -171,11 +168,25 @@ If your documents are unstructured walls of text, the retrieval step will pull l
 ## Key Takeaways
 
 - RAG connects AI to your private documents so every output starts from your approved content, not the public internet.
-- The hallucination reduction is substantial: 70-90% fewer fabricated facts compared to standard AI prompting alone.
+- Track retrieval mistakes separately from errors introduced while drafting an answer.
 - Document quality beats document quantity every time: 10 accurate, current files outperform 100 mixed-quality ones.
 - The knowledge base needs an owner and a review cadence, or it becomes a source of confident misinformation at scale.
 - No-code RAG tools are mature in 2026: you do not need engineers to get started, but you do need editorial discipline to maintain accuracy.
-- The ROI case is clear: 25-40% productivity gains and significant hallucination reduction are consistent findings across enterprise deployments.
+- Compare time saved with review costs and the number of errors that survive review.
+
+## Frequently Asked Questions
+
+### What does RAG do for a marketing team?
+
+Retrieval-augmented generation finds relevant passages in a knowledge base and supplies them to a model before it drafts an answer.
+
+### Why might a RAG answer get a price wrong?
+
+The search may retrieve an old price list or the model may miss a condition. Check the document date and compare the answer with the passage.
+
+### When should I combine keyword and semantic search?
+
+Combine them when a question mixes an exact product name with a need the customer describes in their own words.
 
 <ResourceList resources={[
   { title: "What Is Retrieval-Augmented Generation (RAG)? - AWS", url: "https://aws.amazon.com/what-is/retrieval-augmented-generation/", type: "article", free: true },

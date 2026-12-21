@@ -6,104 +6,52 @@ export const lessonMeta = {
 
 # AI-Powered Dynamic Pricing & Personalized Offers
 
-In 2025, Delta's president told investors the airline was testing AI-generated fares priced "to you, the individual." Within days, five US senators sent Delta a public letter demanding answers, and the phrase 'surveillance pricing' hit national news.
+In 2025, [U.S. senators asked Delta](https://www.warner.senate.gov/newsroom/press-releases/warner-colleagues-demand-answers-from-delta-on-use-of-ai-to-set-individualized-ticket-prices/) whether AI fares would be individualized. [Delta said](https://news.delta.com/delta-responds-misinformation-around-ai-pricing) its recommendation tool uses aggregate data and its fares do not use personal data. The request and response describe different positions.
 
 ## Quick Summary
 
-- Dynamic pricing reacts to market conditions (demand, inventory, time). Personalized pricing reacts to who you are, using data about your device, location, browsing history, or predicted willingness to pay.
-- A late-2025 investigation found 74% of grocery items sold at multiple price points to different Instacart shoppers, some items up to 23% higher for some buyers than others.
-- The FTC's surveillance pricing study, opened in 2024, found companies frequently use location, browser history, and even cart-abandonment behavior to set individualized prices.
-- New York's Algorithmic Pricing Disclosure Act (effective November 2025) now requires a specific on-screen warning label when a price was set using your personal data.
-- The legally safest lever is discounting downward from a public list price. Segmenting who sees a higher price than someone else is the risk zone.
+- Dynamic pricing can change for a group based on market conditions. Personalized pricing can use information about a particular consumer.
+- Disclose eligibility and offer terms clearly. Verify current requirements for the jurisdictions and products you serve.
 
 ## How AI Personalized Pricing Actually Works
 
-<InAction
-  concept="Signals feed a price prediction engine, at scale"
-  companyName="Amazon"
-  where="Amazon's retail pricing engine"
-  why="At Amazon's catalog size, no team could manually reprice fast enough to match competitor moves and shifting demand, so the repricing decision was handed to an automated model."
-  what="Amazon's pricing algorithm continuously tracks competitor prices and demand signals across its catalog, repricing products roughly 2.5 million times a day as conditions change."
-  benefit="Industry trackers estimate the automated repricing program has boosted Amazon's revenue by around 25% compared to static, manually-set pricing."
-  timeframe="Ongoing program, most recently measured 2025"
-  date="2025"
-  source="https://www.nimbleway.com/blog/amazon-dynamic-pricing"
-/>
+Suppose a seller sets one advertised price per day based on remaining inventory. Compare that with an offer available to eligible members at the same time. Document who can qualify and which data the system uses to apply the rules.
 
-Every dynamic [pricing model](/learn/product-marketing/pricing-packaging) starts with the same input, a prediction of your willingness to pay. The model estimates the highest price you are likely to accept without abandoning the purchase, then shows you an offer near that ceiling.
-
-Three signal categories feed the prediction:
-
-- **Behavioral:** mouse movement, scroll speed, time spent on a price page, cart abandons
-- **Contextual:** device type (iPhone users are frequently scored as higher-spend), location, time of day, referral source
-- **Historical:** past purchase price sensitivity, loyalty tier, email engagement, browsing session length
-
-The model then outputs one of three actions: a price shown directly, a discount code timed to your hesitation, or a bundle swap (same product, different attach-rate offer). Airlines and hotels have run yield management for decades using aggregate demand curves. What changed is the unit of analysis. It shifted from "the market" to "you specifically," and that shift is what regulators now call surveillance pricing.
-
-<VerticalFlow
-  title="From individual signals to an offer"
-  icon="CircleDollarSign"
-  nodes={{
-    "A": "Collect Individual Signals\ndevice, location, browsing, past purchases",
-    "B": "Predict Willingness to Pay\nper-user price ceiling estimate",
-    "C": "Generate Personalized Offer\nprice, discount, or bundle",
-    "D": "Deliver at Point of Sale\nweb, app, email",
-    "E": "Measure Conversion and Margin"
-  }}
-  edges={[
-    ["A","B"],
-    ["B","C"],
-    ["C","D"],
-    ["D","E"],
-    ["E","A"]
-  ]}
-/>
+The [FTC’s surveillance-pricing study](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer) reported that intermediaries can use detailed consumer data in pricing and promotion. The examples describe capabilities and practices reported in the inquiry.
 
 ## The Regulatory and Backlash Risk
 
-<InAction
-  concept="Backlash risk when dynamic pricing surprises the buyer"
-  companyName="Ticketmaster"
-  where="Ticketmaster's August 2024 on-sale for Oasis's reunion tour in the UK"
-  why="Ticketmaster used a tiered 'dynamic pricing' system during the on-sale, so ticket prices rose as demand spiked while fans were still waiting in the queue."
-  what="Fans who expected to pay roughly £150 for standing tickets found prices had jumped to as much as £350 by checkout, with no advance warning that a tiered pricing system was active."
-  benefit="The backlash triggered investigations by the UK Competition and Markets Authority and Ireland's Competition and Consumer Protection Commission; the CMA's resulting ruling now requires Ticketmaster to disclose tiered pricing to fans 24 hours before an on-sale begins."
-  timeframe="On-sale August 2024, CMA disclosure ruling followed"
-  date="2024-08"
-  source="https://www.ticketnews.com/2024/09/consumer-watchdog-urges-oasis-ticketmaster-refund-dynamic-ticket-prices/"
-/>
+The [UK Competition and Markets Authority](https://www.gov.uk/government/news/cma-secures-changes-from-ticketmaster-following-oasis-tickets-investigation) announced that Ticketmaster agreed to tell fans in advance when tiered pricing will apply, including at least 24 hours before a sale. This was an undertaking after the Oasis sale investigation. The regulator distinguished tiered prices from changing prices in real time based on demand.
 
-The FTC's Issue Spotlight on surveillance pricing, published from its 2024-2025 inquiry, documented that firms commonly use "precise location or browser history... to target individual consumers with different prices for the same goods and services." That single sentence is now the reference point for every state bill that followed.
+[Instacart said](https://company.instacart.com/updates/ending-item-price-tests-on-instacart) it ended its retailer item price tests in December 2025. Its statement distinguishes these tests from pricing and promotions set by retailers.
 
-The Delta case shows how fast backlash escalates. After Delta's earnings call comment, [Senator Mark Warner called individualized fares "a very anti-consumer way" to use AI](https://www.warner.senate.gov/public/index.cfm/2025/7/warner-colleagues-demand-answers-from-delta-on-use-of-ai-to-set-individualized-ticket-prices), and Senator Ruben Gallego labeled it "predatory pricing." Delta's public response insisted the AI never uses personal data and only recommends aggregate market adjustments, a distinction that became the entire legal battleground: aggregate demand signal is fine, individual profiling is not.
-
-The grocery sector saw a parallel story. A Consumer Reports, Groundwork Collaborative, and More Perfect Union investigation found the same cart of groceries priced differently for different Instacart shoppers, triggering a March 2026 congressional inquiry. New York's Algorithmic Pricing Disclosure Act now forces a visible label, "THIS PRICE WAS SET BY AN ALGORITHM USING YOUR PERSONAL DATA," with fines up to $1,000 per violation. More than 35 similar state bills were filed in January and February 2026 alone.
-
-<Callout type="warning">
-**The line that matters legally: aggregate signal vs. individual profile**
-
-Adjusting price based on *market-wide* signals (inventory levels, competitor prices, time of day, local demand) is standard dynamic pricing and is not currently restricted. Adjusting price based on *who the specific person is* (their browsing history, device, inferred income, or past willingness to pay) is what the FTC calls surveillance pricing, and it is the part drawing subpoenas, state disclosure laws, and Senate letters. If your model has ever taken a user ID or device fingerprint as an input feature to a price output, you are on the wrong side of that line, whether or not you meant to be.
-</Callout>
+New York’s [General Business Law § 349-a](https://www.nysenate.gov/legislation/laws/GBS/349-A) sets a disclosure obligation when covered businesses use personal data to determine prices through an algorithm. Review the scope, definitions and exceptions before relying on its requirements, and check any local requirements that separately apply.
 
 ## A Practical Line for Marketers to Hold
 
-Discounting down from one public list price is safe: loyalty discounts, first-time-buyer codes, and [cart-abandonment](/learn/email/abandon-cart) offers all lower price for a segment without hiding a higher price from someone else. The risk starts when two people can see the *exact same product page* at the *exact same time* and get different base prices with no visible reason.
+Write down the data that can affect the offer, who can qualify and what the customer sees before accepting it. Compare test outcomes such as margin and complaints, and confirm that the terms remain accurate through checkout.
 
-Three checks before shipping any personalized pricing feature:
-
-- **Can you publish the price logic without embarrassment?** If the honest explanation is "we priced you higher because our model predicted you'd pay it," that is the sentence that ends up in a Senate letter.
-- **Would disclosure change the offer's economics?** New York's law already requires the on-screen label. If a visible "this price was personalized" disclaimer would tank conversion, the offer was relying on the customer not knowing, which is the exact harm regulators are targeting.
-- **Are you using protected or proxy-protected attributes?** Location, device type, and browsing history can proxy for income, age, or disability status even when you never touch a protected class directly. Legal review before launch, not after a journalist notices, is the only safe sequence here.
-
-Building trust into the pricing model, rather than around it, is what separates durable AI pricing from the next Delta-style headline.
+Have the responsible team review the offer under applicable privacy, discrimination, advertising and pricing rules. Retain a record of the policy and versions used.
 
 ## Key Takeaways
 
-- Dynamic pricing reacts to the market; personalized pricing reacts to the person. Regulators and consumers only object to the second one.
-- The FTC's surveillance pricing inquiry and New York's disclosure law both target the same behavior, individual profiling folded into price, not aggregate demand pricing.
-- Delta's 2025 backlash shows how fast a single earnings-call sentence can trigger Senate scrutiny; the Instacart investigation shows the same risk applies to everyday retail, not just airlines.
-- Downward discounting from a public list price is low risk. Showing different base prices to different people with no visible reason is the high-risk zone.
-- Before launch, run the disclosure test: if a visible "this price was personalized" label would break the offer's conversion rate, the offer depends on the customer not knowing, and that is the exact harm regulators are now writing laws against.
+- Document whether a price changes with demand, eligibility or consumer-specific data.
+- Explain any conditions and display required disclosures promptly.
+- Monitor changes in how the offer is actually applied and in regulatory requirements.
+
+## Frequently Asked Questions
+
+### Is dynamic pricing always personalized?
+
+A price can change with market demand or inventory for a group. Personalized pricing can use information about individual consumers.
+
+### What did Ticketmaster agree to in the UK case?
+
+The CMA says Ticketmaster undertook to give buyers advance notice when tiered pricing is used, including at least 24 hours before a sale.
+
+### What should a team document before launching an offer?
+
+Document eligibility, data used to set the price, what the customer sees and who approves compliance for the affected markets.
 
 <ResourceList resources={[
   { title: "FTC: Issue Spotlight, The Rise of Surveillance Pricing", url: "https://www.ftc.gov/system/files/ftc_gov/pdf/sp6b-issue-spotlight.pdf", type: "docs", free: true, note: "The FTC's own findings on personal data used to set individualized consumer prices" },

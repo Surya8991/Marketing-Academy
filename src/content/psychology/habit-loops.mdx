@@ -6,80 +6,85 @@ export const lessonMeta = {
 
 # Habit Loops: Cue, Routine, Reward
 
-The most valuable customer is not the one who buys once, it is the one who does not think before opening your app. Habit-forming products bypass deliberation entirely, riding on a three-step neurological loop that fires hundreds of times a day. If you understand the loop, you can design for it. If you do not, you are paying for acquisition over and over again.
+Habits can make a useful action easier to repeat in a familiar situation. The cue, routine, and reward framework helps you plan for that action.
 
 ## The Origin (Real Research)
 
-In 1999, MIT neuroscientist Ann Graybiel and her team at the McGovern Institute ran a now-famous experiment on rats navigating a T-shaped maze for chocolate. They discovered that as the behavior became habitual, activity in the basal ganglia spiked at the start (the cue, a click) and the end (the reward, the chocolate), but went quiet in the middle. The brain had "chunked" the routine into automatic motor memory.
+In a [1999 rat maze study reported by MIT](https://news.mit.edu/1999/behavior), Graybiel and colleagues recorded activity in the striatum, part of the basal ganglia. As maze running became practiced, activity became more prominent around the start and end of the runs.
 
-Journalist Charles Duhigg synthesized that research, along with work from Wolfram Schultz on dopamine prediction error and Wendy Wood on habit context, into a popular three-part framework in his 2012 book [The Power of Habit](https://charlesduhigg.com/the-power-of-habit/) (Random House). He called it the **habit loop**: cue → routine → reward. Nir Eyal later extended it into a product-design version called the [Hook Model](https://www.nirandfar.com/how-to-manufacture-desire/) in his 2014 book *Hooked*, adding a fourth step, "investment", that compounds switching costs.
+Charles Duhigg presents cue, routine, and reward as a framework in [The Power of Habit study guide](https://charlesduhigg.com/wp-content/uploads/2025/01/Teachers-Guide-Duhigg-Power-of-Habit-Study-Guide.pdf). Nir Eyal’s [Hook Model](https://www.nirandfar.com/how-to-manufacture-desire/) uses trigger, action, variable reward, and investment of time, effort, or information.
 
 ## How It Actually Works
 
-<InAction
-  concept="Cue-Routine-Reward loop"
-  companyName="Strava"
-  where="Strava's social streak and club features, analyzed across its user base"
-  why="Strava layered streaks and club affiliation on top of its core logging routine to strengthen the cue-to-routine link and give the reward (kudos, comments, leaderboard rank) more consistent social weight."
-  what="Trophy's 2026 platform analysis found apps with social streak features average 5.69-day streaks versus 4.25 days without them, and athletes completing achievements in the hardest difficulty tier retain at 74.2% versus 32.3% for the easiest tier."
-  benefit="34% longer average streaks with social features, and a 41.9 percentage-point retention gap between hard and easy achievement tiers"
-  timeframe="Platform data through 2026"
-  date="2026"
-  source="https://trophy.so/blog/strava-gamification-case-study"
-/>
-
-A cue is any trigger: a time of day, a location, an emotion, a notification, a preceding action. The routine is the behavior, opening the app, scrolling, buying. The reward is whatever neurochemical payoff makes the brain log this sequence as worth repeating. Over time, the cue alone produces a *craving* for the reward, and the routine runs without conscious choice.
+A **cue** is a prompt such as a calendar reminder or familiar location. The **routine** is the action, and the **reward** is what the person values afterward.
 
 <HabitLoopDiagram />
 
-The vivid example Duhigg uses is Pepsodent toothpaste in the 1920s. Claude Hopkins paired a clear cue (tongue running over teeth, feeling the film) with a sensory reward (the tingle of mint and citric acid, pharmacologically pointless, but it *felt* like clean). Within ten years, half of all Americans brushed daily. The reward did not need to be the actual benefit; it just had to be reliable and felt.
+Imagine a runner sets a calendar reminder, goes for a short run, and checks the route they recorded. The reminder is the cue, the run is the routine, and seeing their progress is the reward.
 
-## Why Marketers Care (2024/2025 examples)
+## Why Marketers Care
 
-<InAction
-  concept="Variable reward strength"
-  companyName="Peloton"
-  where="Peloton's streak badges (7-day, 30-day, 60-day) paired with its leaderboard reward system"
-  why="Peloton pairs a reliable cue (streak badges, push reminders) with rewards that mix predictable milestones and social/leaderboard surprises, engineered so breaking a streak feels like a loss rather than starting one feeling like a gain."
-  what="Peloton's connected fitness subscribers average 19.9 workouts per month, and subscriber engagement with workouts grew 2.65x over four fiscal years (June 2017 to June 2021)."
-  benefit="2.65x engagement growth over 4 fiscal years, ~19.9 workouts/month/subscriber"
-  timeframe="Fiscal years June 2017 - June 2021"
-  date="2021"
-  source="https://www.trypropel.ai/resources/blogs/peloton-retention-strategy-teardown"
-/>
+[Former Duolingo growth lead Jorge Mazal](https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth) described changes to streaks, leaderboards, and notifications as part of a broader retention program. These features give learners different cues and feedback.
 
-**Duolingo** is the textbook case. The streak counter is the cue (loss aversion every evening at 8pm), the lesson is the routine, and the XP, gem chest, and league promotion are [variable rewards](/learn/psychology/digital-dopamine-design). According to [a 2025 Young Urban Project case study](https://www.youngurbanproject.com/duolingo-case-study/), streak-active users are 3x more likely to return daily, and the company reported a 36% year-over-year increase in daily active users heading into 2025. The push notification "Don't let Duo down!" alone reportedly lifts engagement by roughly 25%.
+## Try a reminder experiment
 
-**Spotify** leans on the investment step. Every playlist you build, song you like, and artist you follow personalizes Discover Weekly, which then becomes its own Monday-morning cue. The more you invest, the higher the switching cost.
+Imagine a language app where learners choose a practice time. The team wants more people to finish a useful lesson, and it can change the reminder, the exercise or the feedback. Which would you test first?
 
-**TikTok** compresses the entire loop to under a second: app icon (cue) → swipe (routine) → unpredictable next video (variable reward). Variable rewards, per [B.F. Skinner's 1957 schedule-of-reinforcement research](https://en.wikipedia.org/wiki/Reinforcement), are the most addictive form.
+Start by recording a few sessions in a table. These are fictional observations.
 
-<Callout type="example">
-After Duolingo introduced its Leagues feature in 2018 and refined it through 2024, the company saw daily active users grow from ~12M to over 40M by Q1 2025, with average session length staying under 10 minutes, a textbook habit, not entertainment. The streak freeze item exists specifically to prevent loop-breaking when users miss a day.
-</Callout>
+| Cue | Routine | Reward |
+| --- | --- | --- |
+| A reminder after lunch | Review five words | See which words need more practice |
+| A scheduled evening alert | Dismiss the alert | No feedback |
+| An upcoming trip | Practice a conversation | Hear the improved recording |
+
+The evening reminder prompted no practice. Ask whether the time was inconvenient before changing the exercise. A missed session has several plausible explanations.
+
+Next, compare two kinds of feedback. A fixed reward stays predictable, such as a progress summary after every lesson. A variable reward changes from one session to the next, such as a different bonus exercise.
+
+Keep the reminder and lesson constant. Randomly assign learners who want reminders to one of the two feedback formats. Decide in advance how long to follow them and what outcome matters.
+
+Suppose 100 learners in each group start on Monday. By Friday, 36 people receiving the summary and 40 receiving the bonus exercise have completed another session. The second group’s return rate is four percentage points higher in this example.
+
+That difference could reflect chance. Check uncertainty and repeat the test before expanding it. Also compare how much learners remember, how often they mute notifications and whether they feel in control.
+
+If more people open the app but fewer complete a useful exercise, revisit the routine. A notification click tells you the cue reached somebody. It tells you very little about what they learned.
 
 ## How to Apply It Ethically
 
-- **Engineer one reliable cue, not five noisy ones.** A single, predictable trigger (a daily email at 7am, a streak counter) beats blasting notifications. Multiple cues compete and train users to mute you.
-- **Make the routine smaller than the user expects.** Duolingo's minimum lesson is one minute. The lower the activation energy, the more reliably the routine fires. Shrink the first action until refusing it feels silly.
-- **Reward immediately and with variability.** Confetti, a streak number going up, an unexpected discount, give the dopamine hit *before* the user closes the app. Mix predictable rewards (XP) with surprise rewards (random gem chest) to keep the loop fresh.
+- **Give the user control of the cue.** Offer a predictable reminder and let the user change or disable it.
+- **Make the routine manageable.** Start with a short action that serves the user’s goal.
+- **Show progress.** Give useful feedback soon after the action.
 
 ## Where It Backfires / Ethical Limits
 
-The same loop that builds a daily journaling habit also builds compulsive slot-machine scrolling. In 2023, internal Meta documents revealed in a [multistate attorneys general lawsuit](https://www.npr.org/2023/10/24/1208256392/meta-lawsuit-states-attorneys-general-instagram-facebook-children) accused the company of knowingly designing variable-reward loops to maximize teen engagement at the cost of mental health. The ethical line is roughly this: if the user, in a reflective moment, would endorse the habit you are building, you are designing. If they would not, you are exploiting.
+In 2023 a [coalition of state attorneys general sued Meta](https://ag.ny.gov/press-release/2023/attorney-general-james-and-multistate-coalition-sue-meta-harming-youth), alleging that platform features encouraged compulsive use by young people. Ask whether users would endorse the routine and whether they can control its cues.
 
-A simple test: would your habit survive being framed honestly in your [onboarding](/learn/growth/onboarding)? "We will ping you every evening so you don't lose your 47-day streak" is fine. "We will engineer anxiety to override your bedtime" is not.
+During [onboarding](/learn/growth/onboarding), show the wording of a typical reminder and let the user choose when it arrives. Make it easy to pause reminders without losing completed work.
 
 ## Key Takeaways
 
-- Habits are three-part neurological loops, cue, routine, reward, chunked into the basal ganglia, identified by Graybiel at MIT and popularized by Duhigg in 2012.
-- The cue produces a craving for the reward; the routine runs on autopilot. Marketers design the cue and the reward, not the willpower in between.
-- Variable rewards are the strongest, but also the most ethically loaded. Use them to reinforce behaviors users would endorse on reflection, not to override their judgment.
+- Cue, routine, and reward describe one way to plan a repeated behavior.
+- Help users choose a predictable cue and a manageable action.
+- Give feedback about progress and let users control reminders.
+
+## Frequently Asked Questions
+
+### What are the parts of a habit loop?
+
+A cue prompts the action, the routine is the action, and the reward is what the person values afterward.
+
+### What does investment mean in the Hook Model?
+
+Investment is an input such as time, effort, or information a user contributes.
+
+### How can you design useful reminders?
+
+Choose a predictable cue and let users change or disable the reminder.
 
 <ResourceList resources={[
   { title: "The Power of Habit  -  Charles Duhigg (official book page)", url: "https://charlesduhigg.com/the-power-of-habit/", type: "article", free: true },
   { title: "Nir Eyal  -  How to Manufacture Desire (Hook Model)", url: "https://www.nirandfar.com/how-to-manufacture-desire/", type: "article", free: true },
-  { title: "Duolingo Case Study 2025  -  Young Urban Project", url: "https://www.youngurbanproject.com/duolingo-case-study/", type: "article", free: true },
 
   { title: "WsCube Tech, Habit Loops (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Habit+Loops", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Human Psychology", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Human+Psychology", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

@@ -1,12 +1,12 @@
 export const lessonMeta = {
   title: "Default Bias: How Pre-Selected Options Drive Decisions",
   level: "Advanced",
-  summary: "Learn how default options shape behaviour at scale, and how marketers use this cognitive shortcut to increase opt-ins, reduce friction, and lift conversions.",
+  summary: "Understand how pre-selected options influence decisions and test defaults that suit the people using them."
 };
 
 # Default Bias: How Pre-Selected Options Drive Decisions
 
-People tend to accept whatever option is pre-selected for them. This is default bias, the well-documented tendency to stick with the status quo rather than make an active choice. For marketers, defaults are one of the highest-leverage levers available.
+A default is the option already selected when a person arrives. Default bias is the tendency to keep that selection, though the size and direction of the effect can vary.
 
 ## What the Research Shows
 
@@ -16,13 +16,13 @@ A default can therefore influence two separate outcomes. Measure how many people
 
 ## Why Defaults Work
 
-Default bias operates through three overlapping mechanisms:
+[A meta-analysis of 58 default studies](https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions/67AF6972CFB52698A60B6BD94B70C2C0) found substantial variation. The authors examined three possible mechanisms.
 
-1. **Status quo preference**, changing the default requires effort; inaction feels safe
-2. **Implied endorsement**, people assume whoever set the default had a reason, so the pre-selected option feels trustworthy
-3. **Cognitive load reduction**, under uncertainty, accepting the default is the easiest decision
+1. **Endowment** means the preselected option feels like something a person already has.
+2. **Implied endorsement** means the person treats the default as a recommendation.
+3. **Ease** means keeping the selection takes less action.
 
-These forces combine to make defaults disproportionately sticky. Even users who notice a pre-ticked checkbox often leave it alone.
+Endowment and endorsement were associated with stronger effects in the analysis. The study did not find a significant difference associated with ease.
 
 ## The Default Decision Flow
 
@@ -32,15 +32,15 @@ These forces combine to make defaults disproportionately sticky. Even users who 
   nodes={{
     "A": "User encounters choice",
     "B": "Is a default set?",
-    "C": "User must evaluate all options actively",
-    "D": "Default option is highlighted",
-    "E": "Does user notice?",
-    "F": "Default accepted automatically",
-    "G": "Does user have strong preference?",
-    "H": "Default accepted: effort avoided",
-    "I": "User actively changes option",
-    "J": "Higher drop-off or abandonment",
-    "K": "Conversion complete"
+    "C": "User considers the available options",
+    "D": "One option is preselected",
+    "E": "Does the user review the selection?",
+    "F": "User may leave the default in place",
+    "G": "Does the user want another option?",
+    "H": "User may keep the default",
+    "I": "User can select an alternative",
+    "J": "User can choose or leave",
+    "K": "User can confirm or leave"
   }}
   decisions={["B","E","G"]}
   edges={[
@@ -63,21 +63,19 @@ These forces combine to make defaults disproportionately sticky. Even users who 
 
 ### Email and Notification Opt-ins
 
-Pre-ticking the newsletter checkbox or pre-enabling push notifications significantly raises opt-in rates. This is widely used in e-commerce checkout flows.
-
-If you rely on an affirmative marketing opt-in, leave the box unchecked. Record what the customer actively selected and make later changes easy.
+For an affirmative marketing opt-in, present an unchecked choice with a clear description of what the person is signing up for. Record the active selection and make later changes easy.
 
 ### Pricing and Plan Selection
 
-SaaS products routinely highlight a mid-tier plan as "recommended" or pre-select it in the plan picker. Users who see the $49/month plan already selected are more likely to purchase it than users who land on the $29/month plan. The default creates an anchor.
+Imagine a plan picker initially showing a $49 monthly plan selected. A user may accept the selection, compare it with a $29 plan, or leave. Test the setup and check plan changes and cancellations as well as purchases.
 
 ### Product Configuration
 
-When users build or configure a product, a laptop, a meal kit box, an insurance policy, defaults for add-ons and upgrades determine what ends up in the cart. Thoughtful defaults can increase average order value without aggressive upselling.
+In a product configurator, clearly show what is included. Give people a visible way to choose and review any paid extras before checkout.
 
 ### Subscription Renewal
 
-Auto-renewal is the default in most subscription models. Cancellation requires deliberate action. This is default bias applied directly to retention.
+A subscription set to renew continues on the stated schedule unless the customer changes it or cancels. Make the schedule and controls easy to find.
 
 <Callout type="example">
 **Choosing a contribution rate**
@@ -88,7 +86,7 @@ Imagine a plan that enrolls eligible employees at 3% of pay. Two employees can b
 <Callout type="warning">
 **Common mistake: Setting self-serving defaults that erode trust**
 
-Defaults work because users assume they reflect a reasonable recommendation. When a default is obviously designed to extract money or data rather than serve the user, burying an opt-out for third-party data sharing, pre-selecting the most expensive plan with no rationale, users who notice feel manipulated. The short-term conversion lift is real; so is the long-term damage to trust and brand perception. Set defaults that you could defend publicly.
+Choose defaults you can explain to users. If a choice affects what they pay or how you use their data, make the consequence visible and the alternatives easy to select.
 </Callout>
 
 <Callout type="tip">
@@ -99,22 +97,31 @@ Test your defaults. Run an A/B experiment comparing your current default against
 
 1. **Audit every choice point in your funnel**, identify which options are currently defaulted and whether they align with user intent and your business goal
 2. **Choose a useful setting after consent.** Once someone subscribes, let them choose how often they want updates.
-3. **Reduce [friction](/learn/psychology/friction-analysis-psychology) for the path you want**, the default should require zero extra clicks; the alternative should require one
-4. **Document your defaults as a team decision**, avoids drift where individual developers quietly change defaults without anyone noticing
-5. **Pair defaults with transparency**, label the default clearly ("Recommended" or "Most popular") so users who want to customise can see what they are changing
+3. **Check the effort to change course** and remove avoidable [friction](/learn/psychology/friction-analysis-psychology) from the alternatives.
+4. **Document each default and why it was chosen.**
+5. **Label it accurately.** Use a recommendation label only if you can explain who it suits.
 
 ## Related Concepts
 
-Default bias is one application of **status quo bias**, which itself sits within the broader category of **choice architecture**, the design of environments in which people make decisions. Richard Thaler and Cass Sunstein's work on "nudge theory" formalised how defaults can be used to guide behaviour without restricting options.
+Defaults are part of **choice architecture**, the design of the way choices are presented. A default can persist because it feels like the current state or because the person interprets it as a recommendation.
 
-Other cognitive biases that interact with defaults:
-- **Anchoring**: the default sets a reference point that influences evaluation of alternatives
-- **Loss aversion**: changing the default feels like giving something up
-- **Decision fatigue**: later in a session, users are more likely to accept defaults
+## Frequently Asked Questions
+
+### What is default bias?
+
+It is the tendency to keep a preselected option. The strength of the effect varies with the decision and how the choice is presented.
+
+### Why might someone keep a default?
+
+They may think someone recommended it, view it as their current setting or find it easier to leave it in place.
+
+### What should I measure when testing a default?
+
+Measure the selected option and downstream signs such as reversals, cancellations or support contacts.
 
 <ResourceList resources={[
   { title: "Nudge: Improving Decisions About Health, Wealth, and Happiness - Thaler and Sunstein", url: "https://www.amazon.com/Nudge-Improving-Decisions-Health-Happiness/dp/014311526X", type: "article", free: false },
-  { title: "NBER Working Paper: Automatic Enrollment and 401(k) Participation", url: "https://www.nber.org/papers/w10132", type: "article", free: true },
+  { title: "When and why defaults influence decisions", url: "https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions/67AF6972CFB52698A60B6BD94B70C2C0", type: "article", free: true },
   { title: "Choice Architecture - The Decision Lab", url: "https://thedecisionlab.com/reference-guide/psychology/choice-architecture", type: "article", free: true },
   { title: "Status Quo Bias and the Default Effect - BehavioralEconomics.com", url: "https://www.behavioraleconomics.com/resources/mini-encyclopedia-of-be/status-quo-bias/", type: "article", free: true },
   { title: "Status Quo Bias - The Decision Lab", url: "https://thedecisionlab.com/biases/status-quo-bias", type: "article", free: true },

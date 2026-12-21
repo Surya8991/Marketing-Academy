@@ -11,10 +11,9 @@ You wrote the page. It ranked. Then, without any warning email from Google, it s
 ## Quick Summary
 
 - Content decay is a sustained loss of search visibility or traffic on a page that used to perform well. [Google’s guide to traffic drops](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops) recommends comparing similar periods to check for seasonality before you rewrite.
-- Decay shows up in three patterns: cliff decay (sudden 40-60% drop), slow bleed (steady monthly loss), and position drift (rank falls while impressions hold), per [SEOJuice's decay guide](https://seojuice.com/blog/content-decay-guide/).
-- Find decaying pages by comparing Search Console's last six months to the previous six months, sorted by clicks lost.
-- A real refresh rewrites the intro, replaces every stat, and closes the gap with what competitors now cover, not just a new "updated" date.
-- Content untouched for a year is aging out of AI discovery too: [Animalz reports roughly 65% of AI bot crawl activity targets pages updated in the past 12 months](https://www.animalz.co/blog/content-refresh).
+- Compare like-for-like periods and sort by clicks lost to find high-impact declines.
+- Use clicks, impressions, and position together to decide what to investigate.
+- Update the information readers rely on and measure how much traffic returns.
 
 ## Why Pages That Ranked Well Start Losing Traffic
 
@@ -24,8 +23,6 @@ Four forces drive it, usually at the same time. Competitors published fresher, d
 
 Google also keeps changing what a "good answer" looks like. SERP features shift, an [AI Overview](/learn/seo/ai-overviews-geo) now answers the query directly, and your click-through rate drops even if your rank barely moves.
 
-Algorithm updates compress the timeline further. A page that held steady for two years pre-AI now runs on roughly a 6-12 month clock before it needs attention again.
-
 None of this means your content was wrong. It means the bar moved, and nobody told you.
 
 ## How to Systematically Find Decaying Pages
@@ -34,29 +31,27 @@ None of this means your content was wrong. It means the bar moved, and nobody to
   concept="Systematically finding decaying pages and prioritizing a fix"
   companyName="HubSpot"
   where="HubSpot's blog editorial team"
-  why="Growth had plateaued and new posts were quietly losing search visibility while the team kept focusing effort on publishing new content instead of auditing what already existed."
-  what="Built a recurring historical optimization program: categorize every old post by traffic trend, prioritize by keyword value and decay severity, then refresh on a rolling calendar so no high-value post goes untouched for over 12 months."
+  why="The editorial team wanted existing posts to continue generating useful traffic and leads."
+  what="Updated and republished older posts and applied keyword-based conversion optimization."
   benefit="Increased monthly organic search views of optimized posts by an average of 106%, and more than doubled the monthly leads those posts generated."
   timeframe="Ongoing program, results measured across optimized posts"
-  date="2018"
+  date="Published case study"
   source="https://blog.hubspot.com/marketing/historical-blog-seo-conversion-optimization"
 />
 
 Guessing which pages are dying wastes the one resource a content team never has enough of: time. Search Console gives you the actual signal.
 
-Open the Performance report, set the date range to the last six months, then compare it against the six months before that. Sort by clicks lost, not percentage lost, so you catch high-traffic pages first.
+In the Performance report, compare the drop period with a similar period. For seasonal topics, compare the same months a year earlier, as [Google Search Central recommends](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops). Sort by absolute clicks lost to find the pages that lost the most traffic.
 
-Watch for three distinct patterns, because each one points to a different fix:
+Watch for three patterns. Use them to choose the next check before assigning a cause.
 
-- **Cliff decay**: steady for 18+ months, then a 40-60% drop in a single quarter. Usually a SERP refresh or a named algorithm update.
-- **Slow bleed**: 5-10% fewer clicks every month for six months straight. Usually outdated facts or thin sections next to newer competitor content.
-- **Position drift**: average position falls (say 4.2 to 8.6) while impressions barely move. Google still shows the page, users just stop clicking it, a depth or freshness signal.
-
-<Callout type="tip">
-Impressions dropping alongside clicks is the more urgent signal. It means Google itself is showing your page less, which usually precedes a bigger traffic collapse.
-</Callout>
+- **Cliff decay** means a sharp drop. Check indexing, site changes, and the timing of broad search updates.
+- **Slow bleed** means months of gradual decline. Compare search demand and the page’s coverage of recurring queries.
+- **Position drift** means the page ranks lower for the queries you track. Segment by query and device before assuming the page lost rank uniformly.
 
 Once you have the list, prioritize by three factors: current traffic value, decay severity, and the size of the competitive gap. A page bleeding 20% with a small content gap is a quick win; a page down 60% against a much deeper competitor article needs a full rewrite, not a patch.
+
+Before rewriting, check whether the lost clicks came from queries Google now answers on the results page. [What zero-click search means for your content strategy](/blog/zero-click-content-strategy) walks through that check for a single page.
 
 ## What a Real Refresh Looks Like (and What Doesn't Count)
 
@@ -64,19 +59,17 @@ Once you have the list, prioritize by three factors: current traffic value, deca
   concept="A real refresh, not just a date change"
   companyName="Backlinko"
   where="Backlinko's own blog, a single already-indexed post with existing backlinks and domain trust"
-  why="The post had decayed out of its top ranking position, and Brian Dean wanted to test whether a genuine content refresh, not a new article, could recover it faster than starting from scratch."
-  what="Added current statistics, expanded thin sections, improved formatting and visuals, and tightened the title tag, an in-place rewrite rather than a padded addition or a timestamp swap."
+  why="Brian Dean wanted to try a relaunch on an existing underperforming post."
+  what="Improved and republished his white-hat SEO article and attracted new backlinks."
   benefit="260.7% more organic traffic within 14 days of the refresh going live."
   timeframe="14 days"
-  date="2020"
+  date="Updated March 2025"
   source="https://backlinko.com/content-relaunch"
 />
 
-Changing the "last updated" date without touching the content is the single most common fake refresh, and Google's systems see straight through it.
+Update the date when you make substantive changes. [Google’s people-first guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) lists changing dates to look fresh without substantial changes as a warning sign.
 
-A real refresh starts with the first 100-150 words. Rewrite the intro to answer the query directly and in plain language, because that section is what AI Overviews and answer engines lift first.
-
-Next, replace every dated statistic and example with a current one. A stat from three years ago signals to both readers and algorithms that the rest of the page might be equally stale.
+Start with the query that lost valuable traffic. If the introduction delays its answer, rewrite it. Keep historical figures where they are relevant and label their dates. Verify current figures, examples, and sources.
 
 Then find the [thin sections](/learn/seo/duplicate-thin-content). If your competitors now cover a subtopic you skipped, that gap is exactly where they're pulling ahead in the SERP.
 
@@ -95,11 +88,11 @@ Measure the share of lost traffic you recover. For example, if monthly clicks fe
   icon="Activity"
   nodes={{
     "A": "Publish\nfresh, ranks well",
-    "B": "Peak traffic\n3-6 months in",
+    "B": "Period of stronger performance",
     "C": "Plateau\nstable rankings",
     "D": "Decay signal?",
-    "E": "Sudden 40-60% drop\nSERP or algo update",
-    "F": "5-10% monthly loss\nstale facts, thin sections",
+    "E": "Sudden drop\nCheck indexing and timing",
+    "F": "Gradual decline\nCheck demand and coverage",
     "G": "Rank falls\nimpressions hold, clicks fall",
     "H": "Refresh: intro, stats,\ngaps, outdated claims",
     "I": "Measure recovery against the baseline"
@@ -120,15 +113,29 @@ Measure the share of lost traffic you recover. For example, if monthly clicks fe
   ]}
 />
 
-The page doesn't die after one refresh, it just re-enters the plateau, and the clock to the next decay signal starts again. Treat refreshing as a recurring calendar item, not a one-time rescue.
+Schedule a follow-up to see whether the updated page recovered, declined further, or needs a different fix.
 
 ## Key Takeaways
 
 - Content decay is driven by fresher competitor content, stale facts, SERP feature changes, and faster-moving algorithm updates.
 - Find decaying pages in Search Console by comparing six-month windows and sorting by clicks lost, not percentage.
-- Three decay patterns, cliff decay, slow bleed, position drift, each point to a different root cause and fix.
+- Use the three decay patterns to choose a diagnostic check. Each pattern can have several causes.
 - A real refresh rewrites the intro, replaces stats, fills competitive content gaps, and corrects outdated claims, not just the date stamp.
 - Compare the change in clicks against the original loss, accounting for seasonal demand.
+
+## Frequently Asked Questions
+
+### What is content decay?
+
+It is a sustained loss of search visibility or traffic for a page that used to perform better.
+
+### How do I account for seasonal demand?
+
+Compare the same weeks year over year and check whether interest in the main queries changed.
+
+### How do I calculate traffic recovery?
+
+Divide clicks regained after the refresh by clicks originally lost, using comparable periods.
 
 <ResourceList resources={[
   { title: "Content Decay Guide: How to Detect Decay Before It Becomes a Cliff (SEOJuice)", url: "https://seojuice.com/blog/content-decay-guide/", type: "article", free: true },

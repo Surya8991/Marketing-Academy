@@ -23,13 +23,13 @@ Use a shared campaign tag per variant. You can learn from aggregate arrivals wit
 <InAction
   concept="What Is Dark Social?"
   companyName="BuzzFeed"
-  where="The BuzzFeed Network, a set of 300M+-user sites including TMZ and The Daily Mail, working with analytics vendor Chartbeat"
-  why="Chartbeat's own dashboards were classifying a large share of legitimate mobile-app traffic (Facebook's app, Pinterest, Flipboard) as unattributed 'dark' direct traffic, hiding the real source"
-  what="Chartbeat identified that several major mobile apps had started stamping an app identifier onto their in-app browser's user agent string, and updated its attribution to read it"
-  benefit="Sites using the fix saw a 10-20% decrease in traffic misclassified as dark/direct, once mobile in-app referrers were properly captured"
-  timeframe="Rolled out across the Chartbeat platform"
-  date="2014"
-  source="https://martech.org/chartbeat-finds-dark-social/"
+  where="Chartbeat’s publisher network"
+  why="Some mobile applications did not pass usable referral information"
+  what="Chartbeat used app identifiers in user agent strings to recover some sources"
+  benefit="The vendor saw more traffic correctly attributed to specific mobile apps in historical samples"
+  timeframe="Research published in 2015"
+  date="2015"
+  source="https://chartbeat.com/resources/research/the-evolution-of-dark-social-correcting-attribution-in-the-mobile-app-age/"
 />
 
 Private recommendations can lose referral information along the way. Use the [measurement guide](/learn/analytics/dark-social) to investigate unexplained visits. A copy event alone confirms neither a send nor a read.
@@ -48,9 +48,9 @@ Start by looking for unexplained direct traffic spikes. If you see a surge in vi
 
 Check your analytics timeline. Dark social traffic typically arrives in waves, the first few hours after publishing are fastest, then it tapers as the piece circulates slower networks. This wave pattern looks different from social media referral spikes, which peak faster and drop more sharply.
 
-Examine your UTM data. Any link without a UTM parameter will show as direct traffic. If you're seeing high direct traffic but your paid campaigns are tagged correctly, the gap is dark social.
+Check campaign tags and known referral sources. An untagged link can still have a referrer. A visit without a usable source can result from a bookmark, redirect, privacy setting, or private share.
 
-Look at landing pages. Articles, data insights, and how-to guides tend to generate more dark social shares than product pages. If certain content types drive unexplained traffic, they're winning in dark social.
+Look at landing pages for the spike and compare its timing with newsletter, campaign, and publishing activity. Treat private sharing as one possible explanation.
 
 ## Measuring Dark Social: The Toolkit
 
@@ -82,8 +82,8 @@ Practical frameworks beat theoretical ones every time. Dark social sharers ask "
   where="Comfort fabric softener's launch in Brazil"
   why="Unilever needed a low-cost way to launch a new product in a market where WhatsApp, not open social feeds, is where most one-to-one recommendation and sharing happens"
   what="Put up 10,000+ billboards across Sao Paulo with a WhatsApp number instead of a link; a chatbot named 'MadameBot' gave laundry-care tips, introduced the product, and ended each chat with a discount code, designed entirely to be forwarded person-to-person"
-  benefit="14x increase in sales, driven by 290,000 messages from 12,000 unique customers; the 3-day campaign was extended a full extra week because of the volume"
-  timeframe="Initially a 3-day campaign, extended to over a week"
+  benefit="Infobip reported 14 times ordinary-day product sales during the campaign and 290,000 messages from 12,000 unique customers"
+  timeframe="Initially three days, extended to one week"
   date="2019"
   source="https://www.infobip.com/customer/unilever"
 />
@@ -106,7 +106,7 @@ Create a library of share-worthy content. You can't optimize for dark social if 
 
 Tag your content consistently. Use UTM parameters on every piece. Use consistent naming so you can aggregate dark social metrics by content type, author, or topic.
 
-Monitor competitor dark social. Use tools like BuzzSumo to estimate social shares, then compare to your referral traffic. The gap is dark social.
+Use public mentions to learn what competitors’ audiences share openly. Your own traffic and public social mentions measure different activity and cannot be subtracted to estimate private sharing.
 
 Test share mechanics. Try different button placements, different call-to-action copy, different content formats. Measure which ones drive the most tracked shares.
 
@@ -116,9 +116,23 @@ Bitly and Rebrandly let you create branded short links with built-in analytics. 
 
 Heatmap tools like Hotjar show where readers engage with content, helping you find natural share moments.
 
-Social analytics platforms like BuzzSumo estimate total shares (including dark social) by analyzing link mentions across the web. They won't catch everything, but they give you a better picture than analytics alone.
+Public social listening can surface visible mentions. Pair it with tagged arrival and voluntary customer feedback to understand traffic you can observe.
 
 Compare the result with the goal you set in advance. Keep sharing voluntary and leave the recipient list with the sender.
+
+## Frequently Asked Questions
+
+### What is dark social?
+
+It is link sharing through private or hard-to-observe channels, such as messages or email. Some resulting visits lack reliable referral details.
+
+### Is all direct traffic dark social?
+
+Direct visits can include bookmarks, missing referrers, and private shares. Use timing, tags, and feedback to evaluate plausible sources.
+
+### How can I measure links shared in private chats?
+
+Track clicks on optional share buttons and subsequent visits to campaign-tagged links. These are partial measures and do not reveal every private conversation.
 
 <ResourceList resources={[
   { title: 'Dark Social: We Have Lost Control of Our Content', url: 'https://www.routefifty.com/articles/dark-social-we-have-lost-control-of-our-content', type: 'article', free: true },

@@ -2,7 +2,7 @@
 
 A free, structured marketing education site — from complete beginner to advanced practitioner across every major discipline. No paywalls, no sign-up, no email required.
 
-**Live:** https://marketing-academy-roan.vercel.app
+**Live:** https://academy.suryalokesh.com
 
 ## Quick start
 
@@ -19,7 +19,7 @@ Disciplines: Fundamentals, SEO, Paid Ads, Growth, Social Media, Content, Email &
 
 ## Features
 
-- **Marketing blog** — five launch articles, a searchable archive, topic pages, RSS and links to relevant lessons.
+- **Marketing blog** — five launch articles with optional [Kokoro narration](docs/BLOG_AUDIO_RESEARCH.md), a searchable archive, topic pages, RSS and links to relevant lessons.
 - **Theme** — Light mode is the default. The site remembers your choice when you switch themes.
 - **Lessons** — table of contents, reading progress, a quiz you pass to mark complete, and related-lesson suggestions
 - **26 learning tracks** — curated paths like Marketing Foundations (for complete beginners), Your First Marketing Job, Solo Founder, B2B Marketer, AI-First Marketer, and Technical SEO
@@ -86,7 +86,11 @@ public/        Static assets, PWA manifest, service worker
 - [SEO and GEO audit](docs/SEO_GEO_AUDIT_2026-12-16.md) records crawl coverage, resource repairs, seven learner journeys and the remaining checks. `src/components/JsonLd.tsx` shares server-rendered course, quiz, breadcrumb, certificate, list and FAQ data. Run `node --import tsx --test tests/seo-data.test.ts tests/onpage-seo.test.ts` to check metadata and markup.
 - [Technical SEO audit](docs/TECHNICAL_SEO_AUDIT_2026-12-17.md) reads the live Search Console coverage drilldowns: canonicals and index tags are already correct, so the fixes are crawlability — track-quiz pages are `noindex` and out of the sitemap, and the `/projects` hub server-renders all project links rather than only the first nine.
 - Use Ctrl/Cmd + K for the command palette and Ctrl/Cmd + / for search. On mobile, open the menu and choose **Search the academy**.
+- [Content review](docs/fact-check/rechecks/README.md) covers the evidence follow-ups. All 642 lessons have review records and three or four visible FAQ answers. [The fix plan](docs/FIX_PLAN_2026-12-21.md) tracks remaining work.
+- `src/lib/lesson-seo.ts` holds search-only titles and meta descriptions for lessons, keyed by canonical `category/slug`; categories use `seoTitle` and `metaDescription` in `src/lib/curriculum.ts`. Visible lesson titles stay unchanged. `tests/lesson-seo.test.ts` checks keys and lengths.
+- `docs/fact-check/` holds lesson fact-check reports and fix logs. [PILOT_SUMMARY.md](docs/fact-check/PILOT_SUMMARY.md) has the results, [QUEUE.md](docs/fact-check/QUEUE.md) the completed review batches and [GEMINI_FACTCHECK_PROMPT.md](docs/fact-check/GEMINI_FACTCHECK_PROMPT.md) the prompt for external checks.
 - `src/lib/blog.ts` builds the article catalog for `/blog`, `/blog/[slug]` and `/blog/tag/[tag]`. The index and reader live under `src/app/blog/`. `src/components/home/LatestArticles.tsx` shows the latest three. Posts also appear in `/feed.xml`, `/llms.txt`, search and the sitemap.
+- `src/components/NarrationPlayer.tsx` plays chaptered Kokoro recordings for articles and lessons. `scripts/narrate-blog.py` and `src/lib/article-audio.ts` handle [blog audio](docs/BLOG_AUDIO_RESEARCH.md#local-workflow). `scripts/prepare-lesson-audio.mjs`, `scripts/narrate-lessons.py` and `src/lib/lesson-audio.ts` handle the [local lesson queue](docs/LESSON_AUDIO.md). Lessons remain readable while narration is pending.
 - [Lesson audit](docs/LESSON_AUDIT.md) records the completed 146-lesson source review, the additional AMP correction, quiz changes and difficulty checks.
 - `/profile/sharing` is the owner editor. `/u/[username]` shows a published selection using `SharedProfileCard`. `src/server/sharing.ts` validates ownership-scoped updates and filters public reads. `src/lib/sharing.ts` defines the preview fields. Apply migration `0004_shared_profiles.sql` before deploying this feature. See the [sharing review](docs/SHARING_REVIEW.md).
 - `src/components/SyncProvider.tsx` supplies guest session state without network requests when neither sign-in provider is configured. The layout checks `src/lib/env.ts` on the server. Sign-in links require email configuration.

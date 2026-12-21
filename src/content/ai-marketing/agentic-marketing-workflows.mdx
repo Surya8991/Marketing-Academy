@@ -12,7 +12,7 @@ Treat the copy, destination, offer and audience as one decision. Changing any of
 
 An **[AI agent](/learn/ai-marketing/ai-agents-marketing)** is different. It receives a goal, breaks it into steps, uses tools to execute each step, checks its own output, and loops until the job is done. You're not in the loop for every action, only when it hits a decision you've marked as requiring human sign-off.
 
-The spectrum looks like this: **chatbot** (answers questions) → **copilot** (helps you do a task) → **agent** (does the task, reports back) → **autonomous agent** (does the task, evaluates results, adapts, repeats). Most teams are moving from copilot to agent territory right now.
+Choose how much the workflow can do based on the task. A drafting assistant can suggest an action, while an approval-gated agent can pause before taking it.
 
 ---
 
@@ -22,23 +22,23 @@ The spectrum looks like this: **chatbot** (answers questions) → **copilot** (h
   concept="Email sequence generation from CRM triggers"
   companyName="Vendasta"
   where="Its sales and marketing operations team"
-  why="Sales development reps were losing 282 working days a year to manual CRM admin, which was costing the company over $1 million in missed pipeline every year."
-  what="Automated the CRM-triggered follow-up and pipeline-tracking workflows end-to-end with Zapier, replacing the manual, event-by-event process reps had been running by hand."
-  benefit="Recovered $1 million in pipeline and saved 282+ workdays per year"
-  timeframe="Within one year of building the automation"
-  date="2025"
+  why="Vendasta wanted to reduce manual sales administration and recover missed opportunities"
+  what="Vendasta automated parts of lead enrichment and follow-up, including drafting follow-up emails"
+  benefit="Zapier’s case reports $1 million recovered revenue and more than 282 days of work saved across the program"
+  timeframe="Reported by Zapier"
+  date="Undated case study"
   source="https://zapier.com/customer-stories/vendasta"
 />
 
-You don't need to build from scratch to see agentic AI at work. Several marketing workflows are already running fully or semi-autonomously in production teams.
+You don't need to build from scratch to see agentic AI at work. These examples show where an agent could take on parts of the work.
 
-**Social scheduling + captioning pipelines** pull content from a brand brief, generate captions in the right voice for each platform, select or generate images, schedule posts, then monitor early engagement and flag underperformers. A human approves the brief; the agent handles everything else.
+**Social scheduling + captioning pipelines** pull content from a brand brief, generate captions in the right voice for each platform, select or generate images, schedule posts, then monitor early engagement and flag underperformers. A human approves the content and publish schedule before anything goes live.
 
 **SEO content pipelines** take a keyword cluster, pull the top-ranking pages, identify gaps, outline an article, draft it, score it against SEO criteria, revise it, and push a draft to your CMS. Tools like n8n chained with Claude handle this end-to-end.
 
-**Email sequence generation from CRM triggers** watches for events (new signup, trial expiration, purchase anniversary), selects the right sequence template, personalizes it with CRM data, writes the copy, and schedules delivery, without a human touching each contact.
+**Email sequence generation from CRM triggers** watches for events (new signup, trial expiration, purchase anniversary), selects the right sequence template, personalizes it with CRM data, writes the copy, and routes the draft and audience for approval before delivery.
 
-**Ad creative testing loops** generate multiple headline/visual combinations, launch them as test ads, pull performance data after 48 hours, kill the losers, and scale the winners. The agent runs the optimization cycle; you set the budget guardrails.
+**Ad creative testing loops** can prepare variants and summarize results. Route launch, budget changes, and stopping decisions through the owner and a documented test plan.
 
 ---
 
@@ -47,16 +47,16 @@ You don't need to build from scratch to see agentic AI at work. Several marketin
 Fully autonomous sounds appealing, but it's rarely the right starting point. The smarter framing is: which steps can run unattended, and which need a human checkpoint?
 
 <Callout type="info">
-McKinsey's 2025 research found that hybrid models, where machines handle execution and humans focus on strategy, achieve 40% better performance than fully automated approaches.
+Choose controls based on the effects of a mistake and how easily it can be reversed.
 </Callout>
 
 Three common operating modes:
 
-- **Fully autonomous:** agent runs start-to-finish, no approval needed. Best for low-stakes, reversible tasks (internal reporting, research summaries, A/B test execution).
+- **Fully autonomous:** agent runs start-to-finish, no approval needed. Best for low-stakes, reversible tasks (internal reporting and research summaries).
 - **Approval-gated:** agent does the work, pauses at defined checkpoints for human review before publishing or spending. Best for brand-facing content and paid campaigns.
 - **Assisted:** agent drafts, suggests, or flags, human makes every final decision. Best for high-stakes brand moments or regulated content.
 
-Most teams run different workflows at different levels. Don't feel pressure to go fully autonomous, 66% of marketers report being comfortable with AI suggestions for strategy development, but far fewer are ready to remove themselves from the approval chain entirely.
+Assign operating modes per action. An agent can prepare a report automatically and still pause before sending an external message.
 
 ---
 
@@ -67,20 +67,20 @@ Most teams run different workflows at different levels. Don't feel pressure to g
   companyName="Superhuman"
   where="Its marketing and support operations teams"
   why="Lead data was flowing unreliably between marketing tools and the CRM, causing sync errors that slowed campaign launches and left sales working from incomplete lead records."
-  what="Built agentic Zapier automations to sync lead data, launch campaigns, and route support work without manual handoffs between marketing and support teams."
-  benefit="Cut lead sync errors by 87% and improved plan efficiency by 31%, while each support agent reclaimed about an hour a day"
+  what="Automated lead routing and enrichment and handled sync limits with delays and queues"
+  benefit="Zapier reports 87% fewer lead sync errors and a 31% improvement in plan efficiency for its Superhuman case"
   timeframe="After rolling out the automation"
-  date="2025"
+  date="Undated case study"
   source="https://zapier.com/customer-stories/superhuman"
 />
 
-You don't need engineering resources to build agentic workflows. These tools are accessible to marketing ops and growth teams today.
+Compare tools using a single workflow and the permissions required to run it.
 
-**n8n + Claude** is the most powerful open-source combination. n8n 2.0 ships with 70+ AI nodes and native LangChain integration, by late 2025, more than 80% of workflows built on n8n incorporated AI agents. Claude handles reasoning, writing, and analysis while n8n handles the orchestration logic and integrations.
+**n8n and a model API** can combine orchestration and drafting. Verify the nodes and approval mechanisms your deployment supports.
 
-**Zapier AI** (Zapier Agents) lets non-technical marketers build agents that run across 8,000+ apps. You describe what the agent should do in plain language; Zapier builds the automation. Best for straightforward, trigger-based workflows.
+**Zapier Agents** is an option for workflows that need to connect supported apps. Verify the available actions and scope access to the necessary records.
 
-**Clay** is the go-to for outbound and enrichment workflows. It pulls data from 150+ sources, enriches contact records with AI-generated research, and can write personalized first lines for cold emails at scale. It's more opinionated than n8n but faster to deploy for sales-adjacent marketing.
+**Clay** is an option for enriching records and drafting messages using approved data. Route drafts for review before sending.
 
 **AutoGPT-style agents** (CrewAI, LangGraph, custom agent stacks) are for teams with developer support. They allow multi-agent setups where specialized sub-agents handle research, writing, fact-checking, and publishing as separate roles in one pipeline.
 
@@ -91,14 +91,14 @@ You don't need engineering resources to build agentic workflows. These tools are
 The failure modes are predictable, and avoidable if you know to look for them.
 
 <Callout type="warning">
-**[Hallucinations](/learn/ai-marketing/ai-ethics-brand-safety) in brand context** are the most common failure. An agent writing at scale doesn't know your brand voice is 'conversational but never slangy' unless that's explicitly in its system prompt. Without a detailed brand brief baked into every agent, output drifts toward generic.
+**[Hallucinations](/learn/ai-marketing/ai-ethics-brand-safety) in brand context** can introduce incorrect brand or product claims. An agent writing at scale doesn't know your brand voice is 'conversational but never slangy' unless that's explicitly in its system prompt. Without a detailed brand brief baked into every agent, output drifts toward generic.
 </Callout>
 
 **No guardrails on spend or reach** is the second failure. Agents connected to ad platforms or email tools can publish or spend before a human notices. Always set hard limits: maximum daily budget, maximum send volume, mandatory pause-and-review for audiences above a certain size.
 
 **Approval gaps** happen when a workflow is designed for speed and removes checkpoints that were only there because 'someone always checked it.' Map every step and ask: what's the worst thing that happens if this runs wrong? If the answer involves a customer-facing mistake, add a checkpoint.
 
-A 2026 Talkwalker report found that 45% of executives cite lack of visibility into agent decision-making as their primary adoption barrier. Logging every agent action isn't optional, it's how you debug failures and build trust with your team.
+Log the proposed action, approval, executed action, and result. During a rehearsal, verify that someone can stop the workflow and inspect what happened.
 
 ---
 
@@ -132,11 +132,25 @@ If an agent needs information from several tools, map [how to connect those tool
 
 ---
 
+## Frequently Asked Questions
+
+### What should an approval cover?
+
+Record the actual copy, offer, audience, destination and spend. If any of those changes, request approval again.
+
+### Which actions can an agent run without approval?
+
+Start with low-impact actions that can be reviewed or reversed, such as generating an internal draft.
+
+### What should I test before a live send?
+
+Run a dry test with synthetic records. Check the audience, approval requirements, duplicate handling, failure alert, and stop control.
+
 <ResourceList resources={[
   { title: "The State of Agentic AI in Marketing (2026)", url: "https://www.talkwalker.com/blog/agentic-ai-in-marketing", type: "article", free: true, note: "Stats-heavy overview from Talkwalker with exec survey data" },
   { title: "What Is Agentic Marketing? (Superscale 2026)", url: "https://superscale.ai/learn/what-is-agentic-marketing", type: "article", free: true, note: "Covers architecture and why it replaces the legacy tool stack" },
   { title: "n8n AI Workflow Automation, Official Docs", url: "https://docs.n8n.io/", type: "docs", free: true },
-  { title: "Clay, AI-Powered Prospecting and Enrichment", url: "https://www.clay.com/", type: "tool", free: false, note: "Starts at $134/month; free trial available" },
+  { title: "Clay, AI-Powered Prospecting and Enrichment", url: "https://www.clay.com/", type: "tool", free: false, note: "Check Clay’s current plans and enrichment usage limits." },
   { title: "Zapier Agents, No-Code AI Workflow Builder", url: "https://zapier.com/agents", type: "tool", free: false, note: "Free tier available; paid from $19.99/month" },
   { title: "CrewAI, Multi-Agent Framework for Marketers", url: "https://www.crewai.com/", type: "tool", free: true, note: "Open source; requires some Python knowledge" },
   { title: "Marketing Automation AI Agents: Make vs Zapier vs n8n (2026)", url: "https://www.digitalapplied.com/blog/marketing-automation-ai-agents-make-zapier-n8n-2026", type: "article", free: true },

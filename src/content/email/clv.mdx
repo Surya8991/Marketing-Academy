@@ -10,9 +10,9 @@ export const lessonMeta = {
 
 ## What It Is
 
-Customer Lifetime Value (CLV) is the total net revenue a business can expect from a single customer across the entire relationship, discounted back to present value. It is not a reporting metric -- it is the foundational constraint on every other marketing decision. Your CLV sets the ceiling on how much you can pay to acquire a customer (CAC), how aggressively you can discount to retain one, and which segments deserve your most expensive attention.
+Customer lifetime value (CLV) estimates the value of a customer relationship. State whether your figure measures revenue, profit after specified costs, or discounted future cash flows.
 
-There are two versions in active use. Historic CLV sums all past purchases from a customer, minus the cost to serve them. Predictive CLV projects what a customer will spend in the future, using cohort modeling or machine learning that factors in purchase frequency trends, recency of engagement, average order value trajectories, and behavioral signals like email open rates. Predictive CLV is the more useful version for active strategy -- it tells you what a specific customer is worth before you decide how to treat them, not after.
+Historical CLV summarizes transactions already made. Predictive CLV estimates future value over a defined period using data such as recency, order frequency and order value. Compare forecasts that use the same horizon and cost definition.
 
 Estimate revenue CLV by multiplying average order value, purchases per year and active years. Multiply that amount by gross margin as a decimal to estimate lifetime gross profit.
 
@@ -55,18 +55,18 @@ The process for operationalizing CLV in email marketing follows a four-phase loo
 
 **Step 1 -- Calculate historic CLV by cohort.** Pull all orders for the last 24-36 months. Group customers by acquisition month. For each cohort, calculate total revenue, gross margin, and months retained. Cohorts acquired via paid social in Q4 may have radically different CLV curves than cohorts acquired via email in Q1 -- and you cannot fix what you cannot see.
 
-**Step 2 -- [Segment your list](/learn/email/segmentation) into CLV tiers.** Most businesses use three tiers: Champions (top 20% by CLV, typically responsible for 60-80% of revenue), At-Risk (mid-tier customers showing declining purchase frequency), and One-Time Buyers (single order, no repeat in 90+ days). Each tier needs a different email strategy, not just different content in the same flow.
+**Step 2 -- [Segment your list](/learn/email/segmentation) into CLV tiers.** Try three working groups: repeat buyers with high estimated value, customers whose purchase frequency is declining, and one-time buyers. Set boundaries using your order history and purchase cycle.
 
-**Step 3 -- Assign email flows by tier.** Champions get VIP early access, loyalty rewards, and referral asks. At-Risk customers get win-back sequences triggered by recency -- typically starting at 60 days since last purchase, with a compelling offer by day 90. One-Time Buyers get an onboarding sequence focused entirely on driving a second purchase, because the jump from one to two orders is the single biggest predictor of long-term retention in nearly every ecommerce cohort studied.
+**Step 3 -- Assign email flows by tier.** Test early access with frequent buyers, a relevant reminder with eligible customers who bought less recently, and a care or follow-up message with first-time buyers. Base reminder timing on when customers normally buy again.
 
 **Step 4 -- Measure and update.** Track repeat purchase rate, average order value by cohort, and churn rate quarterly. Feed updated numbers back into your predictive model. CLV is not a set-and-forget calculation -- customer behavior shifts with pricing, product changes, and market conditions.
 
 ## Common Mistakes
 
 <Callout type="warning">
-**Using CLV to rank customers but not to set acquisition budgets.** Many teams calculate CLV, build a segment dashboard, and then continue to set Google and Meta budgets based on first-order ROAS. This defeats the purpose entirely. If email-acquired customers have a 12-month CLV of $280 and paid social customers have a CLV of $95, your CAC target should differ by channel -- not sit at the same $40 across the board. Using a uniform CAC ceiling means systematically overpaying for low-CLV acquisition and underspending on high-CLV channels.
+**Setting acquisition budgets from first-order ROAS alone.** Suppose estimated 12-month gross profit per customer is $280 for one acquisition cohort and $95 for another. At a $40 acquisition cost, the ratios are 7 to 1 and about 2.4 to 1, respectively. Before raising or lowering a channel's CAC ceiling, check payback time, how reliably the channel acquires additional customers at that cost, and how you attributed customers to each cohort.
 
-**Ignoring gross margin in the CLV formula.** Revenue-based CLV is almost always inflated. A customer generating $500 at 20% gross margin has a CLV of $100. A customer generating $300 at 60% margin has a CLV of $180. Running the basic formula without the margin multiplier means optimizing your [email flows](/learn/email/automation-flows) toward high-revenue, low-margin outcomes -- often while believing the opposite.
+**Ignoring gross margin when comparing customer value.** In a hypothetical comparison, $500 in revenue at 20% gross margin leaves $100 in gross profit. $300 at 60% gross margin leaves $180. Keep revenue and gross profit labeled in the report.
 </Callout>
 
 <Callout type="tip">
@@ -76,6 +76,20 @@ Try a post-purchase care email and compare repeat purchases with a holdout group
 ## The One-Line Takeaway
 
 **CLV is the number that makes every other marketing number make sense -- calculate it by cohort, segment your email list by it, and use it to set your acquisition budget ceiling.**
+
+## Frequently Asked Questions
+
+### What is the difference between revenue CLV and gross-profit CLV?
+
+Revenue CLV estimates lifetime sales per customer. Multiply that estimate by gross margin to approximate lifetime gross profit.
+
+### How can I use CLV to compare acquisition channels?
+
+Compare cohorts using the same horizon and accounting definition. Include acquisition costs, payback time and the uncertainty in future orders.
+
+### How can I pick a win-back timing?
+
+Start with the time between orders in your own customer data and test timing with eligible customers.
 
 <ResourceList resources={[
   { title: "Omniconvert: Customer Lifetime Value -- Complete Guide", url: "https://www.omniconvert.com/blog/customer-lifetime-value-clv/", type: "article", free: true, note: "Covers historic vs. predictive CLV, formulas, and segmentation strategy in depth" },

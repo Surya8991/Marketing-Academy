@@ -22,7 +22,7 @@ The three metrics are Largest Contentful Paint (LCP), Interaction to Next Paint 
 - LCP measures how fast the main content loads, Google wants it under 2.5 seconds
 - INP measures how quickly your page responds to clicks and taps, under 200 milliseconds is "Good"
 - CLS measures how much your layout jumps around while loading, under 0.1 is the target
-- Only 39% of websites currently pass all three thresholds, meaning there is a real competitive advantage available
+- About 48% of mobile sites and 56% of desktop sites pass all three thresholds ([HTTP Archive Web Almanac 2025](https://almanac.httparchive.org/en/2025/performance)), so roughly half the web still fails, and that is a real competitive advantage
 - Google uses real visitor data (from Chrome users), not just your lab test scores
 
 ---
@@ -94,13 +94,13 @@ This case study demonstrates that interactivity and page responsiveness are dire
 
 ### The Economic Times, 50% decrease in bounce rate
 
-The Economic Times undertook a significant performance optimization to reduce their site-wide INP from roughly 1,000 milliseconds to 257 milliseconds. 
+The Economic Times undertook a significant performance optimization to reduce their site-wide INP from roughly 1,000 milliseconds to [257 milliseconds](https://web.dev/case-studies/economic-times-inp).
 
-This improvement in interactivity was linked to a 50% decrease in bounce rate and a 43% increase in pageviews. By making the site feel snappier, users remained on the page longer, consumed more content, and clicked more internal links.
+This improvement in interactivity was linked to a 50% decrease in bounce rate and a 43% increase in pageviews on topic pages. By making the site feel snappier, users remained on the page longer, consumed more content, and clicked more internal links.
 
 ### Nykaa, 28% more organic traffic from LCP improvement
 
-Nykaa, India's largest beauty e-commerce platform, improved their LCP by 40%. Organic traffic grew by 28%. This is a direct line between a technical metric and top-of-funnel marketing results: more visibility in Google search, more clicks, more potential customers.
+Nykaa, India's largest beauty e-commerce platform, improved their LCP by 40%. That drove [28% more organic traffic from tier-2 and tier-3 cities](https://web.dev/vitals-business-impact/). This is a direct line between a technical metric and top-of-funnel marketing results: more visibility in Google search, more clicks, more potential customers.
 
 <Callout type="example">
 **Worked example: diagnosing a slow product page**
@@ -187,15 +187,15 @@ You need both:
 
 Most marketing teams hand Core Web Vitals over to the dev team and never think about it again. That is a mistake. Here is why marketers specifically need to own these numbers.
 
-**Paid ads:** Google's Quality Score for landing pages is partly based on page experience signals. A landing page that fails Core Web Vitals can have a higher cost-per-click than a competitor running the same keywords with a faster page. You are literally paying more per click because of a technical issue.
+**Paid ads:** [Landing page experience is one of the three Quality Score components](https://support.google.com/google-ads/answer/6167118) in Google Ads. A slow, frustrating landing page can hurt it, and a weaker Quality Score works against you in the ad auction.
 
-**Conversion rate:** Pages with poor LCP see 20-40% lower conversions on average according to 2024 industry research. If your checkout page loads in 5 seconds on mobile, you are losing sales regardless of how good the offer is.
+**Conversion rate:** Slow pages cost sales. In [Vodafone's A/B test](https://web.dev/case-studies/vodafone), a 31% better LCP drove 8% more sales, so a checkout page that loads in 5 seconds on mobile is losing sales regardless of how good the offer is.
 
 ### The Mobile and Competitive Picture
 
 **Mobile traffic:** Mobile devices account for more than 60% of most sites' traffic. Core Web Vitals scores on mobile are almost always worse than on desktop, due to more weight, slower connections, and less processing power. The mobile scores in Search Console are what matter most.
 
-**Competitive window:** Only 39% of websites pass all three Core Web Vitals thresholds. If your competitors are in the failing 61%, fixing your own metrics gives you a ranking edge with zero content changes needed.
+**Competitive window:** Only [about 48% of mobile sites and 56% of desktop sites](https://almanac.httparchive.org/en/2025/performance) pass all three Core Web Vitals thresholds. If your competitors are in the roughly half that fail, fixing your own metrics gives you a ranking edge with zero content changes needed.
 
 <Callout type="warning">
 **The most common Core Web Vitals mistake: fixing only the homepage.**
@@ -235,6 +235,20 @@ After a speed improvement, check [whether faster pages led to more completed pur
 ## The One-Line Takeaway
 
 **Core Web Vitals are the only ranking factor you can improve without writing a single word of content, fix LCP, INP, and CLS and you unlock ranking gains that better writing alone cannot deliver.**
+
+## Frequently Asked Questions
+
+### Which Core Web Vital tells me about loading speed?
+
+Largest Contentful Paint measures how long it takes for the largest visible content element to appear.
+
+### Which metric measures responsiveness after a tap?
+
+Interaction to Next Paint measures the delay between an interaction and the browser displaying the next frame.
+
+### How do I measure unexpected layout movement?
+
+Cumulative Layout Shift captures unexpected movement of visible elements. Check what shifts while the page is loading.
 
 <ResourceList resources={[
   {

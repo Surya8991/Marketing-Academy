@@ -8,7 +8,7 @@ Your product team wants new workspaces to invite colleagues sooner. Compare a bl
 
 ## Follow one experiment through three outcomes
 
-Randomly assign 500 new workspaces to each version. Keep the invitation optional and give every workspace the same observation period.
+Suppose you randomly assign 500 new workspaces to each version. Keep the invitation optional and give every workspace the same observation period.
 
 | Outcome | Blank | Starter project |
 |---|---:|---:|
@@ -26,21 +26,21 @@ Keep the original 500 as each denominator. Looking only at activated accounts ch
 
 - PLG means the product itself drives acquisition, activation, retention, and expansion
 - Users try before they buy, so the product must deliver value fast
-- CAC in PLG models runs $100-$500 vs. $5K-$50K in traditional sales-led models
-- The flywheel only works if activation is strong: aim for 50%+ activation rate
-- Expansion revenue (NRR 120%+) is the compounding engine that makes PLG exceptional
+- Measure how many people reach a useful outcome and how long it takes them.
+- Track team adoption and paid expansion separately. More users can finish a project without buying another seat.
+- Compare the cost of acquiring a paying customer across channels using the same accounting rules.
 
 ## What Is Product-Led Growth?
 
 Product-led growth is a go-to-market strategy where the product itself is the primary driver of customer acquisition, conversion, and expansion. Instead of relying on a sales team to convince prospects, PLG lets users discover value on their own and then invites them to pay.
 
-Think of it like a car dealership that lets you take the car home for a week, no salesperson needed. You fall in love with it, you buy it. That is PLG.
+Imagine a project tool that lets a team finish a real task before choosing a plan. One teammate invites another because the work requires a second opinion.
 
 <Callout type="info">
 PLG is not just "free trial." It is a full organizational philosophy where product, growth, marketing, and sales all align around the user's experience of getting value before paying.
 </Callout>
 
-The opposite is Sales-Led Growth (SLG): a prospect talks to a sales rep, goes through a demo, negotiates a contract, and only then gets access to the product. SLG works at enterprise scale with complex deals. PLG works when the product can speak for itself.
+In a sales-led approach, a representative might demonstrate the product, arrange a pilot and negotiate the contract. A team can also start with self-service and ask for help when it needs a wider rollout.
 
 ## The PLG Flywheel
 
@@ -54,7 +54,7 @@ The opposite is Sales-Led Growth (SLG): a prospect talks to a sales rep, goes th
     "D": "Invites Teammates or Shares Work",
     "E": "Viral / Word-of-Mouth Loop",
     "F": "Hits Freemium Gate or Usage Limit",
-    "G": "Converts to Paid: PQL Trigger",
+    "G": "Considers a paid plan",
     "H": "Expands Seats or Features"
   }}
   edges={[
@@ -69,100 +69,118 @@ The opposite is Sales-Led Growth (SLG): a prospect talks to a sales rep, goes th
   ]}
 />
 
-Every stage of this flywheel must be optimized. A leak at any step kills the model. If users never hit the "aha moment," they churn. If the freemium gate is too restrictive, they never bother converting.
+Use this loop as a set of questions. How many teams finish a project, invite a colleague and eventually pay? Find the first step where the two versions of your experiment differ.
 
 ## Real Company Examples
 
-**Figma** built virality directly into the product. Designers share files with clients and developers who must open Figma to view them. Those recipients become new users. Figma grew to $200M ARR before Adobe acquired it for $20B.
+**Dropbox.** Its [referral program](/learn/growth/referral-programs) gives users a reason to invite friends. [Dropbox’s terms](https://help.dropbox.com/en-en/storage-space/earn-space-referring-friends) say Basic users can earn 500 MB per qualifying referral, up to 16 GB.
 
-**Dropbox** made sharing folders the core action. When you shared a folder, the recipient had to sign up. Combined with a [referral program](/learn/growth/referral-programs) that gave both parties extra storage, Dropbox grew 3,900% in 15 months purely through PLG. Their CAC was essentially zero for millions of users.
+The reward doesn’t tell us the cost of acquiring a paying customer. Count the cost of delivering the extra storage and the share of referred accounts that eventually pay.
 
-**Slack** reached 285,000 daily active users on its first day of public launch (2013) with no traditional sales motion. Users brought Slack into their teams, teams pulled in other teams, and Salesforce eventually acquired Slack for $27.7 billion.
+**Slack.** In a [First Round interview](https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/), Stewart Butterfield described the preview in August 2013. On day one, 8,000 people requested invitations.
+
+Those requests measure initial interest. To measure activation you would also need to know how many teams tried the product and reached a useful milestone.
 
 <Callout type="example">
-Calendly is a textbook PLG case. Every meeting invite sent with Calendly is a marketing impression. The recipient sees "Powered by Calendly" and, if scheduling meetings is painful for them, they sign up. The product markets itself with every use.
+Imagine scheduling a meeting through Calendly. An invitee may discover the tool in the process, but [Calendly lists an option to remove its branding](https://calendly.com/pricing). Check what recipients see before counting invitations as branded impressions.
 </Callout>
 
 ## The Four PLG Metrics That Matter
 
 ### 1. Time to Value (TTV)
-How long does it take a new user to experience the core value of your product? In PLG, every minute of friction before the "aha moment" is a conversion killer. Best-in-class PLG products get users to value in under 5 minutes.
+Time to value measures the interval between a starting event, such as workspace creation, and a useful outcome, such as completing a first project. Report the share that never reached the outcome alongside the time among those who did.
 
 ### 2. Activation Rate
-The percentage of new signups who complete the key action that predicts retention. According to ProductLed benchmarks: 20-40% is average, 50%+ is excellent. If your [activation rate](/learn/growth/activation-rate) is below 20%, fix onboarding before anything else.
+Define [activation](/learn/growth/activation-rate) as a specific action within a time window. In our experiment, divide workspaces finishing a project by day seven by all workspaces assigned to that version.
 
 ### 3. Product-Qualified Leads (PQLs)
-A PQL is a free user who has hit specific usage signals that predict conversion: invited 3+ teammates, created 5+ items, used the product on 10+ days. PQLs convert at 3-5x the rate of marketing-qualified leads. Sales teams in PLG companies focus exclusively on PQLs.
+A product-qualified lead (PQL) is an account whose product use suggests it may be ready for a sales conversation. Try a signal such as a second teammate completing a task, then compare later upgrades among similar accounts.
 
 <InAction
   concept="Product-Qualified Leads (PQLs)"
   companyName="Slack"
   companyId="slack"
-  where="Slack's freemium-to-paid motion, ahead of its 2021 acquisition by Salesforce"
-  why="Slack needed a signal that a free team was actually running its daily work through the product, not just poking around, before routing any sales attention at it"
-  what="Slack tracked usage depth (messages sent, days active, teammates invited) inside free workspaces and let that usage itself, not a form fill, qualify a team for upgrade prompts and outreach"
-  benefit="Paid customers represented over 37% of Slack's daily active users, a direct-usage-driven conversion rate several times higher than typical marketing-qualified-lead benchmarks"
-  timeframe="Measured across Slack's freemium base in the years leading up to its 2021 acquisition"
-  date="2021"
-  source="https://www.getmonetizely.com/articles/slacks-freemium-trap-how-do-they-convert-free-users-to-paying-customers"
+  where="Early adoption by teams"
+  why="The team needed a way to distinguish a quick look from substantial use."
+  what="Stewart Butterfield described a milestone of 2,000 messages exchanged by a team."
+  benefit="He said 93% of customers past that milestone were still using Slack when he spoke. This measures continued use and says nothing about the share that paid."
+  timeframe="At the time of the founder interview"
+  date="Early Slack growth"
+  source="https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/"
 />
 
 ### 4. Net Revenue Retention (NRR)
-NRR measures whether existing customers are growing their spend. Best-in-class PLG companies hit 120%+ NRR, meaning even with some churn, the expansion revenue from existing accounts makes the revenue base grow. This is the compounding engine that makes PLG businesses so valuable.
+Net revenue retention measures how recurring revenue from the same customers changes after upgrades, downgrades and cancellations. Suppose they start at $1,000 per month, add $300 and lose $100.
+
+The new amount is $1,200. Divide by the original $1,000 to get 120% NRR. Exclude revenue from new customers.
 
 ## Why PLG Fails
 
-The 2026 Shno PLG Statistics report found that 85% of companies attempting PLG fail to fully execute it. The most common reasons:
+Look for three possible obstacles before you change the price or restrict the free tier.
 
-**The product does not deliver standalone value.** PLG only works when a user can get real value without talking to anyone. If your product requires configuration, professional services, or training before it is useful, PLG will not work.
+**Setup is too hard to complete alone.** Try a guided setup for customers who need help importing data. Compare its cost with the additional customers who activate.
 
 **Activation is broken.** A [free tier](/learn/growth/freemium-vs-free-trial) means nothing if users never reach the moment they understand why the product is worth paying for. Many teams build PLG funnels but never measure or optimize activation.
 
-**The freemium gate is wrong.** Too generous means no one ever upgrades. Too restrictive means users bounce before experiencing enough value to want more. Finding the right gate requires continuous experimentation.
+**The free plan hides the core benefit.** Test whether a new team can finish a useful task before it encounters a limit. Explain which extra capability the paid plan unlocks.
 
-**70% of users churn within 3 months** of signing up for a free tier if they do not activate, according to Shno's 2026 data. Activation is not a nice-to-have. It is existential.
+**The first project is only a sample.** Check whether people start a second project with their own data. A completed tutorial can disguise a difficult import process.
 
 <Callout type="tip">
-Run a "value moment audit." Map every step between signup and first value. For each step, ask: is this necessary? Can it be deferred? Can it be automated? Cut the path to value in half and your activation rate will climb.
+Map the steps between signup and first value. Try deferring one optional question, then measure how many teams finish the task and how often they ask for help.
 </Callout>
 
 ## PLG vs. Sales-Led: When to Use Which
 
 | Factor | PLG | Sales-Led |
 |---|---|---|
-| Deal size | Under $10K ACV | Over $50K ACV |
-| Product complexity | Self-explanatory | Needs configuration |
-| Buyer | Individual or small team | Procurement / IT |
-| Sales cycle | Days to weeks | Months |
-| CAC | $100-$500 | $5K-$50K |
-| Best metric | Activation rate | Pipeline coverage |
+| Starting point | Try the product directly | Discuss needs with a representative |
+| Setup | Guided self-service | Assisted pilot |
+| Evidence to collect | Completed tasks and repeat use | Requirements met during the pilot |
+| Costs to include | Onboarding, support and incentives | Sales time, demos and implementation help |
 
-Many mature companies run both: PLG for SMB and self-serve, SLG for enterprise. Slack, Notion, and HubSpot all do this. The PLG motion feeds the sales team with warm PQLs who already love the product.
+A customer may move between these paths. Keep the same account identifier so a team that starts a trial and later talks to sales is counted once.
 
 ## The Opt-Out Trial Variant
 
-One underused PLG tactic is the opt-out free trial: give users full access to paid features immediately, then require them to actively cancel before being charged. This is different from opt-in (where users must choose to start paying).
+An opt-out trial starts paid billing at the end of the trial unless the customer cancels. An opt-in trial asks the customer to choose a paid plan. Make the price, renewal date and cancellation steps clear before signup.
 
-Opt-out trials convert at 48.8% according to Shno's 2026 benchmarks, vs. 18-25% for standard opt-in free trials. The mechanic works because users experience full value and must make an active decision to leave rather than an active decision to stay.
+A [2026 survey covering 200 B2B software products](https://chartmogul.com/reports/saas-conversion-report/) reported 30% free-to-paid conversion for trials requiring a credit card. The survey asked about conversion within six months.
+
+Requiring a card may change who signs up. Compare paying customers per visitor as well as per trial, and track refunds and cancellations before recommending a change.
 
 ## Expansion: The Hidden Engine
 
-18% of ARR in high-performing PLG companies comes from expansion revenue, not new customer acquisition. Expansion happens when users hit limits (seats, storage, API calls) or unlock new use cases (advanced features, integrations, admin controls).
+Expansion revenue comes from existing customers spending more, for example when another department buys seats. Track that amount separately from revenue contributed by brand-new customers.
 
-Designing for expansion means deliberately building usage ceilings that feel natural and generous at first, then limiting at scale. The goal is not to frustrate users but to make the paid tier feel obviously worth it once they reach that ceiling.
+A payment processor can also handle more business for existing merchants. Watch the unit carefully when comparing that with subscription revenue.
 
 <InAction
-  concept="Expansion: The Hidden Engine"
+  concept="Distinguishing payment volume from revenue"
   companyName="Adyen"
   companyId="adyen"
   where="Adyen's merchant platform, H2 2023 financial results"
-  why="Adyen's self-serve and platform merchants naturally grow their processed payment volume as their own businesses grow, without Adyen running a fresh acquisition motion on them"
-  what="Adyen tracked and reported processed-volume growth attributable to existing merchant relationships expanding usage, separately from volume added by newly signed merchants"
-  benefit="Over 80% of Adyen's processed-volume growth in H2 2023 came from existing customer relationships expanding, with volume churn held under 1%"
-  timeframe="H2 2023 financial results"
-  date="2023"
-  source="https://www.thewolfofharcourtstreet.com/p/adyen-volume-acceleration-validates"
+  why="A payment platform can process more money without earning that entire amount as revenue."
+  what="Adyen published separate figures for processed volume and net revenue."
+  benefit="Processed volume reached €544.1 billion in the second half of 2023, up 29% year over year. That measure alone cannot establish subscription retention or the effect of a product-led strategy."
+  timeframe="Second half of 2023"
+  date="H2 2023"
+  source="https://www.adyen.com/press-and-media/adyen-publishes-h2-2023-financial-results"
 />
+
+## Frequently Asked Questions
+
+### How can activation improve without more paid customers?
+
+Teams may finish a sample project and still have trouble using their own data. Track later use and paid seats separately.
+
+### How do I choose a product-qualified lead signal?
+
+Choose an action that suggests a team could benefit from a paid feature. Check whether similar accounts that take that action upgrade more often.
+
+### Does net revenue retention include new customers?
+
+No. Follow the customers you had at the start of the period and include their upgrades, downgrades and cancellations.
 
 <ResourceList resources={[
   { title: "ProductLed - PLG Fundamentals", url: "https://productled.com/blog/product-led-growth-definition", type: "article", free: true },
@@ -170,7 +188,7 @@ Designing for expansion means deliberately building usage ceilings that feel nat
   { title: "Lenny's Newsletter - The Ultimate Guide to Adding a PLG Motion", url: "https://www.lennysnewsletter.com/p/the-ultimate-guide-to-adding-a-plg", type: "article", free: true },
   { title: "Product-Led Growth (Book) - Wes Bush", url: "https://productled.com/book", type: "article", free: true },
   { title: "Reforge - Product-Led Growth Course", url: "https://www.reforge.com/", type: "course", free: false },
-  { title: "Calendly PLG Teardown - How Every Invite is a Marketing Impression", url: "https://www.youtube.com/results?search_query=calendly+plg+teardown", type: "video", free: true },
+  { title: "ChartMogul, The SaaS Conversion Report", url: "https://chartmogul.com/reports/saas-conversion-report/", type: "article", free: true },
   { title: "WsCube Tech, Product-Led Growth Experiments (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Product-Led+Growth+Experiments", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Growth Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Growth+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Growth Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Growth+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

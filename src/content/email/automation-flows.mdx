@@ -36,9 +36,9 @@ Keep [customer win-back](/learn/email/winback) separate from newsletter inactivi
 
 ### Every Man Jack, 25% Year-over-Year Flows Revenue Growth (2024)
 
-Every Man Jack is a personal care brand with over $100 million in annual revenue. They deployed AI-powered automation flows that used predictive next-order-date analytics: the system would calculate when a customer was likely to run out of a product and trigger a repurchase email at exactly that moment, with a pre-filled cart link.
+[Klaviyo’s vendor case study](https://www.klaviyo.com/blog/email-automation-case-studies) says Every Man Jack replaced fixed-delay reorder emails with predictions of a customer’s next order date.
 
-Result: 25% year-over-year growth in revenue attributed directly to flows, with no increase in campaign volume.
+Klaviyo reports 25% year-over-year growth in revenue attributed to flows. The case does not isolate how much the timing change contributed.
 
 The lesson: the most powerful trigger is not "7 days after purchase" but "when this customer is most likely to need the product again." Behaviour and prediction beat static timers.
 
@@ -46,7 +46,7 @@ The lesson: the most powerful trigger is not "7 days after purchase" but "when t
 
 Callie's Hot Little Biscuit, a food brand, built 20+ loyalty-triggered automation flows inside Klaviyo. Flows fired on specific purchase milestones: a VIP status email after a second order, free shipping offer after a third order.
 
-Before this, they had tried a points-based loyalty app, and it did not work. The automation flows did. Revenue from flows grew 157.8% year-over-year after launch in June 2023.
+[Klaviyo reports](https://www.klaviyo.com/blog/email-automation-case-studies) 157.8% year-over-year growth in flow revenue after Callie’s introduced order-triggered loyalty messages in June 2023.
 
 The lesson: loyalty does not require a separate app. Email flows can build a full VIP programme using data your store already captures.
 
@@ -55,11 +55,11 @@ The lesson: loyalty does not require a separate app. Email flows can build a ful
 
 A customer named Maya visits your skincare store, adds a $48 face serum to her cart, then closes the tab to think it over.
 
-- **T+1 hour:** Maya gets Email 1. Subject: "You left something behind." The email shows the exact product image, the price, and a one-click "Return to cart" button. No discount yet. Open rate on first-hour cart emails: over 20%.
-- **T+24 hours:** Maya has not returned. Email 2 arrives. Subject: "312 people are looking at this right now." Social proof (reviews, low stock count) creates urgency without a discount. Conversion rate at this stage: around 12%.
-- **T+48 hours:** Still no conversion. Email 3 goes out with a 10% discount and a 24-hour expiry. This is the only email in the entire sequence that costs you margin, and you only send it when the first two did not work.
+- **T+1 hour:** In this example Maya receives a reminder with a product image, price, and link back to checkout.
+- **T+24 hours:** If she remains eligible and has not ordered, a second message addresses delivery or return terms.
+- **T+48 hours:** Test a valid offer if she has not ordered, and measure the margin impact.
 
-Total recovery on a well-built cart flow: 10-15% of abandoned carts, according to Klaviyo 2024 benchmark data.
+This timing is illustrative. Suppression should take priority over every scheduled message.
 </Callout>
 
 ## The Five Core Flows
@@ -68,7 +68,7 @@ Build them in this order. Each one targets a high-intent moment in the subscribe
 
 ### Flow 1: Welcome Series
 
-Triggered when someone joins your list. Welcome emails average 83%+ open rates because the subscriber is at peak curiosity right after signing up. Standard structure: five emails over 10-14 days.
+Trigger the welcome series when an eligible subscriber joins. Start with a message that delivers the promised resource or explains what to expect. Test the cadence and track downstream actions.
 
 - **Email 1 (immediate):** Deliver the promised value (discount, lead magnet, guide) and introduce your brand voice.
 - **Email 2 (day 2):** Share your single most useful piece of content.
@@ -86,25 +86,25 @@ Welcome sequences drive 5x more engagement than a single welcome email (inBeat, 
 - Email 2 at 24 hours: urgency or social proof (reviews, how many people are viewing this item).
 - Email 3 at 48-72 hours: optional discount, only if needed.
 
-First-hour cart emails convert at over 20%. Emails delayed past 24 hours drop to around 12% (Klaviyo, 2025). Speed is the variable that matters most here.
+[Klaviyo’s abandoned-cart guide](https://help.klaviyo.com/hc/en-us/articles/115002779411) recommends a delay followed by a purchase check. Choose timing based on actual checkout patterns and test it.
 
-Global [cart abandonment](/learn/email/abandon-cart) sits at 75.38% in 2025, meaning three out of every four shoppers who add items to a cart never complete checkout. That pool of recoverable revenue is enormous.
+Some carts reflect browsing or price comparison. A cart event alone does not establish that a shopper forgot to complete an order.
 
 **For B2B and SaaS:** five to seven emails over three weeks. Each email delivers one clear piece of value: a case study, a guide, a short video. Triggered by a high-intent action like downloading a whitepaper or starting a free trial.
 
 ### Flow 3: Post-Purchase Onboarding
 
-<InAction
-  concept="Post-Purchase Educational Onboarding"
-  companyName="Freshly Cosmetics"
-  where="Freshly Cosmetics' direct-to-consumer email automation stack across European markets"
-  why="Generic post-purchase order confirmations missed the window to educate first-time buyers on routines, leading to lower repeat purchase rates"
-  what="Built segmented post-purchase flows in Klaviyo separating first-time from repeat buyers, delivering customized application tips before introducing cross-sell recommendations"
-  benefit="Increased post-purchase flow revenue by 136% and won Best Post-Purchase Flow at Klaviyo's Klicks Awards"
-  timeframe="Annual deployment"
-  date="2024"
-  source="https://www.klaviyo.com/blog/best-email-automations-klicks-awards"
-/>
+
+
+
+
+
+
+
+
+
+
+
 
 Triggered on first purchase or first login. The goal is to reduce buyer's remorse (the doubt customers feel after spending money), speed up the moment they get real value from the product, and earn a review or referral.
 
@@ -126,23 +126,23 @@ Triggered when a subscriber has not opened or clicked anything in 90 days. Three
 2. A specific incentive (free shipping, a resource, a bonus).
 3. A final "last chance" email before you remove them from active sends.
 
-Re-engagement flows bring back around 30% of inactive users when timed correctly (Omnisend, 2025). Suppressing genuinely inactive contacts protects your [sender reputation](/learn/email/deliverability).
+Monitor re-engagement, unsubscribes, and complaints. Set a clear rule for suppressing consistently inactive contacts.
 
 Skipping this flow is one of the most common causes of list decay and landing in spam folders over time.
 
 ### Flow 5: Browse Abandonment
 
-<InAction
-  concept="Upper-Funnel Browse Abandonment Flows"
-  companyName="Tecovas"
-  where="Tecovas' direct-to-consumer Western goods ecommerce store"
-  why="High product-page traffic was bouncing without adding boots or apparel to cart, leaving high-intent interest uncaptured"
-  what="Deployed behavior-triggered browse abandonment email flows with dynamic product viewing blocks and exit conditions excluding cart abandoners"
-  benefit="Achieved 2.43x the median revenue per recipient on browse abandonment flows and grew flow-attributed revenue by 138.8% year-over-year"
-  timeframe="BFCM cycle"
-  date="2023"
-  source="https://www.klaviyo.com/customers/case-studies/tecovas"
-/>
+
+
+
+
+
+
+
+
+
+
+
 
 A browse event is weaker evidence than an item in a cart. When both events arrive for the same product, give the cart rule priority and cancel the browse reminder. A later order should retire both.
 
@@ -232,17 +232,31 @@ Keep one trace for a failed test, including the event ID, the saved state, the r
 
 | Platform | Best for | Free tier? |
 |---|---|---|
-| Klaviyo | E-commerce (Shopify, WooCommerce) | Yes, up to 250 contacts |
-| HubSpot | B2B, SaaS, CRM-driven flows | Yes, basic automation |
-| ActiveCampaign | Complex branching, lead scoring | Trial only |
-| Mailchimp | Beginners, small lists | Yes, up to 500 contacts |
-| Brevo (Sendinblue) | Budget-friendly, transactional + marketing | Yes, 300 emails/day |
+| Klaviyo | Ecommerce event-based flows | Check contacts, events, and message limits |
+| HubSpot | CRM-driven B2B and SaaS flows | Check which actions and branches are available |
+| ActiveCampaign | Branching and scoring | Check the plan and trial terms |
+| Mailchimp | Newsletters and basic lifecycle | Check whether automation is included |
+| Brevo | Marketing and transactional messages | Check daily sending limits and automation access |
 
 For e-commerce, Klaviyo is the category leader because it connects directly to your store and uses real purchase and browse data as triggers. For B2B and SaaS, HubSpot or ActiveCampaign give better CRM integration.
 
 ## The One-Line Takeaway
 
 **For each queued email, ask which event would make it wrong to send.**
+
+## Frequently Asked Questions
+
+### What should trigger an email flow?
+
+Use an observable event, such as a signup or paid order. Define the eligibility and suppression checks separately from the trigger.
+
+### What if a customer enters two flows at once?
+
+Set priorities before launch. A completed order should suppress further reminders for the same cart. Preserve a record of why a message was skipped.
+
+### How can I test automation before it goes live?
+
+Use synthetic contacts and events to test duplicate orders, delayed events, opt-outs, conflicts, and failed integrations. Confirm the expected queue before sending.
 
 <ResourceList resources={[
   { title: "Klaviyo: Email Automation Case Studies", url: "https://www.klaviyo.com/blog/email-automation-case-studies", type: "article", free: true, note: "Real brand results with specific metrics - Callie's Hot Little Biscuit, Every Man Jack, Tatti Lashes" },

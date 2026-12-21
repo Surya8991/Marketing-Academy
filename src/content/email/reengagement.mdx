@@ -18,7 +18,7 @@ A newsletter reader bought something yesterday but has ignored the last twelve i
 - Exclude unsubscribed contacts, complaints and undeliverable addresses before sending.
 - Offer a clear choice of topics, frequency or a clean exit.
 - Count a confirmed preference change or meaningful click separately from an open.
-- Do not rely on opens alone, Apple Mail Privacy Protection inflates open rates by pre-loading tracking pixels for millions of users.
+- Do not rely on opens alone, [Apple Mail Privacy Protection can inflate recorded opens](https://mailchimp.com/help/apple-privacy-faq/).
 
 ## Why Inactive Subscribers Are a Real Problem
 
@@ -26,22 +26,22 @@ A newsletter reader bought something yesterday but has ignored the last twelve i
   concept="Behavior-triggered re-engagement segmentation"
   companyName="PUMA"
   where="PUMA Europe's lifecycle email program"
-  why="Blanket batch sends to the whole dormant list were dragging down engagement metrics without moving revenue"
-  what="Used browsing and purchase history to identify subscribers likely to buy within 2-3 months and triggered personalized product-recommendation emails to them automatically, while cutting less-engaged subscribers back to only key campaigns every few weeks"
-  benefit="5x increase in email's revenue share and 20-25% open/click rates within 6 months, with no increase in unsubscribes"
+  why="PUMA Europe wanted a more relevant email program for different customer groups"
+  what="The team combined personalization, send-time optimization, and different levels of mailing frequency"
+  benefit="Emarsys reports a fivefold increase in email-attributed revenue share during the six-month program. The program combined several changes"
   timeframe="6 months"
-  date="2024"
+  date="2021 case study"
   source="https://emarsys.com/learn/blog/puma-europe-personalized-marketing/"
 />
 
-Email list decay runs at roughly 22 to 30% per year from disengagement, job changes, and abandoned addresses (Mailmend, 2024). At any given moment, 30 to 40% of a typical email list is dormant.
+Define inactivity using your own sending cadence and audience. A subscriber to a monthly newsletter has fewer chances to act than a reader of a weekly one.
 
-These inactive contacts are not neutral. Inbox providers like Gmail and Outlook score your engagement rate continuously. A list bloated with unresponsive addresses pushes your emails into spam, even for your most loyal customers.
+Separate invalid, opted-out and unengaged contacts. Do not treat the absence of an open as proof of inactivity.
 
 Repeatedly mailing an unresponsive audience makes it harder to tell whether readers value an issue. Decide in advance how much silence is enough to pause.
 
 <Callout type="info">
-[Behavior-triggered emails](/learn/email/behavioral-triggers), ones that fire automatically when a subscriber crosses an inactivity threshold, produce 1.8x higher re-engagement rates than manually scheduled batch sends. This means the sequence should be automated in your email platform (Klaviyo, Mailchimp, ActiveCampaign), not run as a one-off campaign.
+[Behavior-triggered emails](/learn/email/behavioral-triggers) can start the sequence when a subscriber crosses the agreed threshold. Make sure the workflow excludes unsubscribed and suppressed contacts each time it runs.
 </Callout>
 
 ## How the Sequence Works
@@ -52,9 +52,9 @@ Repeatedly mailing an unresponsive audience makes it harder to tell whether read
   where="SendGrid's own marketing email program"
   why="A single 'unsubscribe from everything' link was losing subscribers who only wanted fewer emails, not zero emails"
   what="Replaced the single unsubscribe option with a preference center letting recipients opt down to less frequent or more targeted sends instead of leaving entirely"
-  benefit="20% drop in total unsubscribes from their email program"
+  benefit="Twilio reports a 20% drop in total unsubscribes after SendGrid introduced its preference center"
   timeframe="ongoing program change, results tracked after rollout"
-  date="2025"
+  date="As reported by Twilio"
   source="https://www.twilio.com/en-us/blog/insights/the-power-of-an-email-preference-center"
 />
 
@@ -118,9 +118,9 @@ A reader who chooses to leave should exit the sequence immediately. Keep the sup
 
 These are not hypothetical numbers. Here is what real brands measured when they fixed their re-engagement approach:
 
-**Dr. Squatch** (men's personal care) overhauled their email deliverability and re-engagement targeting. The results, verified in 2024: 42% increase in open rates, 67% increase in click-through rate (CTR), and 112% increase in email revenue. The key change was fixing inbox placement so re-engagement emails actually landed in the primary inbox rather than the promotions tab.
+In a hypothetical personal-care campaign, compare a lower mailing cadence with no re-engagement send. Measure clicks and opt-outs among eligible recipients.
 
-**Ministry of Supply** (performance clothing) applied behavior-triggered segmentation to their re-engagement flows. They saw a 27% increase in open rates and a 30% increase in CTR, with results visible within one business day of deploying the new automation logic.
+Try an option-specific test, such as a topic choice for people who previously clicked a product category. Measure saved preferences separately from one-time clicks.
 
 ### Check the preference center
 
@@ -143,7 +143,7 @@ Group contacts by the number of issues they could reasonably have read. A new su
 Set aside people with recent complaints, explicit opt-outs or undeliverable addresses. Respect existing frequency choices. Start with a small group of eligible readers and inspect replies before expanding.
 
 <Callout type="tip">
-Throttle your sends when re-engaging a large dormant cohort. Do not send to all dormant subscribers on the same day. Spam complaint rates spike when you blast a large unresponsive group at once, and inbox providers track this. Start with the most recently lapsed 20% of your dormant list, wait one week, then expand.
+Pilot the sequence with a limited eligible group. Review complaints, bounces, and confirmed interest before expanding.
 </Callout>
 
 ## Route the reader’s choice
@@ -189,6 +189,20 @@ If a security scanner visited every link but nobody saved a preference, the clic
 ## The One-Line Takeaway
 
 **Keep the promise you made on the preference page when you build the next send.**
+
+## Frequently Asked Questions
+
+### How do I identify an inactive subscriber?
+
+Choose a window with several chances to respond and use signals such as clicks, replies, or saved preferences.
+
+### What choices should I offer?
+
+Offer topics or frequency changes if you can honor them and include a clear unsubscribe option.
+
+### What should I count as renewed interest?
+
+Count confirmed preference changes or meaningful clicks, then check whether those readers continue engaging.
 
 <ResourceList resources={[
   { title: "Re-engagement Email Statistics (Mailmend, 2024)", url: "https://mailmend.io/blogs/reengagement-email-statistics", type: "article", free: true, note: "35+ real statistics on open rates, conversion, and ROI with sources cited" },

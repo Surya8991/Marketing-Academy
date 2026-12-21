@@ -10,9 +10,9 @@ Classical economics modeled humans as rational utility-maximizers. Behavioral ec
 
 ## The Origin (Real Research)
 
-The field crystallized with Daniel Kahneman and Amos Tversky's 1979 paper *Prospect Theory: An Analysis of Decision under Risk*, published in *Econometrica*. Across a series of small-sample lab studies (typically 70–150 university students per condition), they showed people weight losses roughly twice as heavily as equivalent gains, the [loss-aversion](/learn/psychology/loss-aversion) coefficient hovers around 2.0–2.5. Kahneman won the 2002 Nobel in Economics for this work (Tversky had died in 1996).
+In their [1979 prospect theory paper](https://faculty.econ.ucdavis.edu/faculty/nehring/teaching/econ106/readings/kahneman-tversky-prospect-theory.pdf#page=1), Daniel Kahneman and Amos Tversky modeled decisions relative to a reference point. They proposed that losses can carry more weight than comparable gains, an effect called [loss aversion](/learn/psychology/loss-aversion).
 
-Richard Thaler built on it. His 2008 book with Cass Sunstein, *Nudge*, introduced "choice architecture", the idea that the way options are presented systematically changes what people pick, even when economic incentives are identical. Thaler won the [2017 Nobel Prize in Economics](https://www.ubs.com/global/en/our-firm/what-we-do/our-brand/nobel-perspectives/laureates/richard-thaler.html) for this work.
+Richard Thaler and Cass Sunstein popularized choice architecture in their 2008 book *Nudge*. Choice architecture describes how the way options are arranged can influence decisions.
 
 ## How It Actually Works
 
@@ -21,9 +21,9 @@ Richard Thaler built on it. His 2008 book with Cass Sunstein, *Nudge*, introduce
   companyName="Save More Tomorrow (SMarT)"
   where="A midwestern U.S. manufacturing company's 401(k) plan, the original 1998 field test of Thaler and Benartzi's Save More Tomorrow program"
   why="Instead of asking employees to cut spending today, the plan pre-committed them to automatically escalating their savings rate out of future pay raises, a default that neutralizes loss aversion and present bias without touching current take-home pay."
-  what="Workers who joined the program lifted their 401(k) savings rate from 3.5% to 13.6% over 40 months, with 78% still enrolled after four pay raises."
-  benefit="Savings rate rose from 3.5% to 13.6% (a 10.1 percentage-point increase) over 40 months"
-  timeframe="1998-2002 field test, 40 months"
+  what="Participants committed in advance to increasing their savings contribution when they received future pay raises"
+  benefit="In the first implementation, 78% of people who joined were still participating through the fourth raise, and their average savings rate rose from 3.5% to 13.6% over 40 months"
+  timeframe="40 months in the first implementation"
   date="2004"
   source="https://www.anderson.ucla.edu/documents/areas/fac/accounting/smartjpe226.pdf"
 />
@@ -33,7 +33,7 @@ A nudge is a small change to the choice environment that predictably shifts beha
 - **Defaults**, whatever the box is pre-ticked to wins, because humans are inertial.
 - **Loss framing**, "Don't lose your spot" beats "Save your spot."
 - **Anchoring**, the first number you see distorts every subsequent judgment.
-- **[Social proof](/learn/psychology/social-proof-psychology)**, "73% of guests on your floor reused towels" outperforms environmental appeals.
+- **[Social proof](/learn/psychology/social-proof-psychology)** uses genuine information about what other people did to help a customer interpret an option.
 
 <LessonFlow
   title="How the design of a choice affects a decision"
@@ -51,16 +51,16 @@ A nudge is a small change to the choice environment that predictably shifts beha
   ]}
 />
 
-The vivid example: organ-donor opt-in countries (Germany, US) sit at 10–20% participation. Opt-out countries (Austria, France) sit above 90%. Same humans, same values, different default.
+Imagine two signup forms for the same newsletter. One starts with the checkbox empty, and the other starts checked. The available options are identical, but the default changes which option requires action.
 
-## Why Marketers Care (2024/2025 examples)
+## Field examples
 
 <InAction
   concept="Social proof"
   companyName="Opower"
   where="Opower's redesigned home energy bills, sent by partner utilities to households across the US"
   why="Opower replaced a plain usage number with a normative comparison against each household's nearest neighbors, turning the bill itself into a social-proof nudge instead of just a statement."
-  what="A randomized evaluation across 588,446 households and twelve utilities found the redesigned bills reduced energy consumption by an average of 2.0%, with individual utilities ranging from 1.4% to 3.3%."
+  what="A randomized evaluation across 588,446 households and twelve utilities compared recipients of home energy reports with a control group"
   benefit="2.0% average reduction in household energy consumption across 12 utilities"
   timeframe="Study period 2008-2012, published 2014"
   date="2014"
@@ -69,13 +69,13 @@ The vivid example: organ-donor opt-in countries (Germany, US) sit at 10–20% pa
 
 Modern growth teams have industrialized these levers:
 
-- **Booking.com** runs nearly every Kahneman/Thaler principle on a single page: scarcity ("Only 2 left!"), social proof ("27 people are looking right now"), anchoring (struck-through "original" prices), and loss framing ("You'll lose this deal"). The [American Marketing Association](https://www.ama.org/marketing-news/read-this-story-to-learn-how-behavioral-economics-can-improve-marketing/) documents these as textbook applications.
+- **Scarcity.** Show a remaining quantity only if it reflects actual stock.
 - **Spotify and Netflix** rely on the default-renewal nudge, auto-billing combined with frictionless onboarding. Inertia, not preference, drives the bulk of retained MRR.
-- **Amazon's** "Buy Now" button collapses a multi-step decision into one click, exploiting present bias, the tendency to over-weight immediate reward versus the friction of a checkout flow.
-- **Duolingo's** streak counter is loss aversion weaponized: you are not gaining XP, you are about to lose a 412-day streak. [Loss aversion research](https://www.behavioraleconomics.com/resources/mini-encyclopedia-of-be/loss-aversion/) explains why this exact mechanic is the most retentive habit loop in consumer mobile.
+- **Present bias.** Someone may prefer a smaller reward now to a larger reward later. Keep timelines and trade-offs visible when presenting those choices.
+- **Progress.** A learning app can display a streak so someone can see the routine they have built.
 
 <Callout type="example">
-The UK's Behavioural Insights Team (the original "Nudge Unit," founded 2010) tested a single sentence added to tax-reminder letters: "9 out of 10 people in your area pay their tax on time." That social-proof nudge lifted on-time payment by around 5 percentage points and reportedly accelerated the collection of roughly £200 million per year. One sentence. Same letter, same fine, same tax.
+In [two UK tax-reminder field experiments](https://www.nber.org/system/files/working_papers/w20007/w20007.pdf#page=2), researchers used administrative data from over 200,000 people. Messages about social norms and public services increased payments of overdue tax during the study period.
 </Callout>
 
 ## How to Apply It Ethically
@@ -87,7 +87,7 @@ The UK's Behavioural Insights Team (the original "Nudge Unit," founded 2010) tes
 
 ## Where It Backfires / Ethical Limits
 
-Thaler's own rule, repeated in every interview: "Nudge for good." The line gets crossed fast. Fake countdown timers, hidden opt-outs, confirmshaming ("No thanks, I hate saving money"), and roach-motel cancellation flows are now called **sludge**, Thaler's 2018 term for [choice architecture](/learn/psychology/choice-architecture) that benefits the architect at the chooser's expense. The FTC's 2023 "Click-to-Cancel" rule and the EU Digital Services Act both target sludge directly. If your A/B test wins because the user did not understand what they were agreeing to, you are not nudging, you are extracting.
+Make the available choices and their consequences easy to understand. In the US, the [FTC recodified the prior Negative Option Rule in 2026](https://www.ftc.gov/policy/public-comments/revision-negative-option-rule-withdrawal-cars-rule-removal-non-compete-rule-conform-these-rules-0) after a court vacated the 2024 amendments. Subscription marketing still warrants a separate [legal review](/learn/legal-compliance/drip-pricing-junk-fees).
 
 ## Key Takeaways
 
@@ -95,6 +95,20 @@ Thaler's own rule, repeated in every interview: "Nudge for good." The line gets 
 - Loss aversion is roughly 2x stronger than equivalent gain framing, lead with what users stand to lose.
 - Defaults are the most powerful nudge ever measured; pick them as if you were the user.
 - Sludge is nudging in reverse. Regulators and users are getting better at spotting it, build for the long-run brand, not the quarter.
+
+## Frequently Asked Questions
+
+### What is choice architecture?
+
+It is the arrangement of options people see, including defaults, labels and the order of choices.
+
+### What is loss aversion?
+
+Loss aversion describes how a loss can carry more weight than a corresponding gain relative to a reference point.
+
+### How can marketers test a default responsibly?
+
+Show people what the default means and make it easy to select a different option. Compare outcomes such as completion, later changes and complaints.
 
 <ResourceList resources={[
   { title: "Nudge Theory (UBS Nobel Perspectives  -  Richard Thaler)", url: "https://www.ubs.com/global/en/our-firm/what-we-do/our-brand/nobel-perspectives/laureates/richard-thaler.html", type: "article", free: true },

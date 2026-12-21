@@ -29,8 +29,8 @@ Schema markup is code you add to your HTML. It uses a shared dictionary defined 
   where="on its job-listing pages ahead of Google's dedicated jobs search experience"
   why="wanted its listings to actually appear in Google's new job-search results instead of standard blue links"
   what="implemented JobPosting structured data (title, location, salary, date posted) across its job listing pages"
-  benefit="organic traffic rose 182% and new user registrations from organic search rose 395%, with a 35% lower bounce rate on those pages"
-  timeframe="in the months following launch"
+  benefit="Google reports 182% growth in overall organic traffic, 395% more new user registrations from organic traffic and a 35% lower bounce rate after launch"
+  timeframe="since launch, as reported in the case study"
   date="2018"
   source="https://developers.google.com/search/case-studies/jobrapido-case-study"
 />
@@ -78,7 +78,7 @@ Reach for schema markup when:
   ]}
 />
 
-Google supports JSON-LD, Microdata and RDFa. Its preferred format, JSON-LD, sits inside a `<script>` element in the page’s `<head>` or `<body>` and leaves the visible layout intact.
+[Google supports JSON-LD, Microdata and RDFa](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data). Its preferred format, JSON-LD, sits inside a `<script>` element in the page’s `<head>` or `<body>` and leaves the visible layout intact.
 
 Here is a fictional product example. Only use ratings and prices that match the real values displayed on your page.
 
@@ -117,7 +117,7 @@ Start with [Google’s gallery of supported features](https://developers.google.
 |---|---|---|
 | `Product` | Prices, ratings, availability | E-commerce, SaaS |
 | `Article` / `NewsArticle` | Author, date, headline display | Blogs, news sites |
-| `LocalBusiness` | Map pack info, hours, phone | Brick-and-mortar businesses |
+| `LocalBusiness` | Business details such as opening hours | Brick-and-mortar businesses |
 | `Recipe` | Image, cook time, calories | Food blogs |
 | `Event` | Date, location, ticket price | Event promoters |
 | `Review` | Star rating in SERP | Review sites, comparison pages |
@@ -137,7 +137,7 @@ Check whether rankings, demand or promotions changed during the same period befo
 ## Common Mistakes
 
 <Callout type="warning">
-**Marking up content that is not visible on the page.** Google explicitly prohibits using structured data to describe content users cannot actually see. If your JSON-LD says you have a 4.8-star rating but no reviews appear on the page, that is a guidelines violation. Google can manually remove your rich result eligibility. Only mark up what is genuinely visible to users.
+**Marking up content that is not visible on the page.** [Google’s structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) require the markup to represent the content visible to readers. If your JSON-LD says you have a 4.8-star rating but no reviews appear on the page, that is a guidelines violation. Google can manually remove your rich result eligibility. Only mark up what is genuinely visible to users.
 </Callout>
 
 <Callout type="warning">
@@ -172,7 +172,7 @@ For a local business, compare holiday hours on the website, in `LocalBusiness` m
   where="on its own entity-SEO resource pages"
   why="wanted its content to be surfaced and cited more often inside Google's AI Overviews for entity-SEO search terms"
   what="implemented Entity Linking through its Entity Hub product across priority entity pages like 'Entity Linking' and 'Entity SEO'"
-  benefit="AI Overview visibility for entity-related keywords rose 19.72%"
+  benefit="Schema App reported a 19.72% rise in AI Overview visibility for tracked keywords containing the substring entit"
   timeframe="over about two months"
   date="Oct-Dec 2025"
   source="https://www.schemaapp.com/schema-markup/case-study-entity-linking-increases-aio-visibility/"
@@ -195,6 +195,20 @@ Track rich result impressions separately from citations. For example, a price ca
 ## The One-Line Takeaway
 
 **Choose a supported feature, match the visible content, then measure what searchers actually see and do.**
+
+## Frequently Asked Questions
+
+### Does valid structured data guarantee a rich result?
+
+Valid markup can make a page eligible. Google decides what to display for each search.
+
+### Which structured data format does Google recommend?
+
+Google recommends JSON-LD. Keep the values in the markup consistent with the visible page.
+
+### Do pages need special schema to appear in AI Overviews?
+
+Google says structured data is optional for its generative search features. Track observed citations separately from rich result impressions.
 
 <ResourceList resources={[
   {

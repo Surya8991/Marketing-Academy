@@ -98,9 +98,9 @@ The **drop-off rate** (also called the abandonment rate) at each stage is:
 
 > **Drop-off rate = (entrants − completers) ÷ entrants × 100**
 
-For example: 500 people add a product to the cart. Only 200 reach checkout. Drop-off rate = (500, 200) / 500 x 100 = **60%**.
+For example, 500 people add a product to the cart and 200 reach checkout. Drop-off is (500 − 200) / 500 = **60%**.
 
-The **conversion rate** is the inverse: 200 / 500 = **40% conversion rate** for that stage.
+The stage conversion rate is 200 / 500 = **40%**. Conversion rate and drop-off rate sum to 100% for this stage.
 
 ### Rank opportunities by recovered purchases
 
@@ -134,9 +134,7 @@ Numbers tell you *where* the problem is. You need additional tools to understand
 | A/B tests | Which version of a page converts better |
 
 <Callout type="example">
-**Real case: Converica (e-commerce, 2024)**
-
-Converica ran funnel analysis on their checkout flow and found a sharp drop-off at the payment page on desktop. They investigated with session recordings and found users were hesitating at shipping costs. They tested adding "Free shipping on orders over $50" messaging directly on the cart page. The result: a **27% increase in desktop order completion** and a **60.3% increase in revenue per visitor**. Note that the same fix had no effect on mobile, which is why segmenting by device is critical.
+**Illustrative example.** A retailer sees desktop shoppers leaving after shipping costs appear. Test showing the delivery price earlier and compare final orders by device.
 </Callout>
 
 ### Step 5, Test a Fix and Measure
@@ -151,18 +149,18 @@ After the test, go back to Step 3 and recalculate. Funnel optimization is a loop
 
 ### Stage-Level Metrics
 
-- **Stage Conversion Rate**: The percentage of users who move from one step to the next. A healthy e-commerce cart-to-checkout rate is typically 40-60%.
-- **Stage Drop-off Rate**: The inverse of conversion rate. Tells you what percentage you are losing.
+- **Stage conversion rate.** Share of eligible users who move to the next step.
+- **Stage drop-off rate.** Share of eligible users who do not move to the next step in the measurement window.
 - **Time in Stage**: How long users spend at each step. Very long times can mean confusion or hesitation.
 
 ### Overall Funnel Metrics
 
-- **Overall Funnel Conversion Rate**: The percentage of users at the top of the funnel who complete the final goal. The industry average across all sectors was **3.1%** in 2025. The top 10% of optimized funnels reached **9.2%** (source: Amra and Elma, 2025 data), and more recent 2026 benchmark reports put the median site conversion rate at roughly 2.35%, with top performers still pulling well ahead of the pack.
+- **Overall funnel conversion rate.** Share of users entering the funnel who complete its final event under the defined rules.
 - **Customer Acquisition Cost (CAC)**: How much you spend in marketing and sales to get one customer. If you improve your funnel conversion rate, your CAC drops even if your ad spend stays the same.
 - **Pipeline Velocity**: How fast users move through the funnel from first touch to conversion.
 
 <Callout type="info">
-**B2B vs B2C benchmarks differ significantly.** B2B funnels typically convert at 1-5% because purchase decisions involve multiple stakeholders and longer buying cycles. B2C funnels often reach 5-15% because individual consumers make faster, lower-risk decisions. Always compare your numbers to your own industry, not the global average.
+Compare rates using the same entry conditions, outcome, population and time window.
 </Callout>
 
 ---
@@ -175,7 +173,7 @@ After the test, go back to Step 3 and recalculate. Funnel optimization is a loop
   where="Jitsi.org, the video-conferencing product owned by 8x8, analyzed with Amplitude's funnel and segmentation tools"
   why="The aggregate funnel number looked ordinary and gave no indication that one specific user group was converting far better than the rest"
   what="Segmented the funnel by acquisition path and found that users who installed the Chrome extension converted and retained at meaningfully higher rates than the overall average, then promoted the extension more prominently to steer more users into that path"
-  benefit="Doubled Day 7 retention rate after promoting the higher-converting Chrome extension path"
+  benefit="Amplitude reports that Day 7 retention doubled after the team promoted the relevant features more prominently."
   timeframe="Reported in Amplitude's funnel analysis case study collection"
   date="2024"
   source="https://amplitude.com/blog/funnel-analysis-in-five-industries"
@@ -221,19 +219,13 @@ When you see a big difference between segments, you have found a specific, actio
 
 ## Real-World Examples
 
-### Example 1: SaaS Academy Reduces No-Shows (2024)
+### Example 1: Practice demo funnel
 
-SaaS Academy, a coaching business for software founders, ran funnel analysis on their sales demo pipeline. They identified a specific drop-off: prospects who booked a demo frequently did not show up (no-shows). This was a mid-funnel leak between "demo booked" and "demo completed."
+A team finds that prospects accept a calendar invite but fail to join the call. It tests a reminder link and measures attended demos among booked prospects.
 
-Their hypothesis: people forgot or deprioritized the demo between booking and the call date.
+### Example 2: Shared sales and marketing funnel
 
-Their fix: automated SMS reminders before the demo.
-
-Result: **demo no-shows dropped by approximately 20%**, generating an estimated **$90,000 in additional monthly revenue**. The fix took less than a day to implement.
-
-### Example 2: Companies with Aligned Sales and Marketing Teams
-
-Research from HubSpot analyzed thousands of businesses and found that companies where the sales and marketing teams share the same funnel data and definitions experience **67% higher sales funnel conversion rates** and generate **208% more revenue from marketing efforts**.
+A lead-generation team agrees with sales on the definitions of qualified lead, opportunity and closed deal. It compares the rate between those stages before looking for causes.
 
 The insight: funnel analysis only works when every team agrees on what each stage means and who is responsible for it.
 
@@ -245,12 +237,12 @@ You will encounter two funnel types in analytics tools.
 
 **Closed funnel**, Users must enter at Step 1 and go through steps in order. If someone jumps directly to Step 3, they are excluded from the data. Use this when you want to measure a specific, linear flow (like a 4-step checkout).
 
-**Open funnel**, Users can enter at any step. This is more realistic for most web journeys, because users often land on a product page directly from a Google search, skipping your homepage entirely. GA4 supports both types in its Funnel Exploration report.
+**Open funnel.** Users can enter at any step. [Google Analytics 4 Funnel Exploration](https://support.google.com/analytics/answer/9327974?hl=en-NE) supports open and closed funnels.
 
 <Callout type="warning">
 **Common mistake: using a closed funnel when your users skip steps.**
 
-If 40% of your e-commerce visitors land directly on product pages (bypassing your homepage and category pages), a closed funnel starting at the homepage will make your funnel look far worse than it is. It will appear that only 60% of users even enter the funnel, when in reality 100% are in the funnel, just entering at different points. Always check your traffic sources before choosing closed vs open funnel analysis.
+For example, if some shoppers land directly on product pages, a closed funnel starting at the homepage excludes shoppers who do not qualify at its first step.
 </Callout>
 
 ---
@@ -266,15 +258,29 @@ If 40% of your e-commerce visitors land directly on product pages (bypassing you
 | Microsoft Clarity | Heatmaps and recordings | Free |
 | Usermaven | SaaS and product-led funnels | Paid |
 
-For most beginners, **Google Analytics 4 + Hotjar** (both free tiers) cover 90% of use cases.
+Start with a tool that measures the events you need. Add recordings or interviews when stage counts alone cannot explain a drop-off.
 
 ---
 
 ## The One-Line Takeaway
 
-**Find the single step where most people leave your funnel, fix that one thing before touching anything else.**
+**Rank opportunities by expected recovered outcomes, then investigate the barriers and test a fix.**
 
 ---
+
+## Frequently Asked Questions
+
+### How do I calculate stage drop-off?
+
+Subtract the count advancing from the eligible count at the start of the stage. Divide the result by the starting count.
+
+### Should I always fix the biggest drop first?
+
+Estimate the number of final outcomes you might recover. A smaller loss near purchase can be worth addressing first.
+
+### When should I use a closed funnel?
+
+Use a closed funnel when the question requires everyone to start at the same event and follow the defined sequence.
 
 <ResourceList resources={[
   { title: "GA4 Funnel Exploration Report - Official Guide", url: "https://support.google.com/analytics/answer/9327974", type: "docs", free: true, note: "Google's official guide to building funnel reports in GA4" },

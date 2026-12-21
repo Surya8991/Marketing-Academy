@@ -24,27 +24,17 @@ Review declined tasks weekly. A high rejection count for student workspaces may 
 
 Traditional Sales-Led Growth (SLG) is expensive. You burn budget on outbound SDRs chasing cold leads with low intent. Pure PLG is cheap but leaky, enterprise prospects stall at complexity, never convert, and eventually churn back to free.
 
-PLS solves both problems. The product qualifies interest at zero cost, and sales only engages when usage data says a prospect is ready. According to OpenView's 2025 SaaS benchmarks, 67% of hybrid PLG+SLG companies hit their net revenue retention targets versus 58% of pure-PLG companies.
+Product-led sales gives reps observed usage to discuss and lets users continue self-service where appropriate. The handoff still costs time and requires reliable events.
 
 The business case is straightforward: the product does the early-stage convincing, sales closes what the product already started.
 
 ## The Product Qualified Lead (PQL)
 
-<InAction
-  concept="Product Qualified Lead (PQL) Trigger Signals"
-  companyName="Slack"
-  where="Slack's product and growth team, per its 2019 S-1 filing"
-  why="Slack needed a usage-based signal to predict which free teams would stick around and become paid, enterprise-ready accounts, rather than relying on marketing form fills"
-  what="Defined a PQL trigger around teams crossing 2,000 messages sent within their first two weeks of use, treating that threshold as evidence the team had built real dependency on the product"
-  benefit="Teams that crossed 2,000 messages had a 93% likelihood of continuing to use Slack long-term, and by 2020, 55% of Slack's enterprise revenue came from accounts that started as self-serve signups"
-  timeframe="2014-2020"
-  date="2019"
-  source="https://www.ideaplan.io/case-studies/slack-product-led-growth"
-/>
+For a hypothetical collaboration tool, invite activity may suggest a team evaluation. Combine it with the account’s size, stated goals, and contact permissions before deciding whether a sales conversation would help.
 
 A PQL is a user or account whose product behavior signals they are ready to pay, or need a sales conversation to get there. This is different from a Marketing Qualified Lead (MQL), which is based on clicks and form fills, not actual usage.
 
-PQLs convert to paid customers at 25–30%. MQLs convert at 5–10%. That 3–5x difference is why Notion, Figma, Slack, Calendly, and Linear have all built explicit PQL programs into their go-to-market stacks.
+Measure product-qualified and marketing-qualified cohorts using the same conversion window and stage definition. Their starting intent can differ.
 
 The tricky part is defining what 'ready' looks like for your product. Common PQL trigger criteria include: three or more team members invited to a shared workspace, a power feature used five or more times in two weeks, a free seat count approaching the plan limit, or API usage that suggests internal integration work has already started.
 
@@ -56,7 +46,7 @@ The tricky part is defining what 'ready' looks like for your product. Common PQL
   where="OpenPhone's product-led sales team, using Pocus to surface scored PQLs from free trial data"
   why="Free trial users were converting at wildly different rates and the sales team had no way to tell which ones deserved a call versus which needed to keep self-serving"
   what="Built a PQL scoring model combining product usage and firmographic fit to prioritize which free-trial accounts got sales-assisted outreach"
-  benefit="Sales-assisted PQL leads converted 10% higher with a 32% higher average contract value, and PQLs sourced this way generated 50% of incremental sales revenue"
+  benefit="Pocus reports a 32% lift in average contract value for leads surfaced through OpenPhone’s free-trial PQL playbook"
   timeframe="reported April 2023"
   date="2023-04-17"
   source="https://www.pocus.com/case-studies/openphone-case-study"
@@ -84,7 +74,7 @@ That specificity is only possible because usage data is in the CRM before the ca
 
 ## In-Product Sales Triggers
 
-The most effective PLS moment is contextual, it appears inside the product at the exact friction point. A seat-limit warning banner visible only to account admins, a usage dashboard showing 90% of plan capacity, an upgrade modal that appears when a user tries to access a locked feature, these are designed to create urgency without feeling like advertising.
+An account admin approaching a seat limit may need help understanding plan options. State the actual limit and make the next step clear.
 
 The design principle is role targeting. End users get feature discovery nudges. Admins get limit warnings and ROI summaries. Billing contacts get renewal reminders and tier comparison tables. One-size-fits-all upgrade prompts convert poorly because most users are not decision-makers.
 
@@ -102,19 +92,7 @@ Notion updated their freemium limits in 2025 specifically to surface more upgrad
 
 ## What the Numbers Say in 2026
 
-Sales-assisted PQLs close at 25–35% with a 3–6 month CAC payback. Traditional sales-led motions average 12–18 months payback. That compresses the time-to-ROI on every sales hire significantly.
-
-[Free trial](/learn/growth/freemium-vs-free-trial) accounts that hit PQL thresholds convert at roughly 25% versus 9% for unqualified free users. Enterprise segments (accounts above $30K ACV) show net revenue retention of 115–125% when properly converted through PLS versus 90–105% for self-serve-only SMB cohorts.
-
-91% of B2B SaaS companies are increasing PLG investment in 2025. The ones seeing the best returns are not choosing between product and sales, they're wiring them together.
-
-<Callout type="tip">
-Start your PQL program with three signals maximum. More signals = more debate, less action. Lock in your first routing threshold, run it for 90 days, then tune.
-</Callout>
-
-<Callout type="info">
-PLS does not replace outbound, it makes outbound surgically precise. You still need reps. You just give them a reason to call that prospects actually care about.
-</Callout>
+Track qualified accounts, accepted conversations, conversions, and cost by cohort. Compare assisted and self-serve groups with similar starting usage and keep the observation window consistent.
 
 ## Quick practice
 
@@ -135,6 +113,20 @@ PLS does not replace outbound, it makes outbound surgically precise. You still n
 />
 
 If a user needs help integrating the product, consider [where an implementation partner fits](/learn/product-marketing/partner-ecosystem-marketing) in the sale.
+
+## Frequently Asked Questions
+
+### What makes a lead product-qualified?
+
+The lead or account has completed relevant product actions and fits the conditions for a sales conversation.
+
+### When should a rep get involved?
+
+Intervene when the account shows a meaningful need, such as help evaluating team use or navigating a plan limit.
+
+### How can I evaluate a sales handoff?
+
+Compare conversion, contract value, and selling cost for comparable cohorts and windows. Check whether outreach adds value beyond usage alone.
 
 <ResourceList resources={[
   { title: "OpenView, Your Guide to Product-Led Growth Benchmarks", url: "https://openviewpartners.com/blog/your-guide-to-product-led-growth-benchmarks/", type: "article", free: true, note: "Annual benchmark report, PQL conversion and NRR data" },

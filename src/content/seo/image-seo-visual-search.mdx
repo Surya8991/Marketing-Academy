@@ -14,74 +14,36 @@ This lesson covers two things that work together: the image SEO basics that stil
 ## Quick Summary
 
 - Give informative images meaningful alt text, use descriptive filenames and compress the files.
-- WebP is the 2026 baseline format; AVIF compresses further but needs a fallback for older browsers.
-- Visual search engines (Google Lens, Pinterest Lens) match on objects and shapes, not filenames, so product angle, background, and image quality matter more than [keywords](/learn/seo/keyword-research).
+- Compare WebP and AVIF at the quality you need, and test the fallback.
+- Photograph the angles shoppers use to recognize products.
 - Check [Google’s image guidelines](https://developers.google.com/search/docs/appearance/google-images) for how to make the images discoverable.
-- Structured data (ImageObject, Product) helps Google attach licensing, pricing, and authorship to your images in results.
+- Use product markup for eligible shopping details and image metadata for licensing.
 
 ## Image SEO Fundamentals That Still Matter
 
-Before visual search, get the boring stuff right. It's still most of the traffic.
-
-**Alt text describes function, not keywords.** Write 5-15 words that explain what the image shows and why it's there. 'Woman in red jacket hiking a rocky trail at sunset' beats 'hiking jacket red womens outdoor gear' every time. Google penalizes keyword stuffing in alt attributes as a bad user experience signal, and screen reader users are reading this text too.
+**Describe the image in context.** For a product photo, describe the detail a shopper would miss without the image. Google advises against stuffing keywords into alt text.
 
 For purely decorative images (a background texture, a divider), use `alt=""`. An empty alt tells screen readers to skip it, which is more helpful than a forced, meaningless description.
 
-**Filenames are a small but real ranking signal.** `IMG_0238.jpg` tells Google nothing. `blue-suede-loafers-side-view.jpg` tells it exactly what's in the frame before it even opens the file. Rename every image before upload, use hyphens between words, and skip filler words like 'photo' or 'image'.
+**Use a short, descriptive filename.** Google says filenames offer a light clue about the subject. For example, use `blue-suede-loafers-side-view.jpg` in place of a camera ID.
 
-**Compression and format choice affect [Core Web Vitals](/learn/seo/core-web-vitals) directly.** WebP is now the safe default, about 25-35% smaller than JPEG at equivalent quality, with full transparency support to replace PNG. AVIF pushes further, often 50% smaller than JPEG, but encoding is CPU-heavy and a few older Safari versions still choke on it. Serve AVIF inside a `<picture>` element with WebP and JPEG fallbacks so nothing breaks.
-
-Heavy, unoptimized images are one of the most common Largest Contentful Paint (LCP) killers, and LCP is a ranking factor. An image that looks identical but loads in 200ms instead of 2 seconds is a win nobody sees, except the algorithm.
+[Google’s WebP documentation](https://developers.google.com/speed/webp) reports that lossy WebP files were 25–34% smaller than comparable JPEGs at an equivalent quality level. Measure your own files and check [Largest Contentful Paint](/learn/seo/core-web-vitals) when the main content is an image.
 
 ## Format Comparison: JPEG vs. WebP vs. AVIF
 
-<InAction
-  concept="Compression Driving Core Web Vitals and SEO Gains"
-  companyName="Pinterest"
-  where="Pinterest's engineering team, rebuilding its web app's loading pipeline (including image weight) around performance"
-  why="Slow perceived load times were costing Pinterest signups and search visibility, page weight, much of it images, was the biggest lever available"
-  what="Rebuilt the page-loading experience to cut perceived wait time, trimming image and asset weight as part of a broader performance overhaul"
-  benefit="Cut perceived wait time by 40%, which came with a 15% increase in SEO traffic and a 15% lift in signup conversion rate"
-  timeframe="measured after the rebuild shipped"
-  date="2017"
-  source="https://medium.com/pinterest-engineering/driving-user-growth-with-performance-improvements-cfc50dafadd7"
-/>
+| Format | Transparency | What to test |
+|---|---|---|
+| JPEG | No | Try it as a compatibility fallback for photos. |
+| WebP | Yes | Compare quality and file size against the JPEG. |
+| AVIF | Yes | Check fine detail, size and browser coverage. |
 
-You don't need to memorize codec specs, you need to know which format to reach for by default. Here's the tradeoff in one table:
-
-| Format | Size vs. JPEG | Transparency | Browser support (2026) | Best use |
-|---|---|---|---|---|
-| JPEG | Baseline | No | Universal | Fallback only, not a first choice anymore |
-| WebP | 25-35% smaller | Yes | Universal in modern browsers | Default for everything |
-| AVIF | Up to 50% smaller | Yes | Most modern browsers; a few older Safari versions fail | Hero/LCP images, always with a fallback |
-
-The practical rule: serve AVIF first inside a `<picture>` element, WebP second, JPEG last as the safety net. Browsers pick the first format they support, so nothing ever breaks for an older visitor, it just costs them a slightly bigger download.
+[MDN’s picture element guide](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture) describes how browsers select from alternate formats. Put your preferred format first and provide a fallback image with alt text.
 
 ## How Visual Search Actually Works
 
-<InAction
-  concept="Visual Search Matching Driving Purchase Value"
-  companyName="Forever 21"
-  where="Forever 21's iOS app, via a visual search feature called 'Discover Your Style' built with Donde Search"
-  why="Shoppers browsing dresses and tops wanted to search by look (a neckline, a fit, a color) rather than type keywords that don't describe what they're picturing"
-  what="Let customers tap icons describing an item's attributes, silhouette, neckline, fit, to visually filter the catalog instead of typing a text query"
-  benefit="Average purchase value in the two test categories rose 20% within one month of launch"
-  timeframe="one month post-launch"
-  date="2018"
-  source="https://www.retaildive.com/news/forever-21-visual-search-tool-boosted-purchase-value-by-20/530770"
-/>
+Google Lens can identify products from a photo and show details such as the price and where to buy. To show how a product looks and feels, capture a clear reference photo along with lifestyle photos.
 
-Visual search doesn't read your page. It reads the pixels.
-
-When someone points Google Lens or Pinterest Lens at an object, the system runs computer vision models that identify shapes, colors, textures, and patterns, then matches them against a visual index of images it's already crawled. Your alt text and filename help Google decide whether to index the image at all, but they don't influence whether the *visual match* succeeds. That's determined by the image itself.
-
-This means a few things change in priority:
-
-**Image quality and framing become ranking factors in their own right.** A cluttered background, awkward crop, or heavy filter confuses the matching model. Clean, well-lit, single-subject product shots on a neutral background match far more reliably than lifestyle shots with multiple objects competing for attention.
-
-**Show the details shoppers use to identify the product.** A side view might reveal a distinctive sole that a front view hides.
-
-**Context on the page still counts for shopping results.** Google and Pinterest pull surrounding text, price, and availability to turn a visual match into a shoppable result. An image with no product name, price, or description nearby can be visually matched but never surfaced as buyable.
+For shoes, try a side view that reveals the sole and a close-up of the material. Keep the visible product information and its markup consistent.
 
 Try adding a close-up to one group of products and keeping a comparable group unchanged. Compare visits from image search and purchases before expanding the test.
 
@@ -90,40 +52,53 @@ Try adding a close-up to one group of products and keeping a comparable group un
 Run every new image (and a batch of your top pages' existing images) through this list:
 
 1. **Rename the file** with descriptive, hyphenated words before upload, no camera IDs or generic terms.
-2. **Write alt text** that describes the image's content and purpose in under 15 words; use `alt=""` for decorative images only.
+2. **Write alt text** that concisely describes the image in context. Use `alt=""` for a decorative image.
 3. **Convert to WebP**, with AVIF plus a JPEG fallback for image-heavy product pages where every kilobyte counts.
 4. **Compress without visible quality loss**, aim for the smallest file size where a side-by-side comparison still looks sharp.
 5. **Add `width` and `height` attributes** (or CSS aspect-ratio) so the browser reserves space and avoids layout shift.
 6. **Submit an image sitemap** for catalog or CDN-hosted images that Google's normal crawl might miss.
-7. **Add ImageObject or Product [structured data](/learn/seo/schema-structured-data)** with `contentUrl`, `name`, `description`, and `license` where relevant, this is what lets Google attach pricing, authorship, and licensing badges in image results.
+7. **Choose markup for the feature.** Follow Google’s image guidance for product-rich results or licensing metadata as appropriate.
 
 <Callout type="tip">
-Visual search rewards clean, well-lit, single-subject photography the same way voice search rewards clear pronunciation. You can't caption your way out of a blurry, cluttered product shot, fix the photo first, then optimize the metadata around it.
+Keep the alt text consistent across the different formats of the same image.
 </Callout>
 
 ## Worked Example: One Product Photo, Start to Finish
 
-Here's the checklist above applied to a single real file, a pair of loafers a photographer just handed off.
+In this hypothetical example, a photographer delivers a catalog photo of a pair of loafers.
 
 **Before:** `IMG_4821.HEIC`, 4.2MB, shot on a cluttered desk with a phone charger visible in the background, no alt text, not on any sitemap.
 
-1. **Crop and reshoot the background.** Move the shoe to a neutral surface, single subject, side angle. This step alone determines whether the visual match model can lock onto the product at all.
+1. **Reshoot the photo.** Put the shoe on a neutral surface and use a side angle that shows the shape of the sole.
 2. **Rename the file.** `IMG_4821.HEIC` becomes `blue-suede-loafers-side-view.jpg`.
 3. **Export three formats.** AVIF (~58KB), WebP (~82KB), JPEG fallback (~145KB), all served through one `<picture>` element.
 4. **Write the alt text.** `"Blue suede loafers, side view, tan rubber sole"`, 8 words, describes what's in frame and nothing else.
 5. **Add `width`/`height`.** Locks the layout so the image doesn't cause a late shift as it loads.
 6. **Add ImageObject structured data.** `contentUrl`, `name: "Blue Suede Loafers"`, `license` pointing to the brand's usage terms.
-7. **Add it to the image sitemap.** So Google's crawl picks it up even if the product page itself is buried deep in the catalog.
+7. **Add it to the image sitemap.** This gives Google another way to discover the image.
 
 **After the example export**, the 145 KB JPEG becomes a 58 KB AVIF. Check the details at full size, confirm the alt text describes the shoes and test whether Google can fetch the file.
 
 ## Key Takeaways
 
 - Alt text, filenames, and compression remain the foundation, do these before anything else.
-- WebP is the baseline format in 2026; pair AVIF with fallbacks rather than shipping it alone.
-- Visual search matches pixels, not metadata, invest in clean multi-angle photography for anything you want discovered by camera.
-- Structured data turns a visual match into a shoppable result by attaching price, name, and licensing data.
-- This channel already reaches roughly a third of online shoppers and skews younger every year, treat it as core SEO work, not an experiment.
+- Compare your own exports and provide a fallback where needed.
+- Show the angles that help shoppers identify the product.
+- Use structured data to describe applicable product or licensing information.
+
+## Frequently Asked Questions
+
+### What should alt text describe?
+
+Describe what the image conveys in context. Use an empty alt attribute for a purely decorative image.
+
+### Why offer alternate formats?
+
+A fallback lets browsers load an image when they lack support for your preferred format.
+
+### What does an image sitemap do?
+
+It gives Google another way to discover your images.
 
 <ResourceList resources={[
   { title: "Google Search Central: Image SEO Best Practices", url: "https://developers.google.com/search/docs/appearance/google-images", type: "docs", free: true },

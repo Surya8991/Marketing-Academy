@@ -1270,14 +1270,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating the loop factor from conversion, yield, and velocity",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson defines loop factor as conversion rate x yield rate x loop velocity, multiplied together, with 1.0 as the break-even line between leaking and compounding.",
+            "The loop factor is actions per starting input × outputs per action × new inputs per output. A value below one yields smaller successive generations at unchanged rates.",
           question:
-            "Given Autoship conversion 60%, referral-yield 25%, and redemption-velocity 55%, what is the loop factor, and is this loop leaking or compounding?",
+            "In this hypothetical cohort, 60% take the action, produce 0.25 referrals per action, and redeem 55% of referrals. How many new users does each starting user generate?",
           toolName: "Google Sheets",
           where: "A sheet with one row per scenario and columns for each rate plus a computed loop-factor cell.",
           procedure: [
             "Enter three scenario rows: Conservative (55% / 20% / 45%), Base (60% / 25% / 55%), Optimistic (65% / 30% / 65%)",
-            "Multiply the three percentages in each row to get the loop factor",
+            "Multiply actions per input, referrals per action and new users per referral to get next-cycle users per starting user.",
             "Label each row leaking (<1.0), flat (=1.0), or compounding (>1.0)",
           ],
           outputSample:
@@ -1287,11 +1287,11 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Averaging the three percentages instead of multiplying them, which inflates the loop factor and hides a leaking loop.",
           interpret:
-            "Raw per-user rates on a referral loop are almost always well below 1.0 individually; the compounding case only appears once you model volume scaling across many concurrent cycles, not a single pass.",
+            "A factor below one can still contribute users. Concurrent cohorts do not change the factor, so model other acquisition and retained users separately.",
           soWhat: [
             {
               symptom: "A single-pass loop factor looks tiny and discouraging",
-              action: "Re-express the model as weekly cohorts stacking on top of each other, not one linear pass",
+              action: "Show the next generation count and estimate how many users enter independently each week.",
               effort: "30 min",
             },
           ],
@@ -1302,7 +1302,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting compounding growth from a loop factor above or below 1.0",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson's UpGrowth citation shows a loop starting at 20 users growing 10% week-over-week reaches thousands within twelve months without new spend, while a one-time campaign is dead after week one.",
+            "This is a separate sensitivity exercise. The hypothetical 10% weekly change applies to the total user base and is an input assumption, independent of the loop factor in step 1.",
           question:
             "Starting from 20,000 Autoship subscribers, project week-52 user counts at 10% weekly compounding versus flat 0% growth. What's the twelve-month gap?",
           toolName: "Google Sheets",
@@ -1313,13 +1313,13 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Chart both lines and read off the week-52 values",
           ],
           outputSample:
-            "Week 1:  20,000 (compounding) vs 20,000 (flat)\nWeek 26: ~247,000 (compounding) vs 20,000 (flat)\nWeek 52: ~3,041,000 (compounding) vs 20,000 (flat)\nGap at week 52: ~3,021,000 users, entirely from the loop, zero extra spend assumed",
+            "Week 1: 20,000 in both scenarios\nWeek 26: 216,694 versus 20,000\nWeek 52: 2,582,599 versus 20,000\nGap: 2,562,599 in a hypothetical constant-rate model",
           healthy:
             "The forecast shows the gap widening every week, not linearly, and the analyst notes this is illustrative math, not a guarantee real-world decay won't slow it.",
           unhealthy:
             "Presenting the week-52 number to leadership as a committed forecast rather than a best-case illustration of what compounding could do if the loop factor holds.",
           interpret:
-            "The gap between a compounding loop and a flat funnel is not visible for months — it looks unremarkable through week 10, which is exactly why teams give up on loops too early.",
+            "The difference depends on assumed net acquisition and retention every week. Review observed data before allocating budget based on the forecast.",
           soWhat: [
             {
               symptom: "Leadership wants to cut the loop investment after 8 weeks of unremarkable numbers",
@@ -1355,7 +1355,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 52-week compounding forecast comparing a leaking-to-compounding loop factor against a flat funnel baseline, with the single weakest rate flagged as the priority fix.",
       sampleOutput:
-        "ThredUp resale-loop forecast (excerpt)\n\nBase case: 15,000 sellers, loop factor 0.09 per pass, scaled to +8%/week across concurrent cohorts\nWeek 12: ~37,800 sellers\nWeek 52: ~712,000 sellers (modeled)\nWeakest rate: yield (only 18% of sellers list a second batch) — flagged as the first experiment",
+        "Illustrative subscription sensitivity model\nStarting users: 20,000\nFactor in base referral scenario: 0.0825\nIndependent weekly growth assumption: 10%\nWeek 52 projected users: 2,582,599 versus 20,000 flat",
       successCriteria: [
         "Loop factor is calculated by multiplying, not averaging, the three rates",
         "The 52-week forecast correctly shows exponential divergence from the flat baseline",
@@ -2062,9 +2062,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-audit-incentive-structure",
           concept: "Two-sided incentives outperform one-sided incentives",
-          lessonAnchor: "dropbox-the-referral-program-that-defined-the-category",
+          lessonAnchor: "dropbox-a-reward-for-both-participants",
           theoryRecap:
-            "Dropbox's two-sided program (both sender and recipient got 500MB) drove a K of 1.225 and scaled Dropbox from 100,000 to 4,000,000 users in 15 months; ReferralCandy's meta-analysis of 500+ programs found two-sided incentives produce 3x higher participation than sender-only rewards.",
+            "Dropbox documents offering rewards to both sender and recipient after qualifying actions. Compare both structures with a test that measures attributable and retained signups.",
           question:
             "FirstCry's program gives the referrer a Rs.300 discount and the referee nothing beyond the standard new-user offer. Sender participation (the referrer share rate) is 8%. Using the 3x figure, what participation rate would a genuinely two-sided version realistically target, and is that alone enough to fix the loop?",
           toolName: "Google Sheets",
@@ -2075,7 +2075,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Flag that participation (i) is only half of K; note that conversion (c) still needs a separate audit",
           ],
           outputSample:
-            "Current: one-sided, Rs.300 to referrer only, 8% participation\nProjected: two-sided, matching Rs.300 credit to referee, ~24% participation (3x ReferralCandy benchmark)\nOpen question: participation lift alone doesn't tell us what happens to conversion on the recipient side",
+            "Illustrative referral scenario\nCurrent: Rs. 300 sender-only reward with 8% participation.\nTest: Rs. 300 for each participant after qualification.\nCompare participation, recipient conversion, and costs. No lift is assumed.",
           healthy: "The team recognizes a participation lift on i still needs a c-side check before declaring the fix complete.",
           unhealthy: "The team ships the two-sided incentive and assumes K triples, without checking whether the recipient landing page converts those extra invites.",
           interpret:
@@ -2094,7 +2094,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Recipient landing page conversion is usually the highest-leverage fix",
           lessonAnchor: "why-k-factor-matters-more-than-referral-rate-alone",
           theoryRecap:
-            "Redpoint's 2024 benchmark found referral landing page conversion varies 3-10x across comparable SaaS products, while sender participation only varies 1.5-2x; the recipient page is usually the bigger lever, not the sender incentive.",
+            "When invitation volume is strong but recipient conversion is low, inspect the recipient page and signup steps before increasing sender incentives.",
           question:
             "FirstCry's referral link currently sends every recipient to the generic homepage, not a page mentioning the friend who referred them or the specific discount. Given the Redpoint finding, which of the two fixes (two-sided incentive vs. a personalized recipient page) should be built first?",
           toolName: "Google Sheets",
@@ -2199,7 +2199,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Confidence must be evidence-based, not gut feel",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Inflating Confidence to win the argument corrupts the whole backlog; if you can't cite a prior test, an industry benchmark, or qualitative evidence, Confidence belongs below 60%, or below 6 on the 1-10 ICE scale.",
+            "Confidence should reflect the evidence behind the reach and impact assumptions. Lower unsupported ratings and write down what would change the score.",
           question:
             "Two backlog rows both have Confidence 8. Row A cites 'a similar social proof test that lifted conversion 12% at a comparable SaaS company, per a public case study.' Row B cites 'the whole team feels good about this one.' Which Confidence score should be downgraded, and to roughly what value?",
           toolName: "Google Sheets",
@@ -2663,12 +2663,12 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Starting MRR: $500,000\nExpansion: +$95,000\nContraction: -$18,000\nChurn: -$42,000\n\nNRR = (500,000+95,000-18,000-42,000)/500,000 = 107.0%\nGRR = (500,000-18,000-42,000)/500,000 = 88.0%",
           healthy: "NRR and GRR sit close together, meaning expansion isn't doing heavy lifting to cover up churn.",
           unhealthy:
-            "NRR reads a healthy 107%, but GRR at 88% is right at the lesson's 'watch this' threshold: expansion revenue is masking real churn.",
+            "Net retention is 107%, yet gross retention is 88%. Expansion offsets $60,000 in churn and contraction. Review the accounts behind those losses.",
           interpret:
             "The 19-point gap between NRR and GRR is the tell: without expansion, this account base would be shrinking, not growing.",
           soWhat: [
             {
-              symptom: "NRR alone looks fine but GRR is near or below 90%",
+              symptom: "Net retention is above 100% while gross retention is falling.",
               action: "Escalate the churn/contraction accounts to customer success for a root-cause review before the next board update",
               effort: "half day",
             },
@@ -2680,7 +2680,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Current Benchmarks: Where Companies Actually Land in 2026",
           lessonAnchor: "current-benchmarks-where-companies-actually-land-in-2026",
           theoryRecap:
-            "2026 benchmarks: enterprise SaaS (over $100K ACV) NRR near 118%, SMB (under $25K ACV) near 97%.",
+            "This exercise assumes an internal target of 118% for comparable enterprise contracts. Use consistent periods and definitions when judging performance against it.",
           question:
             "This account cohort's average ACV is $180,000. Is a 107% NRR strong, weak, or roughly on-benchmark for its segment?",
           toolName: "Google Sheets",
@@ -2688,14 +2688,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Tag each account by ACV tier (enterprise vs. SMB)",
             "Filter to the enterprise-tier accounts only",
-            "Compare their NRR against the 118% enterprise benchmark, not the blended 101-106% figure",
+            "Compare the cohort's 107% NRR with the exercise's assumed 118% target.",
           ],
           outputSample:
-            "Segment check\n  Blended benchmark: 101-106%   (wrong comparison for this cohort)\n  Enterprise benchmark: ~118%\n  This cohort's NRR: 107%   <- 11 points below its real benchmark",
+            "Segment check\n  Assumed comparable-cohort target: 118%\n  This cohort's NRR: 107%, 11 percentage points below target",
           healthy:
             "The team compares against the enterprise benchmark and correctly flags 107% as underperforming for this segment, not 'above average.'",
           unhealthy:
-            "Comparing 107% against the blended 101-106% median and concluding the account base is performing well, when against its real segment it's 11 points behind.",
+            "Choosing a reference group with a different mix of contract sizes and declaring success without comparing the agreed target.",
           interpret:
             "A blended benchmark can make a genuinely underperforming enterprise cohort look fine; segment-matching the benchmark is what makes the number actionable.",
           soWhat: [
@@ -2742,7 +2742,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page NRR/GRR audit memo: both computed figures, the segment-correct benchmark comparison, and a flag on whether expansion is masking churn.",
       sampleOutput:
-        "Coinbase, enterprise cohort NRR/GRR audit (excerpt)\n\nNRR: 121%   GRR: 94%\nSegment benchmark (enterprise, >$100K ACV): ~118%\nVerdict: on-benchmark, and the 27-point NRR/GRR gap is expansion-driven growth, not churn masked by upsells",
+        "Coinbase, hypothetical enterprise cohort audit (excerpt)\n\nNRR: 121%    GRR: 94%\nAssumed target: 118%\nThe 27-point difference between the retention metrics represents expansion under these definitions.",
       successCriteria: [
         "Correctly computes both NRR and GRR from the four waterfall inputs",
         "Uses the segment-specific benchmark (enterprise/SMB), not the blended median",
@@ -2773,7 +2773,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "How Marketing Actually Moves This Number",
           lessonAnchor: "how-marketing-actually-moves-this-number",
           theoryRecap:
-            "The lesson states a sustained 120% NRR compounds a $10M ARR base to roughly $24.9M over 5 years with zero new sales, and names usage-triggered expansion campaigns as a marketing-owned lever.",
+            "With no new customers and 120% annual net revenue retention, $10 million in recurring revenue grows to about $24.9 million in five years. Test an upgrade campaign triggered by usage to see whether it helps existing customers expand.",
           question:
             "At $10M starting ARR, what's the 5-year outcome at 100% NRR (flat), 110% NRR, and 120% NRR, and what's the dollar gap between flat and 120%?",
           toolName: "Google Sheets",
@@ -2835,7 +2835,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page 5-year forecast memo: ARR outcomes at three NRR scenarios, the dollar gap between flat and best-case, and a funding recommendation for the expansion campaign.",
       sampleOutput:
-        "Adyen, 5-year NRR scenario forecast (excerpt)\n\nStarting ARR: $25M\n100% NRR -> $25M in Year 5\n118% NRR (enterprise benchmark) -> $56.9M in Year 5\nGap: $31.9M\nRecommendation: fund the usage-triggered expansion program, the 5-year gap alone justifies a 7-figure campaign budget",
+        "Adyen, hypothetical 5-year model\n\nStarting ARR: $25M\n100% NRR: $25M in Year 5\n118% assumed NRR: $57.2M in Year 5\nGap: about $32.2M. The result does not isolate the incremental impact of a marketing campaign.",
       successCriteria: [
         "Correctly compounds ARR across 5 years for all three NRR scenarios",
         "Converts the NRR percentage gap into a dollar figure leadership can act on",
@@ -2905,7 +2905,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring backlog items with ICE before committing engineering time",
           lessonAnchor: "gear-2-prioritization",
           theoryRecap:
-            "Gear 2 requires every hypothesis to be scored (ICE or PXL) before anyone commits engineering time. 58% of teams skip this entirely, and that single gap kills velocity more than anything else.",
+            "Gear 2 calls for scoring experiment ideas before committing engineering time. Record why each test earned its priority.",
           question:
             "None of Nubank's 18 backlog rows carry an Impact, Confidence, or Ease score. Engineering picks the next test from whichever PM asked most recently. What does this tell you about Gear 2, and what's the fix?",
           toolName: "Google Sheets",
@@ -2923,7 +2923,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Zero rows carry a score, and the next test is chosen by seniority or urgency of the request, not evidence.",
           interpret:
-            "Missing ICE scores plus a HiPPO-driven pick order is the exact failure mode the lesson calls out: 58% of teams skip prioritization, and it is the single most common reason velocity collapses.",
+            "Missing ICE scores make it hard to explain why this test went first. Record the criteria behind each priority.",
           soWhat: [
             {
               symptom: "Engineering picks tests by whoever asked most recently",
@@ -3017,7 +3017,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring backlog items with ICE before committing engineering time",
           lessonAnchor: "gear-2-prioritization",
           theoryRecap:
-            "Score every hypothesis on Impact x Confidence x Ease before committing engineering time. 58% of teams skip this, and it's the single biggest reason velocity collapses.",
+            "Score each hypothesis for impact, confidence and ease before committing engineering time.",
           question:
             "You now have 5 hypotheses. Score each 1-10 on Impact, Confidence, and Ease, then rank them. Which one ships first?",
           toolName: "Google Sheets",
@@ -3368,18 +3368,18 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         "Given the lesson's real visitor-to-signup and signup-to-paid benchmarks, calculate how many paying customers each of the three acquisition models produces from the same 50,000 monthly visitors, and recommend a model for a new seller-analytics add-on.",
       companyId: "flipkart",
       scenario:
-        "Flipkart's Seller Hub team wants to launch a paid analytics add-on for third-party sellers and is deciding between freemium, an opt-in trial, and an opt-out (card-required) trial. You have 50,000 monthly seller-portal visitors and the industry benchmarks from this lesson.",
+        "Flipkart's Seller Hub team wants to launch a paid analytics add-on for third-party sellers and is deciding between freemium, an opt-in trial, and an opt-out (card-required) trial. Model 50,000 monthly seller-portal visitors using the scenario assumptions below.",
       brief:
-        "Apply the lesson's visitor-signup rates and signup-to-paid conversion rates to each model, calculate paying customers per month, and recommend a model with the tradeoff stated explicitly.",
+        "Apply the scenario's visitor-to-signup rates and signup-to-paid conversion rates, calculate paying customers per month, and recommend a model with the tradeoff stated explicitly.",
       mode: "diagnostic",
-      conceptsCovered: ["Choosing between freemium and free trial using real conversion benchmarks"],
+      conceptsCovered: ["Comparing freemium and trial funnel economics"],
       steps: [
         {
           stepId: "step-1-model-three-funnels",
-          concept: "Choosing between freemium and free trial using real conversion benchmarks",
+          concept: "Comparing freemium and trial funnel economics",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson cites: opt-in trials convert 8.9% of trial signups to paid but only 7.8% of visitors sign up. Opt-out trials convert 49.9% of signups but only 2.4% of visitors sign up (card requirement filters hard at the door). Freemium converts 3-5% of a much larger signup pool to paid over time.",
+            "For this exercise, assume 10% signup and 3% signup-to-paid for freemium, 7.8% and 8.9% for opt-in trials, and 2.4% and 49.9% for opt-out trials. Use these inputs to compare funnel economics and test sensitivity.",
           question:
             "From 50,000 monthly visitors, which of the three models produces the most paying customers this month, and which produces the most total signed-up users (future upgrade candidates)?",
           toolName: "Google Sheets",
@@ -3388,7 +3388,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Freemium: assume a 10% visitor-to-signup rate (low friction, no card) x 50,000 = 5,000 signups; apply 3% freemium-to-paid = 150 paying customers this month.",
             "Opt-in trial: 7.8% visitor-to-signup x 50,000 = 3,900 signups; apply 8.9% trial-to-paid = ~347 paying customers.",
             "Opt-out trial: 2.4% visitor-to-signup x 50,000 = 1,200 signups; apply 49.9% trial-to-paid = ~599 paying customers.",
-            "Compare total signed-up users too: freemium leaves 4,850 unconverted-but-active free users; opt-out leaves only ~601 non-converters, most of whom never signed up at all.",
+            "Compare signed-up users too: freemium leaves 4,850 unconverted free users and opt-out leaves about 601 non-converters from the 1,200 trial signups.",
             "Weigh cost-to-serve: an analytics add-on with real compute cost per seller favors the model with fewer non-paying users on the infrastructure bill.",
           ],
           outputSample:
@@ -3456,7 +3456,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting freemium-only growth against a hybrid model transition",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "Freemium-to-paid conversion in this lesson's benchmark sits at 3-5%, and it compounds slowly because it depends on users hitting a usage ceiling over time, not a fixed deadline. Month-over-month paid growth from a flat signup base plateaus once the addressable pool of 'about to hit the ceiling' users is exhausted.",
+            "Measure the proportion of each free signup cohort that upgrades over the same time window. A usage limit can prompt an upgrade weeks after signup, so compare cohorts of the same age before concluding that growth has stalled.",
           question:
             "Months 1-6 show 4,000 new freemium signups/month and a steady 3.5% eventual conversion rate, but months 5 and 6 both added only ~40 net new paying customers versus ~140 in month 2. What's happening, and what does months 7-12 look like if nothing changes?",
           toolName: "Google Sheets",
@@ -3491,13 +3491,13 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson describes the hybrid model (Canva, Loom, Webflow): a freemium base handles distribution, and a time-boxed premium trial layered on top handles conversion urgency, converting users who already built a habit on the free tier.",
           question:
-            "If month 7 adds a 14-day premium trial for freemium users who've hit the usage ceiling (targeting the plateaued ~3,650 free users from the first 6 months, not new signups), and that trial converts at the opt-out benchmark of 49.9% among the ~15% who actually start a trial, what does that add to the 12-month total?",
+            "If month 7 adds a 14-day premium trial for roughly 3,650 existing free users nearing their usage limit, what happens to the annual total if 15% start a trial and 49.9% of trial starters convert in this scenario?",
           toolName: "Google Sheets",
           where: "Add a one-time cohort row for the existing plateaued free base, separate from the ongoing new-signup rows.",
           procedure: [
             "Identify the plateaued pool: ~3,650 free users from months 1-6 who never converted under freemium alone.",
             "Apply a 15% trial-start rate (users who've already built a habit are the most likely to try a premium trial) = ~548 trial starts.",
-            "Apply the 49.9% opt-out conversion benchmark to those trial starts = ~273 additional paying customers, one-time, in month 7.",
+            "Apply the assumed 49.9% trial-to-paid rate to those trial starts for roughly 273 additional paying customers in month 7.",
             "Add this to the freemium-only forecast: ~730 (freemium-only) + ~273 (hybrid trial layer) = ~1,003 paying customers by month 12.",
             "Note the caveat: this is a one-time unlock of the existing plateaued pool, not a new steady-state rate, month 8-12 still needs its own hybrid cohort math for a real model.",
           ],
@@ -3578,7 +3578,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Defer everything that is not value",
           lessonAnchor: "step-3-defer-everything-that-is-not-value",
           theoryRecap:
-            "The lesson's Step 3 says every field required before the aha moment costs roughly 10% of remaining signups, and the fix is deferring billing, profile setup, and tours until after activation.",
+            "Identify the first action that delivers value. Move steps behind that action when they are unnecessary for delivering or measuring it.",
           question:
             "Given TAC Security's 8-step funnel below, which steps happen before the activation event (first completed vulnerability scan), and what percentage of signups are lost to those pre-activation steps combined?",
           toolName: "Google Sheets",
@@ -3700,7 +3700,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A field-reduction map (12 fields -> 2 questions + 4 pre-match fields + 6 deferred fields) plus a 3-state fallback spec for the results screen.",
       sampleOutput:
-        "Duolingo, first-lesson-before-signup rebuild (excerpt)\n\nBEFORE: email + password required before lesson 1\nAFTER: lesson 1 playable immediately, account creation deferred until user tries to save progress\nResult: 47% reduction in first-week churn (UserGuiding, 2024 case study)",
+        "Illustrative first-lesson-before-signup test\n\nBEFORE: Account creation before the first exercise.\nAFTER: Early access to an exercise and account creation when the learner wants to save progress.\nMEASURE: Lesson completion and first-week retention across assigned groups.",
       successCriteria: [
         "Reduces pre-match fields from 12 to 2 questions + zip code only",
         "Specifies a non-blank fallback for both loading and zero-match states",
@@ -3720,12 +3720,12 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given StoneCo's current freemium conversion rate and monthly signup volume for a merchant-analytics add-on, forecast a conservative incremental-revenue range from switching to a reverse trial, using the lesson's cited conversion benchmarks.",
+        "Use hypothetical conversion rates to forecast paid signups under two reverse-trial scenarios and identify what to measure before estimating additional revenue.",
       companyId: "stoneco",
       scenario:
         "You're the growth analyst at StoneCo, the Brazilian merchant-payments and fintech platform for SMBs, forecasting whether switching a payments-analytics add-on from standard freemium to a 30-day reverse trial is worth the engineering cost.",
       brief:
-        "Apply the lesson's conversion-rate ranges (2-5% freemium vs. 15-30% reverse trial) conservatively, not optimistically, to a real signup volume and current conversion rate.",
+        "Use the provided hypothetical conversion rates to model scenarios. Compare both with the product’s baseline over the same signup window.",
       mode: "diagnostic",
       conceptsCovered: ["Reverse trial conversion economics"],
       steps: [
@@ -3734,25 +3734,25 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Reverse trial conversion economics",
           lessonAnchor: "measuring-success",
           theoryRecap:
-            "The lesson's Measuring Success section sets a 15-30% trial-to-paid target for B2B SaaS reverse trials versus the 2-5% freemium baseline, and warns to track time-to-convert and 90-day retention, not just headline conversion.",
+            "The lesson recommends measuring conversion on a common signup denominator and tracking retention, revenue and customer experience over equal periods.",
           question:
-            "StoneCo's add-on gets 4,000 free signups a month and currently converts at 3.2% under freemium. Using the low end of the reverse-trial range as the conservative case, how many incremental paid customers per month does the switch forecast, and what's the one metric that could make this forecast wrong?",
+            "In this fictional exercise, 4,000 signups per month convert at 3.2% under freemium. Under an illustrative 15% trial-conversion scenario, how many more paid customers would convert, and how would you test the assumption?",
           toolName: "Google Sheets",
           where: "Build a 3-row scenario table: current freemium, conservative reverse trial (15%), and optimistic reverse trial (30%).",
           procedure: [
             "Row 1, current: 4,000 signups x 3.2% = 128 paid customers/month",
             "Row 2, conservative reverse trial: 4,000 x 15% = 600 paid customers/month, a 472-customer lift",
             "Row 3, optimistic reverse trial: 4,000 x 30% = 1,200 paid customers/month, a 1,072-customer lift",
-            "Flag that the forecast assumes 90-day retention holds steady; the lesson warns reverse-trial converts can churn faster if they converted from loss aversion rather than genuine fit",
-            "Recommend using Row 2 (conservative) for any resourcing decision, and instrumenting 90-day retention from week one of rollout",
+            "Flag the equal-retention assumption and compare day-90 paid accounts per eligible signup before forecasting retained revenue.",
+            "Compare both scenarios with a measured pilot before committing resources and instrument 90-day retention from launch.",
           ],
           outputSample:
-            "StoneCo add-on forecast (n=4,000 signups/mo)\nCurrent (freemium, 3.2%): 128 paid/mo\nConservative (reverse trial, 15%): 600 paid/mo (+472)\nOptimistic (reverse trial, 30%): 1,200 paid/mo (+1,072)\nRisk flag: forecast is invalid if 90-day retention for reverse-trial converts drops below the freemium baseline",
-          healthy: "The forecast used for a resourcing decision is the conservative 15% case, not the optimistic 30% case.",
-          unhealthy: "A team greenlights engineering spend based on the 30% optimistic scenario without a retention caveat attached.",
-          interpret: "A 472-customer conservative lift already justifies most reverse-trial engineering costs; the real open question is whether those converts stay, not whether they convert.",
+            "Fictional forecast (n=4,000 signups/mo)\nCurrent (3.2%): 128 paid/mo\nIllustrative trial (15%): 600 paid/mo (+472)\nIllustrative trial (30%): 1,200 paid/mo (+1,072)\nCompare day-90 paid accounts per eligible signup before estimating retained revenue.",
+          healthy: "Treat 15% and 30% as illustrative scenarios. Base the resourcing decision on measured results or a clearly justified range.",
+          unhealthy: "Approve spending based on the 30% scenario without testing conversion or retained use.",
+          interpret: "The 472 additional conversions depend on the 15% assumption. Measure conversion and retention, then use contribution margin and implementation cost to assess the investment.",
           soWhat: [
-            { symptom: "Forecast built on the 30% optimistic case alone", action: "Rebuild the business case using the 15% conservative case as the floor", effort: "30 min" },
+            { symptom: "Forecast relies on an untested conversion assumption", action: "Test a comparable signup cohort before committing resources", effort: "30 min" },
             { symptom: "No retention instrumentation planned for the rollout", action: "Add a 90-day retention cohort comparison to the launch checklist before shipping", effort: "dev ticket" },
           ],
           owner: "you",
@@ -3768,10 +3768,10 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A 3-row conversion-scenario forecast table (current, conservative reverse trial, optimistic reverse trial) with a stated retention risk flag.",
       sampleOutput:
-        "Trade Desk, self-serve tool forecast (excerpt)\n\nCurrent (freemium, 2.8%): 84 paid/mo (n=3,000 signups)\nConservative (reverse trial, 15%): 450 paid/mo (+366)\nRisk flag: enterprise buyers in this segment have a 6-month sales cycle, reverse trials may not apply to that portion of signups",
+        "Fictional forecast example (n=3,000 signups)\nCurrent (2.8%): 84 paid/mo\nIllustrative trial (15%): 450 paid/mo (+366)\nTest conversion and retention with similar signups. Segment accounts with longer sales cycles.",
       successCriteria: [
         "Correctly computes all three rows of the scenario table from the given inputs",
-        "Recommends the conservative (15%) case for resourcing decisions, not the optimistic case",
+        "Distinguishes illustrative assumptions from measured inputs and uses a controlled test to narrow the forecast",
         "States the retention risk that could invalidate the forecast",
       ],
       portfolioReady: true,
@@ -4013,14 +4013,14 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           spendToDate: "Rp180M of Rp450M budget",
           budgetRemaining: "Rp270M",
           decision: {
-            prompt: "The launch district is close to the 15-20 concurrent-driver density target. What next?",
+            prompt: "The launch district is approaching its illustrative target for driver availability. What next?",
             options: [
               {
                 id: "hold-and-confirm",
                 label: "Hold subsidies in the launch district until density is confirmed stable for 2 weeks",
                 verdict: "optimal",
                 outcome: "District crosses the density threshold and wait times stabilize under 5 minutes without added spend.",
-                why: "The lesson's tactic is geographic concentration first: 15-20 concurrent cars was the density GM William Barnes identified before expanding further.",
+                why: "Stay concentrated and monitor local wait times and match rates before expanding.",
                 lessonRef: "stage-1-cold-start",
                 nextStageId: "stage-3-critical-mass-tip",
               },
@@ -4104,7 +4104,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A completed 3-stage decision log with the chosen tactic, outcome, and remaining budget at each stage.",
       sampleOutput:
-        "Zillow city-launch decision log (excerpt, different market)\n\nStage 1: Subsidized supply side first -> driver count tripled in 2 weeks\nStage 2: Held subsidy, confirmed density stable -> crossed 15-20 concurrent threshold\nStage 3: Shifted budget to retention -> repeat-ride frequency up, CAC flat",
+        "Hypothetical city launch decision log\nStage 1: Tested an incentive where driver availability was low\nStage 2: Kept the launch local until wait and match rates met the service target\nStage 3: Checked whether repeat rides held after the incentive changed",
       successCriteria: [
         "Chooses the supply-side subsidy at Stage 1",
         "Chooses to hold and confirm density before expanding at Stage 2",
@@ -4371,16 +4371,16 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Build a one-view CLG metrics dashboard from the lesson's seven metrics using a real activity export, then calculate a dark-funnel attribution offset ratio to make the investment case to finance.",
+        "Build a CLG dashboard using the practice export and compare recorded CRM sources with survey responses.",
       companyId: "sula-vineyards",
       scenario:
         "You're the growth marketer at Sula Vineyards, India's largest listed wine company (NSE: SULA), building a formal member community around SulaFest and its wine club. Finance wants to see the community's real pipeline contribution before renewing next year's budget.",
       brief:
-        "Turn a raw activity export into the lesson's seven-metric dashboard, then use a self-reported attribution survey gap to calculate and defend an undercount ratio for community-sourced pipeline.",
+        "Turn the activity export into a dashboard and explain what the survey and CRM each measure.",
       mode: "build",
       conceptsCovered: [
         "Building the seven-metric CLG dashboard",
-        "Calculating the dark-funnel attribution offset ratio",
+        "Comparing survey-reported influence with CRM sourcing",
       ],
       steps: [
         {
@@ -4388,27 +4388,27 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Building the seven-metric CLG dashboard",
           lessonAnchor: "the-clg-metrics-dashboard",
           theoryRecap:
-            "The lesson's dashboard tracks MAU, activation rate, NPS by tier, community-sourced pipeline %, champion retention, CQL-to-opportunity conversion, and UGC SEO impact in one view so leading and lagging indicators show causality together.",
+            "Track activity, activation, retention, sourced pipeline, CQL conversion and community search traffic. Record each metric definition.",
           question:
             "Given raw monthly activity numbers (2,400 total members, 540 posted or reacted, 310 new members, 74 took a meaningful action in 30 days), what does the dashboard say about flywheel health before you even look at pipeline?",
           toolName: "Google Sheets",
-          where: "Build a single tab with one row per metric, one column per month, and a target column pulled from the lesson's benchmarks.",
+          where: "Build a single tab with one row per metric and one column per month.",
           procedure: [
-            "Calculate MAU% (540/2,400 = 22.5%) against the 20% floor",
-            "Calculate activation rate (74/310 = 23.9%) against the 20-30% target band",
+            "Calculate monthly active-member share: 540 / 2,400 = 22.5%",
+            "Calculate 30-day activation: 74 / 310 \u2248 23.9%",
             "Add placeholder rows for NPS-by-tier, champion retention, and CQL-to-opportunity, sourced from CRM exports",
-            "Color-code each metric red/yellow/green against its benchmark",
+            "Compare to previous periods with matching definitions",
             "Write one sentence per red metric explaining the likely cause",
           ],
           outputSample:
-            "Sula Wine Club Community Dashboard, Month 4\n\nMAU%: 22.5% (target 20%+) -- GREEN\nActivation rate: 23.9% (target 20-30%) -- GREEN\nCommunity-sourced pipeline %: 9% (target 15-25%) -- RED, likely undercounted, see attribution step\nChampion retention (6mo): 71% (target 60%+) -- GREEN\nUGC SEO sessions: 1,140/mo, up from 620 last quarter -- trending up",
-          healthy: "Five of seven metrics sit at or above benchmark, and the one red metric has a written hypothesis, not just a red cell.",
+            "Sula Wine Club Community Dashboard, practice month 4\nMonthly active members: 22.5%\nActivation: 23.9%\nRecorded community-sourced pipeline: 9%\nChampion retention: 71%\nOrganic community sessions: 1,140",
+          healthy: "The dashboard gives definitions, denominators and the reporting period.",
           unhealthy: "A dashboard with all seven metrics reported in separate decks so no one can see that low pipeline % and high MAU% are the same story.",
           interpret:
-            "A single red metric next to six green ones is a specific, fixable problem (attribution), not evidence the whole program is failing.",
+            "Compare trends and investigate potential causes before inferring an effect.",
           soWhat: [
             {
-              symptom: "Community-sourced pipeline % sits below benchmark despite healthy MAU and activation",
+              symptom: "Reported community sourcing differs from the survey response pattern.",
               action: "Run the dark-funnel attribution survey in step 2 before concluding the community isn't driving pipeline",
               effort: "30 min",
             },
@@ -4417,30 +4417,30 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-dark-funnel-offset",
-          concept: "Calculating the dark-funnel attribution offset ratio",
+          concept: "Comparing survey-reported influence with CRM sourcing",
           lessonAnchor: "the-dark-funnel-problem-measuring-what-you-cannot-track",
           theoryRecap:
-            "The lesson's fix for undercounted community influence is a self-reported attribution survey compared against CRM source data, with the resulting gap applied as a multiplier to the CRM pipeline number.",
+            "CRM sources and self-reported influence capture different information. Present them separately and describe survey coverage.",
           question:
-            "Your CRM attributes ₹42L in wine-club pipeline to 'community.' Your signup survey shows 27% of new members cite the community as how they first heard of Sula's wine club, against total quarterly pipeline of ₹4.2Cr. What's your undercount ratio, and what do you present to finance?",
+            "The CRM records \u20b942L community-sourced out of \u20b94.2Cr pipeline, and 27% of signup-survey respondents mention the community. What should you report to Finance?",
           toolName: "Google Sheets",
-          where: "Two-column comparison: CRM-attributed community pipeline vs. survey-implied community pipeline.",
+          where: "Show a CRM revenue measure and a respondent share with their denominators.",
           procedure: [
-            "Calculate survey-implied community pipeline: 27% x ₹4.2Cr = ₹1.134Cr",
-            "Calculate the undercount ratio: ₹1.134Cr / ₹42L = 2.7x",
-            "Present both the conservative CRM figure and the survey-adjusted figure side by side",
-            "Recommend the CRM number for forecasting, the adjusted number for the budget case",
+            "Calculate CRM-sourced share of pipeline: \u20b942L / \u20b94.2Cr = 10%",
+            "Report 27% as the share of survey respondents, and document respondent count and period",
+            "Check whether survey respondents can be matched to CRM records in the same period",
+            "Explain the two measures without multiplying survey share by pipeline value",
           ],
           outputSample:
-            "Sula Wine Club, Q3 Community Pipeline\n\nCRM-attributed: Rs 42,00,000\nSurvey-implied: Rs 1,13,40,000 (27% of Rs 4.2Cr total pipeline)\nUndercount ratio: 2.7x\n\nRecommendation: forecast on Rs 42L, justify next year's community budget on the Rs 1.13Cr adjusted figure.",
-          healthy: "Both figures presented together, with the CRM number explicitly kept for forecasting.",
-          unhealthy: "Presenting only the survey-adjusted number to finance as if it were the CRM-verified figure.",
+            "Sula Wine Club, practice quarter\nCRM-sourced: \u20b942L out of \u20b94.2Cr (10%)\nSignup survey: 27% of respondents mentioned the community\nCompare coverage before interpreting the difference.",
+          healthy: "Finance sees source definitions, periods and denominators for both measures.",
+          unhealthy: "A respondent percentage is reported as a share of revenue.",
           interpret:
             "The gap is a measurement problem to disclose, not a number to inflate confidence with.",
           soWhat: [
             {
               symptom: "Finance is skeptical of the community budget renewal",
-              action: "Bring both the conservative and adjusted pipeline figures, with the survey methodology shown",
+              action: "Present CRM figures and survey responses with their definitions and samples.",
               effort: "30 min",
             },
           ],
@@ -4451,7 +4451,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Build the dashboard and run the attribution offset calculation",
+            role: "Build the dashboard and compare attribution sources.",
             why: "Free, handles both the metrics table and the ratio math without extra setup",
             required: true,
             lastVerified: "2026-08",
@@ -4476,15 +4476,15 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         paidUpgradeNote:
           "The free Google Sheets path works fine at this scale; upgrade to Mixpanel only once manual monthly exports start eating more than an hour a week.",
       },
-      deliverable: "A seven-metric CLG dashboard with color-coded benchmarks, plus a dark-funnel attribution offset calculation ready for a finance conversation.",
+      deliverable: "A CLG dashboard and a comparison of CRM sourcing with self-reported community influence.",
       sampleOutput:
-        "Figma Community Dashboard, Month 6 (excerpt)\n\nMAU%: 26% (target 20%+) -- GREEN\nCommunity-sourced pipeline %: 11% CRM-attributed vs. 24% survey-implied -- undercount ratio 2.2x\n\nRecommendation: forecast on the 11% CRM figure, justify headcount on the 24% adjusted figure.",
+        "Illustrative dashboard\nMonthly active members: 26%\nCRM-sourced pipeline: 11% of total\nCommunity mentioned: 24% of survey respondents\nKeep the denominators visible.",
       successCriteria: [
-        "All seven dashboard metrics calculated correctly against their benchmark bands",
-        "Attribution offset ratio calculated correctly and presented alongside, not instead of, the CRM figure",
+        "Dashboard metrics use defined cohorts, periods and denominators",
+        "CRM sourcing and survey results are presented with their distinct denominators",
       ],
       portfolioReady: true,
-      stretch: "Re-run the offset calculation with a 15% and a 35% survey-response scenario to show finance a sensitivity range instead of one fixed number.",
+      stretch: "Compare matched survey and CRM records for a single signup cohort, if available.",
     },
   ],
   "product-led-sales": [
@@ -5531,7 +5531,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-async-backlog",
           concept: "Scoring a backlog asynchronously before the meeting, not during it",
-          lessonAnchor: "why-cadence-beats-headcount",
+          lessonAnchor: "what-a-review-cadence-changes",
           theoryRecap:
             "The lesson's live-prioritization failure mode wastes meeting time on math one person could do alone; scoring happens before Monday's 10-minute confirmation, not during it.",
           question:
@@ -5647,7 +5647,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring candidate markets on demand signal, unit economics, channel availability, and regulatory friction",
           lessonAnchor: "how-growth-teams-pick-a-market",
           theoryRecap:
-            "The lesson's four-factor framework scores demand signal, unit economics fit, channel availability, and regulatory/payment friction, then ranks; the highest score is rarely the biggest market.",
+            "Compare demand, unit economics, channel availability, and regulatory or payment friction. Make the decision criteria visible.",
           question:
             "UK: high organic demand, strong purchasing power, mature wine e-commerce channels, straightforward alcohol-import licensing. Singapore: moderate demand, high purchasing power, thin direct-to-consumer wine e-commerce, complex alcohol duty structure. Germany: highest raw market size, but low organic demand signal and a strict alcohol-advertising regulatory regime. Which market ranks first?",
           toolName: "Google Sheets",
@@ -5721,9 +5721,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing payment methods, purchasing-power pricing, channel fit, and trust signals beyond translation",
           lessonAnchor: "what-actually-needs-localizing-it-is-not-the-copy",
           theoryRecap:
-            "The lesson's 'what breaks silently' audit lists every system that assumes home-market defaults, payment processor, pricing, channels, trust signals, anything not explicitly rebuilt fails without warning once growth starts working.",
+            "List systems that assume home-market defaults and test each assumption with representative customers or orders.",
           question:
-            "The plan budgets for translation only. Checkout accepts card only (Indonesia's e-wallet share is large), pricing is a flat INR-to-IDR conversion, the only acquisition channel planned is the same LinkedIn ad strategy used in India, and the case-study page features only Indian customers. Which of these is the audit's job to flag?",
+            "The fictional launch plan assumes card-only checkout, flat currency conversion, the same ads as the home market, and cases from existing customers. Which assumptions would you test first?",
           toolName: "Google Docs",
           where: "Build a 4-row audit table: system, home-market default, what's actually needed locally, risk if unaddressed.",
           procedure: [
@@ -5733,11 +5733,11 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Rate the risk if it ships unaddressed: high, medium, low",
           ],
           outputSample:
-            "MapmyIndia Indonesia Launch, What-Breaks-Silently Audit\n\nPAYMENTS: plan is card-only. Indonesia's e-wallet (GoPay, OVO) share is large among developer/startup buyers. Risk: HIGH\nPRICING: plan is flat INR-to-IDR conversion. No purchasing-power adjustment. Risk: HIGH\nCHANNELS: plan reuses the India LinkedIn strategy unchanged. Indonesian developer discovery skews more toward local dev communities and WhatsApp groups. Risk: MEDIUM\nTRUST SIGNALS: case-study page shows only Indian customers. No local proof. Risk: MEDIUM",
+            "Illustrative audit: Payments — card only. Check whether the target segment wants other payment methods. Pricing — flat conversion. Compare willingness to pay and margin. Channels — home-market LinkedIn strategy. Test local channels. Trust — home-market examples. Check which proof the audience needs.",
           healthy: "Every system gets an explicit local-requirement check before launch, gaps are named and risk-rated",
           unhealthy: "Only the docs and marketing copy get localized, payments/pricing/channels/trust ship on home-market defaults",
           interpret:
-            "None of these four gaps show up in a translation budget line, which is exactly why they fail silently instead of blocking launch outright.",
+            "A translation estimate does not cover these operating decisions. Assign each test to an owner.",
           soWhat: [
             {
               symptom: "Launch plan only line-items translation cost",
@@ -5752,9 +5752,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting revenue-at-risk from an unaddressed localization gap",
           lessonAnchor: "expansion-wins-and-failures-side-by-side",
           theoryRecap:
-            "Uber's China exit shows that solving the visible localization problem (offering a local payment option) without solving the actual friction (making it as easy as the incumbent's) still loses the market; the audit needs to translate into a forecast leadership will act on, not just a list.",
+            "A scenario model puts a number on a specific launch risk. State each assumption and compare it with the pilot before deciding how much to invest.",
           question:
-            "If e-wallet-only buyers are 45% of the addressable developer market and a card-only checkout converts them at roughly one-third the rate of card buyers, what's the rough revenue-at-risk on a projected $200K year-one Indonesia revenue?",
+            "Assume 45% of addressable revenue comes from a segment that would convert at one-third the baseline rate with card-only checkout. Estimate the revenue at risk on a hypothetical $200,000 projection.",
           toolName: "Google Sheets",
           where: "Build a simple weighted-loss estimate: segment share x conversion gap x projected revenue.",
           procedure: [
@@ -5764,7 +5764,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "State the result as a range, not a false-precision single number",
           ],
           outputSample:
-            "Revenue-at-Risk Estimate, Payments Gap Only\n\nProjected year-one Indonesia revenue: $200K\nE-wallet-preferring segment: 45% = $90K addressable\nEstimated conversion loss if card-only: ~65% of that segment\nRevenue-at-risk: ~$58K (29% of total year-one projection), from payments alone, before pricing/channel/trust gaps are added",
+            "Illustrative forecast: $200,000 × 0.45 × (1 − 1/3) = about $60,000 in projected revenue at risk, assuming the payment preference and conversion gap hold.",
           healthy: "The forecast gives leadership a number attached to inaction, not just a checklist item",
           unhealthy: "The audit stays a qualitative list, leadership deprioritizes it against harder deadlines",
           interpret:
@@ -5839,7 +5839,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Sorting accounts into the three churn signal families",
           lessonAnchor: "the-three-signal-families",
           theoryRecap:
-            "The lesson splits churn risk into three signal families: usage-decline (product usage drops ~41% the quarter before cancellation, login-frequency decline gives ~60 days of lead time), support-ticket sentiment (a sentiment spike correlates with ~3x higher churn risk), and feature-adoption stalling (accounts using <30% of core features show ~80% first-year churn).",
+            "The lesson uses three signal families: changes in usage, support sentiment, and feature adoption. Validate the signals and lead times against the account’s own history.",
           question:
             "Of the 25 accounts in this export, which ones show 2 or more of the three signal families active at the same time, and which show only one?",
           toolName: "Google Sheets",

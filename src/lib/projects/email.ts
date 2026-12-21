@@ -32,12 +32,12 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "40 minutes",
       timeMinutes: 40,
       objective:
-        "Given a real 10-campaign email export, read the actual open/click/unsubscribe numbers against the lesson's own benchmark table, and separate the one campaign with a genuine problem from two others that only look risky.",
+        "Audit an illustrative ten-campaign export using stated denominators and relevant within-program comparisons. Identify what to investigate and what remains uncertain.",
       companyId: "freshworks",
       scenario:
         "Freshworks is demand-testing a browser-based project-management add-on for remote teams (the same beta the paid-search team is running search ads for) before committing engineering budget. The email list, built from the product's waitlist and existing free-tier users, has sent 10 campaigns over the last month: a welcome automation, five weekly product digests, a feature launch, a customer case study, a re-engagement send, and a pricing announcement. You've been handed the raw export and one question: which of these 10 sends is actually working, and which one is quietly costing the list?",
       brief:
-        "You're not grading each campaign against a single number. You're cross-checking two or three numbers at once against the lesson's own benchmark table, the way a real audit works, and writing down what to do about each one you flag.",
+        "Compare rates across the campaigns, note differences in audience and goal, and use the recurring digests as a contextual baseline.",
       mode: "diagnostic",
       conceptsCovered: [
         "Key Metrics to Track",
@@ -49,17 +49,17 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Key Metrics to Track",
           lessonAnchor: "key-metrics-to-track",
           theoryRecap:
-            "The lesson's benchmark table sets Open Rate at 30-42%, CTR at 2-3%, CTOR at 10-15%, and Unsubscribe Rate under 0.2%. It also warns: 'A high open rate but low CTR means your subject line is great but your body copy or CTA needs work.'",
+            "Compare open and click rates using delivered messages as the denominator. Use unsubscribes per delivered message and remember that privacy features can inflate recorded opens.",
           question:
-            "Scan all 10 rows for open rate AND unsubscribe rate together, not open rate alone. Which single campaign fails the lesson's benchmark on more than one metric at once?",
+            "Which campaign has the highest unsubscribe rate together with the fewest recorded opens per delivery? What would you investigate before changing it?",
           toolName: "Google Sheets",
           where:
             "email-campaign-export.csv opened in a spreadsheet, with a computed unsub_rate column (unsubscribes / delivered), sorted descending",
           procedure: [
             "Open email-campaign-export.csv and add a column: unsub_rate = unsubscribes / delivered * 100.",
             "Sort the sheet by unsub_rate, highest first.",
-            "For each of the top 3 rows, check open_rate against the lesson's 30-42% band.",
-            "Flag any row that breaks BOTH the unsub ceiling and the open-rate floor at the same time, that combination is the real signal, not either number alone.",
+            "For the three highest unsubscribe rates, compare the recorded open and click rates with routine sends and note audience differences.",
+            "Flag unusual combinations and record hypotheses about targeting, message, permission, and measurement.",
           ],
           outputSample:
             "Sorted by unsub_rate (desc)                    sent      open%    unsub#   unsub%\n" +
@@ -73,23 +73,23 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
             "8  Weekly Product Digest - W18                24,150    33.29%      24     0.10%\n" +
             "9  Weekly Product Digest - W21                24,620    34.51%      24     0.10%\n" +
             "10 Welcome Series - Email 1                    8,420    66.07%       6     0.07%\n\n" +
-            "Benchmark: open rate 30-42%, unsub rate under 0.2%",
+            "Comparator: this export and its recurring digest sends",
           healthy:
-            "Open rate lands inside the lesson's 30-42% band AND unsubscribe rate stays under the 0.2% ceiling, together, not just one of the two.",
+            "Reports both measures and explains how differences in audience and goal affect interpretation.",
           unhealthy:
-            "Either metric alone breaching its benchmark, especially unsubscribe rate above 0.2%, the one metric on this table with effectively zero acceptable slack at scale.",
+            "Treats either measure as proof of the cause or a universal fail threshold.",
           interpret:
-            "Row 1, Re-engagement - 30 Day Inactive, fails BOTH ceilings at once: 11.91% open rate sits 18 points under the lesson's 30% floor, and its 0.87% unsub rate is more than 4x the 0.2% ceiling. That combination, not either number alone, is what marks it as the one campaign with a real problem. Rows 2-5 each break only the unsub ceiling, worth a second look, not a rewrite.",
+            "The re-engagement send had 11.91% recorded opens and 0.87% unsubscribes per delivery, which were the lowest and highest respectively in the export. Check audience eligibility, prior engagement, and message frequency.",
           soWhat: [
             {
-              symptom: "Unsubscribe rate above 0.2% on any single send",
+              symptom: "Unsubscribe rate unusually high relative to comparable sends",
               action: "Pull that segment out of the next scheduled send and diagnose before resending to it again",
               effort: "30 min",
             },
             {
-              symptom: "Open rate under the lesson's 30% floor on a re-engagement segment specifically",
+              symptom: "Recorded opens low on a re-engagement send relative to recent comparable sends",
               action:
-                "Treat it as a list-hygiene job, not a copywriting job: apply the lesson's 3-6 month inactive-subscriber removal rule instead of rewriting the email",
+                "Check permission, list freshness, audience and tracking before deciding what to revise",
               effort: "half day",
             },
           ],
@@ -100,9 +100,9 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Segmentation and Automation: Where the Money Is",
           lessonAnchor: "segmentation-and-automation-where-the-money-is",
           theoryRecap:
-            "The lesson's list-hygiene guidance: 'Remove inactive subscribers every 3-6 months. A smaller engaged list has better deliverability than a large disengaged one.' It separately notes segmented campaigns generate 760% more revenue than non-segmented sends.",
+            "Check consent, recent engagement and send history for each segment. Compare unsubscribes and qualified actions. For click-to-open rate, divide unique clickers by recorded unique openers and account for privacy features that affect open counts.",
           question:
-            "The re-engagement send only reached 723 openers out of 6,180 sent, but of the people who DID open, 22.68% still clicked, above the lesson's 10-15% CTOR benchmark and above this export's own 9-campaign average. What does that split tell you about whether the content or the audience is the actual problem?",
+            "Re-engagement recorded 723 opens and 164 clicks. Its 22.68% CTOR is near the mean of the other nine campaigns. What can you infer and what needs a closer test?",
           toolName: "Google Sheets",
           where: "email-campaign-export.csv, a computed CTOR column (clicks / opens) for row 5 vs. the other 9 rows",
           procedure: [
@@ -113,20 +113,20 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Re-engagement - 30 Day Inactive\n" +
-            "  Sent 6,180 | Delivered 6,078 | Opens 723 (11.91%) | Clicks 164 (2.70% of sent)\n" +
+            "  Sent 6,180 | Delivered 6,078 | Opens 723 (11.91% of delivered) | Clicks 164 (2.70% of delivered)\n" +
             "  CTOR (clicks / opens) = 164 / 723 = 22.68%\n\n" +
             "Average CTOR of the other 9 campaigns = 21.72%\n" +
             "  (Welcome 38.86%, W18 13.16%, Feature Launch 30.89%, W19 24.01%, W20 21.93%,\n" +
             "   Case Study 15.00%, W21 20.92%, Pricing 16.91%, W22 13.84%)",
           healthy:
-            "CTOR at or above the library's own average (~21.7%) signals the content itself still resonates with whoever actually opens it.",
+            "The learner checks CTOR together with clicks per delivery and describes privacy limitations.",
           unhealthy:
-            "CTOR far below the library average alongside a low open rate would mean both reach AND content are broken, a much bigger fix than list hygiene alone.",
+            "Concluding that the subject, body, or audience caused the result from one rate.",
           interpret:
-            "Re-engagement's 22.68% CTOR beats the other 9 campaigns' 21.72% average. The small number of people who do open still click at a healthy, above-average rate, the email itself works. The problem is entirely upstream: this segment has decayed past the point where sending to it is worth the unsubscribe cost, exactly the 'remove inactive subscribers every 3-6 months' rule the lesson gives.",
+            "CTOR is 22.68% versus a simple mean of about 21.72% for nine other campaigns. This conditional measure does not show why the re-engagement audience opened less or unsubscribed more.",
           soWhat: [
             {
-              symptom: "CTOR at or above average despite a broken open rate",
+              symptom: "Unsubscribes rise while clicks per recorded open look similar",
               action:
                 "Don't touch the email copy. File a list-hygiene ticket: tag anyone who hasn't opened in 90+ days and route them to a one-time win-back send before suppression.",
               effort: "half day",
@@ -144,9 +144,9 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Writing Emails That Get Opened and Clicked",
           lessonAnchor: "writing-emails-that-get-opened-and-clicked",
           theoryRecap:
-            "The lesson's segmentation warning: 'sending every email to your entire list... tanks your engagement rates... Segment your list from day one: buyers vs. non-buyers, active vs. inactive... Segmented campaigns generate 14.31% higher open rates (Mailchimp).'",
+            "Group contacts by relevance to the message and check how rates vary in comparable sends.",
           question:
-            "Pricing Update Announcement has the second-highest open rate in the whole export (41.77%) and an above-benchmark CTOR (16.91%), yet its unsubscribe rate (0.54%) is over 2.5x the lesson's 0.2% ceiling, second only to the campaign you already flagged. If the content is clearly landing with a lot of people, what does the elevated unsub rate actually point to?",
+            "Pricing Update recorded 41.77% opens and 0.54% unsubscribes per delivery. One digest recorded 34.94% opens and 0.18% unsubscribes. Which audience and message differences would you check?",
           toolName: "Google Sheets",
           where: "email-campaign-export.csv, row 9 (Pricing Update Announcement) vs. a routine digest send to the same list",
           procedure: [
@@ -156,16 +156,16 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Pricing Update Announcement\n" +
-            "  Sent 25,100 | Delivered 24,933 | Opens 10,414 (41.77%) | Clicks 1,761 (7.06% of sent)\n" +
-            "  CTOR = 1,761 / 10,414 = 16.91% (above the lesson's 10-15% benchmark)\n" +
-            "  Unsubscribes = 134 (0.54% of delivered, 2.7x the lesson's 0.2% ceiling)\n\n" +
+            "  Sent 25,100 | Delivered 24,933 | Opens 10,414 (41.77%) | Clicks 1,761 (7.06% of delivered)\n" +
+            "  CTOR = 1,761 / 10,414 = 16.91%\n" +
+            "  Unsubscribes = 134 (0.54% of delivered)\n\n" +
             "Weekly Product Digest - W22 (same list, routine send, for comparison)\n" +
             "  Sent 24,790 | Open rate 34.94% | Unsub rate 0.18%",
-          healthy: "Unsubscribe rate stays under 0.2% even on a high-open, high-CTOR send.",
+          healthy: "Explains the difference from the comparator and identifies a testable audience hypothesis.",
           unhealthy:
             "Unsubscribe rate rising sharply on a specific one-off announcement compared to routine campaigns sent to the same list, even while open/click numbers look fine.",
           interpret:
-            "This wasn't sent to a broken list, it was sent to the WHOLE list, roughly the same reach as a routine digest. A pricing-change announcement is only relevant to current paying customers; non-customers, who have no reason to care, are the likely source of the extra unsubscribes. This is the 'buyers vs. non-buyers' segment split the lesson names, applied to a single send instead of the whole program.",
+            "Similar send counts do not establish identical recipients. Check the segment rules and relevance for current paying customers and prospects before changing distribution.",
           soWhat: [
             {
               symptom: "Unsub rate spikes on a specific announcement relative to routine campaigns to the same list",
@@ -185,34 +185,34 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Key Metrics to Track",
           lessonAnchor: "key-metrics-to-track",
           theoryRecap:
-            "The lesson's own diagnostic rule: 'A high open rate but low CTR means your subject line is great but your body copy or CTA needs work. A high CTR but low conversion means your landing page is the problem.'",
+            "Campaign outcomes depend on audience, offer and destination. Use click and revenue measures to locate questions for follow-up.",
           question:
-            "Weekly Product Digest sends click at a perfectly respectable average CTOR (18.77% across all 5), not far below Feature Launch - Kanban Boards' 30.89%, yet Digest generates far less revenue per 1,000 sent. Per the lesson's own rule, where does that gap actually live?",
+            "How do Feature Launch and Weekly Product Digest compare on attributed revenue per thousand sends, and how might differing goals explain the gap?",
           toolName: "Google Sheets",
           where: "email-campaign-export.csv, Feature Launch row vs. the 5-send Weekly Product Digest average",
           procedure: [
-            "Compute revenue per 1,000 sent for Feature Launch: 9,440.13 / 22,890 * 1,000 = $412.42.",
-            "Compute the same for the 5-digest average: $13,979.73 total revenue / 122,350 total sent * 1,000 = $114.27.",
-            "Compute what Digest's revenue-per-1,000-sent WOULD be if it scaled proportionally with its own CTOR (using Feature Launch's revenue-per-CTOR-point as the baseline): 18.77 * (412.42 / 30.89) = $250.60.",
-            "Compare that predicted number to Digest's actual $114.27.",
+            "Compute Feature Launch attributed revenue per 1,000 sent: 9,440.13 / 22,890 × 1,000 = $412.41.",
+            "Compute the same for the five digests combined: $13,979.73 / 122,350 × 1,000 = $114.26.",
+            "Compare clicks per delivery, attribution windows, and offer type before making a diagnosis.",
+            "List the extra post-click data you would need to test an offer or destination problem.",
           ],
           outputSample:
             "Feature Launch - Kanban Boards\n" +
-            "  Sent 22,890 | CTOR 30.89% | Revenue $9,440.13 | Revenue per 1,000 sent = $412.42\n\n" +
+            "  Sent 22,890 | CTOR 30.89% | Attributed revenue per 1,000 sent = $412.41\n\n" +
             "Weekly Product Digest (5-send average, W18-W22)\n" +
-            "  Avg sent 24,470 | Avg CTOR 18.77% | Avg revenue per 1,000 sent = $114.27\n\n" +
-            "If revenue scaled with CTOR the way Feature Launch's does:\n" +
-            "  predicted Digest revenue/1,000 sent = $250.60\n" +
-            "  actual Digest revenue/1,000 sent    = $114.27  (46% of predicted)",
-          healthy: "Revenue-per-1,000-sent roughly proportional to CTOR across campaign types within the same program.",
+            "  Avg sent 24,470 | Avg CTOR 18.77% | Combined attributed revenue per 1,000 sent = $114.26\n\n" +
+            "Comparison notes\n" +
+            "  Goals and destination differ across campaign types\n" +
+            "  Compare click-to-order rates, order value, and attribution windows",
+          healthy: "Uses comparable denominators and considers offer and audience differences.",
           unhealthy:
-            "Revenue-per-1,000-sent far below what CTOR alone would predict, a post-click (landing page/offer) problem, not an email problem.",
+            "Infers post-click failure from a comparison that does not control for campaign purpose or offer.",
           interpret:
-            "Digest generates only 46% of the revenue-per-1,000-sent that its own click quality would predict, compared to Feature Launch's ratio. The clicks are landing at a reasonable rate, the shortfall shows up after the click. Per the lesson's own rule, that's a landing-page or offer problem, not something a better subject line fixes.",
+            "Feature Launch earns more attributed revenue per thousand sends in the export. The comparison does not isolate copy, list, offer, or landing page as the explanation.",
           soWhat: [
             {
               symptom: "Revenue per subscriber persistently low across a recurring campaign type despite normal click behavior",
-              action: "Audit the destination page/offer these digest links point to, not the email copy",
+              action: "Inspect the destination and offer alongside the email and targeting, then propose a test",
               effort: "half day",
             },
             {
@@ -265,15 +265,15 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       },
       datasetUrl: "/project-data/email-campaign-export.csv",
       deliverable:
-        "A ranked list of all 10 campaigns from most to least healthy, with the specific benchmark(s) each failing campaign broke and a one-line fix recommendation for each, distinguishing 'rewrite the email' fixes from 'fix the segment/list/landing page' fixes.",
+        "A ranked campaign audit with the observed rates, comparator, likely hypotheses and one next check per flagged send.",
       sampleOutput:
-        "Running the same audit against Klaviyo's own outbound program: 'Product Update - Q3 Roadmap' had an 11% open rate and a 0.9% unsub rate, both breaking the benchmark together, but its CTOR (23%) matched the library average, so the fix was pruning 90-day-inactive subscribers before the next send, not rewriting the copy. 'Annual Plan Price Change' opened above 40% with a healthy CTOR, but its 0.6% unsub rate traced back to hitting the full list instead of the paying-customer segment. The Q3 feature-launch email beat every other campaign on revenue per 1,000 sent, proof the program converts fine when it's actually targeted.",
+        "Illustrative audit: Re-engagement has the highest unsubscribe rate and lowest recorded open rate in the export. Check eligibility and frequency. For Pricing Update, inspect how affected buyers and prospects were selected. Compare comparable outcomes before changing copy.",
       successCriteria: [
-        "Correctly identifies 'Re-engagement - 30 Day Inactive' as the campaign failing both the open-rate floor and the unsubscribe ceiling at once",
-        "Flags 'Pricing Update Announcement' as a second, different kind of risk (high engagement, still elevated unsubscribes) rather than lumping it in with the re-engagement problem",
-        "Diagnosis for the re-engagement campaign is list hygiene/segmentation, not a copy rewrite, and cites the CTOR-among-openers number as evidence",
-        "Diagnosis for Weekly Product Digest's low revenue-per-subscriber points to the landing page/offer, not email copy, citing the CTOR-vs-revenue gap",
-        "Names Welcome Series - Email 1 and Feature Launch - Kanban Boards as the two clearly healthy campaigns, with a reason for each",
+        "Correctly identifies Re-engagement as highest by unsubscribe rate and lowest by recorded open rate in this export.",
+        "Flags Pricing Update’s unsubscribe rate against contextual comparisons and notes audience differences.",
+        "Uses CTOR cautiously as a conditional measure and proposes an eligibility or frequency check.",
+        "Computes the Feature Launch and Digest revenue rates and proposes post-click checks without asserting a cause.",
+        "Explains Welcome Series and Feature Launch performance with the relevant program metrics and their denominators.",
       ],
       portfolioReady: false,
       stretch:
@@ -986,12 +986,12 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Audit a B2B outbound email setup to isolate primary domains, establish secondary domain warmup protocols, enforce daily inbox quotas, and verify list deliverability below a 2% bounce threshold.",
+        "Audit sender identity, domain authentication, contact eligibility and opt-out handling for a B2B outreach pilot.",
       companyId: "freshworks",
       scenario:
-        "You are an outbound sales strategist at Freshworks preparing a new SDR team for cold outreach to IT directors. The team wants to send 500 emails a day immediately from the primary company domain. You must audit their technical setup, domain warm-up status, daily volume caps, and list verification hygiene before any campaign goes live.",
+        "In this hypothetical scenario, a new sales team asks you to audit its outreach setup before launch. Check authentication, recipient eligibility, suppression and monitoring.",
       brief:
-        "Audit the technical infrastructure against the lesson's four-stage outbound model: separate sending domains, mailbox warmup protocols, bounce rate thresholds, and daily inbox send limits.",
+        "Review sender identity, recipient eligibility, message relevance and suppression before follow-up.",
       mode: "diagnostic",
       conceptsCovered: [
         "How It Works",
@@ -1003,36 +1003,36 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "How It Works",
           lessonAnchor: "how-it-works",
           theoryRecap:
-            "The lesson specifies using secondary sending domains (e.g., getacme.com instead of acme.com), warming them over 4-6 weeks, and keeping daily send volume under 30-50 emails per inbox to prevent domain blacklisting.",
+            "Authenticate the sending domain and verify applicable provider requirements before launch.",
           question:
-            "The SDR team proposes sending 250 cold emails per day directly from sdr@freshworks.com on day one. What risk does this create, and what is the required infrastructure fix?",
+            "What would you verify before the sales team sends the first pilot message?",
           toolName: "Google Sheets",
           where: "Outbound domain configuration and DNS record registry (SPF, DKIM, DMARC)",
           procedure: [
-            "Audit sending domain: verify that outreach originates from dedicated secondary domains (e.g., tryfreshworks.com).",
+            "Verify the sender identity matches the organization and sending domain.",
             "Check authentication records: ensure SPF, DKIM, and DMARC policies are configured and passing.",
-            "Verify warmup schedule: confirm 4-6 weeks of peer-to-peer mailbox warmup with gradual ramp-up.",
-            "Set hard inbox throttling: cap daily volume at 30-40 cold emails per mailbox.",
+            "Test that an opt-out removes the recipient from scheduled messages.",
+            "Plan bounce and complaint monitoring for the pilot.",
           ],
           outputSample:
-            "INFRASTRUCTURE AUDIT REPORT\nPrimary Domain: freshworks.com (PROTECTED - Zero outbound cold email allowed)\nOutbound Domains Configured:\n  1. tryfreshworks.com (Inboxes: 3 | SPF: PASS | DKIM: PASS | DMARC: PASS | Warmup: Week 5 (98% health score))\n  2. getfreshdesk.io (Inboxes: 3 | SPF: PASS | DKIM: PASS | DMARC: PASS | Warmup: Week 6 (99% health score))\nDaily Capacity: 6 inboxes x 35 emails/day = 210 emails/day total\nRisk Status: GREEN (Primary domain fully isolated)",
+            "INFRASTRUCTURE AUDIT REPORT\nSender identity: verified\nSPF, DKIM, DMARC: passing\nTest opt-out: followed through both tools\nMonitoring: assigned to campaign owner",
           healthy:
-            "Secondary domain usage with SPF/DKIM/DMARC authenticated, 4+ weeks warmup completed, and daily sends capped at ≤40 per inbox.",
+            "Sender identity and authentication verified, with successful opt-out test and monitoring assigned.",
           unhealthy:
-            "Blasting cold emails from primary corporate domain without warmup or exceeding 50 sends per inbox daily.",
+            "Launching before authentication passes or opt-outs suppress future sends.",
           interpret:
-            "Primary domains carry business-critical transactional and client communications; risking primary domain reputation with cold email can blackball company-wide email operations.",
+            "Protect recipients by addressing complaints and authentication failures before launch.",
           soWhat: [
             {
-              symptom: "SDR proposes sending from primary corporate domain",
+              symptom: "The proposed sender has unverified authentication",
               action:
-                "Block sending and provision secondary domains with automated warmup before launching",
+                "Resolve authentication and verify identity before sending",
               effort: "30 min",
             },
             {
               symptom: "Deliverability drop or emails landing in spam",
               action:
-                "Pause sending, check DMARC/DKIM records, and reduce volume to 20 emails/day during re-warmup",
+                "Pause sending and review authentication, complaints and suppression",
               effort: "half day",
             },
           ],
@@ -1043,7 +1043,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Common Mistakes",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Hard bounces must stay strictly below 2% per campaign. Unverified lists with stale or invalid addresses rapidly trigger spam flags from Google and Microsoft.",
+            "A spike in delivery failures warrants investigation. Calculate hard bounces over attempted sends.",
           question:
             "An export of 1,200 prospect emails from an online directory shows 140 unverified addresses and 60 invalid syntax errors. What must you do before importing this list to the sending tool?",
           toolName: "Google Sheets",
@@ -1052,25 +1052,25 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
             "Import the prospect export into Google Sheets and check for syntax anomalies.",
             "Run the list through an email verification tool (e.g. MX record validation, SMTP handshake).",
             "Filter out all 'invalid', 'catch-all', and 'unverified' rows.",
-            "Calculate estimated bounce rate: must be under 2.0% of delivered contacts.",
+            "Measure hard bounces divided by attempted deliveries during an eligible pilot.",
           ],
           outputSample:
-            "LIST HYGIENE AUDIT: Q3 IT Director Prospect List\nTotal Raw Contacts: 1,200\nVerification Results:\n  - Valid (Deliverable): 984 (82.0%)\n  - Catch-All / Risky: 156 (13.0% - QUARANTINED)\n  - Invalid / Hard Bounce: 60 (5.0% - PURGED)\nApproved Outbound Batch: 984 verified contacts\nProjected Bounce Rate: < 0.8% (Target: < 2.0%)",
+            "LIST HYGIENE AUDIT (ILLUSTRATIVE)\nRaw entries: 1,200\nInvalid format: 60\nUnresolved: 140\nRemaining for eligibility review: 1,000",
           healthy:
-            "List verification performed prior to upload; bounce rate stays below 1.5% and spam complaints remain under 0.05%.",
+            "The export was screened for permission, validity and prior opt-outs before launch.",
           unhealthy:
-            "Importing unverified raw lead lists with >3% bounce rate, leading to ISP rate-limiting and domain reputation degradation.",
+            "Importing an unscreened list without checking eligibility or opt-outs.",
           interpret:
-            "Verification protects domain health. Discarding 15% risky emails preserves the deliverability of the remaining 85%.",
+            "Address validation helps identify likely failures. Check permission separately.",
           soWhat: [
             {
-              symptom: "Campaign bounce rate exceeds 2%",
+              symptom: "Campaign hard bounces rise unexpectedly",
               action:
                 "Immediately pause campaign, purge remaining unverified contacts, and re-verify list",
               effort: "30 min",
             },
             {
-              symptom: "Spam complaint rate approaches 0.1%",
+              symptom: "Spam complaints rise above the pilot baseline",
               action:
                 "Tighten ICP criteria and remove scraped directories with poor data accuracy",
               effort: "half day",
@@ -1100,21 +1100,21 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A complete Outbound Infrastructure & Deliverability Checklist verifying domain authentication, warmup status, inbox quotas, and list verification metrics.",
+        "An outbound audit verifying sender identity, authentication, audience eligibility and suppression.",
       sampleOutput:
-        "Zendesk — Outbound Infrastructure Audit (Pre-Flight)\n\n" +
+        "Hypothetical outreach audit\n" +
         "DOMAIN STATUS:\n" +
-        "  Primary: zendesk.com (Protected - No cold outreach)\n" +
-        "  Secondary 1: try-zendesk.com (SPF: Valid, DKIM: Valid, DMARC: p=quarantine, Warmup: 32 days, Health: 99%)\n" +
-        "  Secondary 2: get-zendesk.com (SPF: Valid, DKIM: Valid, DMARC: p=quarantine, Warmup: 28 days, Health: 97%)\n\n" +
+        "  Sender identity matches the business\n" +
+        "  SPF, DKIM and DMARC checks pass\n" +
+        "  Replies route to a monitored inbox\n" +
         "SENDING PROTOCOL:\n" +
-        "  Max per inbox: 35 emails/day\n" +
-        "  Sending window: Mon-Thu, 8:30 AM - 11:30 AM recipient local time\n" +
-        "  List Verification: 100% verified via SMTP check, bounce threshold set to auto-kill at 2.0%",
+        "  Owner reviews hard bounces and complaints after each pilot send\n" +
+        "  Scheduled sends check current eligibility\n" +
+        "  Opt-out test removes recipient from the next send",
       successCriteria: [
-        "Ensures complete domain isolation separating primary business domain from outreach domains",
-        "Enforces daily sending limits of under 50 emails per inbox with 4+ weeks warmup",
-        "Establishes pre-send verification ensuring bounce rates remain strictly below 2%",
+        "Verifies sender identity and domain authentication",
+        "Tests suppression and assigns monitoring",
+        "Checks contact eligibility separately from address validity",
       ],
       portfolioReady: true,
     },
@@ -1688,8 +1688,8 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
               defect: "Email 1 offers a 15% discount immediately",
               severity: "critical",
               whyItMatters:
-                "The lesson warns that leading with a discount trains shoppers to abandon carts on purpose to collect coupons, and recovers about the same volume at 10-15% lower margin.",
-              lessonRef: "Do not offer a discount in Email 1 or Email 2",
+                "Leading with a discount can reduce margin on orders that would have happened without it. Test the incentive separately.",
+              lessonRef: "Email 3: Urgency or Incentive (48-72 hours later)",
               owner: "you",
             },
             {
@@ -1845,7 +1845,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Email 3: Urgency or Incentive (48-72 hours later)",
           lessonAnchor: "email-3-urgency-or-incentive-48-72-hours-later",
           theoryRecap:
-            "Email 3 is the final attempt, 48-72 hours later, with real scarcity or a one-time, explicitly time-limited incentive of 10-15% off or free expedited shipping.",
+            "Use an accurate urgency claim or test a one-time incentive. This exercise uses a final reminder after 48–72 hours.",
           question:
             "This is the final recovery attempt. Write Email 3 with a genuine, time-limited incentive.",
           toolName: "Klaviyo",
@@ -2375,7 +2375,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Single, Personalized CTA",
           lessonAnchor: "the-call-to-action",
           theoryRecap:
-            "The lesson's CTA rules: one action per email, action verbs, first person converts better (\"Start my trial\" over \"Start your trial\"), personalized CTAs convert 202% better than generic ones.",
+            "Give the reader one main action. Use a verb that describes the next step. Test first-person and second-person labels with your audience and compare completed actions.",
           question: "Write one CTA button, first person, tied to this specific offer.",
           toolName: "Mailchimp",
           where: "Mailchimp's button block, one button only",
@@ -2737,7 +2737,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Estimate how many weeks of clean sending it will likely take for the complaint-rate-driven reputation damage to recover, using the lesson's domain warm-up timeline as a reference point.",
+        "Define recovery criteria based on observed complaints and provider guidance.",
     },
     {
       id: "deliverability-dmarc-rollout-simulation",
@@ -3257,12 +3257,12 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Draft a compliant SMS welcome message and a 4-message monthly cadence plan that includes every required TCPA disclosure and stays inside the frequency cap.",
+        "Draft an SMS welcome message and a four-message example cadence plan for this scenario.",
       companyId: "instacart",
       scenario:
         "You're the retention marketer at Instacart launching a new SMS program and need to ship a welcome text that passes legal review on the first pass.",
       brief:
-        "Write the welcome message with frequency disclosure, rates disclosure, and STOP/HELP instruction, then plan 4 monthly sends that respect the 10am-8pm local-time window and lead with the brand name.",
+        "Use the exercise checklist for disclosures and choose a cadence and local sending window to review before launch.",
       mode: "build",
       conceptsCovered: [
         "Capturing consent with required disclosures",
@@ -3274,7 +3274,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Capturing consent with required disclosures",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 1 requires the welcome message to include rate/frequency ('up to 4 msgs/month'), 'msg and data rates may apply', and a STOP/HELP instruction, on top of a double opt-in with stored timestamp, IP, and disclosure text.",
+            "Use this exercise’s disclosure checklist and document the disclosure, opt-in source, and time. Review the current rules and provider requirements for an actual program.",
           question:
             "Your draft welcome text says 'Thanks for joining Instacart texts! Reply STOP to opt out.' What's missing before this can ship?",
           toolName: "Google Sheets",
@@ -3288,7 +3288,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
             "DRAFT (fails checklist): 'Thanks for joining Instacart texts! Reply STOP to opt out.'\nFIXED: 'Instacart: You're in! Up to 4 msgs/month. Msg & data rates may apply. Reply STOP to cancel, HELP for help.'",
           healthy: "The welcome message contains brand name, frequency, rates disclosure, and STOP/HELP, all four, in one text.",
           unhealthy: "Shipping a welcome text with only a STOP instruction and no frequency or rates disclosure.",
-          interpret: "Missing even one disclosure element is a documented TCPA compliance gap, not a style choice.",
+          interpret: "Treat the list as the exercise checklist. Confirm applicable requirements before using a draft in production.",
           soWhat: [
             {
               symptom: "Welcome draft only has a STOP line",
@@ -3303,7 +3303,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Writing for the lock screen",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 4 says lock-screen copy needs the brand name first, one link, one CTA, conversational tone, and a hard cap of 160 characters or fewer.",
+            "Keep the action clear and check the sending tool’s actual segment preview. The exercise uses a short draft for easy review.",
           question:
             "Your promo draft is 210 characters with two links. What has to go?",
           toolName: "Google Sheets",
@@ -3341,10 +3341,10 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Klaviyo",
-            role: "Send the compliant welcome text and log consent timestamp/IP automatically",
-            why: "Handles the double opt-in confirmation reply and stores the consent record the lesson requires",
+            role: "Configure the welcome text and record consent details",
+            why: "Supports the confirmation and consent record when configured for the program",
             required: false,
-            fallback: "Log consent manually in a spreadsheet with timestamp and IP columns",
+            fallback: "Document the consent event and disclosure version in the approved system",
             lastVerified: "2026-08",
           },
         ],
@@ -3368,7 +3368,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a table of messages-per-month, revenue-per-message, and cumulative opt-out rate, forecast the send frequency that maximizes net revenue without breaching the lesson's 3.5% industry-average opt-out benchmark.",
+        "Forecast which tested frequency maximizes projected net revenue under the exercise’s fictional 3.5% opt-out ceiling.",
       companyId: "zomato",
       scenario:
         "You're the CRM lead at Zomato modeling how many SMS sends per month the loyalty segment can absorb before opt-outs erode the list faster than incremental sends generate revenue.",
@@ -3385,7 +3385,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Capping frequency against opt-out risk",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 3 caps most ecommerce SMS programs at 4-6 messages/month, warning that beyond that ceiling opt-outs spike and reach degrades, citing a 3.5% industry-average opt-out benchmark from the lesson's Bushbalm example.",
+            "The 3.5% ceiling is a planning assumption for this scenario. Use comparable test cohorts and define an acceptable opt-out level before selecting a cap.",
           question:
             "The test data shows opt-out rate holds near 1.2% through 4 sends/month, then jumps to 4.8% at 8 sends/month. Where does the curve break?",
           toolName: "Google Sheets",
@@ -3393,17 +3393,17 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Import frequency-test.csv with columns: sends/month, opt-out rate, revenue/message",
             "Plot opt-out rate against sends/month and locate where the curve bends upward sharply",
-            "Mark any frequency level above the 3.5% opt-out benchmark as over the safe cap",
+            "Flag scenarios above the exercise’s fictional 3.5% ceiling",
           ],
           outputSample:
-            "2 sends/mo: 0.6% opt-out\n4 sends/mo: 1.2% opt-out\n6 sends/mo: 2.9% opt-out\n8 sends/mo: 4.8% opt-out  <- exceeds 3.5% benchmark",
-          healthy: "The recommended frequency sits at or below the point where opt-out rate crosses the 3.5% benchmark.",
+            "2 sends/mo: 0.6% opt-out\n4 sends/mo: 1.2% opt-out\n6 sends/mo: 2.9% opt-out\n8 sends/mo: 4.8% opt-out, above the exercise ceiling",
+          healthy: "The recommendation fits the exercise’s stated opt-out ceiling.",
           unhealthy: "Recommending 8 sends/month because gross revenue is highest there, ignoring that opt-out rate has already broken the safe threshold.",
           interpret: "Gross revenue per send is the wrong optimization target once opt-out rate compounds against future list value.",
           soWhat: [
             {
               symptom: "The frequency recommendation is based on gross revenue alone",
-              action: "Cross-check the recommended frequency against the 3.5% opt-out benchmark before finalizing",
+              action: "Check the recommendation against the exercise ceiling and the projected list-value loss.",
               effort: "30 min",
             },
           ],
@@ -3461,11 +3461,11 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A frequency-vs-revenue model recommending a monthly send cap, with the send budget split between automated triggers and broadcasts, and a written justification citing the opt-out benchmark.",
+        "Submit a frequency model with net revenue, a monthly cap, and the assumptions behind your proposed send mix.",
       sampleOutput:
-        "Instacart, SMS frequency model (excerpt)\n\nRecommended cap: 4 sends/month (1.2% opt-out, under the 3.5% benchmark)\nBudget split: 3 automated triggers (cart, browse, post-purchase) + 1 broadcast/month\nProjected net revenue: ₹1.94/recipient higher than the current 6-broadcast plan after accounting for opt-out list erosion",
+        "Instacart illustration: Test four monthly sends with a 1.2% opt-out rate in the scenario. Compare expected net revenue and retention across all modeled options.",
       successCriteria: [
-        "Frequency recommendation stays at or under the 3.5% opt-out benchmark",
+        "Recommendation fits the exercise’s hypothetical 3.5% opt-out ceiling",
         "Model compares net revenue, not just gross revenue, across frequency levels",
         "Send budget prioritizes automated triggers over broadcasts",
       ],
@@ -3585,7 +3585,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         "Given a supplied onboarding quiz draft, apply the lesson's collection-workflow framework to diagnose why completion is low and rewrite the weak points.",
       companyId: "policybazaar",
       scenario:
-        "You're the CRM analyst at PolicyBazaar reviewing a nine-question insurance-recommendation quiz. Completion sits at 22%, well below the lesson's 61% benchmark.",
+        "In this simulation, you are the CRM analyst at PolicyBazaar. Only 22% of people who start a nine-question insurance recommendation quiz finish it. Find where they leave.",
       brief:
         "Audit the supplied quiz draft against the value-exchange and friction-budget rules, then rewrite the sections that are failing.",
       mode: "diagnostic",

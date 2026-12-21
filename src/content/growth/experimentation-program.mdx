@@ -11,10 +11,10 @@ In 2025, the gap between companies that experiment once a quarter and those that
 ## Quick Summary
 
 - An experimentation program is people, process, and platform, not just a testing tool.
-- 54% of companies now operate at a strategic or transformative experimentation maturity level, up from 35% in 2021, according to [Convert's 2025 CRO research](https://www.convert.com/blog/a-b-testing/ab-testing-stats/).
-- Most tests lose: Booking.com and Microsoft both report 65-85% failure rates. Volume is how you win anyway.
+- Track whether valid tests provide enough evidence to make a decision.
+- Keep useful regressions and neutral results in the archive.
 - The five gears of a mature program: intake, prioritize, power, review, and archive.
-- 58% of teams skip prioritization frameworks entirely, that single gap kills velocity more than anything else.
+- Use a shared prioritization method to decide what to test next.
 
 ## What It Actually Is
 
@@ -30,15 +30,7 @@ A useful framing: the program is what happens between tests. The test itself is 
 
 [Optimizely analyzed more than 173,000 experiments](https://www.optimizely.com/field-notes/guides/173000-experiments) across roughly 1,200 companies from 2018 to mid-2026. An experiment can include several versions of a page, so count experiments and variants separately.
 
-Yet the distribution is wildly uneven:
-
-- Only 0.2% of all websites globally use [A/B testing](/learn/growth/ab-testing) tools at all, per [Convert's 2025 research](https://www.convert.com/blog/a-b-testing/ab-testing-stats/).
-- Among the top 10,000 highest-traffic sites, 32% use experimentation platforms, proof that volume correlates with adoption.
-- 54% of companies now sit at strategic or transformative experimentation maturity in 2025, up from 35% in 2021.
-- Only 1 in 10 companies reaches true transformative maturity with genuine executive sponsorship.
-- 26% of companies strongly agree they have a senior management sponsor accountable for experimentation quality.
-
-Win rates are sobering. Microsoft reports roughly a 34% win rate across all experiments. Booking.com and Bing see failure rates of 80-85%. The implication is clear: a single test is a coin flip. A program of 50 tests a year is a compounding advantage.
+This sample describes participating companies using Optimizely’s products. For your program, count valid completed tests, inconclusive results, and decisions separately.
 
 ## How It Works / The Playbook
 
@@ -59,13 +51,13 @@ Score every hypothesis before committing engineering time. Two frameworks work w
 - **ICE:** Impact x Confidence x Ease. Fast and lightweight. Good for early-stage programs.
 - **PXL (used at CXL):** Stricter. Forces you to answer whether the change is above the fold, whether it is backed by user research, and whether similar tests have been run before. Better for mature programs.
 
-The sobering stat: [58% of teams skip prioritization frameworks entirely](https://www.convert.com/blog/a-b-testing/ab-testing-stats/). This is the single most common reason velocity collapses.
+Choose a consistent scoring method and document why each experiment matters.
 
 ### Gear 3: Power and Design
 
-Before a test launches, calculate [minimum detectable effect](/learn/cro/sample-size-math) (MDE) and required sample size. The rule of thumb: if you cannot reach statistical significance at 95% confidence within four weeks at your current traffic, do not run the test on that surface. Either increase traffic, reduce MDE expectations, or move the test to a higher-volume page.
+Before a test launches, define the [minimum detectable effect](/learn/cro/sample-size-math) and estimate the required sample. If available traffic cannot reach that sample in a useful window, choose a higher-volume surface, run longer, or plan around a larger detectable effect if it suits the decision.
 
-52% of teams skip experiment QA before launch, per Convert's research. Pre-launch checklists prevent broken implementations that waste weeks of traffic.
+Check assignment, event firing, variant layout, and guardrails before launch.
 
 ### Gear 4: Review and Ship
 
@@ -74,25 +66,25 @@ Before a test launches, calculate [minimum detectable effect](/learn/cro/sample-
   companyName="Microsoft (MSN)"
   where="MSN's home page image carousel test, comparing a 12-card control to a 16-card variant"
   why="The initial readout showed the 16-card variant losing to the 12-card control on engagement"
-  what="A pre-launch SRM check caught a bot-detection filter that had stripped users unevenly between the two arms; correcting the split flipped the read from a losing test to a winning one"
+  what="The team examined an unexpected imbalance in the observed groups after launch and diagnosed the issue before interpreting results"
   benefit="Reversed a false 'kill this test' call before shipping, so a genuinely positive carousel change was not discarded on broken data"
   timeframe="Documented in Microsoft's experimentation-platform SRM diagnostics research"
-  date="2019"
+  date="2020"
   source="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/"
 />
 
-Run a weekly experimentation council, a 30-minute meeting with a PM, an engineer, an analyst, and a designer. This group reviews queued tests, catches sample-ratio mismatches (SRM) before they happen, and approves test plans. This single ritual is the structural difference between teams running 5 tests a year and teams running 5 tests a week.
+Try a weekly review with product, engineering, analysis, and design. Review the planned split and agree who will diagnose a significant mismatch after the test starts.
 
 ### Gear 5: Readout and Archive
 
 <InAction
   concept="Tracking Learning Velocity as a Program Metric"
   companyName="Spotify"
-  where="Spotify's mobile home screen experimentation program, spanning 58 teams"
+  where="Two Spotify organizations running most of the company’s experiments"
   why="Measuring the program purely by win rate undercounted the real value of tests that killed a bad idea before it shipped"
   what="Spotify built an 'Experiments with Learning' (EwL) metric tracked alongside win rate in every archived readout, counting a test as successful if it produced decision-useful evidence, not only if it won"
-  benefit="Across 520 experiments run by 58 teams in a year, the win rate was 12% but the learning rate was 64%, roughly 5x more tests produced usable evidence than produced a shipped win"
-  timeframe="Year ending 2025"
+  benefit="Spotify reports an approximately 12% win rate and 64% learning rate in the two organizations running roughly 80% of its experiments"
+  timeframe="Published in 2025"
   date="2025"
   source="https://engineering.atspotify.com/2025/9/spotifys-experiments-with-learning-framework"
 />
@@ -155,15 +147,11 @@ Suppose your team tests two payment screens against the current checkout. That�
 
 ### Booking.com (ongoing)
 
-Booking.com runs over 25,000 experiments per year, roughly 70 per day, on an in-house platform. Their win rate is 10-20% by their own reporting. The math still works overwhelmingly in their favor: 2,500-5,000 winning tests per year, each incrementally improving conversion on one of the world's highest-volume booking funnels. The cultural rule that drives this is non-negotiable: no product surface ships without a test. Not a guideline, a rule.
-
-<Callout type="example">
-Booking.com's experimentation culture has one hard rule: no surface ships without a controlled test. That rule forces the volume. The volume, even at a 10-20% win rate, compounds into thousands of improvements per year. The tooling matters less than the mandate.
-</Callout>
+In a [2017 paper](https://arxiv.org/abs/1710.08217), Booking.com researchers describe experimentation infrastructure designed for decentralized decisions. Standardize assignment, metric definitions, and reporting so teams can run tests with a common process.
 
 ### Yelp (2025 approach)
 
-Yelp's experimentation lead Sid Arora, presenting at Test + Learn 2025, outlined their implementation principles: prioritize ease-of-use in the experimentation platform, measure only metrics that connect to commercial outcomes, align every test to company-level goals, and build [psychological safety](/learn/marketing-leadership/marketing-team-culture) so teams feel safe shipping failing tests. Yelp explicitly tracks "learning velocity" as a program metric alongside win rate.
+For a team reviewing its experimentation program, ask whether the platform is usable by test owners and whether each proposal names a business outcome. Record lessons from valid losing tests alongside winning tests.
 
 ## Common Mistakes
 
@@ -171,22 +159,36 @@ Yelp's experimentation lead Sid Arora, presenting at Test + Learn 2025, outlined
 
 **2. Optimizing micro-metrics without guardrails.** A button-color change that lifts click-through rate but drops downstream revenue is a loss disguised as a win. Every test needs a primary metric and at least one guardrail metric (revenue, retention, refund rate, or support contact rate).
 
-**3. No prioritization system.** 58% of teams have no framework for deciding which tests run first. Without scoring, the loudest voice in the room picks the next test. That is not a program, it is HiPPO-driven guessing.
+**3. No prioritization system.** Define what makes one test worth running ahead of another. Without scoring, the loudest voice in the room picks the next test. That is not a program, it is HiPPO-driven guessing.
 
-**4. Ignoring sample-ratio mismatch.** If a 50/50 split arrives at 52/48, the experiment implementation is broken. The results cannot be trusted regardless of what p-value the dashboard shows. Automate an SRM check in every readout template.
+**4. Ignoring sample-ratio mismatch.** A 52/48 result from a 50/50 allocation can arise by chance. Test whether the gap is larger than expected for the observed sample. The results cannot be trusted regardless of what p-value the dashboard shows. Automate an SRM check in every readout template.
 
 **5. No searchable archive.** Re-running experiments that were already run is the silent kill switch for any program. If your test results live in a spreadsheet nobody searches, you do not have institutional memory, you have expensive data loss.
 
-**6. Skipping QA.** 52% of teams launch tests without pre-launch QA, per Convert's data. A broken variant that never renders correctly or a tracking pixel that fires twice will corrupt every data point collected. Build a five-point QA checklist into every launch.
+**6. Skipping QA.** A broken variant that never renders correctly or a tracking pixel that fires twice will corrupt every data point collected. Build a five-point QA checklist into every launch.
 
 ## Key Takeaways
 
-- Volume beats brilliance: even the best-run programs lose 65-80% of tests, so pipeline density is the lever, not individual test quality.
+- Use valid results to inform decisions, including choices to hold or reverse a change.
 - The five gears, intake, prioritize, power, review, archive, must all work. One broken gear stalls the whole machine.
-- 58% of teams have no prioritization framework: fixing that one gap does more than any new tool.
+- Use a shared prioritization method to decide what to test next.
 - Pre-register duration and MDE before launching. Never peek. Pair every primary metric with a guardrail.
 - Archive every readout in a searchable wiki. Institutional memory is a compounding asset; re-running old tests is a compounding tax.
 - Connect test results to commercial outcomes, not vanity metrics. Teams that tie experiments to revenue move faster and get more executive sponsorship.
+
+## Frequently Asked Questions
+
+### What goes in an experiment readout?
+
+Record the hypothesis, audience, variants, allocation check, results, guardrails, and decision.
+
+### What is sample ratio mismatch?
+
+It occurs when the observed allocation differs from the planned allocation by more than you would expect from random variation.
+
+### Can a test be useful if the variant loses?
+
+Yes. A valid result can show that something hurts a guardrail, or it can rule out a benefit large enough to matter.
 
 <ResourceList resources={[
   { title: "A/B Testing Stats Every Optimizer Should Know 2025 (Convert)", url: "https://www.convert.com/blog/a-b-testing/ab-testing-stats/", type: "article", free: true },

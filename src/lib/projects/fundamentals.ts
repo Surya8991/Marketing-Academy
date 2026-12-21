@@ -1844,7 +1844,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A complete 5-stage customer journey audit matrix in Miro highlighting touchpoint stage mismatches, conversion leakages, and a post-purchase onboarding blueprint.",
       sampleOutput:
-        "SaaS Journey Audit & Gap Matrix (Worked Example: Early Slack Expansion)\n\nStage 1: Awareness (Question: 'Do I have a problem?')\n- Current Touchpoint: Blog post 'Why Team Inboxes Become Black Holes'\n- CTA: 'Read the 5 signs of communication breakdown'\n- Audit Verdict: ALIGNED. Engages reader around shared frustration without hard-pitching software.\n\nStage 2: Consideration (Question: 'What are my options?')\n- Current Touchpoint: Interactive tool 'Team Communication Time-Waste Calculator'\n- CTA: 'See how your team compares to industry benchmarks'\n- Audit Verdict: ALIGNED. Provides objective evaluation criteria.\n\nStage 3: Decision (Question: 'Why pick you specifically?')\n- Current Touchpoint: 3-minute self-guided interactive product tour + SOC2 Security Whitepaper\n- CTA: 'Create a Free Team Workspace in 60 Seconds'\n- Audit Verdict: ALIGNED. Removes friction and addresses IT compliance objections.\n\nStage 4: Retention (Question: 'Did I make the right choice?')\n- Current Touchpoint: Slackbot automated onboarding prompts driving toward the 2,000-message milestone\n- CTA: 'Invite 3 teammates to join your #general channel'\n- Audit Verdict: CRITICAL ASSET. Directly drives team activation to the 93% retention threshold.\n\nStage 5: Advocacy (Question: 'Who else should know about this?')\n- Current Touchpoint: 'Share your team's weekly focus stats' export graphic\n- CTA: 'Tweet your team's zero-unread celebration'\n- Audit Verdict: HIGH LEVERAGE. Loops organic advocacy back into top-of-funnel Awareness.",
+        "SaaS Journey Audit & Gap Matrix (Worked Example: Early Slack Expansion)\n\nStage 1: Awareness (Question: 'Do I have a problem?')\n- Current Touchpoint: Blog post 'Why Team Inboxes Become Black Holes'\n- CTA: 'Read the 5 signs of communication breakdown'\n- Audit Verdict: ALIGNED. Engages reader around shared frustration without hard-pitching software.\n\nStage 2: Consideration (Question: 'What are my options?')\n- Current Touchpoint: Interactive tool 'Team Communication Time-Waste Calculator'\n- CTA: 'See how your team compares to industry benchmarks'\n- Audit Verdict: ALIGNED. Provides objective evaluation criteria.\n\nStage 3: Decision (Question: 'Why pick you specifically?')\n- Current Touchpoint: 3-minute self-guided interactive product tour + SOC2 Security Whitepaper\n- CTA: 'Create a Free Team Workspace in 60 Seconds'\n- Audit Verdict: ALIGNED. Removes friction and addresses IT compliance objections.\n\nStage 4: Retention (Question: 'Did I make the right choice?')\n- Current Touchpoint: Slackbot automated onboarding prompts driving toward the 2,000-message milestone\n- CTA: 'Invite 3 teammates to join your #general channel'\n- Audit Verdict: CRITICAL ASSET. Gives a new team a task to complete. Compare later return rates before inferring an effect.\n\nStage 5: Advocacy (Question: 'Who else should know about this?')\n- Current Touchpoint: 'Share your team's weekly focus stats' export graphic\n- CTA: 'Tweet your team's zero-unread celebration'\n- Audit Verdict: HIGH LEVERAGE. Loops organic advocacy back into top-of-funnel Awareness.",
       successCriteria: [
         "Accurately classifies touchpoints into the 5 core journey stages",
         "Identifies stage-mismatched CTAs that push premature purchase commitments",
@@ -1923,9 +1923,9 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
                 "Lacks credibility and objective evaluation heuristics, destroying trust during the buyer's critical research phase",
               severity: "critical",
               whyItMatters:
-                "Buyers do 57-70% of research independently; one-sided 'all-green vs all-red' matrices are dismissed as biased propaganda, pushing buyers back to Reddit and third-party review sites.",
+                "Buyers can compare offers independently. A table that awards every advantage to your own product gives them little reason to trust your conclusions.",
               lessonRef:
-                "Why the Customer Journey Exists: Buyers do 57-70% of their research before ever contacting a company; they read reviews and check comparisons",
+                "Why the Customer Journey Exists: How buyers use reviews and comparisons before contacting a company",
               owner: "you",
             },
           ],
@@ -2683,7 +2683,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
               defect: "Opens with a product spec (acetate, hinges, coating) instead of a scroll-stopping hook",
               severity: "critical",
               whyItMatters:
-                "Cold audiences see about 1.7 seconds of a scrolling feed before moving on; specs don't interrupt anything, they only make sense to someone already paying attention.",
+                "Test whether the opening gives a new audience a reason to pay attention before you introduce detailed specifications.",
               lessonRef: "the-four-stages-explained-simply",
               owner: "you",
             },
@@ -3448,7 +3448,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           concept: "Competitors: who else is fighting for the same buyer",
           lessonAnchor: "why-it-matters",
           theoryRecap:
-            "The lesson cites Crayon's 2025 finding that 44% of companies have zero visibility into what competitors are doing, while sales teams with strong competitive intelligence are 108% more likely to report positive revenue impact — Competitors is not a step to skip.",
+            "The lesson cites Crayon's 2025 finding that 44% of companies lack competitor visibility in their CRM — Competitors is not a step to skip.",
           question: "Who is actually competing for MVMT's style-first buyer in this category, and where are the gaps?",
           toolName: "Google Docs",
           where: "Same doc, Competitors section.",
@@ -4071,7 +4071,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           concept: "Sell the Problem First, the Product Second",
           lessonAnchor: "step-5-sell-the-problem-first-the-product-second",
           theoryRecap:
-            "In a category-design motion, roughly the first 60% of a sales conversation is spent getting the prospect to agree the old category is broken, before a single product screen shows.",
+            "Start by confirming how buyers describe the problem and what they use to solve it. Show the product when you can connect the demo to a need they recognize.",
           question:
             "If a sales rep opens a call about this new capability, what should the first three minutes of the conversation cover before the product ever comes up?",
           toolName: "Google Docs",
@@ -4445,7 +4445,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           concept: "Sequencing GTM Phase 1 through Phase 3",
           lessonAnchor: "gtm-sequencing-what-to-do-first",
           theoryRecap:
-            "The correct GTM order is Phase 1 (founder/team closes 10 deals themselves to learn objections), Phase 2 (prove one channel to repeatable CAC), Phase 3 (hire and scale the proven motion). Skipping ahead is the #1 GTM killer.",
+            "Use the three phases in this exercise to audit the rollout: learn from early customer conversations and sales, test one acquisition channel, then hire and expand after results repeat.",
           question:
             "The rollout log shows 4 SDR hires and a global content push launching the same month the beta ended, with zero paying customers closed yet. Which phase did the team skip?",
           toolName: "Google Sheets",
@@ -4458,9 +4458,9 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "Action -> Should be Phase -> Actually happened\nBeta ends, 0 paying customers -> n/a -> Month 1\n4 SDRs hired -> Phase 3 -> Month 1 (violation, 0 paying customers)\nGlobal content push across 6 markets -> Phase 2/3 -> Month 1 (violation, no proven channel yet)\nFirst paying customer closes -> Phase 1 -> Month 2 (should have been first)",
-          healthy: "Phase 3 actions (hiring, scaling) only appear in the log after Phase 1 (10 deals) and Phase 2 (one proven channel) are already checked off.",
+          healthy: "The rollout log shows what the team learned from early customers and evidence of repeatable channel performance before hiring or expanding into new markets.",
           unhealthy: "Hiring and multi-market spend appearing in the same month as the very first paying customer.",
-          interpret: "When Phase 3 actions precede Phase 1 completion, the team is scaling a motion nobody has proven yet, exactly the pattern the lesson calls the #1 GTM killer.",
+          interpret: "Hiring and expanding before the team has tested a repeatable acquisition route increase spending while basic assumptions about buyers and the channel are still unsettled.",
           soWhat: [
             { symptom: "SDRs hired before any deal has closed", action: "Pause hiring, redirect the SDR budget to founder-led sales for 60 days", effort: "half day" },
           ],
@@ -4897,7 +4897,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
       objective: "Diagnose whether a marketing org's dashboard shows lead-gen theatre, then run two budget-split scenarios (30/70 vs 60/40 demand-gen/lead-gen) head-to-head against the company's actual maturity stage and pick a defensible split.",
       companyId: "care-com",
       scenario: "Care.com's marketing dashboard has tracked the same five metrics for two years: MQLs, cost per lead, form conversion rate, SQL conversion rate, and lead-to-customer velocity. Nothing tracks pipeline influence or share of voice.",
-      brief: "First diagnose whether this dashboard signals lead-gen theatre. Then run the 30/70 early-stage split against the 60/40 Binet & Field split for a company at Care.com's stage, and recommend one with a stated reason.",
+      brief: "Diagnose whether the dashboard overweights lead volume. Compare 30/70 and 60/40 as hypothetical allocations.",
       mode: "diagnostic",
       conceptsCovered: ["Diagnosing whether an org is stuck in lead-gen theatre", "Deciding a defensible demand-gen/lead-gen budget split"],
       steps: [
@@ -4928,7 +4928,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
           stepId: "demand-gen-vs-lead-gen-budget-split-headtohead-step-2",
           concept: "Deciding a defensible demand-gen/lead-gen budget split",
           lessonAnchor: "why-this-matters-strategically",
-          theoryRecap: "Early-stage companies often start 30/70 (demand/lead) because they need immediate pipeline. LinkedIn's 2024 B2B Marketing Benchmark Report backs Binet & Field's 60/40 split favoring demand gen for established, competitive markets.",
+          theoryRecap: "Compare different allocations as scenarios. Use pipeline needs, time horizon and the buyer decisions the current budget underserves.",
           question: "Care.com is an established marketplace, not an early-stage startup, competing in a crowded caregiving category. Run 30/70 head-to-head against 60/40 for this specific stage and pick one.",
           toolName: "HubSpot Marketing Hub",
           where: "A campaign-attribution comparison view, one saved view per budget scenario.",
@@ -4938,7 +4938,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
             "Compare against Care.com's actual stage: established, competitive, not needing emergency pipeline.",
             "Pick the scenario that matches stage, not the one with the bigger near-term MQL number.",
           ],
-          outputSample: "SCENARIO COMPARISON\n\nA) 30/70: Higher near-term MQL volume, but zero investment in category share-of-voice against competing caregiver marketplaces.\nB) 60/40: Lower near-term MQL count, but builds branded search and category authority in a market Care.com already competes hard in.\n\nDecision: B (60/40). Care.com isn't chasing first pipeline like an early-stage startup, it's defending and growing share in a crowded category, which is exactly the Binet & Field 60/40 use case.",
+          outputSample: "A 30/70 scenario gives more budget to lead capture, while a 60/40 scenario gives more budget to demand building. Pick the option that addresses the diagnosed constraint.",
           healthy: "The split decision is anchored to the company's actual maturity stage, not copied from whichever ratio sounds more 'balanced.'",
           unhealthy: "Defaulting to 30/70 forever because it produces a bigger MQL number this quarter, even after the company has outgrown the early-stage pipeline emergency that justified it.",
           interpret: "The right split is a function of stage and competitive pressure, not a fixed rule applied the same way at every company size.",

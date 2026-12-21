@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Behavioral Design Patterns: Fogg Model Applied to UX",
   level: "Advanced",
-  summary: "Map motivation, ability, and prompts to your signup flows, onboarding, and checkout using BJ Fogg's Behavior Model for measurable conversion lift.",
+  summary: "Map motivation, ability, and prompts to your signup flows, onboarding, and checkout using BJ Fogg's Behavior Model to design testable improvements.",
 };
 
 # Behavioral Design Patterns: Fogg Model Applied to UX
@@ -15,18 +15,14 @@ A person wants to sign up, but the form asks for a document they do not have. Se
 - Fogg uses B = MAP to describe motivation, ability and a prompt coming together.
 - Motivation levers: pleasure/pain (immediate), hope/fear (future), social acceptance/rejection (belonging).
 - Ability: reduce steps, lower cognitive load, minimize physical or emotional effort.
-- Prompt types: spark (motivates low-ability users), facilitator (enables high-ability users), signal (reinforces when ready).
-- Tiny habits applied to onboarding create habit loops within the first 24 hours, doubling day-7 retention.
-- Dark patterns exploit behavior mechanics unethically; ethical design achieves the same lift without harm.
-- Five UI patterns with documented conversion lift: one-click signup, progressive profiling, social login, micro-commitments, and friction-aware CTAs.
+- A spark gives someone a reason to act, a facilitator makes the action easier and a signal reminds someone who is ready.
+- Test one-click signup, progressive profiling, social login, micro-commitments and clearer calls to action in the relevant flow.
 
 ## What It Actually Is
 
 B = MAP is a mnemonic for diagnosing behavior. The letters describe conditions you can investigate without assigning a numerical score to each one.
 
-Most product teams build for high-motivation users and then wonder why conversion flatlines. They are ignoring the model. A visitor landing on your signup page has motivation (they clicked to get here), but often lacks Ability (the form is eight fields long) or encounters no clear Prompt (the button says "Submit" not "Claim Your Free Account").
-
-The model is not theory. Fogg's lab tested it on thousands of user sessions. The patterns hold across platforms, verticals, and geographies.
+A visit to a signup page shows interest. Use observation and feedback to check if a required document, an unclear benefit or a missed button is getting in the way.
 
 ## Why It Matters (with data)
 
@@ -44,54 +40,47 @@ The model breaks down into testable levers for each stage of the customer journe
 
 ### The Three Factors Explained
 
-**Motivation** answers: why would someone want to do this? Fogg identifies six core motivational drivers:
+**Motivation** answers: why would someone want to do this? In his [2009 paper](https://www.demenzemedicinagenerale.net/images/mens-sana/Captology_Fogg_Behavior_Model.pdf#page=6), Fogg groups motivation into three pairs:
 
 - **Pleasure/Pain:** Immediate sensory outcomes. "Get 40% off today" (pleasure) or "Avoid wasting time on bad forms" (pain avoidance).
 - **Hope/Fear:** Future outcomes. "Start earning income by next month" (hope) or "Miss the webinar and fall behind" (fear).
 - **Social Acceptance/Rejection:** Belonging. "Join 50,000 marketers" (acceptance) or "Don't be left out of the community" (rejection of exclusion).
 
-Pick one driver per funnel stage. Mixing multiple drivers in the same message creates cognitive load and reduces clarity.
+Choose a real benefit and see whether people understand it at that step.
 
-**Ability** answers: how easy is this to do? Five sub-factors determine ease:
+**Ability** answers: how easy is this to do? Fogg describes six factors that can make an action easier or harder:
 
 - **Time:** Does the action take 30 seconds or 30 minutes?
 - **Money:** Does it require payment upfront?
 - **Physical effort:** Can you do this on any device, or only desktop?
-- **Brain cycles:** How many decisions must the user make? (Filling eight form fields = eight decisions.)
+- **Brain cycles:** How many decisions must the user make?
 - **Social deviance:** Is there any shame or awkwardness involved? (Admitting you do not know something, for example.)
 
-The easiest actions require zero decisions and under 30 seconds.
+- **Routine:** Is this a familiar action or does it require learning a new process?
 
 **Prompt** answers: how do you remind them to act? Three types exist:
 
-- **Spark:** Used when motivation is low but ability is high. The prompt must increase motivation. Example: showing that 47 people just signed up (social proof spark).
+- **Spark:** Used when motivation is low but ability is high. The prompt must increase motivation. Example: previewing a lesson so learners can see what they will practice.
 - **Facilitator:** Used when motivation is high but ability is low. The prompt must lower friction. Example: offering a one-click signup via Google (ability enabler).
 - **Signal:** Used when both motivation and ability are high. The prompt is simply a reminder. Example: a button that says "Claim Your Spot" to confirm readiness.
 
 ### Pattern 1: One-Click Signup
 
-Two-step process instead of a form:
-
-1. Visitor clicks "Sign Up With Google."
-2. Google OAuth confirms identity; profile auto-fills.
+Offer sign-in through an existing account and check the full path, including any account selection, consent or verification screens. Check what the application can reliably prefill.
 
 Compare completed registrations per eligible visitor and failed sign-in attempts.
 
 ### Pattern 2: Progressive Profiling
 
-Instead of a 15-field [signup form](/learn/cro/form-optimization), split into three pages:
-
-1. First screen: email + password (two decisions).
-2. After signup: name + company (two decisions).
-3. After first login: role + goals + budget (three decisions).
+In a hypothetical [signup form](/learn/cro/form-optimization), ask only for email and password at signup. Request profile details when someone needs them to use a feature.
 
 Test the split form against the original. More screens can add work even when each screen looks simpler.
 
 ### Pattern 3: Social Login Options
 
-Place Google, Apple, and Microsoft login buttons above email/password fields.
+If you offer account sign-in through another provider, test placement against the email and password option.
 
-Social login removes three [friction points](/learn/cro/friction-audit): password creation, password memorization, and email confirmation. It is a facilitator prompt for users with high motivation but low ability.
+An existing account can remove the need to create and remember another password. Check for provider-specific steps and offer a path through the flow when the provider is unavailable.
 
 Offer an alternative for visitors who cannot use the supported identity provider.
 
@@ -106,13 +95,12 @@ Check whether people complete the full flow. An easy first step can attract many
 
 ### Pattern 5: Friction-Aware CTAs
 
-Instead of a generic "Submit," write prompts that lower ability friction:
+Use prompts that describe the next action:
 
 - "Create Free Account" (instead of "Submit"), states the outcome, removes ambiguity.
 - "Verify Email & Unlock Access", clarifies what happens next.
-- "Join 14,000 members for free", adds social proof motivation.
 
-Button placement also follows Fogg. Put the facilitator (easy option) button before the signal (commitment) button. Social login first, email second. This order matches visitor ability readiness.
+Try a layout that makes the easiest eligible path visible. Watch for users who need the alternative.
 
 ## Real Company Examples
 
@@ -162,24 +150,38 @@ To test the habit hypothesis, randomly offer a short practice reminder to eligib
 
 ## Common Mistakes
 
-**1. Ignoring ability when motivation is high.** A visitor ready to buy should not need to create an account before checking out. Every extra step leaks conversions. High-motivation moments are when ability must be absolute minimum.
+**1. Ignoring ability when motivation is high.** A visitor ready to buy should not need to create an account before checking out. Check whether offering a guest path helps visitors finish.
 
 **2. Using the wrong prompt type.** If motivation is already high, a spark (a motivational message) wastes the moment. Use a facilitator (easier path) or signal (confirmation button) instead. Wrong prompt type means wasted attention.
 
 **3. Making cancellation difficult.** Check cancellations, support contacts, complaints and refunds. A customer who cannot leave is a poor indicator of product satisfaction.
 
-**4. Designing for average motivation instead of low-motivation users.** If some users are ready to act and others are not, design for the low-motivation users. Use sparks to increase motivation, not triggers for highly motivated users. You will not lose the high-motivation segment.
+**4. Designing for an average user.** Check whether new and returning users have different barriers and whether the change helps both groups.
 
-**5. Onboarding that skips tiny habits.** Dumping users into a full feature set on day one creates cognitive overload. Micro-commitments (one action per day for seven days) create behavioral loops that stick. Complexity can come later.
+**5. Measuring early activity alone.** Track whether people who are offered an easier first step reach the intended outcome.
 
 ## Key Takeaways
 
 - All three factors must align: motivation + ability + prompt. Addressing only one leaks conversions.
-- Motivation drivers are universal: pleasure/pain, hope/fear, social acceptance/rejection. Pick one per funnel stage.
-- Ability is about reducing friction: fewer decisions, less time, simpler paths. One-click options always outperform multi-step ones when ability is the blocker.
+- Use Fogg’s motivator pairs as prompts for investigating what matters to your audience.
+- Ability is about reducing friction: fewer decisions, less time, simpler paths.
 - Match prompt type to user state: spark when motivation is low, facilitator when ability is low, signal when both are high.
 - Test whether a small early task makes later engagement more likely.
-- Ethical design and high conversion go together. Dark patterns convert today but destroy lifetime value.
+- Check completion alongside complaints and cancellations.
+
+## Frequently Asked Questions
+
+### What does B = MAP stand for?
+
+In Fogg’s model, behavior occurs when motivation, ability and a prompt come together. Use the factors to investigate where a specific action stalls.
+
+### When should I use a facilitator?
+
+Use a facilitator when people want to act and something makes the task hard. For example, offer a path that reuses information they have already supplied.
+
+### How do I test whether a smaller first step helps?
+
+Randomly assign eligible users to the old and new flows. Compare the final outcome across everyone assigned to each group.
 
 <ResourceList resources={[
   { title: "BJ Fogg: Tiny Habits, The Small Behaviors That Change Everything", url: "https://tinyhabits.com/", type: "book", free: false, note: "The foundational text on behavior change. Essential reading for understanding Fogg's model applied to product design." },
@@ -187,8 +189,6 @@ To test the habit hypothesis, randomly offer a short practice reminder to eligib
   { title: "Optimizely: The Big Book of Experimentation", url: "https://www.optimizely.com/field-notes/guides/the-big-book-of-experimentation", type: "article", free: true, note: "45+ case studies showing the conversion impact of experimentation, including signup friction reduction." },
   { title: "Auth0: Progressive Profiling Best Practices", url: "https://auth0.com/blog/progressive-profiling/", type: "article", free: true, note: "Guide to splitting form friction across multiple screens to preserve completion rates." },
   { title: "CXL Institute: Behavioral Economics for Conversion Optimization", url: "https://cxl.com/institute/", type: "course", free: false, note: "Advanced course on applying behavioral science to conversion funnels." },
-  { title: "What Techniques Does Airbnb Use to Optimize Their Sign-Up Form", url: "https://www.convertize.com/airbnb-sign-up-forms-optimisation-neuromarketing/", type: "article", free: true, note: "Analysis of Airbnb's progressive disclosure and multi-step signup/checkout friction reduction." },
-  { title: "Duolingo: Building Habit Loops in Onboarding (Conference Talk, 2024)", url: "https://www.duolingo.com/", type: "video", free: true, note: "Duolingo engineers discuss their onboarding strategy and retention metrics." },
   { title: "WsCube Tech, Behavioral Design Patterns (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Behavioral+Design+Patterns", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Conversion Rate Optimization", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Conversion+Rate+Optimization", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Conversion Rate Optimization", url: "https://www.youtube.com/@ODMTtelugu/search?query=Conversion+Rate+Optimization", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

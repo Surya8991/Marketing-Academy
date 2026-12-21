@@ -1,49 +1,48 @@
 export const lessonMeta = {
   title: "Bluesky and the Open Social Web",
   level: "Advanced",
-  summary: "How the AT Protocol rewrites social distribution rules, and what marketers must do differently on a platform with 40+ million users and zero paid ads.",
+  summary: "Learn how AT Protocol works and plan an organic Bluesky presence around identity, custom feeds and useful conversation.",
 };
 
 # Bluesky and the Open Social Web
 
-Bluesky crossed 40 million registered users in late 2025 after a 302% growth surge in just over a year, and it operates on fundamentally different rules than any platform you have managed before. There are no paid ads, no central algorithm, and no single company controlling who sees your content, which means organic skill is the only lever that works.
+Bluesky combines social posting with a choice of feeds. For marketers, that means learning how people find conversations in the app and identifying where your team can contribute.
 
 ## Quick Summary
 
-- Bluesky is built on the AT Protocol, an open standard that lets users own their identity, followers, and data independently of any one company.
-- The platform reached 40.2 million users by November 2025, growing from 10 million in September 2024 ([Sprout Social](https://sproutsocial.com/insights/bluesky-statistics/)).
-- There are zero paid advertising options as of mid-2026. Every impression is earned through content, community, or feed placement.
-- Distribution runs through 50,000+ community-built custom feeds instead of a single [algorithmic timeline](/learn/social/algorithm-basics).
-- Early publishers report 2-10x higher engagement on Bluesky compared to platforms where they have far larger audiences (per Bluesky COO Rose Wang).
+- The AT Protocol supports portable identities. The Bluesky app gives users a choice of default and custom feeds.
+- Bluesky’s 2025 report overview says the service grew from 25 million to 41 million users during the year.
+- A domain handle can connect a profile to a brand’s website.
+- Choose relevant feeds and measure which posts, replies and links contribute to your goal.
 
 ## What It Actually Is
 
-Bluesky is a microblogging platform, short posts, replies, image attachments, links, sitting on top of the AT Protocol, an open technical standard for decentralized social networks. Think of it like email: your Gmail address moves to Fastmail without losing your contacts or history. On Bluesky, your handle, followers, and posts live in a Personal Data Server you control. You can move them between hosting providers without anyone's permission.
+[AT Protocol’s account specification](https://atproto.com/specs/account) distinguishes the persistent identity from the account hosted on a Personal Data Server, or PDS. Identities can migrate between hosts. Providers and downstream services have their own account and content policies.
 
-The practical consequence for marketers: there is no single company holding your audience hostage. Your followers belong to you, not to the platform. The tradeoff is that there is also no paid amplification infrastructure to rent your way into feeds.
+The app handles how people see posts and follow accounts. [Bluesky’s custom feed overview](https://bsky.social/about/blog/7-27-2023-custom-feeds) describes default feeds alongside optional feeds made by others.
 
 <VerticalFlow
   title="How brands reach people on Bluesky"
   icon="Share2"
   nodes={{
     "A": "Your Brand Account",
-    "B": "Domain-Verified Handle @brand.com",
-    "C": "Personal Data Server: Owned by You",
-    "D": "Post Content",
-    "E": "How Users Discover It",
-    "F": "Following Feed: Chronological",
-    "G": "Custom Feed 1: e.g. Marketing Pros",
-    "H": "Custom Feed 2: e.g. Industry Niche",
-    "I": "Custom Feed 3: e.g. Regional",
-    "J": "Reply Engagement",
-    "K": "Starter Pack Mentions",
-    "L": "New Followers Added to Your PDS"
+    "B": "Account hosted on a PDS",
+    "C": "Optional domain handle",
+    "D": "Post content",
+    "E": "Discovery surfaces",
+    "F": "Following feed",
+    "G": "Discover feed",
+    "H": "Custom feed by topic",
+    "I": "Conversation thread",
+    "J": "People may interact",
+    "K": "People may visit profile",
+    "L": "People may follow"
   }}
   decisions={["E"]}
   edges={[
     ["A","B"],
     ["B","C"],
-    ["C","D"],
+    ["B","D"],
     ["D","E"],
     ["E","F"],
     ["E","G"],
@@ -60,43 +59,21 @@ The practical consequence for marketers: there is no single company holding your
 
 ## Why It Matters (with data)
 
-Bluesky's growth in 2025 was driven by three external events: Brazil banned X in late 2024 (adding 2.6 million users in days), the US presidential election in November 2024 drove a wave from 15 million to 22.5 million users, and general X fatigue continued pushing professionals off the platform ([Sprout Social](https://sproutsocial.com/insights/bluesky-statistics/)).
+[Bluesky reported](https://bsky.social/about/blog/01-29-2026-transparency-report-overview) growing from 25 million to 41 million users in 2025. Treat this as a platform-level count and measure how many people in your own audience use a relevant feed.
 
-The numbers that matter for your planning:
-
-- **40.2 million registered users** as of November 2025, on track to exceed 42 million by early 2026.
-- **1.5 to 3 million daily active users**, representing an 8-9% DAU-to-registered ratio, comparable to early Twitter, not mature Facebook.
-- **Average session: 10 minutes 35 seconds.** Users come to participate, not scroll. This is higher than the industry average for passive-consumption apps.
-- **50,000+ custom algorithmic feeds** are live and actively used, built by independent developers via tools like SkyFeed ([Mindgruve](https://mindgruve.com/blog/strategy/bluesky-a-strategic-guide-for-brands-in-2025)).
-- **Anti-social behavior reports dropped 79%** after Bluesky shipped reply toxicity detection in 2025, making it the safest major social platform for brand adjacency.
-- **US users: 50.13%** of traffic. Japan (6.03%) and Brazil (4.06%) are the next largest markets.
-- **Demographics: 32% under 24, 26% aged 25-34.** The 18-34 cohort is the dominant group, with a strong skew toward tech, journalism, academia, and creative industries.
-
-The audience is small by Meta or TikTok standards, but it is unusually high-intent. Users opted out of algorithmically manipulated feeds and chose a platform with no ads. That self-selection creates a very different content consumption posture.
+The [2025 transparency report](https://bsky.social/about/blog/01-29-2026-transparency-report-2025) reports an approximately 79% drop in daily antisocial-behavior reports after reply toxicity detection was implemented. That measures reports submitted on Bluesky. Check moderation practices for the specific communities you plan to join.
 
 ## How It Works / The Playbook
 
-Bluesky requires a different operational model than any paid-or-organic platform you have run before. The core shift: you are mapping a feed ecosystem, not optimizing for one algorithm.
+Start by identifying how the people you want to reach discover relevant posts.
 
 ### Step 1: Establish Your Identity Layer
 
-Set your handle to `@yourbrand.com` via DNS TXT record. This is free, takes under 10 minutes, and functions as instant verification. Unverified handles starting with `@username.bsky.social` get flagged as potential impersonation by community labelers.
+Use Bluesky’s [domain-handle verification guidance](https://bsky.social/about/blog/04-21-2025-verification) to connect the account to a domain your organization controls. The same guide explains the separate verification badge.
 
 ### Step 2: Map the Custom Feed Landscape
 
-<InAction
-  concept="Mapping custom feeds before posting a single piece of content"
-  companyName="Blueland"
-  where="An Amazon-focused product line launch, early 2025"
-  why="Needed to concentrate a sub-$10,000 budget across zero-waste, gardening, and climate-journalism audiences without paying for reach"
-  what="Partnered with 211 micro-influencers (1,000-10,000 followers) whose posts fed simultaneously into Bluesky's zero-waste, gardening, and climate-journalist custom feeds instead of posting into the general timeline"
-  benefit="13x return on a spend under $10,000"
-  timeframe="early 2025"
-  date="2025"
-  source="https://www.sprinklr.com/blog/bluesky-marketing/"
-/>
-
-Before posting a single piece of content, identify which custom feeds your target audience subscribes to. Tools like SkyFeed and Blueskyfeedcreator let you browse feeds by topic and subscriber count. A 50,000-subscriber niche feed in your industry is worth more than posting into the general chronological timeline.
+Open the feed and check its description, recent posts and maintainer. Find out whether it indexes terms, uses an allowlist or follows editorial criteria. Compare the visible audience and discussion with the topic your team can serve.
 
 Key feed categories to investigate:
 - Industry-specific feeds (e.g., "Marketing Pros", "SaaS Founders", "Climate Tech")
@@ -106,86 +83,72 @@ Key feed categories to investigate:
 
 ### Step 3: Post Content That Earns Feed Inclusion
 
-<InAction
-  concept="Posting link content without algorithmic throttling"
-  companyName="Hank Green"
-  where="A direct A/B comparison of identical link-containing posts, published simultaneously on Bluesky and X"
-  why="Wanted to test whether the absence of a link-penalty algorithm actually changes distribution economics for publishers"
-  what="Posted the same outbound-link content on both platforms and compared reply and like volume"
-  benefit="Bluesky posts drew thousands of likes versus 'maybe a few dozen' for the identical post on X"
-  timeframe="2025"
-  date="2025"
-  source="https://www.sprinklr.com/blog/bluesky-marketing/"
-/>
+Read the feed’s criteria before posting. A topic feed may pick up relevant words or tags. A moderated feed may ask contributors to join a list or contact the curator.
 
-Each custom feed has curation rules: some use keyword matching, some rely on human curation, some use engagement signals. Post content that matches the explicit topic focus of your target feeds. Promotional content rarely survives curation. Educational, opinionated, or data-driven posts do.
-
-Post format performance on Bluesky (based on creator reporting):
-- **Thread posts** with genuine analysis: highest reply volume
-- **Link posts**: not throttled unlike X, strong click-through for publishers
-- **Image posts**: perform well in visual-niche feeds
-- **Promotional announcements**: significantly underperform across all feed types
+Try an original post, a reply that adds context and a link with a clear description of what the reader will find. Use tagged URLs for your own traffic analysis and judge each format against its purpose.
 
 ### Step 4: Build or Sponsor a Custom Feed
 
-Brands with developer resources can publish a custom feed as a permanent distribution channel. A feed is an opt-in subscription your audience actively chooses, not an algorithm you are competing against. There is no equivalent on Meta, TikTok, or LinkedIn. A brand-published feed covering a topic your audience cares about (not just your products) can accumulate subscribers and generate sustained reach independently of your follower count.
+A team can create a custom feed for a recurring topic and publish selection criteria. A useful feed takes ongoing maintenance. Keep the topic focused and periodically review whether its posts meet the original purpose.
 
 ### Step 5: Ship Starter Packs Strategically
 
-A starter pack is a curated one-tap follow list. When a new user joins Bluesky, they are prompted to select starter packs to bootstrap their feed. A well-named pack ("20 supply chain experts worth following", "Essential climate journalists") gets discovered in onboarding flows. Brands that appear in or sponsor useful starter packs report bulk follower gains with no paid spend.
+[Bluesky’s starter pack guide](https://bsky.social/about/blog/06-26-2024-starter-packs) describes shareable recommendations of accounts and custom feeds. Choose a useful theme for newcomers and share the link through relevant channels.
 
 ### Step 6: Invest 30 Minutes of Reply Time Per Post
 
-The default Following feed is reverse-chronological and surfaces conversation threads. A post with 50 replies and 10 likes signals more community health than a post with 200 likes and 2 replies. Plan for a team member to engage in replies for 30 minutes after every major post. This is not optional on Bluesky, it is the primary amplification mechanism.
-
-<Callout type="info">
-On Bluesky, replies are the distribution engine. A reply from a respected account in a niche can introduce your content to their entire follower graph through thread surfacing. Prioritize replying to relevant conversations before you post your own content, many brands have built audiences faster through replies than through original posts.
-</Callout>
+Set aside time to answer questions after publishing and join relevant discussions when your team can add something specific. Evaluate reply quality, visits and follows over time. Treat 30 minutes as a planning example.
 
 ## Real Company Examples
 
-### Blueland: Micro-Influencer Playbook with 13x ROI
+### Blueland: Adapting a creator approach<span id="blueland-micro-influencer-playbook-with-13x-roi" className="lesson-alias" aria-hidden="true" />
 
-Eco-cleaning brand Blueland ran a campaign in early 2025 partnering with 211 micro-influencers (accounts with 1,000-10,000 followers) to seed its Amazon product line. The total investment was under $10,000 and returned 13x ROI. The strategy worked because Bluesky's custom feeds let the brand concentrate distribution across three specific communities simultaneously: zero-waste advocates, gardening enthusiasts, and climate journalists, all subscribed to different feeds but reachable with a single content strategy. The topical self-selection of Bluesky's user base made micro-influencer targeting far more precise than equivalent spend on Instagram ([Sprinklr](https://www.sprinklr.com/blog/bluesky-marketing/)).
+[Sprinklr describes](https://www.sprinklr.com/blog/bluesky-marketing/) Blueland’s Amazon-focused micro-influencer campaign as a campaign outside Bluesky. A brand trying a similar approach on Bluesky can start by looking for creators who already answer questions in a relevant topic community and agree on the outcome to track.
 
-### Hank Green: Link Performance Without Throttling
+### Hank Green: Comparing link-post engagement<span id="hank-green-link-performance-without-throttling" className="lesson-alias" aria-hidden="true" />
 
-Creator and entrepreneur Hank Green ran a direct comparison experiment in 2025, posting identical content containing outbound links on Bluesky and on X. Link posts on Bluesky received thousands of likes; the same posts on X received "maybe a few dozen." Bluesky does not algorithmically penalize content that links outside the platform. For publishers, newsletters, and content-driven brands, this is a structural advantage that changes the economics of traffic acquisition ([Sprinklr](https://www.sprinklr.com/blog/bluesky-marketing/)).
-
-<Callout type="example">
-A UK supermarket brand tested Bluesky in late 2024 by posting recipe content tied to a "high protein" product bundle. Without any paid spend, the campaign drove 3,000 bundle purchases directly attributed to Bluesky, driven by placement in fitness and nutrition custom feeds where the content matched user intent precisely. The same content posted on their brand's X account generated negligible commercial response despite a larger follower count. Source: [Sprinklr](https://www.sprinklr.com/blog/bluesky-marketing/).
-</Callout>
+Sprinklr recounts Hank Green’s informal comparison of link posts across platforms. To learn about your own account, repeat the same idea with several topics and track clicks as well as likes. Distribution depends on the audience and the feed where a post appears.
 
 ## Common Mistakes
 
-**Cross-posting from X without adaptation.** Bluesky's culture explicitly rejects the content formats that perform on X: dunks, engagement bait, hot takes designed for quote-tweet amplification, and promotional announcements. Posts optimized for X regularly fail on Bluesky. Rewrite for substance and conversation, not for virality.
+**Cross-posting without adaptation.** Check whether your post adds something to the topic people are already discussing.
 
-**Treating the platform as an app instead of a protocol.** The strategic moat is not your follower count, it is ownership of your data and portability of your audience. Brands that only focus on the Bluesky app and ignore AT Protocol capabilities (building feeds, running labelers, hosting their own PDS) are leaving the most defensible advantages unused.
+**Assuming every user sees the same feeds.** Explore the default and custom views where your audience might find the post.
 
-**Skipping domain verification.** Operating as `@brandname.bsky.social` instead of `@brandname.com` creates impersonation risk. Community-run labelers on Bluesky flag unverified brand-name handles. DNS verification takes 10 minutes and costs nothing.
+**Skipping the identity check.** For an official brand account, connect the domain when you can and link the account from your website.
 
-**Optimizing for post frequency over reply quality.** High-volume posting without community engagement signals spam behavior to the feed curation algorithms. One post that generates 20 replies outperforms 10 posts that generate zero replies.
-
-**Measuring success with vanity metrics.** Follower counts on Bluesky are less meaningful than feed inclusion rates and reply engagement. A brand with 2,000 followers included in a 40,000-subscriber niche feed is reaching more relevant people than a brand with 20,000 followers posting into the chronological void.
+**Equating replies or follower totals with reach.** Measure the outcome you can observe, such as qualified link visits or recurring participation.
 
 ## Key Takeaways
 
-- Bluesky is a protocol with an app on top. Brands that learn AT Protocol build distribution infrastructure that no platform policy change can erase.
-- Custom feeds replace the single algorithm. Mapping feed ecosystems is the new keyword research, do it before you write a single post.
-- The platform has zero paid ads. Every impression is earned through content quality, community engagement, or feed placement strategy.
-- Session length (10 min 35 sec) and engagement rates (2-10x vs. comparable platforms) confirm Bluesky users are high-intent and participatory, not passive scrollers.
-- Domain-verified handles are free and take 10 minutes. There is no valid reason to run an unverified brand account.
-- Replies are the primary amplification mechanism. Budget 30 minutes of reply time per post and treat incoming replies as the main distribution event, not an afterthought.
+- AT Protocol supports identity migration between hosts.
+- Bluesky users can choose among default and custom feeds.
+- Use a domain handle and link to the profile from your official site.
+- Track the traffic and conversations your team can observe.
+
+## Frequently Asked Questions
+
+### How do people find posts on Bluesky?
+
+They can use Following, Discover, custom feeds, search and conversation threads. The same post may reach different people depending on where it appears.
+
+### What does a custom domain handle show?
+
+It links a Bluesky account’s handle to a domain the account owner controls. Bluesky also offers a separate verification badge.
+
+### What is a starter pack?
+
+A starter pack is a shareable set of recommended accounts and custom feeds. It helps new members find people and topics to follow.
+
 
 <ResourceList resources={[
   { title: "Bluesky 2025 Transparency Report", url: "https://bsky.social/about/blog/01-29-2026-transparency-report-2025", type: "article", free: true },
   { title: "AT Protocol Documentation", url: "https://atproto.com/", type: "docs", free: true },
-  { title: "Sprout Social - Bluesky Growth Statistics 2025", url: "https://sproutsocial.com/insights/bluesky-statistics/", type: "article", free: true },
-  { title: "Sprout Social - Complete Bluesky Brand Strategy Guide", url: "https://sproutsocial.com/insights/bluesky-strategy/", type: "article", free: true },
-  { title: "Mindgruve - Bluesky Strategic Guide for Brands 2025", url: "https://mindgruve.com/blog/strategy/bluesky-a-strategic-guide-for-brands-in-2025", type: "article", free: true },
-  { title: "Sprinklr - Bluesky Marketing Strategies and Case Studies", url: "https://www.sprinklr.com/blog/bluesky-marketing/", type: "article", free: true },
-  { title: "SkyFeed - Custom Feed Builder for Bluesky", url: "https://skyfeed.app/", type: "tool", free: true },
-  { title: "Sprout Social - Bluesky Marketing Strategy Guide for Brands", url: "https://sproutsocial.com/insights/bluesky-strategy/", type: "article", free: true },
+  { title: "Bluesky’s 2025 transparency overview", url: "https://bsky.social/about/blog/01-29-2026-transparency-report-overview", type: "article", free: true },
+  { title: "Bluesky starter packs", url: "https://bsky.social/about/blog/06-26-2024-starter-packs", type: "docs", free: true },
+  { title: "Bluesky verification and domain handles", url: "https://bsky.social/about/blog/04-21-2025-verification", type: "docs", free: true },
+  { title: "Bluesky custom feed overview", url: "https://bsky.social/about/blog/7-27-2023-custom-feeds", type: "docs", free: true },
+  { title: "Sprinklr: Bluesky marketing examples", url: "https://www.sprinklr.com/blog/bluesky-marketing/", type: "article", free: true },
   { title: "WsCube Tech, Bluesky & the Open Social Web (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Bluesky+%26+the+Open+Social+Web", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Social Media Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Social+Media+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Social Media Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=Social+Media+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

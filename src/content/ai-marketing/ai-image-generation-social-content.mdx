@@ -11,14 +11,14 @@ export const lessonMeta = {
 
 ## The Problem Nobody Warns You About
 
-Every AI image tool in 2026 can produce a beautiful, on-brand graphic. What they still cannot reliably do is spell every word correctly. Even the best text-rendering models run roughly 94-96% character accuracy, which means a slide with 60 words of on-image text should be expected to contain 2-4 wrong characters somewhere.
+[OpenAI’s image generation guide](https://developers.openai.com/api/docs/guides/image-generation) notes that image models can still struggle with precise text placement and clarity. Proofread any generated copy and use editable text when exact wording matters.
 
 This single fact should drive most of your workflow decisions: which tool you pick for which job, how much text you put on one image, and how you fix an error once you see it. Treat a repair pass as a mandatory step, not an occasional annoyance.
 
 ## Quick Summary
 
 - Different jobs need different tools, a dense multi-slide carousel with lots of copy is a different job than a single quote card, and picking the wrong tool for the job is the most common workflow mistake
-- Cap any single image at roughly 60-80 words of on-image text, beyond that both layout coherence and text accuracy degrade
+- Use editable text layers for dense layouts, dates, and disclaimers.
 - Never reroll a good layout to fix one wrong word, use a targeted single-element edit instead
 - A locked, verbatim-reused style block is what makes a multi-slide series look like one coherent brand instead of a dozen separate experiments
 - Quote every exact string in a prompt rather than describing content abstractly, this is the single biggest lever on text accuracy
@@ -29,14 +29,14 @@ This single fact should drive most of your workflow decisions: which tool you pi
 
 | Job | Best fit | Why |
 |---|---|---|
-| Dense multi-slide carousel with lots of copy | A tool that outputs real HTML/CSS (e.g., Google Stitch) | Text renders as literal DOM text, eliminating spelling risk entirely, and a linked design-system file locks the palette across every generation |
-| Text-heavy single infographic (60-100 words) | A high-quality text-rendering image model (e.g., GPT Image 2) at high quality settings | Best-in-class 2026 text rendering for dense single images |
-| Hero image or quote card (under 50 words) | A high-polish visual model (e.g., Gemini/Nano Banana Pro) at 4K | Best visual polish, and higher resolution materially improves small-text legibility |
+| Dense multi-slide carousel with lots of copy | A layout tool with editable text or [HTML/CSS output](https://blog.google/innovation-and-ai/products/io-2025-tools-to-try-globally/) | You can proofread and change copy directly while preserving palette and type styles |
+| Text-heavy single infographic (60-100 words) | A high-quality text-rendering image model (e.g., GPT Image 2) at high quality settings | Check the result and keep a text layer for copy that must be exact |
+| Hero image or quote card (under 50 words) | A high-polish visual model (e.g., Gemini/Nano Banana Pro) at 4K | Check legibility at the actual display size and add exact copy in editing |
 | Whole carousel, moderate text per slide | A model that accepts multiple reference images per generation | Can produce several consistent images from one style reference |
 | Fixing one wrong word | A targeted edit turn in the same conversation | Preserves a good layout instead of gambling on a full reroll |
 
 <Callout type="warning">
-**Never reroll a good layout to fix a small text error.** A full reroll regenerates the entire image, risking a worse layout to fix one wrong character. Instead, use a targeted edit instruction in the same session: "change only the word 'indexation' to 'indexing,' keep the layout, palette, icons, and all other text identical." This preserves everything that was already working.
+**Never reroll a good layout to fix a small text error.** A full reroll regenerates the entire image, risking a worse layout to fix one wrong character. Instead, use a targeted edit instruction in the same session: "change only the word 'indexation' to 'indexing,' keep the layout, palette, icons, and all other text identical." Check the edited image for unintended changes.
 </Callout>
 
 ## The Frozen Style Block: The Single Biggest Consistency Lever
@@ -46,51 +46,38 @@ This single fact should drive most of your workflow decisions: which tool you pi
   companyName="Nearmap"
   where="A company-wide global rebrand rolled out through Canva Enterprise's Brand Kit and Brand Templates"
   why="A geospatial-imagery company needed every new design, from sales decks to social assets, to reflect an approved rebrand instantly instead of waiting on manual design review each time"
-  what="Centralized 25 Brand Templates and 150 brand assets in one Brand Kit so every team applied the same locked colors, fonts, and logos automatically at the moment of creation, the same 'freeze it once, reuse it verbatim' principle this lesson applies to AI image prompts"
+  what="Used Brand Kit and templates to reuse brand assets and Resize and Magic Switch to adapt designs."
   benefit="Cut design feedback loops from up to 2 hours down to near-zero (a 95% reduction) while scaling to 2,000+ on-brand designs in 12 months"
-  timeframe="across a 12-month global rebrand"
-  date="2026"
+  timeframe="design production reported over 12 months"
   source="https://www.canva.com/case-studies/nearmap/"
 />
 
-The most reliable way to make a multi-image series look like one coherent brand rather than a set of one-off experiments is a locked, verbatim style block pasted into every single prompt, never paraphrased or "improved" between generations.
+Reuse the same style block as a starting point for a coherent series. Compare each result with an approved design before publishing.
 
 A well-built style block specifies, in order: the overall visual style and mood, the exact [color palette](/learn/brand-strategy/visual-identity) with hex codes and a specific role for each color, the typography approach, the icon style, and explicit constraints (no photography, no gradients, no drop shadows, whatever the brand's specific exclusions are). Copy-pasting this block verbatim, rather than re-describing it in slightly different words each time, is what actually holds a series together.
 
 <Callout type="example">
-**Worked example of a style block excerpt**: "Canvas: near-black navy background. Card surfaces use a slightly lighter navy with a thin slate border and rounded corners. Primary text is off-white, muted text is slate grey. Each accent color is used only for its assigned step, step one lime green, step two electric blue, step three violet, use no other colors. Typography: geometric sans-serif throughout, title bold and large, body text regular with a maximum word count per line to prevent wrapping." Reusing this exact block across ten generations produces a coherent series; rewriting it fresh each time introduces drift.
+**Worked example of a style block excerpt**: "Canvas: near-black navy background. Card surfaces use a slightly lighter navy with a thin slate border and rounded corners. Primary text is off-white, muted text is slate grey. Each accent color is used only for its assigned step, step one lime green, step two electric blue, step three violet, use no other colors. Typography: geometric sans-serif throughout, title bold and large, body text regular with a maximum word count per line to prevent wrapping." Use the block as a consistent reference and compare each output with the approved example.
 </Callout>
 
 ## Prompt Anatomy: The Order That Works
-
-<InAction
-  concept="Quoting exact strings to control on-image text accuracy"
-  companyName="OpenAI"
-  where="The GPT Image 2 model release, positioned for text-heavy marketing graphics"
-  why="Earlier text-rendering models left marketers proofreading every headline and disclaimer line by hand, which is exactly the repair-pass tax this lesson's opening section describes"
-  what="Shipped a materially strengthened text-rendering pipeline for multi-line headlines, mixed-language layouts, and small disclaimer text, aimed squarely at the on-image-copy accuracy problem"
-  benefit="Roughly 95%+ first-attempt text accuracy on multi-line English headlines and disclaimer text on launch benchmarks, up from the 94-96% character-level baseline this lesson opens with"
-  timeframe="at model launch"
-  date="2026-04-21"
-  source="https://pixverse.ai/en/blog/gpt-image-2-review-and-prompt-guide"
-/>
 
 A prompt for a branded social graphic performs best in a consistent order: format and canvas size first, then the style block, then a layout skeleton describing zones as percentages of canvas height (not vague terms like "top area"), then the exact text strings in quotation marks, then a single icon specification sentence covering all icons at once, then any remaining constraints.
 
 **Five rules that carry most of the quality:**
 
-1. **Quote every exact string.** Never write "add a title," write the actual title text in quotation marks. This is the single biggest lever on text accuracy, since the model renders exactly what's quoted rather than paraphrasing a description.
-2. **State the item count twice and pre-label it.** "Exactly 3 cards, numbered 01, 02, 03" fixes the common wrong-item-count failure mode far more reliably than just describing "a few cards."
+1. **Provide exact text.** Put each intended line in quotation marks and compare the generated text with the original.
+2. **State the item count.** List three cards explicitly if you need three. Verify the count after generation.
 3. **Give one global icon instruction** covering every icon in the image at once ("all icons in an identical flat line style, 2px stroke, no fill"), rather than describing each icon separately, which tends to produce visually inconsistent icon styles.
-4. **State a word budget out loud.** "Maximum 9 words per line, single line, never wrapping" prevents text overflow and clipping.
-5. **Generate at 2x resolution and downscale for export.** Rendering larger than the final export size and downscaling is the easiest single fix for crisp small text.
+4. **Set a text budget.** Keep labels short and ensure they fit at the intended display size.
+5. **Inspect the export at display size.** If the words are hard to read, place them in an editable text layer.
 
 ## Series Consistency: How to Make 10 Images Look Like One Brand
 
 1. Perfect the first image in a series before moving on, iterate on it specifically until it's exactly right.
 2. Freeze the style block as literal, unchanging boilerplate for every subsequent generation.
-3. Attach the approved first image as a reference image on every following generation, most current tools accept multiple reference images per request.
-4. Change only the content block (the specific text and icons) between images, everything else, layout, palette, typography, stays locked.
+3. If the tool supports style references, attach one approved image. [Midjourney documents how to adjust style influence](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
+4. Change the content block first, then check the generated layout, palette and typography for drift.
 5. Never re-describe the style in new words for a later image in the same series, copy-paste the original style block verbatim every time.
 
 ## Common Failure Modes and Fixes
@@ -101,7 +88,7 @@ A prompt for a branded social graphic performs best in a consistent order: forma
 | Wrong number of items rendered | State the count twice and pre-label each item explicitly |
 | Inconsistent icon styles across a series | One global icon instruction covering all icons, explicitly stating "identical style and stroke weight" |
 | Text overflowing or getting clipped | Explicit word-per-line budget, single-line constraint, and a stated safe margin from the canvas edge |
-| Visual drift across a multi-image series | Attach the first approved image as a reference on every later generation, reuse the style block verbatim |
+| Visual drift across a multi-image series | Reuse the approved style block and, where supported, a reference image. Compare each output with the approved example. |
 | One accent color bleeding into unrelated elements | Assign every color a specific, named role, then explicitly state "use no other colors" |
 
 <Callout type="info">
@@ -114,13 +101,13 @@ Write and lock the actual post copy before generating any image. The image exist
 
 ## The One-Line Takeaway
 
-**AI-generated text on an image is rendered, not typeset, so plan for a 2-4 character error rate on any 60-word slide, quote every exact string in your prompts, freeze a verbatim style block across a series, and always repair with a targeted edit instead of gambling on a full reroll.**
+**Specify the wording and review the finished image. For exact text, add it in an editable layer.**
 
 ## Frequently Asked Questions
 
 ### Can AI image generators spell text correctly?
 
-Not reliably. Even the best text-rendering models run roughly 94 to 96% character accuracy, so a slide with 60 words of on-image text should be expected to contain 2 to 4 wrong characters. Treat a repair pass as a mandatory step.
+Lettering and placement can vary by prompt, model, and layout. Proofread generated text and use an editable layer when accuracy matters.
 
 ### How do I fix one wrong word in an AI image?
 
@@ -128,11 +115,11 @@ Use a targeted edit instruction in the same session, asking to change only that 
 
 ### How do I keep a series of AI images looking like one brand?
 
-Perfect the first image, then paste a frozen style block verbatim into every prompt and attach the approved first image as a reference. Change only the content block, meaning the text and icons, between images.
+Approve the first design, reuse its style instructions and attach a reference if your tool supports it. Check each result for changes to layout, palette and typography.
 
 ### How much text can I put on one AI-generated image?
 
-Cap any single image at roughly 60 to 80 words of on-image text. Beyond that, both layout coherence and text accuracy degrade, so use a tool that outputs real HTML and CSS for dense carousels.
+There is no fixed word count to rely on. Use editable text for dense layouts and inspect the finished artwork at the size viewers will see.
 
 <ResourceList resources={[
   {

@@ -1080,3 +1080,35 @@ From a Search Console coverage audit (2026-12-17, `docs/TECHNICAL_SEO_AUDIT_2026
 The lesson reader displays `lessonMeta.title`. The MDX component map hides Markdown H1s. A change to the Markdown heading alone will leave the visible title unchanged. Keep the export, any authored H1, curriculum entries, tracks and project labels consistent. An alternate listing uses the source lesson’s title.
 
 Run `node --import tsx --test tests/seo-data.test.ts tests/projects-data.test.ts` after a rename. The first checks titles. The second checks the actual heading IDs used by practice projects and track milestones. If a section moves, verify that its replacement still teaches the referenced task. Refresh lesson dates from Git history after committing MDX changes.
+
+### Rule 99 — Fact-check claims against the fetched source, and fix every copy of a figure
+
+The December pilot fact-checked 60 lessons and found 241 problems in 589 claims (41%): wrong figures, statistics credited to sources that never published them and case studies whose outcomes their own source contradicts. A source link proves only that a page exists. Verify a claim only after fetching the page in the same run and quoting the matching passage. Treat search snippets, memory and secondary stat roundups as unverified.
+
+A lesson figure often reappears in `src/lib/quizzes.ts`, the catalog summary in `src/lib/curriculum.ts`, `ResourceList` notes and `src/lib/projects/<category>.ts`. Fix every copy. Change quiz text only; never reorder options or change `correct` (Rule 40). When agents work in parallel, let each edit only its own lessons and apply shared-file edits centrally. Reports and fix logs live in `docs/fact-check/`.
+
+Put search-result wording in `src/lib/lesson-seo.ts`, not in `lessonMeta`. A snippet change is not a content update and should not change `dateModified` (Rule 83). Visible titles stay matched to the catalog (Rule 98).
+
+### Rule 100 — Preserve the population, unit and date behind a claim
+
+For lesson reviews use the [project fact-check skill](.agents/skills/lesson-fact-check/SKILL.md) with Rule 99. Check who was counted, what was measured, the period, the denominator and the comparison group. A registration count per asset does not establish a visitor conversion rate. A survey of people with a strategy cannot describe everyone. A publication update does not date a campaign. For policy claims check the actual scope, effective date and subsequent decisions.
+
+Check callouts, diagrams, FAQs, narration inputs and quiz explanations for the same error. Write FAQs after the factual corrections. Recalculate worked examples and label hypothetical results. Do not infer that a claim is false merely because the source could not be reached.
+
+When a project asks learners to forecast revenue, trace the conversion rate back to the event being counted. Use paid orders per eligible visitor for sales forecasts. Keep clicks and signups separate. To estimate additional revenue, subtract the control purchase rate and state the traffic, order value and time period. Label assumed rates in both the exercise and sample answer.
+
+For the December queue, save the evidence before ticking a lesson. Run `node --import tsx --test tests/fact-check.test.ts` to check the queue against saved reports and validate the Claude Blog evidence tables. The test cannot tell whether the cited passage supports the claim. Read it in context.
+
+When replacing a weak example, preserve the opening `<ResourceList` tag and at least one reader-visible source supporting the revised lesson. Check for three or four complete, distinct FAQ questions before the resources. The report test checks these conditions and the declared claim count. Compile the MDX and verify the rendered anchors separately. When renaming a heading, update every matching project step for that lesson.
+
+Reconcile shared edits once against the original quiz and project text. Read every changed question with all its options and preserve the correct index. Check headings, resource descriptions and sample answers for discarded claims. A research result comparing personalized and generic calls to action cannot establish the effect of a particular button label. Label exercise assumptions and preserve teaching depth with worked examples.
+
+Record the six status counts on the report's claim summary line, including zeros. The report tests compare these counts with the actual rows and resolve every comma-separated evidence ID. Use comma-separated original line numbers. Reserve a lone dash for a U row with no source. Recheck the queue after concurrent writers finish.
+
+Use strict JSON for `VerticalFlow` nodes, decisions and edges. A trailing comma can compile in MDX and still fail `tests/vertical-flow.test.ts`. Run that test before finalizing narration, since even a syntax-only change affects the lesson source hash.
+
+### Rule 101 — Keep evidence reviews traceable to the original claim
+
+When revisiting a U row, keep the original batch report and use its ordinal among U rows across the whole report. Record the original lesson and claim label, verdict, search, source passage, decision and any correction separately. [The second review](docs/fact-check/rechecks/README.md) defines the verdicts used for B06–B137. Check every material assertion before marking a group verified. A different survey year or sample cannot establish a contradiction. Correct arithmetic in a hypothetical exercise provides no evidence that the event happened.
+
+Check the project, its scoring examples, track and lesson quizzes, glossary and catalog for the old conclusion even if the number changed. A project anchor must target a heading generated by `scripts/lesson-headings.mjs`. A span with the former ID can preserve an old bookmark but cannot satisfy that check. Verify the player, script and source hash after changing any recorded lesson, including a resources-only edit.

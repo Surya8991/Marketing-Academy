@@ -14,11 +14,11 @@ Transactional emails help someone complete a request or follow an existing trans
 
 ---
 
-## Why Transactional Emails Outperform Everything Else
+<span id="why-transactional-emails-outperform-everything-else"></span>
 
-People open transactional emails because they need something. They just bought a product and want their order number. They forgot their password and need the reset link. The email is expected and useful.
+## What Customers Need from Transactional Emails
 
-Compare that to a promotional email, which interrupts the reader. The reader had no reason to open it today. That is the core difference.
+Someone requesting a password reset needs a working link. Someone waiting on an order may need an invoice or delivery estimate. Lead with that task and check how often people finish it.
 
 <Callout type="info">
 Open tracking has limits. [Mailchimp explains](https://mailchimp.com/help/apple-privacy-faq/) that Apple Mail Privacy Protection can preload tracking pixels before a person reads a message.
@@ -30,7 +30,7 @@ For a password reset, compare completed resets with valid requests. Someone who 
 
 ## The Main Types of Transactional Emails
 
-Every transactional email fits into one of four groups:
+These four groups organize common service emails. The legal classification depends on what each message contains.
 
 **1. Account and Security**
 - Email verification (when someone signs up)
@@ -46,15 +46,13 @@ Every transactional email fits into one of four groups:
 - Delivery confirmation
 
 **3. Subscription and Onboarding**
-- [Welcome email](/learn/email/welcome-series) after signup
-- Double opt-in confirmation (asking the user to verify their email before adding them to a list)
-- Trial ending reminder
-- Subscription renewal
+- Account setup information after signup
+- An address verification link
+- A notice about a trial ending or subscription renewing
 
 **4. Support and Engagement**
 - Support ticket confirmation
-- Feedback or NPS (Net Promoter Score) request
-- Weekly digest or activity summary
+- Updates on the status of an existing request
 
 <VerticalFlow
   title="What triggers a transactional email"
@@ -67,8 +65,8 @@ Every transactional email fits into one of four groups:
     "E": "Forgets password",
     "F": "Contacts support",
     "C1": "Order confirmation",
-    "C2": "Shipping notification",
-    "C3": "Delivery confirmation",
+    "C2": "Shipping notification when dispatched",
+    "C3": "Delivery confirmation when delivered",
     "D1": "Account confirmation",
     "D2": "Email verification",
     "E1": "Password reset",
@@ -111,15 +109,15 @@ For a Dropbox-style signup, separate account verification from an optional invit
 
 ### 1. Send Immediately
 
-Transactional emails must arrive in seconds. A password reset email that arrives in 5 minutes is a failed password reset. A shipping notification that comes 3 hours after the carrier picks up the package is useless. Use a dedicated transactional email service (not your standard marketing ESP) to guarantee sub-second delivery.
+Send time-sensitive messages as soon as the triggering event is confirmed. Test time to arrival and whether reset links still work when the recipient receives them. If your team uses a dedicated sending service, check how its logs report delays and retries.
 
 ### 2. Use a Real Sender Address
 
-Avoid `noreply@yourcompany.com`. That address tells the customer: "We do not want to hear from you." Use something like `support@yourcompany.com` or `orders@yourcompany.com`. Customers reply to transactional emails more than you expect. Make sure someone reads those replies.
+Use a recognizable sender address and include a monitored way to get help. Check that replies you invite reach the responsible team.
 
 ### 3. Put the Key Information First
 
-The customer opened this email for one reason. Give them that reason in the first 3 lines. If it is an order confirmation, the order number and total come first. If it is a shipping notification, the tracking link comes first. Every sentence after that is secondary.
+Lead with the information the reader requested. Put the order number and total near the start of a receipt and the tracking link near the start of a shipping notification.
 
 <Callout type="example">
 **Shipping notification, weak version:**
@@ -128,12 +126,12 @@ The customer opened this email for one reason. Give them that reason in the firs
 **Shipping notification, strong version:**
 "Your order #4821 has shipped. Track it here: [link]. Expected delivery: Thursday, June 15."
 
-The strong version answers the customer's question in 12 words. The weak version makes them work for it.
+The short version gives the order number, tracking action and expected delivery date before secondary details.
 </Callout>
 
 ### 4. Brand It Properly
 
-Transactional emails are often the most-opened emails your business sends. That makes them your highest-visibility brand touchpoint. Use your logo, brand colors, and consistent font. A plain-text order confirmation looks like spam. A branded one looks like a company that has its act together.
+Make the sender easy to recognize and keep the message legible. Test the email with images disabled.
 
 ### 5. Include One Optional CTA
 
@@ -200,6 +198,20 @@ Suppose 100 people request a reset, 98 messages are accepted, 90 people use the 
 ---
 
 ## Keep Learning
+
+## Frequently Asked Questions
+
+### What makes an email transactional?
+
+It serves a qualifying transaction or relationship purpose, such as helping customers reset a password or tracking an order. An automated promotion can still be commercial.
+
+### Can a transactional email contain a discount?
+
+Under US CAN-SPAM, consider the message’s primary purpose. A promotional subject or an offer that pushes receipt details below it can make a mixed message commercial.
+
+### How should I measure a password reset email?
+
+Compare completed resets with valid requests. Inspect failures at each stage, including message acceptance and whether the link worked.
 
 <ResourceList resources={[
   { title: "Mailchimp: Transactional Email Examples and Best Practices", url: "https://mailchimp.com/resources/transactional-email-examples/", type: "article", free: true, note: "Comprehensive guide with real examples from Mailchimp's team" },

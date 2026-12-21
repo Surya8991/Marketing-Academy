@@ -19,6 +19,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
+  // Leave byte ranges and seeking to the browser's media stack.
+  if (event.request.destination === "audio") return;
+
   // Never retain private previews or a public page whose link can be revoked.
   if (event.request.method !== "GET" || url.pathname.startsWith("/api/")
     || url.pathname.startsWith("/u/") || url.pathname.startsWith("/profile")) return;

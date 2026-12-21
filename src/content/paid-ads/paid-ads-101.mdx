@@ -9,9 +9,9 @@ export const lessonMeta = {
 
 # Paid Ads 101
 
-Paid advertising is the practice of paying a platform like Google, Meta, TikTok, or LinkedIn to show your message to a specific group of people. Unlike a billboard you rent for a fixed monthly fee, digital ads work through an auction happening in milliseconds every time a page loads or a search is run. You set a budget, define who you want to reach, write your ad, and the platform decides whether to show it and what you pay.
+Paid advertising means paying for placement so a specific audience can see your message. In auction-based digital advertising, the platform uses an auction to decide eligibility, placement and pricing.
 
-[Google’s Ad Rank guide](https://support.google.com/google-ads/answer/1722122) explains how an ad can qualify for a search result and where it might appear. The bid is one input among several.
+[Google’s Ad Rank guide](https://support.google.com/google-ads/answer/1722122?hl=en) explains how an ad can qualify for a search result and where it might appear. The bid is one input among several.
 
 ## Quick Summary
 
@@ -19,7 +19,7 @@ Paid advertising is the practice of paying a platform like Google, Meta, TikTok,
 - The core metrics are impressions, clicks, conversions, CTR (click-through rate), and CPC (cost per click)
 - Compare similar campaigns with the same conversion goal.
 - Match the landing page to the promise in the ad.
-- Paid ads give fast, measurable results, but traffic stops the moment you stop paying
+- Paid placements stop serving when a campaign ends. Clicks that already happened can still lead to later conversions.
 
 <Callout type="info">
 **Who this lesson is for:** You have heard the words "Google Ads" or "Facebook Ads" but do not know how the underlying system actually works. By the end, you will understand how every dollar moves through a paid ad campaign, from auction to click to conversion.
@@ -29,16 +29,16 @@ Paid advertising is the practice of paying a platform like Google, Meta, TikTok,
 
 ## The Core Vocabulary
 
-Before you touch a campaign, you need five terms. They appear in every paid advertising conversation.
+Start with six terms for delivery, response and revenue.
 
 | Term | Plain English definition |
 |---|---|
 | **Impression** | Your ad was displayed once. The person may not have noticed it at all. |
 | **Click** | Someone actually tapped or clicked your ad. |
 | **Conversion** | The person did something you wanted: bought, signed up, called, downloaded. |
-| **CTR (Click-Through Rate)** | Clicks divided by impressions. If 100 people saw your ad and 6 clicked: 6% CTR. |
+| **CTR (Click-Through Rate)** | Clicks divided by impressions. Six clicks across 100 impressions give a CTR of 6%. |
 | **CPC (Cost Per Click)** | How much you paid, on average, for each click. |
-| **ROAS (Return on Ad Spend)** | Revenue earned divided by ad spend. $8 revenue from $1 spend = 8x ROAS. |
+| **ROAS (Return on Ad Spend)** | Revenue attributed to the ads divided by ad spend over the specified window. $8 attributed revenue from $1 spend gives 8× ROAS. |
 
 These six numbers are the vocabulary of almost every paid advertising conversation. Learn them once, use them everywhere.
 
@@ -48,12 +48,10 @@ These six numbers are the vocabulary of almost every paid advertising conversati
 
 Consider a Google Search auction for a nearby fitness class.
 
-1. A user triggers an event (a search query, a page load, an app open)
-2. The platform checks which advertisers are eligible to show an ad to that person
-3. Google considers bids, competition and the context of the search.
-4. It assesses the usefulness of ads and landing pages at auction time.
-5. Ad Rank thresholds help determine eligibility and position.
-6. The eligible ads compete for the available placements.
+1. A user searches on Google.
+2. Google calculates Ad Rank to determine eligibility for each ad location.
+3. The calculation considers the bid, auction-time quality of the ad and landing page, thresholds, competition, search context and expected impact of assets.
+4. Google calculates Ad Rank again to order eligible ads for each location.
 
 [Google describes Quality Score as a diagnostic](https://support.google.com/google-ads/answer/6167118). Multiplying a displayed score by a bid cannot tell you which ad wins.
 
@@ -64,12 +62,12 @@ Consider a Google Search auction for a nearby fitness class.
     "A": "Search",
     "B": "Check eligibility",
     "C": "Evaluate Ad Rank",
-    "D": "Winning ad shown",
+    "D": "Eligible ranked ad shown",
     "E": "User clicks?",
     "F": "Landing page visit",
-    "G": "Impression only\nno charge on CPC",
+    "G": "Impression only\nno click charge on CPC",
     "H": "User converts?",
-    "I": "Revenue recorded\nROAS calculated",
+    "I": "Record conversion\ncalculate ROAS for revenue events",
     "J": "Optimize page\nor targeting"
   }}
   decisions={["E","H"]}
@@ -88,7 +86,7 @@ Consider a Google Search auction for a nearby fitness class.
 
 ## Interactive Practice: Unit Economics & ROAS
 
-Adjust the sliders below to see how changes in CPC, conversion rate, and average order value interact to determine whether your campaign burns cash or scales profitably:
+Adjust CPC, conversion rate and average order value. Compare the resulting revenue and ad spend, then account for margins and fulfillment costs when judging profit.
 
 <RoasCalculator />
 
@@ -96,11 +94,11 @@ Adjust the sliders below to see how changes in CPC, conversion rate, and average
 
 ## The Two Flavors of Paid Ads
 
-All paid advertising splits into two fundamentally different approaches. You need to know which one you are using and why.
+Two common approaches start from different signals: a current search or an audience likely to be interested.
 
 ### 1. Intent-Based Ads (Search)
 
-Google Search Ads, Microsoft (Bing) Ads, and Amazon Ads show up when someone is **actively searching** for something. The person has already expressed intent. You are meeting a demand that already exists.
+Search ads can appear when the query indicates interest in a product or service. Use the query and offer to decide how close that searcher may be to a booking or purchase.
 
 - Best for: products or services people already know they want
 - Signal: keywords typed into a search bar
@@ -108,14 +106,14 @@ Google Search Ads, Microsoft (Bing) Ads, and Amazon Ads show up when someone is 
 
 ### 2. Audience-Based Ads (Social/Display)
 
-Meta (Facebook/Instagram) Ads, TikTok Ads, LinkedIn Ads, and display banner ads show up in feeds and on websites. The person is **not actively looking** for you. You are interrupting their day with something relevant enough to make them stop.
+Social and display inventory can reach people in feeds, apps and on websites. The audience may include new prospects and returning visitors.
 
 - Best for: building awareness, reaching audiences who do not know they need you yet
 - Signal: demographics, interests, behaviors, lookalike audiences
 - Example outcome to track is a request for a product sample.
 
 <Callout type="info">
-Most brands use both. Search captures existing demand cheaply. Social creates new demand by reaching people who did not know they had the problem you solve. A complete paid ads strategy uses both in sequence, social builds awareness, search captures the intent it creates.
+Search campaigns can capture existing demand. Social campaigns can help build awareness and can also support sales or retargeting. Choose a goal and test how much each contributes.
 </Callout>
 
 ---
@@ -128,7 +126,7 @@ For a beauty brand like Glossier, compare a customer demonstration with a studio
 
 ### Booking.com, Search Ads at Scale
 
-Booking.com spent an estimated **$5.9 billion on [performance marketing](/learn/fundamentals/brand-vs-performance) in 2023** (their annual report), with the majority going to Google Search Ads. Their strategy is built on bidding on millions of long-tail keywords (specific city + hotel type combinations like "3-star hotel downtown Prague") where competition is lower and intent is extremely specific. The result: lower CPC than generic terms, higher conversion rates because the match is tight. This is the search ads playbook at its most refined, match specificity = efficiency.
+[Booking Holdings’ 2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1075531/000107553124000014/bkng-20231231.htm) reports $6.773 billion in total marketing expenses across its businesses. Search keyword purchases are one of several major cost categories. A travel advertiser might test a specific destination and hotel type against a broader search term to compare acquisition cost.
 
 <Callout type="example">
 **Worked Example: A local yoga studio running Google Ads**
@@ -138,9 +136,9 @@ Booking.com spent an estimated **$5.9 billion on [performance marketing](/learn/
 - Assume a cost per click of $2.05 for this exercise.
 - Budget buys approximately 244 clicks
 - At an assumed 7% conversion rate, expect roughly 17 leads.
-- If 30% become paying members at $80/month: ~5 new members = $400 recurring revenue from $500 ad spend
+- If 30% of leads become paying members at $80 per month, that is about five new members and $400 in first-month revenue.
 
-That is a 0.8x first-month ROAS, which looks bad until you factor in lifetime value. A yoga member who stays 12 months is worth $960. The real ROAS on that $500 is closer to 9.6x over a year. **This is why lifetime value (LTV) matters more than first-purchase ROAS.**
+That gives 0.8× first-month ROAS. If all five members pay for 12 months at the same price, the cohort would generate $4,800, or 9.6× gross revenue per ad dollar over the year. Treat that as a retention scenario and account for margin, cancellations and operating costs before deciding whether to continue.
 </Callout>
 
 ---
@@ -172,7 +170,7 @@ Paid ad platforms organize campaigns in layers. Understanding the structure stop
 
 **Ad Group / Ad Set level:** you define who sees the ads. On search, this means keyword groups. On social, this means audience targeting. Keep each group tightly themed, one keyword theme or one audience segment per group.
 
-**Ad level:** the actual creative. Headline, image or video, description, destination URL. You should always run at least 2 ads per group so you can compare performance.
+**Ad level** contains the headline, image or video, description and destination URL. When comparing variants, use enough traffic to evaluate the outcome you chose.
 
 **Landing page:** not technically inside the platform, but the most important variable. The ad gets the click. The landing page gets the conversion.
 
@@ -180,13 +178,13 @@ Paid ad platforms organize campaigns in layers. Understanding the structure stop
 
 ## Key Metrics and What They Tell You
 
-| Metric | Good signal | Bad signal |
-|---|---|---|
-| **CTR is low** | Your targeting is correct, ad copy needs work | Wrong audience, they are not interested |
-| **CTR is high, conversions are low** | Ad is promising something the page does not deliver | Fix the landing page or the offer |
-| **CPC is rising** | More competitors entering your auction | Consider long-tail keywords or narrower audiences |
-| **Conversion rate falls** | Check tracking, audience and page experience | Test the path on a phone |
-| **ROAS below 1x** | Reported revenue falls short of ad spend in this window | Check delayed sales, returns and margin |
+| Signal | Check before changing the campaign |
+|---|---|
+| **CTR is low** | Compare search terms, placement, audience and creative. |
+| **CTR is high, conversions are low** | Check tracking and whether the landing page delivers the offer. |
+| **CPC is rising** | Check which auctions and placements account for the increase. |
+| **Conversion rate falls** | Check audience changes, reporting delay and the purchase path on a phone. |
+| **ROAS below 1×** | Reported revenue falls short of ad spend in this window. Check delays, returns and margin. |
 
 Compare similar periods for the same conversion goal. A form submission and a paid membership have different value, even if both campaigns report a conversion.
 
@@ -203,13 +201,13 @@ If your ad promises project management for remote teams, show that use case imme
 <Callout type="warning">
 **Mistake 2: Starting with too broad an audience or too many keywords.**
 
-New advertisers try to reach everyone. Experts do the opposite: they start with the tightest possible audience, one geography, one keyword theme, one job title, get the unit economics working, then expand. A campaign converting at 5% on a $300 budget teaches you far more than one getting 50,000 impressions and zero conversions on $3,000. Start narrow. Scale what works.
+Start with a well-defined group and sufficient volume to measure the result. For a local studio, a location and keyword theme are reasonable starting points. Review the data before you expand.
 </Callout>
 
 <Callout type="warning">
 **Mistake 3: Touching campaigns too often (or not enough).**
 
-Platforms like Google run a "learning phase" when you launch or significantly change a campaign, typically 7-14 days. During this time, the algorithm is calibrating who to show your ad to. If you change bids or targeting every 2 days, you keep resetting the learning phase and the algorithm never converges. Check in every 3-5 days. Make one deliberate change at a time. Then wait for data before changing again.
+[Google’s Smart Bidding guidance](https://support.google.com/google-ads/answer/13020501?hl=en) distinguishes the Learning status from the time performance takes to settle. Conversion volume, conversion delay and campaign settings affect the window. Record material changes and account for the time buyers need to convert before evaluating results.
 </Callout>
 
 ---
@@ -221,7 +219,7 @@ Start with a planning example. At $3 per click, $300 buys about 100 clicks. At a
 Choose a budget using the outcome you can afford, expected cost per click and purchase delay. Decide when to pause before committing money.
 
 <Callout type="tip">
-**Before you spend on ads, check your landing page speed.** A page that takes more than 3 seconds to load loses roughly half its visitors before the ad even gets a chance to convert. Use Google PageSpeed Insights (free) to check. A slow landing page is the most expensive paid ads mistake no one talks about, you pay for the click, then lose the visitor before they read a word.
+**Before spending, test the landing page on a phone.** Use [PageSpeed Insights](https://pagespeed.web.dev/) to find performance issues, and test whether the main offer and conversion action work.
 </Callout>
 
 ---
@@ -234,11 +232,11 @@ Choose a budget using the outcome you can afford, expected cost per click and pu
 
 ### What is paid advertising?
 
-Paid advertising means paying a platform like Google, Meta, TikTok or LinkedIn to show your message to a specific group of people. You set a budget, define the audience and write the ad, and an auction decides whether it shows and what you pay.
+Paid advertising means paying to show a message through a platform or publisher. Many digital ad placements use an auction to decide eligibility, placement and price.
 
 ### How does the Google Ads auction work?
 
-Google considers the bid, ad quality, competition, thresholds and search context. The Quality Score in a report helps diagnose issues and cannot predict the winner by itself.
+Google considers the bid, auction-time quality, competition, thresholds, search context and expected impact of ad assets. The displayed Quality Score helps diagnose issues.
 
 ### How much should I spend on ads when starting out?
 

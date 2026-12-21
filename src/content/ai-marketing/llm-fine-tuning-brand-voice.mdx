@@ -12,69 +12,41 @@ Think of it this way: prompting is like handing a new employee a style guide eve
 
 ## Why Fine-Tuning Wins at Scale
 
-<InAction
-  concept="Fine-tuning AI on brand tone at scale"
-  companyName="Adore Me"
-  where="Adore Me's product description writing, stylist note personalization, and Mexico market localization workflows"
-  why="Manually writing on-brand product descriptions, stylist notes, and localized copy at catalog scale was slow and inconsistent across writers"
-  what="Built role-specific AI agents trained on brand tone and workflow context (via Writer's AI Studio) to draft SEO product descriptions, personalized stylist notes, and Spanish localization, with human review before publish"
-  benefit="Cut product description generation from 20 hours to 20 minutes per batch, reduced stylist note writing time by 36%, and compressed a localized market launch timeline from months to 10 days"
-  timeframe="Production rollout"
-  date="2025"
-  source="https://visme.co/blog/ai-marketing-case-studies/"
-/>
+Compare a prompt-based baseline with a tuned model on the same tasks. Record whether it needs fewer substantial rewrites and whether the time saved justifies training and maintenance.
 
-If you're generating 10 marketing emails a month, a great prompt works fine. If you're generating 10,000 social posts a year, prompting breaks down. Humans drift, some outputs stay on-brand, others don't. Fine-tuning gives you consistency without that variance.
+The number of drafts is one input to the decision. Variability in topics, editors, and language can matter as much as volume.
 
-When you fine-tune, the model's weights absorb your style. A fine-tuned model knows your tone intuitively and applies it across thousands of outputs without re-instructing. You also reduce context length usage (cheaper API calls) and latency because you're not sending 500-token system prompts to the API anymore.
+A tuned model may follow the desired style with shorter prompts. Measure cost and latency on comparable requests.
 
-The real win: fine-tuned models generalize your voice to *new topics* they never saw in training. If you fine-tuned on sales emails, the model often applies your voice to social copy, blog headers, and product descriptions without explicit examples of those formats.
+Test on new topics and formats. Success on training examples does not show whether the style will transfer.
 
 ## The Fine-Tuning Data Pipeline
 
-Fine-tuning starts with examples. You need **50 to 500 brand-approved samples minimum**, fewer than 50 and the model mostly memorizes; more than 500 and you hit diminishing returns unless your brand is massive.
+Fine-tuning starts with examples you have permission to use. Choose the initial sample based on task variety, data quality, and the service’s requirements.
 
-**Collect examples:** Gather your best-performing emails, social posts, landing page copy, and ad headlines. Pull these from your actual marketing output, real examples that worked. Exclude experiments, A/B tests, and anything your team didn't love.
+**Collect examples.** Use approved public examples or synthetic samples that represent the intended style and formats.
 
 **Format as pairs:** Fine-tuning requires input/output pairs. For a brand voice model, a typical pair looks like:
 - **Input:** "Write a short social post announcing a new feature."
 - **Output:** "Introducing X. It does Y. Here's why we built it. Go try it."
 
-Each pair teaches the model: "When you see this kind of prompt, respond with this specific tone and structure." Aim for 50–200 words per output example.
+Each pair teaches the model: "When you see this kind of prompt, respond with this specific tone and structure." Match the output length to the intended use.
 
 **Clean and deduplicate:** Remove near-duplicates (two versions of the same email), typos, and bot-generated or mass-mailed copy. Every example should represent intentional, high-quality brand voice, not noise. Spend time here; bad examples corrupt the model's understanding of your style.
 
-**Shuffle and split:** Randomize the order (avoid recency bias in the model). Reserve 10–20% of examples for evaluation so you can test if the fine-tuned model actually learned anything.
+**Split for evaluation.** Hold back entire related campaigns or similar variants together so near-duplicates do not appear in both training and evaluation.
 
 ## Model Options in 2026
 
-**OpenAI fine-tuning API** (GPT-4o mini, GPT-4 Turbo) is the mainstream choice for brand voice work. You upload [training data](/learn/legal-compliance/ai-training-data-copyright-marketing), OpenAI fine-tunes in their infrastructure, and you get a custom model endpoint. Cost is ~$0.003/token for inference on a fine-tuned model, higher than base GPT-4o but lower than running long system prompts repeatedly. Advantage: simple API, fast training (hours), best-in-class generation quality.
-
-**Mistral** offers open fine-tuning through their API. Cheaper than OpenAI and fully controllable if you self-host.
-
-**Llama 3 via Hugging Face** or self-hosted: full control, lower cost at scale, but requires infrastructure (GPUs). Only choose this if you have engineering bandwidth or the data is sensitive.
-
-**Google Gemini tuning** is newer but rapidly maturing. Good option if you're already in Google's ecosystem and want competitive pricing.
-
-The tradeoff: OpenAI is easiest and produces excellent results; Mistral/Llama give you control and lower costs but require more engineering.
+[OpenAI’s supervised fine-tuning guide](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) documents jobs using a training file and a base model. Check model availability and prices at the time of use. Compare hosted options with an adapter deployment based on support, data handling, and total cost.
 
 ## LoRA: The Efficiency Behind Fine-Tuning
 
-<InAction
-  concept="LoRA adapters for cost-efficient fine-tuning at scale"
-  companyName="Convirza"
-  where="Convirza's call center analytics platform, scoring over 60 agent performance indicators across customer calls"
-  why="Running 60+ separate fine-tuned model instances against OpenAI's API for every performance indicator was too expensive and slow to scale across millions of call hours"
-  what="Trained a separate small LoRA adapter for each performance indicator on top of a single shared Meta Llama-3-8B base model, using Predibase's multi-LoRA serving infrastructure to swap adapters at inference time instead of running dozens of full model instances"
-  benefit="Cut inference costs 10x compared to the equivalent OpenAI API usage, improved F1 score by 8%, and increased throughput by 80%"
-  timeframe="Production deployment"
-  date="2024"
-  source="https://www.zenml.io/llmops-database/multi-lora-serving-for-agent-performance-analysis-at-scale"
-/>
+[The original LoRA paper](https://arxiv.org/abs/2106.09685) describes freezing the pretrained weights and training added low-rank matrices. This reduces the number of trainable parameters in the authors’ method.
 
-You don't actually retrain a 10-billion-parameter model from scratch. Instead, most fine-tuning today uses **LoRA (Low-Rank Adaptation)**, a technique that trains only a small set of adapter layers while freezing the base model weights. This keeps fine-tuning cheap, fast, and memory-efficient.
+An adapter changes how a base model performs a task while keeping the base weights fixed. Confirm that your serving setup supports the adapter and latency you expect.
 
-LoRA typically trains ~1–10% of the model's parameters, making it viable on smaller GPUs and reducing costs by 50–75% compared to full fine-tuning. The quality difference is negligible for brand voice work.
+Cost and quality depend on the rank, selected layers, base model, and infrastructure. Measure them against the same style tasks.
 
 ## Evaluation: Did It Work?
 
@@ -82,15 +54,15 @@ Fine-tuned models can fail silently. **Human evaluation** is non-negotiable: hav
 
 **Automated style benchmarks** are emerging but immature. Some platforms offer "style consistency" scores, but they're not reliable yet. Stick with human judgment for now.
 
-Create a simple eval sheet: 10–20 prompts, both fine-tuned and base model outputs, blinded so evaluators don't know which is which. Average the scores. A successful fine-tune scores 4+ across all dimensions.
+Evaluate the base prompt and tuned model on the same held-out requests. Blind the reviewers to the model and record serious factual errors separately from style scores.
 
 ## Fine-Tuning vs. Just a Better Prompt
 
 If your brand voice is simple (e.g., "sound friendly and professional"), a detailed prompt works. If your voice is complex (layered, opinionated, specific metaphors, unique cadence), fine-tuning is worth it.
 
-**Use prompting if:** you generate fewer than 1,000 outputs per month, your voice is straightforward, or you need to pivot your tone frequently.
+**Try prompting first.** Test a clear style guide and a few approved examples.
 
-**Use fine-tuning if:** you generate 1,000+ outputs monthly, your voice is distinctive, consistency is critical, or you support multiple languages/formats (each with unique style).
+**Consider fine-tuning after a pilot.** Check whether additional training improves held-out results enough to justify ongoing costs.
 
 ## Red Flags to Watch
 
@@ -106,7 +78,21 @@ If your brand voice is simple (e.g., "sound friendly and professional"), a detai
 
 A fine-tuned LLM lets you scale your brand voice from hundreds of manually written outputs to thousands or millions of consistently branded AI-generated ones. It's not a replacement for human creativity, it's amplification. Your best writers' voice becomes baked into the model, letting them focus on strategy while the model handles volume.
 
-The investment (time to collect data, $500–$5,000 in API costs) pays off when you're generating 10,000+ pieces of marketing content annually and consistency across all of them is non-negotiable.
+Budget for examples, evaluation, training, serving, and ongoing review. Compare the total with your measured editing and production benefits.
+
+## Frequently Asked Questions
+
+### When is fine-tuning worth trying?
+
+Test it when a strong prompt still misses the style or format repeatedly and you have approved examples and a held-out evaluation set.
+
+### What does LoRA train?
+
+It trains low-rank matrices added to a model with frozen pretrained weights.
+
+### How can I tell whether it improved brand voice?
+
+Compare it with your best prompt on held-out tasks and use blinded review of tone, factual quality, and edits needed.
 
 <ResourceList resources={[
   { title: "OpenAI Fine-Tuning API Guide", url: "https://platform.openai.com/docs/guides/fine-tuning", type: "docs", free: true },

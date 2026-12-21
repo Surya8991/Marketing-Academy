@@ -4,7 +4,7 @@ export const lessonMeta = {
   summary: "Use GSC and Bing Webmaster Tools to find out how search engines see your site, fix crawl errors, and grow free organic traffic.",
 };
 
-# Google Search Console and Bing Webmaster Tools
+# Google Search Console & Bing Webmaster Tools
 
 Google Search Console (GSC) and Bing Webmaster Tools (BWT) are free tools from Google and Microsoft. They tell you how search engines crawl, index, and rank your website. You do not need a paid subscription. You do not need any special technical skills to get started. These tools are your direct line of communication with the two biggest search engines in the world.
 
@@ -12,31 +12,28 @@ Think of them like this: your website is a shop, and search engines are the map 
 
 ## Quick Summary
 
-- GSC shows how your site performs in Google search. BWT shows the same for Bing, including Copilot AI results.
-- Both tools are completely free with no premium tiers or hidden costs.
-- Bing reaches 140 million daily active searchers (Microsoft, April 2024) and holds 12% of global desktop search.
-- The fastest way to set up BWT is to import your data directly from your existing GSC account.
-- Use both tools together. They catch different errors, and ignoring Bing means ignoring 28% of US search queries.
+- Use Google Search Console to understand how your pages appear in Google Search.
+- Use Bing Webmaster Tools to check how Bing crawls and indexes those pages.
+- Inspect a specific URL before making sitewide changes.
+- Check performance on each service against your own visits and orders.
 
 ---
 
 ## Why These Tools Matter
 
-Most marketers focus 100% of their attention on Google. That is understandable. Google holds roughly 90% of global search market share. But Bing and Microsoft Search properties account for 28.3% of all search queries in the United States (Statista, 2024). For desktop searches specifically, Bing captures about 12% globally.
+Suppose orders from search dropped last week. Your analytics tool can show which landing pages lost visits. Search tools can help you ask whether those pages still appeared in results and how often people clicked.
 
-That is not a small number. For a site getting 10,000 monthly visitors from Google, ignoring Bing could mean missing 1,000 to 3,000 additional free visitors every month.
-
-More importantly, B2B companies often see higher conversion rates from Bing. The reason: Bing's audience skews older, more affluent, and more likely to be using a corporate Windows laptop. If you sell software, professional services, or anything targeting working adults, Bing traffic converts better than Google traffic in many cases.
+Compare the same dates, devices and markets. A search engine’s share of global searches tells you little about its share of your customers.
 
 <Callout type="info">
-Both GSC and BWT are completely free. No credit card. No free trial that expires. You get access to all features the moment you verify your website.
+If impressions hold steady but orders fall, check clicks and the checkout process before assuming there is an indexing problem.
 </Callout>
 
 ---
 
 ## What Google Search Console Does
 
-GSC connects your website to Google's index. It shows you:
+Check these areas of your site in Google Search Console.
 
 - Which search queries bring people to your site (and how many click through)
 - Which pages are indexed and which are not
@@ -44,15 +41,15 @@ GSC connects your website to Google's index. It shows you:
 - Core Web Vitals scores (speed and user experience metrics)
 - Manual penalties if Google has flagged your site for spam
 
-The most important report in GSC is the **Performance report**. It shows your clicks, impressions (how many times your page appeared in search results), click-through rate (CTR, the percentage of people who saw your result and clicked it), and average position for every query and page.
+Start with the [Performance report](https://support.google.com/webmasters/answer/7576553?device=c&hl=en). Choose a date range and filter by a query or a page to narrow the comparison.
 
 ### Key GSC Terms Explained
 
 - **Impressions**: How many times your page appeared in Google search results (even if users did not see it because they did not scroll far enough).
 - **Clicks**: How many times users actually clicked your result.
-- **CTR (Click-Through Rate)**: Clicks divided by impressions. A CTR of 3% means 3 out of every 100 people who saw your result clicked it.
-- **Average Position**: Your typical ranking. Position 1 is the top result. Position 10 is the last result on page 1.
-- **Index Coverage**: Which pages Google has added to its database and which it has skipped or blocked.
+- **Click-through rate (CTR)** divides clicks by impressions. Three clicks from 100 impressions give you 3% CTR.
+- **Average position** summarizes the position of the highest result for the site or page being measured across impressions.
+- **[Page indexing](https://support.google.com/webmasters/answer/7440203)** shows which URLs Google indexed and why it excluded others.
 
 <Callout type="example">
 **Worked Example: Using the Performance Report**
@@ -63,24 +60,18 @@ Imagine you run a bakery website. You open GSC and filter by your "wedding cakes
 - CTR: 2%
 - Average Position: 11
 
-This tells you: your page almost makes the first page (position 11 is top of page 2). If you improve the page and push it to position 8 or 9, your CTR could jump to 4-5%, giving you 168-210 clicks instead of 84. That is free traffic growth with no ad spend.
+The calculation is 84 divided by 4,200, or 2%. An average of 11 could combine higher positions on mobile with lower ones on desktop. Split the report by device before choosing a change.
 </Callout>
 
 ---
 
 ## What Bing Webmaster Tools Does
 
-BWT is Microsoft's equivalent of GSC. It covers your site's performance across Bing web search, Microsoft Copilot (AI chat), Bing News, Bing Images, and Bing Videos. That last point matters more every year: BWT is one of the only tools that shows you how your content appears in AI-generated search results.
+Bing Webmaster Tools gives you a second view of how search engines find your pages. Start with three reports.
 
-Key features unique to BWT:
-
-- **IndexNow**: A free protocol that instantly notifies Bing (and other compatible search engines) when you publish or update content. No waiting days for the crawler to discover it.
-- **Backlink Analysis for Competitors**: You can check the backlinks pointing to any website, not just your own. GSC only shows your own backlinks.
-- **Free Microsoft Clarity Integration**: Clarity is Microsoft's heatmap tool (similar to Hotjar). BWT connects to it directly so you can see both search performance and on-page user behavior in one place.
-- **AI Performance Report**: Shows how your content appears as a citation in Bing Copilot responses. This is a feature GSC does not yet offer.
-- **SEO Reports with Severity Levels**: BWT flags on-page issues as low, moderate, or high severity. GSC does not categorize issues this way.
-
-In October 2024, Bing extended its Search Performance history to 16 months, matching GSC's data range for the first time. You can now see longer trends without switching tools.
+- **Search Performance.** In [October 2024, Bing announced](https://blogs.bing.com/webmaster/2024/10/Bing-Webmaster-Tools-Extends-Search-Performance-Data-to-16-Months/) that it had extended historical search performance data to 16 months. Compare seasonal demand with the same month last year where data is available.
+- **[URL Inspection](https://blogs.bing.com/webmaster/2020/9/Introducing-the-Bing-Webmaster-Tools-URL-Inspection-Tool/).** Enter an address on your site to review crawling, index status, markup and SEO errors.
+- **[AI Performance](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview).** Microsoft introduced this report in public preview. A citation means a page appeared as a source in an AI answer. Check referral data separately to measure visits.
 
 ---
 
@@ -96,11 +87,11 @@ In October 2024, Bing extended its Search Performance history to 16 months, matc
     "D": "Google index data",
     "E": "Core Web Vitals",
     "F": "Google penalty alerts",
-    "G": "Bing + Copilot data",
-    "H": "Competitor backlinks",
+    "G": "Bing search data",
+    "H": "URL inspection",
     "I": "IndexNow protocol",
-    "J": "Free Clarity heatmaps",
-    "K": "Improve Google rankings"
+    "J": "AI citations",
+    "K": "Choose a page to investigate"
   }}
   edges={[
     ["A","B"],
@@ -119,16 +110,9 @@ In October 2024, Bing extended its Search Performance history to 16 months, matc
   ]}
 />
 
-Both tools share these features:
-- Search performance reports (clicks, impressions, CTR, position)
-- URL inspection (check if a specific page is indexed)
-- Sitemap submission
-- Crawl error reports
-- Personalized SEO recommendations
+To compare reports, start with one address that matters to customers. Look up its indexing status in each service, then compare clicks over matching dates. A page can appear in one index while the other service is still processing a change.
 
-BWT-only features: IndexNow, competitor backlink data, AI citation tracking, [Microsoft Clarity](/learn/tools/hotjar-clarity) integration, multi-format sitemap support (XML, RSS, Atom, plain text).
-
-GSC-only features: Rendered page view (see how Googlebot actually renders your JavaScript), Google Analytics integration, AMP report, rich results testing.
+Use your site analytics to follow the next step. Did people who arrived at that page reach the enquiry form or complete a purchase?
 
 ---
 
@@ -138,20 +122,20 @@ GSC-only features: Rendered page view (see how Googlebot actually renders your J
 
 1. Go to search.google.com/search-console
 2. Sign in with a Google account
-3. Click "Add property" and enter your website URL
-4. Verify ownership, the easiest method is adding a meta tag to your homepage `<head>` section, or use your domain registrar (Google verifies via DNS automatically for many registrars)
-5. Submit your XML sitemap (usually at yoursite.com/sitemap.xml)
+3. Add a property, the site or URL prefix you want to monitor.
+4. Follow [Google’s ownership instructions](https://support.google.com/webmasters/answer/9008080). A Domain property requires DNS verification through your domain provider. A URL-prefix property can also use a verification tag in the homepage HTML.
+5. Submit a [sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) listing the pages you want the search engine to discover.
 
 ### Bing Webmaster Tools Setup (The Fast Way)
 
 1. Go to bing.com/webmasters
 2. Sign in with a Microsoft account
 3. Click "Import from Google Search Console"
-4. Sign in to Google, BWT pulls your verified sites and sitemaps automatically
-5. Done. This takes under 2 minutes if you already have GSC set up.
+4. Review the permissions and choose the verified sites you want to import.
+5. Check the imported sites and sitemap entries in Bing.
 
 <Callout type="tip">
-Import from GSC first. It copies your sitemap and site verification in one step. You skip the manual verification process entirely. This is the single fastest shortcut in webmaster tooling.
+[Microsoft’s import guide](https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/) covers verified sites and sitemaps. Review each search engine’s performance data in its own reports.
 </Callout>
 
 ---
@@ -177,44 +161,34 @@ Import from GSC first. It copies your sitemap and site verification in one step.
 
 ### Step 1: Fix Crawl Errors First
 
-Before anything else, check the Coverage report in GSC and the Crawl Information report in BWT. Crawl errors mean search engines cannot read your pages. You cannot rank pages that are not indexed.
+Start with Google’s Page indexing report. For a specific URL, use each service’s inspection tool to check the details.
 
 Common errors to fix:
-- **404 errors**: Pages that return "not found." Either restore the page or set up a redirect.
-- **Blocked by robots.txt**: You accidentally blocked search engines from crawling important pages.
+- **404 errors.** A [404 response](https://developers.google.com/search/docs/crawling-indexing/http-network-errors) is appropriate for a deleted page with no replacement. Restore a missing page if it should still exist, or redirect to a close replacement if it moved.
+- **Blocked by robots.txt.** Check whether the crawl block is intentional before changing it.
 - **Redirect loops**: Page A redirects to page B, which redirects back to page A.
 - **Soft 404s**: Pages that say "no results found" but return a 200 OK status instead of a 404.
 
 ### Step 2: Find Your "Almost There" Pages
 
 In GSC's Performance report, filter for pages with:
-- Average position between 8 and 20 (close to page 1)
-- CTR below 2% (people see your result but do not click)
+- Average position between 8 and 20 as a trial range
+- CTR below a comparable group of pages for similar queries and devices
 
-These pages are your biggest opportunity. A small improvement, a better title tag, a clearer [meta description](/learn/seo/on-page-seo), or adding 3-4 new paragraphs, can push them from position 12 to position 6. That move typically triples your organic traffic on that page.
+Use these filters to make a shortlist. Read the queries to see whether the page answers the question people asked.
 
-### Step 3: Submit New Content Immediately
+### Step 3: Help Search Engines Discover Changes
 
-Every time you publish a new page or update an existing one:
-- In GSC: Use the URL Inspection tool and click "Request indexing"
-- In BWT: Use IndexNow. If your site runs on WordPress with Yoast or RankMath, these plugins submit to IndexNow automatically every time you publish.
-
-IndexNow is BWT's biggest practical advantage over GSC. Pages submitted via IndexNow typically appear in Bing within hours. GSC's manual indexing request can take days.
+Use [Google’s URL Inspection tool](https://support.google.com/webmasters/answer/9012289/) to request a crawl for an important change. Maintain a sitemap when many pages change. For participating engines, IndexNow can notify them about new, changed or deleted URLs.
 
 ---
 
 ## Real Company Examples
 
-**HubSpot, Fixing GSC Coverage Errors (2023)**
-HubSpot's SEO team documented a process where they used GSC to identify 4,000+ "discovered but not indexed" pages on their blog. By fixing internal linking and removing thin content pages, they moved most of those pages into "indexed" status within 90 days. The result was a 27% increase in organic impressions from pages that had previously been invisible in search results.
-
-**Kinsta, Bing Traffic Optimization (2024)**
-Kinsta, a managed WordPress hosting company, published data showing that after properly configuring BWT and implementing IndexNow, their Bing organic traffic grew by 34% over six months. Key actions: submitting a complete sitemap, fixing 200+ crawl errors BWT flagged that GSC had not caught, and using BWT's keyword research tool to find Bing-specific search terms their content was not targeting.
+The examples below illustrate two different jobs. Monster India worked on how job listings appeared in search. Cloudflare worked on sending change notifications to crawlers.
 
 <Callout type="warning">
-**Common Mistake: Treating GSC and BWT as the Same Tool**
-
-Many marketers set up GSC, then import to BWT and never open BWT again. This is a mistake. BWT catches errors that GSC misses because Bingbot crawls differently from Googlebot. In one documented case, BWT flagged 200+ missing image alt attributes as moderate-severity SEO issues while GSC showed no errors on the same pages. Check both tools every month.
+**Check the result separately.** A successful submission tells you the service received the request. Check indexing status and search traffic later.
 </Callout>
 
 ---
@@ -226,14 +200,14 @@ Many marketers set up GSC, then import to BWT and never open BWT again. This is 
   companyName="Monster India"
   where="Job details pages across Monster.com's India job listings"
   why="Monster India wanted its listings to appear directly in Google's Jobs search experience, which requires clean, error-free JobPosting structured data, the same kind of markup error Search Console's URL Inspection tool flags."
-  what="Monster India's SEO team piloted JobPosting structured data in April 2018, used Search Console's structured data reports to catch and fix markup errors, then scaled it across all India job listings once the pilot showed results."
-  benefit="94% increase in organic traffic to job details pages and a 10% increase in job applications, on top of what prior SEO and paid campaigns had achieved."
+  what="Piloted JobPosting structured data in April 2018 and expanded it to job listings across India."
+  benefit="Google reports 94% more organic traffic to job detail pages and 10% more applications. The case covers the integration as a whole."
   timeframe="Piloted April 2018, results published by Google in June 2019"
   date="2019-06-18"
   source="https://developers.google.com/search/case-studies/monster-india-case-study"
 />
 
-Both GSC and BWT have a URL Inspection tool. You paste in any URL from your site and it tells you:
+Use a URL from a site you manage. Check the indexed version first and, where available, compare it with a live test. Look for answers to these questions.
 
 - Is this page indexed?
 - When was it last crawled?
@@ -241,7 +215,7 @@ Both GSC and BWT have a URL Inspection tool. You paste in any URL from your site
 - Are there any structured data errors (schema markup problems)?
 - What does the page look like to the crawler?
 
-BWT's URL Inspection goes one step further: it flags on-page SEO issues directly, like missing meta descriptions, duplicate title tags, and images without alt text. GSC focuses more on technical crawling status and structured data.
+If the versions differ, check when the crawler last fetched the page. A fix that works on the live site may still be waiting for another crawl.
 
 Use URL Inspection whenever:
 - A new page is not showing up in search results after a week
@@ -250,28 +224,17 @@ Use URL Inspection whenever:
 
 ---
 
-## IndexNow: The Feature Most Marketers Miss
+## IndexNow: Notifying Search Engines About Changes
 
-<InAction
-  concept="IndexNow"
-  companyName="Cloudflare"
-  where="Cloudflare's Crawler Hints service, Cache tab in the dashboard"
-  why="Roughly half of crawler traffic hits pages that have not changed since the last crawl, wasting both the site's and the search engine's resources."
-  what="Cloudflare built IndexNow directly into its Crawler Hints feature so any site on its CDN can notify Bing and Yandex the moment a page changes, activated with a single dashboard toggle and no code."
-  benefit="Addressed the roughly 53% of crawler traffic Cloudflare found was spent re-crawling unchanged pages, improving crawl efficiency for the ~45% of internet traffic that comes from bots and crawlers."
-  timeframe="Shipped as a one-click dashboard feature"
-  date="2021-10-18"
-  source="https://blog.cloudflare.com/cloudflare-now-supports-indexnow/"
-/>
+[Cloudflare’s announcement](https://blog.cloudflare.com/cloudflare-now-supports-indexnow/) describes how it added IndexNow to Crawler Hints. Cloudflare estimated that 53% of the crawler traffic it observed was wasted. That was its estimate of the problem, not a measured saving.
 
-IndexNow is a protocol that BWT introduced and Google has since adopted in a limited way. When you publish or update a page, IndexNow sends an instant notification to participating search engines (Bing, Yandex, and others). They crawl your updated page within hours instead of waiting for their regular crawl schedule.
+[Cloudflare’s implementation guide](https://developers.cloudflare.com/cache/advanced-configuration/crawler-hints/) explains the conditions that trigger a notification. If you use a different service, check its documentation before adding another integration.
 
-For high-publishing sites (news, e-commerce, blogs), this matters a lot. Bing's standard crawl schedule for many sites is every few days. IndexNow collapses that wait to near-zero.
+1. Find out whether your platform sends updates to IndexNow and whether the feature is enabled.
+2. Publish a real change and check the submission record.
+3. Inspect the page later in a participating search engine.
 
-How to implement IndexNow:
-- **WordPress users**: Install Yoast SEO or RankMath. Both plugins implement IndexNow automatically. No code needed.
-- **Manual implementation**: Add a simple API call to your publishing workflow. The BWT documentation shows the exact endpoint and format.
-- **Site platforms**: Wix, Squarespace, and Webflow have started adding native IndexNow support.
+The [IndexNow FAQ](https://www.indexnow.org/faq) distinguishes submission from indexing. There is no guaranteed time for an updated page to appear.
 
 ---
 
@@ -280,13 +243,13 @@ How to implement IndexNow:
 When you look at the data in either tool, here is how to interpret what you see.
 
 ### High Impressions, Low CTR
-Your page ranks for the query but people are not clicking. Fix: rewrite your title tag and meta description to be more specific and compelling. Add the year (e.g., "Best Tools for 2025") or a clear benefit (e.g., "Free Guide").
+Check query intent, device and position. If a title is unclear, try one that better describes the page and compare CTR for the same queries.
 
 ### Low Impressions for a Target Keyword
-Your page is not ranking for that keyword at all. Fix: check if the page is indexed, improve the content depth, and build internal links from other pages on your site to this one.
+Low impressions can reflect limited demand or a narrow reporting filter. Confirm that the URL is indexed and review related search terms.
 
 ### Declining Average Position
-Your rankings are dropping. Possible causes: a competitor improved their content, Google or Bing updated their algorithm, or your page has technical issues (slow load time, crawl errors).
+Compare like-for-like queries, markets and devices. New impressions for queries where you rank lower can move the average even if existing rankings hold steady.
 
 ### Sudden Traffic Drop on One Page
 Use URL Inspection to check if the page is still indexed. Check for accidental robots.txt blocks. Check if you recently changed the URL without setting up a redirect.
@@ -295,7 +258,21 @@ Use URL Inspection to check if the page is still indexed. Check for accidental r
 
 ## The One-Line Takeaway
 
-**If you only use Google Search Console, you are optimizing half your search presence and leaving Bing's 140 million daily users to find your competitors instead.**
+**Inspect an important page in both services, make one change and check whether it improves visits or orders.**
+
+## Frequently Asked Questions
+
+### Can I import a verified Google site into Bing Webmaster Tools?
+
+Yes. Choose the import option, review permissions and confirm the selected sites and sitemaps in Bing.
+
+### Does an average position of 11 mean I am always on page two?
+
+No. It summarizes positions across impressions. Compare results by query, device and country.
+
+### Does IndexNow guarantee indexing?
+
+No. It tells participating engines that a URL changed. Check the index status separately.
 
 <ResourceList resources={[
   { title: "Google Search Console Official Documentation", url: "https://support.google.com/webmasters/", type: "docs", free: true, note: "The authoritative reference for every GSC feature" },

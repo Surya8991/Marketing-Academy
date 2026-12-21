@@ -66,10 +66,10 @@ A new trial offer could reduce first-week paid sign-ups because customers now ha
 ### Growth Experiment Playbook
 
 1. **Start with a strategic question, not a tactic.** Example: "Can we acquire SMB customers at lower CAC through product-led growth instead of sales?" That question generates experiments. Tactics do not.
-2. **Define the leading indicator.** Growth experiments take longer to reach a revenue conclusion. Pick a leading indicator you trust: activation rate, week-2 retention, net revenue retention. That is your interim success metric.
+2. **Define the leading indicator.** Some growth tests need time for trial conversion, repeat orders or renewals. Pick a leading indicator you trust: activation rate, week-2 retention, net revenue retention. That is your interim success metric.
 3. **Set a kill threshold before you start.** Example: "If week-2 retention does not reach 25% by week 6, we kill this track." Pre-commitment prevents sunk-cost extension.
 4. **Run the smallest version that can answer the question.** If the question is "can we grow through a freemium model," do not rebuild the product. Run a fake-door test or a manual concierge pilot first.
-5. **Document the learning, not just the result.** A growth experiment that fails is still valuable if it eliminates a strategic hypothesis. Write it up. Share it. Most teams do not do this and repeat the same failed bet a year later.
+5. **Document the learning, not just the result.** A growth experiment that fails is still valuable if it eliminates a strategic hypothesis. Write it up. Share it. Record the decision and share it with anyone working on a related hypothesis.
 6. **Hand off winners to CRO.** When a growth experiment finds a new channel or model that works, the next step is CRO: optimise the new funnel you just discovered.
 
 ### How the Two Modes Connect
@@ -95,7 +95,7 @@ A new trial offer could reduce first-week paid sign-ups because customers now ha
     ["B","D","Wins, new funnel found"],
     ["D","E"],
     ["E","F"],
-    ["F","G","Lifts conversion"],
+    ["F","G","Meets outcome and guardrails"],
     ["F","H","No lift"],
     ["H","F"],
     ["G","I"],
@@ -132,20 +132,20 @@ If recruitment takes eight weeks, the last group still needs 90 days of follow-u
 ## Common Mistakes
 
 **Mistake 1: Measuring a growth experiment with CRO metrics.**
-A new pricing model, a new channel, or a new onboarding sequence will often depress short-term conversion rate. If you kill the experiment based on week-1 CVR, you will kill ideas that compound. Use leading indicators and longer windows for growth experiments.
+A free trial may shift paid conversion beyond week one. Wait for the observation window needed to answer the paid conversion question.
 
 **Mistake 2: Running CRO tests on a product that is still in flux.**
-If the growth team is actively changing the product, CRO tests on that product produce noise, not signal. Freeze the product scope before running a CRO test, or your results will not replicate when you ship them.
+Check overlap when two teams alter the same funnel. Coordinate assignment or timing if the changes could interact.
 
 **Mistake 3: No pre-committed kill threshold.**
-Without a pre-committed "we will kill this if X does not happen by date Y," teams extend failing experiments indefinitely due to sunk-cost bias. This is more common in growth experiments (which feel more strategic and therefore harder to abandon) but happens in CRO too.
+Record your decision criterion and observation period before launch. If the test is inconclusive, document what evidence is missing.
 
 **Mistake 4. Leaving ownership unclear.**
 
 One team can handle both kinds of experiments. Name an owner and decision date for each so that a fast button test does not quietly displace a longer retention study.
 
 **Mistake 5: Treating a winning CRO test as a growth strategy.**
-A 12% lift on a checkout page is real money. It is not a growth strategy. CRO compounds incrementally; growth experiments find step-change opportunities. Teams that celebrate CRO wins as "growth" stop asking the bigger strategic questions. Keep the two frames distinct in how you talk about results internally.
+Suppose a checkout test produces a 12% relative increase in paid orders per eligible visitor and meets its guardrails. Use that result to decide whether to roll out the checkout change. Keep a separate experiment for a new channel or offer.
 
 ---
 
@@ -158,11 +158,25 @@ A 12% lift on a checkout page is real money. It is not a growth strategy. CRO co
 
 ---
 
+## Frequently Asked Questions
+
+### How do CRO and growth experiments differ?
+
+CRO improves an existing flow around a defined action. A growth experiment can test whether a new offer or channel produces an outcome worth building around.
+
+### What is a guardrail in a conversion test?
+
+A guardrail is a metric that helps detect harm while the main metric improves. For checkout it could be revenue per visitor, cancellations or payment failures.
+
+### When should I read a retention test?
+
+Allow every enrolled participant the full observation window. A 90-day retention test needs 90 days of follow-up after the last participant joins.
+
 <ResourceList resources={[
   { title: "Booking.com researchers on running concurrent experiments", url: "https://arxiv.org/abs/1710.08217", type: "article", free: true },
   { title: "R documentation for planning a test of two proportions", url: "https://www.stat.ethz.ch/R-manual/R-devel/library/stats/html/power.prop.test.html", type: "docs", free: true },
   { title: "Reforge - Growth vs Optimisation", url: "https://www.reforge.com/blog/growth-vs-optimization", type: "article", free: false, note: "Framework for separating growth experiments from conversion optimisation" },
-  { title: "CXL Institute - A/B Testing Mastery", url: "https://cxl.com/institute/online-course/ab-testing-mastery/", type: "course", free: false, note: "Most rigorous A/B testing curriculum available; covers both CRO and growth experiment design" },
+  { title: "CXL Institute - A/B Testing Mastery", url: "https://cxl.com/institute/online-course/ab-testing-mastery/", type: "course", free: false, note: "Course on A/B testing" },
   { title: "Booking.com Engineering Blog - Experimentation Platform", url: "https://medium.com/booking-com-development/the-evolution-of-experimentation-at-booking-com-6f1b3ae4cda9", type: "article", free: true, note: "How Booking.com runs 1,000+ experiments simultaneously" },
   { title: "Airbnb Newsroom - Q4 2025 Results", url: "https://news.airbnb.com/airbnb-q4-2025-financial-results", type: "article", free: true, note: "Gross booking value and revenue growth" },
   { title: "Optimizely - Experiment Types Guide", url: "https://www.optimizely.com/optimization-glossary/ab-testing/", type: "docs", free: true, note: "Reference for A/B, multivariate, and feature experiment types" },

@@ -18,17 +18,7 @@ Two newsletters point to the same checkout. Sales recorded 40 orders. The campai
 
 ## Why Attribution Matters (With Real Numbers)
 
-The marketing attribution software market was worth $4.35 billion in 2024 and is projected to reach $17.73 billion by 2035. That kind of growth signals how seriously businesses take this problem.
-
-Here is why:
-
-- **57%** of companies use some form of attribution model in 2025, but 22% still rely exclusively on last-click (the least accurate model).
-- **74%** of high-growth companies use multi-touch attribution (which gives credit to multiple steps in the journey).
-- Marketers using attribution platforms are **2.3x more likely** to increase return on ad spend (ROAS) year over year.
-- Data-driven attribution adoption grew **44% year over year** between 2023 and 2024.
-- Only **29%** of marketers are "extremely confident" in the accuracy of their attribution data.
-
-The last stat is the most important. Even with all the tools available today, attribution is genuinely hard, and most teams know it.
+Attribution assigns credit for a recorded outcome across eligible interactions. [Google Analytics's attribution guide](https://support.google.com/analytics/answer/10596866) describes several rules, including data-driven attribution and paid-and-organic last click. Reconcile the outcomes with the order ledger before reviewing the split by channel.
 
 <Callout type="info">
 Attribution is not just a technical problem. It is a budget problem. When you misattribute credit, you cut spending on channels that are actually working and increase spending on channels that just happened to be last in line. The result is a slow, invisible drain on performance.
@@ -50,11 +40,11 @@ Modern customers do not buy in a straight line. A typical purchase journey might
 
 Five touchpoints. Five different channels. Which one gets credit?
 
-- If you use **last-click attribution**, email gets 100% of the credit.
-- If you use **first-click attribution**, YouTube gets 100% of the credit.
-- If you use a **data-driven model**, the credit is spread based on what the data says actually influenced behavior.
+- **Last-click** credits email in this example.
+- **First-click** credits the unpaid search visit if it is the first recorded eligible click. The YouTube view is an impression, not an example of a click.
+- **Data-driven attribution** estimates fractional credit based on patterns in the paths it can observe.
 
-Each answer leads to a different budget decision. Only one answer is close to the truth.
+The same sale can receive different allocations. Use a separate experiment when you want evidence about additional sales a channel caused.
 
 <VerticalFlow
   title="One journey across multiple channels"
@@ -89,13 +79,13 @@ Save the expected values before opening the link. Check the initial request, any
 <InAction
   concept="Last-Click Attribution"
   companyName="gorjana"
-  where="Cross-channel paid ad allocation across 20+ digital and offline marketing touchpoints"
-  why="GA's native last-click attribution disproportionately credited bottom-funnel channels, causing mid and top-of-funnel channels like Pinterest and PR to appear ineffective and starving them of budget"
-  what="Implemented Rockerbox multi-touch attribution to track views, clicks, and offline touchpoints across the entire customer journey into a single unified dataset"
-  benefit="Scaled total ad spend by 10x while simultaneously doubling ROAS (2x return on ad spend)"
-  timeframe="Across post-implementation scaling cycles"
-  date="2024"
-  source="https://www.rockerbox.com/case-studies/gorjana"
+  where="Paid media measurement across 20 channels"
+  why="Wanted greater confidence in channel spending decisions"
+  what="Adopted Rockerbox to compare performance across channels"
+  benefit="gorjana's team told Rockerbox that ad spend grew tenfold and return on ad spend doubled after adoption"
+  timeframe="Period after adoption, as reported by the vendor"
+  date="2022 case study"
+  source="https://www.rockerbox.com/customers/gorjana-boosts-confidence-in-spending-and-scalability-with-rockerbox"
 />
 
 ### Reconcile a practice order
@@ -122,16 +112,12 @@ Save the sample IDs, expected totals and observed totals with the campaign defin
 
 ## The Modern Problem: Walled Gardens
 
-Here is something most beginner guides do not tell you: every ad platform measures attribution differently, and each one tends to over-report its own results.
+Platforms may report credit under different windows and rules. A conversion event can be linked to multiple ad interactions, and some platforms can report modeled outcomes.
 
-Say you run ads on both Facebook and Google. Facebook reports 250 conversions. Google reports 280 conversions. You assume you had 530 total conversions. But your actual sales numbers show only 300 orders.
-
-That gap, 530 reported vs. 300 actual, is called "double counting." Both platforms claimed credit for the same 230 customers. This is the "walled garden problem": Facebook can only see what happens on Facebook, and Google can only see what happens on Google. Neither can see the full picture.
-
-For every ad click, there are an estimated 10 to 50 impressions (views without clicks) that shape purchase decisions but never show up in any attribution report.
+In a hypothetical campaign, two platforms report 250 and 280 conversions while the ledger contains 300 orders. The reports add to 530. The 230-count difference cannot tell you how many orders are credited twice, because the platforms may use different event definitions, attribution windows or modeling.
 
 <Callout type="warning">
-Never add up conversion numbers across platforms and treat the total as your real result. Facebook's 250 + Google's 280 does not equal 530 real customers. Check against your actual order count (from your CRM or e-commerce platform) to find the truth. Platform-reported numbers are always inflated.
+Start with the ledger's order count. Join results to order IDs where the reporting allows it and document any remaining differences.
 </Callout>
 
 ---
@@ -141,37 +127,28 @@ Never add up conversion numbers across platforms and treat the total as your rea
 <InAction
   concept="The Three-Layer Measurement Framework"
   companyName="SimplePractice"
-  where="Performance marketing and paid social portfolio allocation exceeding $25M in annual media spend"
-  why="Conflicting in-platform ad metrics and last-click attribution overstated performance on existing demand and caused blended CAC to surge"
-  what="Deployed Rockerbox Marketing Mix Modeling (MMM) alongside attribution to isolate true incremental channel lift and reallocate spend away from non-incremental touchpoints"
-  benefit="Cut social and performance CAC by 30% while driving a 5–10% lift in total conversions and enabling a 10–20% increase in total ad spend"
-  timeframe="Over annual model calibration cycles"
+  where="Performance marketing and paid social allocation"
+  why="Wanted to evaluate channel contribution while blended acquisition cost was rising"
+  what="Used Rockerbox marketing mix modeling to inform budget allocation"
+  benefit="Rockerbox reports 30% lower social and performance acquisition cost, 5–10% more conversions overall and 10–20% higher total spend"
+  timeframe="Reported campaign budget reallocation"
   date="2025"
-  source="https://www.rockerbox.com/case-studies/simplepractice"
+  source="https://www.rockerbox.com/customers/case-study-how-simplepractice-improved-efficiency-with-rockerbox-mmm"
 />
 
-The best marketing teams in 2025 do not rely on attribution alone. They use three complementary methods together:
+Three methods answer different questions.
 
-**Layer 1: Attribution**
-Tracks observed behavior, which channels a customer touched before converting. Good for understanding channel patterns. Weak when channels overlap or when impressions are not tracked.
+**Layer 1: Attribution** assigns credit across eligible measured interactions.
 
-**Layer 2: [Incrementality Testing](/learn/analytics/incrementality)**
-Runs experiments (like holdout tests, where a random group of customers sees no ads) to measure the true causal impact of a channel. Answers the question: "Would this customer have bought anyway, even without seeing our ad?" This is the gold standard for proving a channel is actually driving growth.
+**Layer 2: [Incrementality testing](/learn/analytics/incrementality)** compares outcomes between groups assigned to different exposure conditions. A sound experiment estimates an average effect for the population tested.
 
-**Layer 3: Marketing Mix Modeling (MMM)**
-Analyzes aggregate (total) data across all channels over time, accounting for seasonality, economic factors, and offline effects. Does not need cookies or individual-level tracking. Useful for big-picture budget planning.
-
-Using all three together, rather than relying on any one method, gives you the most accurate picture of what is actually working.
+**Layer 3: Marketing mix modeling (MMM)** uses aggregate outcomes and spending across channels and time to estimate contributions under model assumptions. Check those assumptions against any available experiments or independent validation.
 
 ---
 
 ## Real-World Impact: What Good Attribution Unlocks
 
-**Gartner research** found that companies using advanced attribution models achieve 15-30% lower customer acquisition costs and up to 40% improvement in marketing ROI compared to companies using simple last-click models.
-
-**Google Marketing Platform** data shows that companies using AI-powered attribution see an average 27% improvement in campaign performance across channels.
-
-These are not small gains. For a company spending $1 million per year on marketing, a 27% improvement means getting $270,000 more value from the same budget without spending an extra dollar.
+Suppose 35 of 40 ledger orders have a matched path, or 87.5%. When you compare models, keep those same 35 orders in both views and show the five unmatched orders in the reconciliation. More assigned credit for a channel is a change in reporting, which you can investigate before changing spend.
 
 ---
 
@@ -190,10 +167,10 @@ Use the [one-sale example](/learn/analytics/attribution-models) to compare alloc
 ## Common Mistakes to Avoid
 
 - **Trusting platform numbers as ground truth.** Always reconcile against your actual order or CRM data.
-- **Setting attribution windows too short.** GA4's default 90-day window is often too short for B2B sales cycles that can take 6-12 months.
-- **Choosing a model because it makes your favorite channel look good.** Pick a model based on your sales cycle and business goals, not based on what flatters your current strategy.
-- **Ignoring offline touchpoints.** 64% of shoppers research online before buying offline. If you only track digital channels, you are missing a huge part of the picture.
-- **Changing models too often.** Switching attribution models mid-campaign makes trend data meaningless. Pick a model, run with it for at least a quarter, then evaluate.
+- **Ignoring the lookback window.** Choose a window that suits your sales cycle and document which interactions it excludes.
+- **Choosing a model that flatters a channel.** Compare plausible rules on the same matched records.
+- **Ignoring offline activity.** Document important interactions the path cannot observe.
+- **Changing models without a comparable baseline.** Record dates and compare the same eligible data where possible.
 
 When a customer shares a link in a private chat, consider [what dark social hides from attribution reports](/learn/analytics/dark-social).
 
@@ -201,11 +178,26 @@ When a customer shares a link in a private chat, consider [what dark social hide
 
 ## The One-Line Takeaway
 
-**The channel that gets the last click is rarely the channel that deserves the most credit: stop letting your measurement model steal from your best-performing channels.**
+**Reconcile the order count and matched paths before comparing which channel gets credit.**
 
 ---
 
 ## Resources
+
+
+## Frequently Asked Questions
+
+### What is attribution?
+
+Attribution assigns credit for a key event or purchase to eligible observed interactions according to a rule or model.
+
+### Can I add conversion totals from different ad platforms?
+
+Use the order ledger to count actual purchases. Compare platform reports using consistent event definitions and windows and check for overlapping credit.
+
+### How do I compare attribution models?
+
+Use the same matched set of orders, eligible interactions and reporting window. Show how much of the ledger could be matched.
 
 <ResourceList resources={[
   { title: "Google Analytics 4 - Attribution Settings Guide", url: "https://support.google.com/analytics/answer/10596866", type: "docs", free: true, note: "Official GA4 docs on attribution models and lookback windows" },

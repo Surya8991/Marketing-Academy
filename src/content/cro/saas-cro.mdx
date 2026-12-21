@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 ## Why SaaS CRO Is Nothing Like E-commerce
 
-E-commerce CRO has one job: get the visitor to click 'Buy.' SaaS CRO has five jobs, and failing at any one of them collapses the entire funnel downstream.
+Software conversion can involve signup, first value, payment and later account growth. Pick a measure for each stage that matters to your product.
 
 Follow the path from visitor to signup, activation, payment and expansion. Five successive steps each improving by 10% relative would raise the count reaching the final step by about 61%, because 1.1 to the fifth power is about 1.61. Revenue also depends on price and retention.
 
@@ -26,9 +26,9 @@ Think of the funnel as five distinct doors. Each one has its own psychology and 
 
 **3. Free → paid upgrade.** Requiring payment details can filter out casual visitors. Compare paying customers per visitor as well as conversions among people who began the trial.
 
-**4. Plan tier upsell.** Once a user is paying, contextual in-app prompts at the moment they hit a feature gate outperform every email sequence combined.
+**4. Plan tier upsell.** Compare an in-product explanation at the feature limit with your usual upgrade message.
 
-**5. Seat expansion.** B2B SaaS growth comes disproportionately from expansion MRR, existing accounts adding seats. The trigger is usually a power user hitting a collaboration limit.
+**5. Seat expansion.** Expansion can include adding seats or moving existing accounts to another tier. Measure revenue from existing customers separately.
 
 ---
 
@@ -36,23 +36,19 @@ Think of the funnel as five distinct doors. Each one has its own psychology and 
 
 A pricing page should let visitors compare costs and limits without opening multiple tabs.
 
-The three-plan layout works because of **anchoring**. The most expensive plan makes the middle plan feel reasonable, the middle plan is where you want most users to land. Highlight it with a 'Most Popular' badge and visually elevate it above the other two.
+**Anchoring** is when a reference price shapes how people judge other prices. Test whether visitors understand who each plan is for and what it costs. Use popularity labels only when you can substantiate them.
 
-**Feature gates create upgrade pull** when placed at the right level. A feature should be visible to free users but locked, showing them exactly what they\'re missing. Notion does this by showing database templates with a blurred overlay; Linear surfaces the roadmap view with a lock icon the moment a team member tries to click it.
+Explain gated features before visitors reach the limit. Show the actual cost, billing period and a comparison of equivalent plans. If you show a monthly equivalent for an annual plan, make the annual charge clear.
 
-The annual vs monthly toggle placement is a CRO decision, not a UI one. Default to annual on page load, switching to monthly should feel like opting down, not the other way around. Price in monthly equivalent ('$25/month, billed annually') to keep the number small.
-
-Social proof belongs at the decision point, not the top of the page. A single customer logo strip near the CTA converts better than a full testimonial section [above the fold](/learn/cro/hero-formula).
-
----
+Test whether customers can find relevant evidence where they choose a plan.
 
 ## Trial-to-Paid Optimisation: The End-Game Sequence
 
-The last 72 hours of a trial are the highest-leverage window you have. Most teams waste it on generic 'your trial is ending' emails.
+Test reminders before the trial ends against the usual sequence. Compare paid conversion, cancellations and support contacts.
 
 Try a usage summary, help with the next step and an accurate reminder of what happens at expiry. Explain any automatic charges and cancellation options clearly.
 
-In-app, the 'your trial expires in X days' banner should sit in the top of the product UI, not in a modal that gets dismissed once. The timer creates urgency without interrupting workflow. Pair it with a one-click upgrade that pre-fills billing based on whatever they entered at signup.
+In-app, the 'your trial expires in X days' banner should sit in the top of the product UI, not in a modal that gets dismissed once. Let users review the full charge and billing terms before confirming an upgrade.
 
 <Callout type="tip">
 If a trial user has yet to complete a key task by day ten, try offering an optional seven-day extension with help on that task. Compare activation and eventual payment against a similar group receiving the usual support.
@@ -62,13 +58,11 @@ If a trial user has yet to complete a key task by day ten, try offering an optio
 
 ## Signup Flow CRO: Remove Every Unnecessary Field
 
-Every field you add to a [signup form](/learn/cro/form-optimization) costs you conversions. The rule is simple: ask only for what you need to create an account, then collect everything else inside the product via progressive profiling.
+Review which [signup fields](/learn/cro/form-optimization) you need before account creation. Test a shorter form and track eligible completed signups and successful activation.
 
 Test single sign-on alongside email registration. Check failed logins as well as completed signups.
 
-Email verification is the silent conversion killer. If you must verify email, use a magic link sent instantly, not a 6-digit code that expires in 10 minutes and lands in spam. Better: skip verification at signup and trigger it only when the user tries to invite a teammate.
-
----
+Include email verification in the signup test. Keep required account checks and measure how often people finish them on different devices.
 
 ## In-App Upgrade Prompts: Contextual Beats Scheduled
 
@@ -84,15 +78,9 @@ Suppose 1,000 people sign up and 400 activate. Raising activation to 500 is a 25
 
 Retention is just conversion happening in reverse. The [cancellation flow](/learn/cro/cro-cancellation-retention-flows) is the last CRO opportunity you have on a leaving customer.
 
-The highest-converting cancellation flows offer three options before confirming: a **pause option** ('Pause your account for up to 3 months'), a **discount offer** (time-limited, shown only once), and an **exit survey** that captures the real reason. Each of these recovers a segment of churning users that a plain 'confirm cancel' button loses forever.
+Let users complete cancellation and tell them when access or billing ends. If you test an optional pause or an offer, measure whether people return and how it affects support and longer-term retention.
 
-Win-back email timing matters. The first win-back email at 7 days post-cancellation outperforms day 1 and day 30, users have had enough time to feel the absence but haven\'t fully moved to a competitor.
-
-<Callout type="warning">
-Never gate the pause or discount on a phone call. Forcing a conversation to access a discount feels punitive and accelerates churn in high-intent-to-leave users.
-</Callout>
-
----
+Compare win-back messages with a holdout group. Wait for a complete follow-up window before judging results.
 
 ## SaaS CRO Metrics That Actually Matter
 
@@ -102,10 +90,10 @@ Vanity metrics (page views, sessions) tell you nothing about where the funnel br
 - **Trial-to-paid rate** divides paid conversions by trial starters with a complete follow-up window.
 - **Upgrade rate**, what % of free/trial users convert to a paid tier in a given month.
 - **Expansion MRR** tracks additional monthly recurring revenue from existing customers.
-- **Logo churn rate**, the % of paying accounts that cancel in a period. Net revenue churn can be negative (expansion outpaces churn) even with 5% logo churn.
+- **Logo churn rate**, the % of paying accounts that cancel in a period. Net revenue churn can be negative when existing-customer expansion exceeds the revenue lost to cancellations and downgrades.
 
 <Callout type="example">
-At 10,000 visitors, 3% trial starts and 12% trial-to-paid conversion produce 36 paying customers. Raising the last rate to 13% adds three customers if everything else stays fixed.
+Suppose there are 10,000 eligible visitors. At that volume,, 3% trial starts and 12% trial-to-paid conversion produce 36 paying customers. Raising the last rate to 13% adds three customers if everything else stays fixed.
 </Callout>
 
 ---
@@ -116,8 +104,22 @@ E-commerce optimises for a moment. SaaS optimises for a relationship. Every test
 
 Evaluate pricing changes against revenue and retention after a full billing cycle. A higher signup rate can hide a shift toward lower-value plans.
 
+## Frequently Asked Questions
+
+### What is activation?
+
+Activation is a defined action that shows a user reaching early value, such as sharing their first completed report.
+
+### What goes in the trial-to-paid denominator?
+
+Count trial starters whose follow-up period is complete. Report the conversion window with the rate.
+
+### How do I evaluate a signup test?
+
+Compare completed eligible signups and then follow the groups through activation, payment and retention.
+
 <ResourceList resources={[
-  { title: "1Capture: Free Trial Conversion Benchmarks 2025", url: "https://www.1capture.io/blog/free-trial-conversion-benchmarks-2025", type: "article", free: true, note: "10,000+ SaaS companies analyzed" },
+  { title: "1Capture: Free Trial Conversion Benchmarks 2025", url: "https://www.1capture.io/blog/free-trial-conversion-benchmarks-2025", type: "article", free: true, note: "Vendor benchmark roundup" },
   { title: "Grafit Agency: SaaS CRO Best Practices 2026", url: "https://www.grafit.agency/blog/conversion-rate-optimization-best-practices", type: "article", free: true },
   { title: "Userpilot: Aha Moment, The Ultimate Guide", url: "https://userpilot.com/blog/aha-moment/", type: "article", free: true, note: "Product manager deep-dive with examples" },
   { title: "Userpilot: Freemium Conversion Rate Guide", url: "https://userpilot.com/blog/freemium-conversion-rate/", type: "article", free: true },

@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Customer Research for CRO
 
-In 2025, the average website converts only 2.3% of its visitors. The other 97.7% leave without acting. Customer research is the discipline that tells you why.
+Customer research helps you investigate why visitors abandon an important step.
 
 ## Quick Summary
 
@@ -15,11 +15,11 @@ In 2025, the average website converts only 2.3% of its visitors. The other 97.7%
 - The four-stage cycle is: Discover (find drop-off pages), Diagnose (qualitative research), Hypothesize (write test ideas), Test (run experiments).
 - Heatmaps reveal behavior. Surveys reveal motivation. Both are required, neither alone is sufficient.
 - Post-purchase surveys are the most underused CRO research method. People who just converted can tell you what almost made them leave.
-- A seamless user experience grounded in research can boost conversions by up to 400% ([fibr.ai, 2025](https://fibr.ai/conversion-rate-optimization/cro-statistics)).
+- Form a specific hypothesis from observed behavior and validate it with an experiment.
 
 ## What It Actually Is
 
-Customer research for CRO is the practice of gathering direct evidence, from real visitors using your real site, about the specific [friction points](/learn/cro/friction-audit) that prevent conversion. It is not analytics. Analytics tells you that 80% of visitors leave your pricing page. Customer research tells you why: the pricing table was confusing, the annual vs. monthly toggle was invisible, or the enterprise tier had no listed price.
+Customer research for CRO gathers direct evidence about [friction points](/learn/cro/friction-audit). For example, analytics can show a drop-off at pricing. Interviews and task observations help investigate possible causes.
 
 Think of it this way: analytics is the smoke alarm. Customer research is finding the actual fire.
 
@@ -27,23 +27,7 @@ The discipline combines qualitative tools (heatmaps, session recordings, on-site
 
 ## Why It Matters (with data)
 
-The spend imbalance is stark. For every $92 companies spend acquiring a visitor, only $1 is spent on converting them ([Invesp, 2024](https://www.invespcro.com/cro/statistics/)). Research is how you close that gap without buying more traffic.
-
-The industry benchmarks show how much room exists for improvement:
-
-- Cross-industry average conversion rate: **2.3%** ([fibr.ai, 2025](https://fibr.ai/conversion-rate-optimization/cro-statistics))
-- eCommerce average: **2.96%**
-- SaaS average: **9.5%**
-- B2B services average: **4.94%**
-- Finance: **10%**
-
-Mobile makes the problem worse. Mobile cart abandonment sits at **85.65%**, compared to 73.07% on desktop ([fibr.ai, 2025](https://fibr.ai/conversion-rate-optimization/cro-statistics)). That gap is not explained by demographics, it is explained by friction that only qualitative research can identify.
-
-The research methods themselves have documented ROI. The CRO agency The Good used Hotjar session recordings and heatmaps to help a B2C client increase conversions by **132%** ([Hotjar, 2024](https://www.hotjar.com/customers/the-good/)). DashThis used the same tool to identify layout issues invisible in aggregate analytics, and saw **50% more free trial users convert to paid** within 10 months.
-
-A single insight from qualitative research can be worth millions. Kareo reduced form fields after session recording analysis showed users abandoning at step two of their signup flow. The result: a **$1.56 million yearly revenue increase** and a 40% improvement in marketing ROI ([Unbounce CRO Case Studies, 2025](https://unbounce.com/conversion-rate-optimization/cro-case-studies/)).
-
-User experience improvements informed by research can lift conversions by **400%**, but only when the improvements are grounded in evidence about what users actually need, not what the design team assumed they needed.
+In a [Hotjar customer story](https://www.hotjar.com/customers/the-good/), The Good used research to identify changes for Swiss Gear. Hotjar reports a 132.7% increase in online revenue for the project and a 20.1% rise in average order value.
 
 ## How It Works: The Research Playbook
 
@@ -94,7 +78,7 @@ Apply qualitative tools in a specific sequence: start broad (heatmaps), then go 
 
 **Heatmaps and scroll maps**
 
-Heatmaps aggregate click behavior across all sessions into a single visual. They answer: where do users click, how far do they scroll, and what are they ignoring? Install [Microsoft Clarity](https://clarity.microsoft.com/) (free, no traffic limits) or [Hotjar](https://www.hotjar.com/heatmaps/) to start.
+Heatmaps aggregate where visitors click and how far they scroll. Use them to pick a page area for closer observation.
 
 Key things to look for:
 - Clicks on non-clickable elements (users think something is a button when it is not)
@@ -122,7 +106,7 @@ The contrast between exit survey responses (non-converters) and post-purchase su
 
 **User testing**
 
-Put 5 to 8 people from your target audience on your site with a specific task: "Find a product that costs under $100 and add it to your cart." Watch them attempt it. You do not need sophisticated software, a video call screen-share works. Research by Jakob Nielsen established that 5 users reveal approximately 85% of usability problems. Watching one person struggle with your checkout for eight minutes tells you more than three months of aggregate analytics.
+Recruit people who match your target audience and give them a concrete task. Run another round if you need to check a different segment or verify a recurring pattern.
 
 ### Stage 3: Hypothesize
 
@@ -138,7 +122,7 @@ Prioritize your backlog using ICE scoring: Impact (how much will this move the c
 
 ### Stage 4: Test
 
-Run your highest-priority hypothesis as a controlled A/B experiment. Use a tool like [VWO](https://vwo.com/), [Optimizely](https://www.optimizely.com/), or [Convert](https://www.convert.com/) to split traffic. Let the test run until it reaches statistical significance, do not stop early because you like what you see in the first week.
+Run the highest-priority hypothesis as a controlled experiment. Choose the decision metric, minimum effect, sample and stopping criteria before launch.
 
 Win or lose, the result feeds back into your research cycle. A win validates the hypothesis and gets implemented. A loss is equally valuable: it tells you the problem was real but your solution was wrong, which sends you back to Stage 2 with a more specific question to investigate.
 
@@ -157,29 +141,23 @@ Win or lose, the result feeds back into your research cycle. A win validates the
 />
 
 <Callout type="example">
-**Going (formerly Scott's Cheap Flights): 104% Lift from a Two-Word Change**
+**Going’s call-to-action experiment**
 
-The travel deals company tested their primary CTA button text. The original read "Sign up for free." The variant read "Trial for free." A two-word change resulted in a 104% month-over-month increase in premium trial start rates ([Unbounce, 2025](https://unbounce.com/conversion-rate-optimization/cro-case-studies/)). The hypothesis for this test did not come from a gut feeling, it came from survey data showing users were uncertain about commitment. "Trial" signaled low commitment. "Sign up" signaled permanence. The research pointed directly at the friction; the test just confirmed the fix.
+[Unbounce’s Going case study](https://unbounce.com/conversion-rate-optimization/going-ab-testing-case-study/) reports a 104% month-over-month increase in premium trial start rate after the team compared “Sign up for free” and “Trial for free.” The case describes a hypothesis about exposing visitors to the premium plan.
 </Callout>
 
 <Callout type="example">
 **Kareo: $1.56 Million from Reducing Form Fields**
 
-Kareo, a healthcare software company, ran session recordings on their physician sign-up flow and identified a consistent pattern: users were abandoning at the second step of a multi-field form. The team hypothesized that form length was the friction point. They reduced the number of required fields. The result was a 30% increase in physician sign-ups and a $1.56 million increase in yearly revenue, with marketing ROI improving by 40% ([Unbounce CRO Case Studies, 2025](https://unbounce.com/conversion-rate-optimization/cro-case-studies/)). The research identified the problem. The test confirmed the solution.
+[Unbounce’s Kareo case summary](https://unbounce.com/conversion-rate-optimization/cro-case-studies/) reports that an A/B test with fewer required fields increased new physician sign-ups by 30% and yearly revenue by $1.56 million.
 </Callout>
 
-**DashThis: 50% More Paid Conversions via Session Insight**
-
-DashThis, a reporting platform, used session recordings to discover that new users could not figure out how to complete initial setup. The platform had buttons that were not visually distinct enough as clickable elements and a layout that confused new users about what to do first. The team added pop-up hints and tutorial videos to guide setup. Within 10 months, 50% more free trial users converted to paid subscriptions and customer satisfaction scores rose by 140%.
-
-**World of Wonder: 19.7% Conversion Lift Across All Pages**
-
-The production company behind RuPaul's Drag Race used qualitative research to identify which event pages underperformed and why. After diagnosing friction with heatmaps and exit surveys, the team redesigned key pages and tested variants. Conversion rates improved across the board: one event page went from 12.7% to 31.9%, a 151% increase for a single property.
+If recordings suggest that users overlook a setup button, compare a design that makes the next step clearer. Observe task completion and check the rate against a control.
 
 ## Common Mistakes
 
 <Callout type="warning">
-**Mistake 1: Treating research as the optional first phase.** Most teams skip research because it feels slow and because the pressure to "run more tests" is constant. The result is a test backlog full of ideas nobody believes in, a win rate below 20%, and stakeholders who lose faith in the whole CRO program. Research is not a one-time investment, it is a continuous input that runs alongside every test cycle. If your team has not done qualitative research on a key page in the past 90 days, you are testing blind.
+**Mistake 1: Treating research as optional.** Bring recent customer evidence to test planning, and revisit it when the product or audience changes.
 </Callout>
 
 **Mistake 2: Using heatmaps without surveys.** Heatmaps tell you what users do. Surveys tell you why. These are not interchangeable. A heatmap showing users clicking your FAQ section repeatedly tells you there is a question. Only an exit survey or a recording tells you what the question is. Teams that only install a heatmap tool and call it "research" have diagnostic information without diagnostic context.
@@ -192,12 +170,26 @@ The production company behind RuPaul's Drag Race used qualitative research to id
 
 ## Key Takeaways
 
-- The cross-industry average conversion rate is 2.3%. Research is the systematic method for closing the gap between your rate and the industry ceiling.
+- Set a baseline for your specific action and audience before deciding how to improve it.
 - Qualitative research (heatmaps, recordings, surveys, user testing) answers the "why" that analytics can never answer. Both layers are required.
 - The CRO research cycle: Discover drop-off pages, Diagnose with qualitative tools, Hypothesize with evidence, Test with controlled experiments.
 - Post-purchase surveys are the most underused CRO tool. Converters can tell you what almost stopped them, data no other source can provide.
 - Every hypothesis needs a "because" clause: "Because [research finding], we believe [change] will [outcome] for [segment]."
 - Research does not slow down your testing program. It increases the win rate of every test you run.
+
+## Frequently Asked Questions
+
+### What is customer research for CRO?
+
+It is the process of observing and asking customers about barriers to completing actions on a site.
+
+### When should I use session recordings?
+
+Use them to investigate what people do around a specific drop-off. Pair recordings with interviews or surveys to explore their reasons.
+
+### How do I choose what to test?
+
+Prioritize repeated problems near important decisions, then define the change and the outcome you expect to measure.
 
 <ResourceList resources={[
   { title: "fibr.ai: The Ultimate List of CRO Statistics for 2025", url: "https://fibr.ai/conversion-rate-optimization/cro-statistics", type: "article", free: true, note: "Comprehensive 2025 benchmark data across industries, devices, and methods" },

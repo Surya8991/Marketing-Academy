@@ -12,21 +12,15 @@ export const lessonMeta = {
 
 - Account-Based Marketing (ABM) is a B2B strategy where marketing and sales align to target specific high-value accounts as markets of one.
 - Hyper-personalization means tailoring each email to a specific buyer's role, company goals, and observed intent signals.
-- [Belkins reported](https://belkins.io/blog/cold-email-response-rates) an average reply rate of 0.45% across 7.5 million cold emails sent in 2025 under its definition of new contacts.
+- [Belkins reported](https://belkins.io/blog/cold-email-response-rates) an average reply rate of 0.45% across more than 7.5 million cold emails sent in 2025. It divided unique replies by emails sent and excluded automated replies and bounce notices.
 - Compare results with your own audience and stop when someone declines.
 - Check permission and relevant marketing rules before adding contacts. [US CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) also covers commercial business-to-business email.
 
 ## Defining the ABM Cadence
 
-B2B buying committees now average 6 to 10 stakeholders. You cannot win enterprise deals by emailing a single decision-maker.
+List the people who assess the purchase, will use the tool or can approve it. Tailor messages to the roles the account actually has.
 
-Instead, you must map the buying committee. You will write different email sequences for the finance director, the operations lead, and the executive sponsor.
-
-The cadence must feel organic. It should combine multiple touchpoints over a two-week period.
-
-This is not about sending daily reminders. Each touch must add value, such as sharing industry benchmarks or offering personalized advice.
-
-Let us map out a high-performing multi-channel ABM sequence visually.
+Set a cadence jointly with sales. The example below spans about two weeks. Pause it when someone replies or another sales conversation begins, and stop when they decline or opt out.
 
 <VerticalFlow
   title="An account-based outreach sequence"
@@ -39,7 +33,7 @@ Let us map out a high-performing multi-channel ABM sequence visually.
     "E": "Day 9: Direct mail piece or phone call",
     "F": "Day 12: Email 3: Invitation to interactive demo",
     "G": "Day 15: Email 4: Soft break-up check-in",
-    "H": "Outcome: Meeting booked or nurture segment"
+    "H": "Review response and permission before any next step"
   }}
   edges={[
     ["A","B"],
@@ -52,7 +46,7 @@ Let us map out a high-performing multi-channel ABM sequence visually.
   ]}
 />
 
-This orchestration ensures you stay top-of-mind without becoming annoying. Let us explore the mechanics of writing these messages.
+Map each touch to a reason to contact the person. Remove any step that repeats the same request or conflicts with an active conversation.
 
 ## Writing the Hyper-Personalized Email
 
@@ -60,25 +54,19 @@ Personalization goes beyond using the recipient's first name and company name. I
 
 Your [subject lines](/learn/email/subject-lines) must be direct. Avoid clickbait and focus on a specific operational pain point.
 
-Keep the body under 150 words. Executives read emails on mobile devices and will delete anything that looks like a wall of text.
-
-Introduce jargon immediately if you must use it. For example, explain that Annual Recurring Revenue (ARR) is your core metric before discussing optimization.
+Use a short message that a recipient can scan on a phone. Explain any specialized metric or acronym they may need to understand your suggestion.
 
 <Callout type="example">
 Try a subject line that identifies a concrete problem, such as “Helping new users invite their first teammate.” Use numbers only when you can support them with evidence.
 </Callout>
 
-End with a soft call to action. Do not ask for a 30-minute meeting immediately.
-
-Instead, ask a simple question. A call to action like 'Are you focusing on activation drop-offs this quarter?' is low friction and easy to answer.
+End with a question the recipient can answer easily. For example, ask “Are you working on activation this quarter?” when you can connect it to a relevant account signal.
 
 ## How Snowflake Used Account Data in Its Campaigns
 
-Use the date on [Snowflake’s published account](https://www.snowflake.com/en/blog/ai-driven-abm-b2b-growth/) when citing this example. The company reported its results on April 3, 2025.
+On April 3, 2025, [Snowflake published two comparisons](https://www.snowflake.com/en/blog/ai-driven-abm-b2b-growth/). It reported 2.3 times as many meetings for higher-potential accounts compared with lower-potential accounts.
 
-Snowflake used account information to guide budget allocation and tailor campaign messaging. It reported 2.3 times as many meetings booked and a 54% rise in click-through rate.
-
-Those are relative changes across a coordinated program. They cannot tell us the percentage of [cold emails](/learn/email/cold-email) that produced a meeting.
+In a separate LinkedIn ad comparison, it reported a 54% higher click-through rate for AI-generated creative compared with original copy. Neither figure measures meetings per [cold email](/learn/email/cold-email).
 
 ## Worked Example for a Scheduling Product
 
@@ -90,21 +78,34 @@ Compare team activation against a similar group that received the standard onboa
 
 ## Common Mistakes
 
-- **Writing a long sales pitch.** Executives will not read 400 words explaining why your company is the market leader.
-- **Using generic templates.** If your email looks like it was generated by a basic search, it will be ignored immediately.
-- **Failing to coordinate with sales.** If marketing sends outbound sequences while sales is pitching the account, you will look disorganized.
-- **Ignoring domain health.** Sending high volumes of cold emails from your primary domain can ruin your email deliverability.
-- **Setting weak calls to action.** Asking 'Can we hop on a call tomorrow?' is too aggressive for a cold prospect.
-- **Sending too many follow-ups.** Flooding an inbox with 'Just bumping this' emails ruins your brand credibility.
+- **Starting with a long pitch.** Keep the message about a specific issue relevant to the recipient’s role.
+- **Personalizing only the name.** Tie the content to an observable account need.
+- **Sending during an active sales conversation.** Agree on suppression rules with the sales owner.
+- **Ignoring sender requirements.** Check the rules that apply to your senders and recipients, including [Gmail’s sender guidance](https://support.google.com/mail/answer/81126) for personal Gmail accounts.
+- **Repeating the same reminder.** Give each follow-up its own purpose and stop when the contact declines.
 
 ## Key Takeaways
 
 - Map your sequences to the buying committee, writing different emails for different stakeholder roles.
-- Keep emails under 150 words and focus on a single, clear business challenge.
+- Keep the message focused on a single business challenge.
 - Make each follow-up useful even if the recipient missed the first email.
 - Agree on stop conditions with sales before launching the sequence.
-- Coordinate your email outreach with social activity, ads, and direct mail for maximum impact.
+- Coordinate channels so different teams do not send overlapping requests.
 - Use soft calls to action to start conversations rather than forcing immediate meetings.
+
+## Frequently Asked Questions
+
+### Who should receive emails in an ABM sequence?
+
+Select contacts based on their role in the purchase and eligibility for outreach. Give each person a message that relates to the decision they need to make.
+
+### What is a cold email reply rate?
+
+Define the numerator and denominator before comparing results. Belkins counted unique replies, excluding automated replies, relative to emails sent.
+
+### When should an ABM sequence stop?
+
+Pause when a reply arrives or a separate sales conversation starts. Stop outreach when the recipient declines or opts out.
 
 <ResourceList resources={[
   { title: "Belkins Cold Email Response Rate Benchmarks (2026 Study)", url: "https://belkins.io/blog/cold-email-response-rates", type: "article", free: true },

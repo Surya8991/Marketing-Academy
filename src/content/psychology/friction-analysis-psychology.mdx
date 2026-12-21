@@ -6,25 +6,25 @@ export const lessonMeta = {
 
 # Friction Psychology & Obstacle Analysis
 
-Optimizing conversion rates requires an understanding of your user's mental energy. If you design checkout paths and signup forms without analyzing psychological friction, you will lose buyers to hesitation and fatigue.
+Watch someone complete the checkout and note where they hesitate or stop. Check the analytics to see how often the step affects other shoppers.
 
 ## Quick Summary
 
 - Psychological friction represents the cognitive resistance a user feels when completing a digital task.
 - Cognitive load is the total amount of mental effort required to process information on a page.
 - Decision fatigue is the decline in decision quality after a long sequence of choices.
-- [Baymard averaged 50 studies](https://baymard.com/blog/cart-abandonment-rate) and reported a cart abandonment rate of 70.22%. Some shoppers were simply browsing.
+- [Baymard’s compilation](https://baymard.com/blog/cart-abandonment-rate) reports an unweighted mean cart abandonment rate of 70.22% across 50 studies published from 2006 to 2025. Its separate US shopper survey includes browsing among the reasons for abandonment.
 - Removing unnecessary fields can reduce the work a shopper must do.
 
 ## The Psychology of Digital Friction
 
 Every step in your [conversion funnel](/learn/analytics/funnel-analysis) requires mental effort. The user's brain has a limited capacity for processing choices and inputting data.
 
-When the mental effort of a task exceeds the perceived value of the outcome, the user abandons the flow. This is the core equation of digital friction.
+Users may abandon a task for several reasons, including added work, unexpected costs or plans to purchase later.
 
 Friction is not just about page load speed or broken links. It is also about the psychological weight of your choices.
 
-For example, asking a user to create a password during checkout interrupts their buying momentum. It forces their brain to switch from a state of excitement to a state of task management.
+For example, creating a password can add steps between selecting a product and paying for it.
 
 Let us map how this psychological tension affects the user's conversion path.
 
@@ -32,12 +32,12 @@ Let us map how this psychological tension affects the user's conversion path.
   title="Where users encounter friction"
   icon="Brain"
   nodes={{
-    "A": "User Interest Peak",
+    "A": "Shopper considers purchasing",
     "B": "Cart View: Item Selected",
-    "C": "Psychological Friction Spike",
-    "D": "Cognitive Load Barrier",
-    "E": "Decision Fatigue",
-    "F": "Reassurance and Ease",
+    "C": "Check where totals become visible",
+    "D": "Check the account and form steps",
+    "E": "Check remaining choices",
+    "F": "Provide relevant help",
     "G": "Conversion Complete",
     "H": "Cart Abandoned"
   }}
@@ -45,7 +45,7 @@ Let us map how this psychological tension affects the user's conversion path.
     ["A","B"],
     ["B","C","Sticker Shock: Hidden Fees"],
     ["C","D","Forced Account Screen"],
-    ["D","E","Lengthy 24-Field Form"],
+    ["D","E","Review form and options"],
     ["E","F","Trust Verification & Autofill"],
     ["F","G"],
     ["C","H","Abandonment"],
@@ -58,57 +58,75 @@ Understanding this mental model helps you identify where users lose momentum. Le
 
 ## Analyzing Cognitive Barriers
 
-The primary driver of checkout drop-off is cognitive load. If your forms are cluttered, the user's brain must work harder to find the next step.
+Look for steps that force users to remember information, find a hidden option or enter data again.
 
-[Decision fatigue](/learn/psychology/choice-architecture) is another major barrier. When you present users with too many options, they experience choice paralysis.
+[Choice architecture](/learn/psychology/choice-architecture) concerns how options and defaults are presented. Check whether shoppers understand what each option changes.
 
-For example, presenting five shipping options or three different payment plans forces a choice. Each choice consumes mental energy and increases the risk of abandonment.
+If shipping options have similar names, show each price and delivery estimate together and test whether shoppers can choose.
 
 <Callout type="tip">
 Use progressive disclosure to reduce initial cognitive load. Only show advanced options or fields when the user actively clicks to see them, keeping the main path simple.
 </Callout>
 
-You must also remove unexpected costs. Revealing taxes and shipping fees at the very end of the checkout violates user expectations.
+Where possible, communicate estimated shipping and fees early and show the payable total before purchase.
 
-This violation triggers doubt and [loss aversion](/learn/psychology/loss-aversion). The buyer feels they are losing money, which triggers immediate exit behaviors.
+Baymard lists extra costs among reported reasons for abandonment. Check what your customers saw and when rather than assuming their motivation.
 
-## Case Study 1: ASOS (Forced Account Removal)
+<span id="case-study-1-asos-forced-account-removal" />
 
-Imagine auditing an ASOS-style fashion checkout. Buyers have chosen a size and added an item to the cart, but they must choose a password before purchasing.
+## Exercise 1: Guest checkout for a fashion retailer
+
+Imagine auditing a fashion checkout. Buyers have chosen a size and added an item to the cart, but they must choose a password before purchasing.
 
 Test a visible guest checkout route. Offer account creation after the order is confirmed.
 
 Compare orders per eligible shopper, then check how many buyers create an account voluntarily. These are separate outcomes.
 
-By aligning their flow with buyer momentum, they recovered millions in lost revenue. Guest checkout is now an industry standard.
+This is a guest-checkout test. Check whether the new path changes completed orders for the shoppers who could use it.
 
-## Case Study 2: Calendly (Signup Form Optimization)
+<span id="case-study-2-calendly-signup-form-optimization" />
 
-For a Calendly-style scheduling tool, suppose the sign-up screen asks for time zone, calendar integrations and meeting preferences all at once.
+## Exercise 2: Signup for a scheduling tool
+
+Suppose the tool’s signup screen asks for time zone, calendar integrations and meeting preferences all at once.
 
 Try reserving optional configuration for the first scheduling task. Keep any essential settings visible before users publish a booking link.
 
 Measure both registration and the first successful booking. If registrations rise but bookings fall, you may have moved the friction downstream.
 
-Their optimization proved that onboarding friction must be distributed, not concentrated at the gate. Ease of entry is the priority.
+Use both outcomes to see whether delaying optional setup helped users complete the broader task.
 
 ## Common Mistakes
 
-- **Forcing users to create accounts.** Requiring passwords before purchase stops buying momentum and drives exits.
-- **Revealing hidden fees late.** Showing shipping costs or taxes at the final step triggers sticker shock and breaks trust.
+- **Forcing account creation.** Test a guest route if account setup adds work for shoppers who only want to pay.
+- **Showing costs late.** Check when users first see the total and whether they can review it before purchase.
 - **Using unnecessary fields.** [Baymard’s 2024 study](https://baymard.com/research-articles/checkout-flow-average-form-fields) found an average of 11.3 checkout fields, while most sites needed only eight.
 - **Failing to use auto-complete.** Not enabling browser auto-fill increases the physical effort of filling out forms.
-- **Offering too many choices.** Presenting redundant shipping or payment options triggers decision fatigue and choice paralysis.
+- **Making options difficult to compare.** Show the main differences and test comprehension.
 - **Ignoring mobile keyboard optimization.** Failing to trigger the numeric keypad for phone or card inputs increases mobile friction.
 
 ## Key Takeaways
 
 - Reduce cognitive load by presenting fields progressively and keeping layouts clean and readable.
-- Remove forced registration screens to maintain purchase momentum and lower cart abandonment.
-- Keep checkout forms between 12 and 14 elements, removing any non-essential fields.
+- Test guest checkout if mandatory registration adds work.
+- Remove fields you do not need and test the required fields with shoppers.
 - Disclose all shipping fees and taxes early in the journey to prevent sticker shock.
-- Use trust markers like security badges and clear return policies to mitigate user loss aversion.
+- Make returns and payment information easy to find when shoppers need it.
 - Enable browser autofill and mobile-friendly inputs to make form completion frictionless.
+
+## Frequently Asked Questions
+
+### What does Baymard’s 70.22% figure describe?
+
+It is an unweighted average from 50 studies of cart abandonment. It is not the expected rate for every checkout.
+
+### How can I test whether guest checkout helps?
+
+Compare paid orders per eligible shopper with and without the guest option, and measure voluntary account creation separately.
+
+### How do I check if I only moved the friction?
+
+Track the downstream outcome along with the first one, such as a successful booking as well as registration.
 
 <ResourceList resources={[
   { title: "Baymard Institute Checkout Usability Benchmarks", url: "https://baymard.com/checkout-usability", type: "article", free: true },

@@ -780,7 +780,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "The headline is a welcome message or a vague positioning line with no stated outcome.",
           interpret:
-            "37% of visitors leave within three seconds if they can't understand what a site offers — a failing headline is the single most expensive defect in the hero.",
+            "If a reader cannot tell what the page offers, test a headline that names the outcome and compare responses for the same traffic source.",
           soWhat: [
             {
               symptom: "The headline is a company tagline instead of an outcome statement",
@@ -795,7 +795,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "3. The Single CTA Button",
           lessonAnchor: "3-the-single-cta-button",
           theoryRecap:
-            "The Ofspace 2024 finding: 27% of startup hero sections had multiple equally-weighted CTA buttons, and those sites were nearly 3x more likely to also lack trust signals.",
+            "Ofspace’s 2025 audit found multiple equally weighted primary CTAs on 27 of 100 reviewed pages. Evaluate whether a clear primary action helps on this page.",
           question:
             "This hero has 'Start Free Trial' and 'Watch Demo' as two equal-sized buttons side by side. What does the formula say to do?",
           toolName: "Google Sheets",
@@ -1058,7 +1058,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
               defect: "Separate 'Confirm Password' field alongside password creation upfront",
               severity: "critical",
               whyItMatters:
-                "Password fields already carry the highest per-field abandonment rate (10.5%); forcing password creation before the store owner has seen any value compounds it, and confirming it a second time doubles the cost.",
+                "Early password creation and a confirmation field add work before the user can finish. Verify whether account creation can happen later without losing needed security or function.",
               lessonRef: "stage-3-sequence",
               owner: "developer",
             },
@@ -1193,25 +1193,25 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing fixes by per-field abandonment rate",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson cites field-level abandonment benchmarks: password 10.5%, address 7.4%, email 6.4%, phone 6.3%. Fields above those benchmarks deserve attention first.",
+            "Compare the form’s observed exits, errors, and time. Use these measurements to identify a field to inspect, test, or investigate.",
           question:
-            "Of the 9 fields in this spec, 2 exceed even the worst-performing benchmark field type. Which 2, and what's the fix for each?",
+            "Which measured fields in this fictional form show the most friction? What would you check for each?",
           toolName: "Google Sheets",
-          where: "Same sheet, add a 'benchmark comparison' column.",
+          where: "Same sheet, add an observed friction and next check column.",
           procedure: [
-            "Add a column comparing each field's measured abandonment against the lesson's benchmark table",
-            "Flag any field exceeding its benchmark type as high priority",
+            "Record measured exits and errors for each field in the test form",
+            "Flag fields with high observed exits or validation errors for investigation",
             "Write one fix recommendation per flagged field",
           ],
           outputSample:
-            "FLAGGED (above benchmark)\nCard Number: 14.5% measured vs. no direct benchmark, treat as highest priority\nDelivery Address Line 2: 9.1% measured vs. 7.4% address benchmark, make optional and collapsed by default",
-          healthy: "Every field above its category benchmark has a specific, single fix assigned.",
+            "Card number: 14.5% exits, inspect errors and mobile input. Address Line 2: 9.1% exits, check if optional use and downstream validation are clear.",
+          healthy: "Assign a specific check or test for each flagged field.",
           unhealthy: "Treating all fields equally instead of triaging by which ones are actually bleeding the most conversions.",
           interpret: "Not all friction costs the same; fix the worst-performing fields first, not the easiest to fix.",
           soWhat: [
             {
-              symptom: "A field abandonment rate sits well above its category benchmark",
-              action: "Treat it as the top-priority fix, ahead of copy or button changes",
+              symptom: "A field sees more exits or errors than comparable fields in this form",
+              action: "Inspect the input and validation before proposing a change",
               effort: "30 min",
             },
           ],
@@ -1242,7 +1242,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A re-sequenced field order plus a prioritized fix list, ranked by which fields exceed their category benchmark.",
       sampleOutput:
-        "FirstCry Newsletter Signup, field audit (excerpt)\n\nRE-SEQUENCE: Move phone number from position 2 to position 5 (after email)\nPRIORITY FIX 1: Password field exceeds 10.5% benchmark at 13%, defer to post-signup\nPRIORITY FIX 2: Address Line 2 exceeds 7.4% benchmark at 8.9%, make optional and collapsed",
+        "FirstCry example: Test the email and phone field sequence. Review password exits reported in the scenario and investigate the validation process. Verify whether Address Line 2 is useful before changing it.",
       successCriteria: [
         "Correctly re-sequences payment/sensitive fields to the end",
         "Identifies both fields exceeding their category benchmark",
@@ -1753,12 +1753,12 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given real traffic and abandonment numbers plus the lesson's published conversion benchmarks, forecast the revenue difference between a generic exit popup and a segmented, cart-specific one, and recommend which to build first.",
+        "Forecast incremental orders from hypothetical purchase rates and design a test to check your assumptions.",
       companyId: "rent-the-runway",
       scenario:
-        "Rent the Runway's growth team is deciding whether to invest engineering time in segmented exit-intent popups or ship a single generic popup this quarter. You've been asked to model the revenue difference before the roadmap gets locked.",
+        "In this fictional Rent the Runway exercise, compare a generic popup, a cart reminder and a no-popup control. All figures are practice inputs.",
       brief:
-        "Use the lesson's benchmark conversion rates for generic versus cart-specific exit popups to forecast monthly recovered revenue under both scenarios, then recommend one.",
+        "Estimate the extra revenue in each scenario over 30 days and recommend how to measure the effect of the form.",
       mode: "diagnostic",
       conceptsCovered: ["Detection", "Capture"],
       steps: [
@@ -1767,24 +1767,24 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Detection",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson's data section reports a general exit-intent conversion rate of 2.81% to 3.94%, while cart-specific exit popups convert at 17.12% (OptiMonk, 2025), more than six times higher.",
+            "A display, a lead and a paid order are different outcomes. Use purchase rates for revenue forecasts.",
           question:
-            "Rent the Runway has 4,000 daily visitors who add an item to cart and then show exit-intent signals, with an average order value of $95. What is the monthly revenue difference between a generic popup and a cart-specific one, using the lesson's benchmark rates?",
+            "Assume 4,000 eligible visitors per day and $95 average order value. Assume purchase rates of 2% without a popup, 2.1% with a generic message and 2.3% with a cart reminder.",
           toolName: "Google Sheets",
-          where: "Build a simple forecast model: daily exit-intent visitors x conversion rate x AOV x 30 days.",
+          where: "For each rollout scenario, multiply daily eligible visitors by the difference from the control purchase rate, then by $95 and 30 days.",
           procedure: [
-            "Generic scenario: 4,000 x 2.81% = 112 recovered/day x $95 AOV x 30 days",
-            "Cart-specific scenario: 4,000 x 17.12% = 685 recovered/day x $95 AOV x 30 days",
-            "Calculate the monthly revenue for each scenario and the delta between them",
+            "Calculate daily orders for the control and the generic message. Subtract the control orders.",
+            "Repeat for the cart reminder using the same traffic and control.",
+            "Compare additional monthly gross revenue and identify costs you would need to estimate profit.",
           ],
           outputSample:
-            "Generic exit popup:      112/day  x $95 x 30 = $319,200/month\nCart-specific popup:      685/day  x $95 x 30 = $1,952,250/month\nMonthly delta:                                  $1,633,050",
+            "Control = 80 orders/day\nGeneric = 84 orders/day, 4 extra × $95 × 30 = $11,400\nCart reminder = 92 orders/day, 12 extra × $95 × 30 = $34,200\nDifference = $22,800 over 30 days",
           healthy:
-            "The forecast shows a large enough delta that the recommendation is to build the cart-specific, segmented version even though it takes more engineering time.",
+            "The cart reminder has the larger projected gain. Check the assumed purchase rates in a randomized test before rollout.",
           unhealthy:
-            "Recommending the generic popup because it ships one sprint faster, without ever running the revenue math to see what that speed costs.",
+            "Treating every signup as a sale, or counting purchases that would have happened anyway.",
           interpret:
-            "A conversion-rate gap this large compounds fast at scale. The forecast turns an abstract 'segmentation is better' claim into a specific dollar number leadership can weigh against engineering cost.",
+            "The difference depends on assumed purchase rates. Discounts, returns and operating costs can change the decision.",
           soWhat: [
             {
               symptom: "The roadmap defaults to the fastest-to-ship popup version",
@@ -1799,28 +1799,28 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Capture",
           lessonAnchor: "how-it-works-the-playbook",
           theoryRecap:
-            "The lesson's Stage 4 cites Popupsmart's 2025 benchmark: 2-field forms convert at 5.1% while 4-field forms convert at 8.6%, with conversion dropping sharply past 6 fields.",
+            "Decide which details you need to deliver the offer and how to measure the effect of an extra field.",
           question:
-            "The proposed cart-specific popup currently asks for name, email, phone, and a marketing-consent checkbox, 4 fields. Does the benchmark data support keeping all 4, or cutting to 2?",
+            "The proposal asks for name, email, phone and optional marketing permission. The shopper requested a code by email.",
           toolName: "Google Sheets",
-          where: "Add a second forecast row comparing the 2-field and 4-field capture-rate benchmarks.",
+          where: "Document the purpose of each field and plan a randomized comparison of the two forms.",
           procedure: [
-            "Note that 4-field forms outperform 2-field forms in the cited benchmark (8.6% vs 5.1%)",
+            "Start with email and separate optional marketing permission. Test adding an optional first name if you intend to personalize the email.",
             "Cross-check whether phone number is actually needed for the immediate use case (email confirmation of the discount)",
-            "Recommend keeping the fields that both match the benchmark's better-performing configuration and serve a real downstream need",
+            "Track completed forms and orders per eligible visitor over the same period.",
           ],
           outputSample:
-            "2-field (email, consent):   5.1% capture rate\n4-field (name, email, phone, consent): 8.6% capture rate\nRecommendation: keep 4 fields, the benchmark favors it and phone enables SMS follow-up",
+            "Base form = email and optional marketing permission\nVariant = base form plus optional first name\nOmit phone because the offer is delivered by email. Compare signups and paid orders separately.",
           healthy:
-            "The team keeps 4 fields because the data, not an assumption that 'shorter is always better,' supports it.",
+            "The team can explain each field and has a plan to compare completed forms and orders.",
           unhealthy:
-            "Cutting the form to 2 fields by default because 'fewer fields' sounds like standard CRO wisdom, without checking what the benchmark for this specific case actually shows.",
+            "Requesting phone numbers for an email offer without a defined purpose.",
           interpret:
-            "Form length isn't a universal rule, it depends on what the extra fields unlock. The lesson's own benchmark shows 4 fields outperforming 2 here.",
+            "Use the experiment to decide if the extra field adds value. A benchmark from different campaigns cannot isolate the effect of form length.",
           soWhat: [
             {
-              symptom: "A 'shorten every form' policy is being applied without checking benchmark data for the specific case",
-              action: "Check the relevant conversion benchmark before defaulting to the shortest possible form",
+              symptom: "Someone proposes adding a field without explaining how it will be used",
+              action: "Identify the purpose and test whether the field affects signups and purchases",
               effort: "5 min",
             },
           ],
@@ -1840,22 +1840,22 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "VWO",
-            role: "Run the actual A/B test between generic and segmented popups once the forecast justifies building both",
+            role: "Compare both popup designs against a no-popup control",
             why: "Full-stack experimentation platform with built-in significance calculation for validating the forecast against real results",
             required: false,
-            fallback: "Google Sheets can track a manual before/after comparison if a dedicated testing tool isn't available yet",
+            fallback: "Use a spreadsheet to analyze results from randomly assigned groups. Without random assignment, label the forecast untested.",
             lastVerified: "2026-08",
           },
         ],
       },
       deliverable:
-        "A monthly revenue forecast comparing generic versus cart-specific exit popups, plus a form-length recommendation, with a final build recommendation for the roadmap.",
+        "A 30-day incremental revenue forecast and a test plan for the form.",
       sampleOutput:
-        "MVMT, exit-intent revenue forecast (excerpt)\n\nGeneric popup: 2,000 visitors/day x 2.81% x $70 AOV x 30 = $118,020/month\nCart-specific: 2,000 visitors/day x 17.12% x $70 AOV x 30 = $718,720/month\nRecommendation: build the cart-specific version first, delta justifies the extra sprint",
+        "Rent the Runway practice scenario\n4,000 eligible visitors/day at $95 per order. Control 2%, generic 2.1%, cart reminder 2.3%.\nGeneric adds $11,400 over 30 days. The cart reminder adds $34,200, a $22,800 advantage before costs.\nTest the reminder against a control. Request email, keep marketing permission optional and test whether adding a first name affects orders.",
       successCriteria: [
-        "Correctly calculates monthly recovered revenue for both scenarios using the lesson's benchmark rates",
-        "Recommendation is backed by the calculated dollar delta, not a general preference",
-        "Form-length recommendation cites the specific benchmark numbers rather than a generic 'shorter is better' rule",
+        "Calculates both 30-day gross revenue gains above the 2% baseline",
+        "Explains the $22,800 difference and labels purchase rates as assumptions",
+        "Justifies each field and separates signups from paid orders",
       ],
       portfolioReady: true,
     },
@@ -2561,24 +2561,24 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Traffic threshold for reliable MVT testing",
           lessonAnchor: "traffic-the-deciding-factor",
           theoryRecap:
-            "The lesson states only 9% of businesses have enough traffic for reliable MVT, and gives a rough guideline: default to A/B under 50,000 monthly visitors, and MVT needs 100k+ monthly visitors to the specific page to give each combination a fair shot.",
+            "Estimate eligible sample per combination and compare it with the requirement for the planned effects.",
           question:
-            "The Snowflake trial-signup page gets 62,000 monthly visitors. Testing 3 elements at 2 variants each creates 8 combinations. Does this page clear the traffic bar for MVT?",
+            "The exercise assumes 62,000 eligible visitors in one month and a required sample of 10,000 per combination. Does an eight-cell design meet the requirement?",
           toolName: "Google Sheets",
           where: "Build a small worksheet with total monthly traffic and combination count as inputs.",
           procedure: [
             "Enter 62,000 monthly visitors and 8 combinations (2^3) as input cells",
             "Divide 62,000 by 8 to get visitors-per-combination-per-month",
-            "Compare that per-combination figure against the lesson's A/B guideline (1,000-5,000 visitors per variant per week, roughly 4,000-20,000/month) as a rough proxy for whether each combination gets enough traffic",
+            "Compare 7,750 visitors per cell with the assumed requirement of 10,000 per cell within one month.",
           ],
           outputSample:
-            "Traffic check, signup page\n  Monthly traffic:     62,000\n  Combinations (2^3):  8\n  Per-combination/mo:  7,750\n  A/B-equivalent floor: ~4,000-20,000/mo per variant\n  Verdict: below the 100k MVT floor from the lesson, and per-combination volume is thin",
-          healthy: "The 62,000 monthly figure is correctly flagged as short of the lesson's 100k MVT threshold, before any combination math is even needed.",
+            "Traffic check\n62,000 / 8 = 7,750 per cell in one month.\nThe assumed 10,000 per cell requires 80,000 visitors overall, so the design does not fit the one-month window.",
+          healthy: "Uses the assumed requirement of 10,000 per cell to find a total shortfall of 18,000 eligible visitors.",
           unhealthy: "Proceeding to design the MVT anyway because 62,000 'sounds like a lot of traffic'.",
-          interpret: "62,000 is well under the 100k+ threshold the lesson sets for reliable MVT; this page should default to A/B testing per the guideline.",
+          interpret: "Shorten the design, lengthen the test or choose a comparison that fits the window.",
           soWhat: [
             {
-              symptom: "A team wants to run MVT on a page under 100k monthly visitors",
+              symptom: "The planned factorial test needs more visitors than the window allows",
               action: "Recommend sequenced A/B tests instead, and revisit MVT once traffic grows",
               effort: "30 min",
             },
@@ -2590,7 +2590,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Combination explosion calculation and staged testing when traffic falls short",
           lessonAnchor: "when-to-use-multivariate-testing",
           theoryRecap:
-            "The lesson's decision flowchart routes any page under the 100k/month threshold to A/B testing, and its Common Mistakes section warns against running MVT on a page that hasn't already been validated as converting well.",
+            "The flowchart checks sample size for the comparisons you need. Test the most decision-relevant contrast first if resources cannot support the full design.",
           question:
             "Given the Step 1 verdict, what should the growth team actually run this quarter, and in what order?",
           toolName: "Google Sheets",
@@ -2601,13 +2601,13 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
             "Sequence them: headline first (biggest concept-level lever), then CTA copy, then hero image",
           ],
           outputSample:
-            "Recommended sequence\n  1. Headline A/B test (4 weeks, biggest expected lever)\n  2. CTA copy A/B test (3 weeks)\n  3. Hero image A/B test (3 weeks)\n  Revisit MVT once monthly traffic to this page passes 100,000",
+            "Example sequence\n1. Check the sample needed for a headline comparison.\n2. Compare CTA copy and another candidate only when each comparison can be powered.",
           healthy: "The recommendation sequences 3 separate A/B tests instead of one underpowered 8-way MVT.",
           unhealthy: "Compressing all 3 elements into one MVT to 'save time', producing 8 combinations with ~7,750 visitors each.",
-          interpret: "At this traffic level, three sequential A/B tests each get full statistical power; one MVT would starve every combination of sample.",
+          interpret: "Sequential tests can answer simpler questions, but calculate the required sample for each one separately.",
           soWhat: [
             {
-              symptom: "Three or more elements proposed for one test on a sub-100k-traffic page",
+              symptom: "The proposed comparison needs more eligible traffic than the test window provides",
               action: "Split into a sequenced A/B roadmap and revisit MVT once traffic grows",
               effort: "half day",
             },
@@ -2628,7 +2628,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "VWO",
-            role: "Native MVT combination builder, worth adopting once traffic clears the 100k threshold",
+            role: "Build factorial combinations when sample requirements can be met",
             why: "Automates combination generation and traffic split once MVT is actually justified",
             required: false,
             fallback: "Sequenced A/B tests in the same platform's standard split-test builder",
@@ -2638,10 +2638,10 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A decision memo recommending A/B testing over MVT for the current traffic level, with a sequenced 3-test roadmap.",
       sampleOutput:
-        "Adyen merchant-dashboard onboarding page, A/B vs MVT decision memo (excerpt)\n\nMonthly traffic: 41,000 -> below the 50k A/B-default threshold in the lesson\nRecommendation: single-variant A/B test on the strongest hypothesis (progress-bar redesign) only, MVT not viable at this traffic level.",
+        "Hypothetical Adyen example\nEligible monthly traffic is 41,000. At an assumed target of 10,000 participants per cell, eight combinations require 80,000. Evaluate a simpler A/B test or a longer window.",
       successCriteria: [
         "Correctly computes combinations (2^3 = 8) and per-combination monthly traffic",
-        "Correctly applies the 100k monthly visitor threshold to reject MVT for this page",
+        "Compares the required total sample with eligible visitors in the decision window",
         "Recommends a sequenced A/B roadmap rather than a single underpowered MVT",
       ],
       portfolioReady: true,
@@ -2658,7 +2658,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       companyId: "adyen",
       scenario:
         "Adyen's pricing page converts well and gets 180,000 monthly visitors. The team wants to test headline, CTA button color, pricing-table layout, and hero graphic all at once.",
-      brief: "Forecast the combination count and runtime for the full design, then check it against the lesson's combination cap guidance.",
+      brief: "Forecast the combination count and runtime for the full design using an explicit sample assumption.",
       mode: "calibration",
       conceptsCovered: [
         "Full factorial combination growth calculation for multivariate tests",
@@ -2672,22 +2672,22 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson notes a full factorial MVT with 3 elements at 2 variants each creates 8 combinations (2x2x2), and 4 elements at 2 variants each creates 16, with traffic requirements growing fast as elements are added.",
           question:
-            "The team wants 4 elements at 2 variants each. The lesson's own decision flowchart caps recommended combinations at 16. Does the full 4-element design clear or blow past that cap?",
+            "The team wants four elements and two levels per element. How many cells does a full-factorial test need, and how would dropping one element change that?",
           toolName: "Google Sheets",
           where: "Build a combination-count table listing each element count option and its resulting combinations.",
           procedure: [
             "Calculate 2^4 for the full 4-element design",
             "Calculate 2^3 for a reduced 3-element design (dropping the lowest-impact element) as a comparison row",
-            "Flag which option sits at or under the flowchart's 16-combination cap",
+            "Compare the sample requirements of the eight-cell and sixteen-cell options.",
           ],
           outputSample:
-            "Combination forecast\n  4 elements x 2 variants = 2^4 = 16 combinations  (exactly at the cap)\n  3 elements x 2 variants = 2^3 = 8 combinations   (well under the cap)",
-          healthy: "The 16-combination result is checked directly against the flowchart's cap rather than assumed to be fine because 'it's just 4 things'.",
+            "Four elements with two levels yield 16 combinations. Three elements with two levels yield eight.",
+          healthy: "Checks both combination counts against the planned sample.",
           unhealthy: "Adding a 5th element later without re-running this calculation, silently pushing the design to 32 combinations.",
-          interpret: "16 combinations sits exactly at the lesson's recommended ceiling; it's forecastable, but any additional element or variant pushes the design past what the flowchart recommends.",
+          interpret: "The sixteen-cell design needs twice the total sample of the eight-cell design if the required sample per cell is the same.",
           soWhat: [
             {
-              symptom: "A proposed MVT design sits at or above 16 combinations",
+              symptom: "The full design would exceed the available traffic or QA capacity",
               action: "Cap the design at the current element count, or drop an element before finalizing scope",
               effort: "30 min",
             },
@@ -2699,25 +2699,25 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting MVT sample size and runtime against the combination cap guideline",
           lessonAnchor: "traffic-the-deciding-factor",
           theoryRecap:
-            "The lesson's rough guideline is that an 8-combination MVT needs roughly 8 times the per-variant traffic of a 2-variant A/B test to give each combination a fair shot; a 16-combination design needs roughly double that again.",
+            "Under a fixed per-cell sample assumption, total sample is the cell count multiplied by that sample.",
           question:
-            "With 180,000 monthly visitors and a 16-combination design, roughly how many weeks should the team forecast, using the lesson's A/B baseline of 1,000-5,000 visitors per variant per week?",
+            "Assume 180,000 eligible monthly visitors and 10,000 participants needed per cell. Estimate runtime for a sixteen-cell design.",
           toolName: "Google Sheets",
-          where: "Same sheet, add a runtime forecast row using the 8x-per-8-combinations multiplier.",
+          where: "Add a runtime forecast using total required sample and eligible weekly traffic.",
           procedure: [
-            "Take the lesson's A/B weekly baseline (1,000-5,000 visitors per variant) as the per-combination target for a fair test",
-            "Multiply by 16 combinations to get the total weekly traffic needed",
-            "Divide the page's monthly traffic (180,000, roughly 41,500/week) by that total to forecast weeks required",
+            "Start with the exercise assumption of 10,000 participants per cell.",
+            "Multiply by 16 cells to get a target of 160,000 participants.",
+            "Divide the required sample by approximately 41,500 eligible participants per week.",
           ],
           outputSample:
-            "Runtime forecast, 16-combination design\n  Per-combination weekly target: 1,000-5,000\n  Total weekly need (x16):        16,000-80,000\n  Actual weekly traffic:          ~41,500\n  Forecast: within range at the low end, but tight at the high end -> plan for 8-10 weeks, not the 2-4 weeks a single A/B test would take",
-          healthy: "The team sets an 8-10 week runtime expectation upfront and communicates it before launch.",
+            "Required sample: 160,000\nEligible visitors: approximately 41,500 per week\nEstimated time to reach the sample: about 3.9 weeks, before accounting for any additional observation window.",
+          healthy: "Reports approximately four weeks to reach the assumed sample and states the inputs.",
           unhealthy: "Promising stakeholders a 3-week timeline because that's how long the last A/B test took, without redoing the math for 16 combinations.",
-          interpret: "16 combinations at this traffic level is feasible but slow, months not weeks, which matches the lesson's warning that MVT time-to-significance is measured in months on most sites.",
+          interpret: "This is a sample-based runtime estimate. Recalculate if traffic, allocation or sample needs change.",
           soWhat: [
             {
               symptom: "Stakeholders expect an MVT to finish on an A/B test timeline",
-              action: "Set explicit 8-10 week runtime expectations in the kickoff doc before launch",
+              action: "Publish the assumptions and estimated runtime in the kickoff document",
               effort: "5 min",
             },
           ],
@@ -3372,40 +3372,40 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're the CRO analyst at Lenskart. The growth team drafted a personalization rollout plan with 6 proposed segments ahead of next quarter's roadmap review, and asked you to sign off before engineering starts building.",
       brief:
-        "Score each segment against the minimum-traffic threshold and check whether the proposed signal actually fits a consumer eyewear business, then produce a one-page go/no-go verdict.",
+        "Model test feasibility for each segment using the example planning assumptions and verify signal quality.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Minimum viable segment size (500 monthly visitors)",
+        "Segment test feasibility",
         "Choosing a signal proportional to the business model (B2C vs. ABM)",
       ],
       steps: [
         {
           stepId: "step-1-segment-size-filter",
-          concept: "Minimum viable segment size (500 monthly visitors)",
+          concept: "Segment test feasibility",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Mistake 1 sets the floor: a segment under roughly 500 monthly visitors can't reach 95% statistical confidence within a reasonable testing window, so the 'lift' you eventually see is noise.",
+            "Sample needs depend on the baseline, effect worth detecting, and method. For this exercise assume each segment needs 1,000 total eligible visitors over two months.",
           question:
-            "The plan lists 6 segments with their trailing-30-day traffic. Which ones clear the 500-visitor floor and are safe to personalize this quarter?",
+            "At stable traffic, which segments can reach the exercise’s 1,000-visitor sample in two months?",
           toolName: "Google Sheets",
           where:
             "Paste the segment traffic table into Sheets, add a PASS/CUT column, and sort by monthly visitors descending.",
           procedure: [
             "List all 6 segments with their monthly visitor counts in column A/B",
-            "Flag any segment under 500 monthly visitors as CUT in column C",
+            "Project two months of eligible traffic and compare with the hypothetical 1,000-visitor sample target",
             "Sort the remaining PASS segments by traffic, highest first",
           ],
           outputSample:
             "Segment                          Monthly visitors   Verdict\nGoogle Search - power lenses          6,200      PASS\nRetargeting - cart abandoners         2,100      PASS\nLinkedIn - B2B bulk orders               340      CUT\nInstagram - contact lens first-timers    890      PASS\nReferral - existing customers            410      CUT\nEmail - lapsed customers                 610      PASS",
           healthy:
-            "4 of 6 segments clear 500 visitors and move to the build stage; the 2 CUT segments get merged into a broader bucket or dropped for this quarter.",
+            "Four segments meet the hypothetical sample target. Refine or defer ideas for segments that do not.",
           unhealthy:
             "All 6 segments get built and shipped simultaneously, including the 340-visitor and 410-visitor segments, because 'more personalization is always better.'",
           interpret:
-            "A segment too small to reach significance isn't a smaller opportunity, it's an unmeasurable one; shipping it burns engineering time for a result you can never trust.",
+            "Compare each segment with the required sample and observation period before building a test.",
           soWhat: [
             {
-              symptom: "Two proposed segments sit under the 500-visitor floor",
+              symptom: "A proposed segment has insufficient traffic for this design",
               action: "Merge the LinkedIn B2B segment into the general awareness page instead of building a dedicated variant",
               effort: "30 min",
             },
@@ -3462,7 +3462,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       sampleOutput:
         "Swiggy Instamart, Q3 personalization scorecard (excerpt)\n\nPASS: App reinstall push - last-order category (3,400 visitors/mo, cookie signal)\nCUT: Corporate bulk-order landing page (280 visitors/mo, below floor)\nFLAG: 'High-spender' segment built on IP-inferred neighborhood income, rewritten to use actual order-history AOV instead",
       successCriteria: [
-        "Correctly cuts both segments under the 500-visitor floor",
+        "Identifies which segments meet the exercise’s sample target and labels it as an assumption.",
         "Correctly flags the IP-enrichment segment as a signal/business-model mismatch",
         "Proposes a concrete replacement signal for the flagged segment",
       ],
@@ -3558,27 +3558,27 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Measure the lift against a control before rolling out",
           lessonAnchor: "how-it-works-the-four-stage-playbook",
           theoryRecap:
-            "Stage 4 requires an A/B test of the variant against the control within the segment, at 95% statistical confidence, and the lesson's Mistake 1 sets the practical floor at roughly 500 monthly visitors per segment.",
+            "Estimate the sample required for each segment using its baseline conversion rate, the smallest effect worth detecting, a significance level and desired power. Compare that target with expected eligible traffic.",
           question:
-            "Given the 3 segments' expected monthly traffic (fitness-app: 1,800, retargeting: 640, general: 4,200), which segments can realistically reach a confident result in 30-60 days, and what's the rollout rule for each?",
+            "The three segments bring 1,800, 640 and 4,200 visits per month. How will you decide which can supply enough eligible visitors for a meaningful test?",
           toolName: "Google Sheets",
           where: "Add a 'measurement plan' row under each segment with expected traffic and the go/no-go rule.",
           procedure: [
-            "List each segment's expected monthly traffic next to its 500-visitor floor",
-            "Mark all 3 as eligible to test, since all exceed 500/month",
-            "Write the rollout rule: variant wins at 95% confidence rolls out to 100% of that segment, otherwise the control stays live",
+            "Estimate eligible users per month and compare them with the required total across both variants.",
+            "Calculate duration for each segment. Defer any test that cannot reach its sample target in the available window.",
+            "Write a decision rule that includes sample size, a minimum useful effect and guardrail metrics.",
           ],
           outputSample:
-            "Segment                     Monthly traffic   Eligible?   Rollout rule\nFitness-app partnership     1,800             Yes         Variant wins at 95% conf. -> 100% rollout\nDiet-conscious retargeting  640               Yes (near floor, expect a longer test window)\nGeneral awareness           4,200             Yes         Fastest segment to reach significance",
+            "Example only, assuming 2,000 eligible users across both arms and one eligible user per visit. At 1,800 monthly visits allow about 1.1 months, at 640 about 3.1 months, and at 4,200 about half a month. Round up to complete business cycles.",
           healthy:
-            "All 3 segments get an explicit rollout rule before launch, and the retargeting segment (closest to the 500 floor) is flagged to expect a longer test window rather than an early false read.",
+            "All three segments have a decision rule. The low-volume retargeting segment may need more time than the launch allows.",
           unhealthy:
-            "The team eyeballs a lift after 2 weeks on the 640-visitor retargeting segment and rolls it out without checking for 95% confidence.",
+            "The team rolls out a variant after seeing an early uptick without checking the planned sample or guardrails.",
           interpret:
             "Setting the confidence threshold and rollout rule before launch, not after seeing an early number, is what keeps personalization decisions honest.",
           soWhat: [
             {
-              symptom: "A near-floor segment shows an early lift after only 2 weeks",
+              symptom: "A low-volume segment shows an early lift after only two weeks.",
               action: "Hold the test open until the sample size calculator's target is actually reached before declaring a winner",
               effort: "5 min",
             },
@@ -3610,7 +3610,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 3-segment personalization spec: signal, the 1-3 changed elements with actual copy, and the measurement/rollout rule per segment, ready to hand to engineering.",
       sampleOutput:
-        "Lenskart, blue-light lens launch personalization spec (excerpt)\n\nSegment: Retargeting - viewed blue-light lenses twice\nSignal: Cookie (page_view_count >= 2 on blue-light PDP)\nHeadline swap: 'Still deciding on blue-light lenses? Here's 15% off your first pair'\nCTA swap: 'Claim your discount'\nMonthly traffic: 1,100 | Eligible: Yes | Rollout rule: 95% conf. -> 100% rollout, else control stays",
+        "Lenskart, blue-light lens launch personalization spec (excerpt)\n\nSegment: Retargeting - viewed blue-light lenses twice\nSignal: Cookie (page_view_count >= 2 on blue-light PDP)\nHeadline swap: 'Still deciding on blue-light lenses? Here's 15% off your first pair'\nCTA swap: 'Claim your discount'\nMonthly traffic: 1,100 | Confirm sample feasibility first. Require the planned sample, a useful improvement at the chosen confidence level and no guardrail harm before rollout.",
       successCriteria: [
         "Assigns a signal to each segment that matches its actual funnel position",
         "Limits every variant to 1-3 changed elements, layout untouched",

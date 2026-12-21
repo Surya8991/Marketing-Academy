@@ -1,30 +1,30 @@
 export const lessonMeta = {
   title: "AI for Paid Ads",
   level: "Intermediate",
-  summary: "How to use AI tools and platform AI to write ad copy, generate creative variations, research audiences, and cut cost-per-acquisition in 2025.",
+  summary: "Use AI to draft and review ad variants, then test creative and manage campaign settings against an acquisition goal.",
 };
 
 Most paid ads fail because of creative exhaustion, not budget. A single ad concept stops performing within days. AI solves this by generating and rotating hundreds of variants at a speed no human team can match. This lesson shows you the exact workflow used by growth teams to cut CPA and lift ROAS with AI-assisted paid advertising.
 
 ## Quick Summary
 
-AI tools now handle the repetitive, variation-heavy parts of paid advertising: copy permutations, audience segmentation, bid adjustments, and creative testing. Your job shifts from production to strategy and judgment. The teams winning in 2025 are the ones who treat AI as a creative production engine while keeping human oversight on brand safety and positioning.
+Use AI to draft variants and organize hypotheses while keeping people responsible for factual claims, creative review and the decision to change budget.
 
 ## Key Takeaways
 
 - AI-generated creatives produce 2.1x higher CTR than manually made alternatives at scale
 - Performance Max and Advantage+ automate placement and [bidding](/learn/paid-ads/bidding-strategies) but require strong creative input from you
 - The 4-concept creative matrix (emotional angle x format) generates 16+ testable variants from one brief
-- Learning phase requires 50 conversions in 7 days, underfunding kills AI optimization
+- Check conversion volume and tracking before making decisions on a paid test.
 - Human review remains essential for brand tone and competitive positioning
 
 ---
 
 ## Why AI Changes Paid Advertising
 
-A 2025 analysis of 2.3 million impressions across Meta and Google campaigns found that AI-optimized creatives delivered a 2.1x higher click-through rate compared to manually produced ads. A separate study tracking 47 brands reported a 72% average ROAS lift and 29% CPA reduction when AI creative tools were introduced at scale.
+Evaluate AI-assisted production by tracking time from brief to approval and the number of usable variants. Compare creative performance separately so faster production does not get mistaken for better conversion.
 
-The speed difference is striking. Human creative teams average 21.6 days per full testing cycle. AI-assisted teams complete the same cycle in 4.2 days, an 80.6% reduction. Human campaigns average 47 creative variants per campaign. AI campaigns average 14,300.
+Start with a manageable number of variations. Keep a record of the angle, message, creative format and landing page so you can explain what changed.
 
 This is not about replacing creative thinking. It is about removing the production bottleneck so that good creative thinking gets tested and deployed faster.
 
@@ -54,7 +54,7 @@ This is not about replacing creative thinking. It is about removing the producti
     ["C","D"],
     ["D","E"],
     ["E","F"],
-    ["F","G","Yes, 50 conversions / 7 days"],
+    ["F","G","Yes: enough measured outcomes"],
     ["F","H","No, budget too low"],
     ["H","F"],
     ["G","I"],
@@ -97,10 +97,10 @@ Feed the output directly into your copy. Real audience language outperforms poli
   companyId="spotify"
   where="30 global ad campaigns run across 4 advertising platforms and 180+ markets, using Smartly's AI-driven creative automation and ad rotation"
   why="A lean global performance marketing team needed to keep creative fresh across 180+ markets without proportionally growing headcount"
-  what="Generated 3,000 unique creative variations and automated performance-based ad rotation across every market and platform, the same high-volume variant production this lesson's creative matrix method is built to feed"
-  benefit="35,000 incremental conversions and 70 hours saved per week across the 30-campaign program"
+  what="Generated 3,000 unique creative variations and used automated ad rotation, according to Smartly’s case study"
+  benefit="Smartly reported 70 hours saved per week across the program"
   timeframe="an ongoing global performance marketing program"
-  date="2025-10-13"
+  date="Case published October 2025"
   source="https://www.smartly.io/resources/spotify-scales-performance-with-ai-automation-across-30-campaigns"
 />
 
@@ -116,7 +116,7 @@ Most AI copy tools produce generic output because they receive generic input. Fi
 Start with four distinct emotional angles. For each angle, produce one version per format. That gives you 16 variants from a single brief. AI tools handle the copy variation; your creative director approves tone and brand fit.
 
 <Callout type="example">
-A DTC skincare brand used this matrix to generate 64 Meta ad variants in one sprint. Within two weeks of testing, three variants (all in the "desire + UGC-style" cell) drove 80% of conversions at a CPA 38% below their manual campaign baseline.
+Suppose a skincare team creates two videos per concept. Give each group enough time to record conversions, then compare cost per acquisition and lead quality across the variants using the same goal.
 </Callout>
 
 ---
@@ -158,30 +158,29 @@ Platform AI handles bidding, placement, and audience expansion automatically. Bu
 
 Performance Max (PMax) consolidates all Google inventory, Search, Display, YouTube, Discover, Maps, Gmail, into one campaign type driven by AI optimization.
 
-**What you must provide:**
-- At least 5 headlines (up to 15), at least 5 descriptions (up to 4)
-- 3-5 images in multiple aspect ratios
-- 1-2 video assets (Google will auto-generate video if you skip this, and it will be generic)
-- A clear conversion goal with enough historical data
+**What to prepare:**
+- Headlines, descriptions and images sized to the placements you want to serve. Check [Google’s current asset specifications](https://support.google.com/google-ads/answer/10724492) for required and recommended counts.
+- Video assets you can review for product accuracy. Where available, Google can also generate video from your assets.
+- A clear conversion goal with tracking you can verify.
 
 **Critical rule:** give PMax your best creative inputs from the matrix exercise above. The AI optimizes delivery; it cannot fix weak creative.
 
 <Callout type="example">
-L'Oreal ran Performance Max campaigns across 12 product lines. With AI-generated creative variants fed into PMax, they achieved a 2x conversion rate and 31% lower CPA compared to their previous Standard Shopping campaigns. Renault Mais used PMax for vehicle lead generation and cut CPA by 86% versus their prior display campaigns. HRC Fertility generated leads at 4x lower cost than previous Search-only campaigns after switching to PMax with video assets.
+Use [Google’s Performance Max documentation](https://support.google.com/google-ads/answer/10724817) to check campaign controls and how the platform combines assets.
 </Callout>
 
 ### Meta Advantage+
 
-Meta's Advantage+ Shopping Campaigns (ASC) work similarly: you provide creative, Meta's AI finds the audience and placement.
+When using automated audience and placement settings, review what constraints and performance data the product exposes in your account.
 
 **Setup checklist:**
-- Upload 10-20 creative variations (Advantage+ tests them automatically)
-- Enable Advantage+ audience (removes manual targeting restrictions)
-- Set a daily budget high enough to exit the learning phase within 7 days
+- Upload several distinct creative variants you can evaluate.
+- Review which audience settings are suggestions and which constrain delivery.
+- Set a budget that reflects the conversion volume and cost you can realistically measure.
 - Connect your product catalog for dynamic creative
 
 <Callout type="tip">
-The learning phase requires roughly 50 conversion events in 7 days. If your daily budget cannot generate that volume, the algorithm never optimizes. A common mistake is launching with a $20/day budget for a $200 product and expecting AI magic. Fund the learning phase properly or the AI has nothing to learn from.
+Low conversion volume makes results harder to interpret. Check purchase tracking, conversion delays and whether the test can capture enough outcomes to compare variants.
 </Callout>
 
 ---
@@ -195,9 +194,9 @@ The learning phase requires roughly 50 conversion events in 7 days. If your dail
   where="Campaigns running across Facebook, Google, and TikTok in 47 markets, using Smartly's Automation Feeds and Predictive Budget Allocation"
   why="Manual bidding across thousands of creatives in 47 markets could not keep pace with the auction-by-auction signals this lesson says platform AI is built to handle"
   what="Automated 85% of ad trafficking and let AI make over 160 budget adjustments per day across thousands of creatives instead of manual bid management"
-  benefit="A 7.8% average reduction in CPA with zero wasted budget from AI-driven reallocation"
+  benefit="Smartly reported a 7.8% average reduction in cost per acquisition in this account"
   timeframe="an ongoing multi-market campaign program"
-  date="2025-07-02"
+  date="Case published July 2025"
   source="https://www.smartly.io/resources/ai-driven-efficiency-at-scale"
 />
 
@@ -220,24 +219,24 @@ For new campaigns with no conversion history, start with Maximize Clicks (Google
 
 ## Step 6, AI-Assisted Creative Refresh Cycle
 
-Creative fatigue is the top reason ROAS declines after week 3-4. Set a calendar trigger.
+Review creative performance over comparable windows, allowing for changes in audience, offer and distribution.
 
-**Frequency by channel:**
-- Meta: refresh creative every 3-4 weeks or when frequency exceeds 3.0
-- Google Display: refresh every 4-6 weeks or when CTR drops more than 20%
-- YouTube: refresh every 6-8 weeks or when view-through rate drops 15%
 
-Use AI to generate the next batch before performance drops. Do not wait for the data to crater.
+
+
+
+
+Draft the next creative batch around a specific hypothesis, such as a new product demonstration or clearer opening line.
 
 ---
 
-## Real Company Examples
+## Worked example
 
-**B2B SaaS (unnamed, 2025 case study):** Switched from manual creative to AI-generated variants using the 4-concept matrix. Ran Advantage+ with 18 creatives. Result: 21% higher ROAS and $13,000+ incremental monthly revenue within 60 days.
+Imagine one paid campaign shows a product demonstration and another tells the customer’s story. Keep the audience and conversion goal comparable, then check which version generates more qualified conversions within the agreed budget.
 
-**L'Oreal:** Used Performance Max across Google Shopping and YouTube with AI-generated product creative. Achieved 2x conversion rate and 31% lower CPA versus prior Standard Shopping campaigns.
 
-**Renault Mais (Brazil):** Automotive dealer group used PMax for lead generation across 14 dealerships. Cut CPA by 86% compared to prior Display campaigns while increasing total lead volume.
+
+
 
 ---
 
@@ -249,11 +248,11 @@ Both Google and Meta will auto-generate assets if you do not provide them. Googl
 
 ### Mistake 2, Too few creative variants
 
-Advantage+ and PMax need variety to optimize. Uploading 2-3 creatives gives the AI almost nothing to work with. Aim for at least 10 distinct creatives per campaign.
+Give each concept enough variation to test a real difference in message or format within your budget.
 
 ### Mistake 3, Underfunding the learning phase
 
-The single most common reason AI campaigns underperform. If your budget cannot generate 50 conversions in 7 days at your target CPA, double the budget for the first two weeks or the algorithm learns nothing.
+Size the test using your goal and a realistic cost per conversion. If the campaign produces too few measurable outcomes, check the tracking and extend the test or consolidate similar variants.
 
 ### Mistake 4, Ignoring the creative brief
 
@@ -279,6 +278,20 @@ AI does not know your brand's competitive positioning, current PR sensitivities,
 | Semrush | AI keyword clustering | Freemium |
 
 ---
+
+## Frequently Asked Questions
+
+### What can AI help with in paid ads?
+
+It can draft message variations, organize creative concepts and help prepare material for review and testing.
+
+### How do you test AI-assisted ad creative?
+
+Compare distinct concepts under similar audience, offer and conversion settings. Use the outcome you care about, such as qualified conversions or acquisition cost.
+
+### When should you refresh AI-generated creative?
+
+Review results over comparable periods. Refresh when you have a specific creative hypothesis to test, such as a clearer product demonstration.
 
 <ResourceList resources={[
   { title: "Google Performance Max: Official Guide 2025", url: "https://support.google.com/google-ads/answer/10724817", type: "docs", free: true },

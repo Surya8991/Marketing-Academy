@@ -10,13 +10,13 @@ This lesson explains compliance obligations for marketers. It is not legal advic
 
 ## The law that outlasted the internet it was written for
 
-The Children's Online Privacy Protection Act (COPPA) passed in 1998, before smartphones, social apps, or in-app ads existed. It still governs almost every digital product a kid might touch today.
+The Children's Online Privacy Protection Act (COPPA) was enacted in 1998. Its implementing rule sets requirements for covered operators that collect personal information online from children under 13 in the United States.
 
 Under the [FTC’s COPPA guidance](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions), covered operators include child-directed online services that collect personal information and general-audience services with actual knowledge of collection from a child under 13.
 
-"Personal information" under COPPA is broad. It covers name, email, geolocation, photos, voice recordings, and, since a 2025 rule update, biometric identifiers and persistent device identifiers used for ad targeting.
+The [current rule](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312) includes identifiers such as names, email addresses and persistent identifiers that recognize a user over time and across services. It also covers qualifying geolocation and files with a child's image or voice. The 2025 amendments added biometric identifiers.
 
-If your product could plausibly reach kids, this law is already relevant to you. Let's look at what it actually requires.
+Check both who uses the service and what the service and its vendors collect.
 
 ## What triggers COPPA, and what it demands
 
@@ -34,38 +34,52 @@ The [amended rule](https://www.federalregister.gov/documents/2025/04/22/2025-059
 The [FTC’s 2025 amendments](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data) generally require separate parental permission for third-party disclosures, including targeted advertising, unless disclosure is integral to the service.
 </Callout>
 
-Consent isn't a one-time checkbox you can bury in onboarding, it's an ongoing obligation tied to every new use of the data.
+Under the amended rule, a material change to previously consented collection, use or disclosure generally requires new notice and consent.
 
-## Ad targeting is where most brands get burned
+## What enforcement cases show
 
 Check what the ad partner actually collects. A contextual ad can still raise COPPA issues if its software builds a profile or reuses identifiers for another purpose.
 
-The FTC’s Epic Games actions involved separate issues. A $275 million penalty concerned COPPA, while a [separate $245 million refund order](https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making) addressed unwanted purchases.
+The Justice Department reports that a federal judge entered [a $275 million COPPA settlement with Epic Games](https://www.justice.gov/d9/2023-04/CPB%20Highlights.pdf#page=27) in February 2023. A [separate $245 million FTC order](https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making) concerned unwanted purchases.
 
-Amazon is the cautionary tale for retention, not collection. In 2023, Amazon agreed to a $25 million penalty after the FTC and DOJ found it kept children's Alexa voice recordings and geolocation data indefinitely, even after parents explicitly asked for deletion, and used that data to improve its algorithms anyway.
+In 2023, a federal court entered [Amazon's $25 million Alexa settlement](https://www.justice.gov/archives/opa/pr/amazon-agrees-injunctive-relief-and-25-million-civil-penalty-alleged-violations-childrens). The government alleged that children's voice recordings were kept indefinitely by default and that Amazon sometimes failed to fully honor requests to delete voice and geolocation information.
 
-The [August 2024 complaint against TikTok and ByteDance](https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-investigation-leads-lawsuit-against-tiktok-bytedance-flagrantly-violating-childrens-privacy-law) alleged violations of COPPA and a 2019 order. A complaint states allegations, so distinguish it from a judgment.
+The August 2024 complaint against TikTok and ByteDance alleged COPPA violations and violations of a 2019 order. In August 2026, the [Justice Department announced a $400 million settlement](https://www.justice.gov/opa/pr/justice-department-secures-400m-settlement-tiktok-and-bytedance-resolve-childrens-privacy) to resolve the litigation, including $300 million payable immediately and $100 million contingent on an order vacating the earlier consent decree.
 
-<Callout type="warning">
-None of these were small, careless startups. They were sophisticated companies with legal teams that either miscalculated the rules or bet the FTC wouldn't enforce them. Both bets were wrong.
-</Callout>
+
+
+
 
 ## What this means for your marketing stack
 
 If any part of your funnel could reach a user under 13, run this checklist before your next campaign or product update:
 
-- **Audit your ad pixels and SDKs.** Third-party trackers on a kids-facing property need their own parental consent, not a blanket [privacy policy](/learn/legal-compliance/global-privacy-law-marketers) checkbox.
+- **Audit ad pixels and SDKs.** Document what vendors collect and whether they disclose covered information. Check the rule's limited exceptions and separate third-party disclosure consent requirement.
 - **Turn off behavioral retargeting** for any audience segment you know includes under-13 users.
 - **Set data retention limits** and actually enforce deletion requests within a defined window, not "whenever the backlog clears."
-- **Review your age gate.** A self-reported birthday field that lets a kid simply lie is not a defense if you have other signals suggesting the true age.
+- **Review what you know about age.** Investigate actual knowledge of under-13 collection even when the service is intended for a general audience. Check the special rules for child-directed and mixed-audience services.
 
-COPPA fines are calculated per violation, which in practice means per affected child, so the exposure scales with your user base far faster than most marketers expect. Build the guardrails before you scale the audience, not after the FTC calls.
+Review collection, consent and data deletion with counsel before launch.
+
+## Frequently Asked Questions
+
+### When does COPPA apply?
+
+It applies to covered operators of child-directed online services that collect personal information and to general-audience operators with actual knowledge they collect it online from children under 13.
+
+### What changed in the 2025 COPPA update?
+
+The amendments added biometric identifiers and generally require separate verifiable parental consent before third-party disclosure, subject to exceptions such as disclosures integral to the service. Most changes had a compliance deadline of April 22, 2026.
+
+### What should marketers check before running ads on a child-directed service?
+
+Find out what pixels and SDKs collect, how vendors use that information and whether any third party receives it. Review consent, retention and deletion under the current rule.
 
 <ResourceList resources={[
   { title: "FTC: Children's Online Privacy Protection Rule (COPPA)", url: "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa", type: "docs", free: true },
   { title: "FTC Finalizes Amendments to the COPPA Rule, McDermott Will & Emery", url: "https://www.mcdermottlaw.com/insights/ftc-finalizes-amendments-to-the-childrens-online-privacy-protection-rule/", type: "article", free: true },
   { title: "FTC and DOJ Charge Amazon Over Alexa Children's Privacy", url: "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever", type: "article", free: true },
-  { title: "FTC Lawsuit Against TikTok and ByteDance for COPPA Violations", url: "https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-investigation-leads-lawsuit-against-tiktok-bytedance-flagrantly-violating-childrens-privacy-law", type: "article", free: true },
+  { title: "DOJ Settlement with TikTok and ByteDance", url: "https://www.justice.gov/opa/pr/justice-department-secures-400m-settlement-tiktok-and-bytedance-resolve-childrens-privacy", type: "docs", free: true },
   { title: "6 Takeaways from the FTC's $520 Million Epic Games Settlement, Orrick", url: "https://www.orrick.com/en/Insights/2023/02/6-Top-Takeaways-from-FTCs-Landmark-Epic-Games-Settlements", type: "article", free: true },
   { title: "WsCube Tech, COPPA (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=COPPA", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Legal & Compliance for Marketers", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Legal+%26+Compliance+for+Marketers", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

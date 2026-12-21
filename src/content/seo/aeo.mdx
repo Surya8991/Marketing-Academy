@@ -15,24 +15,14 @@ Direct answers can appear in featured snippets, People Also Ask (PAA) boxes, voi
 
 ## Quick Summary
 
-- AEO optimizes content to appear inside AI-generated answers, not just ranked pages.
+- Write answers that work in context for readers across search and assistant surfaces.
 - Use a question heading, a concise answer and enough detail for readers to check it.
 - Track mentions, clicks and conversions separately.
 - A page can appear in an AI answer even when the reader never visits your site.
 
 ## Why AEO Is the Skill You Need Right Now
 
-<InAction
-  concept="AI referral traffic is now measurable, and it compounds for early movers"
-  companyName="Vercel"
-  where="Vercel's own signup-attribution dashboard, shared publicly by CEO Guillermo Rauch"
-  why="Developers increasingly ask ChatGPT how to deploy a website instead of typing a query into Google, and Vercel wanted to know how much of its signup funnel that shift was already touching"
-  what="Vercel tracked the share of new signups arriving via ChatGPT referral month over month, rather than treating AI referral traffic as unmeasurable"
-  benefit="ChatGPT referrals grew from under 1% of new Vercel signups in October 2024 to 4.8% in March 2025 to 10% in April 2025, a roughly 10x increase in six months"
-  timeframe="October 2024 to April 2025"
-  date="2025"
-  source="https://x.com/rauchg/status/1910093634445422639"
-/>
+Consider tracking whether your answers are cited and whether referred readers complete a sign-up.
 
 [Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) studied browsing data from 900 US adults in March 2025. Users clicked a traditional result on 8% of visits to Google results pages with an AI summary, versus 15% on pages without one.
 
@@ -44,7 +34,7 @@ The searches differed, so the gap alone cannot tell you how many clicks an AI su
 
 ## AEO vs. Traditional SEO: What Actually Changes
 
-Traditional SEO optimizes for rankings and clicks. AEO optimizes for citations and mentions inside [AI-generated answers](/learn/ai-marketing/ai-search-ranking). Here is how the two mindsets differ:
+Track rankings and clicks alongside mentions and citations. Each metric captures a different part of how a person finds information.
 
 | Traditional SEO | AEO |
 |---|---|
@@ -52,7 +42,7 @@ Traditional SEO optimizes for rankings and clicks. AEO optimizes for citations a
 | Task focus and relevant links | Clear answers supported by evidence |
 | Success metric: organic clicks | Success metric: share of voice in AI answers |
 | Example query about email segmentation | Follow-up about segmenting first-time buyers |
-| User reads your page | User reads AI's summary of your page |
+| Reader may open your result | Reader may see an answer without visiting |
 
 Someone asking how to segment a list of first-time buyers needs a rule they can apply. A definition alone leaves that reader stuck.
 
@@ -66,13 +56,13 @@ Here is a simplified model for thinking about answer formats. Different services
   nodes={{
     "Q": "User asks a question",
     "I": "Engine classifies intent",
-    "R": "Pulls top candidate pages",
-    "E": "Extracts best-matching passage",
+    "R": "Retrieves candidate sources",
+    "E": "May use passages from sources",
     "F": "Does it fit the answer format?",
     "S": "Featured snippet",
     "P": "Step list",
     "A": "AI chatbot answer",
-    "L": "Standard blue link only"
+    "L": "Search links"
   }}
   decisions={["F"]}
   edges={[
@@ -83,7 +73,7 @@ Here is a simplified model for thinking about answer formats. Different services
     ["F","S","Yes, short paragraph"],
     ["F","P","Yes, numbered steps"],
     ["F","A","Yes, cited source"],
-    ["F","L","No match found"]
+    ["F","L","Standard results"]
   ]}
 />
 
@@ -92,7 +82,7 @@ For [Google’s generative search features](https://developers.google.com/search
 1. Has Google indexed the page?
 2. Can Google show a snippet, the short preview shown with a search result?
 
-Passing both checks leaves the selection to Google. A top-ten ranking and an exact passage length are not stated requirements.
+Also check that the site is included under the Search Console setting for generative AI features. Meeting all eligibility requirements leaves selection to Google.
 
 ## The "Answer Unit" Framework
 
@@ -107,20 +97,20 @@ Each answer unit has three parts:
 <Callout type="example">
 **Worked example: rewriting a weak heading into an answer unit**
 
-Weak version (AEO fails):
+Less direct version:
 - Heading: "Understanding the Benefits of Email Segmentation"
 - First paragraph: "Email marketing has been around for decades and remains one of the most cost-effective channels..."
 
-Strong version (AEO wins):
+More direct version:
 - Heading: "What is email segmentation?"
 - First paragraph: "Email segmentation means grouping subscribers by a shared trait so each group receives a relevant message. For example, a shop can send a care guide to first-time buyers and a refill reminder to customers who bought the same product twice."
 
-The strong version is citation-ready. The weak version is not.
+The second version answers the question first and lets the reader check the concept against an example.
 </Callout>
 
 ## Real Company Examples
 
-**Vercel measured signups.** The company tracked how often ChatGPT appeared as the source of a new signup. That answers a business question about acquisition.
+**Measure signups separately.** Compare signups across identified source groups to see whether visibility brings meaningful visits.
 
 **Reddit appeared in answers.** In [Pew’s sample](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), Reddit, YouTube and Wikipedia together accounted for 15% of sources cited in Google AI summaries. That tells us about visibility, without measuring revenue from those citations.
 
@@ -148,17 +138,7 @@ Set a reminder to check time-sensitive answers. Update the example, source and r
 
 Check whether your website, help videos and public support answers agree. An old video that points to the wrong menu can confuse customers even when your current article is accurate.
 
-<InAction
-  concept="Build multi-channel authority beyond your own domain"
-  companyName="Reddit"
-  where="Aggregate citation-tracking studies across ChatGPT, Perplexity, Google AI Overviews, and Gemini"
-  why="AI answer engines were trained on and continue to crawl community discussion, not just brand-owned websites, so a domain doesn't need its own page to become the cited source"
-  what="Reddit built no dedicated AEO content strategy; its citation dominance comes entirely from the volume and specificity of unstructured community threads that answer engines already trust"
-  benefit="Reddit became the single most-cited domain across major AI answer engines, accounting for roughly 21% of Google AI Overview citations and 46.5% of Perplexity citations at its 2025 peak"
-  timeframe="August 2024 to early 2026"
-  date="2026"
-  source="https://ziptie.dev/blog/why-reddit-dominates-chatgpt-perplexity-and-google-ai-overviews/"
-/>
+For a practical review, ask the same product question on several services and check whether the citations point to brand pages, community threads or other sources.
 
 If a community thread mentions your product, read the full conversation before counting it as an endorsement.
 
@@ -168,7 +148,7 @@ If a community thread mentions your product, read the full conversation before c
 
 ## AEO and the LLM Connection
 
-AEO is not just about Google featured snippets. It is the direct predecessor to LLMO (Large Language Model Optimization), the practice of getting cited by ChatGPT, Claude, and Perplexity.
+The same writing practices can help on pages people find through search or through a language-model assistant.
 
 These habits help readers and give search systems clear material to work with.
 
@@ -189,6 +169,20 @@ Organic search still brought in more signups. Compare like-for-like pages over t
 ## The One-Line Takeaway
 
 **Answer a real question clearly, show the evidence and measure what happens after the answer appears.**
+
+## Frequently Asked Questions
+
+### What does AEO cover?
+
+It concerns organizing answers for readers who may encounter a snippet, a related question or an assistant response.
+
+### Does Google require special AI markup?
+
+Google does not require AI-specific markup. Its guidance calls for an indexed page eligible for a snippet and inclusion under the Search Console setting for generative AI features.
+
+### How can I measure answer visibility?
+
+Record citations and mentions for chosen questions, then use referral and conversion data to assess trackable visits.
 
 <ResourceList resources={[
   { title: "Answer Engine Optimization: The Complete Guide", url: "https://www.semrush.com/blog/answer-engine-optimization/", type: "article", note: "Semrush's 2025 AEO guide with original data on AI Overview prevalence and citation patterns.", free: true },

@@ -20,7 +20,7 @@ A partner with a high conversion rate could be sending well-qualified customers 
 
 **Cookie stuffing** is the classic. A fraudulent site force-drops your affiliate cookie onto every visitor's browser, often through invisible iframes or auto-redirects, with zero genuine referral behind it. When that visitor buys anything later, the fraudster gets paid.
 
-**Coupon-code hijacking** can occur when an extension claims an existing referral without adding value. In the [Honey litigation](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/), creators alleged that their commission credit was redirected even on some orders without savings. Those allegations alone do not establish liability.
+**Coupon-code hijacking** can occur when an extension claims an existing referral without adding value. In the [Honey litigation](https://law.justia.com/cases/federal/district-courts/california/candce/5%3A2024cv09470/441974/277/), creators alleged that their commission credit was redirected even on some orders without savings. The court denied PayPal’s motion to dismiss in the cited 2026 order. That procedural decision let the claims proceed without deciding liability.
 
 **Typosquatting** registers domains one keystroke off your brand name, then redirects that traffic through an [affiliate link](/learn/affiliate-marketing/affiliate-cookie-tracking-technical), capturing commission on visitors who typed your URL from memory.
 
@@ -37,9 +37,9 @@ Fraud rarely announces itself. It shows up as a pattern that looks slightly too 
 Watch for these signals in your affiliate dashboard:
 
 - **Spending spikes without matching ROI.** A sudden jump in commission payouts that does not correlate with a traffic or revenue increase elsewhere.
-- **Suspicious HTTP referrer headers.** Legitimate affiliate traffic has a referrer chain that makes sense. Stuffed cookies often show blank, spoofed, or nonsensical referrers.
-- **Conversion rates that beat your best channel.** If an affiliate is converting at 40% when your paid search converts at 3%, that is not a great partner. That is a red flag.
-- **Clustering complaints.** A spike in customer complaints about unexpected charges or unclear pop-ups often traces back to one affiliate's traffic source.
+- **Suspicious HTTP referrer headers.** An unusual referrer is a clue. Check whether privacy settings, link handling or partner traffic sources explain missing information.
+- **Conversion rates that beat your best channel.** Compare similar traffic types and attribution windows. A high checkout conversion rate warrants investigation with the order history and partner terms.
+- **Clustering complaints.** Compare complaints with the traffic source and the experience customers actually received.
 
 Run these checks monthly, not annually. Fraud compounds quietly, and the longer it runs, the larger the clawback fight becomes.
 
@@ -47,13 +47,13 @@ Run these checks monthly, not annually. Fraud compounds quietly, and the longer 
 
 The [US FTC Endorsement Guides](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) explain how the agency applies the FTC Act to endorsements. The guides themselves are advisory. If readers might not expect a financial connection that could affect how they weigh a recommendation, disclose it clearly and conspicuously.
 
-That means "#ad" buried at the bottom of a long caption after ten hashtags does not count. Disclosure has to sit where readers will see it before they click.
+Put a clear disclosure close to the recommendation or link where a reader is likely to see it. “I earn a commission if you buy through this link” explains what the connection means.
 
 <Callout type="info">
-Build disclosure language into your affiliate terms of service, not just your marketing guidelines. If an affiliate cannot show you where their disclosure lives, do not activate their link. This is the cheapest fraud and compliance prevention you will ever do.
+Build disclosure language into your affiliate terms of service, not just your marketing guidelines. If an affiliate cannot show you where their disclosure lives, do not activate their link. Review the live placement and document recurring checks.
 </Callout>
 
-Programs that skip this step inherit legal risk alongside the traffic. The FTC has pursued enforcement actions against both the brand and the individual affiliate in past cases, so "the affiliate didn't disclose" is not a shield.
+The FTC FAQ also advises advertisers to maintain a reasonable training and monitoring program. Have a process for correcting missing disclosures.
 
 ## Key Takeaways
 
@@ -62,6 +62,20 @@ Programs that skip this step inherit legal risk alongside the traffic. The FTC h
 - Investigate unexpected checkout credit using the order history, partner terms and benefit actually delivered.
 - Check disclosure placement on live content and correct gaps promptly.
 - Build fraud monitoring and disclosure verification into monthly program reviews, not an annual audit.
+
+## Frequently Asked Questions
+
+### Does a high affiliate conversion rate prove fraud?
+
+A high rate is a signal to review attribution, the type of traffic and the benefit the partner provided. Compare similar traffic sources and check individual orders before acting.
+
+### What should an affiliate disclosure say?
+
+Explain the unexpected commercial connection in words the reader understands. If you earn a commission when someone buys through a link, say so close to the recommendation or link.
+
+### What does the Chrome Web Store require for affiliate tracking in extensions?
+
+The policy requires disclosure, a user action and a direct benefit at the moment the affiliate tracking is applied.
 
 <ResourceList resources={[
   { title: "Understanding Cookie Stuffing Affiliate Fraud: Detection and Prevention (Post Affiliate Pro)", url: "https://www.postaffiliatepro.com/blog/cookie-stuffing-affiliate-fraud/", type: "article", free: true },

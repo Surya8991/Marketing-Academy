@@ -4,13 +4,13 @@ export const lessonMeta = {
   summary: "What marketing and comms specifically own when a data breach happens, and why the notification letter can matter as much as the patch.",
 };
 
-When a breach hits, security patches the hole. Marketing writes the words that decide whether customers ever trust you again.
+A breach notice needs to explain what happened, what people should do and where they can get help.
 
 Security investigates and contains the incident. Counsel determines applicable duties and deadlines, while communications prepares accurate notices and coordinates delivery.
 
 ## The clock starts before you're ready
 
-Under [California Civil Code § 1798.82](https://law.justia.com/codes/california/code-civ/division-3/part-4/title-1-81/section-1798-82/), a covered business that owns or licenses the data generally has **30 calendar days** from discovery or notification of a reportable breach to notify affected residents. The statute permits specified delays, including for legitimate law enforcement needs and certain necessary investigations.
+Under [California Civil Code § 1798.82](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82.), a covered party that owns or licenses the data generally has 30 calendar days from discovery or notification of a reportable breach to notify affected residents. Delays can be permitted for legitimate law enforcement needs or when necessary to determine scope and restore system integrity. When notice is required to more than 500 California residents from one breach, submit a sample to the Attorney General within 15 calendar days of notifying affected consumers.
 
 A different clock can run in parallel. Under the [European Data Protection Board’s guidance](https://www.edpb.europa.eu/system/files/documents/2025-03/edpb_summary_092022-012021_data_breach_en.pdf#page=3), a controller generally must notify the authority without undue delay and, where feasible, within 72 hours of awareness unless the breach is unlikely to pose a risk to people’s rights and freedoms.
 
@@ -21,7 +21,7 @@ The 72-hour clock concerns the authority. A separate high-risk test applies to n
 - Marketing turns that into a notice a non-technical customer can actually read
 
 <Callout type="warning">
-Do not let engineering or legal draft the customer-facing notice alone. A technically accurate letter that reads like a courtroom filing increases customer anxiety and erodes trust faster than a clear, human one.
+Ask security and counsel to confirm facts and required language. Then test whether someone unfamiliar with the incident can identify the actions to take.
 </Callout>
 
 ## What the notification copy must actually contain
@@ -32,26 +32,20 @@ Skip vague reassurance like "we take your privacy seriously." Replace it with co
 
 One sentence of jargon is one sentence too many. If the security team's summary uses "unauthorized lateral movement" or "exfiltration," marketing's job is translating that into "someone accessed our system without permission and copied some customer records."
 
-This is the moment your notification copy either builds credibility or torches it, so write it like you're talking to one worried customer, not a regulator.
+Name which facts are confirmed and identify questions the investigation is still working to answer.
 
 ## Timing is a legal decision, not a PR decision
 
 Legal and incident leadership confirm the deadline and any permitted delay. Record the discovery time, decision owner and statutory basis before scheduling messages.
 
-What marketing does control is the sequencing once the "go" signal is given: press statement, customer email, website banner, and social response should ideally land within the same window, not staggered over days while customers find out from a news outlet first. A 2024 IBM Cost of a Data Breach report pegged the global average breach cost at $4.88 million, and reputational damage from mishandled disclosure is a meaningful chunk of that figure, separate from the direct remediation cost.
-
-Get the sequencing plan agreed with legal and security in advance, so nobody is improvising a press strategy at 2am.
+Coordinate the notice, support page, call-center script and public statement with security and counsel. Agree which messages go to each audience and when they are due.
 
 ## Rebuilding trust is a marketing project, not a one-time email
 
-The notification letter is day one. What customers actually remember is what the company does in the following weeks and whether promises made in the crisis were kept.
-
-Concrete follow-through beats messaging every time: did the promised credit monitoring actually activate, did the support line have wait times under ten minutes, did the company publish a plain-English post-mortem once the investigation closed. Target's 2013 breach and its aftermath is still taught as the textbook case: slow initial disclosure and shifting numbers hurt more than the breach itself.
-
-Trust rebuilding is measured in actions customers can verify, not adjectives in a follow-up email.
+Check that promised services work before sending people to them. Call the support number, try the monitoring signup and keep the public notice current as facts are confirmed.
 
 <Callout type="tip">
-Draft two versions of every breach template: a "confirmed, limited scope" version and a "confirmed, scope still under investigation" version. Waiting for perfect information before saying anything is itself a compliance risk.
+Prepare versions for a confirmed limited scope and for a scope still under investigation. The EDPB guidance describes initial notification with limited information followed by later updates when needed.
 </Callout>
 
 Use [the crisis communication checklist](/learn/pr-communications/crisis-pr-media-response) to rehearse how the team will handle follow-up questions.
@@ -60,11 +54,25 @@ Use [the crisis communication checklist](/learn/pr-communications/crisis-pr-medi
 
 A useful notice tells the reader what they can do and where to get help. Keep your support page, email and call-center script aligned as the facts change.
 
+## Frequently Asked Questions
+
+### Who decides when to notify people about a breach?
+
+Counsel and incident leadership determine the applicable notice triggers and deadlines. Security confirms the facts, and communications prepares and coordinates the notices.
+
+### Does GDPR give companies 72 hours to notify affected people?
+
+The 72-hour period concerns notifying the supervisory authority where feasible. A separate high-risk test applies to notice to affected individuals.
+
+### What belongs in a customer breach notice?
+
+Include what is known, which data was affected, what the customer can do and where they can get help. Verify required content for the applicable jurisdiction.
+
 <ResourceList resources={[
   { title: "FTC: Data Breach Response, A Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business", type: "docs", free: true },
   { title: "IBM Cost of a Data Breach Report", url: "https://www.ibm.com/reports/data-breach", type: "article", free: true },
   { title: "State data breach notification laws overview, Prey Project", url: "https://preyproject.com/blog/data-breach-notification-laws-an-overview-of-global-regulations", type: "article", free: true },
-  { title: "NIST Computer Security Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "docs", free: true },
+  { title: "NIST SP 800-61 Rev. 3: Incident Response Recommendations", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", type: "docs", free: true },
   { title: "WsCube Tech, Marketing's Role in Data Breach Response (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Marketing%27s+Role+in+Data+Breach+Response", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Legal & Compliance for Marketers", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Legal+%26+Compliance+for+Marketers", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Legal & Compliance for Marketers", url: "https://www.youtube.com/@ODMTtelugu/search?query=Legal+%26+Compliance+for+Marketers", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

@@ -428,7 +428,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "Segmentation",
     slug: "segmentation",
     definition:
-      "Dividing an audience into smaller groups based on shared characteristics such as behavior, demographics, purchase history, or engagement level. Segmented email campaigns generate 30-760% more revenue than unsegmented broadcasts, according to DMA research.",
+      "Dividing an audience into smaller groups based on shared characteristics such as behavior, demographics, purchase history, or engagement level. Compare each segment’s response against a suitable control to estimate its impact.",
     category: "Email",
     relatedTerms: ["personalization", "drip-campaign", "open-rate", "deliverability"],
     whyItMatters: "Sending the same message to everyone wastes attention and drives unsubscribes. Relevant messages to smaller groups usually beat a broad blast. Even two or three simple groups make a visible difference.",
@@ -1014,7 +1014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "Referral Program",
     slug: "referral-program",
     definition:
-      "A structured incentive for existing customers to refer new customers, usually rewarding both parties. Dropbox's referral program (500MB for each referral) grew their user base 3900% in 15 months. The most effective referral programs make sharing feel generous, not transactional.",
+      "An incentive for existing customers to refer new customers. Programs can reward one or both participants. Dropbox offers extra storage for eligible referrals.",
     category: "Growth",
     relatedTerms: ["viral-coefficient", "k-factor", "cac", "ltv"],
     whyItMatters: "Happy customers are a cheap, trusted source of new buyers. A poorly designed reward, though, attracts one-off deal hunters, so the structure and the rules of the reward matter a great deal.",
@@ -1512,7 +1512,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "AIDA",
     slug: "aida",
     definition:
-      "Attention, Interest, Desire, Action: a four-stage copywriting framework describing how effective sales messages move a reader toward a decision. First formalized by E. St. Elmo Lewis in 1898. Still the most widely taught copywriting structure. Nearly every effective ad, email, or landing page follows some version of this arc.",
+      "Attention, Interest, Desire, Action: a four-stage copywriting framework for assessing what a message needs to accomplish.",
     category: "Copywriting",
     relatedTerms: ["pas", "usp", "headline", "cta"],
     whyItMatters: "It gives you a simple checklist for writing: if a piece of copy fails to hold attention or never asks for action, you can see which step broke. It stops copy from being all features and no direction.",

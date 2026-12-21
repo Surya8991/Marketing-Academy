@@ -10,84 +10,52 @@ In 2025, the wrong choice between freemium and free trial is one of the fastest 
 
 ## Quick Summary
 
-- Freemium is permanent, limited access. Free trial is full access for a fixed window.
-- Opt-out trials (card required) convert at nearly 50%. Opt-in trials convert at roughly 18%. Freemium converts at 2-5% on average.
-- Trials filter for intent. Freemium builds distribution. They are different tools for different growth stages.
-- The single biggest conversion lever for either model is activation in the first 24 hours, not pricing page design.
-- Hybrid models (freemium base + paid trial of premium features) are increasingly the default in 2025.
+- Freemium gives users continuing access to a limited free tier. A free trial offers temporary access to specified features.
+- Track both visitor-to-signup and visitor-to-paid conversion.
+- Use activation to check whether people experience the product's value before an upgrade decision.
+- A free tier can coexist with a limited trial of paid features.
 
 ## What It Actually Is
 
-<InAction
-  concept="Freemium builds distribution and shortens the path to a sales-qualified buyer"
-  companyName="HubSpot"
-  companyId="hubspot"
-  why="Sales-led demos and gated content were expensive to run and slow to convert prospects who hadn't yet felt the product's value"
-  where="HubSpot's go-to-market team, launching a genuinely complete free CRM instead of a crippled trial version"
-  what="Let prospects self-educate and self-qualify inside the real product for free, then let usage limits (contacts, seats, automation) create the natural upgrade trigger"
-  benefit="User base grew from roughly 15,000 customers in 2014 to over 128,000 by 2021, about 25% of new premium customers now start as freemium users, and free-first customers convert to paid 60% faster than customers who enter through traditional sales channels"
-  timeframe="2014 to 2021, free CRM launch through scaled growth"
-  date="2021"
-  source="https://www.getmonetizely.com/articles/hubspots-pricing-journey-how-bundling-and-freemium-fueled-growth"
-/>
+[HubSpot's free CRM](https://www.hubspot.com/products/crm) offers a starting point for teams to organize contacts and manage deals. An account can begin on the free tier and evaluate paid features later as its needs grow.
 
-**Freemium** is a permanently free tier with feature, usage, or seat limits. Users stay forever and you convert them by making them hit a ceiling that genuinely hurts. Think of it like a gym that lets you use the cardio floor for free, but locks the weights and classes behind a membership.
+**Freemium** gives users ongoing access under the free plan's limits. Feature, usage or seat limits can create reasons to upgrade.
 
-**Free trial** is full (or near-full) access for a fixed window, typically 7, 14, or 30 days. When time runs out, users either pay or lose access. Trials split into two types:
-- **Opt-in** (no card required upfront): lower friction at signup, lower conversion to paid
-- **Opt-out** (card required, auto-billed unless cancelled): higher friction, significantly higher paid conversion
-
-A concrete contrast: Notion's free plan gives unlimited blocks for personal use forever (freemium). Ahrefs gives you a time-limited Starter trial (free trial). Same SaaS category, opposite go-to-market philosophies.
+A **free trial** grants access for a fixed window. With an opt-in trial, the user actively chooses to pay when it ends. An opt-out trial can charge automatically unless the user cancels, so explain the terms clearly before signup.
 
 ## Why It Matters (with data)
 
-The conversion math diverges sharply between models. According to [1Capture's 2025 benchmark study of 10,000+ SaaS companies](https://www.1capture.io/blog/free-trial-conversion-benchmarks-2025), median B2B trial-to-paid conversion sits at **18.5%**, with the top quartile hitting 35-45% and elite performers reaching 60%+.
+[ChartMogul's 2026 Conversion Report](https://chartmogul.com/reports/saas-conversion-report/) compares signup and paid conversion across its survey of software companies. It reports both outcomes because a trial can convert a larger fraction of signups while attracting fewer signups.
 
-The trial type matters more than the median:
+In the report's illustration per 1,000 website visitors, ungated freemium yields 70 signups and 5.6 paying customers. The card-required trial yields 35 signups and 10.5 paying customers. These are modeled examples from survey benchmarks, not results from a randomized switch between models.
 
-- **Opt-in trials** (no card): 8.9% conversion, 7.8% visitor signup rate
-- **Opt-out trials** (card required): 49.9% conversion, 2.4% visitor signup rate
-
-Opt-out models produce nearly 6x more paying customers per trial, but the smaller signup pool means you need more traffic to feed the funnel.
-
-Freemium plays an entirely different game. A [First Page Sage analysis of 80+ SaaS companies](https://firstpagesage.com/seo-blog/saas-freemium-conversion-rates/) puts typical freemium-to-paid conversion at **3-5%**, with 8%+ considered genuinely great. Industry breakdowns by vertical show meaningful variation:
-
-| Vertical | Freemium-to-Paid |
-|---|---|
-| Legal/LegalTech | 6.1% |
-| RegTech | 5.3% |
-| ERP | 5.2% |
-| Financial/Fintech | 4.1% |
-| Healthcare/MedTech | 3.9% |
-| EdTech | 2.6% |
-
-The headline comparison: trials convert a higher percentage of users, but freemium converts a higher absolute number because the top of funnel is 10-50x larger. [ChartMogul's SaaS Conversion Report](https://chartmogul.com/reports/saas-conversion-report/) consistently shows that freemium companies outgrow trial-only companies in headcount and user base, while trial companies often outgrow them in revenue per user.
+Use the same visitor denominator, cohort window and acquisition channels when you compare your own models. Add serving costs and post-purchase retention before choosing.
 
 ## How It Works / The Playbook
 
 ### When to Choose Freemium
 
 1. Your product has [network effects](/learn/growth/network-effects) or viral loops. Every new Slack user pulls in teammates. Every new Figma user shares files. Distribution is the growth engine.
-2. Time-to-value is under 10 minutes. If someone can experience the core "aha moment" alone, immediately, freemium works.
-3. You can build a limit that is painful but fair. The free plan must be useful enough to create habit but incomplete enough to make the ceiling hurt. Seat limits, storage caps, history windows, and automation counts all work.
-4. Marginal cost per free user is near zero. LLM inference, heavy compute, and real-time data feeds break this assumption fast.
+2. People can reach their first useful outcome on their own.
+3. The free plan is useful by itself and paid features address a real additional need.
+4. Ongoing infrastructure and support costs are affordable at the expected free-user volume.
 5. Your TAM is large and word-of-mouth is a meaningful acquisition channel.
 
 ### When to Choose Free Trial
 
 1. Your product is complex but delivers high value once configured. Analytics platforms, CRMs, and SEO tools typically need setup time before the value lands.
 2. Cost-to-serve per user is non-trivial. If free users cost real money in infrastructure or human support, a time-box limits exposure.
-3. You sell into mid-market or enterprise where a credit card at signup filters for serious buyers.
-4. You can guarantee an "aha moment" within the trial window. If users cannot see value in 14 days, extend onboarding, not the trial length.
+3. A trial helps buyers evaluate the paid features they actually need.
+4. The trial gives users time to reach a representative outcome, including any required configuration.
 5. You want clean, fast feedback loops. Trials produce decisions. Freemium produces hibernation.
 
 ### Trial Length Guidelines
 
-- **7 days** works for simple tools with fast time-to-value (scheduling, forms, surveys)
-- **14 days** is the B2B SaaS default and works for most mid-complexity products
-- **30 days** suits complex enterprise software with multi-stakeholder buying processes
+- **7 days** can be enough to evaluate a tool with a quick setup and daily use.
+- **14 days** can cover a first and second weekly workflow if setup is straightforward.
+- **30 days** can cover a monthly reporting cycle or more involved configuration.
 
-According to [Baremetrics benchmarks](https://baremetrics.com/blog/trial-conversion-rate-metrics-explained), top-quartile trial companies activate users within 24 hours at 60%+ rates. Bottom-quartile companies activate under 20% in the same window. The trial length barely matters if activation is broken.
+Choose based on observed usage and an onboarding test. Track the time to first meaningful value as well as paid conversion.
 
 <VerticalFlow
   title="Freemium and trial paths"
@@ -134,61 +102,64 @@ According to [Baremetrics benchmarks](https://baremetrics.com/blog/trial-convers
 
 ### The Hybrid Model (Increasingly the Default)
 
-<InAction
-  concept="Reverse trials (premium-first, then downgrade to free) convert far higher than pure freemium"
-  companyName="Loom"
-  companyId="loom"
-  where="Loom's onboarding funnel, giving new signups full access before dropping them to the free tier's recording limits"
-  why="Pure freemium signup pools were large but converted at typical low-single-digit freemium rates"
-  what="New users experience every premium feature first, then get downgraded to the free plan's caps once the trial window closes, so the upgrade decision is made against a real, already-felt loss instead of an abstract feature list"
-  benefit="Early reported reverse-trial conversion rates of 15-30%, versus the 2-5% typical for pure freemium"
-  timeframe="Ongoing onboarding model as of 2026"
-  date="2026"
-  source="https://www.ideaplan.io/compare/freemium-vs-free-trial"
-/>
+A hybrid offers ongoing free access and a time-limited preview of paid features. A reverse trial starts with premium access and returns users to the free tier if they do not upgrade.
 
-Canva, Loom, and Webflow all run variations of the same hybrid: a freemium base that handles distribution, layered with a premium trial that handles conversion urgency. New users get permanent free access to core features, plus a 14-30 day trial of Pro features. When the trial ends, they have already built habits on the free tier and feel the removal of premium features acutely. This creates the best of both models.
+State what happens to saved work and which features expire. Track incremental paid customers, continued free use, and serving cost to see whether the extra trial step pays off.
 
 ## Real Company Examples
 
 ### Spotify (Freemium at Scale)
 
-Spotify reported 675 million monthly active users in Q4 2024, with 263 million paid subscribers. That is a freemium-to-paid rate of approximately 39%, which is a statistical outlier in an industry where 4-5% is the norm. The secret is calibrated friction: the free experience is generous enough to build a real listening habit (full catalog, curated playlists, Discover Weekly), but annoying enough with ads and shuffle-only mobile playback to make Premium feel like relief rather than a luxury. Spotify's growth strategy is to acquire with freemium, convert with irritation, and retain with personalization. Source: [Spotify Business Model analysis, GrowthX 2024](https://growthx.club/blog/spotify-business-model).
+[Spotify's Q4 2024 earnings](https://newsroom.spotify.com/2025-02-04/spotify-reports-fourth-quarter-2024-earnings/) listed 675 million monthly active users and 263 million subscribers. Dividing those totals gives a subscriber-to-active-user ratio of about 39%, which measures the mix of two reported counts. To estimate free-to-paid conversion, track a cohort of free accounts and count how many later subscribe.
 
 ### Ahrefs (Paid Trial with High Intent Filter)
 
-Ahrefs charges $7 for a 7-day Starter trial rather than giving access away free. This is an unusual opt-out variant: users pay a nominal amount upfront, which filters out tire-kickers while still lowering the barrier versus a full subscription commitment. The approach reflects Ahrefs' positioning (professional SEO tool, mid-market and above) and their cost structure (real-time crawl data is expensive to serve). The result is a trial pool that converts at a significantly higher rate than typical opt-in trials because every trial user has already made a micro-purchase decision.
+The paid trial example describes an older offer. Check the current plans before modeling its funnel.
+
+[Ahrefs' current plans](https://ahrefs.com/pricing) show both an Ahrefs Free offering and a paid Starter subscription. Treat those separately: a free account can be a way to evaluate the product, while a subscription is already a purchase.
 
 <Callout type="example">
-Notion runs a textbook freemium model. The free Personal plan offers unlimited blocks, unlimited pages, and the full editor with zero time pressure. The upgrade trigger is collaboration: as soon as a user wants to share a page, invite a team member, or access version history, they hit the ceiling. This design is intentional. Notion's TAM is every knowledge worker on earth, so freemium distribution makes more sense than a trial model that limits the signup pool. By 2024, Notion had over 30 million users, with enterprise deals becoming an increasingly significant revenue driver as teams that started free scaled into paid plans.
+[Notion's pricing page](https://www.notion.com/pricing) offers a Free plan and higher tiers with different collaboration and administration limits. Compare what an individual can do on the free tier with what a team needs when it adds members or manages permissions.
 </Callout>
 
 <Callout type="example">
-Canva's hybrid model shows what happens when you layer both approaches. The free tier is genuinely powerful (thousands of templates, drag-and-drop editor, basic exports), which drove Canva to a $40 billion valuation and over 185 million monthly active users by 2024. When Canva launched Canva Pro, they did not remove free features. Instead, they unlocked premium templates, brand kits, background remover, and unlimited storage. New users automatically get a 30-day Pro trial on signup, so they experience the premium ceiling before they have to make a decision. The conversion pressure comes from the trial end, not from a feature wall on day one. Source: [Stripe Freemium Business Model Guide](https://stripe.com/resources/more/freemium-business-model).
+[Canva lists separate Free and Pro plans](https://www.canva.com/en_au/pricing/). A learner can use this plan comparison to map which features help someone start designing and which become useful as they repeat work across projects.
 </Callout>
 
 ## Common Mistakes
 
-**Giving away the "aha" moment for free.** The free tier must be useful enough to create habit, but the core payoff of your product needs to sit behind the upgrade gate. If users get 100% of the value they came for without paying, conversion collapses. Map your value moments carefully before designing the free tier.
+**Hiding the first useful outcome.** Let users finish a meaningful task. Reserve upgrades for a distinct need, such as more seats, administration, or higher volume.
 
-**Ignoring unit economics before choosing freemium.** If each free user costs $0.50/month in compute and you convert at 3%, your effective free-user CAC is $16.67 per paying customer just in infrastructure. AI-powered tools in 2024 discovered this problem fast when LLM inference costs made "freemium forever" financially untenable at scale.
+**Ignoring serving costs.** If 100 free users each cost $0.50 a month and three eventually pay, that one month of infrastructure costs $50, or $16.67 per converter. The full unit economics depend on how long free accounts stay active and what paying accounts cost to serve.
 
 **Running trials longer than your activation window.** A 30-day trial for a product where users reach their "aha moment" in 20 minutes just delays the buying decision by weeks. Shorter trials with excellent onboarding consistently outperform long trials with weak onboarding.
 
-**Skipping credit card capture when your funnel can support it.** Opt-in trials feel friendlier but cut paid conversion by roughly 80% versus opt-out models (8.9% vs 49.9%). If your signup volume is sufficient, the math strongly favors requiring a card.
+**Comparing different denominators.** If a card requirement lifts paid conversion among trial users, check how many site visitors start the trial and how many stay subscribed after the first bill.
 
-**Treating the model choice as permanent.** The model that fits a 10-person seed-stage startup rarely fits the same company at Series B. Slack started fully freemium, added paid tiers, restructured limits in 2022, and now runs a hybrid model. Revisit the decision annually as your cost structure, ICP, and competitive landscape shift.
+**Treating the decision as permanent.** Revisit the model when onboarding, customer needs, or the cost to serve accounts changes.
 
-**Neglecting activation regardless of model.** The [1Capture 2025 study](https://www.1capture.io/blog/free-trial-conversion-benchmarks-2025) shows top-quartile companies activate users within 24 hours at 60%+ rates versus under 20% for the bottom quartile. [Activation rate](/learn/growth/activation-rate) in the first 24 hours predicts paid conversion better than trial length, pricing, or any other variable measured.
+**Neglecting activation.** Track whether users do the core task before the trial ends. Compare activation and longer-term paid retention across models.
 
 ## Key Takeaways
 
-- Free trial is a qualifier (filters for intent, compresses the feedback loop). Freemium is a distribution channel (massive top of funnel, slow and low-percentage monetization).
-- Benchmark targets: 8-18% trial-to-paid for opt-in, 40-50% for opt-out, 3-5% freemium-to-paid (8%+ is genuinely strong).
-- Opt-out trials convert at roughly 6x the rate of opt-in trials, but require higher trust and a product that delivers value fast.
-- Spotify's 39% freemium conversion and Canva's $40B valuation are outliers built on exceptional product design, not evidence that 39% is achievable by default.
-- Activation in the first 24 hours is the single biggest lever for either model. Fix onboarding before changing pricing.
-- Most mature SaaS products will land on a hybrid model. You do not have to pick one forever.
+- Choose the access model that fits the time buyers need to evaluate and the cost of serving free users.
+- Compare paid outcomes per eligible visitor over the same time window.
+- Separate cohort conversion from snapshots of total users and subscribers.
+- Measure activation and paid retention alongside short-term conversion.
+
+## Frequently Asked Questions
+
+### How is freemium different from a free trial?
+
+Freemium allows ongoing use within plan limits. A trial offers a defined set of features for a limited period.
+
+### What is a reverse trial?
+
+Users start with temporary premium access and move to an ongoing free tier if they do not upgrade.
+
+### Which conversion rate should I compare?
+
+Start with paid customers divided by eligible visitors over an equal follow-up window. Also measure retention and cost per customer.
 
 <ResourceList resources={[
   { title: "Free Trial Conversion Benchmarks 2025 - 1Capture", url: "https://www.1capture.io/blog/free-trial-conversion-benchmarks-2025", type: "article", free: true },

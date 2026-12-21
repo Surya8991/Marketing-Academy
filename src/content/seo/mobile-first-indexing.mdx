@@ -13,7 +13,7 @@ export const lessonMeta = {
 
 A shopper searches for a washing machine that fits under an 85 cm counter. Your product page has the exact height on desktop, but the mobile page leaves out the dimensions.
 
-That missing line matters even when the shopper searches from a laptop. **Mobile-first indexing** means Google uses the version its smartphone crawler can access to understand and rank your page for searches across devices.
+That line matters even for a shopper searching on desktop. Google uses the content its smartphone crawler can access for indexing and ranking.
 
 The crawler, called [Googlebot](/learn/seo/how-search-works) Smartphone, visits pages automatically. Indexing is the next step, when Google processes what it found and decides what to store for search.
 
@@ -28,7 +28,7 @@ The crawler, called [Googlebot](/learn/seo/how-search-works) Smartphone, visits 
 
 Google introduced the change gradually. In March 2020, [Google reported that 70% of sites appearing in its results](https://developers.google.com/search/blog/2020/03/announcing-mobile-first-indexing-for) had already switched.
 
-[Google’s June 2024 announcement](https://developers.google.com/search/blog/2024/06/mobile-indexing-vlast-final-final.doc) set July 5, 2024 as the cutoff for moving the remaining sites to smartphone crawling for Search. You may still see a desktop crawler in server logs for specific features such as product listings.
+[Google’s June 2024 announcement](https://developers.google.com/search/blog/2024/06/mobile-indexing-vlast-final-final.doc) said that after July 5, 2024 it would crawl the remaining sites with Googlebot Smartphone for Search. Desktop Googlebot can still appear in logs for particular features.
 
 A separate mobile website is optional. A single page that works on both screens can give Google and your customers everything they need.
 
@@ -96,7 +96,7 @@ After the change, the live test shows 84 cm, but the saved crawl still predates 
 
 ## Why Marketers Should Care, Not Just Developers
 
-Responsive design uses the same URL and HTML across devices, with styling that adapts to screen size. It reduces the work of maintaining two templates, though scripts can still remove content on smaller screens.
+Responsive design serves the same HTML at the same URL and adapts presentation to different screen sizes. Check that scripts and styles keep important details accessible.
 
 When you publish a new feature or price, add one mobile acceptance check to the brief. Pick a detail that could change a purchase decision and verify it on a representative page from each affected template.
 
@@ -105,6 +105,20 @@ If traffic drops, compare affected pages with similar pages that kept their orig
 ## The One-Line Takeaway
 
 Choose a fact your customer needs and verify that both a phone user and Google’s smartphone crawler can find it.
+
+## Frequently Asked Questions
+
+### Which version does Google use for mobile-first indexing?
+
+Google uses what its smartphone crawler can access for indexing and ranking. Keep key facts and links available on mobile.
+
+### Can I place details inside an accordion?
+
+Yes. Make sure essential content is available in the rendered page without requiring a tap to fetch it.
+
+### How do I check a fix if the last crawl predates it?
+
+Run the URL Inspection live test and review the current HTML and screenshot. Check the indexed version after Google recrawls.
 
 <ResourceList resources={[
   { title: "Mobile-first indexing best practices", url: "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing", type: "docs", free: true },

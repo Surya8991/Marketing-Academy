@@ -58,6 +58,8 @@ Marketing_Academy_Lab*
 .cursor/
 .windsurf/
 scratch/
+# Locally rendered lesson narration and its per-lesson chapter metadata.
+/public/audio/lessons/
 
 # swarm-sim run artifacts
 swarm-sim/
