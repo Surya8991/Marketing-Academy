@@ -2062,9 +2062,9 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-audit-incentive-structure",
           concept: "Two-sided incentives outperform one-sided incentives",
-          lessonAnchor: "dropbox-the-referral-program-that-defined-the-category",
+          lessonAnchor: "dropbox-a-reward-for-both-participants",
           theoryRecap:
-            "Dropbox's two-sided program (both sender and recipient got 500MB) drove a K of 1.225 and scaled Dropbox from 100,000 to 4,000,000 users in 15 months; ReferralCandy's meta-analysis of 500+ programs found two-sided incentives produce 3x higher participation than sender-only rewards.",
+            "Dropbox documents offering rewards to both sender and recipient after qualifying actions. Compare both structures with a test that measures attributable and retained signups.",
           question:
             "FirstCry's program gives the referrer a Rs.300 discount and the referee nothing beyond the standard new-user offer. Sender participation (the referrer share rate) is 8%. Using the 3x figure, what participation rate would a genuinely two-sided version realistically target, and is that alone enough to fix the loop?",
           toolName: "Google Sheets",
@@ -2199,7 +2199,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Confidence must be evidence-based, not gut feel",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Inflating Confidence to win the argument corrupts the whole backlog; if you can't cite a prior test, an industry benchmark, or qualitative evidence, Confidence belongs below 60%, or below 6 on the 1-10 ICE scale.",
+            "Confidence should reflect the evidence behind the reach and impact assumptions. Lower unsupported ratings and write down what would change the score.",
           question:
             "Two backlog rows both have Confidence 8. Row A cites 'a similar social proof test that lifted conversion 12% at a comparable SaaS company, per a public case study.' Row B cites 'the whole team feels good about this one.' Which Confidence score should be downgraded, and to roughly what value?",
           toolName: "Google Sheets",
@@ -3700,7 +3700,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A field-reduction map (12 fields -> 2 questions + 4 pre-match fields + 6 deferred fields) plus a 3-state fallback spec for the results screen.",
       sampleOutput:
-        "Duolingo, first-lesson-before-signup rebuild (excerpt)\n\nBEFORE: email + password required before lesson 1\nAFTER: lesson 1 playable immediately, account creation deferred until user tries to save progress\nResult: 47% reduction in first-week churn (UserGuiding, 2024 case study)",
+        "Illustrative first-lesson-before-signup test\n\nBEFORE: Account creation before the first exercise.\nAFTER: Early access to an exercise and account creation when the learner wants to save progress.\nMEASURE: Lesson completion and first-week retention across assigned groups.",
       successCriteria: [
         "Reduces pre-match fields from 12 to 2 questions + zip code only",
         "Specifies a non-blank fallback for both loading and zero-match states",
@@ -4371,16 +4371,16 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Build a one-view CLG metrics dashboard from the lesson's seven metrics using a real activity export, then calculate a dark-funnel attribution offset ratio to make the investment case to finance.",
+        "Build a CLG dashboard using the practice export and compare recorded CRM sources with survey responses.",
       companyId: "sula-vineyards",
       scenario:
         "You're the growth marketer at Sula Vineyards, India's largest listed wine company (NSE: SULA), building a formal member community around SulaFest and its wine club. Finance wants to see the community's real pipeline contribution before renewing next year's budget.",
       brief:
-        "Turn a raw activity export into the lesson's seven-metric dashboard, then use a self-reported attribution survey gap to calculate and defend an undercount ratio for community-sourced pipeline.",
+        "Turn the activity export into a dashboard and explain what the survey and CRM each measure.",
       mode: "build",
       conceptsCovered: [
         "Building the seven-metric CLG dashboard",
-        "Calculating the dark-funnel attribution offset ratio",
+        "Comparing survey-reported influence with CRM sourcing",
       ],
       steps: [
         {
@@ -4388,27 +4388,27 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Building the seven-metric CLG dashboard",
           lessonAnchor: "the-clg-metrics-dashboard",
           theoryRecap:
-            "The lesson's dashboard tracks MAU, activation rate, NPS by tier, community-sourced pipeline %, champion retention, CQL-to-opportunity conversion, and UGC SEO impact in one view so leading and lagging indicators show causality together.",
+            "Track activity, activation, retention, sourced pipeline, CQL conversion and community search traffic. Record each metric definition.",
           question:
             "Given raw monthly activity numbers (2,400 total members, 540 posted or reacted, 310 new members, 74 took a meaningful action in 30 days), what does the dashboard say about flywheel health before you even look at pipeline?",
           toolName: "Google Sheets",
-          where: "Build a single tab with one row per metric, one column per month, and a target column pulled from the lesson's benchmarks.",
+          where: "Build a single tab with one row per metric and one column per month.",
           procedure: [
-            "Calculate MAU% (540/2,400 = 22.5%) against the 20% floor",
-            "Calculate activation rate (74/310 = 23.9%) against the 20-30% target band",
+            "Calculate monthly active-member share: 540 / 2,400 = 22.5%",
+            "Calculate 30-day activation: 74 / 310 \u2248 23.9%",
             "Add placeholder rows for NPS-by-tier, champion retention, and CQL-to-opportunity, sourced from CRM exports",
-            "Color-code each metric red/yellow/green against its benchmark",
+            "Compare to previous periods with matching definitions",
             "Write one sentence per red metric explaining the likely cause",
           ],
           outputSample:
-            "Sula Wine Club Community Dashboard, Month 4\n\nMAU%: 22.5% (target 20%+) -- GREEN\nActivation rate: 23.9% (target 20-30%) -- GREEN\nCommunity-sourced pipeline %: 9% (target 15-25%) -- RED, likely undercounted, see attribution step\nChampion retention (6mo): 71% (target 60%+) -- GREEN\nUGC SEO sessions: 1,140/mo, up from 620 last quarter -- trending up",
-          healthy: "Five of seven metrics sit at or above benchmark, and the one red metric has a written hypothesis, not just a red cell.",
+            "Sula Wine Club Community Dashboard, practice month 4\nMonthly active members: 22.5%\nActivation: 23.9%\nRecorded community-sourced pipeline: 9%\nChampion retention: 71%\nOrganic community sessions: 1,140",
+          healthy: "The dashboard gives definitions, denominators and the reporting period.",
           unhealthy: "A dashboard with all seven metrics reported in separate decks so no one can see that low pipeline % and high MAU% are the same story.",
           interpret:
-            "A single red metric next to six green ones is a specific, fixable problem (attribution), not evidence the whole program is failing.",
+            "Compare trends and investigate potential causes before inferring an effect.",
           soWhat: [
             {
-              symptom: "Community-sourced pipeline % sits below benchmark despite healthy MAU and activation",
+              symptom: "Reported community sourcing differs from the survey response pattern.",
               action: "Run the dark-funnel attribution survey in step 2 before concluding the community isn't driving pipeline",
               effort: "30 min",
             },
@@ -4417,30 +4417,30 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-dark-funnel-offset",
-          concept: "Calculating the dark-funnel attribution offset ratio",
+          concept: "Comparing survey-reported influence with CRM sourcing",
           lessonAnchor: "the-dark-funnel-problem-measuring-what-you-cannot-track",
           theoryRecap:
-            "The lesson's fix for undercounted community influence is a self-reported attribution survey compared against CRM source data, with the resulting gap applied as a multiplier to the CRM pipeline number.",
+            "CRM sources and self-reported influence capture different information. Present them separately and describe survey coverage.",
           question:
-            "Your CRM attributes ₹42L in wine-club pipeline to 'community.' Your signup survey shows 27% of new members cite the community as how they first heard of Sula's wine club, against total quarterly pipeline of ₹4.2Cr. What's your undercount ratio, and what do you present to finance?",
+            "The CRM records \u20b942L community-sourced out of \u20b94.2Cr pipeline, and 27% of signup-survey respondents mention the community. What should you report to Finance?",
           toolName: "Google Sheets",
-          where: "Two-column comparison: CRM-attributed community pipeline vs. survey-implied community pipeline.",
+          where: "Show a CRM revenue measure and a respondent share with their denominators.",
           procedure: [
-            "Calculate survey-implied community pipeline: 27% x ₹4.2Cr = ₹1.134Cr",
-            "Calculate the undercount ratio: ₹1.134Cr / ₹42L = 2.7x",
-            "Present both the conservative CRM figure and the survey-adjusted figure side by side",
-            "Recommend the CRM number for forecasting, the adjusted number for the budget case",
+            "Calculate CRM-sourced share of pipeline: \u20b942L / \u20b94.2Cr = 10%",
+            "Report 27% as the share of survey respondents, and document respondent count and period",
+            "Check whether survey respondents can be matched to CRM records in the same period",
+            "Explain the two measures without multiplying survey share by pipeline value",
           ],
           outputSample:
-            "Sula Wine Club, Q3 Community Pipeline\n\nCRM-attributed: Rs 42,00,000\nSurvey-implied: Rs 1,13,40,000 (27% of Rs 4.2Cr total pipeline)\nUndercount ratio: 2.7x\n\nRecommendation: forecast on Rs 42L, justify next year's community budget on the Rs 1.13Cr adjusted figure.",
-          healthy: "Both figures presented together, with the CRM number explicitly kept for forecasting.",
-          unhealthy: "Presenting only the survey-adjusted number to finance as if it were the CRM-verified figure.",
+            "Sula Wine Club, practice quarter\nCRM-sourced: \u20b942L out of \u20b94.2Cr (10%)\nSignup survey: 27% of respondents mentioned the community\nCompare coverage before interpreting the difference.",
+          healthy: "Finance sees source definitions, periods and denominators for both measures.",
+          unhealthy: "A respondent percentage is reported as a share of revenue.",
           interpret:
             "The gap is a measurement problem to disclose, not a number to inflate confidence with.",
           soWhat: [
             {
               symptom: "Finance is skeptical of the community budget renewal",
-              action: "Bring both the conservative and adjusted pipeline figures, with the survey methodology shown",
+              action: "Present CRM figures and survey responses with their definitions and samples.",
               effort: "30 min",
             },
           ],
@@ -4451,7 +4451,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Sheets",
-            role: "Build the dashboard and run the attribution offset calculation",
+            role: "Build the dashboard and compare attribution sources.",
             why: "Free, handles both the metrics table and the ratio math without extra setup",
             required: true,
             lastVerified: "2026-08",
@@ -4476,15 +4476,15 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         paidUpgradeNote:
           "The free Google Sheets path works fine at this scale; upgrade to Mixpanel only once manual monthly exports start eating more than an hour a week.",
       },
-      deliverable: "A seven-metric CLG dashboard with color-coded benchmarks, plus a dark-funnel attribution offset calculation ready for a finance conversation.",
+      deliverable: "A CLG dashboard and a comparison of CRM sourcing with self-reported community influence.",
       sampleOutput:
-        "Figma Community Dashboard, Month 6 (excerpt)\n\nMAU%: 26% (target 20%+) -- GREEN\nCommunity-sourced pipeline %: 11% CRM-attributed vs. 24% survey-implied -- undercount ratio 2.2x\n\nRecommendation: forecast on the 11% CRM figure, justify headcount on the 24% adjusted figure.",
+        "Illustrative dashboard\nMonthly active members: 26%\nCRM-sourced pipeline: 11% of total\nCommunity mentioned: 24% of survey respondents\nKeep the denominators visible.",
       successCriteria: [
-        "All seven dashboard metrics calculated correctly against their benchmark bands",
-        "Attribution offset ratio calculated correctly and presented alongside, not instead of, the CRM figure",
+        "Dashboard metrics use defined cohorts, periods and denominators",
+        "CRM sourcing and survey results are presented with their distinct denominators",
       ],
       portfolioReady: true,
-      stretch: "Re-run the offset calculation with a 15% and a 35% survey-response scenario to show finance a sensitivity range instead of one fixed number.",
+      stretch: "Compare matched survey and CRM records for a single signup cohort, if available.",
     },
   ],
   "product-led-sales": [

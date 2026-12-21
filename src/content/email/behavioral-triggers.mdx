@@ -26,7 +26,7 @@ A shopper starts checkout and leaves. Before the next reminder, check whether th
 
 ## Why It Matters
 
-In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on 2024 activity, automated messages accounted for 2% of email volume and 37% of email-attributed sales. That comparison includes people who had already shown purchase intent.
+In [Omnisend’s 2025 report](https://www.omnisend.com/2025-ecommerce-marketing-report/) on its merchants’ 2024 activity, automated messages accounted for 2% of email volume and 37% of attributed email sales. To estimate incremental sales from your own flow, compare against a holdout group.
 
 The business problem behavioral triggers solve is relevance at scale. A human salesperson naturally follows up when a prospect shows interest. Behavioral triggers replicate that instinct automatically, for thousands of customers at once, without requiring a human to watch every click.
 
@@ -47,9 +47,9 @@ Every behavioral trigger system follows the same four-step logic: detect an even
     "A": "User takes an action",
     "B": "Does it match a trigger rule?",
     "C": "No email sent",
-    "D": "Wait period applied if needed",
-    "E": "Triggered email sent",
-    "F": "Did user respond?",
+    "D": "Wait, then recheck eligibility",
+    "E": "Eligible recipient gets email",
+    "F": "Goal met?",
     "G": "Log conversion, exit sequence",
     "H": "Send follow-up or escalate"
   }}
@@ -65,11 +65,11 @@ Every behavioral trigger system follows the same four-step logic: detect an even
   ]}
 />
 
-**Step 1, Define the trigger event.** Be specific. 'Viewed product page' is too broad. 'Viewed product page and did not add to cart within 60 minutes' is a trigger.
+**Step 1, Define the trigger event.** Name the event and when a recipient qualifies. For example, check whether someone who viewed a product still has an incomplete action after a specified wait.
 
-**Step 2, Set the wait window.** Not every action needs an instant reply. A [cart abandonment](/learn/email/abandon-cart) email works best 1-3 hours after the event. A re-engagement email works after 60-90 days of silence.
+**Step 2, Set the wait window.** Choose a test interval and define an exit rule. Measure whether sending earlier or later changes the outcome and complaint rate.
 
-**Step 3, Write to the moment.** The email body should reference what the person actually did. 'You left something behind' works. 'We noticed you were browsing our winter jackets' works better.
+**Step 3, Write to the moment.** Mention the unfinished task when it helps the recipient act. Check whether naming a specific item is helpful and expected.
 
 **Step 4, Define the exit condition.** A trigger sequence must stop when the goal is achieved. If someone buys, they should not keep receiving cart abandonment emails.
 
@@ -77,19 +77,19 @@ Every behavioral trigger system follows the same four-step logic: detect an even
 
 | Trigger | Timing | Goal |
 |---|---|---|
-| Welcome | Immediately on signup | Onboard, set expectations |
-| Cart abandonment | 1-3 hours after abandonment | Recover lost revenue |
-| Browse abandonment | 24 hours after session | Re-engage interest |
-| Post-purchase | 1-3 days after delivery | Upsell, review request |
-| Win-back | 60-90 days of inactivity | Re-engage or suppress |
-| Milestone | On specific usage or date | Deepen loyalty |
+| Welcome | After eligible signup | Set expectations |
+| Cart abandonment | Test a delay and recheck checkout | Recover unfinished purchases |
+| Browse abandonment | After an approved period without further action | Follow up on interest |
+| Post-purchase | After the product can reasonably be used | Ask for a review or provide guidance |
+| Win-back | Use the normal repeat-purchase cycle as a starting point | Re-engage or suppress |
+| Milestone | On a known usage event or date | Recognize progress |
 
 ## Common Mistakes
 
 <Callout type="warning">
-**The biggest mistake: triggering on too many events without exit logic.**
+**Check eligibility again before sending.**
 
-Marketers set up triggers for every action and forget to connect them. A customer who buys after an abandoned cart email then receives a follow-up cart recovery email anyway, because the purchase did not cancel the sequence. This destroys trust fast. Always define what stops a sequence, not just what starts it. Map your triggers against each other before you launch, and test the full customer journey end to end.
+A customer may buy between reminders. Apply the purchase exit rule and check permissions before a later message is sent.
 </Callout>
 
 <Callout type="tip">
@@ -102,8 +102,22 @@ Try a [welcome sequence](/learn/email/welcome-series) or cart reminder first if 
 
 **Behavioral triggers work because they send the right message at the exact moment someone is thinking about you, not because a calendar said it was time.**
 
+## Frequently Asked Questions
+
+### What is the difference between a trigger and a filter?
+
+A trigger starts the workflow. A filter checks whether the person qualifies to continue or receive a message.
+
+### When should a cart reminder sequence stop?
+
+Stop cart reminders after the order completes or the person otherwise no longer qualifies. Recheck before later messages.
+
+### How can I measure extra sales from a flow?
+
+Compare eligible people assigned to the flow with a comparable group that does not receive it. Track total orders and complaints.
+
 <ResourceList resources={[
-  { title: "Omnisend: Email Marketing Statistics 2024", url: "https://www.omnisend.com/blog/email-marketing-statistics/", type: "article", free: true, note: "Benchmark data on triggered email performance vs. broadcast campaigns" },
+  { title: "Omnisend, 2025 report on 2024 email activity", url: "https://www.omnisend.com/2025-ecommerce-marketing-report/", type: "article", free: true },
   { title: "Klaviyo: Automated Email Flows", url: "https://www.klaviyo.com/features/flows", type: "article", free: true, note: "Practical guide to setting up behavioral flows in Klaviyo" },
   { title: "Litmus: Email Marketing Trends 2024", url: "https://www.litmus.com/blog/trends-in-email-marketing", type: "article", free: true, note: "Industry trends including automation and triggered sends" },
   { title: "ActiveCampaign: Marketing Automation", url: "https://www.activecampaign.com/marketing-automation", type: "article", free: true, note: "Overview of trigger types and automation logic" },

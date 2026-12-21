@@ -9,28 +9,22 @@ export const lessonMeta = {
 
 # iOS 14+ & The Attribution Mess
 
-In April 2021, Apple launched a privacy change that quietly broke mobile advertising. The update, called App Tracking Transparency (ATT), required every iPhone app to ask users for permission before tracking them across other apps and websites. Most users said no. Advertisers lost the ability to see who clicked their ad and then bought something. The clean data chain snapped.
+[Apple’s App Tracking Transparency guidance](https://developer.apple.com/support/user-privacy-and-data-use/) requires permission to track users across other companies’ properties or access the advertising identifier on iOS 14.5 and later.
 
 ## Quick Summary
 
-- Apple's ATT update (April 2021) ended user-level tracking for most iOS users, and by Q2 2025, only 35% of users globally allow tracking (Adjust).
-- SKAdNetwork (SKAN) is Apple's privacy-safe replacement: it tells you a campaign drove installs, but with a delay of 24-72 hours and no user-level detail.
-- Meta's Conversions API (CAPI) lets your server send purchase data directly to Meta, bypassing the browser entirely and recovering lost attribution.
-- Modeled conversions are statistical estimates that platforms use to fill in the gaps, they are educated guesses, not real data.
-- The number in your Ads Manager dashboard is a blend of real events, server-matched events, and estimates, you must verify it against your own data.
+- AdAttributionKit and SKAdNetwork support app ad measurement with limited reporting.
+- Server-side event collection must respect consent and platform policy.
+- Modeled conversion reporting contains estimates. Reconcile it with business outcomes and document scope differences.
 
 ---
 
 ## Why This Broke Everything
 
-Before iOS 14.5, attribution (figuring out which ad caused a sale) worked like this: a tracking pixel (a tiny piece of code) sat in your browser and followed you from the ad click to the purchase. The ad platform connected those two dots and logged a conversion.
-
-After iOS 14.5, that tracking pixel is blocked for any iOS user who says "no" to tracking. Depending on your audience, that is 50-70% of your traffic. You lose the dot-connecting entirely.
-
-What replaced it is three different workarounds running at the same time: SKAdNetwork, Conversions API, and Modeled Conversions.
+App ad reporting changed because advertisers could no longer assume access to the same identifiers. Web tracking also depends on applicable consent and browser controls.
 
 <Callout type="info">
-**Why this matters to you right now:** As of Q2 2025, only 35% of iOS users globally allow cross-app tracking (Adjust). That means on any iOS-heavy campaign, roughly 65% of your conversions cannot be tracked the old way. If you are running Meta or TikTok ads to a consumer audience in the US, this is not an edge case, it is the default reality.
+An attribution report can change even if sales are steady. Compare ad-platform reporting with your own events over the same time window and clearly label the definition of each metric.
 </Callout>
 
 ---
@@ -43,59 +37,22 @@ What replaced it is three different workarounds running at the same time: SKAdNe
   concept="SKAdNetwork (SKAN) Optimization"
   companyName="Getir"
   where="Across high-volume iOS on-demand grocery acquisition campaigns in Europe."
-  why="Following Apple's ATT rollout, iOS install attribution collapsed, making paid campaign ROI invisible."
-  what="They implemented an automated SKAN measurement workflow with AppsFlyer and Google Integrated Conversion Measurement (ICM) to aggregate postbacks and map early conversion values."
-  benefit="Achieved a 4.1x increase in attributed iOS installs and a 69% reduction in Cost Per Install (CPI)"
-  timeframe="6 months"
-  date="2023"
+  why="Getir wanted better measurement of its Google iOS campaigns."
+  what="Worked with AppsFlyer and Google to measure iOS acquisition."
+  benefit="AppsFlyer reported 4.1x as many Google-attributed iOS installs and 69% lower cost per install."
+  timeframe="Results reported for the measurement program"
   source="https://www.appsflyer.com/customers/getir/"
-  counterExample="Relying on unconfigured SKAN postbacks left over 60% of conversion values null, obscuring paid channel incrementality."
 />
 
-SKAdNetwork is Apple's official privacy-safe measurement framework. Here is how it works in plain terms:
-
-1. A user sees your ad on their iPhone.
-2. They tap through and install your app (or visit your site).
-3. Apple's framework logs the install privately on the device.
-4. After a random delay (minimum 24 hours, sometimes up to 72 hours), Apple sends a "postback" (a notification) to the ad network confirming a conversion happened.
-5. The postback includes a "conversion value", a number from 0 to 63 that you set up in advance to represent different actions (like a $10 purchase vs. a $100 purchase).
-6. You never learn which specific user converted. The data arrives in aggregate only.
-
-The current version, SKAdNetwork 4.0 (SKAN 4), is a significant improvement. It allows up to three postbacks across a 35-day window, gives you more granular conversion signals, and supports up to 10,000 campaign IDs (vs. just 100 in older versions). By early 2024, AppsFlyer was tracking over 240 million SKAN 4 postbacks across 2,000+ apps.
-
-**Important threshold:** Campaigns need roughly 100-150 installs per day to unlock meaningful postback data. Campaigns under around 20 daily installs frequently get "null conversion values", Apple suppresses the data entirely to protect user privacy.
+A postback is an attribution notification with limited information. Apple’s frameworks can withhold conversion values and other fields at lower privacy tiers. Prepare to report delayed or incomplete detail and avoid inferring individual activity from those data.
 
 ### 2. Meta Conversions API (CAPI): Server-to-Server Tracking
 
-<InAction
-  concept="Meta Conversions API (CAPI)"
-  companyName="Samsung UK"
-  where="In their cross-channel digital marketing and retail performance campaigns across the UK."
-  why="Browser pixel restrictions post-iOS 14.5 obscured customer touchpoints across web and mobile storefronts."
-  what="Implemented server-side Conversions API alongside pixel event deduplication to transmit verified first-party purchase events directly to Meta."
-  benefit="Captured and measured 2.3x more customer purchases while improving algorithmic targeting accuracy"
-  timeframe="3 months"
-  date="2022"
-  source="https://www.facebook.com/business/success/samsung-uk"
-  counterExample="Running client-side browser pixels alone dropped match quality below 40% and inflated reported CPAs by over 35%."
-/>
-
-Meta's Conversions API works from your side, not the user's device. Instead of relying on a browser pixel (which gets blocked), your own server sends purchase data directly to Meta: "someone with this hashed email address bought $89 worth of product at 2:04 PM." Meta matches that event to one of its users using hashed identifiers like email or phone number.
-
-This completely bypasses ATT because you are using your own [first-party data](/learn/paid-ads/first-party-data-activation) (data you collected directly from the customer). The ATT prompt only restricts cross-app device tracking, it does not stop you from sending your own server data.
-
-**Key rule:** Always run CAPI alongside your browser pixel, not instead of it. The pixel captures clicks that CAPI might miss; CAPI captures purchases that the pixel misses. Together they recover far more signal than either alone.
+Use server-side event delivery only for data you are authorized to send. It does not change what permissions are needed or override a user’s choice. When a permitted event reaches the same platform from both client and server, apply its documented deduplication requirements.
 
 ### 3. Modeled Conversions: The Estimates Filling the Gap
 
-Modeled conversions are what platforms like Meta and Google show you when they cannot measure directly. The platform looks at users who did allow tracking, identifies patterns in how they behave before buying, and then estimates how many similar opt-out users probably also converted. It is statistical inference, reasonable at the aggregate level, unreliable at the campaign or ad-set level.
-
-The critical thing to understand: when you look at your Meta Ads Manager dashboard, the conversion number is a mixture of:
-- Real conversions tracked by CAPI or the pixel
-- SKAN postbacks from Apple
-- Modeled estimates for the rest
-
-You cannot easily see which is which.
+Modeled conversions are statistical estimates for outcomes a platform cannot observe directly. Review what the platform includes in each report and compare with first-party outcomes for the same scope.
 
 ---
 
@@ -121,8 +78,8 @@ You cannot easily see which is which.
   decisions={["B"]}
   edges={[
     ["A","B"],
-    ["B","C","Yes, 35% of users"],
-    ["B","D","No, 65% of users"],
+    ["B","C","Allowed"],
+    ["B","D","Declined"],
     ["C","E"],
     ["D","F"],
     ["D","G"],
@@ -163,15 +120,9 @@ You cannot easily see which is which.
 
 ## Real Company Examples
 
-### Airbnb: The Dashboard Lie
+### Illustrative attribution reconciliation
 
-After iOS 14.5 launched, Airbnb reported a 30-40% drop in attributed conversions inside Meta Ads Manager within weeks of the rollout, even though actual bookings stayed relatively steady according to their internal data warehouse. The attribution system had collapsed, not the business.
-
-By adding Meta's Conversions API alongside their existing pixel, Airbnb recovered roughly 15-20% of those "lost" conversion events. The lesson: the platform dashboard showed a crisis that was not fully real, and their own server-side data told a different story.
-
-### Mobile Gaming Industry: The Volume Problem
-
-A well-documented pattern across mobile gaming publishers in 2023-2024 shows what happens when campaigns fall below SKAN's volume thresholds. Studios running campaigns under 20 daily installs on iOS routinely received null (blank) conversion values from Apple's postbacks, giving them zero actionable data on those campaigns. Publishers who consolidated their iOS spend into fewer, higher-volume campaigns consistently unlocked more postback data. This insight, documented by Aarki and Singular in 2024, drove a shift in how mobile UA (user acquisition) teams structure their iOS budgets: fewer campaigns, bigger budgets per campaign.
+Suppose an app reports fewer attributed installs while its first-party install count remains steady. Check eligibility, reporting windows and consent coverage, then compare cohorts before interpreting the gap.
 
 <Callout type="example">
 **Worked example: Setting up SKAN conversion values**
@@ -190,14 +141,7 @@ When Apple sends a postback with value 55, you know that campaign drove high-int
 
 ## Apple's Next Step: AdAttributionKit (AAK)
 
-In 2024, Apple announced AdAttributionKit (AAK) as the long-term replacement for SKAdNetwork. It received major upgrades at WWDC 2025. Key improvements over SKAN:
-
-- **Re-engagement tracking:** AAK can measure campaigns that bring existing (churned) users back to your app, SKAN could only measure new installs.
-- **Configurable attribution windows:** You can adjust the time window for attributing conversions to an ad, rather than using Apple's fixed defaults.
-- **Country codes in postbacks:** You can see which country a conversion came from, a significant improvement for international campaigns.
-- **Better testing tools:** A developer testing mode lets you validate your setup without running a full live campaign.
-
-Both SKAN and AAK are currently active and interoperable. Expect a full migration to AAK in 2026.
+[Apple’s AdAttributionKit overview](https://developer.apple.com/app-store/ad-attribution/) explains that privacy-preserving app-install attribution does not require the ATT prompt, while activity that qualifies as tracking still needs permission. Lower privacy tiers may omit fields from the postback.
 
 ---
 
@@ -208,11 +152,11 @@ Both SKAN and AAK are currently active and interoperable. Expect a full migratio
 </Callout>
 
 <Callout type="warning">
-**Mistake 2: Installing CAPI without deduplication.** If you run both the browser pixel and CAPI simultaneously (which you should), you WILL send duplicate events unless you implement event deduplication. Meta uses an "event ID" to deduplicate, the same event ID from the pixel and CAPI tells Meta it is the same event, not two separate ones. Skip this step and your conversion counts inflate by 30-60%, corrupting your optimization signals. Check Meta's Events Manager for duplicate event warnings before going live.
+**Mistake 2: Counting one outcome twice.** If both permitted event sources report the same business outcome, check the platform’s deduplication rules and verify a test event.
 </Callout>
 
 <Callout type="warning">
-**Mistake 3: Running too many small iOS campaigns.** Below roughly 100-150 daily installs per campaign, SKAN suppresses postback data entirely. Spreading your iOS budget across 10 small campaigns means 10 campaigns with no actionable data. Consolidate into fewer, higher-volume campaigns to unlock signal.
+**Mistake 3: Treating missing postback fields as zero.** Report unavailable values distinctly and use a consistent comparison period.
 </Callout>
 
 ---
@@ -223,24 +167,23 @@ Both SKAN and AAK are currently active and interoperable. Expect a full migratio
   concept="Full measurement stack: pixel + CAPI + deduplication"
   companyName="TUI"
   where="Meta paid social campaigns for travel bookings"
-  why="TUI needed to future-proof social ad measurement as iOS signal loss and cookie deprecation degraded standalone pixel tracking"
-  what="TUI implemented server-side tracking via a Tealium-to-Meta Conversions API integration running alongside its existing pixel"
+  why="TUI sought to improve measurement while honoring customer preferences."
+  what="Worked with Tealium and Meta to add Conversions API."
   benefit="Cost per booking dropped 6%, conversion rate for social traffic rose 29%, and return on ad spend increased 18%"
   timeframe="Following rollout of the Tealium-Meta CAPI integration"
   date="2023"
   source="https://tealium.com/resource/case-study/tealium-facebook-tui-future-proof-social-ad-spend/"
 />
 
-Here is what a solid iOS attribution setup looks like in 2025:
+Use a measurement plan matched to the campaign.
 
-1. **Browser pixel + CAPI with deduplication**, Run both. Add event IDs to prevent double-counting. This is your baseline.
-2. **A Mobile Measurement Partner (MMP)**, Tools like AppsFlyer, Adjust, or Singular unify SKAN postbacks, CAPI events, and pixel data into one dashboard. They handle the SKAN configuration and deduplication for you.
-3. **A "source of truth" outside ad platforms**, GA4 plus BigQuery, or your Shopify/CRM order reports. When your internal system and Ads Manager disagree by more than 20%, your CAPI setup needs attention.
-4. **SKAN conversion value schema**, Map your most important early user actions (Day 1 behavior) to SKAN values. Work with your MMP to configure this.
-5. **Incrementality testing**, Run holdout tests (where you show some users no ads) to measure the true causal impact of campaigns, independent of attribution models.
+1. Follow applicable consent and retention rules for each event source.
+2. Monitor postback completeness and document which fields may be suppressed.
+3. Reconcile business outcomes and attributed estimates over comparable windows.
+4. Use a controlled lift test when you need to estimate causal impact.
 
 <Callout type="tip">
-**Pro tip:** Android performance looks artificially better than iOS on your dashboard, because Android users are more trackable (no ATT equivalent). Before cutting iOS budget because "iOS ROAS is low," check whether the gap is real or a measurement artifact. Run a geo-based test: spend heavily in an iOS-dominant region vs. an Android-dominant region, and compare against your internal revenue data.
+Compare platforms using similar audiences, offers and outcomes. Differences in attribution definitions alone can make reports hard to compare.
 </Callout>
 
 For an App Store campaign, compare the install counts with [the reporting in Apple Search Ads](/learn/paid-ads/apple-search-ads).
@@ -252,6 +195,20 @@ For an App Store campaign, compare the install counts with [the reporting in App
 **Your ad platform dashboard shows you a story built from real data, educated guesses, and statistical models, knowing which is which is the skill that separates advanced media buyers from everyone else.**
 
 ---
+
+## Frequently Asked Questions
+
+### Does AdAttributionKit require the ATT prompt?
+
+Apple says its privacy-preserving installation attribution does not require ATT. Tracking as Apple defines it still requires permission.
+
+### Why can a postback omit a conversion value?
+
+The fields Apple returns depend on the privacy tier. Treat missing values as unavailable rather than zero.
+
+### Can server-side reporting override a user’s consent choice?
+
+No. Changing event delivery does not change the consent or policy requirements for sharing user data.
 
 <ResourceList resources={[
   {

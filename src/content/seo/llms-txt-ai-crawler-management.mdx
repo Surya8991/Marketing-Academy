@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "llms.txt and AI Crawler Management",
   level: "Intermediate",
-  summary: "What the llms.txt file actually does, why adoption is still patchy in 2026, and how to use robots.txt to actually control which AI bots touch your content.",
+  summary: "Understand the llms.txt proposal and choose separate controls for search crawlers, training crawlers and user-requested access.",
 };
 
 # llms.txt and AI Crawler Management
@@ -12,27 +12,27 @@ Somewhere in your marketing Slack, someone asked "did we add that llms.txt thing
 
 - llms.txt is a proposed markdown file at your site root that summarizes your content for AI systems, it is a convention, not an enforced web standard.
 - [Google’s guidance for AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says Google Search does not use llms.txt.
-- robots.txt, not llms.txt, is where you actually gain or deny AI crawler access, and it works today because bots like GPTBot and ClaudeBot already check it.
+- Use robots.txt to express policy to automated crawlers that honor it. Use access controls for private material.
 - Training bots and retrieval bots from the same company are different user-agents, you can block one and allow the other.
-- Treat this whole space as still emerging: revisit your configuration quarterly, not once and forget.
+- Review crawler settings when you change policy or a vendor changes how its agents work.
 
 ## What llms.txt Actually Is
 
 <InAction
-  concept="Publishing llms.txt as a low-cost hedge, even with patchy adoption"
+  concept="Generating llms.txt from documentation"
   companyName="Mintlify"
-  where="hosting documentation sites for thousands of developer-tools companies"
-  why="wanted every customer's docs to have an AI-readable site map the moment the convention existed, without each company building one by hand"
-  what="rolled out automatic /llms.txt generation across every documentation site it hosts, built directly from each customer's existing docs content"
-  benefit="over 5,000 Mintlify-hosted documentation sites, including Anthropic, Cursor, Pinecone, and Windsurf, gained a maintained llms.txt file instantly"
-  timeframe="immediately on rollout"
-  date="Nov 2024"
+  where="Documentation sites hosted on Mintlify"
+  why="The file gives readers and tools a short list of documentation links."
+  what="Mintlify says it maintains the file automatically when documentation deploys."
+  benefit="Documentation updates can be reflected in the generated file on deploy."
+  timeframe="Behavior described in Mintlify’s documentation article"
+  date="2026"
   source="https://www.mintlify.com/blog/what-is-llms-txt"
 />
 
 llms.txt is a plain markdown file you place at `yoursite.com/llms.txt`. It lists your most important pages with short descriptions, meant to give an AI model a clean map of your site instead of making it guess from raw HTML.
 
-The idea launched in 2024 as a proposal, similar in spirit to `sitemap.xml` but written for language models instead of search engine indexers. Tools like Cloudflare and some documentation platforms have built support for generating one.
+The proposal dates to 2024. Documentation platforms can generate the file from existing page information.
 
 Here is the catch. A convention only works if the systems reading it agree to read it.
 
@@ -45,18 +45,18 @@ Use the file when readers or tools benefit from a short guide to your documentat
 ## robots.txt: Where Real Control Lives
 
 <InAction
-  concept="Blocking an AI crawler's user-agent doesn't reliably stop AI citations"
+  concept="Checking crawler policies among cited publishers"
   companyName="BuzzStream"
-  where="researching whether robots.txt blocking actually keeps publishers out of AI-generated answers"
-  why="publishers were blocking bots like GPTBot and ChatGPT-User on the assumption it would keep them out of AI answers entirely"
-  what="analyzed roughly 4 million AI citations across 3,600 prompts in ChatGPT, Gemini, AI Overviews, and AI Mode spanning 10 industries, then checked which cited sites had blocking rules in place"
-  benefit="70.6% of sites blocking ChatGPT-User, and 88.2% of sites blocking GPTBot outright, still showed up in AI citations anyway"
+  where="A study of domains cited in answers across four platforms"
+  why="The study compared crawler policies and citation visibility within its sample."
+  what="The authors inspected policies for domains observed in citations, including distinct rules for indexing and training."
+  benefit="Among cited domains, 70.6% blocked ChatGPT-User and 88.2% blocked Google-Extended. These are shares of already-cited domains."
   timeframe="across the dataset analyzed"
   date="Apr 2026"
   source="https://www.buzzstream.com/blog/news-block-ai-bots-citations/"
 />
 
-[robots.txt](/learn/seo/technical-seo) is the actual lever. AI companies each run multiple bots under different names for different jobs, and most of them respect robots.txt disallow rules today.
+A robots.txt rule expresses a crawl preference to the named user agent. A bot’s behavior depends on its documented purpose and handling of those rules.
 
 Start with three separate decisions. Will you allow automated crawling for model training, crawling for a search index, and user-initiated page requests?
 
@@ -87,23 +87,23 @@ User-agent: Google-Extended
 Disallow: /
 ```
 
-This example allows [OpenAI search crawling](https://developers.openai.com/api/docs/bots) and [Perplexity search](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) while declining GPTBot and ClaudeBot training crawls. [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) controls uses including Gemini training and grounding outside Google Search.
+This example allows [OpenAI search crawling](https://developers.openai.com/api/docs/bots) and [Perplexity search](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) while declining GPTBot and ClaudeBot training crawls. [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) controls Gemini training and grounding in other Google products. Google documents a separate Search Console control for generative features in Search and Discover.
 
 A user asking an assistant to visit a link is a different case. OpenAI says robots.txt rules may not apply to those requests, so keep private material behind authentication.
 
 ## Practical Implementation Checklist
 
-Work through this in order, it takes under an hour for most sites.
+Record the purpose of each rule before applying it.
 
-1. **Decide your training-data stance first.** Do you want your content used to train future models, in exchange for nothing directly measurable? Answer that before touching any file.
+1. **Decide your training policy.** Identify which public content the site operator wants training crawlers to fetch.
 2. **Check each vendor’s crawler list.** For example, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) distinguishes ClaudeBot for training, Claude-SearchBot for search and Claude-User for requests from users.
 3. **Write separate groups when policies differ.** Repeat the relevant path restrictions in each specific group. [Google’s robots.txt rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) explain which group takes precedence.
-4. **Add an llms.txt anyway**, low cost, and it is your content map for the day adoption improves. Point it at your highest-value pages only, not everything.
+4. **Maintain an llms.txt file if it helps compatible readers or tools.** Link to pages you can keep current.
 5. **Check [server logs](/learn/seo/log-file-analysis) monthly** for these user-agent strings to see who is actually visiting, robots.txt is a request, not a lock.
-6. **Revisit the whole setup quarterly.** New bots appear, existing ones split into sub-agents, and industry compliance norms are still shifting month to month.
+6. **Revisit the setup.** Check it when bot names, vendor documentation or your policy change.
 
 <Callout type="tip">
-If you cannot audit server logs yourself, ask your hosting or CDN provider (Cloudflare, Fastly, Vercel) whether they surface AI-bot traffic in their dashboard. Several added this reporting through 2025 and 2026 specifically because so many marketing teams were flying blind.
+Ask your hosting provider which crawler requests you can review in logs or reporting.
 </Callout>
 
 Small, correct, and revisited beats elaborate and stale. That is the whole game here.
@@ -111,10 +111,24 @@ Small, correct, and revisited beats elaborate and stale. That is the whole game 
 ## Key Takeaways
 
 - The llms.txt proposal gives readers a short map of your site. Google Search does not require it.
-- robots.txt is where actual AI crawler control happens today, because the big bots still check it.
+- Robots.txt communicates crawler preferences and authentication protects private pages.
 - Training bots and retrieval bots from the same AI company are separate user-agents, control them separately.
-- Publish llms.txt anyway as a low-cost hedge, but never present it as a real access-control mechanism internally.
-- Review your AI crawler configuration every quarter, this space moves fast and last quarter's setup may already be outdated.
+- Publish llms.txt when it serves a clear documentation purpose.
+- Review crawler configuration when vendor rules or your policy change.
+
+## Frequently Asked Questions
+
+### Does Google Search use llms.txt?
+
+Google Search says it ignores the file. It remains a convention for linking to useful content for systems that support it.
+
+### Does blocking GPTBot block OpenAI search crawling?
+
+OpenAI documents separate agents for training and indexing. Set a distinct rule for each agent whose behavior you want to change.
+
+### Will robots.txt keep private content private?
+
+Use authentication for private material. Robots.txt expresses preferences to compliant agents, and some user-requested fetches follow different rules.
 
 <ResourceList resources={[
   { title: "LLMS.txt Adoption: 8.7% of the Top 1,000 (Rankability, June 2026)", url: "https://www.rankability.com/data/llms-txt-adoption/", type: "article", free: true },

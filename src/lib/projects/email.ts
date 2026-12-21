@@ -144,7 +144,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Writing Emails That Get Opened and Clicked",
           lessonAnchor: "writing-emails-that-get-opened-and-clicked",
           theoryRecap:
-            "The lesson's segmentation warning: 'sending every email to your entire list... tanks your engagement rates... Segment your list from day one: buyers vs. non-buyers, active vs. inactive... Segmented campaigns generate 14.31% higher open rates (Mailchimp).'",
+            "Segment by buyer status or interest when the groups need different information. Compare clicks or bookings with the usual campaign before inferring a lift.",
           question:
             "Pricing Update Announcement has the second-highest open rate in the whole export (41.77%) and an above-benchmark CTOR (16.91%), yet its unsubscribe rate (0.54%) is over 2.5x the lesson's 0.2% ceiling, second only to the campaign you already flagged. If the content is clearly landing with a lot of people, what does the elevated unsub rate actually point to?",
           toolName: "Google Sheets",
@@ -1688,8 +1688,8 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
               defect: "Email 1 offers a 15% discount immediately",
               severity: "critical",
               whyItMatters:
-                "The lesson warns that leading with a discount trains shoppers to abandon carts on purpose to collect coupons, and recovers about the same volume at 10-15% lower margin.",
-              lessonRef: "Do not offer a discount in Email 1 or Email 2",
+                "Leading with a discount can reduce margin on orders that would have happened without it. Test the incentive separately.",
+              lessonRef: "Email 3: Urgency or Incentive (48-72 hours later)",
               owner: "you",
             },
             {
@@ -1845,7 +1845,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Email 3: Urgency or Incentive (48-72 hours later)",
           lessonAnchor: "email-3-urgency-or-incentive-48-72-hours-later",
           theoryRecap:
-            "Email 3 is the final attempt, 48-72 hours later, with real scarcity or a one-time, explicitly time-limited incentive of 10-15% off or free expedited shipping.",
+            "Use an accurate urgency claim or test a one-time incentive. This exercise uses a final reminder after 48–72 hours.",
           question:
             "This is the final recovery attempt. Write Email 3 with a genuine, time-limited incentive.",
           toolName: "Klaviyo",

@@ -57,6 +57,8 @@ Scoring follows Batch 02. See `scratch/verify527/shared77.json` for shared quiz 
 | 16,105,129,130,131,132,192,199,218 | Framework superiority at fixed levels of audience awareness | U | N/A | - | Rephrased selection as a starting point based on the reader's task and knowledge. |
 | 168,170,171,172,174,177 | Basecamp long-running PAS usage and effectiveness | U | N/A | - | Reframed as a hypothetical draft and removed attributed wording. |
 
+[B61](claude-blog-B61.md) documents HubSpot’s comparison of personalized and basic CTAs. It does not test generic versus specific button wording. The AIDA exercise asks learners to test wording separately.
+
 ## Evidence
 
 Fetched 2026-12-21.

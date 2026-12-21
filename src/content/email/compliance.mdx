@@ -26,7 +26,7 @@ You inherit a list for a product launch. The sender has already asked counsel wh
 | Canadian prospect | A conference badge scan with no other record | Hold while the list owner checks for a valid consent basis or exception |
 | Irish consumer | Previously requested a receipt, no marketing choice recorded | Hold until the team verifies consent or every condition of the customer exception |
 
-For Ireland, [the Data Protection Commission](https://dataprotection.ie/en/faqs/direct-marketing/consent-explicitly-required-all-cases-electronic-direct-marketing) describes limits on product similarity, timing and opportunities to object. A receipt alone cannot establish all three.
+For Ireland, [the Data Protection Commission](https://dataprotection.ie/en/faqs/direct-marketing/consent-explicitly-required-all-cases-electronic-direct-marketing) describes a customer exception subject to conditions on similar products, opportunities to object and an initial marketing message within 12 months of the sale. Verify each condition.
 
 ### Reconcile the release
 
@@ -55,11 +55,11 @@ Use the diagram to identify the checks to investigate. Several branches can appl
     "E": "European privacy and channel rules",
     "C1": "Check commercial purpose",
     "C2": "Honest From name and subject line",
-    "C3": "Physical postal address in every email",
+    "C3": "Valid postal address for commercial mail",
     "C4": "Working unsubscribe link",
     "C5": "Honor opt-out within 10 business days",
-    "D1": "Opt-in model: express or implied consent required",
-    "D2": "Express: unchecked checkbox or signed form",
+    "D1": "Identify consent basis or applicable exception",
+    "D2": "Document affirmative choice for express consent",
     "D3": "Check dates for any implied consent",
     "D4": "Identify sender clearly in every message",
     "D5": "Honor opt-out within 10 business days",
@@ -102,8 +102,8 @@ Use the diagram to identify the checks to investigate. Several branches can appl
 
 **CASL -- consent before the first send:**
 
-1. Document the form of consent and the date it was obtained.
-2. Express consent: use an unchecked checkbox. Pre-checked boxes are invalid under CASL.
+1. Document the applicable permission or exception and the date of the evidence.
+2. Use an affirmative choice for express consent, such as an unchecked box the recipient selects.
 3. At the time of consent collection, identify your organization and describe what the subscriber is signing up for.
 4. [Check the CRTC’s time limits](https://crtc.gc.ca/eng/com500/guide.htm) when relying on an existing business relationship. A qualifying purchase can support two years of implied consent, while a qualifying inquiry or application can support six months.
 5. Include required sender details and a working unsubscribe mechanism. Act without delay and within ten business days.
@@ -132,10 +132,24 @@ Store the basis, date and source alongside the address. For consent, retain the 
 
 **Email compliance is not a one-time checkbox -- it is an ongoing operational discipline, and the cost of getting it wrong now routinely exceeds the cost of getting it right.**
 
+## Frequently Asked Questions
+
+### Does CAN-SPAM apply to US business-to-business promotions?
+
+The FTC says its commercial email requirements include business-to-business messages.
+
+### What should I check before relying on implied consent under CASL?
+
+Verify what created the relationship and when it happened. The applicable window depends on the kind of transaction or inquiry.
+
+### Is an Irish customer receipt enough to send a promotion?
+
+The receipt alone does not establish permission. Verify consent or every applicable condition of the existing-customer exception.
+
 <ResourceList resources={[
   { title: "FTC CAN-SPAM Act: A Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true, note: "The FTC's authoritative step-by-step guide to CAN-SPAM requirements -- the primary source." },
   { title: "CRTC CASL Compliance and Enforcement Overview", url: "https://crtc.gc.ca/eng/internet/anti.htm", type: "docs", free: true, note: "Canada's official CASL guidance covering consent rules, implied consent timelines, and enforcement examples." },
-  { title: "GDPR Fines and Penalties: 2025 Enforcement Guide", url: "https://complydog.com/blog/gdpr-fines-penalties-2025-enforcement-guide", type: "article", free: true, note: "Comprehensive breakdown of GDPR enforcement trends, penalty tiers, and recent cases through 2025." },
+  { title: "Ireland Data Protection Commission, consent for electronic marketing", url: "https://dataprotection.ie/en/faqs/direct-marketing/consent-explicitly-required-all-cases-electronic-direct-marketing", type: "docs", free: true },
   { title: "WsCube Tech, Email Compliance (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Email+Compliance", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel (4M+ subscribers) -- search for this lesson topic here." },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials -- search for CAN-SPAM GDPR CASL on this channel." },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam." },

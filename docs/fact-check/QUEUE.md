@@ -232,30 +232,30 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `social/linkedin-algorithm-2026`
 - [x] `analytics/dashboards`
 - [x] `analytics/incrementality`
-- [ ] `copywriting/ab-testing-copy`
-- [ ] `copywriting/sales-letter-anatomy`
-- [ ] `cro/conversion-rate-math`
-- [ ] `cro/form-optimization`
-- [ ] `cro/hero-formula`
-- [ ] `growth/viral-coefficient`
-- [ ] `growth/what-is-growth`
-- [ ] `paid-ads/bidding-strategies`
+- [x] `copywriting/ab-testing-copy`
+- [x] `copywriting/sales-letter-anatomy`
+- [x] `cro/conversion-rate-math`
+- [x] `cro/form-optimization`
+- [x] `cro/hero-formula`
+- [x] `growth/viral-coefficient`
+- [x] `growth/what-is-growth`
+- [x] `paid-ads/bidding-strategies`
 - [x] `product-marketing/pricing-packaging`
 - [x] `content/thought-leadership`
 - [x] `copywriting/copywriting-101`
 - [x] `cro/cro-research`
-- [ ] `cro/personalization-cro`
-- [ ] `email/abandon-cart`
-- [ ] `email/automation-flows`
-- [ ] `fundamentals/category-design`
-- [ ] `growth/ai-experiment-design`
-- [ ] `growth/onboarding`
-- [ ] `paid-ads/tiktok-ads`
-- [ ] `social/pinterest`
-- [ ] `social/social-commerce`
-- [ ] `tools/hotjar-clarity`
-- [ ] `analytics/funnel-analysis`
-- [ ] `analytics/predictive-analytics`
+- [x] `cro/personalization-cro`
+- [x] `email/abandon-cart`
+- [x] `email/automation-flows`
+- [x] `fundamentals/category-design`
+- [x] `growth/ai-experiment-design`
+- [x] `growth/onboarding`
+- [x] `paid-ads/tiktok-ads`
+- [x] `social/pinterest`
+- [x] `social/social-commerce`
+- [x] `tools/hotjar-clarity`
+- [x] `analytics/funnel-analysis`
+- [x] `analytics/predictive-analytics`
 - [ ] `brand-strategy/distinctive-assets`
 - [ ] `content/repurposing`
 - [ ] `content/video-content`
@@ -264,10 +264,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `cro/cro-101`
 - [ ] `cro/sample-size-math`
 - [ ] `email/email-copywriting`
-- [ ] `growth/community-led-growth`
-- [ ] `growth/ice-rice-prioritization`
-- [ ] `paid-ads/apple-search-ads`
-- [ ] `paid-ads/ios-attribution`
+- [x] `growth/community-led-growth`
+- [x] `growth/ice-rice-prioritization`
+- [x] `paid-ads/apple-search-ads`
+- [x] `paid-ads/ios-attribution`
 - [x] `product-marketing/beta-programs`
 - [x] `product-marketing/icp`
 - [x] `seo/llmo`
@@ -284,14 +284,14 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `social/instagram`
 - [x] `tools/canva-figma`
 - [x] `tools/martech-stack`
-- [ ] `ai-marketing/prompt-engineering-marketers`
-- [ ] `analytics/attribution`
-- [ ] `analytics/cohort-analysis`
-- [ ] `brand-strategy/how-brands-grow`
-- [ ] `copywriting/landing-page-copy`
-- [ ] `cro/trust-signals`
-- [ ] `fundamentals/buyer-personas`
-- [ ] `fundamentals/go-to-market-strategy`
+- [x] `ai-marketing/prompt-engineering-marketers`
+- [x] `analytics/attribution`
+- [x] `analytics/cohort-analysis`
+- [x] `brand-strategy/how-brands-grow`
+- [x] `copywriting/landing-page-copy`
+- [x] `cro/trust-signals`
+- [x] `fundamentals/buyer-personas`
+- [x] `fundamentals/go-to-market-strategy`
 - [ ] `fundamentals/stp`
 - [ ] `growth/ab-testing`
 - [ ] `growth/engagement-loops`
@@ -328,14 +328,14 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `tools/paid-ads-tools`
 - [x] `ai-marketing/ai-email-marketing`
 - [x] `ai-marketing/llm-fine-tuning-brand-voice`
-- [ ] `brand-strategy/brand-crisis`
-- [ ] `brand-strategy/naming`
-- [ ] `content/ai-content-detection`
-- [ ] `email/email-marketing-101`
-- [ ] `email/reengagement`
-- [ ] `fundamentals/4ps-7ps`
-- [ ] `fundamentals/customer-journey`
-- [ ] `growth/activation`
+- [x] `brand-strategy/brand-crisis`
+- [x] `brand-strategy/naming`
+- [x] `content/ai-content-detection`
+- [x] `email/email-marketing-101`
+- [x] `email/reengagement`
+- [x] `fundamentals/4ps-7ps`
+- [x] `fundamentals/customer-journey`
+- [x] `growth/activation`
 - [ ] `growth/product-led-sales`
 - [ ] `mental-models/base-rates-forecasting`
 - [ ] `paid-ads/landing-page-message-match`
@@ -368,14 +368,14 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `mental-models/opportunity-cost-thinking`
 - [x] `paid-ads/first-party-data-activation`
 - [x] `paid-ads/mmm-vs-mta`
-- [ ] `social/creator-economy-strategy`
-- [ ] `tools/ai-tools-overview`
-- [ ] `affiliate-marketing/affiliate-creative-testing`
-- [ ] `ai-marketing/ai-ethics-brand-safety`
-- [ ] `analytics/dark-social`
-- [ ] `analytics/marketing-kpis-okrs`
-- [ ] `analytics/utm-tagging`
-- [ ] `brand-strategy/brand-in-ai-era`
+- [x] `social/creator-economy-strategy`
+- [x] `tools/ai-tools-overview`
+- [x] `affiliate-marketing/affiliate-creative-testing`
+- [x] `ai-marketing/ai-ethics-brand-safety`
+- [x] `analytics/dark-social`
+- [x] `analytics/marketing-kpis-okrs`
+- [x] `analytics/utm-tagging`
+- [x] `brand-strategy/brand-in-ai-era`
 - [ ] `brand-strategy/brand-tracking`
 - [ ] `brand-strategy/micro-community-branding`
 - [ ] `brand-strategy/rebrands`
@@ -412,10 +412,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `mental-models/first-principles-thinking`
 - [x] `mental-models/occams-razor-marketing`
 - [x] `paid-ads/audio-ads`
-- [ ] `product-marketing/pmm-metrics-scorecards`
-- [ ] `product-marketing/pmm-org-models`
-- [ ] `seo/ai-search-visibility-metrics`
-- [ ] `social/linkedin-thought-leadership`
+- [x] `product-marketing/pmm-metrics-scorecards`
+- [x] `product-marketing/pmm-org-models`
+- [x] `seo/ai-search-visibility-metrics`
+- [x] `social/linkedin-thought-leadership`
 - [ ] `social/social-listening-advanced`
 - [ ] `tools/seo-tools`
 - [ ] `affiliate-marketing/choosing-affiliate-network`
@@ -448,14 +448,14 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `mental-models/chestertons-fence`
 - [x] `mental-models/second-order-thinking`
 - [x] `paid-ads/native-advertising`
-- [ ] `paid-ads/youtube-ads`
-- [ ] `pr-communications/b2b-pr-strategy`
-- [ ] `pr-communications/measuring-pr-impact`
-- [ ] `pr-communications/online-reputation-management`
-- [ ] `pr-communications/pitching-journalists`
-- [ ] `product-marketing/analyst-relations`
-- [ ] `product-marketing/developer-marketing`
-- [ ] `product-marketing/product-led-sales-pmm`
+- [x] `paid-ads/youtube-ads`
+- [x] `pr-communications/b2b-pr-strategy`
+- [x] `pr-communications/measuring-pr-impact`
+- [x] `pr-communications/online-reputation-management`
+- [x] `pr-communications/pitching-journalists`
+- [x] `product-marketing/analyst-relations`
+- [x] `product-marketing/developer-marketing`
+- [x] `product-marketing/product-led-sales-pmm`
 - [ ] `product-marketing/sales-enablement`
 - [ ] `seo/agentic-commerce-seo`
 - [ ] `seo/content-decay-refresh`
@@ -496,10 +496,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `marketing-leadership/managing-up-marketing`
 - [x] `marketing-leadership/marketing-vendor-management`
 - [x] `marketing-leadership/personal-brand-marketing-leader`
-- [ ] `mental-models/inversion-thinking`
-- [ ] `mental-models/via-negativa`
-- [ ] `pr-communications/analyst-relations`
-- [ ] `pr-communications/crisis-pr-media-response`
+- [x] `mental-models/inversion-thinking`
+- [x] `mental-models/via-negativa`
+- [x] `pr-communications/analyst-relations`
+- [x] `pr-communications/crisis-pr-media-response`
 - [ ] `pr-communications/executive-media-tours`
 - [ ] `pr-communications/investor-relations-pr`
 - [ ] `pr-communications/media-relations`
@@ -532,18 +532,18 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `brand-strategy/narrative-transport-branding`
 - [x] `brand-strategy/personal-brand-vs-company-brand`
 - [x] `content/content-partnerships-co-creation`
-- [ ] `copywriting/ai-human-copy-collaboration`
-- [ ] `copywriting/awareness-stages-schwartz`
-- [ ] `copywriting/comparison-page-copywriting`
-- [ ] `copywriting/microcopy`
-- [ ] `email/amp-for-email`
-- [ ] `email/behavioral-triggers`
-- [ ] `email/compliance`
-- [ ] `email/deliverability`
-- [ ] `email/email-101`
-- [ ] `email/frequency-send-time-optimization`
-- [ ] `email/gdpr-can-spam`
-- [ ] `fundamentals/marketing-org-chart`
+- [x] `copywriting/ai-human-copy-collaboration`
+- [x] `copywriting/awareness-stages-schwartz`
+- [x] `copywriting/comparison-page-copywriting`
+- [x] `copywriting/microcopy`
+- [x] `email/amp-for-email`
+- [x] `email/behavioral-triggers`
+- [x] `email/compliance`
+- [x] `email/deliverability`
+- [x] `email/email-101`
+- [x] `email/frequency-send-time-optimization`
+- [x] `email/gdpr-can-spam`
+- [x] `fundamentals/marketing-org-chart`
 - [ ] `fundamentals/plg-fundamentals`
 - [ ] `fundamentals/strategy-vs-tactics`
 - [ ] `legal-compliance/ai-training-data-copyright-marketing`
@@ -580,18 +580,18 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `pr-communications/newsjacking`
 - [x] `pr-communications/pr-agency-vs-in-house`
 - [x] `pr-communications/pr-crisis-simulation-drills`
-- [ ] `pr-communications/pr-measurement-attribution-mmm`
-- [ ] `pr-communications/product-launch-pr`
-- [ ] `pr-communications/rebranding-pr-strategy`
-- [ ] `product-marketing/category-creation-gtm`
-- [ ] `product-marketing/customer-interviews`
-- [ ] `product-marketing/vertical-saas-gtm`
-- [ ] `psychology/attention-neuroscience`
-- [ ] `psychology/friction-analysis-psychology`
-- [ ] `seo/aeo`
-- [ ] `seo/duplicate-thin-content`
-- [ ] `seo/ecommerce-product-page-seo`
-- [ ] `seo/llms-txt-ai-crawler-management`
+- [x] `pr-communications/pr-measurement-attribution-mmm`
+- [x] `pr-communications/product-launch-pr`
+- [x] `pr-communications/rebranding-pr-strategy`
+- [x] `product-marketing/category-creation-gtm`
+- [x] `product-marketing/customer-interviews`
+- [x] `product-marketing/vertical-saas-gtm`
+- [x] `psychology/attention-neuroscience`
+- [x] `psychology/friction-analysis-psychology`
+- [x] `seo/aeo`
+- [x] `seo/duplicate-thin-content`
+- [x] `seo/ecommerce-product-page-seo`
+- [x] `seo/llms-txt-ai-crawler-management`
 - [ ] `seo/mobile-first-indexing`
 - [ ] `seo/seo-for-ai-platforms`
 - [ ] `social/short-form-video-algorithms`
@@ -644,32 +644,47 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B44](claude-blog-B44.md) · `tools/free-tools-stack`, `tools/growth-tools`, `tools/loom-vidyard`, `tools/n8n-make-marketing-automation`
 - [B45](claude-blog-B45.md) · `tools/slack-teams-marketing-workflows`, `tools/tools-stack-by-stage`, `paid-ads/meta-ads`, `social/community-building`
 - [B46](claude-blog-B46.md) · `social/influencer-marketing`, `social/linkedin-algorithm-2026`, `analytics/dashboards`, `analytics/incrementality`
+- [B47](claude-blog-B47.md) · `copywriting/ab-testing-copy`, `copywriting/sales-letter-anatomy`, `cro/conversion-rate-math`, `cro/form-optimization`
+- [B48](claude-blog-B48.md) · `cro/hero-formula`, `growth/viral-coefficient`, `growth/what-is-growth`, `paid-ads/bidding-strategies`
 - [B49](claude-blog-B49.md) · `product-marketing/pricing-packaging`, `content/thought-leadership`, `copywriting/copywriting-101`, `cro/cro-research`
+- [B50](claude-blog-B50.md) · `cro/personalization-cro`, `email/abandon-cart`, `email/automation-flows`, `fundamentals/category-design`
+- [B51](claude-blog-B51.md) · `growth/ai-experiment-design`, `growth/onboarding`, `paid-ads/tiktok-ads`, `social/pinterest`
+- [B52](claude-blog-B52.md) · `social/social-commerce`, `tools/hotjar-clarity`, `analytics/funnel-analysis`, `analytics/predictive-analytics`
+- [B55](claude-blog-B55.md) · `growth/community-led-growth`, `growth/ice-rice-prioritization`, `paid-ads/apple-search-ads`, `paid-ads/ios-attribution`
 - [B56](claude-blog-B56.md) · `product-marketing/beta-programs`, `product-marketing/icp`, `seo/llmo`, `social/content-calendar`
 - [B57](claude-blog-B57.md) · `social/substack-notes`, `tools/google-analytics`, `ai-marketing/ai-seo`, `analytics/kpis-for-marketers`
 - [B58](claude-blog-B58.md) · `brand-strategy/brand-equity`, `content/original-research-content`, `cro/mobile-cro`, `cro/multivariate-vs-ab`
 - [B59](claude-blog-B59.md) · `seo/search-intent`, `social/instagram`, `tools/canva-figma`, `tools/martech-stack`
+- [B60](claude-blog-B60.md) · `ai-marketing/prompt-engineering-marketers`, `analytics/attribution`, `analytics/cohort-analysis`, `brand-strategy/how-brands-grow`
+- [B61](claude-blog-B61.md) · `copywriting/landing-page-copy`, `cro/trust-signals`, `fundamentals/buyer-personas`, `fundamentals/go-to-market-strategy`
 - [B66](claude-blog-B66.md) · `tools/zapier-automation`, `ai-marketing/ai-competitive-intelligence`, `ai-marketing/ai-social-media`, `brand-strategy/employer-brand`
 - [B67](claude-blog-B67.md) · `copywriting/ad-copy`, `copywriting/value-prop-copy`, `growth/experimentation-program`, `growth/reverse-trials-monetization`
 - [B68](claude-blog-B68.md) · `mental-models/bayesian-updating`, `paid-ads/amazon-advertising`, `product-marketing/battlecard-design-adoption`, `product-marketing/gtm-engineering`
 - [B69](claude-blog-B69.md) · `product-marketing/launches`, `psychology/cognitive-biases`, `seo/programmatic-seo`, `seo/technical-seo`
 - [B70](claude-blog-B70.md) · `social/x-twitter`, `tools/paid-ads-tools`, `ai-marketing/ai-email-marketing`, `ai-marketing/llm-fine-tuning-brand-voice`
+- [B71](claude-blog-B71.md) · `brand-strategy/brand-crisis`, `brand-strategy/naming`, `content/ai-content-detection`, `email/email-marketing-101`
+- [B72](claude-blog-B72.md) · `email/reengagement`, `fundamentals/4ps-7ps`, `fundamentals/customer-journey`, `growth/activation`
 - [B76](claude-blog-B76.md) · `ai-marketing/ai-search-ranking`, `ai-marketing/multimodal-ai`, `analytics/experimentation-platforms`, `brand-strategy/brand-book`
 - [B77](claude-blog-B77.md) · `brand-strategy/brand-pillars`, `brand-strategy/visual-identity`, `content/editorial-calendar`, `copywriting/aida-pas-frameworks`
 - [B78](claude-blog-B78.md) · `cro/friction-audit`, `cro/speed-and-cro`, `email/clv`, `email/email-analytics`
 - [B79](claude-blog-B79.md) · `email/zero-party-data`, `fundamentals/demand-gen-vs-lead-gen`, `fundamentals/product-market-fit`, `mental-models/decision-making-under-uncertainty`
 - [B80](claude-blog-B80.md) · `mental-models/goodharts-law`, `mental-models/opportunity-cost-thinking`, `paid-ads/first-party-data-activation`, `paid-ads/mmm-vs-mta`
+- [B81](claude-blog-B81.md) · `social/creator-economy-strategy`, `tools/ai-tools-overview`, `affiliate-marketing/affiliate-creative-testing`, `ai-marketing/ai-ethics-brand-safety`
+- [B82](claude-blog-B82.md) · `analytics/dark-social`, `analytics/marketing-kpis-okrs`, `analytics/utm-tagging`, `brand-strategy/brand-in-ai-era`
 - [B86](claude-blog-B86.md) · `tools/ai-native-martech`, `tools/marketing-data-stack`, `ai-marketing/ai-agents-marketing`, `ai-marketing/ai-image-video`
 - [B87](claude-blog-B87.md) · `ai-marketing/automating-marketing-reports`, `ai-marketing/internal-gpt-knowledge-bases`, `analytics/ai-powered-insights`, `analytics/attribution-models`
 - [B88](claude-blog-B88.md) · `analytics/experimentation-program-roi`, `analytics/reading-dashboards-for-non-analysts`, `analytics/session-recording`, `brand-strategy/founder-brand`
 - [B89](claude-blog-B89.md) · `copywriting/b2b-copy`, `copywriting/copy-for-ai-search`, `cro/saas-cro`, `fundamentals/branding`
 - [B90](claude-blog-B90.md) · `fundamentals/mission-vision-values`, `growth/building-in-public`, `growth/two-sided-marketplaces`, `marketing-leadership/agency-vs-inhouse-decision`
 - [B91](claude-blog-B91.md) · `mental-models/antifragility-marketing`, `mental-models/first-principles-thinking`, `mental-models/occams-razor-marketing`, `paid-ads/audio-ads`
+- [B92](claude-blog-B92.md) · `product-marketing/pmm-metrics-scorecards`, `product-marketing/pmm-org-models`, `seo/ai-search-visibility-metrics`, `social/linkedin-thought-leadership`
 - [B96](claude-blog-B96.md) · `brand-strategy/brand-voice-system`, `copywriting/testimonial-case-study-copywriting`, `cro/behavioral-design-patterns`, `cro/checkout-optimization`
 - [B97](claude-blog-B97.md) · `cro/cro-cancellation-retention-flows`, `cro/cro-vs-growth-experiments`, `email/cold-email`, `email/email-plus-sms-orchestration`
 - [B98](claude-blog-B98.md) · `email/inbox-placement-science`, `email/push-notifications`, `growth/activation-rate`, `growth/growth-loops`
 - [B99](claude-blog-B99.md) · `growth/network-effects`, `legal-compliance/email-list-purchasing-legality`, `legal-compliance/influencer-disclosure-law`, `marketing-leadership/marketing-leadership-layoffs-restructuring`
 - [B100](claude-blog-B100.md) · `marketing-leadership/marketing-mentorship-coaching`, `mental-models/chestertons-fence`, `mental-models/second-order-thinking`, `paid-ads/native-advertising`
+- [B101](claude-blog-B101.md) · `paid-ads/youtube-ads`, `pr-communications/b2b-pr-strategy`, `pr-communications/measuring-pr-impact`, `pr-communications/online-reputation-management`
+- [B102](claude-blog-B102.md) · `pr-communications/pitching-journalists`, `product-marketing/analyst-relations`, `product-marketing/developer-marketing`, `product-marketing/product-led-sales-pmm`
 - [B106](claude-blog-B106.md) · `analytics/funnel-analytics`, `analytics/marketing-data-governance`, `analytics/signal-based-measurement`, `brand-strategy/brand-guidelines-enforcement`
 - [B107](claude-blog-B107.md) · `brand-strategy/global-vs-local-brand`, `brand-strategy/sonic-branding-audio-identity`, `copywriting/fascination-bullets`, `copywriting/storybrand`
 - [B108](claude-blog-B108.md) · `copywriting/ux-writing-microcopy`, `copywriting/video-script-writing`, `cro/button-design`, `cro/progressive-disclosure-cognitive-load`
@@ -677,12 +692,16 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B110](claude-blog-B110.md) · `email/rfm`, `email/transactional-emails`, `email/welcome-series`, `email/whatsapp-marketing`
 - [B111](claude-blog-B111.md) · `events-experiential/trade-show-booth-design-psychology`, `legal-compliance/biometric-location-privacy-marketing`, `legal-compliance/marketing-data-breach-response`, `marketing-leadership/cross-functional-alignment-sales`
 - [B112](claude-blog-B112.md) · `marketing-leadership/ic-to-manager`, `marketing-leadership/managing-up-marketing`, `marketing-leadership/marketing-vendor-management`, `marketing-leadership/personal-brand-marketing-leader`
+- [B113](claude-blog-B113.md) · `mental-models/inversion-thinking`, `mental-models/via-negativa`, `pr-communications/analyst-relations`, `pr-communications/crisis-pr-media-response`
 - [B116](claude-blog-B116.md) · `seo/image-seo-visual-search`, `seo/multi-location-franchise-seo`, `seo/schema-structured-data`, `seo/seo-site-migrations`
 - [B117](claude-blog-B117.md) · `seo/voice-search-seo`, `social/linkedin-post-anatomy`, `tools/ai-native-tools`, `affiliate-marketing/affiliate-content-briefs`
 - [B118](claude-blog-B118.md) · `affiliate-marketing/affiliate-platform-comparison`, `affiliate-marketing/amazon-associates-marketplace`, `affiliate-marketing/coupon-deal-site-affiliates`, `ai-marketing/ai-crm-automation`
 - [B119](claude-blog-B119.md) · `ai-marketing/ai-marketing-tech-stack`, `analytics/cdp`, `analytics/composable-cdp`, `analytics/data-warehouses`
 - [B120](claude-blog-B120.md) · `analytics/identity-resolution-single-customer-view`, `analytics/privacy-sandbox`, `analytics/reverse-etl`, `brand-strategy/b2b-brand`
 - [B121](claude-blog-B121.md) · `brand-strategy/cultural-branding-generations`, `brand-strategy/narrative-transport-branding`, `brand-strategy/personal-brand-vs-company-brand`, `content/content-partnerships-co-creation`
+- [B122](claude-blog-B122.md) · `copywriting/ai-human-copy-collaboration`, `copywriting/awareness-stages-schwartz`, `copywriting/comparison-page-copywriting`, `copywriting/microcopy`
+- [B123](claude-blog-B123.md) · `email/amp-for-email`, `email/behavioral-triggers`, `email/compliance`, `email/deliverability`
+- [B124](claude-blog-B124.md) · `email/email-101`, `email/frequency-send-time-optimization`, `email/gdpr-can-spam`, `fundamentals/marketing-org-chart`
 - [B127](claude-blog-B127.md) · `legal-compliance/sms-tcpa-compliance`, `legal-compliance/sweepstakes-contest-law`, `legal-compliance/trademark-clearance-marketing`, `legal-compliance/user-generated-content-legal`
 - [B128](claude-blog-B128.md) · `legal-compliance/website-accessibility-ada`, `marketing-leadership/first-90-days-cmo`, `marketing-leadership/marketing-career-paths`, `marketing-leadership/marketing-crisis-leadership`
 - [B129](claude-blog-B129.md) · `marketing-leadership/marketing-leadership-ai-transformation`, `marketing-leadership/marketing-ops-function`, `marketing-leadership/marketing-team-culture`, `marketing-leadership/marketing-team-remote-distributed`
@@ -690,3 +709,6 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B131](claude-blog-B131.md) · `mental-models/map-is-not-territory`, `mental-models/pattern-recognition`, `mental-models/systems-thinking`, `paid-ads/pmax-advantage-plus`
 - [B132](claude-blog-B132.md) · `pr-communications/award-submissions`, `pr-communications/community-relations-pr`, `pr-communications/global-pr-localization`, `pr-communications/influencer-relations-vs-pr`
 - [B133](claude-blog-B133.md) · `pr-communications/internal-communications`, `pr-communications/newsjacking`, `pr-communications/pr-agency-vs-in-house`, `pr-communications/pr-crisis-simulation-drills`
+- [B134](claude-blog-B134.md) · `pr-communications/pr-measurement-attribution-mmm`, `pr-communications/product-launch-pr`, `pr-communications/rebranding-pr-strategy`, `product-marketing/category-creation-gtm`
+- [B135](claude-blog-B135.md) · `product-marketing/customer-interviews`, `product-marketing/vertical-saas-gtm`, `psychology/attention-neuroscience`, `psychology/friction-analysis-psychology`
+- [B136](claude-blog-B136.md) · `seo/aeo`, `seo/duplicate-thin-content`, `seo/ecommerce-product-page-seo`, `seo/llms-txt-ai-crawler-management`

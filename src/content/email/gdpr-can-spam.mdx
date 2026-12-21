@@ -32,9 +32,9 @@ Under [the FTC’s CAN-SPAM guide](https://www.ftc.gov/business-guidance/resourc
   where="Marketing emails sent to prospective customers with no working unsubscribe mechanism and no physical postal address"
   why="The FTC and DOJ alleged Verkada failed to include a valid opt-out method and did not honor opt-out requests within 10 business days, on top of separate data security failures"
   what="Verkada agreed to a stipulated order requiring CAN-SPAM compliance going forward, including honoring opt-out requests"
-  benefit="$2.95 million civil penalty, the largest CAN-SPAM penalty on record at the time"
-  timeframe="Settlement announced"
-  date="2024-09"
+  benefit="The FTC announced a $2.95 million civil penalty to settle the CAN-SPAM allegations"
+  timeframe="FTC announcement and subsequent signed order"
+  date="2024-08"
   source="https://www.ftc.gov/legal-library/browse/cases-proceedings/2123068-verkada-inc-us-v"
 />
 
@@ -68,14 +68,14 @@ The GDPR governs processing of personal data within its scope. Identify a lawful
   concept="How GDPR Works"
   companyName="LinkedIn"
   where="Behavioral analysis and targeted advertising using both first-party and third-party member data"
-  why="Ireland's Data Protection Commission found LinkedIn's consent for sending user data to third parties for targeted advertising was not freely given, sufficiently informed, specific, or unambiguous, and that it unlawfully relied on legitimate interests and contractual necessity for first-party data processing"
-  what="The DPC issued a reprimand and ordered LinkedIn to bring its data processing into compliance with GDPR's legal-basis requirements"
-  benefit="310 million euro fine, following a six-year inquiry opened from an August 2018 complaint"
-  timeframe="Decision issued"
-  date="2024-10-24"
+  why="Ireland’s Data Protection Commission found deficiencies in the legal bases LinkedIn relied on for behavioral analysis and targeted advertising"
+  what="The DPC issued a reprimand and ordered LinkedIn to bring the processing into compliance"
+  benefit="The DPC imposed administrative fines totaling €310 million. Its fines register lists the matter as pending appeal."
+  timeframe="Decision notified October 22, 2024"
+  date="2024-10-22"
   source="https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million"
 />
-
+The [DPC register](https://www.dataprotection.ie/en/dpc-guidance/decisions/fines) lists the LinkedIn decision as pending appeal. It concerned behavioral analysis and targeted advertising.
 The [European Commission explains the right to object](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en). If someone objects to direct marketing, stop processing their data for that purpose. Route access and erasure requests through the privacy team, which can check scope and applicable exceptions.
 
 <Callout type="example">
@@ -138,9 +138,23 @@ Spam complaint rates and legal unsubscribe compliance are related but not identi
 
 If the import restores marketing access, correct the sync rule. A newer refusal should survive an older permission record.
 
+## Frequently Asked Questions
+
+### Does US CAN-SPAM generally require an initial opt-in?
+
+The FTC’s federal guidance generally does not require one for commercial email. Check the requirements for the message and honor opt-outs.
+
+### Does identifying a GDPR lawful basis settle permission to email?
+
+Check electronic marketing permission separately under the national rules that apply to the channel.
+
+### When may the Irish existing-customer exception apply?
+
+Check that the seller obtained the contact details during a sale, that the offer is for similar products and that the timing and objection requirements are satisfied.
+
 <ResourceList resources={[
   { title: "FTC CAN-SPAM Act: A Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", type: "docs", free: true, note: "The FTC's official step-by-step CAN-SPAM compliance guide - the primary authoritative source." },
-  { title: "GDPR Enforcement Tracker - All Fines Database", url: "https://www.enforcementtracker.com/", type: "tool", free: true, note: "Searchable database of every GDPR fine ever issued. Essential for understanding real enforcement risk." },
+  { title: "Irish Data Protection Commission fines register", url: "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines", type: "docs", free: true },
   { title: "Email Marketing Compliance Guide: CAN-SPAM, GDPR and PECR in 2025", url: "https://blog.groupmail.io/email-marketing-compliance-guide-master-can-spam-gdpr-pecr-in-2025/", type: "article", free: true, note: "Comprehensive guide covering all three major frameworks with practical checklists." },
   { title: "Hustler Marketing: Email Marketing Compliance 2026", url: "https://www.hustlermarketing.com/email-marketing-compliance-in-2026-gdpr-can-spam-privacy-laws-explained/", type: "article", free: true, note: "Updated for 2026 with new US state privacy laws and inbox provider requirements." },
   { title: "HubSpot Academy: Email Marketing Certification", url: "https://academy.hubspot.com/courses/email-marketing", type: "course", free: true, note: "Free certification covering email compliance, deliverability, and campaign strategy." },

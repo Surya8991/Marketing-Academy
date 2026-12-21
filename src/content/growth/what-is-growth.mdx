@@ -9,7 +9,7 @@ export const lessonMeta = {
 
 # What Growth Marketing Really Is
 
-In 2025, companies with structured growth experimentation programs generate 1.8x more revenue than those running on gut feel alone, and the gap is widening fast. Understanding what growth marketing actually is (and what it is not) is the difference between building a compounding system and burning budget on tactics that do not transfer.
+Growth marketing tests changes across the customer journey and follows the results beyond the first click.
 
 ## Quick Summary
 
@@ -30,31 +30,14 @@ Think of it like a scientist working a lab notebook. Each entry is a hypothesis,
 The key difference from traditional marketing: traditional marketing runs campaigns and measures reach. Growth marketing runs experiments and measures outcomes at every funnel stage. Did they sign up? Did they come back? Did they pay? Did they refer someone? Every stage is a lever, and growth teams pull all of them.
 
 <Callout type="info">
-The term "growth hacking" was coined by Sean Ellis in 2010. By 2024, most practitioners dropped it entirely in favor of "growth marketing" because the word "hacking" implied shortcuts. The discipline matured into a structured, cross-functional role that combines product, data, and marketing into one system built on evidence.
+Growth marketing combines product, data, and marketing to find changes that improve a specific customer outcome.
 </Callout>
 
 ---
 
 ## Why It Matters (with Data)
 
-The data on structured experimentation is striking:
-
-- Companies investing in CRO and experimentation tools see an average ROI of **223%**, according to [growth experimentation benchmarks from shno.co](https://www.shno.co/marketing-statistics/growth-experimentation-statistics)
-- Monthly experimenters generate **1.8x more revenue** than companies that do not test regularly
-- Booking.com runs **25,000+ tests per year** (roughly 70 per day), their stock has grown at 2x the S&P 500 rate
-- Airbnb scaled from 100 to 700+ tests per week in just 2 years
-- Google's famous "41 shades of blue" link color test, a single experiment on one UI element, generated an estimated **$200 million in annual revenue**
-- Bing's ad display optimization test produced **$100 million in annual revenue** from the US market alone
-
-But here is the number that explains why the system beats individual tactics: **only 12% of experiments produce positive results**. One in eight. The companies that win are not smarter at guessing, they are better at running more clean tests faster, so their 12% pile up into a compounding advantage.
-
-In 2025, AI-assisted test ideation has pushed win rates up by about 23% for teams using it, and AI adoption in growth teams jumped from 5% in 2021 to 30% by 2025. The field is accelerating.
-
-<Callout type="warning">
-58% of companies still make website and product changes based on opinion rather than data, according to a Speero audit of growth maturity. This means the majority of your competitors are guessing. A structured growth system is an immediate competitive advantage, not a nice-to-have.
-</Callout>
-
----
+In [Ron Kohavi and Stefan Thomke’s account of Bing’s test](https://hbr.org/2017/09/the-surprising-power-of-online-experiments), a change to an ad headline increased revenue by 12% under test, estimated at over $100 million annually in the U.S. That is a case-specific estimate. Use a clear success measure and check whether an apparent gain harms the user experience.
 
 ## How It Works: The Growth Playbook
 
@@ -165,29 +148,11 @@ The shift from funnel thinking to loop thinking is one of the defining moves of 
 
 ### Dropbox: Engineering a Viral Coefficient (2008-2010)
 
-In 2008, Dropbox launched a two-sided referral program: invite a friend and both parties get 500 MB of free storage. The product was the incentive, storage is the natural currency for a storage product.
-
-The growth team ran it as a controlled experiment, measured the [viral coefficient](/learn/growth/viral-coefficient) (how many new users each existing user brings in), and iterated on copy and incentive until the number crossed 1.0, meaning each user was generating more than one new user on average.
-
-The result: Dropbox grew from 100,000 to 4,000,000 registered users in 15 months, a 3,900% increase. The referral program eventually accounted for 35% of all new signups. Zero meaningful paid advertising.
-
-<Callout type="example" title="Airbnb and Craigslist (2010)">
-Airbnb's growth team in 2010 studied where people already searched for short-term accommodation and found Craigslist, which had millions of active listings and searchers. They built a tool that let Airbnb hosts automatically cross-post their listing to Craigslist with a link back to Airbnb. The engineering took weeks. The strategic insight was simple: go where the audience already is. The result was a 300% increase in sign-ups and bookings within 30 days. This case study, documented by Andrew Chen, became the canonical example of growth marketing thinking: study the existing behavior, find the channel with the pre-existing audience, build the bridge.
-</Callout>
+[Dropbox’s referral program](https://help.dropbox.com/storage-space/how-much-free-space) offers extra storage to both participants when the invitee completes the qualifying steps. Storage is useful in the product itself, so the incentive matches the action.
 
 ### Slack: Activation as the Real Lever (2015-2021)
 
-Slack did not grow by running more ads. Their growth team discovered that a team needed to send 2,000 messages before they truly internalized Slack's value. Everything below that threshold was at risk of churning.
-
-So the entire activation effort shifted to getting teams to 2,000 messages fast: better onboarding, smarter notifications, templates for first-week usage. Acquisition was not the bottleneck, activation was.
-
-By 2021, Slack reached 18 million daily active users across 156,000 organizations and $902 million in revenue. Salesforce acquired them for approximately $28 billion. The growth lever was not a campaign, it was a product behavior threshold, discovered through data.
-
-<Callout type="example" title="Booking.com's Experimentation Machine">
-Booking.com is the most cited example of experimentation at scale in 2024-2025 discussions. They run approximately 25,000 experiments per year, roughly 70 per day, across every surface of their product: copy, design, pricing display, sorting algorithms, review presentation. No change ships without an experiment. The culture is so test-driven that product managers are expected to kill their own features if the data does not support them. The result: Booking.com's stock has grown at roughly 2x the S&P 500 rate over the period of their [experimentation program](/learn/growth/experimentation-program).
-</Callout>
-
----
+[Slack’s 2019 SEC filing](https://www.sec.gov/Archives/edgar/data/1764925/000162828019006616/slacks-1a1.htm) reported that more than a billion messages were sent in the week ended January 31, 2019. When choosing an activation metric for your own product, study whether early activities predict long-term use for similar teams.
 
 ## Common Mistakes
 
@@ -205,7 +170,7 @@ Impressions, clicks, and open rates are outputs. Revenue, retention, and activat
 
 **4. Declaring experiments complete too early**
 
-Ending a test before it reaches statistical significance produces a false signal. You scale a winner that was just random noise, burn resources, and lose trust in the system. The benchmark: 95% statistical significance, enough sample size to detect the minimum effect size you care about.
+Agree on the minimum meaningful effect, sample size, and stopping rule before launch. If you want to monitor and stop early, use a method designed for sequential decisions.
 
 **5. Skipping the hypothesis**
 
@@ -216,10 +181,10 @@ Running a test without a written hypothesis means you cannot learn from a loss. 
 ## Key Takeaways
 
 - Growth marketing is a compounding system of structured experiments, not a collection of tactics
-- Only 12% of experiments win, the advantage comes from running more clean tests faster and learning from every loss
+- Log both successful and unsuccessful experiments and use them to refine the next hypothesis.
 - The North Star Metric is your anchor: if a test does not connect to it, it goes in the backlog
 - Growth loops beat linear funnels because they compound rather than drain
-- 58% of companies still change things based on opinion, a data-driven system is an immediate competitive edge
+- Decide how you will use evidence before an experiment starts.
 - The experiment log is the real asset: document every test, every result, every learning
 
 ---
@@ -236,7 +201,7 @@ Traditional marketing runs campaigns and measures reach. Growth marketing runs e
 
 ### How many growth experiments actually win?
 
-Only about 12% of experiments produce positive results, roughly one in eight. The system works because teams run more clean tests faster and log every loss, so each failed test narrows the search for what works.
+Win rates vary by team, test design, and definition of success. Keep a consistent record of wins, losses, and inconclusive results.
 
 ### How do I start a growth experiment program?
 

@@ -9966,12 +9966,12 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Conclusion #3 assumes GA4's native AI Assistant channel showing 0 sessions means zero AI traffic, without checking Direct or Referral for AI domains",
               severity: "critical",
-              whyItMatters: "The native channel only recognizes ChatGPT, Gemini, and Claude; Perplexity and Copilot traffic still needs a custom channel group or it hides in Referral or Direct.",
+              whyItMatters: "Check recorded Session source alongside the native channel. Missing referrers can make coverage incomplete.",
               lessonRef: "ai-referral-traffic-in-ga4",
               owner: "you",
             },
             {
-              defect: "Item #5 treats Perplexity and Copilot's unbucketed Referral traffic as confirmed zero instead of building the recommended custom channel group",
+              defect: "Item #5 assumes Referral cannot contain any assistant traffic",
               severity: "moderate",
               whyItMatters: "The lesson's fix for exactly this gap is a custom channel group explicitly bucketing perplexity.ai and copilot.microsoft.com, not writing the traffic off.",
               lessonRef: "ai-referral-traffic-in-ga4",
@@ -10021,17 +10021,17 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           "Item #3 says GA4's native AI Assistant channel shows 0 sessions, so the report concludes AI search sends zero traffic. What's the correct read?",
         options: [
           { id: "a", label: "The conclusion is correct, since GA4's native channel is the authoritative source for all AI referral traffic", correct: false },
-          { id: "b", label: "The conclusion is flawed, since the native channel only recognizes ChatGPT, Gemini, and Claude, so Perplexity and Copilot traffic can be hiding in Referral or Direct", correct: true },
+          { id: "b", label: "Check observed referral sources and measurement coverage before concluding zero AI traffic", correct: true },
           { id: "c", label: "The conclusion is flawed, but only because the report should have checked Search Console instead of GA4", correct: false },
           { id: "d", label: "The conclusion is correct, but the report should have run it over a longer date range first", correct: false },
         ],
         explanation:
-          "GA4's native AI Assistant channel does not recognize every AI engine. Perplexity and Copilot traffic lands in generic Referral or Direct unless a custom channel group is built to bucket those domains explicitly, so a 0-session reading from the native channel alone understates real AI traffic.",
+          "GA4 classifies recognized assistant referrers, including Copilot, and excludes Google AI Overviews and AI Mode from this channel. Check Session source and report coverage before inferring zero traffic.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Send this report back to the contractor before it reaches the VP. Require a rolling-window re-measurement instead of the single-query check, a normalized citation comparison instead of raw counts, and a custom GA4 channel group for Perplexity and Copilot before any 'zero AI traffic' claim is repeated.",
+          "Repeat the same prompt panel over a rolling window and review session sources against the channel rules before drawing traffic conclusions.",
       },
       commonMistakes: [
         { mistake: "Accepting a one-query result as a finished measurement", explanation: "AI answers vary between runs; a single check is a spot-check, not a report-ready conclusion." },

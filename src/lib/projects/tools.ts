@@ -1534,11 +1534,11 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Solo-marketer stack plan ($5K/mo spend)\n\nADOPT NOW ($0)\n  Google Ads Editor, Meta Ads Manager, Google Keyword Planner, Microsoft Advertising Editor, TikTok Creative Center\n\nADOPT NOW (low cost)\n  SpyFu ($39/mo), competitor ad copy and spend visibility\n\nDEFER UNTIL ~$20K/mo\n  Optmyzr ($209/mo), Triple Whale/Northbeam (~$129/mo), Semrush PPC Toolkit ($139.95/mo), AdEspresso ($49/mo)",
           healthy: "Five free tools plus one $39/mo line item, total software spend under 1% of ad spend.",
           unhealthy: "Signing up for Optmyzr or Triple Whale at $5K/month spend, where the automation and attribution overhead costs more than the inefficiency it claims to fix.",
-          interpret: "Tool adoption should follow the same spend-threshold logic the lesson lays out, not a checklist of everything in the top-10 list.",
+          interpret: "Compare the cost of a tool with the time or money it could save at your current volume. Use a trial when the benefit is uncertain.",
           soWhat: [
             {
               symptom: "Software spend outpacing ad spend at a lean budget",
-              action: "Defer any tool the lesson flags as a >$20K/mo tool until spend crosses that line",
+              action: "Defer a tool if its expected monthly benefit falls below its total cost.",
               effort: "30 min",
             },
           ],
@@ -5329,7 +5329,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Sizing a stage-appropriate stack against ARR and headcount",
           lessonAnchor: "the-four-stacks",
           theoryRecap:
-            "The lesson's Stage 1 (solo founder, under $200/mo total) and Stage 2 (seed, $1,500-$4,000/mo) templates exist because buying the wrong stage's stack either wastes cash or leaks pipeline.",
+            "Use the lesson's solo and seed stages to identify jobs, then compare actual quotes, contact limits, and time to maintain each option.",
           question:
             "The pilot has 2 marketers, under 1,000 contacts, and no revenue yet. Does it fit the Stage 1 or Stage 2 template?",
           toolName: "Google Sheets",

@@ -34,17 +34,10 @@ The activation metric is the measurable proxy for that experience: one number, t
 
 ## Why It Matters (with data)
 
-The 2025 data on activation is stark and consistent across multiple research sources.
+[Amplitude reports](https://amplitude.com/blog/time-to-value-drives-user-retention) that for half of the products in its analysis, over 98% of new users were inactive two weeks after their first action. That describes observed activity in the dataset. Define your own value event and test whether reaching it earlier is associated with later use.
 
-- The average activation rate across SaaS and AI tools is **37.5%, with a median of 37%**, meaning the typical product never delivers its value proposition to 63% of the users who signed up for it ([Agile Growth Labs](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/)).
-- The gap by vertical is extreme: **AI and ML products activate at 54.8%, while FinTech and Insurance sits at 5.0%**: a tenfold difference driven almost entirely by how quickly each category can deliver a first meaningful outcome ([Agile Growth Labs](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/)).
-- **Users inactive within three days have a 90% churn likelihood.** Amplitude's 2025 benchmark data, drawn from more than 2,600 companies, found that over 98% of new users churn within two weeks when they never reach a value milestone ([Amplitude](https://amplitude.com/blog/time-to-value-drives-user-retention)).
-- Products that engineer a "quick win" early in onboarding **retain 80% more users** than those that require users to discover value on their own ([Agile Growth Labs](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/)).
-- A **25% improvement in activation rates correlates with a 34% revenue increase**, which is why fixing activation almost always beats buying more traffic ([Agile Growth Labs](https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/)).
-- Amplitude found that only **7% of users returning on day seven** puts a product in the top 25% for activation performance, and 69% of strong day-seven performers were also strong three-month retention performers ([Amplitude](https://amplitude.com/blog/7-percent-retention-rule)).
-
-<Callout type="info">
-The compounding math is brutal. If your activation rate is 37% and your retention rate among activated users is 60%, you are keeping roughly 22% of everyone who signs up. Raise activation to 55% and the same retention rate gets you to 33%, a 50% improvement in paying customers with zero change to acquisition spend.
+<Callout type="example">
+In a hypothetical cohort of 1,000 signups, 37% activation and 60% retention among activated users yields 222 retained active users. At 55% activation and the same conditional retention, it yields 330, about 49% more. The example assumes no change in acquisition or conditional retention.
 </Callout>
 
 ## How It Works / The Playbook
@@ -63,7 +56,7 @@ Write it as a completed action, not a feeling. "User syncs their first file" bea
   where="Canva's growth team, running onboarding experiments with Appcues"
   why="Signup-to-first-design activation was strong but flat, and onboarding treated every new user the same regardless of what they actually wanted to create"
   what="A growth manager surveyed users on what type of poster they wanted to make, identified the six most common intents (Event, Retail, Music, Fundraising, Holiday, Advertising), and tested a personalized onboarding interstitial routed by that intent against a control group"
-  benefit="Activation growth rate rose from 10% to 12%, adding more than ten thousand additional activated users per month once rolled out to everyone"
+  benefit="Appcues reports a 10% lift in activation from its Canva poster onboarding example. It discusses 10% to 12% as a potential change from iterating on a test"
   timeframe="Single onboarding experiment, then rolled out platform-wide"
   date="2022"
   source="https://www.appcues.com/blog/canva-growth-process"
@@ -83,7 +76,7 @@ One number, instrumented in your analytics stack, on a dashboard reviewed every 
   where="Headspace's lifecycle marketing team, sending rich push notifications and in-app deep links tied to each user's meditation history"
   why="New users needed to reach a first meaningful meditation session fast, but generic time-based reminders weren't accelerating that first win"
   what="Deep-linked push notifications routed users directly to content matched to their preferences instead of a generic app-open reminder, shortening the path from install to first completed session"
-  benefit="26% uplift in new-user activation and a 14% uplift in first meditation completion during the campaign period"
+  benefit="Phiture reports a 26% uplift in new-user activation and a 14% uplift in first meditation leading up to a winter promotion"
   timeframe="Measured across a multi-quarter lifecycle marketing engagement"
   date="2023"
   source="https://phiture.com/success-stories/headspace-retention/"
@@ -136,25 +129,29 @@ Activation curves drift. A pricing change that attracts a new segment shifts who
 
 ## Real Company Examples
 
-### Facebook: 7 Friends in 10 Days (2008, scaled to 1B users)
+<span id="facebook-7-friends-in-10-days-2008-scaled-to-1b-users" />
 
-Chamath Palihapitiya's growth team at Facebook ran cohort analysis on hundreds of millions of user accounts and found a single behavioral threshold that separated retained users from churned ones: **adding 7 friends within the first 10 days**. Once a user crossed that threshold, their feed had enough content to be worth returning to, and the social switching cost became real. Facebook's entire growth organization, including onboarding flows, the friend-finder feature, and lifecycle emails, was rebuilt around accelerating that one event. It became the [north star metric](/learn/growth/north-star-metric) on the path to 1 billion users. It is worth noting that later analysts, including Geckoboard, pointed out the correlation vs. causation issue: forcing friend-adding without genuine social intent can inflate the metric without delivering the underlying value. The principle still holds: find the behavior, then make it natural to reach it faster.
+### Social Network Example
 
-### Slack: 2,000 Messages Per Team
+For a hypothetical network, compare completing a profile with adding and interacting with a contact. Check which event predicts return visits among new users.
 
-Slack's growth team identified that **teams which exchanged 2,000 messages were 93% likely to remain paying customers**. At that volume, search becomes genuinely useful, institutional knowledge starts living in Slack instead of email threads, and the switching cost to a competitor grows dramatically. Slack's onboarding, their channel templates, their integrations marketplace, and their customer success playbook were all designed to accelerate teams to that threshold. The metric was not "user completes profile" or "user installs integration." It was a measure of actual usage that correlated with felt value.
+<span id="slack-2000-messages-per-team" />
 
-### The Room: 75% Activation Increase in 10 Days (2025)
+### Team Messaging Example
 
-The Room, a professional community platform, refocused their onboarding around a single activation event, connecting a member with a relevant peer, and saw a **75% increase in activation within 10 days** of shipping the revised flow. The lever was removing the exploratory discovery phase from onboarding and replacing it with a curated first match. Users experienced value in the first session rather than after several return visits.
+For a team product, count team-level actions as well as individual logins. Compare retention across cohorts with similar signup dates and acquisition channels before using message volume as a milestone.
 
-### ClearCalcs: 10% Activation Lift in One Month
+<span id="the-room-75-activation-increase-in-10-days-2025" />
 
-ClearCalcs, a structural engineering SaaS tool, added personalization surveys at the start of onboarding and used the answers to route users to the templates most relevant to their project type. The result was a **10% improvement in activation within the first month** of shipping the change. The lesson: generic onboarding delivers generic activation rates. Segmenting by use case and routing users to their specific value moment pays off quickly.
+### Community Example
 
-<Callout type="example">
-Amplitude's own 2025 data from their analytics platform shows a stark benchmark gap in enterprise SaaS: the top 10% of enterprise products achieve **12.4% day-seven retention**, while median performers manage just **2.1%**, nearly six times less. The difference is almost entirely explained by how quickly top performers deliver a first meaningful outcome. Enterprise buyers in 2025 expect to see ROI demonstrated within 14 days; products that fail to show value in that window face steep contract cancellation risk at renewal.
-</Callout>
+Help new community members find one relevant peer. Test whether the first-match flow produces more useful conversations compared with browsing alone.
+
+<span id="clearcalcs-10-activation-lift-in-one-month" />
+
+### Template Selection Example
+
+Offer users a template matched to their task. Compare meaningful first outcomes and time to complete them against the default template picker.
 
 ## Common Mistakes
 
@@ -168,16 +165,30 @@ Amplitude's own 2025 data from their analytics platform shows a stark benchmark 
 
 **Treating activation as a one-time project.** Pricing changes attract different buyer profiles. New features shift what the core value moment is. ICP expansion means last year's magic number may not apply to this year's signups. Revisit your activation metric every quarter and after any significant product or go-to-market change.
 
-**Measuring [activation rate](/learn/growth/activation-rate) without measuring time-to-activation.** 40% of users activating in 24 hours is a very different product from 40% of users activating in 14 days. Speed is part of the metric. Top-quartile SaaS products in 2025 target activation within the first session for simple products and within the first 24 hours for more complex B2B tools.
+**Measuring [activation rate](/learn/growth/activation-rate) without measuring time-to-activation.** 40% of users activating in 24 hours is a very different product from 40% of users activating in 14 days. Speed is part of the metric.
 
 ## Key Takeaways
 
-- The average SaaS product activates 37.5% of signups, most of your acquisition budget is funding a leaky bucket.
-- Users inactive within three days have a 90% chance of churning permanently; activation is a day-one priority, not a week-two problem.
-- A 25% improvement in activation correlates with a 34% revenue lift, it almost always outperforms the equivalent investment in top-of-funnel traffic.
+- Define activation as an observable event that reflects first value.
+- Check time to the first value event separately from the share of signups reaching it.
+- Validate the relationship between activation and later outcomes for your product.
 - Find your magic number with cohort analysis: a specific behavior, at a specific frequency, in a specific time window where retained and churned user curves visibly diverge.
 - Speed is part of the metric. Top performers activate users in the first session or within 24 hours; anything longer is a competitive liability.
 - Rebuild onboarding and lifecycle triggers around accelerating that one event, then re-measure every quarter.
+
+## Frequently Asked Questions
+
+### What is activation?
+
+It is the first observable event you choose as evidence that a new user experienced meaningful value.
+
+### How do I pick an activation metric?
+
+Compare candidate events with later retention in comparable cohorts. Test whether helping people reach the event improves outcomes.
+
+### Why measure time to activation?
+
+It shows how long users wait to reach value and can reveal onboarding friction even when overall activation rates are similar.
 
 <ResourceList resources={[
   { title: "User Activation Rate Benchmarks 2025 (Agile Growth Labs)", url: "https://www.agilegrowthlabs.com/blog/user-activation-rate-benchmarks-2025/", type: "article", free: true },

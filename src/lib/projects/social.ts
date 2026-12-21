@@ -1589,7 +1589,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Choosing a platform based on audience fit, not trend",
           lessonAnchor: "step-2-choose-the-right-platform",
           theoryRecap:
-            "The lesson's platform comparison shows private communities outperform public ones by 57% on engagement, and the right platform depends on audience behavior, not what's trending.",
+            "Choose public or private access based on what members need to discuss and how they discover the community.",
           question:
             "Website Designers plan subscribers are professional freelancers who work async, in different time zones, and want to show off finished sites. Which platform fits: Discord, Circle, or a branded forum?",
           toolName: "Google Sheets",
@@ -1648,7 +1648,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Designing a high-energy launch event",
           lessonAnchor: "step-5-launch-with-a-high-energy-event",
           theoryRecap:
-            "AMA sessions boost weekly engagement by 42% in the weeks that follow, and the lesson recommends planting 10 to 20 questions and responses so the space doesn't feel empty at launch.",
+            "An AMA gives members a reason to show up together. Prepare a short list of useful starter questions and check whether participants return.",
           question:
             "Your launch is a founder AMA. What do you prepare before a single real member has posted?",
           toolName: "Google Sheets",
@@ -1677,7 +1677,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Building a repeating content calendar",
           lessonAnchor: "step-6-build-a-content-calendar",
           theoryRecap:
-            "Most communities die because content becomes inconsistent after the launch high, and the lesson notes polls generate 3.8x more interactions than standard posts.",
+            "Use a sustainable content rhythm. Test optional polls as a low-effort way for members to weigh in and review their follow-through.",
           question:
             "Design a 4-week repeating weekly cadence that won't run out of ideas by week 5.",
           toolName: "Canva for Social",
@@ -1745,7 +1745,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Add a 48-hour onboarding automation (welcome DM or prompt) and project its impact using the lesson's stat that unengaged-in-48-hours members are 3x more likely to churn.",
+        "Add an early onboarding prompt and define how you will compare first actions and subsequent retention across cohorts.",
     },
   ],
   "influencer-marketing": [
@@ -2683,12 +2683,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-build-affiliate-brief",
           concept: "Starting with the affiliate model before paid collaborations",
           lessonAnchor: "creator-partnerships-three-models",
-          theoryRecap: "The lesson's Creator Partnerships section recommends starting with affiliate (commission-based, zero upfront cost) to let performance decide who to invest in further, then graduating top performers to paid collaborations.",
+          theoryRecap: "Affiliate creators earn a commission on qualifying sales. Account for any sample costs and separate creator fees.",
           question: "What does a complete affiliate brief need to contain so a creator can say yes and start posting the same day, without a back-and-forth on commission or product access?",
           toolName: "Google Sheets",
           where: "A single-tab brief template listing product details, commission rate, sample-request process, and content guidelines.",
           procedure: [
-            "State the commission rate as a specific number within the 10-20% standard range, never 'negotiable'",
+            "State a specific commission rate that the practice campaign\u2019s contribution margin can support",
             "List exactly what the creator receives: free sample, product specs, 2-3 approved talking points",
             "Set a clear performance bar for graduating to a paid collaboration, e.g. 3+ tracked sales in 30 days",
             "Specify what NOT to say, matching brand positioning guidelines, without scripting the whole video",
@@ -2713,7 +2713,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable: "A one-page affiliate creator brief with a fixed commission rate, sample-request process, content guidelines, and a graduation bar to paid collaboration.",
       sampleOutput: "HelloFresh, affiliate brief excerpt for a new recipe-box tier\n\nCommission: 18% per tracked sale, first 60 days\nWhat you get: 1 free box, ingredient sourcing one-pager, unique promo code\nGraduation bar: 5+ tracked codes redeemed in 30 days moves you to a paid collab",
       successCriteria: [
-        "Commission rate is a fixed number within the 10-20% standard range, not left open",
+        "The brief gives a specific commission rate and explains which purchases qualify",
         "Includes a specific graduation bar for moving a creator from affiliate to paid collaboration",
         "Brief is short enough a creator can act on it without follow-up questions",
       ],

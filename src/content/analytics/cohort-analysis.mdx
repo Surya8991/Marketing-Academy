@@ -27,9 +27,9 @@ For Week 2, only 40 learners qualify. Report 25% with the eligible count beside 
 
 - A cohort is a group of users who share a starting event in the same time window, usually the week or month they signed up.
 - Cohort analysis shows retention curves per group, so you can spot whether newer users behave better or worse than older ones.
-- Blended "average retention" hides the truth; cohort tables expose it.
-- The goal is a curve that drops fast early, then flattens, that flat tail is the sign of product-market fit.
-- Segment cohorts by acquisition channel and plan tier for the most useful insights.
+- Compare cohorts at the same interval since their start event.
+- Leave incomplete observation windows out of the denominator.
+- Segment by plan or source when you have enough data to support the comparison.
 
 ## What It Actually Is
 
@@ -38,10 +38,10 @@ A cohort (from the Latin word for a group of soldiers) is just a label for peopl
 You then measure one specific behavior across time periods after that event. The output is a triangle-shaped table. Each row is a cohort. Each column is a time period after they joined. Each cell shows what percentage of that cohort is still active.
 
 <Callout type="info">
-Cohort analysis is not the same as segmentation. Segments are static slices of your audience (age, location, plan). Cohorts are dynamic groups tracked across time from a shared starting point. Both are useful, but cohorts answer the question "are things getting better?" while segments answer "who are these people?"
+A segment groups people by selected traits or actions. A retention cohort includes a defined starting point so you can compare return behavior at the same elapsed time.
 </Callout>
 
-Here is what a basic retention cohort table looks like:
+Here is a hypothetical retention table. Assume each cohort has been observed for all periods shown.
 
 | Cohort | Week 0 | Week 1 | Week 4 | Week 8 | Week 12 |
 |--------|--------|--------|--------|--------|---------|
@@ -49,22 +49,11 @@ Here is what a basic retention cohort table looks like:
 | Feb users | 100% | 51% | 34% | 28% | 24% |
 | Mar users | 100% | 55% | 38% | 32% | 27% |
 
-Reading down each column shows progress: March users are outperforming January users at every time period. That improvement is real signal. A blended "30% average retention" would have hidden it completely.
+In this example March's cohort has a higher rate after each return interval. Check cohort sizes and the composition of the groups before attributing the difference to a specific change.
 
 ## Why It Matters: The Numbers
 
-Retention has gotten harder, not easier. According to 2025 benchmarks, the average SaaS product retains roughly 46.9% of users after one month and about 35% after eight weeks. Net Revenue Retention (NRR, which measures whether existing customers are spending more or less over time) sits at a median of 101% for SaaS companies, barely above flat.
-
-But here is the critical split: companies with NRR above 100% grow 48% year over year. Companies below 100% grow at less than half that rate. The entire difference comes down to how well you retain and expand existing customers, and cohort analysis is the only reliable way to measure that.
-
-Industry retention benchmarks by sector (2024-2025 data):
-
-- Enterprise B2B SaaS: 90-95% gross retention, 110-130% NRR
-- Vertical SaaS (niche industries): 5-10 percentage points higher than horizontal SaaS, because switching costs are higher
-- E-commerce: 30-40% customers make a second purchase within 90 days on average
-- Consumer mobile apps: Under 25% of users return after day 1; under 10% stay after day 30
-
-None of these numbers are visible in a single blended chart. You only see them in a cohort table.
+A cohort table helps show whether a retention change is concentrated in one signup group. Before comparing your rate with a benchmark, match the return event, cohort definition and observation window. User retention counts people or measured users, while net revenue retention tracks recurring revenue from a starting customer group.
 
 ## The Three Types of Cohort Analysis
 
@@ -105,8 +94,8 @@ None of these numbers are visible in a single blended chart. You only see them i
   companyName="Calm"
   where="Product analytics, using Amplitude's behavioral cohorting"
   why="Calm wanted to find which early user behaviors predicted long-term subscribers, not just which acquisition channel brought them in."
-  what="They built a behavioral cohort of users who set a Daily Reminder in the app and compared its retention curve against users who never set one, then validated the pattern was causal with a follow-up experiment on new users."
-  benefit="Nearly 3x higher retention for the Daily-Reminder cohort versus users without one"
+  what="Compared users who had set a Daily Reminder with users who had not, then tested prompting new users to set one"
+  benefit="Amplitude reports nearly triple the retention among people who set reminders in the original comparison. The initial groups could differ in engagement before adopting the feature."
   timeframe="Ongoing product analytics program"
   date="2023"
   source="https://amplitude.com/case-studies/calm"
@@ -142,18 +131,14 @@ None of these numbers are visible in a single blended chart. You only see them i
 
 **Step 3: Build the triangle table.** Rows equal signup week or month. Columns equal time periods since signup. Cells equal the percentage of that cohort that performed your north-star action. Most analytics tools (GA4, Amplitude, Mixpanel) build this table automatically.
 
-**Step 4: Read the curve shape, not just the number.** A healthy retention curve drops steeply in the first few periods, then flattens out. The flat tail means you have a loyal core user base. A curve that never stops falling means you have no retention at all, you are refilling a leaky bucket.
+Check where the curve changes and how many people remain eligible for each interval. A flat tail can help describe continued usage. Confirm what that looks like for your product and return event.
 
 **Step 5: Segment before you celebrate.** One cohort table for all users is almost always misleading. Split by acquisition channel (organic search vs paid ads vs referral), plan tier (free vs paid), and onboarding variant if you have one. These subgroups behave completely differently.
 
-**Step 6: Compare cohorts vertically.** If the cohort that went through your new onboarding flow shows 38% retention at week 4, versus 28% for the previous cohort, the change worked. That vertical comparison is the entire point.
+**Step 6: Compare cohorts vertically.** In a hypothetical test, 38% return in week four after a new onboarding flow, compared with 28% for a prior cohort. Check whether the change in acquisition source or product changes could explain some difference. Use randomly assigned onboarding variants if you need a causal estimate.
 
 <Callout type="example">
-**Spotify and Netflix: Real Cohort Wins**
-
-Spotify ran cohort analysis on acquisition channels and found that users acquired through social media campaigns had 25% lower six-month retention than users coming from search advertising. They reallocated budget toward search and reduced social spend. The result was a lower volume of signups, but a significantly higher percentage who became long-term paying subscribers.
-
-Netflix applied cohort analysis to content launches and found that subscribers who joined during a major tentpole release (like the "Stranger Things" Season 2 premiere in 2017) had 18% higher year-one retention than subscribers who joined during quieter periods. This finding directly shaped how Netflix sequences big releases: use them as acquisition drivers, then measure whether the cohort that arrives actually sticks around. Both examples are documented in FasterCapital's retention modeling research.
+A retailer may compare second purchases among two acquisition cohorts. Use the same definition of a repeat purchase, leave immature rows blank and check whether both groups had similar access to stock and offers.
 </Callout>
 
 ## How to Do This in Google Analytics 4 (GA4)
@@ -167,18 +152,18 @@ GA4 includes a built-in cohort exploration tool under the Explore tab. Here is t
 5. Choose your **granularity**: daily (consumer apps), weekly (most products), or monthly (SaaS or e-commerce).
 6. Choose your **calculation method**: Standard (how many users were active in each specific period), Rolling (active in the current period AND all prior periods), or Cumulative (unique total from start through current period).
 
-Important GA4 limitation: it tracks by device ID, not user ID. Someone who uses your site on both a phone and a laptop counts as two users. For more accurate data, connect GA4 to [BigQuery](/learn/analytics/data-warehouses) or use a dedicated analytics tool like Amplitude or Mixpanel.
+[Google documents](https://support.google.com/analytics/answer/9670133) that GA4 Cohort exploration uses device data and does not consider User-ID. If your design needs cross-device deduplication, define a lawful and consistent identifier for a separate analysis.
 
 ## Common Mistakes
 
 <Callout type="warning">
 **The four mistakes that waste your cohort data:**
 
-1. **Looking at one cohort in isolation.** A single retention curve tells you nothing. You need at least three or four cohorts side by side to see direction: improving, flat, or decaying.
-2. **Blending segments.** Free trial users, self-serve paid users, and enterprise accounts have completely different retention shapes. Averaging them produces a chart that describes nobody accurately.
-3. **Picking the wrong action.** "Opened the app" or "visited the site" inflates everything. Choose the action that correlates with actual revenue or long-term engagement.
-4. **Calling a winner too early.** Cohort curves need 8 to 12 time periods before the flattening point becomes clear. A decision at week 2 is reading noise, not signal.
-5. **Ignoring seasonality.** A November e-commerce cohort always looks stronger than a February cohort, because holiday shoppers inflate both acquisition and early spend. Compare like-for-like time periods when possible.
+1. **Comparing different elapsed periods.** Line up the same week or month since cohort entry.
+2. **Changing group definitions.** Keep source and plan criteria consistent, or document the change.
+3. **Picking an unrelated return action.** Choose a repeat event relevant to the question.
+4. **Counting incomplete cohorts as zero.** Leave later periods blank until the window closes.
+5. **Ignoring seasonal changes.** Check whether holidays or promotion windows shifted the cohort mix.
 </Callout>
 
 ## Metrics Worth Tracking in Your Cohort Table
@@ -188,25 +173,39 @@ Important GA4 limitation: it tracks by device ID, not user ID. Someone who uses 
   companyName="Duolingo"
   companyId="duolingo"
   where="Product growth team, streak and gamification feature testing"
-  why="Duolingo needed to know whether a specific onboarding mechanic, the 'Investment Wager' step where new users stake in-app gems on a 7-day streak, actually improved retention or just felt clever."
-  what="They shipped the Investment Wager step to a cohort of new signups and tracked Day 1, Day 7, and Day 14 retention against a control cohort that didn't see it."
-  benefit="Day-7 retention rose 14% for the cohort that saw the Investment Wager step"
-  timeframe="A/B test across new-signup cohorts"
-  date="2023"
+  why="Wanted to evaluate whether an optional wager for completing a streak encouraged returning to the app"
+  what="Compared learners offered the Streak Wager with learners who were not offered it"
+  benefit="Duolingo reports 14% higher Day-7 retention in the experiment"
+  timeframe="Experiment measuring day one, seven and fourteen retention"
+  date="Published experiment"
   source="https://blog.duolingo.com/how-streaks-keep-duolingo-learners-committed-to-their-language-goals/"
 />
 
 Beyond the basic "what percentage came back," here are the metrics that convert cohort data into business decisions:
 
-- **Day 1 / Day 7 / Day 30 retention**: Industry shorthand for early activation quality. Poor day-1 retention usually means your onboarding fails, not your product.
-- **Cumulative revenue per user (ARPU by cohort)**: Which acquisition channel delivers users who spend more over 6 months? This reveals true [CAC payback](/learn/analytics/ltv-cac).
-- **First-to-second purchase rate**: For e-commerce, getting a customer to buy twice is the most predictive indicator of lifetime loyalty. Industry average is around 30-40% within 90 days.
-- **Expansion rate**: For SaaS, the percentage of users in a cohort who upgraded to a higher tier over time. This is the engine behind NRR above 100%.
-- **6-month survival curve**: The cohort percentage still active after 6 months. This is the clearest single metric for product-market fit.
+- **Day 1, Day 7 and Day 30 retention**. Check who returned at each elapsed interval.
+- **Cumulative revenue per cohort member**. Compare spending on a fixed horizon. Use costs and margin separately when estimating payback.
+- **First-to-second purchase rate**. Divide eligible customers with a second purchase by the number of eligible first-time customers.
+- **Expansion**. Measure the increase in spend from existing accounts, and account for contraction and churn when calculating NRR.
 
 ## The One-Line Takeaway
 
-**If your retention curves are getting higher each month, you are building something people want. If they are not, no amount of new user acquisition will save the business.**
+**Define the starting event and return action, then compare unique returners over the same completed interval.**
+
+
+## Frequently Asked Questions
+
+### What makes a group a cohort?
+
+Members share an entry event such as signup or first purchase within a defined time window.
+
+### Why should I leave some retention cells blank?
+
+A recent cohort may not have reached that interval. Show only cohorts that could have completed the return window.
+
+### How do I combine retention rates across cohorts?
+
+Add unique returners across eligible cohorts and divide by the total eligible starters. Counting each cohort equally biases the result when group sizes differ.
 
 <ResourceList resources={[
   { title: "Cohort Retention Benchmarks 2025 (Quantledger)", url: "https://www.quantledger.app/blog/cohort-retention-benchmarks-by-industry", type: "article", free: true },

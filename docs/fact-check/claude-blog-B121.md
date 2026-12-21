@@ -56,3 +56,4 @@ Fetched 2026-12-21.
 | berk | T1 | [www.berkshirehathaway.com](https://www.berkshirehathaway.com/letters/letters.html) | “Warren Buffett's Letters to Berkshire Shareholders” |
 | youtube | T1 | [support.google.com](https://support.google.com/youtube/answer/16554898) | “The channel where the collaboration video was posted receives the earned revenue.” |
 | ftc | T1 | [www.ftc.gov](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | “Place it so it’s hard to miss.” |
+| brand121 | T3 | [Media4Growth campaign coverage](https://www.media4growth.com/showcase/campaigns/after-riverdale-archies-takes-over-mumbai-6990-61437) | “The cast posed in front of a billboard counting down 100 days” |

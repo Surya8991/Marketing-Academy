@@ -3315,7 +3315,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Gartner Magic Quadrant eligibility thresholds",
           lessonAnchor: "why-it-matters",
           theoryRecap:
-            "To be eligible for a Gartner Magic Quadrant, a vendor generally needs a minimum of 100 paying customers or $5 million in annual revenue.",
+            "Check the scope and eligibility criteria for the specific Gartner evaluation. Do not assume a universal customer or revenue cutoff.",
           question:
             "The business line has 78 paying customers and $6.4 million in annual revenue. Does it clear the eligibility bar, and which threshold does it clear on?",
           toolName: "Google Sheets",

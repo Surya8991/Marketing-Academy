@@ -38,7 +38,7 @@ Track how often people go back to check what happened and how often campaigns ar
 
 ### Baymard Institute 2024 Benchmark
 
-In its [January 2024 checkout research](https://baymard.com/research-articles/inline-form-validation), Baymard found that roughly a third of benchmarked sites lacked inline validation, which checks entries as the shopper works through the form. It also saw people hesitate when errors appeared before they'd finished typing.
+In its [January 2024 checkout research](https://baymard.com/research-articles/inline-form-validation), Baymard reported that 32% of sites in its e-commerce UX benchmark did not provide field validation. Its usability research also shows why timing matters when a person is still entering a value.
 
 ---
 
@@ -66,9 +66,9 @@ For a cereal subscription, "Build my box" fits a screen where the shopper picks 
 
 Every form field has three layers of microcopy opportunity:
 
-1. **Label**, tells users what to enter (never use placeholder text as a substitute for a label)
+1. **Label** tells users what to enter. [W3C’s form guidance](https://www.w3.org/WAI/tutorials/forms/instructions/) says placeholder text does not replace a label.
 2. **Helper text**, explains why the field exists or what format is expected
-3. **Reassurance text**, reduces anxiety about how the data will be used
+3. **Reassurance text** accurately explains how the form uses information when that context helps someone decide what to enter.
 
 In the booking example, you can remove a potential distraction by showing the invoice field only to the people who need it.
 
@@ -118,7 +118,7 @@ A new team channel might say "Nobody else has joined this channel yet" and offer
     "E": "Just failed",
     "F": "Nothing here yet",
     "G": "Button label: outcome-centric verb phrase",
-    "H": "Helper text + reassurance + live validation",
+    "H": "Label + needed instructions + timely validation",
     "I": "Error: what went wrong + how to fix it",
     "J": "Empty state: explain + prompt next action"
   }}
@@ -162,6 +162,20 @@ Imagine adding a cereal box and seeing "Box added. Your cart now has two boxes."
 5. Watch someone correct a mistake and check whether feedback appears at a useful time
 
 ---
+
+## Frequently Asked Questions
+
+### Can placeholder text replace a field label?
+
+No. Give the field its own label and use placeholder text only as supplementary guidance.
+
+### When should a form show an error?
+
+Show it once the user has had a reasonable opportunity to finish the field. Clear it after the correction is accepted.
+
+### What makes a useful empty state?
+
+Explain why there is nothing to display and offer the next action when one is available.
 
 <ResourceList resources={[
   { title: "Baymard, usability testing of inline form validation", url: "https://baymard.com/research-articles/inline-form-validation", type: "article", free: true },

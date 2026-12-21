@@ -2086,7 +2086,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
               defect: "UTM tags added to an internal, same-site navigation link",
               severity: "critical",
               whyItMatters:
-                "When a visitor arrives from Google and then clicks this nav link, GA4 starts a new session and credits it to the internal tag, erasing the original campaign attribution entirely.",
+                "An internal campaign tag can be attached to events and affect event attribution. GA4 does not start a new session simply because of a new campaign value.",
               lessonRef: "The internal link trap.",
               owner: "you",
             },
@@ -2635,27 +2635,27 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating overall funnel conversion rate",
           lessonAnchor: "key-metrics-in-funnel-analysis",
           theoryRecap:
-            "The lesson defines overall funnel conversion rate as the percentage of users at the top of the funnel who complete the final goal, noting the 2025 industry average was 3.1%, with top performers reaching 9.2%.",
+            "Overall conversion is completed orders divided by eligible visitors in the period.",
           question:
-            "ThredUp's funnel shows 500,000 monthly visitors and 9,500 completed orders. What's the overall funnel conversion rate, and how does it compare to the 3.1% industry average?",
+            "What is the overall conversion rate for 9,500 orders from 500,000 visitors?",
           toolName: "Google Sheets",
           where: "A funnel-summary sheet with visitor count, order count, and a conversion-rate formula.",
           procedure: [
             "Divide 9,500 completed orders by 500,000 visitors, multiply by 100",
-            "Compare the result against the 3.1% industry average and 9.2% top-performer benchmark cited in the lesson",
-            "Note whether ThredUp is below, at, or above the industry average",
+            "Compare the rate with a previous period using the same entry rules",
+            "Report the direction and size of the change",
           ],
-          outputSample: "Overall funnel conversion rate: 9,500 / 500,000 x 100 = 1.9%\nIndustry average: 3.1%   Top 10%: 9.2%\nThredUp is below the industry average",
+          outputSample: "Overall conversion: 9,500 / 500,000 = 1.9%\nIllustrative prior period: 2.2%\nDifference: 0.3 percentage points lower",
           healthy:
-            "The 1.9% figure becomes the baseline for the forecast, anchored against a real published benchmark instead of an arbitrary target.",
+            "The 1.9% rate gives a measured baseline for the forecast.",
           unhealthy:
             "The team picks an aspirational target like 'let's hit 5%' with no benchmark backing it, and the forecast has no credible anchor when finance pushes back.",
           interpret:
-            "1.9% against a 3.1% published average means there's a real, sourceable gap, not just an internal opinion that the funnel 'feels slow.'",
+            "A comparison with a prior period works best when definitions and traffic mix are comparable.",
           soWhat: [
             {
               symptom: "Roadmap pitches get rejected for lacking a credible target number",
-              action: "Anchor every funnel-fix pitch to a published industry benchmark, not an internal guess",
+              action: "Use a measured baseline and explain how you selected the target",
               effort: "5 min",
             },
           ],
@@ -2666,28 +2666,28 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Comparing a stage conversion rate against a realistic benchmark",
           lessonAnchor: "key-metrics-in-funnel-analysis",
           theoryRecap:
-            "The lesson notes a healthy e-commerce cart-to-checkout rate is typically 40-60%, and that B2C funnels often reach 5-15% overall, giving a realistic comparison point instead of a generic global average.",
+            "Compare each stage with a prior period using the same definition and audience.",
           question:
-            "ThredUp's cart-to-checkout stage converts at 22%. The lesson's healthy range for this exact stage is 40-60%. Is this the stage worth fixing first, or is 1.9% overall too low to pin on one stage?",
+            "Cart-to-checkout converts at 22% now. If the comparable earlier rate was 40%, how many final orders could an improvement recover?",
           toolName: "Google Sheets",
           where: "The same funnel-summary sheet, add each stage's rate next to its benchmark range.",
           procedure: [
-            "List every stage's actual conversion rate next to the lesson's cited benchmark range",
-            "Identify which stage has the largest gap below its benchmark, not just the lowest raw number",
-            "Confirm cart-to-checkout at 22% (versus a 40-60% healthy range) is the largest gap in the funnel",
+            "List each current stage rate next to the comparable prior rate",
+            "Estimate how many final orders each gap represents",
+            "Carry cart-to-checkout forward as the exercise\u2019s candidate for a test",
           ],
           outputSample:
-            "STAGE vs BENCHMARK\n  browse -> product page: 58% (no strong published benchmark)\n  add to cart -> checkout: 22% vs 40-60% healthy   <- largest gap\n  checkout -> order: 71% vs no major benchmark concern",
+            "STAGE COMPARISON\nCart to checkout: 22% now versus 40% in the illustrative prior period\nCheckout to order: 71% now",
           healthy:
-            "Cart-to-checkout gets prioritized because it's the stage furthest below its own benchmark, not just the stage with the smallest raw number.",
+            "The team prioritizes a test based on estimated recovered orders.",
           unhealthy:
-            "The team fixes the top-of-funnel browse stage because its raw traffic loss looks biggest in absolute terms, while the benchmark-relative gap at cart-to-checkout goes unaddressed.",
+            "The team ranks fixes by the biggest raw loss without checking expected completed orders.",
           interpret:
-            "A stage-specific benchmark, not a top-of-funnel volume number, is what tells you which gap is actually abnormal.",
+            "Stage conversion is useful for diagnosis. Translate a stage improvement into expected final outcomes before choosing a fix.",
           soWhat: [
             {
               symptom: "Roadmap debates stall over which stage 'feels' most broken",
-              action: "Replace the debate with a benchmark-gap table ranked by percentage points below range",
+              action: "Compare the expected final orders recovered by each proposed fix",
               effort: "30 min",
             },
           ],
@@ -2700,20 +2700,20 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson's one-line takeaway is to find the single step where most people leave, fix that one thing first. The revenue case is what makes that priority visible to non-analytics stakeholders.",
           question:
-            "If cart-to-checkout moves from 22% to the low end of the healthy range (40%), and average order value is $65, how much additional monthly revenue does that represent, using the same top-of-funnel traffic?",
+            "If cart-to-checkout moves from 22% to a practice target of 40%, estimate the added monthly orders and revenue using the following stage\u2019s conversion rate and the $65 average order value.",
           toolName: "Google Sheets",
           where: "The same sheet, model the forecast with a before/after column.",
           procedure: [
-            "Hold add-to-cart volume constant and apply the current 22% and target 40% checkout rates",
+            "Hold cart volume constant and multiply the additional checkout starts by the 71% checkout-to-order rate",
             "Multiply the difference in checkout completions by average order value ($65)",
             "Present the forecast as a monthly revenue range, not a single overstated point estimate",
           ],
           outputSample:
-            "Add to cart volume: 28,000/month\nCurrent checkout completions (22%): 6,160  x  $65 = $400,400\nTarget checkout completions (40%): 11,200  x  $65 = $728,000\nForecasted monthly lift: ~$327,600",
+            "Cart starts: 28,000 per month\nAdditional checkout starts: 28,000 \u00d7 (40% \u2212 22%) = 5,040\nEstimated additional orders: 5,040 \u00d7 71% \u2248 3,578\nEstimated additional revenue: approximately $232,596",
           healthy:
             "The forecast ships as a range with the calculation shown, so finance can sanity-check the assumption instead of taking the number on faith.",
           unhealthy:
-            "The team presents a single flashy number ($327,600/month!) with no visible math, and it gets torn apart in the first roadmap review.",
+            "The team presents the revenue estimate without explaining the stage rates, order value or assumptions behind it.",
           interpret:
             "A forecast is only as credible as the assumptions a stakeholder can see and challenge.",
           soWhat: [
@@ -4078,7 +4078,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Using GA4's built-in predictive metrics as a free starting point",
           lessonAnchor: "step-1-use-what-you-already-have",
           theoryRecap:
-            "The lesson notes GA4 activates free predictive metrics, including churn probability, automatically once a property has at least 1,000 returning users who triggered the conversion event in the past 28 days.",
+            "GA4 predictive eligibility requires sufficient examples both with and without the outcome, eligible event data and sustained model quality.",
           question:
             "GA4's churn-probability export for the same 20 customers flags 7 as high risk. The rule-based score flags 9. Comparing both to actual 30-day outcomes, which one should the team operate on this week?",
           toolName: "Google Sheets",

@@ -6,12 +6,11 @@ export const lessonMeta = {
 
 # PMM Org Models: Centralized, Embedded, and Hybrid
 
-By 2026, 47.2% of companies describe themselves as product-first organizations, up from 38.5% just two years earlier, and that shift is forcing product marketing teams to question whether their org structure is built to keep up.
+A team can make product marketers available to one product area or share their time across a portfolio. The choice affects who sets priorities and who maintains a consistent message.
 
 ## Quick Summary
 
 - Three models dominate PMM org design: centralized, embedded, and hybrid, each solves a different bottleneck.
-- The Product Marketing Alliance's 2025 report found that 44.3% of PMM teams are still just 1-2 people, making structure choices high-stakes even at small scale.
 - Centralized PMM delivers brand consistency; embedded PMM delivers launch speed; hybrid tries to buy both.
 - Teams with centralized ownership of impact tracking are 2.6x more likely to demonstrate ROI, per 2025 research.
 - No model removes the need to define what PMM owns versus product management or demand gen, structure without scope is just reorganization theater.
@@ -24,32 +23,11 @@ Think of it like choosing where to place a translator at a conference. You can p
 
 ## Why It Matters (with Data)
 
-The structure you choose has measurable downstream effects:
-
-- **47.2% of companies are now product-first** (up from 38.5% two years earlier), according to the [Product Marketing Alliance State of Product Marketing 2026](https://www.productmarketingalliance.com/state-of-product-marketing-report-2026/), creating pressure on PMM teams to be closer to the product roadmap.
-- **88.8% of PMMs work closely with product**, and 81% work closely with marketing, per the same 2025 report, meaning structural isolation from either group creates immediate friction.
-- **44.3% of PMM teams are still 1-2 people**, which means most companies are making structural decisions with very limited headcount.
-- **30.7% of companies reported increased investment in PMM in 2025**, signaling that team size and structure will keep evolving.
-- **Centralized ownership makes teams 2.6x more likely to track impact**: a critical finding for teams trying to prove PMM ROI to leadership.
-- Customer onboarding ownership jumped from 19.1% to 37.5% in 2025, per PMA data, showing that PMM scope is expanding and structure must accommodate it.
-
-The core tradeoff: centralized models protect brand coherence and make impact easier to measure. Embedded models protect product-market fit and speed. Hybrid models try to balance both, at the cost of operational complexity.
+Map which launches need product-context and which decisions benefit from a shared standard. Count review delays and cases where separate teams made duplicate assets. Use those measures to see where a change in ownership might help.
 
 ## How It Works: The Three Models
 
 ### Model 1: Centralized PMM
-
-<InAction
-  concept="A small centralized team owning brand voice across every channel"
-  companyName="Duolingo"
-  where="Global social media and brand marketing team"
-  why="Needed one consistent, recognizable brand voice across TikTok, Instagram, X, and YouTube as the app scaled internationally, not five different regional voices"
-  what="Kept brand and social under one small, centralized team of roughly 51 people with internal approval authority on two-day content cycles, instead of splitting ownership by product line or region"
-  benefit="Grew its TikTok following from 50,000 to over 10 million and helped drive monthly active users from 37 million to 116.7 million, alongside a 39% increase in click-through rate"
-  timeframe="2020-2024"
-  date="2024"
-  source="https://www.digitalnative.tech/p/how-duolingo-grew-its-tiktok-to-66m"
-/>
 
 All product marketers report into a single Head of PMM, who reports to the CMO or CPO. Product teams submit requests through a shared services model.
 
@@ -101,17 +79,7 @@ Centralized models break down past three or four distinct product lines. At that
 
 ### Model 2: Embedded PMM
 
-<InAction
-  concept="Mirroring the PMM team's structure to the product team's structure"
-  companyName="Intercom"
-  where="Product marketing team, embedded by product area"
-  why="Wanted PMMs with deep, roadmap-level product context instead of generalist marketers disconnected from what was actually shipping"
-  what="Structured each PMM to own a specific part of the product and partner directly with two to three Product Managers in that area, involved from early development through launch and beyond"
-  benefit="Positioned as a direct answer to an industry-wide gap the Product Marketing Alliance also documented: only 4% of PMMs believe other teams understand their role"
-  timeframe="Ongoing structure, described in 2024"
-  date="2024"
-  source="https://www.intercom.com/blog/product-marketing-at-intercom/"
-/>
+[Intercom’s account](https://www.intercom.com/blog/product-marketing-at-intercom/) describes product marketers aligned with specific parts of the product and partnered with two or three product managers working in those areas. It describes collaboration without establishing their reporting line.
 
 Each PMM reports into a product group or business unit leader, not a central marketing head. They sit in sprint planning, join roadmap reviews, and align their OKRs with the product squad's goals.
 
@@ -155,65 +123,30 @@ A small central team owns positioning standards, [competitive intelligence](/lea
 
 ## Decision Framework
 
-Use this flowchart to identify the right starting point for your team:
+Identify the most important source of delay or inconsistency. Then test the design on one launch.
 
 <VerticalFlow
   title="Choosing a product marketing team model"
   icon="Users"
   nodes={{
-    "Q1": "How many distinct product lines?",
-    "Q2": "Brand consistency or launch speed more critical?",
-    "Q3": "Do you have 3+ PMMs?",
-    "Q4": "Do you have a dotted-line manager for PMMs?",
-    "C": "Centralized Model",
-    "E": "Embedded Model",
-    "H": "Hybrid Model",
-    "ER": "Embedded + Guild (no mgmt layer)"
+    "A": "Where does work get stuck?",
+    "B": "Test shared review and assignment",
+    "C": "Test a dedicated product partner",
+    "D": "Assign shared standards and local decision rights",
+    "E": "Review the next launch"
   }}
-  decisions={["Q1","Q2","Q3","Q4"]}
-  edges={[
-    ["Q1","C","1 to 2 lines"],
-    ["Q1","Q2","3 or more lines"],
-    ["Q2","Q3","Brand consistency"],
-    ["Q2","Q4","Launch speed"],
-    ["Q3","H","Yes"],
-    ["Q3","C","No"],
-    ["Q4","H","Yes"],
-    ["Q4","ER","No"]
-  ]}
+  edges={[[ "A","B","Duplicate standards" ],[ "A","C","Product context missing" ],[ "A","D","Both matter" ],[ "B","E" ],[ "C","E" ],[ "D","E" ]]}
 />
-
-Start with the number of product lines. One or two: centralize. Three or more: ask whether brand or speed is the bigger risk. If brand consistency wins and you have three-plus PMMs, go hybrid. If launch speed wins but you lack the management layer for hybrid, go embedded with a formal PMM guild to preserve standards.
-
----
 
 ## Real Company Examples
 
-### Atlassian: Hybrid at Scale (2024-2025)
+### Worked example: shared launch standards
 
-Atlassian runs one of the clearest hybrid PMM models in the industry. Their central PMM team, housed under the CMO, owns the company-wide brand positioning framework, the global competitive intelligence program, and the GTM launch playbook that governs how all products go to market.
+Suppose two separate products sell into the same buying team. A central PMM can own the common [messaging hierarchy](/learn/product-marketing/messaging-hierarchy), while a product partner checks feature details with each team. Agree on which changes require central approval.
 
-Each major product line, Jira, Confluence, Trello, Loom, and the platform team, has at least one dedicated PMM who attends product planning and owns launch execution for that line. Those embedded PMMs report to product area leads for day-to-day work but maintain a dotted-line to central PMM leadership for career development and craft standards.
+### Worked example: product-specific launches
 
-The result: Atlassian can ship Jira-specific features with tight product-sales alignment while maintaining consistent "teamwork" brand messaging across all products. As of 2026, Atlassian's portfolio spans 10+ products, which makes the hybrid model essential, a purely centralized team would be overwhelmed; a purely embedded model would produce 10 different brand voices.
-
-<Callout type="example">
-Atlassian's central PMM team runs a quarterly "messaging sync" where all embedded PMMs present their current positioning. This catches brand drift early and surfaces cross-product bundling opportunities before the sales team asks for them.
-</Callout>
-
-### Google: Decentralized Embedded PMM
-
-Google runs largely embedded product marketing across its portfolio. Gmail, Google Drive, Google Workspace, Google Analytics, and Google Cloud each have their own PMM organizations that report through their respective product leadership chains, not through a single central marketing head.
-
-This works for Google because each product line has massive, distinct user bases with completely different buyer journeys (consumer vs. enterprise vs. developer). Forcing a central team to serve all of them would be structurally impossible at Google's scale.
-
-The tradeoff is visible: Google's [product messaging](/learn/product-marketing/messaging-hierarchy) is noticeably inconsistent across its portfolio. Google Drive and Google One have overlapping positioning. Google Analytics 4 launched with messaging that confused existing GA Universal users. These are the predictable costs of an embedded-only model without a strong central brand governance layer.
-
-<Callout type="example">
-Google's embedded model is a reminder that decentralization solves scale problems but creates brand coherence problems. Without a central team setting messaging guardrails, each product line optimizes for its own segment at the expense of the overall product ecosystem narrative.
-</Callout>
-
----
+Suppose an analytics product and a consumer mobile application have independent release cycles. Dedicated PMMs can plan alongside their product teams, while a short shared review keeps terminology consistent where the two products appear together.
 
 ## Common Mistakes
 
@@ -221,24 +154,33 @@ Google's embedded model is a reminder that decentralization solves scale problem
 
 **Restructuring mid-launch cycle.** Moving from centralized to hybrid mid-year disrupts launches already in flight. Plan structural changes to land at the start of a new planning cycle, not in the middle of Q3 when the team is heads-down on a major release.
 
-**Letting reporting lines substitute for scope clarity.** No org model removes the need to define what PMM owns versus what product management or demand gen owns. Write a RACI before restructuring. The single biggest source of PMM frustration in 2025, per Pragmatic Institute data, is unclear role boundaries, not the org model itself.
+**Letting reporting lines substitute for scope clarity.** No org model removes the need to define what PMM owns versus what product management or demand gen owns. Write a RACI before restructuring. Record which person approves launches, owns enablement and mentors the PMM.
 
-**Running hybrid without operational discipline.** Hybrid is the most common recommendation, but it is also the most common model to fail in execution. The central team must resist becoming an approval bottleneck. If every embedded PMM email, deck, or one-pager needs central review, the model collapses into slow centralization.
+**Running hybrid without operational discipline.** A hybrid model needs a clear owner for approvals. The central team must resist becoming an approval bottleneck. If every embedded PMM email, deck, or one-pager needs central review, the model collapses into slow centralization.
 
-**Ignoring career development in embedded models.** Embedded PMMs who report entirely to product managers lose access to PMM mentorship, craft development, and promotion advocacy. Without a guild or dotted-line to a PMM leader, attrition in embedded structures runs higher than in centralized ones.
+**Ignoring career development in embedded models.** Embedded PMMs who report entirely to product managers lose access to PMM mentorship, craft development, and promotion advocacy. Agree on who provides feedback and mentorship.
 
 ---
 
 ## Key Takeaways
 
-- Centralized PMM: best for brand consistency, worst for launch speed, choose it when you have one or two products and a small team.
-- Embedded PMM: best for roadmap alignment, worst for brand coherence, choose it when launch speed is the primary competitive advantage.
-- Hybrid PMM: most scalable, most operationally complex, only viable with three-plus PMMs and clear dotted-line management.
-- 47.2% of companies are product-first in 2026, which means PMM needs to be closer to the product org than ever before.
-- Structure without scope is just reorganization. Always define the RACI before changing reporting lines.
-- The PMM guild is the essential infrastructure for any embedded or hybrid model, it is what prevents brand drift and skill stagnation.
+- Centralized teams can share standards and workload. Embedded roles have a consistent product area.
+- Hybrid designs need clear boundaries between shared decisions and local execution.
+- Test the new ownership arrangement on one launch and review delays, duplication and handoffs.
 
----
+## Frequently Asked Questions
+
+### What is a centralized PMM team?
+
+A shared team assigns work and maintains product marketing practices across several products or launches.
+
+### What makes a PMM embedded?
+
+The PMM works closely with a particular product area and its regular planning. Formal reporting arrangements can vary.
+
+### What should a hybrid model specify?
+
+Define who owns shared standards, who approves product-specific changes and how priorities get resolved.
 
 <ResourceList resources={[
   { title: "State of Product Marketing Report 2026 - Product Marketing Alliance", url: "https://www.productmarketingalliance.com/state-of-product-marketing-report-2026/", type: "article", free: true },

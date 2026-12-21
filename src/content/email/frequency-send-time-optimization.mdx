@@ -46,14 +46,12 @@ Momentum check: frequency has a ceiling, and the ceiling is measurable. The next
 
 ## Fixed Best Times vs. Per-Subscriber AI Optimization
 
-For a decade, "best time to send" meant a generic answer like Tuesday at 10am, based on aggregate [open-rate](/learn/email/email-analytics) studies across thousands of accounts.
-
-That answer still isn't wrong, it's just averaged away the thing that matters: your list is not the average list. A B2B SaaS audience checks email between meetings; a consumer fashion list checks it on the couch after dinner. A single fixed time optimizes for the middle of your list and underserves both ends.
+A benchmark send time averages the behavior of a group of accounts. Treat that time as a possible test window, then compare it with another option using your own audience.
 
 **Two levels of send-time tooling exist today:**
 
 1. **Campaign timing.** [Mailchimp’s Send Time Optimization](https://mailchimp.com/help/use-send-time-optimization/) estimates when contacts are likely to open a campaign within a 24-hour window.
-2. **Individual timing.** Some tools schedule separately for each person based on previous engagement. Check how the tool treats new subscribers with little history.
+2. **Individual timing.** [Klaviyo’s personalized send time](https://www.klaviyo.com/blog/personalized-send-time-optimization) describes estimating a send time for each recipient within a chosen window using engagement history. Check how the tool handles people with little history.
 
 <Callout type="info">
 For a new list, test two plausible times while keeping the offer fixed. Check the tool’s eligibility requirements before enabling automated timing.
@@ -68,7 +66,7 @@ For a new list, test two plausible times while keeping the offer fixed. Check th
     "C": "Fixed best-time send\nIndustry benchmark or A/B test",
     "D": "Time-sensitive content?\nFlash sale, live event",
     "E": "Per-subscriber AI\nsend-time optimization",
-    "F": "Track opens, clicks\nover 4+ sends",
+    "F": "Compare orders, complaints and opt-outs",
     "G": "Refine and repeat"
   }}
   decisions={["B","D"]}
@@ -98,7 +96,7 @@ Benchmarks tell you where other lists land. They do not tell you where yours doe
 
 **Step 3, Check for harm.** Compare complaints and opt-outs alongside the additional gross profit. Pause if the test exceeds a preset complaint limit.
 
-**Step 4, Back off one notch and lock it in.** If twice-weekly triggered a complaint spike, weekly is your ceiling for now. Revisit the test in 3 to 6 months, ceilings shift as your list grows and your content improves.
+**Step 4, Choose the schedule supported by the test.** If twice-weekly sends exceed the complaint threshold, keep the weekly schedule while you investigate the causes. Retest after a meaningful change in the list or campaign.
 
 <Callout type="tip">
 **Segment before you scale frequency.** The engagement-tier segments from the segmentation lesson (active, cold, lapsed) are the natural place to apply different ceilings. Your active segment can often absorb twice-weekly sends happily. Sending that same frequency to your cold segment is exactly how you manufacture the spam complaints this framework is trying to catch.
@@ -114,6 +112,20 @@ Keep the offer and subject line constant when you [test two sending schedules](/
 - Define complaint limits before increasing frequency.
 - A fixed schedule may be preferable when an offer expires quickly.
 - Compare the original and revised schedules over the same period with the same offer.
+
+## Frequently Asked Questions
+
+### Is there a universal best time to send?
+
+Use any benchmark as a test window. Compare results for a similar audience and offer using your own data.
+
+### What measures belong in a frequency test?
+
+Compare orders and gross profit with opt-outs and complaints over a common period.
+
+### How does personalized timing differ from campaign timing?
+
+Personalized timing schedules separately for each recipient. Campaign timing uses a shared time for the selected campaign or group.
 
 <ResourceList resources={[
   { title: "Email Cadence and Frequency (MailerLite)", url: "https://www.mailerlite.com/blog/email-cadence-and-frequency-best-practices", type: "article", free: true },

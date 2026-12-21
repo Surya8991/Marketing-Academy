@@ -1483,7 +1483,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "The Few-Shot Prompt & Example Grounding",
           lessonAnchor: "4-the-few-shot-prompt",
           theoryRecap:
-            "Stanford NLP research (2024) shows that few-shot prompting (providing 2-3 concrete exemplars) improves output quality by 30-50% compared to zero-shot instructions.",
+            "A few examples can clarify desired tone or structure. Compare the output from the example-based prompt with the same prompt without examples using the same briefs.",
           question:
             "What exact task instructions and few-shot examples will demonstrate the target structure and tone?",
           toolName: "ChatGPT",
@@ -6858,7 +6858,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "The testimonial is presented as a real customer quote with a name and location but was AI-synthesized from aggregated feedback themes, with no AI disclosure, this is precisely what the FTC's 2026 rules prohibit: AI-generated testimonials must be labeled as such even if the underlying sentiment reflects real feedback.",
               severity: "critical",
               whyItMatters:
-                "Penalties run up to $53,088 per violation, and each undisclosed ad impression can count as a separate violation, a single campaign could carry significant exposure.",
+                "Assess the disclosure rule and the actual placement. Do not infer a civil penalty from the impression count.",
               lessonRef: "stage-4-disclosure",
               owner: "developer",
             },

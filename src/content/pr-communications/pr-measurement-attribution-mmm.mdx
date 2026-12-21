@@ -4,40 +4,40 @@ export const lessonMeta = {
   summary: "How media mix modeling and multi-touch attribution are starting to tie earned coverage to pipeline, going beyond share-of-voice and sentiment scores.",
 };
 
-For a decade, PR measurement meant counting clips, tallying [share-of-voice](/learn/pr-communications/measuring-pr-impact), and slapping an 'ad value equivalency' number on a slide. Finance teams never trusted that number, and they were right not to.
+Start by deciding what your PR report needs to show. [Share of voice](/learn/pr-communications/measuring-pr-impact) tracks the coverage mix, while pipeline tracks qualified opportunities.
 
-Today, a real shift is underway: PR teams are borrowing measurement tools from performance marketing to show earned media's actual business impact. It is not perfect yet, but it is far more honest than the old scorecard.
+Use attribution for observed interactions and modeling for aggregate patterns. Check what comparison could isolate the effect of coverage.
 
 ## Why the old metrics stopped working
 
 Share-of-voice tells you how loud you are compared to competitors. Sentiment tells you whether coverage felt positive or negative. Neither tells a CFO whether a *Forbes* feature moved a single deal forward.
 
-Progressive brands are now running multi-touch attribution (MTA), a method that assigns partial credit to every touchpoint a buyer interacts with before converting, and applying it to PR. When a prospect reads a press hit, then later searches the brand name and fills out a demo form, MTA can register that earned mention as an assisted touch instead of ignoring it entirely.
+Multi-touch attribution (MTA) assigns credit among observed interactions before conversion. If someone follows a trackable link from an article, that visit can appear in the journey.
 
-[AMEC's Barcelona Principles 4.0](https://amecorg.com/wp-content/uploads/2025/06/Barcelona-Principles-V4.0-eBook-Finalv-compressed.pdf) recommend reporting outputs, outcomes and impact and reject advertising value equivalents. Track published pieces separately from audience behaviour and business results.
+[AMEC’s Barcelona Principles 4.0](https://amecorg.com/wp-content/uploads/2025/06/AMEC-Barcelona-Principles-4.0-Launch-Presentation-FinalV.pdf#page=7) recommend reporting outputs, outcomes and impact and reject advertising value equivalents.
 
 <Callout type="info">
-A robust [earned media](/learn/pr-communications/earned-owned-paid-media) effort routinely lifts SEO rankings, branded search volume, and inbound lead flow, all of which can be tracked in existing marketing analytics stacks without any new PR-specific tooling.
+Track coverage, branded search and inbound leads separately. Use the dates to inspect whether changes coincide and what else was running.
 </Callout>
 
 ## Where MTA breaks down for PR
 
-MTA works best when every touch is trackable: clicks, form fills, pixel fires. PR's biggest wins rarely look like that.
+MTA depends on which interactions you can observe.
 
-A founder profile in a trade publication, an executive quote in a market roundup, or a sponsorship mention on a podcast, none of these generate a clickable link a marketer can tag. For B2B brands especially, this class of coverage does not produce trackable clicks, so MTA misses it almost entirely, even though it may be shaping how a buying committee perceives the company.
+A podcast listener might later search for the brand without visiting a tagged link. The search may be visible in aggregate while the earlier exposure is missing from the journey.
 
-This is exactly the gap media mix modeling (MMM) was built to fill.
+Use aggregate data to study where some of those visits or conversions might have come from.
 
 ## What media mix modeling adds
 
-MMM is a statistical technique, originally built for TV and offline ad spend, that estimates the relationship between marketing investment and downstream outcomes like revenue, without needing individual-level tracking. It looks at PR volume and timing across weeks or months, then measures whether pipeline or revenue moved in step.
+Media mix modeling (MMM) estimates relationships between activities and outcomes in aggregate data. Google’s [Meridian documentation](https://developers.google.com/meridian/docs/causal-inference/about-mmm-causal-inference-methodology) explains that interpreting observational estimates causally depends on assumptions.
 
 Add weekly coverage measures alongside spend, seasonality and major launches. If PR and advertising always rise together, the model may struggle to separate their effects.
 
 A hybrid approach uses MTA for observable customer journeys, MMM for market-level patterns and experiments to test specific causal claims.
 
 <Callout type="tip">
-Geo holdouts, delaying or withholding a PR push in one region while running it in another, are the closest thing PR has to an A/B test. If pipeline moves faster in the region that got coverage, that is causal evidence, not correlation.
+A geographic holdout can compare matched or randomized markets with and without a PR push. Check prior trends and possible spillover into the comparison markets before treating the difference as causal.
 </Callout>
 
 ## A worked example: reading a branded-search lift
@@ -45,16 +45,16 @@ Geo holdouts, delaying or withholding a PR push in one region while running it i
 <Callout type="example">
 Suppose a software company earns six trade articles and two podcast mentions. Weekly branded searches rise from a baseline of 4,200 to 6,100 in the busiest week, an increase of about 45%.
 
-In this example, pipeline from organic and direct channels also rises 31% over the prior 60 days. Compare equal time windows and investigate seasonality and concurrent campaigns before attributing the change to PR.
+Suppose pipeline from organic and direct channels is also up 31% versus the preceding 60-day period. Check seasonality and concurrent campaigns before attributing the change to PR.
 </Callout>
 
 ## What this means for your PR reporting
 
 You do not need a data science team to start moving in this direction. Three practical steps get you most of the way there.
 
-- **Tag everything trackable.** UTM-tag every link in every press kit, guest byline, and executive quote you place, so MTA tools can at least see the digital portion of the journey.
-- **Track branded search and direct traffic around coverage dates.** A spike in branded search the week a major feature runs is a leading indicator MMM-style analysis can pick up even without perfect attribution.
-- **Partner with marketing ops, not just comms.** MMM and MTA already live inside most marketing analytics stacks; PR's job is to feed them clean, dated coverage data, not to build new infrastructure from scratch.
+- **Tag links you control.** Record placement and date even when the publisher cannot use a tagged link.
+- **Track branded search and direct traffic.** Compare coverage dates with earlier trends and concurrent activity.
+- **Partner with marketing operations.** Identify which journey data and market-level data your company actually has.
 
 The goal is not a perfect number. It is a defensible one, something you can bring into a pipeline review without getting laughed out of the room.
 
@@ -62,9 +62,23 @@ The goal is not a perfect number. It is a defensible one, something you can brin
 
 - **Claiming causation from a single coincidental spike.** One good week of pipeline after a placement is not evidence; look for the pattern across multiple coverage windows before drawing conclusions.
 - **Ignoring confounding campaigns running at the same time.** If a paid campaign or product launch overlaps your PR push, any lift could belong to either, and a finance team will find the overlap even if you don't mention it.
-- **Reintroducing ad value equivalency as a bridge metric.** AVE was already discredited before MTA and MMM existed; using it to "translate" PR into dollars undoes the credibility this whole shift is trying to build.
-- **Reporting MMM results with false precision.** MMM produces a statistical range and a confidence interval, not a single exact number, and presenting it as exact invites the same distrust the old metrics earned.
-- **Waiting for a perfect model before reporting anything.** A directionally honest, caveated correlation shared quarterly builds more trust over time than a perfect model that never ships.
+- **Using ad value equivalency.** AMEC recommends measuring communication outcomes and impact.
+- **Reporting estimates with false precision.** Give model assumptions and uncertainty alongside estimates.
+- **Waiting for a perfect model.** Share observed results and specify what comparison these observations support.
+
+## Frequently Asked Questions
+
+### What does MTA measure?
+
+It allocates credit among observed interactions in a conversion journey. Other exposures can be missing.
+
+### What does MMM add?
+
+It uses aggregate data to estimate relationships between activities and business outcomes under stated assumptions.
+
+### How can a geo holdout test PR impact?
+
+Compare appropriate markets with and without the activity. Check prior trends, assignment and whether exposure overlaps.
 
 <ResourceList resources={[
   { title: "Measuring PR ROI: Advanced Attribution Models", url: "https://www.agilitypr.com/pr-news/measurement-data-analysis/measuring-pr-roi-advanced-attribution-models-for-earned-media-and-brand-visibility/", type: "article", free: true },

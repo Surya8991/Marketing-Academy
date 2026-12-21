@@ -6,11 +6,11 @@ export const lessonMeta = {
 
 # AI Marketing Tools Overview
 
-The AI marketing stack exploded from a handful of writing assistants in 2023 to a sprawling, overlapping ecosystem by 2026. If you are a marketer trying to decide what to actually adopt, the problem is not finding tools, it is mapping them to jobs. This lesson gives you a category map and the criteria for picking inside each category.
+Choose an AI tool by the marketing job you want it to do. A tool that drafts a brief may need different inputs and checks from one that updates a lead record.
 
 ## What It Actually Is
 
-"AI marketing tools" is a loose label for software that uses generative models (LLMs, diffusion models, speech models) to do work a marketer used to do manually: drafting an email, producing a hero image, cutting a video, summarizing customer interviews, or routing a lead. Example: instead of briefing a designer for a 30-second product ad, you describe the scene in Runway or LTX Studio and get a draft clip in minutes.
+AI marketing tools use models to draft or transform material, analyze inputs or support workflow decisions. For example, a marketer could use a text or image prompt to produce a draft video clip for review.
 
 ## Why It Matters (with data)
 
@@ -20,17 +20,13 @@ The AI marketing stack exploded from a handful of writing assistants in 2023 to 
   where="Sandler's sales and marketing teams, running email campaigns and landing pages"
   why="Generic, unpersonalized email and landing page content was producing weak engagement and a slow sales cycle"
   what="The team used HubSpot's Breeze AI Assistant to personalize email content and landing page copy at scale instead of hand-writing every variant"
-  benefit="Email click-through rates rose 25%, sales-qualified leads quadrupled, landing page engagement time grew from under a minute to 3-4 minutes, and the sales cycle shortened from 90 days to 45"
-  timeframe="Reported in HubSpot's published case study"
-  date="2025"
+  benefit="HubSpot reports that sales-qualified leads quadrupled and the typical sales cycle fell from 90 to 45 days"
+  timeframe="Vendor case study"
+  date="Undated case study"
   source="https://www.hubspot.com/case-studies/sandler"
 />
 
-The adoption curve is no longer optional. HubSpot's [2026 State of Marketing Report](https://www.hubspot.com/state-of-marketing) puts daily AI use among marketers worldwide at 78%, with adoption highest in e-commerce (87%) and B2B SaaS (82%). 61% of marketers say AI is driving the biggest disruption to the profession in 20 years.
-
-The money is following the behavior. [Statista](https://www.statista.com/topics/5017/ai-use-in-marketing/) projects AI-in-marketing revenue at roughly $47B in 2025, scaling past $107B by 2028. ChatGPT leads tool usage at 90%, Google Gemini at 51%, and Claude at 33%.
-
-The barriers are real too: 40% of marketers cite data privacy as their top blocker, and 38% cite a lack of in-house expertise. Picking tools without a governance plan is the fastest way to end up on a security review.
+Use a vendor case to identify workflows to test with your own team. Track how long it takes to go from the initial brief to a draft that survives review, and record where quality improves or declines.
 
 ## How It Works / The Playbook
 
@@ -39,42 +35,54 @@ The barriers are real too: 40% of marketers cite data privacy as their top block
   companyName="Slate"
   where="Slate, a digital publishing platform's advertiser-sales and marketing team"
   why="The team needed to find qualified advertiser prospects and route them into their CRM without a person manually searching, formatting, and re-entering leads all day"
-  what="They built a Zapier AI Agent that searches the web for prospects matching their target advertiser personas, organizes them in Google Sheets, and automatically routes qualifying contacts into their CRM for immediate follow-up"
-  benefit="Generated over 2,000 qualified leads in one month and saved 100+ hours of manual prospecting work, with the team still working through the pipeline months later"
-  timeframe="One month to generate the initial 2,000+ leads"
-  date="2025"
+  what="Zapier describes a lead prospecting workflow that identifies and formats records for Slate's CRM"
+  benefit="Slate's marketing leader reports more than 2,000 leads generated in one month"
+  timeframe="One month for the reported lead count"
+  date="Undated case study"
   source="https://zapier.com/customer-stories/slate-magazine"
 />
 
-Think in five categories. Pick one tool per category, learn it deeply, then expand.
+Start with five categories and evaluate the one that matches your current workload.
 
-1. **Writing and copy.** ChatGPT, Claude, and Gemini for general drafting. Jasper ($49-125/mo) for brand-voice-trained marketing copy at scale. Use these for briefs, ad variants, email sequences, and SEO outlines.
-2. **Images and design.** Midjourney and Adobe Firefly (bundled with Creative Cloud at $55/mo) for production-grade visuals. Canva's Magic Studio ($13/mo Pro) for templated social assets that non-designers can ship.
-3. **Video.** Runway, LTX Studio (free to $100/mo Pro), Synthesia for avatar-led explainers, and Creatify for one-image-to-ad workflows. VEED handles AI subtitles and clean-audio post-production.
-4. **Research and analysis.** Perplexity and Claude for competitive teardowns and SERP research. NotebookLM for synthesizing customer interview transcripts. ChatGPT's Deep Research for multi-source briefs.
-5. **Automation and orchestration.** Zapier AI Actions, Make, and n8n to chain LLM calls into CRM updates, lead scoring, and content workflows. HubSpot Breeze and Salesforce Agentforce embed agents inside the CRM itself.
-
-Rule of thumb: start with one tool in writing plus one in automation. That covers 70% of weekly time savings before you touch image or video.
+1. **Writing and copy.** Draft an email or brief from the same source material and compare the editing work with your current process.
+2. **Images and design.** Try a product concept or a variation for a particular placement. Check brand assets, product details and export options.
+3. **Video.** Try turning a storyboard into a rough cut or check caption accuracy on a sample clip.
+4. **Research and analysis.** Ask for a summary of public source material and check each consequential claim against the source.
+5. **Automation and orchestration.** Try connecting a low-risk input to a known output. Test what happens if the input is incomplete or a step fails.
 
 <Callout type="example">
-Coca-Cola's 2024 "Create Real Magic" campaign used a custom GPT-4 plus DALL-E pipeline that let consumers generate branded holiday artwork. The platform produced over 120,000 user submissions in the first month and was cited by Coca-Cola's CMO as a template for future creative workflows. Source: [Coca-Cola newsroom](https://www.coca-colacompany.com/media-center/coca-cola-invites-digital-artists-to-create-real-magic-using-new-ai-platform).
+[Coca-Cola announced Create Real Magic in 2023](https://www.coca-colacompany.com/media-center/coca-cola-invites-digital-artists-to-create-real-magic-using-new-ai-platform). It combined GPT-4 and DALL-E and gave creators access to assets from the brand archive. When testing a tool for creative work, decide which assets it may use and who will review the results.
 </Callout>
 
 ## Common Mistakes
 
-- **Buying a tool before defining the job.** Teams subscribe to Jasper, Writer, and Copy.ai simultaneously and use none of them past month two. Pick the job, then the tool.
-- **Ignoring data residency and PII.** Pasting customer lists into a consumer ChatGPT account is the #1 reason 40% of marketers list privacy as a blocker. Use enterprise tiers with zero-retention agreements.
-- **Skipping the human review layer.** Brands that publish unedited AI output get caught (Sports Illustrated's fake-author scandal in 2023 is the cautionary tale). Treat AI as a first-draft engine, not a publisher.
-- **Tool sprawl without integration.** Five disconnected AI tools beat zero, but one tool wired into your CRM beats five disconnected ones. Automation is where ROI compounds.
+- **Buying before defining the job.** Test a representative task and compare the finished result with your current workflow.
+- **Using unapproved inputs.** Check how the tool stores and uses prompts and uploaded files, and use only approved material.
+- **Skipping review.** Check claims, assets and permissions before publishing.
+- **Leaving the workflow untested.** Try retries and handoffs on test records before connecting a live system.
 
 If you’re replacing an existing tool, compare it with [tools built around AI from the start](/learn/tools/ai-native-tools) on one real task.
 
 ## Key Takeaways
 
 - AI marketing tools cluster into five jobs: writing, image, video, research, automation. Map tools to jobs, not the other way around.
-- 78% of marketers now use AI daily, and the market is on track to roughly double again by 2028. Falling behind has a real cost.
-- Start with one writing tool and one automation tool. Add image, video, and research as specific campaigns demand them.
+- Track accuracy, review time and rework during a small trial.
+- Add tools as specific jobs justify them.
 - Privacy, governance, and editorial review are not optional. Build them in before scaling adoption.
+
+## Frequently Asked Questions
+
+### How should I pick a first AI tool?
+
+Choose one real job, run a small trial with approved inputs and compare the finished work and review time with your current process.
+
+### What should I verify before an automation writes to a CRM?
+
+Test incomplete records, duplicate events and failed steps. Check which changes need review before they reach the live system.
+
+### How can I tell if a drafting tool saves time?
+
+Measure time to a usable result, including prompting, fact-checking, editing and approvals.
 
 <ResourceList resources={[
   { title: "CoSchedule 2025 State of AI in Marketing", url: "https://coschedule.com/ai-marketing-statistics", type: "article", free: true },

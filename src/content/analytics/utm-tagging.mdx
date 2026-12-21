@@ -6,15 +6,13 @@ export const lessonMeta = {
 
 # UTM Tagging
 
-Every marketing report you read starts with someone deciding what to call a link. If that someone is sloppy, your dashboard becomes fiction. UTM parameters are the five small tags you add to a URL so analytics tools can tell where a click came from. This lesson is the difference between trusted [attribution](/learn/analytics/attribution) (knowing which campaign drove revenue) and a quarterly review full of "Unassigned" traffic.
+UTM parameters add campaign information to a URL. In reports, the tags help you compare visits associated with different messages, placements or sources.
 
 ## Quick Summary
 
-- UTM parameters are five text tags added to the end of any URL to track traffic sources.
-- Only 44% of marketers use them consistently, meaning most teams make budget decisions on bad data (HubSpot, 2025).
-- All five parameters are case-sensitive: `facebook` and `Facebook` appear as two separate sources in GA4.
-- Never add UTM tags to links inside your own website, it erases the original campaign attribution.
-- Teams that standardize a UTM naming convention see roughly 29% better attribution accuracy.
+- Use a common vocabulary for source, medium and campaign.
+- Values are case sensitive in GA4.
+- Use events or link identifiers for navigation inside your own site.
 
 ---
 
@@ -34,11 +32,7 @@ Everything after the `?` is the tracking data. The five parameters, in order of 
 4. `utm_content`, which version of an ad or link was clicked: `carousel-v2`, `header-cta`
 5. `utm_term`, the paid keyword (used mainly for paid search ads)
 
-Parameters 1, 2, and 3 (source, medium, campaign) are the core three. GA4 requires all three to be present together. If you send only one or two, GA4 ignores them all and labels the visit "Unassigned."
-
-<Callout type="info">
-UTM stands for "Urchin Tracking Module." Urchin was the analytics company Google acquired in 2005 to build what became Google Analytics. The name stuck. You do not need to remember this, just know that UTM tags work across nearly every analytics platform, not just Google.
-</Callout>
+[GA4’s campaign tagging guide](https://support.google.com/analytics/answer/10917952) recommends setting all relevant parameters, especially source, medium, campaign, ID and source platform. Missing fields can appear as “(not set)” in reports.
 
 ---
 
@@ -72,11 +66,9 @@ Here is what happens from the moment someone clicks a UTM-tagged link to when it
 
 ## Why This Matters (Real Numbers)
 
-**The adoption gap is huge.** Only 44% of marketers consistently use UTM parameters across all campaigns, according to HubSpot's 2025 State of Marketing report. That means more than half of marketing teams are making budget and strategy decisions without accurate attribution data.
+Suppose one team tags a campaign with source “Facebook” and another uses “facebook.” GA4 treats those as distinct values. If the two rows should represent one source, agree on the value before the next campaign and reconcile the historical rows in your report.
 
-**The revenue impact is real.** Marketers who use multi-touch attribution (giving credit to every touchpoint in the customer journey, enabled by consistent UTM tagging) are 15% more likely to exceed their revenue goals, according to Forrester Research in 2024.
-
-**Sloppy naming destroys data.** Northbeam analyzed UTM hygiene (cleanliness of tagging practices) across direct-to-consumer (DTC) brands. They found one supplements brand had split a single Meta campaign across 14 different `utm_source` values: `fb`, `Facebook`, `facebook`, `FB-ads`, `meta`, and more. After consolidating to one consistent lowercase value, their reported Meta-attributed revenue jumped 38% in week one. Not because sales changed, but because the data finally added up in one row instead of fourteen.
+Tags can show that a visitor arrived through a particular link. Use a controlled comparison if you need to estimate how many conversions the campaign caused.
 
 ---
 
@@ -85,7 +77,7 @@ Here is what happens from the moment someone clicks a UTM-tagged link to when it
 Use this workflow before any campaign link goes live:
 
 <Callout type="example">
-**A worked example:** You are promoting a webinar via a LinkedIn ad, an email newsletter, and a blog post.
+**A worked example:** You are promoting a webinar via a LinkedIn ad, an email newsletter and an external partner blog.
 
 <ExampleLink label="LinkedIn ad" value={"?utm_source=linkedin&utm_medium=paid-social&utm_campaign=webinar-june-2025&utm_content=image-ad-v1"} />
 
@@ -93,7 +85,7 @@ Use this workflow before any campaign link goes live:
 
 <ExampleLink label="Blog post" value={"?utm_source=blog&utm_medium=organic&utm_campaign=webinar-june-2025&utm_content=inline-link"} />
 
-Now in GA4 you can see exactly which channel drove the most signups, and which creative version performed better within each channel.
+Compare assigned campaign visits and signups by the same attribution rules. Check that each link arrives with the intended values.
 </Callout>
 
 **Step 1: Lowercase everything.**
@@ -107,18 +99,7 @@ Source is the specific platform (`facebook`, `mailchimp`, `google`). Medium is t
 
 **Step 4: Pick a shared vocabulary and stick to it.**
 Maintain a team spreadsheet with approved values for source and medium. If `email` is your medium, never let someone also use `e-mail` or `Email`. New values should require team approval.
-
-<InAction
-  concept="Pick a shared vocabulary and stick to it"
-  companyName="Altior & Co."
-  where="A $5M ARR B2B SaaS client's marketing attribution stack"
-  why="The client's CMO had been scaling ad spend for two quarters based on channel reports that were quietly wrong, because campaign naming, UTM structure, and CRM field mapping were never standardized across the team."
-  what="Altior & Co. standardized the client's campaign naming convention, UTM parameter structure, and CRM field mapping into one shared, enforced system."
-  benefit="Attribution accuracy improved by 38% within 30 days, and marketing ROI visibility improved by 85%"
-  timeframe="30 days after the standardized system went live"
-  date="2025"
-  source="https://altiorco.com/resources/blog/attribution-model-case-study"
-/>
+Test several links against the vocabulary before launch and log the expected source, medium and campaign for each one.
 
 **Step 5: Use a URL builder, not memory.**
 Build links with a tool that enforces your naming rules. Options include Google's free [Campaign URL Builder](https://ga-dev-tools.google/campaign-url-builder/), HubSpot's tracking URL tool, or CampaignTrackly for teams needing bulk link creation.
@@ -132,19 +113,17 @@ For paid media campaigns on Google Ads, LinkedIn, and Meta, you do not have to m
 **Google Ads example:**
 `?utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={adgroupid}&utm_term={keyword}`
 
-Google Ads replaces `{campaignid}`, `{keyword}`, etc., with the real values at click time. Set this once at the account level and every new ad inherits it automatically.
-
-LinkedIn and Meta have their own versions of these tokens. Check each platform's documentation for current variable names.
+See [Google's ValueTrack setup guide](https://support.google.com/google-ads/answer/6305348) for supported placeholders and test the expanded link. Google Ads auto-tagging and manual UTM parameters are distinct. Check your reporting setup before combining them.
 
 <InAction
-  concept="Auto-Tagging for Paid Ads"
+  concept="Distinguishing link tagging from attribution models"
   companyName="Omnilux"
-  where="Omnilux's Pinterest ad campaigns during the 2025 holiday season"
-  why="The brand needed reliable, granular attribution across every Pinterest ad without manually tagging each one, ahead of a competitive holiday push targeting 3x ROAS."
-  what="Northbeam automatically applied UTM parameters to every newly created Pinterest ad in the connected ad account, paired with a deterministic Clicks + Views attribution model instead of manual, ad-by-ad tagging."
-  benefit="659% lift in ROAS, a 728% increase in transactions, and a 671% lift in revenue versus a traditional clicks-only model"
-  timeframe="2025 holiday shopping season"
-  date="2025"
+  where="Pinterest reporting in a Northbeam vendor case"
+  why="The brand wanted to see how view-through attribution changed reporting"
+  what="Northbeam compared results attributed using clicks and deterministic views with a clicks-only report"
+  benefit="The vendor reported 659% higher attributed ROAS, 728% more attributed transactions and 671% higher attributed revenue in the model comparison"
+  timeframe="Case study published October 2025"
+  date="2025-10"
   source="https://www.northbeam.io/blog/how-omnilux-drove-a-659-roas-lift-on-pinterest-with-northbeams-clicks-deterministic-views"
 />
 
@@ -168,17 +147,17 @@ LinkedIn and Meta have their own versions of these tokens. Check each platform's
 ## Common Mistakes to Avoid
 
 <Callout type="warning">
-**The internal link trap.** Adding UTM parameters to links inside your own website is one of the most damaging mistakes in analytics. When someone arrives from Google (`utm_source=google`) and then clicks a UTM-tagged "Pricing" button in your navigation, GA4 starts a new session and credits it to your nav bar instead of Google. The original campaign attribution is gone. UTM tags are for external links only, links you share on social media, in emails, in ads, in partner posts.
+**Tag external campaigns and track internal actions with events.** [Google explains](https://support.google.com/analytics/answer/11242841?hl=en) that new campaign parameters during an active GA4 session can affect event attribution, while the session keeps its existing association.
 </Callout>
 
 Here are the other mistakes that quietly destroy attribution:
 
 - **Capitalizing values.** `utm_source=Facebook` and `utm_source=facebook` are two different rows in GA4. Pick lowercase and never deviate.
-- **Skipping source or medium.** GA4 requires all three of source, medium, and campaign together. Miss one and the visit goes to "Unassigned."
+- **Skipping relevant fields.** Missing values can produce “(not set)” fields and make the campaign harder to group.
 - **Using the same campaign name across years.** Always date or version it: `black-friday-2025`, not `black-friday`. Otherwise you cannot compare year-over-year data accurately.
-- **Confusing source and medium.** Source is specific (`mailchimp`). Medium is categorical (`email`). Swapping them corrupts every channel-level report.
-- **Using special characters.** Characters like `&`, `=`, and `#` have special meaning in URLs and will break your tracking. Stick to letters, numbers, and hyphens.
-- **Skipping `utm_content`.** Many teams skip it because it is optional. But it is the only way to compare two versions of an ad or two placements in the same email. Without it, A/B test data disappears.
+- **Confusing source and medium.** Source identifies a publisher or platform, and medium describes the channel type.
+- **Leaving special characters unencoded.** Use a URL builder so punctuation inside a value is encoded.
+- **Leaving variations unlabeled.** Use utm_content or another consistent identifier to distinguish versions.
 
 If different teams label the same campaign differently, agree on [rules for naming and maintaining marketing data](/learn/analytics/marketing-data-governance).
 
@@ -194,15 +173,15 @@ If different teams label the same campaign differently, agree on [rules for nami
 
 ### What is a UTM parameter?
 
-A UTM parameter is a piece of text you attach to a URL so your analytics tool, such as GA4, can record where a click came from. There are five: source, medium, campaign, content and term.
+A UTM parameter is a campaign label added to a URL. Analytics tools such as GA4 can record source, medium, campaign and other contextual values from the link.
 
 ### Which UTM parameters are required?
 
-GA4 needs source, medium and campaign together. If you send only one or two, it ignores them all and labels the visit Unassigned. Content and term are extras, with term used mainly for paid search ads.
+Google recommends including all relevant fields, especially source, medium, campaign, campaign ID and source platform. Missing fields may be displayed as not set.
 
 ### Should I use UTM tags on links inside my own website?
 
-No. A UTM tagged internal link starts a new session in GA4 and credits it to your navigation instead of the original source, so the campaign attribution is lost. Use UTM tags only on external links such as social posts, emails and ads.
+Track internal link clicks with events. In GA4, new campaign values during a session may affect event attribution without starting a new session.
 
 ### Does capitalization matter in UTM tags?
 

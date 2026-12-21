@@ -744,7 +744,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
             },
             {
               defect:
-                "The Action step is passive and frictionless-free: 'whenever you have a moment' paired with a generic '[Learn more]' link offers no compelling reason to act now.",
+                "The phrase 'whenever you have a moment' and the generic 'Learn more' link leave the reader guessing what happens next.",
               severity: "critical",
               whyItMatters:
                 "A specific call to action prepares the reader for the next step. Test the wording against the action you want the reader to take.",

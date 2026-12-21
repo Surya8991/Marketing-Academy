@@ -1,48 +1,48 @@
 export const lessonMeta = {
   title: "Abandoned Cart and Browse Flows",
   level: "Intermediate",
-  summary: "The single highest-revenue ecommerce automation: how to recover lost sales with timed email sequences for cart and browse abandonment.",
+  summary: "Set up cart and browse reminders, define exit rules, and measure incremental recovery.",
   category: "email",
   slug: "abandon-cart",
 };
 
 # Abandoned Cart and Browse Flows
 
-Imagine 100 people walking into your store, picking something off the shelf, and then 75 of them putting it back and walking out without buying. That is exactly what happens online every day. The global cart abandonment rate hit 75.38% in 2025 (Baymard Institute, via Analyzify). Abandoned cart emails are the most direct way to bring those shoppers back, and they generate more revenue per send than any other automated email type.
+[Baymard’s 2026 review](https://baymard.com/blog/cart-abandonment-rate) found a 70.22% unweighted average cart abandonment rate across 50 studies published from 2006 through 2025. Use it as context. Measure your own store’s abandonment and build reminders for eligible shoppers.
 
 ## Quick Summary
 
-- About 75% of shoppers who add items to a cart never complete the purchase, abandoned cart emails win back a portion of that revenue at zero extra acquisition cost
+- Email reminders can invite eligible shoppers to return. Compare recovered orders with a holdout to measure what the reminders add.
 - Three-email sequences generate 6.5x more revenue than single-email flows (Klaviyo 2024 benchmark data)
 - Send the first email within 30-60 minutes of abandonment; every hour of delay costs conversions
 - Never offer a discount in Email 1, it trains shoppers to abandon carts on purpose to get the coupon
-- Browse abandonment flows reach the 95% of visitors who showed interest but never added anything to cart
+- Browse reminders follow a product view by an eligible contact. Exit when a cart or purchase takes priority.
 
-## Why Abandoned Cart Emails Are the Highest-ROI Email You Can Send
+## Measuring abandoned cart emails
 
-Every visitor who abandons a cart already cost you money. You paid for the ad click, the SEO ranking, or the social post that brought them to your site. The acquisition cost (the money spent getting a visitor to your store) is already spent. A recovery email turns that sunk cost into actual revenue.
+Use delivery, click, order, and revenue measures with explicit denominators. Report opt-outs and margins as well.
 
-The numbers back this up. Klaviyo's 2024 benchmark report found that abandoned cart flows drive:
 
-- A placed order rate (share of emails that lead to a purchase) of 3.33%
-- Average revenue per recipient of $3.65, the highest of any automated email flow
-- High-performing brands push that figure to $28.89 per recipient
 
-Amundsen Sports (a Norwegian outdoor apparel brand) saw their abandoned cart flow account for 10.8% of total Omnisend-attributed revenue in 2025, from just 0.9% of total sends. That is a wildly efficient use of email.
+
+
+
+
+[Omnisend’s Amundsen Sports case](https://www.omnisend.com/resources/customers/amundsen/) attributes 10.8% of Omnisend revenue to its abandoned-cart email, from 0.9% of sends. These are platform-attributed shares from one retailer.
 
 <Callout type="info">
-The global cart abandonment rate in 2025 was 75.38% on average, but mobile shoppers abandon at an even higher rate of 80.2%. If a large portion of your traffic is mobile, your recovery emails need to be mobile-first in design: large product images, short copy, and a thumb-friendly CTA button.
+Test your reminder on the devices shoppers use. Make the product details and button easy to read and check that the checkout link still works.
 </Callout>
 
 ## Why Shoppers Abandon in the First Place
 
 Before writing any recovery email, understand what you are recovering from. The most common reasons shoppers bail (Baymard Institute, 2024):
 
-1. Unexpected extra costs like shipping, taxes, or fees: 48% of abandoners
-2. Having to create an account before buying: 25%
-3. Price comparison (checking if the item is cheaper elsewhere): 30%
-4. Slow or uncertain delivery times: 24%
-5. Website errors or a checkout that is too long: 22% and 17% respectively
+1. Unexpected shipping, taxes, or fees
+2. A required account
+3. Comparing products or prices
+4. Slow or uncertain delivery
+5. Errors or a long checkout
 
 Knowing this tells you what to put in your emails. Email 2 should address the top objections for your specific product. If you sell apparel, mention your return policy. If you sell electronics, highlight your warranty.
 
@@ -97,17 +97,17 @@ Most first-time abandoners were genuinely distracted (their phone rang, the meet
 
 Reinforce the purchase decision with customer reviews, star ratings, or user-generated photos. Address the most common objection for your product. Free shipping offer goes here if it is operationally possible. No percentage discount yet.
 
-Creality Store (a 3D printer retailer) achieved a 54% [open rate](/learn/email/email-analytics) and 8.25% click rate on their second cart email in 2025 by pairing a product image with a visible trust badge and a 24-hour countdown showing a 5% discount. Their approach: make the offer feel time-pressured without being aggressive.
+Use relevant, accurate product reviews to address a common concern. Check that the recipient can see the full delivery cost and return terms.
 
 ### Email 3: Urgency or Incentive (48-72 hours later)
 
-Create real scarcity ("Only 3 left in stock", only say this if it is true) or offer a one-time incentive. A 10-15% discount or free expedited shipping both work. Make the offer explicitly time-limited (expires in 24 hours). This is your final recovery attempt.
+Use a real deadline or stock limit when one applies. If you test an incentive, compare recovered orders and margin against a no-incentive group.
 
 <Callout type="warning">
-Do not offer a discount in Email 1 or Email 2. Brands that lead with discounts train their best customers to abandon carts intentionally to collect coupons. Analysis across multiple ESP (email service provider) datasets shows that leading with a discount recovers roughly the same number of carts as waiting, but at 10-15% lower margin on every recovered sale. Hold the incentive until Email 3.
+Treat an incentive as a separate test. A discount can change the margin on orders customers might have completed anyway.
 </Callout>
 
-## Browse Abandonment: Reaching the Other 95%
+## Browse Abandonment: Product-View Reminders
 
 <InAction
   concept="Browse Abandonment"
@@ -115,13 +115,13 @@ Do not offer a discount in Email 1 or Email 2. Brands that lead with discounts t
   where="Custom closet-system ecommerce brand running Klaviyo browse abandonment flows"
   why="iOS privacy changes were causing browse-abandonment events to go untracked, so shoppers who viewed products never entered the flow"
   what="Deployed Polar Analytics' Klaviyo Flows Enricher to recapture missed browse-abandonment events, especially during the launch of a new wardrobe product line with a high browse-to-no-cart rate"
-  benefit="54% increase in Browse Abandonment Flow email revenue, with 4,188 additional flow emails sent"
+  benefit="Polar Analytics reports 54% more browse-flow email revenue and 4,188 additional sends after adding its enrichment tool, during a product launch."
   timeframe="28 days"
-  date="2024"
+  date="Date unstated"
   source="https://www.polaranalytics.com/case-studies/modular-closets-browse-abandonment-revenue"
 />
 
-Only 3-5% of ecommerce visitors ever add anything to a cart. Browse abandonment flows reach the other 95% who looked at a product page but never took any action. Since these visitors gave a weaker buying signal, the tone must be softer.
+A browse reminder starts with a product view by an eligible contact and stops when a cart or purchase takes priority.
 
 **Email 1 (1-4 hours after browsing):** Reference the product or category they viewed. Keep it low-pressure. No incentive.
 
@@ -162,58 +162,72 @@ Only 3-5% of ecommerce visitors ever add anything to a cart. Browse abandonment 
 ## A Real Worked Example
 
 <Callout type="example">
-Amundsen Sports (outdoor apparel, Norway) ran their abandoned cart automation through Omnisend in 2025. Their flow accounted for 10.8% of all email-attributed revenue while representing only 0.9% of total email sends. The math: their cart emails were about 12 times more revenue-efficient per send than their broadcast (bulk) emails. Their approach included a product-focused Email 1 at 45 minutes, a user review block in Email 2 at 24 hours, and a free shipping offer in Email 3 at 72 hours, no discount code. The free shipping offer in Email 3 added the incentive without training shoppers to expect a percentage off.
+[Omnisend’s case](https://www.omnisend.com/resources/customers/amundsen/) describes an Amundsen Sports abandoned-cart email that did not include a discount. Its 10.8% revenue share divided by 0.9% send share is about 12 times the platform-wide average revenue per send. This comparison uses all sends, including the cart emails.
 </Callout>
 
 ## Technical Requirements Before You Launch
 
-<InAction
-  concept="Identity Resolution"
-  companyName="Beekman 1802"
-  where="Skincare and lifestyle ecommerce brand using Klaviyo for cart and browse abandonment flows"
-  why="A large share of returning shoppers were arriving anonymously (no cookie match, no logged-in session), so they never qualified for existing abandonment flows even though they had shopped before"
-  what="Added Tie's visitor identification layer on top of the existing Klaviyo setup to re-identify returning, previously-anonymous shoppers and route them into abandoned cart and browse abandonment flows"
-  benefit="18% more Klaviyo profiles qualified for abandonment flows, recovering $520,947 in revenue across 4,754 orders"
-  timeframe="not disclosed in the published case study"
-  date="2025"
-  source="https://hawkemedia.com/insights/tie-klaviyo/"
-/>
 
-1. **Identity resolution:** The shopper must be both cookied (tracked via browser cookie) and identified (logged in, or has submitted their email before). Anonymous visitors cannot receive triggered email. This is why capturing email at cart entry matters.
 
-2. **ESP-to-store integration:** Platforms like Klaviyo, Omnisend, Drip, and ActiveCampaign have native Shopify and WooCommerce connectors. They fire the trigger automatically when cart abandonment is detected.
 
-3. **Suppression logic:** Cancel the entire sequence the moment the shopper completes a purchase. Sending a recovery email to someone who already bought is a trust-damaging error. Also suppress anyone currently in a welcome series to avoid message collision.
 
-4. **Dynamic product blocks:** Email 1 must display the exact product(s) in the cart using live product data pulled from your catalog. A static email without the cart contents converts far worse.
 
-5. **[Send-time](/learn/email/frequency-send-time-optimization) logic:** Avoid sending between 10 PM and 6 AM. If someone abandons at midnight, queue the Email 1 for 7 AM the following morning. Omnisend's 2025 data shows peak open rates at 8 PM, scheduling around that window improves performance.
+
+
+
+
+
+
+
+1. **Permission and identity:** Link a cart or checkout to an eligible contact by an approved integration. Confirm required messaging permissions and suppression rules before sending.
+
+2. **Store integration:** Check which event triggers the flow and when the order event arrives. Test known and anonymous visits, duplicate events, and cancellations.
+
+3. **Suppression logic:** [Klaviyo’s cart-flow guide](https://help.klaviyo.com/hc/en-us/articles/115002779411) uses the order event as a filter before subsequent reminders. Apply purchase, opt-out, and other priority checks at send time.
+
+4. **Dynamic product details:** Verify product names, availability, and links before sending. Use a fallback if an item or cart is no longer recoverable.
+
+5. **Send timing:** Test delays relative to real shopping behavior and apply business rules and recipient timing preferences.
 
 <Callout type="tip">
-Segment your cart abandonment flow by cart value. Shoppers with a cart over $200 respond better to a personal Email 2 written in a conversational tone, from the founder or a support rep who offers to answer questions directly, rather than a polished promotional template. High-ticket abandoners often have specific objections about sizing, return policy, or whether the item will be right for them. A helpful, direct tone outperforms a promotional one for this segment.
+If higher-value carts take longer to close, test a message that offers help with sizing, returns, or delivery. Keep the offer terms consistent within the test.
 </Callout>
 
 ## Key Metrics to Track
 
-| Metric | Industry Average (2025) | Strong Performance |
+| Metric | How to measure it |
 |---|---|---|
-| Open rate | 35-39% | 50%+ |
-| Click-through rate | 8-23% | 25%+ |
-| Conversion rate | 1.5-3.3% | 5%+ |
-| Revenue per recipient | $2.54-$3.65 | $10+ |
-| Average recovered order value | $168 | varies |
+| Delivered-to-click rate | Unique clicks divided by delivered messages |
+| Delivered-to-order rate | Orders attributed under a stated window divided by delivered messages |
+| Revenue per recipient | Attributed revenue divided by eligible recipients, using a consistent definition |
+| Incremental orders | Difference in purchase rates across reminder and holdout groups, at the same observation window |
+| Opt-outs | Unsubscribes divided by delivered messages |
 
-Data sources: Omnisend 2025, Klaviyo 2024 benchmark report, Analyzify 2025.
+State which measures come from platform attribution and which come from the experiment.
 
 ## The One-Line Takeaway
 
 **Send a reminder at 60 minutes, add social proof at 24 hours, and hold the discount until 72 hours, those two extra emails will recover 6.5x more revenue than sending just one.**
 
+## Frequently Asked Questions
+
+### What triggers a cart reminder?
+
+A cart or checkout event can qualify an eligible contact. Confirm that the event arrives with the right customer identity and purchase status.
+
+### When should cart and browse reminders stop?
+
+Stop browse reminders when the shopper moves into checkout or buys. Recheck purchase, eligibility, opt-out, and message conflicts before each cart reminder.
+
+### How do I measure whether reminders add revenue?
+
+Keep an eligible holdout group and compare orders and margin over the same period. Report platform-attributed revenue separately.
+
 <ResourceList resources={[
   { title: "Klaviyo Abandoned Cart Benchmark Report", url: "https://www.klaviyo.com/blog/abandoned-cart-benchmarks", type: "article", free: true, note: "Klaviyo's own benchmark data: open rates, placed order rates, and revenue per recipient across thousands of stores" },
   { title: "Omnisend - Abandoned Cart Email Best Practices 2025", url: "https://www.omnisend.com/blog/abandoned-cart-emails-best-practices/", type: "article", free: true, note: "Real brand examples with open rates and click rates from 2025 campaigns" },
   { title: "HubSpot - 18 Best Abandoned Cart Email Examples", url: "https://blog.hubspot.com/marketing/abandoned-cart-email", type: "article", free: true, note: "Visual examples from real brands including Liquid Death, SKIMS, and Beardbrand" },
-  { title: "Cart Abandonment Statistics 2025 (Analyzify)", url: "https://analyzify.com/statsup/cart-abandonment", type: "article", free: true, note: "Aggregated global cart abandonment rate data with industry breakdowns, updated annually" },
+  { title: "Baymard Cart Abandonment Research", url: "https://baymard.com/blog/cart-abandonment-rate", type: "article", free: true },
   { title: "Coursera - Recover Carts with Email", url: "https://www.coursera.org/learn/recover-carts-with-email", type: "course", free: true, note: "Step-by-step course covering how to build the automation, A/B test subject lines, and analyze reports" },
   { title: "Klaviyo - Abandoned Cart Emails Best Practices", url: "https://www.klaviyo.com/blog/abandoned-cart-email", type: "article", free: true, note: "Practical guide with timing, segmentation, and trigger split strategies" },
   { title: "Rejoiner - Abandoned Cart Email Guide", url: "https://www.rejoiner.com/guides/abandoned-cart-email-guide", type: "docs", free: true, note: "Deep-dive reference guide covering technical setup, copy, and targeting" },

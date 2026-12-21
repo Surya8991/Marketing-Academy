@@ -2210,7 +2210,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           concept: "SERP Real Estate & Click Distribution",
           lessonAnchor: "why-the-first-page-is-the-whole-battlefield",
           theoryRecap:
-            "The lesson highlights that the top 3 Google organic results capture 54.4% of all clicks (with #1 at 27.6%), while 82% of users rarely scroll past Page 1. Damaging content does not need to be deleted to neutralize its harm—suppressing it from position 3 to position 13 removes over 95% of its traffic.",
+            "Backlinko found that the top three results received 54.4% of clicks in its sample. Audit the affected queries directly and avoid forecasting site-specific traffic from that overall sample alone.",
           question:
             "What percentage of total organic search click-share is currently captured by negative or outdated URLs across your core brand SERPs?",
           toolName: "Google Sheets",

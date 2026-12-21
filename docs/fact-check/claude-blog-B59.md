@@ -84,3 +84,4 @@ Fetched 2026-12-21. T1 denotes official guidance or a primary disclosure. T2 den
 | liq | T2 | [www.hubspot.com](https://www.hubspot.com/case-studies/liquidity-services) | “Cuts Costs 50% … 80% improved visibility into sales and marketing efforts … 70% increase in email sender scores” |
 | g2 | T2 | [www.hubspot.com](https://www.hubspot.com/case-studies/g2) | “increased landing page conversion rate to 45%, generating 138 highly qualified leads … decreasing their cost per lead by 25%” |
 | back59 | T3 | [Backlinko’s own page planning example](https://backlinko.com/hub/seo/search-intent) | “I took a look at the top 10 results in Google.” … “were about specific SEO courses.” |
+| inst59 | T1 | [Meta recommendations](https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/) | “Our AI systems predict how valuable a piece of content might be to you” |

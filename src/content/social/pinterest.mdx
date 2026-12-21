@@ -4,14 +4,14 @@ export const lessonMeta = {
   summary: "Turn Pinterest into a compounding traffic and sales engine using SEO-driven pins, board strategy, Shopping ads, and the Conversions API.",
 };
 
-Pinterest crossed 600 million monthly active users in Q3 2025 and recorded its first billion-dollar revenue quarter ($1.049B). Yet most brands still treat it as a mood-board afterthought. That gap is the opportunity. Pinterest users arrive with purchase intent baked in: 85% of weekly users have bought something they discovered on the platform, and 96% of top searches are unbranded, meaning shoppers are looking for ideas, not specific companies. If you have a visual product and a consistent publishing cadence, Pinterest can deliver 2.3x lower cost-per-acquisition than comparable social channels.
+Pinterest combines search, saving ideas, and shopping. It reported its [first billion-dollar revenue quarter in Q4 2024](https://investor.pinterestinc.com/news-and-events/press-releases/press-releases-details/2025/Pinterest-Announces-Fourth-Quarter-and-Full-Year-2024-Results-Delivers-First-Billion-Dollar-Revenue-Quarter/), with $1.154 billion in quarterly revenue.
 
 ## Quick Summary
 
 - Pinterest is a visual search engine first, social network second. SEO logic applies directly.
 - Content compounds. A well-optimized pin from 2022 can still drive traffic in 2026.
 - Shopping features (Product Pins, Collections, Catalogs) close the loop between discovery and purchase without the user leaving the app.
-- The Conversions API lifts measured conversion rates by up to 28% by restoring signal lost to cookie blocking.
+- Pinterest’s Conversions API can supplement browser-based measurement and should be validated against your own event records.
 - Consistency beats virality. Accounts that pin daily outperform accounts that batch once a month.
 
 ---
@@ -23,7 +23,7 @@ Most social platforms are built around content from people you already follow. P
 This changes the economics. You are not competing for attention in a fast-moving feed. You are competing for ranking in a search index. That means keyword research, board organization, and pin metadata matter far more than posting frequency alone.
 
 <Callout type="info">
-Pinterest's internal data shows that 80% of weekly Pinners have discovered a new brand or product on the platform. For brands in home, fashion, food, beauty, weddings, and parenting, this is the highest-intent discovery channel available.
+Use search terms that describe what buyers are planning to do, such as comparing products or collecting ideas for a room.
 </Callout>
 
 ---
@@ -35,7 +35,7 @@ Switch to a Pinterest Business account (free) to unlock analytics, ads, and Rich
 **Profile optimization checklist:**
 - Claim your website to enable Rich Pins and analytics attribution.
 - Use your brand name as your display name and include your primary keyword in the bio (160 characters max).
-- Set your profile photo to your logo at 165x165px minimum.
+- Choose a clear logo or recognizable profile image.
 - Link your Instagram and YouTube accounts to pull in additional content.
 
 **Rich Pins** automatically sync metadata from your website: price, availability, and product name update in real time. They require adding Open Graph or schema markup to your site and then validating through Pinterest's Rich Pin Validator.
@@ -66,7 +66,7 @@ Boards are your navigation system and your keyword architecture simultaneously. 
 Every pin has five keyword fields: title, description, alt text, board name, and board description. Fill all five deliberately.
 
 **Pin anatomy:**
-- **Image or video:** Vertical format (2:3 ratio, 1000x1500px) performs best. Add minimal text overlay (30% of image area or less).
+- **Image or video:** [Pinterest recommends a 2:3 ratio](https://help.pinterest.com/en-gb/business/article/pinterest-product-specs), such as 1000 × 1500 pixels, for standard image ads. Check the specification for your format.
 - **Title:** 100 characters. Front-load your primary keyword.
 - **Description:** 500 characters. Write naturally, include 3 to 5 related keywords, end with a call to action.
 - **Destination URL:** Link directly to the product page or the specific blog post, not your homepage.
@@ -142,7 +142,7 @@ Pinterest has invested heavily in closing the gap between discovery and purchase
 
 **Collections Ads** display a hero image with three smaller product images below it. Click on any product image and it opens a product detail view inside Pinterest before sending the user to your site. This format produces higher intent clicks than standard pins.
 
-**Try On** (available for beauty and home categories) uses AR to let users see products on themselves or in their space. Brands using Try On report 5x higher engagement than standard pins.
+**Try On** experiences can show how an eligible product could look in context. Check which formats and features are available for your catalog.
 
 ---
 
@@ -154,10 +154,10 @@ Pinterest has invested heavily in closing the gap between discovery and purchase
   where="Pinterest advertising account, implemented with partner Adsmurai"
   why="Relying only on the Pinterest Tag was under-counting conversions lost to browser-level tracking restrictions, the exact gap the lesson's CAPI section describes."
   what="Stradivarius implemented the Pinterest Conversions API (API4C) alongside its existing Pinterest Tag to restore server-side conversion signal."
-  benefit="+82% increase in matched conversions and a 28% reduction in cost per acquisition after implementation"
+  benefit="Pinterest reported 82% more purchases from Pinterest and 28% lower CPA in the 2023 Spanish campaign data"
   timeframe="Reported 2024"
   date="2024-06-07"
-  source="https://business.pinterest.com/en-gb/success-stories/stradivarius/"
+  source="https://business.pinterest.com/en-gb/pdf/pinterest-presents/path-to-performance/#page=3"
 />
 
 [Pinterest Ads](/learn/paid-ads/snapchat-pinterest-ads) run on a keyword and interest targeting model similar to search ads, not the behavioral targeting model of Facebook. This makes them less sensitive to iOS privacy changes.
@@ -178,7 +178,7 @@ Pinterest has invested heavily in closing the gap between discovery and purchase
 
 **The Pinterest Tag** is the pixel equivalent. Install it on every page of your site and configure the following events: PageVisit, AddToCart, Checkout, SignUp.
 
-**Conversions API (CAPI)** sends conversion data directly from your server to Pinterest, bypassing browser-level tracking restrictions. Pinterest's own data shows a 28% average lift in measured conversions when brands implement CAPI alongside the tag. This is now considered essential, not optional.
+The [Pinterest Conversions API](https://help.pinterest.com/en/business/article/the-pinterest-api-for-conversions) lets an advertiser report events from its server. Follow the platform’s deduplication guidance when both the API and the tag send an event.
 
 **Bidding:** Start with automatic bidding for the first two weeks to let Pinterest's algorithm calibrate. Switch to manual CPC once you have 50+ conversions to optimize against.
 
@@ -186,13 +186,7 @@ Pinterest has invested heavily in closing the gap between discovery and purchase
 
 ## Real Company Examples
 
-**Bridal brand, 2024:** A direct-to-consumer bridal accessories brand rebuilt its Pinterest strategy around keyword-first board architecture and Product Pins connected to a full catalog feed. Over 12 months, organic Pinterest traffic grew 340% and Pinterest-attributed revenue grew 278% year over year, with the channel becoming their second-largest revenue source behind Google.
-
-**E-commerce cold start, 2024:** A new e-commerce store in the home goods category launched with zero social following and a $500/month ad budget. By month four, Pinterest Shopping Ads had driven $22,620 in tracked revenue against $1,107 in ad spend, a 20x return. The account had $19 in Pinterest revenue in month one.
-
-**Streetwear brand, 2024:** A streetwear label that traditionally relied on Instagram shifted 30% of its social ad budget to Pinterest Collections Ads targeting fashion interest audiences. The Pinterest campaigns delivered 25x ROAS over 90 days compared to 3.8x on Instagram for the same creative, driven primarily by higher purchase intent among Pinterest's audience.
-
----
+The Stradivarius and Dorko cases above use different goals and measurement methods. Use your own baseline and compare like-for-like windows before deciding how much to invest.
 
 ## Analytics: What to Measure
 
@@ -200,8 +194,8 @@ Pinterest Analytics (native) tracks impressions, saves, link clicks, and outboun
 
 **Key metrics:**
 - **Impressions:** Raw reach. Low impressions means your keywords or boards need work.
-- **Save rate:** Saves divided by impressions. Measures content resonance. Benchmark: 1 to 3%.
-- **Outbound click rate:** Clicks to your site divided by impressions. Benchmark: 0.3 to 0.8% organic.
+- **Save rate:** Saves divided by impressions. Measures content resonance.
+- **Outbound click rate:** Clicks to your site divided by impressions.
 - **Closeup rate:** Users expanding your pin without clicking through. High closeup with low click suggests your image is appealing but your link destination needs work.
 - **Conversion rate:** Tracked via Pinterest Tag or CAPI. Target varies by category.
 
@@ -238,7 +232,7 @@ Pinterest users plan ahead. The search behavior on Pinterest for "Christmas gift
 
 5. **Treating Pinterest like Instagram.** Instagram rewards lifestyle aesthetics and personality. Pinterest rewards clarity and utility. A pin that clearly shows what the product is and how it solves a problem outperforms an artfully ambiguous lifestyle shot.
 
-6. **Skipping the Conversions API.** Brands relying solely on the Pinterest Tag are under-counting conversions by an average of 20 to 30% due to browser restrictions. Without accurate conversion data, the algorithm cannot optimize campaigns effectively, and budgets get pulled from channels that are actually working.
+6. **Ignoring event quality.** Test browser and server events against completed orders and check that duplicates are excluded.
 
 ---
 
@@ -256,6 +250,20 @@ Start your Pinterest strategy with 10 well-organized boards, 5 pins per board, a
 </Callout>
 
 ---
+
+## Frequently Asked Questions
+
+### How is Pinterest different from a social feed?
+
+People can discover ideas through search and save Pins to boards for later. Use clear titles and images that match the task people are planning.
+
+### What size should a standard Pinterest image ad use?
+
+Pinterest recommends a 2:3 aspect ratio for standard image ads, for example 1000 × 1500 pixels. Check specifications for other formats.
+
+### What does the Pinterest Conversions API do?
+
+It sends supported events from an advertiser’s server to Pinterest. If the tag reports the same event, follow deduplication guidance and check the results against order records.
 
 <ResourceList resources={[
   { title: "Pinterest Business Help Center - Get Started", url: "https://help.pinterest.com/en/business/topics/get-started", type: "docs", free: true, note: "Official documentation for all Pinterest business features" },

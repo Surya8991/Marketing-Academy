@@ -1058,7 +1058,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
               defect: "Separate 'Confirm Password' field alongside password creation upfront",
               severity: "critical",
               whyItMatters:
-                "Password fields already carry the highest per-field abandonment rate (10.5%); forcing password creation before the store owner has seen any value compounds it, and confirming it a second time doubles the cost.",
+                "Early password creation and a confirmation field add work before the user can finish. Verify whether account creation can happen later without losing needed security or function.",
               lessonRef: "stage-3-sequence",
               owner: "developer",
             },
@@ -1193,25 +1193,25 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing fixes by per-field abandonment rate",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson cites field-level abandonment benchmarks: password 10.5%, address 7.4%, email 6.4%, phone 6.3%. Fields above those benchmarks deserve attention first.",
+            "Compare the form’s observed exits, errors, and time. Use these measurements to identify a field to inspect, test, or investigate.",
           question:
-            "Of the 9 fields in this spec, 2 exceed even the worst-performing benchmark field type. Which 2, and what's the fix for each?",
+            "Which measured fields in this fictional form show the most friction? What would you check for each?",
           toolName: "Google Sheets",
-          where: "Same sheet, add a 'benchmark comparison' column.",
+          where: "Same sheet, add an observed friction and next check column.",
           procedure: [
-            "Add a column comparing each field's measured abandonment against the lesson's benchmark table",
-            "Flag any field exceeding its benchmark type as high priority",
+            "Record measured exits and errors for each field in the test form",
+            "Flag fields with high observed exits or validation errors for investigation",
             "Write one fix recommendation per flagged field",
           ],
           outputSample:
-            "FLAGGED (above benchmark)\nCard Number: 14.5% measured vs. no direct benchmark, treat as highest priority\nDelivery Address Line 2: 9.1% measured vs. 7.4% address benchmark, make optional and collapsed by default",
-          healthy: "Every field above its category benchmark has a specific, single fix assigned.",
+            "Card number: 14.5% exits, inspect errors and mobile input. Address Line 2: 9.1% exits, check if optional use and downstream validation are clear.",
+          healthy: "Assign a specific check or test for each flagged field.",
           unhealthy: "Treating all fields equally instead of triaging by which ones are actually bleeding the most conversions.",
           interpret: "Not all friction costs the same; fix the worst-performing fields first, not the easiest to fix.",
           soWhat: [
             {
-              symptom: "A field abandonment rate sits well above its category benchmark",
-              action: "Treat it as the top-priority fix, ahead of copy or button changes",
+              symptom: "A field sees more exits or errors than comparable fields in this form",
+              action: "Inspect the input and validation before proposing a change",
               effort: "30 min",
             },
           ],
@@ -1242,7 +1242,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A re-sequenced field order plus a prioritized fix list, ranked by which fields exceed their category benchmark.",
       sampleOutput:
-        "FirstCry Newsletter Signup, field audit (excerpt)\n\nRE-SEQUENCE: Move phone number from position 2 to position 5 (after email)\nPRIORITY FIX 1: Password field exceeds 10.5% benchmark at 13%, defer to post-signup\nPRIORITY FIX 2: Address Line 2 exceeds 7.4% benchmark at 8.9%, make optional and collapsed",
+        "FirstCry example: Test the email and phone field sequence. Review password exits reported in the scenario and investigate the validation process. Verify whether Address Line 2 is useful before changing it.",
       successCriteria: [
         "Correctly re-sequences payment/sensitive fields to the end",
         "Identifies both fields exceeding their category benchmark",
@@ -3372,40 +3372,40 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're the CRO analyst at Lenskart. The growth team drafted a personalization rollout plan with 6 proposed segments ahead of next quarter's roadmap review, and asked you to sign off before engineering starts building.",
       brief:
-        "Score each segment against the minimum-traffic threshold and check whether the proposed signal actually fits a consumer eyewear business, then produce a one-page go/no-go verdict.",
+        "Model test feasibility for each segment using the example planning assumptions and verify signal quality.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Minimum viable segment size (500 monthly visitors)",
+        "Segment test feasibility",
         "Choosing a signal proportional to the business model (B2C vs. ABM)",
       ],
       steps: [
         {
           stepId: "step-1-segment-size-filter",
-          concept: "Minimum viable segment size (500 monthly visitors)",
+          concept: "Segment test feasibility",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Mistake 1 sets the floor: a segment under roughly 500 monthly visitors can't reach 95% statistical confidence within a reasonable testing window, so the 'lift' you eventually see is noise.",
+            "Sample needs depend on the baseline, effect worth detecting, and method. For this exercise assume each segment needs 1,000 total eligible visitors over two months.",
           question:
-            "The plan lists 6 segments with their trailing-30-day traffic. Which ones clear the 500-visitor floor and are safe to personalize this quarter?",
+            "At stable traffic, which segments can reach the exercise’s 1,000-visitor sample in two months?",
           toolName: "Google Sheets",
           where:
             "Paste the segment traffic table into Sheets, add a PASS/CUT column, and sort by monthly visitors descending.",
           procedure: [
             "List all 6 segments with their monthly visitor counts in column A/B",
-            "Flag any segment under 500 monthly visitors as CUT in column C",
+            "Project two months of eligible traffic and compare with the hypothetical 1,000-visitor sample target",
             "Sort the remaining PASS segments by traffic, highest first",
           ],
           outputSample:
             "Segment                          Monthly visitors   Verdict\nGoogle Search - power lenses          6,200      PASS\nRetargeting - cart abandoners         2,100      PASS\nLinkedIn - B2B bulk orders               340      CUT\nInstagram - contact lens first-timers    890      PASS\nReferral - existing customers            410      CUT\nEmail - lapsed customers                 610      PASS",
           healthy:
-            "4 of 6 segments clear 500 visitors and move to the build stage; the 2 CUT segments get merged into a broader bucket or dropped for this quarter.",
+            "Four segments meet the hypothetical sample target. Refine or defer ideas for segments that do not.",
           unhealthy:
             "All 6 segments get built and shipped simultaneously, including the 340-visitor and 410-visitor segments, because 'more personalization is always better.'",
           interpret:
-            "A segment too small to reach significance isn't a smaller opportunity, it's an unmeasurable one; shipping it burns engineering time for a result you can never trust.",
+            "Compare each segment with the required sample and observation period before building a test.",
           soWhat: [
             {
-              symptom: "Two proposed segments sit under the 500-visitor floor",
+              symptom: "A proposed segment has insufficient traffic for this design",
               action: "Merge the LinkedIn B2B segment into the general awareness page instead of building a dedicated variant",
               effort: "30 min",
             },
@@ -3462,7 +3462,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       sampleOutput:
         "Swiggy Instamart, Q3 personalization scorecard (excerpt)\n\nPASS: App reinstall push - last-order category (3,400 visitors/mo, cookie signal)\nCUT: Corporate bulk-order landing page (280 visitors/mo, below floor)\nFLAG: 'High-spender' segment built on IP-inferred neighborhood income, rewritten to use actual order-history AOV instead",
       successCriteria: [
-        "Correctly cuts both segments under the 500-visitor floor",
+        "Identifies which segments meet the exercise’s sample target and labels it as an assumption.",
         "Correctly flags the IP-enrichment segment as a signal/business-model mismatch",
         "Proposes a concrete replacement signal for the flagged segment",
       ],

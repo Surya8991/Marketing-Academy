@@ -10,7 +10,7 @@ export const lessonMeta = {
 
 A KPI (Key Performance Indicator) is a number you watch continuously to know if your marketing engine is healthy. Think of it like a dashboard in a car, speed, fuel level, engine temperature. These numbers tell you what is happening right now.
 
-An OKR (Objectives and Key Results) is a goal-setting framework. You set an inspiring objective, a direction you want to move, and then attach 2 to 4 measurable key results that prove you got there. OKRs are usually set quarterly. KPIs run all year.
+An OKR pairs an objective with measurable key results. Use a period that fits the decision, such as a quarter, while monitoring ongoing health indicators across periods.
 
 The difference matters because they answer different questions. KPIs answer: "Is the machine working?" OKRs answer: "Are we moving the business in the right direction this quarter?" You need both. Without KPIs you fly blind. Without OKRs your KPIs point at the wrong things.
 
@@ -34,32 +34,34 @@ KPIs then become the early warning system. If CAC (customer acquisition cost) st
 
 ### The 8 KPIs a CMO Typically Reports
 
-1. **CAC**, Customer Acquisition Cost: total marketing spend divided by new customers
-2. **CLTV**, Customer Lifetime Value: average revenue per customer over their full relationship
-3. **CLTV:CAC ratio**, should be 3:1 or higher for a healthy business
-4. **MQL to SQL rate**, what percentage of marketing-qualified leads become sales-qualified
-5. **Revenue influenced**, total closed revenue where marketing touched the deal
-6. **Organic traffic**, non-paid visits, signals brand and SEO health
-7. **Email list health**, open rates, unsubscribe rate, deliverability score
-8. **Brand search volume**, how often people search your company name; a proxy for brand awareness
+Use these as candidates for a board report and specify how each is counted.
+
+1. **Customer acquisition cost (CAC):** defined acquisition costs divided by new customers in a comparable period or cohort.
+2. **Customer lifetime value (CLV):** expected value over a specified horizon, with the accounting basis stated.
+3. **CLV:CAC ratio:** compare the expected value and acquisition cost using consistent definitions. Interpret with payback and margin.
+4. **MQL-to-SQL rate:** share of marketing-qualified leads that meet the sales qualification criteria.
+5. **Revenue influenced:** closed revenue associated with a defined marketing interaction.
+6. **Organic traffic:** visits from unpaid search when using the organic search channel.
+7. **Email list health:** trends in delivery, unsubscribes and user complaints.
+8. **Brand search volume:** estimated volume for a defined set of branded queries.
 
 ### How to Build an OKR
 
 Start with the objective. It should be qualitative, inspiring, and directional. "Become the go-to brand for freelance designers in India" is an objective. "Increase traffic by 20%" is not, that is a key result.
 
-Then write 2 to 4 key results. Each one must be a number with a deadline. "Reach 50,000 monthly organic sessions from India by September 30" is a key result. "Do more SEO" is not.
+Write a few measurable results and specify the deadline, such as reaching 50,000 monthly organic sessions from India by September 30. Make the operational definition clear enough that two people can score it the same way.
 
 <VerticalFlow
   title="Connecting marketing OKRs to revenue"
   icon="ChartColumn"
   nodes={{
-    "A": "Company OKR: Grow revenue 40% this year",
-    "B": "Marketing OKR: Reduce CAC from 80 to 55 USD",
-    "C": "KR1: Launch 3 lower-cost acquisition channels by Q2",
-    "D": "KR2: Increase MQL-to-SQL rate from 18% to 28%",
-    "E": "KR3: Grow organic traffic by 60% to reduce paid dependency",
-    "F": "Weekly KPI review: CAC, CPC, CVR by channel",
-    "G": "Monthly board KPI report"
+    "A": "Company objective: Grow revenue sustainably",
+    "B": "Marketing objective: Improve acquisition efficiency",
+    "C": "KR1: Reduce blended CAC from $80 to $55 by Q2 end",
+    "D": "KR2: Improve MQL-to-SQL rate from 18% to 28% by Q2 end",
+    "E": "KR3: Maintain at least 250 new customers in Q2",
+    "F": "Review CAC, CPC and conversion rate by channel",
+    "G": "Review results and decide whether to change the plan"
   }}
   edges={[
     ["A","B"],
@@ -75,7 +77,7 @@ Then write 2 to 4 key results. Each one must be a number with a deadline. "Reach
 
 ### The Cascade Rule
 
-Company OKRs come first. Marketing OKRs derive from them. Channel OKRs derive from marketing OKRs. Each level's key results become the next level's objectives. If anything in your marketing OKR cannot be traced back to a company-level goal, question why it exists.
+Start with the company objective and ask what marketing can contribute. Give each supporting objective an owner and check whether achieving the key results would advance the shared goal.
 
 <Callout type="info">
 Try starting with three objectives for the quarter. If one has no owner or time allocated to it, narrow the list until the team can explain how it will achieve each outcome.
@@ -87,13 +89,27 @@ Try starting with three objectives for the quarter. If one has no owner or time 
 The most common mistake is turning OKRs into task lists. 'Launch a new blog' is a task. 'Grow organic blog traffic from 10,000 to 40,000 monthly visits' is a key result. If your key results do not have numbers and deadlines, they are not key results, they are a to-do list dressed up in OKR clothing. Every key result must answer: how will we know, with a number, that we succeeded?
 </Callout>
 
-A second common mistake is setting KPIs and OKRs at the same level. KPIs are ongoing health checks, they do not expire. OKRs are time-boxed bets, they reset every quarter. Confusing the two means you either track everything forever (KPI overload) or you abandon metrics as soon as the quarter ends (losing continuity). Keep them in separate documents and review them on different cadences: KPIs weekly, OKRs monthly.
+Keep a consistent review schedule for ongoing KPIs. Set a deadline for each objective and review progress while the team still has time to change course.
 
 A third mistake: vanity metrics in key results. Follower count, page views, and impressions look impressive but rarely connect to revenue. Replace them with metrics that have a clear path to business outcomes: conversion rate, pipeline value, qualified leads, and retention rate.
 
 ## The One-Line Takeaway
 
 **KPIs keep the engine running; OKRs make sure you are driving toward the right destination, and you need both on every dashboard.**
+
+## Frequently Asked Questions
+
+### How does a KPI differ from a key result?
+
+A KPI tracks an ongoing measure. A key result specifies the outcome, target and deadline for an objective.
+
+### Does a 0.7 score mean the same thing for all OKRs?
+
+Google's playbook distinguishes committed goals from aspirational ones. The expected average of 0.7 applies to aspirational goals.
+
+### What should I include in a board KPI report?
+
+Pick measures linked to the decisions the board needs to make. Include how each value is counted, the period and any limits on comparison.
 
 <ResourceList resources={[
   { title: "Measure What Matters by John Doerr - OKR Book", url: "https://www.whatmatters.com/", type: "article", free: true, note: "The definitive book on OKRs, based on how Google uses them" },

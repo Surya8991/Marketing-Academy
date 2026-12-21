@@ -16,16 +16,16 @@ Get this decision right and your budget compounds. Get it wrong and you either o
 ## Quick Summary
 
 - There are two types: manual (you set the bid) and automated/smart (the algorithm sets bids using machine learning).
-- Smart bidding only works well after you have 30 to 50 conversions per month, before that, it has too little data.
+- Smart Bidding needs reliable conversion tracking. Eligibility and evaluation guidance vary by strategy and campaign.
 - Target CPA (cost per acquisition) and Target ROAS (return on ad spend) are the two most powerful automated strategies for mature campaigns.
-- A study of 14,584 accounts found that Max Conversion Value outperforms Max Conversions by nearly 300% on ROAS for lead generation campaigns.
+- Use value-based bidding when the conversions you track carry meaningful, different values.
 - Never set an aggressive target right away, start near your historical average and tighten it over 2-3 weeks.
 
 ## Why Bidding Strategy Is the Highest-Leverage Decision in Paid Media
 
 Most marketers obsess over ad copy and landing pages. Those matter. But the bidding strategy determines how the platform spends every dollar, before a single user even sees your ad.
 
-A mismatched bidding strategy can waste half your budget even when everything else is right. Conversely, switching from manual bidding to the correct smart strategy at the right time can cut your cost per acquisition by 30% or more with zero changes to creative.
+An unsuitable strategy can optimize for an outcome that does not fit the campaign goal. Monitor the effects on cost, volume, and value when switching.
 
 <Callout type="info">
 **The auction context you need to know:** Google runs a real-time auction for every single ad impression. Your bid is one input. The other key input is your Quality Score (a rating of your ad relevance and landing page experience). A higher Quality Score lets you win auctions with a lower bid. This is why bidding strategy and Quality Score are always discussed together.
@@ -53,7 +53,7 @@ Here is every major strategy and where it fits:
   edges={[
     ["A","B"],
     ["B","C","Fewer than 30"],
-    ["B","D","30 to 50"],
+    ["B","D","Check campaign eligibility"],
     ["B","E","50 or more"],
     ["E","F","Fixed cost per lead"],
     ["E","G","Revenue return ratio"],
@@ -83,29 +83,17 @@ You give the platform a daily budget. It spends all of it chasing as many conver
 
 **When to use it:** When you want to generate conversion data fast and have a flexible budget. Think of it as "feed the machine" mode.
 
-**Important nuance from real data:** A 2024 study by Optmyzr across 14,584 accounts found that using Maximize Conversions without a target actually outperformed using it with a target on both ROAS and CPA. The constraint can strangle the algorithm before it has learned enough.
+An [Optmyzr observational study](https://www.optmyzr.com/blog/impact-of-ppc-bidding-strategies/) compared 14,584 of its customers’ accounts. Differences among strategies can reflect differences in campaign purpose and data quality, so evaluate with your own results.
 
 ---
 
 ### 3. Target CPA (tCPA)
 
-<InAction
-  concept="Target CPA (tCPA)"
-  companyName="Apex Car Rentals"
-  where="Google Search and Dynamic Search Ads campaigns across 40+ global markets"
-  why="Manual bidding was too slow to adjust bids across fluctuating regional search auctions, resulting in high customer acquisition costs"
-  what="Transitioned from manual bidding to automated Target CPA (tCPA) Smart Bidding, allowing machine learning to optimize bids per auction based on context and device signals"
-  benefit="Achieved a 50% increase in conversion rate, a 49% decrease in CPA, and a 25% decrease in CPC"
-  timeframe="Within 3 months of switching to tCPA"
-  date="2023"
-  source="https://www.thinkwithgoogle.com/intl/en-apac/marketing-strategies/automation/apex-car-rentals-smart-bidding/"
-/>
-
 You tell the platform your acceptable cost per acquisition, say, $30 per lead. The algorithm adjusts bids auction by auction to hit that average over time.
 
-**When to use it:** Once you have at least 30 conversions in the past 30 days. Ideally 50 or more.
+**When to use it:** Set a cost goal after validating tracking and reviewing historical cost and volume. Check the relevant campaign requirements.
 
-**How it works:** Some individual conversions will cost $50 and some will cost $10, but the average converges on your target. The algorithm is making thousands of micro-decisions per day that no human bidder could replicate.
+**How it works:** Some individual conversions will cost $50 and some will cost $10, but the system aims toward the target across auctions. The algorithm is making thousands of micro-decisions per day that no human bidder could replicate.
 
 **The data minimum is non-negotiable:** The same Optmyzr study confirmed that accounts with fewer than 25 monthly conversions underperformed with every bidding strategy, including manual. Below 25 conversions, there is simply not enough signal.
 
@@ -119,7 +107,7 @@ You tell the platform your acceptable cost per acquisition, say, $30 per lead. T
   where="Google Ads Search campaigns, insurance shopping keywords"
   why="Wanted to increase reach and capture insurance shoppers who research online but purchase offline, a pattern common in insurance"
   what="Trialled Target ROAS automated bidding fed by first-party website data, layered on Broad Match keyword targeting"
-  benefit="Sales increased 9x and ROAS rose 52% within four weeks of switching to Target ROAS bidding"
+  benefit="Sales increased 9x and ROAS rose 52% within four weeks in Google’s case study after broader measurement, targeting and bidding changes"
   timeframe="4 weeks"
   date="2026"
   source="https://business.google.com/uk/think/ai-excellence/bidding-for-value-automation/"
@@ -141,9 +129,9 @@ Instead of capping cost per conversion, you set a revenue return target. A tROAS
 
 **When to use it:** E-commerce campaigns where conversions have different values. A $500 sale and a $20 sale should not be treated as identical conversion events.
 
-**Minimum requirement:** Google recommends 15 to 30 conversions with revenue values tracked in the past 30 days before enabling tROAS. Without value data, the algorithm optimizes for conversions equally regardless of value.
+**Requirements:** Check the campaign-specific criteria in [Google Ads Help](https://support.google.com/google-ads/faq/10286469?hl=en). For eligible campaigns, value-based strategies need meaningful tracked conversion values.
 
-**Key insight from research:** For lead generation specifically, Max Conversion Value (a cousin of tROAS) outperforms Max Conversions by approximately 300% on ROAS. Most advertisers still use Max Conversions by default, which means switching to Max Conversion Value is a fast win hiding in plain sight.
+Compare qualified lead value and spend after the switch. A strategy that raises the number of low-value conversions may reduce the business result.
 
 ---
 
@@ -157,27 +145,17 @@ You tell the platform what percentage of relevant auctions you want to appear in
 
 ## Real Company Case Studies
 
-<Callout type="example" title="Case Study: Automated Bidding in Action">
-**Case study 1, Smart Bidding adoption at scale (Google internal data, 2024):** Google reported that over 80% of advertisers now use at least one form of Smart Bidding, up from approximately 50% in 2021. Among advertisers who properly implemented Smart Bidding after meeting the conversion threshold, one documented case showed cost per acquisition decreased by 29% and conversion volume increased by 41%, all at the same budget level within four months of switching.
-
-**Case study 2, Amazon seller dynamic bidding analysis (February 2024):** A study of approximately 130,000 Amazon ad campaigns found that sellers using "down only" dynamic bidding (the algorithm can lower bids in real time but not raise them) achieved the lowest ACoS (advertising cost of sale) and the best average conversion rate. The key insight: for lower-margin products, giving the algorithm permission to pull back on poor-fit auctions mattered more than winning more impressions.
-</Callout>
+The Zurich and KEH examples above used several changes alongside bidding. Compare performance with your own baseline and record concurrent creative, audience, measurement, or budget changes.
 
 ## The Learning Period: The Concept Most Advertisers Ignore
 
-Every time you switch to a smart bidding strategy, or make major changes to a campaign running smart bidding, the algorithm enters a "learning period" of 2 to 4 weeks.
-
-During this period, performance looks worse than normal. The algorithm is testing bids across the range of auctions to build a model. Advertisers who panic and switch strategies after one week never allow the system to learn, and they restart the learning period every time they switch.
-
-**Practical rule:** Give any smart bidding strategy a minimum of 4 weeks and 50 conversions before judging its performance.
-
-Budget changes during smart bidding also require a stabilization period. Research suggests 2 to 3 weeks for performance to normalize after a significant budget increase or decrease.
+A strategy change can temporarily alter delivery and costs. Consider conversion lag, use the platform’s bid-strategy status, and compare windows long enough to capture the actions you care about.
 
 <Callout type="warning">
 **The three most expensive bidding mistakes:**
 
-1. **Switching to smart bidding too early.** If you have fewer than 30 monthly conversions, the algorithm does not have enough signal. It will spend erratically.
-2. **Setting an unrealistic target.** If your historical CPA is $80 and you set a tCPA of $20, the algorithm will constrain bids so tightly that your ads barely show. Always start your target at or near your historical average and tighten it by 10-15% every two weeks.
+1. **Using an unreliable conversion signal.** Ensure the goal measures the event you actually want.
+2. **Setting an unrealistic target.** Compare your proposed cost or return target with recent performance and the volume your business needs.
 3. **Counting the wrong conversions.** If your conversion tracking fires on micro-events like "viewed a video" or "scrolled 50%", the algorithm optimizes for those. It has no idea that is not what you actually want. Only count conversions that directly represent business value before enabling smart bidding.
 </Callout>
 
@@ -186,32 +164,46 @@ Budget changes during smart bidding also require a stabilization period. Researc
 Here is the safest way to move from manual to automated bidding:
 
 1. **Confirm [conversion tracking](/learn/analytics/conversion-tracking) is working.** Check that conversions fire only on high-value actions (purchases, form submissions, calls).
-2. **Verify your conversion volume.** You need 30 per month at minimum. 50 is better.
+2. **Verify campaign requirements.** Check conversion tracking, recent volume, and whether the strategy supports your campaign type.
 3. **Calculate your historical CPA or ROAS.** This becomes your starting target.
 4. **Switch strategy.** Set your initial target at your historical average, not your goal.
-5. **Do not touch anything for 4 weeks.** Let the algorithm complete its learning period.
-6. **After 4 weeks, evaluate.** If performance is stable, tighten your target by 10-15%.
-7. **Repeat step 6 every 2 weeks** until you reach your goal CPA or ROAS.
+5. **Observe delivery.** Track changes and avoid unnecessary edits while conversions are still reporting.
+6. **Evaluate against the target.** Consider conversion lag, volume, and business value.
+7. **Adjust deliberately.** Log your changes and measure their results before changing targets again.
 
 <Callout type="tip">
-**Pro tip, portfolio bid strategies:** In Google Ads, you can apply a single Target CPA or Target ROAS strategy across multiple campaigns at once using "portfolio bid strategies." This pools conversion data across campaigns, which is useful when individual campaigns have low volume but the combined account hits the 50-conversion threshold. Found under Tools and Settings, Shared Library in Google Ads.
+**Portfolio bid strategies.** Eligible Google Ads campaigns can share a portfolio strategy. Group campaigns with compatible goals and review the relevant eligibility rules.
 </Callout>
 
 ## Manual vs. Smart: The Honest Comparison
 
 | Factor | Manual CPC | Smart Bidding |
 |---|---|---|
-| Data needed | None | 30-50+ conversions/month |
+| Data needed | None | Reliable conversion tracking and relevant volume |
 | Real-time adjustments | No | Yes, device, time, location, audience |
 | Learning curve | Low | Medium |
 | Best for | New campaigns, testing | Mature campaigns with clear goals |
 | Risk | Leaves money on table | Can waste budget without sufficient data |
 
-Research from Optmyzr's 2024 study found that smart bidding's sweet spot is accounts spending $10,000 to $50,000 per month. Below $10,000 with sufficient conversions, smart bidding can still match or beat manual performance. The conversion volume threshold matters more than budget size.
+[Google updated target-based bidding in August 2026](https://support.google.com/google-ads/answer/17061251?hl=en) to aim more closely at set targets after budget changes. Review recent CPA or ROAS alongside your target when you change the budget.
 
 ## The One-Line Takeaway
 
-**Match your bidding strategy to your data volume, not your ambition, and you will consistently outspend competitors who optimized copy while ignoring how the auction actually works.**
+**Choose a bidding objective that matches the conversion outcome you can measure and the economics you can support.**
+
+## Frequently Asked Questions
+
+### What is the difference between Target CPA and Target ROAS?
+
+Target CPA aims at cost per tracked action. Target ROAS aims at tracked conversion value divided by ad spend.
+
+### How many conversions do I need for Smart Bidding?
+
+Requirements and evaluation guidance vary by strategy and campaign type. Check your strategy’s current eligibility and use reliable conversion tracking.
+
+### When should I change a bidding target?
+
+Check recent results after conversion lag and confirm the target aligns with what the business can afford. Make and document one deliberate change at a time.
 
 <ResourceList resources={[
   {
