@@ -36,6 +36,12 @@ $base = "scratch/blog-audio/$post"
 
 The reader compares the article’s SHA-256 after normalizing line endings. Editing MDX, including metadata, hides old audio until regeneration. The MP3 hash versions the browser URL and saved position. New posts can ship without narration.
 
+### Takeaways and step diagrams
+
+The December 21 refresh covers all five articles. The generator reads the title and bullets of a tip callout and the title, step text and optional caption of a single-block LessonFlow. Icons and layout settings stay silent. Only Markdown headings create chapter markers. Run the preview before recording because unsupported markup stops the generator.
+
+The local masters passed the duration, identity, speech loudness and peak checks. The general delivery checker warns about the lack of embedded subtitles and the 24 kHz sample rate. These files follow the Academy’s mono speech format and the full article remains visible next to the player.
+
 ## What the evidence supports
 
 - [The Guardian](https://help.theguardian.com/article/how-can-i-listen-to-articles) puts listening in the article header. [The New York Times](https://thenewyorktimeshelpcenter.helpjuice.com/24318293692180-Articles-Read-by-an-Automated-Voice) describes a play control at the top of both web and app articles. This gives readers a familiar place to look. Neither example establishes the best placement for this audience.

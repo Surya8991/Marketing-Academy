@@ -1,7 +1,7 @@
 [
   {
     "slug": "30-day-marketing-roadmap",
-    "seconds": 467,
+    "seconds": 501,
     "chapters": [
       {
         "title": "Introduction",
@@ -9,142 +9,38 @@
       },
       {
         "title": "Set up your month",
-        "start": 25.48
+        "start": 51.99
       },
       {
         "title": "How to spend each session",
-        "start": 61.13
+        "start": 87.65
       },
       {
         "title": "Days 1–7 · Decide who you want to reach",
-        "start": 118.69
+        "start": 152.03
       },
       {
         "title": "Days 8–14 · Choose where the invitation belongs",
-        "start": 193.73
+        "start": 227.07
       },
       {
         "title": "Days 15–21 · Make an invitation someone can use",
-        "start": 263.57
+        "start": 296.91
       },
       {
         "title": "Days 22–28 · Work out what happened",
-        "start": 344.55
+        "start": 377.89
       },
       {
         "title": "Days 29–30 · Hand over your recommendation",
-        "start": 431.62
+        "start": 464.96
       }
     ],
-    "sourceHash": "e0fc39e0294cc4feefffb91f08bd9bb749ea665fead4daa9b8b5f7805acc7719",
-    "audioHash": "368d15c3c4e46dc3372cf527c8b762140c45822a10389d37be37954ad457a98a"
+    "sourceHash": "b02d711b1a804d434c21a915b1f583e747094e21280d8eda54735b75923d060c",
+    "audioHash": "d738ef04e3aed1cf095e4267c66338df22d6d789e84858fc2bac6043ebd8e4c1"
   },
   {
     "slug": "marketing-portfolio-without-experience",
-    "seconds": 381,
-    "chapters": [
-      {
-        "title": "Introduction",
-        "start": 0
-      },
-      {
-        "title": "Choose a task someone would pay you to do",
-        "start": 28.66
-      },
-      {
-        "title": "Write the brief before you design anything",
-        "start": 100.49
-      },
-      {
-        "title": "Show the work at reading size",
-        "start": 147.72
-      },
-      {
-        "title": "Explain the choice that matters most",
-        "start": 234.79
-      },
-      {
-        "title": "Give the reader a way to judge the revision",
-        "start": 266.89
-      },
-      {
-        "title": "Package the sample for an application",
-        "start": 331.46
-      }
-    ],
-    "sourceHash": "bfc3033a696b22876aba8aa9f2f7010f8d18447e045b08add546b54fe1f84cc0",
-    "audioHash": "24d3b1353734312619d083e39b5782f689c2aab7eac875e7c7d89f3e3d2f8a30"
-  },
-  {
-    "slug": "measure-ai-search-visibility",
-    "seconds": 396,
-    "chapters": [
-      {
-        "title": "Introduction",
-        "start": 0
-      },
-      {
-        "title": "Choose a decision before you collect numbers",
-        "start": 39.27
-      },
-      {
-        "title": "Make a spreadsheet you could hand to a colleague",
-        "start": 116.75
-      },
-      {
-        "title": "Read the overlap before celebrating a percentage",
-        "start": 201.28
-      },
-      {
-        "title": "Compare your sample with real search activity",
-        "start": 275.44
-      },
-      {
-        "title": "Choose the next edit",
-        "start": 350.61
-      }
-    ],
-    "sourceHash": "78f48ea998680f596ed6ce8f7bac55abaac1a512e8de5c5b2c2461c8c52706b9",
-    "audioHash": "c6459758d375ea50b5bb1ee3269fa371c760cbc3e9f867d3f015821a1f869e48"
-  },
-  {
-    "slug": "run-a-geo-audit",
-    "seconds": 421,
-    "chapters": [
-      {
-        "title": "Introduction",
-        "start": 0
-      },
-      {
-        "title": "1. Write the answer you expect to find",
-        "start": 43.29
-      },
-      {
-        "title": "2. Check what a search system can access",
-        "start": 84.87
-      },
-      {
-        "title": "3. Run the page through the GEO Auditor",
-        "start": 138.7
-      },
-      {
-        "title": "4. Translate the six scores into questions",
-        "start": 205.84
-      },
-      {
-        "title": "5. Rewrite the passage that affects the decision",
-        "start": 288.59
-      },
-      {
-        "title": "6. Retest the claim and record the result",
-        "start": 354.04
-      }
-    ],
-    "sourceHash": "ad2a32cbe6ea57fc826bcbfc2af81a0d88eae49e21a23549b4cc8b26831c59ad",
-    "audioHash": "4883e7adf03c3e2618661e17e7e0e069bca08cd3e03deea462294ce625af9760"
-  },
-  {
-    "slug": "zero-click-content-strategy",
     "seconds": 425,
     "chapters": [
       {
@@ -152,35 +48,139 @@
         "start": 0
       },
       {
+        "title": "Choose a task someone would pay you to do",
+        "start": 50.65
+      },
+      {
+        "title": "Write the brief before you design anything",
+        "start": 122.48
+      },
+      {
+        "title": "Show the work at reading size",
+        "start": 169.71
+      },
+      {
+        "title": "Explain the choice that matters most",
+        "start": 256.78
+      },
+      {
+        "title": "Give the reader a way to judge the revision",
+        "start": 288.88
+      },
+      {
+        "title": "Package the sample for an application",
+        "start": 375.69
+      }
+    ],
+    "sourceHash": "9da23afa8ab039ddbad4e562ff3fbe29400e0aa1033cbb2e45379259825860a4",
+    "audioHash": "e8ba1dc9029a540e63df54a7bff155458091f722faa9ac6e0a107e0a0a96bba2"
+  },
+  {
+    "slug": "measure-ai-search-visibility",
+    "seconds": 430,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "Choose a decision before you collect numbers",
+        "start": 65.34
+      },
+      {
+        "title": "Make a spreadsheet you could hand to a colleague",
+        "start": 142.82
+      },
+      {
+        "title": "Read the overlap before celebrating a percentage",
+        "start": 227.51
+      },
+      {
+        "title": "Compare your sample with real search activity",
+        "start": 301.67
+      },
+      {
+        "title": "Choose the next edit",
+        "start": 384.47
+      }
+    ],
+    "sourceHash": "87a507b01d8398e7c9c5666355b8bd53831ffddfd9abdd306c2b54cb7122ebc9",
+    "audioHash": "88ef3d47e4ffff06c51b1d549af5af234c3626302a2c949cacfce13ab51d1dba"
+  },
+  {
+    "slug": "run-a-geo-audit",
+    "seconds": 477,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
+        "title": "1. Write the answer you expect to find",
+        "start": 99.49
+      },
+      {
+        "title": "2. Check what a search system can access",
+        "start": 141.08
+      },
+      {
+        "title": "3. Run the page through the GEO Auditor",
+        "start": 194.91
+      },
+      {
+        "title": "4. Translate the six scores into questions",
+        "start": 262.04
+      },
+      {
+        "title": "5. Rewrite the passage that affects the decision",
+        "start": 344.8
+      },
+      {
+        "title": "6. Retest the claim and record the result",
+        "start": 410.25
+      }
+    ],
+    "sourceHash": "04dc7a9da68ab3c7b28f8f575ddc0df4116fdb400597b0d5b39a9fb997940149",
+    "audioHash": "3400ea4e3b1d499c1440e61472989297be26e8dd195048b190c53d71c59bc285"
+  },
+  {
+    "slug": "zero-click-content-strategy",
+    "seconds": 468,
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start": 0
+      },
+      {
         "title": "What the missing clicks can tell you",
-        "start": 41.3
+        "start": 66.91
       },
       {
         "title": "Find out which questions lost traffic",
-        "start": 124.75
+        "start": 157.34
       },
       {
         "title": "Give each page a job",
-        "start": 216.13
+        "start": 248.98
       },
       {
         "title": "Keep the quick reference",
-        "start": 283.78
+        "start": 316.63
       },
       {
         "title": "Combine overlapping explanations",
-        "start": 305.38
+        "start": 342.46
       },
       {
         "title": "Build the missing step",
-        "start": 334.69
+        "start": 371.76
       },
       {
         "title": "Decide what would earn a second Friday",
-        "start": 368.83
+        "start": 405.9
       }
     ],
-    "sourceHash": "40e9a6bbd12f930fd04489c8e4b522d2b61e3e7b0fab1bcdee66a5d2b4abe7f2",
-    "audioHash": "e00e05a4c1f710ae53ec9e2fb2c7b8e3703760612ac5de2bdecfcd2644a8b007"
+    "sourceHash": "0ab8c7374133890941087933db686e0a6412efb189bae7854d70504f1669ba15",
+    "audioHash": "229192c894d24128115d1ca43ace9f7b618a442b32d39deef2c8440d7740614f"
   }
 ]

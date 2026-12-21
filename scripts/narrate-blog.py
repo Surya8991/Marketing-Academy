@@ -123,9 +123,34 @@ def table(lines):
             yield table_row(header, cells)
 
 
+def describe_flow(match):
+    """Read the blog's single-block step diagrams without evaluating MDX."""
+    flow = re.fullmatch(
+        r'<LessonFlow\s+title="([^"]+)"\s+icon="\w+"\s+blocks=\{\[\s*\{\s*'
+        r'steps:\s*\[(.*?)\],\s*symbols:\s*\[[\w", ]*\],\s*'
+        r'(?:loopTo:\s*\d+,\s*)?\},\s*\]\}\s*(?:caption="([^"]+)"\s*)?/>',
+        match[0], re.DOTALL,
+    )
+    if not flow:
+        raise ValueError("Review the LessonFlow before recording")
+    title, rows, caption = flow.groups()
+    steps = json.loads("[" + rows.strip().removesuffix(",") + "]")
+    lines = [title]
+    for action, detail in steps:
+        lines.append(f"{action}. {detail}")
+    if caption:
+        lines.append(caption)
+    return "\n".join(lines)
+
+
 def narration(source):
     meta, body = source.split("};", 1)
     yield spoken(json.loads(meta.split("=", 1)[1] + "}")["title"]), "title"
+    # Keep callout text and diagram steps in the current chapter. Only
+    # Markdown headings create seek points. Unknown JSX still fails in spoken().
+    body = re.sub(r'^<Callout type="tip" title="([^"]+)">\n(.*?)^</Callout>$',
+                  r"\1\n\2", body, flags=re.MULTILINE | re.DOTALL)
+    body = re.sub(r"^<LessonFlow\s.*?^/>$", describe_flow, body, flags=re.MULTILINE | re.DOTALL)
     for is_table, lines in groupby(body.splitlines(), key=lambda line: line.startswith("|")):
         if is_table:
             for row in table(lines):
