@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { it } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import ArticleAudio from "@/app/blog/ArticleAudio";
+import NarrationPlayer from "@/components/NarrationPlayer";
 import { getPostAudio } from "@/lib/article-audio";
 import recordings from "@/lib/blog-audio.json";
 
@@ -32,7 +32,8 @@ it("matches each narration to the current article and versioned public MP3", () 
 });
 
 it("offers labelled playback with no autoplay or audio preload", () => {
-  const html = renderToStaticMarkup(createElement(ArticleAudio, {
+  const html = renderToStaticMarkup(createElement(NarrationPlayer, {
+    kind: "article",
     src: "/example.mp3", seconds: 389,
     chapters: [{ title: "Introduction", start: 0 }, { title: "Worked example", start: 75.12 }],
   }));

@@ -22,6 +22,8 @@ import type { Metadata } from "next";
 import { LESSON_DATES } from "@/lib/lesson-dates";
 import { AUTHOR } from "@/lib/author";
 import { parseFaq } from "@/lib/faq";
+import NarrationPlayer from "@/components/NarrationPlayer";
+import { getLessonAudio } from "@/lib/lesson-audio";
 import { fitTitle, clip, SITE_URL } from "@/lib/site";
 import { lessonSeo } from "@/lib/lesson-seo";
 import fs from "fs";
@@ -103,12 +105,14 @@ export default async function LessonPage({ params }: Props) {
 
   // Estimate reading time, and pull the FAQ for FAQPage JSON-LD, from the raw MDX source
   let readTime = 5;
+  let audio = null;
   let faq: { q: string; a: string }[] = [];
   try {
     const raw = fs.readFileSync(
       path.join(process.cwd(), "src", "content", sourceCat, `${lesson}.mdx`),
       "utf-8"
     );
+    audio = getLessonAudio(sourceCat, lesson, raw);
     const text = raw
       .replace(/```[\s\S]*?```/g, "")
       .replace(/export const \w+ = \{[\s\S]*?\};/g, "")
@@ -283,6 +287,8 @@ export default async function LessonPage({ params }: Props) {
                 <ShareButtons title={lessonMeta?.title ?? lesson} url={`${BASE}/learn/${category}/${lesson}`} />
               </div>
             </header>
+
+            {audio && <NarrationPlayer kind="lesson" key={audio.src} {...audio} />}
 
             {/* Mobile ToC */}
             <TableOfContentsMobile

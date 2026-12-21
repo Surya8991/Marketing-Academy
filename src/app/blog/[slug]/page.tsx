@@ -7,7 +7,7 @@ import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/Tabl
 import { AUTHOR } from "@/lib/author";
 import { getAllPosts, getPostBySlug, getPostFaq, postSchemaDates } from "@/lib/blog";
 import { getPostAudio } from "@/lib/article-audio";
-import ArticleAudio from "../ArticleAudio";
+import NarrationPlayer from "@/components/NarrationPlayer";
 import { JsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { clip, fitTitle, shareImage, SITE_URL } from "@/lib/site";
 import ArticleMeta, { tagLabel } from "../ArticleMeta";
@@ -88,7 +88,7 @@ export default async function ArticlePage({ params }: Props) {
             <Link href={AUTHOR.url} rel="author" className="text-sm font-medium hover:underline">By {post.author}</Link>
             <ArticleMeta post={post} full />
           </div>
-          {audio ? <ArticleAudio key={audio.src} {...audio} /> : <hr className="mt-7 mb-8 border-border" />}
+          {audio ? <NarrationPlayer kind="article" key={audio.src} {...audio} /> : <hr className="mt-7 mb-8 border-border" />}
         </header>
         <div className="flex gap-12">
           <div className="mx-auto xl:mx-0 min-w-0 w-full max-w-3xl">

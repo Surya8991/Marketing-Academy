@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ListMusic, Pause, Play, RotateCcw } from "lucide-react";
 
-type ArticleAudioProps = {
+type NarrationProps = {
+  kind: "article" | "lesson";
   src: string;
   seconds: number;
   chapters: { title: string; start: number }[];
@@ -14,7 +15,7 @@ function clock(seconds: number) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
-export default function ArticleAudio({ src, seconds, chapters }: ArticleAudioProps) {
+export default function NarrationPlayer({ kind, src, seconds, chapters }: NarrationProps) {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -65,10 +66,10 @@ export default function ArticleAudio({ src, seconds, chapters }: ArticleAudioPro
     remember(next);
   }
 
-  const action = playing ? "Pause narration" : position ? "Resume narration" : "Listen to this article";
+  const action = playing ? "Pause narration" : position ? "Resume narration" : `Listen to this ${kind}`;
   const current = chapters.findLastIndex(chapter => chapter.start <= position);
   return (
-    <section aria-label="Article audio" className="my-7 rounded-2xl border border-border bg-card px-4 py-3.5 sm:px-5 print:hidden">
+    <section aria-label={kind === "lesson" ? "Lesson audio" : "Article audio"} className="my-7 rounded-2xl border border-border bg-card px-4 py-3.5 sm:px-5 print:hidden">
       <audio ref={player} src={src} preload="none"
         onPlay={() => setPlaying(true)}
         onPause={event => {
@@ -128,7 +129,7 @@ export default function ArticleAudio({ src, seconds, chapters }: ArticleAudioPro
             <span className="text-muted-foreground truncate">{chapters[current]?.title}</span>
             <ChevronDown aria-hidden size={16} className="ml-auto shrink-0 group-open:rotate-180" />
           </summary>
-          <ol className="space-y-0.5">
+          <ol className="space-y-0.5 max-h-80 overflow-y-auto overscroll-contain">
             {chapters.map(({ title, start }, index) => (
               <li key={start}>
                 <button type="button" aria-label={`Play ${title} at ${clock(start)}`}
