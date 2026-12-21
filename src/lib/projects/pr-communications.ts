@@ -2728,9 +2728,9 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
         "PITCH 1, 'New Frame Collection Drop' — KILL\n" +
         "  - Sent to a finance reporter with no fashion/retail beat history\n" +
         "  - No spokesperson named, no data point, just a product announcement\n\n" +
-        "PITCH 2, 'Home Try-On Waitlist Hits Record High' — APPROVE\n" +
+        "PITCH 2, 'Thousands Join Home Try-On Waitlist' — APPROVE\n" +
         "  - Targeted correctly at a retail-beat reporter who covered DTC waitlists last month\n" +
-        "  - Leads with the number (20,000-person waitlist) in sentence one\n" +
+        "  - Opens with the company's reported Home Try-On waitlist of thousands\n" +
         "  - Names Neil B. as spokesperson, available for interview\n\n" +
         "PITCH 3, 'Sustainability Update' — REVISE\n" +
         "  - Real data point buried in paragraph three, move it to the opener\n" +

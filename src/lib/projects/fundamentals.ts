@@ -2683,7 +2683,7 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
               defect: "Opens with a product spec (acetate, hinges, coating) instead of a scroll-stopping hook",
               severity: "critical",
               whyItMatters:
-                "Cold audiences see about 1.7 seconds of a scrolling feed before moving on; specs don't interrupt anything, they only make sense to someone already paying attention.",
+                "Test whether the opening gives a new audience a reason to pay attention before you introduce detailed specifications.",
               lessonRef: "the-four-stages-explained-simply",
               owner: "you",
             },

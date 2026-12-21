@@ -1512,7 +1512,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "AIDA",
     slug: "aida",
     definition:
-      "Attention, Interest, Desire, Action: a four-stage copywriting framework describing how effective sales messages move a reader toward a decision. First formalized by E. St. Elmo Lewis in 1898. Still the most widely taught copywriting structure. Nearly every effective ad, email, or landing page follows some version of this arc.",
+      "Attention, Interest, Desire, Action: a four-stage copywriting framework for assessing what a message needs to accomplish.",
     category: "Copywriting",
     relatedTerms: ["pas", "usp", "headline", "cta"],
     whyItMatters: "It gives you a simple checklist for writing: if a piece of copy fails to hold attention or never asks for action, you can see which step broke. It stops copy from being all features and no direction.",

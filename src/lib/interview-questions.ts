@@ -593,7 +593,7 @@ export const INTERVIEW_SECTIONS: InterviewSection[] = [
     conceptualQAs: [
       {
         q: "What is the AIDA framework, where does it work best, and where does it fail?",
-        a: "AIDA stands for Attention, Interest, Desire, Action, describing the cognitive journey a reader takes from first seeing a piece of content to taking a conversion action. It works well for direct response copy: landing pages, email sequences, and display ads where you control the full reading environment and the reader is moving through a defined sequence. It breaks down in ambient and brand contexts where attention is not controllable (social media feeds), where the customer lifecycle is long and non-linear (B2B enterprise), and where the goal is brand recall rather than immediate conversion.\n\nIn 2026, the most important update to the model is that 'Attention' has shrunk dramatically: on mobile content, you have under 1.7 seconds to earn the next step, which means the opening hook must be extraordinarily specific rather than broadly clever.",
+        a: "AIDA stands for Attention, Interest, Desire and Action. Use it to decide which job a message should do and where to investigate if the campaign underperforms.\n\nA useful opening gives the audience a reason to pay attention. Test it alongside what happens after the click.",
       },
       {
         q: "What is the difference between direct response copywriting and brand copywriting, and when would you choose one over the other?",

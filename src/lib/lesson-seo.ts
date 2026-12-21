@@ -780,7 +780,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
   },
   "psychology/peak-end-rule": {
     title: "Peak-End Rule: Design Experiences People Remember",
-    description: "Learn why people judge an experience by its emotional peak and its ending, how marketers apply the peak-end rule, and where it backfires.",
+    description: "Learn how peaks and endings can shape memories of an experience and how to test changes in a customer journey.",
   },
   "psychology/psychology-101": {
     description: "Learn why human psychology matters more than channel tactics, how core principles work in marketing, and how to apply them ethically from day one.",

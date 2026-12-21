@@ -1327,7 +1327,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
           concept: "Anchor order determines whether a price feels generous or greedy",
           lessonAnchor: "how-it-actually-works",
           theoryRecap:
-            "The lesson explains that the brain doesn't independently evaluate a price, it evaluates the price relative to whatever anchor it saw first. $999 next to $499 reads as a deal; $499 alone reads as an expense.",
+            "The premium price gives buyers a reference point. Explain how that point might influence how they evaluate the entry price.",
           question:
             "Which of the three subscription tiers on the page functions as the anchor, and does its position make the plan you actually want to sell look proportionate, or does the page need reordering?",
           toolName: "Google Sheets",
@@ -2501,7 +2501,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
         "Given two synthetic-but-realistic screens from a resale subscription's signup and cancellation flow, separate legitimate choice-architecture nudges from dark-pattern sludge, and correctly reject two plausible-looking distractors.",
       companyId: "thredup",
       scenario:
-        "ThredUp's resale subscription is under a UX audit ahead of a compliance review triggered by the FTC's Click-to-Cancel rule. You've been handed two flow screens (recreated from common patterns seen across resale/subscription apps) to grade.",
+        "ThredUp's resale subscription is the context for a UX audit. You've been handed two hypothetical flow screens inspired by common resale and subscription patterns to grade.",
       brief: "For each screen, list every real defect with severity, then explain why the listed distractors are NOT actually violations.",
       mode: "teardown",
       conceptsCovered: ["How It Actually Works", "Where It Backfires / Ethical Limits"],
@@ -2558,7 +2558,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
             {
               defect: "Cancellation requires a phone call during limited business hours with no online option, despite signup being fully self-serve online",
               severity: "critical",
-              whyItMatters: "This is the textbook roach-motel pattern, easy in, deliberately hard out, and is exactly what the FTC's 2023 Click-to-Cancel rule targets.",
+              whyItMatters: "This is a roach-motel pattern: signing up is easy while cancelling is deliberately difficult.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },
@@ -2765,7 +2765,7 @@ export const PSYCHOLOGY_PROJECTS: Record<string, Project[]> = {
                 "Removing the self-serve cancel path entirely, forcing a phone call during limited business hours with a stated 22-minute hold",
               severity: "critical",
               whyItMatters:
-                "Creates deliberate asymmetric friction: signup was one click, cancellation requires a scheduled phone call, exactly the pattern the FTC's 2024 Click-to-Cancel rule was built to stop.",
+                "Creates deliberate asymmetric friction: signup was one click, while cancellation requires a scheduled phone call.",
               lessonRef: "Where It Backfires / Ethical Limits",
               owner: "developer",
             },

@@ -3,7 +3,7 @@
 Lessons still to fact-check, in priority order. The 60 pilot lessons are done (see PILOT_SUMMARY.md).
 Live URL: `https://academy.suryalokesh.com/learn/<lesson>`. A check means a report exists. It does not mean every claim was verified. Save each Gemini report as `docs/fact-check/gemini/<category>__<slug>.md`, then tick the box.
 
-Claude Blog reports cover groups of four in [B01](claude-blog-B01.md), [B02](claude-blog-B02.md), [B03](claude-blog-B03.md), [B04](claude-blog-B04.md) and [B05](claude-blog-B05.md). Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next batch. Start with the first unchecked row and skip any intervening checked rows.
+See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project skill](../../.agents/skills/lesson-fact-check/SKILL.md) for the next four unchecked lessons. Skip checked rows.
 
 ## Tier 1: Google already shows these (146)
 
@@ -62,50 +62,50 @@ Claude Blog reports cover groups of four in [B01](claude-blog-B01.md), [B02](cla
 - [x] `fundamentals/what-is-marketing`
 - [x] `cro/exit-intent`
 - [x] `paid-ads/ad-copy-frameworks`
-- [ ] `psychology/peak-end-rule`
-- [ ] `psychology/choice-architecture`
-- [ ] `psychology/halo-effect`
-- [ ] `seo/international-seo`
-- [ ] `legal-compliance/native-advertising-disclosure`
-- [ ] `marketing-leadership/board-reporting-marketing`
-- [ ] `psychology/anchoring-framing`
-- [ ] `mental-models/circle-of-competence`
-- [ ] `events-experiential/user-conference-strategy`
-- [ ] `pr-communications/pr-101`
-- [ ] `fundamentals/marketing-math`
-- [ ] `events-experiential/roadshow-multi-city-events`
-- [ ] `cro/micro-conversions-assisted-paths`
-- [ ] `tools/gsc-bing-webmaster`
-- [ ] `product-marketing/win-loss-analysis`
-- [ ] `ai-marketing/synthetic-audience-testing`
-- [ ] `marketing-leadership/marketing-budget-planning`
-- [ ] `events-experiential/event-marketing-tech-stack`
-- [ ] `tools/hootsuite-buffer`
-- [ ] `content/content-moats`
-- [ ] `affiliate-marketing/affiliate-fraud-compliance`
-- [ ] `tools/no-code-marketing-tools`
-- [ ] `copywriting/direct-vs-brand-copy`
-- [ ] `psychology/loss-aversion`
-- [ ] `legal-compliance/coppa-marketing-to-children`
-- [ ] `psychology/storytelling-psychology`
-- [ ] `legal-compliance/comparative-advertising-law`
-- [ ] `social/organic-vs-paid`
-- [ ] `fundamentals/aida-funnel`
-- [ ] `brand-strategy/brand-archetypes`
-- [ ] `content/content-localization`
-- [ ] `email/list-hygiene-sunset-policy`
-- [ ] `paid-ads/google-shopping-pmax`
-- [ ] `psychology/behavioral-economics`
-- [ ] `ai-marketing/ai-paid-ads`
-- [ ] `seo/brand-serp-control`
-- [ ] `tools/marketing-tool-migration`
-- [ ] `psychology/habit-loops`
-- [ ] `psychology/endowment-effect`
-- [ ] `fundamentals/revops-for-marketers`
-- [ ] `pr-communications/data-driven-pr`
-- [ ] `product-marketing/renewal-marketing`
-- [ ] `product-marketing/category-creation`
-- [ ] `affiliate-marketing/micro-influencer-affiliate-hybrid`
+- [x] `psychology/peak-end-rule`
+- [x] `psychology/choice-architecture`
+- [x] `psychology/halo-effect`
+- [x] `seo/international-seo`
+- [x] `legal-compliance/native-advertising-disclosure`
+- [x] `marketing-leadership/board-reporting-marketing`
+- [x] `psychology/anchoring-framing`
+- [x] `mental-models/circle-of-competence`
+- [x] `events-experiential/user-conference-strategy`
+- [x] `pr-communications/pr-101`
+- [x] `fundamentals/marketing-math`
+- [x] `events-experiential/roadshow-multi-city-events`
+- [x] `cro/micro-conversions-assisted-paths`
+- [x] `tools/gsc-bing-webmaster`
+- [x] `product-marketing/win-loss-analysis`
+- [x] `ai-marketing/synthetic-audience-testing`
+- [x] `marketing-leadership/marketing-budget-planning`
+- [x] `events-experiential/event-marketing-tech-stack`
+- [x] `tools/hootsuite-buffer`
+- [x] `content/content-moats`
+- [x] `affiliate-marketing/affiliate-fraud-compliance`
+- [x] `tools/no-code-marketing-tools`
+- [x] `copywriting/direct-vs-brand-copy`
+- [x] `psychology/loss-aversion`
+- [x] `legal-compliance/coppa-marketing-to-children`
+- [x] `psychology/storytelling-psychology`
+- [x] `legal-compliance/comparative-advertising-law`
+- [x] `social/organic-vs-paid`
+- [x] `fundamentals/aida-funnel`
+- [x] `brand-strategy/brand-archetypes`
+- [x] `content/content-localization`
+- [x] `email/list-hygiene-sunset-policy`
+- [x] `paid-ads/google-shopping-pmax`
+- [x] `psychology/behavioral-economics`
+- [x] `ai-marketing/ai-paid-ads`
+- [x] `seo/brand-serp-control`
+- [x] `tools/marketing-tool-migration`
+- [x] `psychology/habit-loops`
+- [x] `psychology/endowment-effect`
+- [x] `fundamentals/revops-for-marketers`
+- [x] `pr-communications/data-driven-pr`
+- [x] `product-marketing/renewal-marketing`
+- [x] `product-marketing/category-creation`
+- [x] `affiliate-marketing/micro-influencer-affiliate-hybrid`
 - [ ] `email/winback`
 - [ ] `copywriting/voice-and-tone`
 - [ ] `marketing-leadership/marketing-leader-negotiating-offer`
@@ -114,10 +114,10 @@ Claude Blog reports cover groups of four in [B01](claude-blog-B01.md), [B02](cla
 - [ ] `tools/headless-cms-selection`
 - [ ] `affiliate-marketing/affiliate-cookie-tracking-technical`
 - [ ] `affiliate-marketing/influencer-vs-affiliate`
-- [ ] `legal-compliance/state-privacy-law-patchwork-2026`
-- [ ] `affiliate-marketing/affiliate-program-management`
-- [ ] `affiliate-marketing/international-affiliate-programs`
-- [ ] `content/content-demand-research`
+- [x] `legal-compliance/state-privacy-law-patchwork-2026`
+- [x] `affiliate-marketing/affiliate-program-management`
+- [x] `affiliate-marketing/international-affiliate-programs`
+- [x] `content/content-demand-research`
 - [ ] `marketing-leadership/hiring-marketing-generalists-specialists`
 - [ ] `mental-models/red-queen-effect-marketing`
 - [ ] `tools/revenue-intelligence-tools`
@@ -595,3 +595,23 @@ Claude Blog reports cover groups of four in [B01](claude-blog-B01.md), [B02](cla
 - [ ] `seo/mobile-first-indexing`
 - [ ] `seo/seo-for-ai-platforms`
 - [ ] `social/short-form-video-algorithms`
+
+## Claude Blog report index
+
+- [B01](claude-blog-B01.md) · `mental-models/survivorship-bias-marketing`, `legal-compliance/drip-pricing-junk-fees`, `legal-compliance/ai-generated-content-ftc`, `content/serialized-content-strategy`
+- [B02](claude-blog-B02.md) · `content/interactive-content`, `content/ebooks-whitepapers`, `copywriting/storytelling-copy`, `content/what-is-content-marketing`
+- [B03](claude-blog-B03.md) · `events-experiential/conference-sponsorship-roi`, `psychology/scarcity-urgency`, `growth/north-star-metric`, `events-experiential/event-swag-branded-merch`
+- [B04](claude-blog-B04.md) · `cro/urgency-design`, `seo/how-search-works`, `growth/plg`, `content/content-distribution`
+- [B05](claude-blog-B05.md) · `psychology/ikea-effect`, `fundamentals/what-is-marketing`, `cro/exit-intent`, `paid-ads/ad-copy-frameworks`
+- [B06](claude-blog-B06.md) · `psychology/peak-end-rule`, `psychology/choice-architecture`, `psychology/halo-effect`, `seo/international-seo`
+- [B07](claude-blog-B07.md) · `legal-compliance/native-advertising-disclosure`, `marketing-leadership/board-reporting-marketing`, `psychology/anchoring-framing`, `mental-models/circle-of-competence`
+- [B08](claude-blog-B08.md) · `events-experiential/user-conference-strategy`, `pr-communications/pr-101`, `fundamentals/marketing-math`, `events-experiential/roadshow-multi-city-events`
+- [B09](claude-blog-B09.md) · `cro/micro-conversions-assisted-paths`, `tools/gsc-bing-webmaster`, `product-marketing/win-loss-analysis`, `ai-marketing/synthetic-audience-testing`
+- [B10](claude-blog-B10.md) · `marketing-leadership/marketing-budget-planning`, `events-experiential/event-marketing-tech-stack`, `tools/hootsuite-buffer`, `content/content-moats`
+- [B11](claude-blog-B11.md) · `affiliate-marketing/affiliate-fraud-compliance`, `tools/no-code-marketing-tools`, `copywriting/direct-vs-brand-copy`, `psychology/loss-aversion`
+- [B12](claude-blog-B12.md) · `legal-compliance/coppa-marketing-to-children`, `psychology/storytelling-psychology`, `legal-compliance/comparative-advertising-law`, `social/organic-vs-paid`
+- [B13](claude-blog-B13.md) · `fundamentals/aida-funnel`, `brand-strategy/brand-archetypes`, `content/content-localization`, `email/list-hygiene-sunset-policy`
+- [B14](claude-blog-B14.md) · `paid-ads/google-shopping-pmax`, `psychology/behavioral-economics`, `ai-marketing/ai-paid-ads`, `seo/brand-serp-control`
+- [B15](claude-blog-B15.md) · `tools/marketing-tool-migration`, `psychology/habit-loops`, `psychology/endowment-effect`, `fundamentals/revops-for-marketers`
+- [B16](claude-blog-B16.md) · `pr-communications/data-driven-pr`, `product-marketing/renewal-marketing`, `product-marketing/category-creation`, `affiliate-marketing/micro-influencer-affiliate-hybrid`
+- [B19](claude-blog-B19.md) · `legal-compliance/state-privacy-law-patchwork-2026`, `affiliate-marketing/affiliate-program-management`, `affiliate-marketing/international-affiliate-programs`, `content/content-demand-research`

@@ -8094,7 +8094,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Given a data-grounded synthetic persona's simulated reactions to three subject lines, forecast which line is safest to send to a real list and identify which of the lesson's hard limits still apply before trusting the result.",
       companyId: "five-star-business-finance",
       scenario:
-        "You're the marketing analyst at Five-Star Business Finance, the Chennai-based MSME secured-lending NBFC, launching a new working-capital loan product to its existing small-business customer base. You built a synthetic persona from 40 support-ticket transcripts and 15 renewal-call notes, and asked it to react to three subject line candidates before the real send to 60,000 borrowers.",
+        "In this fictional exercise, use a synthetic profile of an existing borrower to review three subject lines. Base the profile on invented constraints. Test comprehension with real participants before a wider send.",
       brief:
         "Read the persona's synthetic reactions, forecast which subject line the real list is least likely to flag as spam or confusing, and name the one thing the synthetic test cannot tell you.",
       mode: "diagnostic",
@@ -8176,7 +8176,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're the marketing analyst at Concord Biotech, the Ahmedabad-founded fermentation-based API manufacturer, three weeks after testing a new value proposition against a synthetic 'R&D Director evaluating a new API supplier' persona. A real 8-account customer survey has just come back, and you need to decide whether the synthetic panel is trustworthy enough to run solo on the next three campaigns.",
       brief:
-        "Score the synthetic-vs-real agreement rate against the industry benchmark cited in the lesson, and recommend scale-up, re-grounding, or another real round.",
+        "Report the agreement count, describe disagreements and propose a follow-up check.",
       mode: "calibration",
       conceptsCovered: [
         "Validating synthetic feedback against a real benchmark before scaling trust in it",
@@ -8187,24 +8187,24 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Validating synthetic feedback against a real benchmark before scaling trust in it",
           lessonAnchor: "when-to-trust-synthetic-feedback-vs-when-to-run-real-research",
           theoryRecap:
-            "The lesson's hybrid workflow is explicit: start with synthetic testing to iterate fast, then run one small real validation round and compare, if synthetic and real feedback align you've validated the setup; if they diverge wildly, the personas need more grounding data before you scale.",
+            "Compare independent responses under a predefined rule and examine disagreements before relying on a simulation.",
           question:
-            "6 of 8 synthetic predictions matched what the real survey respondents actually said (75% agreement). One platform in this lesson claims a 78% correlation benchmark from its own validation study. Does 75% clear the bar to trust this persona for the next three campaigns solo?",
+            "Six of eight simulated answers matched the human responses. What did the two disagreements concern, and what should the team test next?",
           toolName: "Google Sheets",
           where: "Build a two-column comparison table (synthetic prediction vs. real answer) and a match/mismatch flag column.",
           procedure: [
             "List the 8 questions asked, with the synthetic persona's predicted top objection in column B and the real survey respondent's actual top objection in column C",
             "Flag each row MATCH or MISMATCH in column D",
             "Calculate the percentage of MATCH rows (=COUNTIF(D:D,\"MATCH\")/8)",
-            "Compare the calculated rate against the 78% benchmark the lesson cites for a mature synthetic-testing platform",
+            "Report the match count and denominator. Explain why agreement on eight questions cannot establish a sales forecast.",
             "Read the 2 mismatched rows for a pattern, not just a number",
           ],
           outputSample:
             "Synthetic vs. real, 8-question comparison (Concord Biotech, R&D Director persona)\n\n1. Top switching objection: synthetic=\"regulatory filing continuity\" real=\"regulatory filing continuity\" MATCH\n2. Price sensitivity: synthetic=\"moderate, tied to volume\" real=\"moderate, tied to volume\" MATCH\n3. Preferred contact channel: synthetic=\"technical webinar\" real=\"in-person plant audit\" MISMATCH\n4. Sample-review timeline: synthetic=\"2 weeks acceptable\" real=\"2 weeks acceptable\" MATCH\n5. Compliance documentation priority: synthetic=\"DMF status first\" real=\"DMF status first\" MATCH\n6. Emotional response to new-vendor risk: synthetic=\"neutral, data-driven\" real=\"cautious, wants a plant visit\" MISMATCH\n7. Contract length preference: synthetic=\"annual\" real=\"annual\" MATCH\n8. Deal-breaker: synthetic=\"missed regulatory deadline\" real=\"missed regulatory deadline\" MATCH\n\nAgreement: 6/8 = 75%. Both mismatches involve in-person, sensory trust signals (plant visits, audits), not documented in the persona's training data.",
-          healthy: "75% agreement, below the 78% benchmark, with mismatches concentrated in exactly the emotional/sensory category the lesson already flags as a synthetic-testing blind spot.",
+          healthy: "Report six matches among eight questions. The two mismatches concerned in-person contact and deserve a follow-up.",
           unhealthy: "Treating 75% as 'close enough' and running the next three campaigns on synthetic feedback alone with no real check.",
           interpret:
-            "A below-benchmark agreement rate with mismatches clustered in one known blind spot is a specific, fixable gap, not a reason to abandon synthetic testing entirely.",
+            "Investigate the disagreements and test the revised prompt against new human responses.",
           soWhat: [
             {
               symptom: "Team wants to skip the next real validation round to save two weeks",
@@ -8234,12 +8234,12 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         ],
         paid: [],
       },
-      deliverable: "A calibration memo stating the measured agreement rate against the cited benchmark, the pattern in the mismatches, and a scale-up-or-revalidate recommendation.",
+      deliverable: "A calibration memo with the observed match count, disagreements and the next validation step.",
       sampleOutput:
-        "Five-Star Business Finance, calibration memo (excerpt)\n\nAgreement rate: 7/8 = 87.5% vs. 78% platform benchmark. Persona cleared the threshold.\n\nRecommendation: Scale this persona to the next two campaign tests without a real validation round; re-check calibration again after the third campaign.",
+        "Practice calibration memo\nSeven of eight answers matched (87.5%). Review the disagreement, then check the revised profile against new participants before extending its use.",
       successCriteria: [
         "Correctly calculates the agreement rate from the comparison table",
-        "Compares the calculated rate against the lesson's cited benchmark rather than judging it in isolation",
+        "Reports the denominator and distinguishes agreement from correlation",
         "Recommendation follows from where the mismatches cluster, not just the raw percentage",
       ],
       portfolioReady: true,

@@ -5951,14 +5951,14 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       id: "gsc-bing-webmaster-coverage-triage",
       tier: "mini",
       archetype: "audit",
-      title: "Triage the Coverage Report: Which Crawl Errors Actually Block Rankings",
+      title: "Triage Page Indexing Issues in Search Console",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a synthetic 12-URL GSC Coverage export mixing 404s, robots.txt blocks, redirect loops, and soft 404s, correctly sort each by whether it blocks indexing and assign a fix and an owner.",
+        "Given a synthetic 12-URL Search Console Page indexing export mixing 404s, robots.txt blocks, redirect loops, and soft 404s, correctly sort each by whether it blocks indexing and assign a fix and an owner.",
       companyId: "bansal-wire-industries",
       scenario:
-        "You're the marketing coordinator at Bansal Wire Industries, the Ghaziabad-based stainless steel wire manufacturer that exports to 60+ countries. Buyers in each export market find your product-category pages through search, and this month's Coverage report just landed with 12 flagged URLs.",
+        "For this fictional Bansal Wire Industries exercise, inspect 12 flagged URLs in the Page indexing report. Decide which pages buyers should find.",
       brief:
         "Sort each flagged URL into 'blocks indexing, fix now' vs 'does not block indexing, low priority', then assign a fix and an owner (you vs a developer) for each.",
       mode: "diagnostic",
@@ -5969,13 +5969,13 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing crawl errors by whether they block indexing",
           lessonAnchor: "step-1-fix-crawl-errors-first",
           theoryRecap:
-            "The lesson's Step 1 groups crawl errors into four types: 404s (page gone), blocked-by-robots.txt (you blocked the crawler yourself), redirect loops (A to B to A), and soft 404s (a 'not found' page returning a 200 OK status). Search engines cannot rank a page they cannot read, so these get fixed before any content or keyword work.",
+            "A crawl block can prevent Google from reading the page. A proper 404 can be intentional. Check what each URL is meant to do before assigning a fix.",
           question:
             "Of these 12 flagged URLs, which need a fix today because they block indexing, and which can wait?",
           toolName: "Google Search Console",
           where: "Index > Pages > 'Why pages aren't indexed', filtered to this month's newly flagged URLs",
           procedure: [
-            "Export the 12 flagged rows (URL, last crawled, status) from the Coverage report",
+            "Export the 12 flagged rows (URL, last crawled, status) from the Page indexing report",
             "Tag each row with its error type: 404, blocked-by-robots.txt, redirect loop, or soft 404",
             "Mark 404s and soft 404s on live product-category pages as 'blocks indexing, fix now'",
             "Mark blocked-by-robots.txt rows as 'blocks indexing, fix now' only if the URL should be public",
@@ -5990,7 +5990,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Treating every flagged row as equally urgent, or leaving an accidental robots.txt block on a live export-market page unfixed because 'it's just a warning'.",
           interpret:
-            "A Coverage flag is not automatically a problem, it's a prompt to check whether the URL is supposed to be reachable.",
+            "A report entry is a reason to check the purpose of the URL. A deleted page with no replacement may correctly return a 404.",
           soWhat: [
             {
               symptom: "An export-market landing page is blocked by robots.txt and buyers in that country can't find you in search",
@@ -6010,7 +6010,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "Google Search Console",
-            role: "Pull the Coverage report and confirm each URL's real status",
+            role: "Pull the Page indexing report and confirm each URL's real status",
             why: "It's the direct source of truth for how Google sees each page, and it's free with no verification cost",
             required: true,
             lastVerified: "2026-08",
@@ -6070,7 +6070,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
               defect: "High Impressions, Low CTR",
               severity: "moderate",
               whyItMatters:
-                "Position 6 means the page is already on page 1, right where people are looking, but a 1.1% CTR against 8,400 monthly impressions means almost everyone scrolls past it. The generic title tag gives no reason to click over competitors.",
+                "92 clicks from 8,400 impressions give about 1.1% CTR. An average position of six does not mean every impression occurred in the same place. Compare queries and devices before testing a title.",
               lessonRef: "High Impressions, Low CTR",
               owner: "you",
             },

@@ -5461,7 +5461,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given the actual hreflang blocks from a rushed regional launch, spot the reciprocity break, the invalid language code, and the partial-rollout gap before they cost the site 20-30% of potential international traffic.",
+        "Given hreflang blocks from a rushed regional launch, spot a reciprocity break, an invalid language code, and a missing market relationship.",
       companyId: "grab",
       scenario:
         "Grab's Indonesia and Thailand city-guide pages just went live under a rushed rollout ahead of a regional promo. You're handed the actual hreflang blocks from both pages, plus the homepage, to sign off before the promo goes live in 48 hours.",
@@ -5549,7 +5549,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
                 "hreflang tags exist only on the homepage; 2,847 category and city-guide pages, including the /id/food-delivery/ page going live for the promo, have none",
               severity: "critical",
               whyItMatters:
-                "The lesson calls this the most common hreflang mistake: Google only acts on hreflang when it's consistent site-wide, and a partial rollout can send conflicting signals that make things worse than having no hreflang at all, an estimated 20-30% of potential international traffic at stake.",
+                "Missing reciprocal links can prevent Google from processing the affected pair. A staged rollout can cover a subset of locales if the links between them are reciprocal.",
               lessonRef: "How hreflang Tags Work: the most common hreflang mistake",
               owner: "developer",
             },
@@ -5572,7 +5572,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           },
           {
             toolName: "Google Search Console",
-            role: "Check the International Targeting report for hreflang errors Google has already detected",
+            role: "Inspect the locale URLs for indexing in Search Console and use a crawler to verify hreflang links",
             why: "Free, and surfaces reciprocity and invalid-code errors Google itself has flagged, a useful second opinion on the crawl findings.",
             required: false,
             lastVerified: "2026-08-12",

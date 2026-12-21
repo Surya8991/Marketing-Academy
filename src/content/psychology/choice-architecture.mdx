@@ -6,13 +6,13 @@ export const lessonMeta = {
 
 # Choice Architecture and Nudges
 
-Every checkout button, pre-ticked checkbox, and default shipping option is a choice your customer didn't really make, you made it for them. Choice architecture is the discipline of designing those [defaults](/learn/psychology/default-bias), sequences, and frictions so the path of least resistance lines up with the outcome you want. For marketers, it is the single highest-leverage psychology lever after pricing, and the easiest one to abuse.
+Choice architecture is how you arrange options and actions. A checkout can highlight one shipping option, preselect another, or give each equal space. Those design choices affect what a customer notices and how much effort each option takes.
 
 ## The Origin (Real Research)
 
-The term was coined by economist Richard Thaler and legal scholar Cass Sunstein in their 2008 book *Nudge: Improving Decisions About Health, Wealth, and Happiness*. Thaler later won the 2017 Nobel Prize in Economics for the underlying work. Their definition of a nudge: "any aspect of the choice architecture that alters people's behavior in a predictable way without forbidding any options or significantly changing their economic incentives."
+Richard Thaler and Cass Sunstein popularized choice architecture in [Nudge](https://yalebooks.co.uk/book/9780300146813/nudge/) in 2008. A nudge changes how people encounter a decision while keeping their options available and their financial incentives largely intact. Thaler received the [2017 economics prize for contributions to behavioral economics](https://www.nobelprize.org/uploads/2018/06/press-43.pdf).
 
-The foundational evidence came from Eric Johnson and Daniel Goldstein's 2003 *Science* paper on organ donation. In opt-in countries (Germany, Denmark), roughly 15 percent of citizens registered as donors. In opt-out countries with identical cultures next door (Austria, Sweden), participation rates exceeded 90 percent. Same humans, same values, only the default flipped. Thaler and Sunstein later showed the same effect in 401(k) auto-enrollment: switching from opt-in to opt-out lifted participation from 49 percent to 86 percent.
+In [Johnson and Goldstein's 2003 online experiment](https://business.columbia.edu/sites/default/files-efs/imce-uploads/CDS/Johnson_Defaults.pdf), 161 respondents were asked to make a hypothetical organ-donation decision. Consent was 42% with an opt-in default and 82% with an opt-out default, a 40-percentage-point difference. A separate comparison across European countries measured effective consent under different policies, where countries differed in more than their defaults.
 
 ## How It Actually Works
 
@@ -20,15 +20,15 @@ The foundational evidence came from Eric Johnson and Daniel Goldstein's 2003 *Sc
   concept="Default framing as an anchor"
   companyName="New York City yellow taxis"
   where="In-cab credit-card payment touchscreens across NYC yellow taxis"
-  why="Two touchscreen vendors independently set different default tip percentages, one suggested 15/20/25%, the other 20/25/30%, on otherwise identical hardware and rides."
-  what="Economists Kareem Haggag and Giovanni Paci analyzed roughly 13 million NYC taxi rides and found the higher-default screens produced average tips about 10% higher than the lower-default screens, though the higher defaults also raised the rate of riders leaving no tip at all."
-  benefit="10% higher average tip revenue for drivers on the higher-default screens"
-  timeframe="Rides from 2007-2011, published 2014"
+  why="At a $15 fare threshold, one vendor switched its suggested tip amounts."
+  what="Haggag and Paci studied over 13 million NYC taxi rides. At the threshold, higher suggestions increased average tips by about $0.27–$0.30 and also increased the share leaving no credit-card tip."
+  benefit="A tip increase of more than 10% near the $15 fare threshold"
+  timeframe="2009 threshold analysis, published 2014"
   date="2014"
-  source="http://www.kareemhaggag.com/f/Default_Tips.pdf"
+  source="https://www.kareemhaggag.com/f/Default_Tips.pdf"
 />
 
-Defaults are sticky for four compounding reasons: the cognitive effort of changing them (friction), the implied recommendation from whoever set them (authority), [loss aversion](/learn/psychology/loss-aversion) against giving up a perceived endowment, and many users simply not realising a choice exists.
+Defaults may influence choices through several mechanisms, including the cognitive effort of changing them (friction), the implied recommendation from whoever set them (authority), [loss aversion](/learn/psychology/loss-aversion) when giving up something that feels assigned to you, and overlooking the available alternatives.
 
 <LessonFlow
   title="When a visitor encounters a default"
@@ -37,25 +37,21 @@ Defaults are sticky for four compounding reasons: the cognitive effort of changi
     {
       heading: "Is a default set when the visitor lands?",
       routes: [
-        ["Yes", "Path of least resistance", "Conversion"],
-        ["No", "Active decision", "Choice fatigue and abandonment"],
+        ["Yes", "Path of least resistance", "Can accept the preset"],
+        ["No", "Active decision", "Chooses an option"],
       ],
     },
   ]}
 />
 
-The marketer's job is to make the desired option the default, then sand down friction on the way to it and add a little friction to leaving it.
+Choose a preset that serves the user's goal and make the alternatives easy to find and choose.
 
 ## Why Marketers Care (2024/2025 examples)
 
-**Booking.com** is the textbook case. Their interface stacks defaults, social proof, and scarcity cues, pre-selected room types, "Booked 4 times in the last 24 hours", "Only 1 left at this price", to remove deliberation. A 2024 academic review in *Frontiers in Psychology* on persuasive e-commerce flagged Booking and similar OTAs for using stacked nudges that measurably increase impulse bookings ([NCBI review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12580249/)).
-
-**Amazon** defaults you into Prime shipping at checkout, makes Subscribe & Save the lower visible price, and pre-selects the highest-margin variant. Their 2025 seller playbook openly recommends "default to Subscribe & Save" as a retention tactic ([My Amazon Guy 2025](https://myamazonguy.com/amazon-marketing/amazon-marketing-strategy-2024/)).
-
-**Spotify** defaults free users to shuffle and ad-supported playback, every premium upgrade is technically an opt-in away from a deliberately worse default. **Netflix** auto-plays the next episode after a 5-second countdown; the friction of *not* watching is now higher than the friction of watching.
+[Netflix lets customers turn next-episode autoplay on or off for a profile](https://help.netflix.com/en/node/121518). With autoplay enabled, continuing requires less interaction than stopping. The profile setting gives viewers a way to change that behavior.
 
 <Callout type="example">
-The UK's Behavioural Insights Team applied choice architecture to HMRC tax letters in 2012, adding a single line: "9 out of 10 people in your town have already paid." Repayment rates rose by roughly 5 percentage points, accelerating £210 million in collections in the first year. Same letter, same tax, different default frame.
+Imagine that standard shipping is preselected during checkout and express shipping costs extra. Show both costs and delivery dates beside their options. Measure completion and shipping-related support requests to see how well the preset serves customers.
 </Callout>
 
 ## How to Apply It Ethically
@@ -73,25 +69,38 @@ The UK's Behavioural Insights Team applied choice architecture to HMRC tax lette
   companyName="Grubhub"
   where="Grubhub's diner app, subscription billing, and fee disclosure flows"
   why="The FTC and the Illinois Attorney General alleged Grubhub hid mandatory delivery fees, blocked diners from their own accounts and funds, and made cancellation harder than signup, violating ROSCA."
-  what="The FTC and Illinois AG announced a $140 million settlement (Grubhub to pay $25 million, the rest suspended on inability to pay), the first joint federal-state action combining junk-fee and click-to-cancel violations, requiring Grubhub to disclose all mandatory fees and make cancellation as easy as signup."
+  what="The FTC and Illinois AG announced a $140 million settlement (Grubhub to pay $25 million, the rest suspended on inability to pay), with terms requiring transparent delivery costs and a simple cancellation method."
   benefit="$140M settlement and a court-ordered redesign of the cancellation and fee-disclosure flow"
   timeframe="Announced December 17, 2024"
   date="2024-12-17"
   source="https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-illinois-attorney-general-take-action-against-grubhub-harming-diners-workers-small-businesses"
 />
 
-Choice architecture becomes a dark pattern the moment the default benefits you at measurable cost to the user. Pre-ticked add-on insurance, hidden recurring charges, "confirmshaming" cancel flows ("No thanks, I hate saving money"), and roach-motel subscriptions where signup is one click and cancel takes seven, all are nudges weaponised. The EU Digital Services Act (2024 enforcement) and the FTC's "Click-to-Cancel" rule (finalised October 2024) now treat several of these as illegal. Beyond regulation, customers eventually notice; Which? and Consumer Reports investigations have torched brand trust for companies caught doing it. The test: would you be comfortable explaining the default to the customer face-to-face? If no, redesign it.
+Choice architecture becomes a dark pattern the moment the default benefits you at measurable cost to the user. Pre-ticked add-on insurance, hidden recurring charges, "confirmshaming" cancel flows ("No thanks, I hate saving money"), and roach-motel subscriptions where signup is one click and cancel takes seven, all are nudges weaponised. The FTC announced an amended negative-option rule in 2024. The [Eighth Circuit vacated that rule in July 2025](https://media.ca8.uscourts.gov/opndir/25/07/243137P.pdf). The test: would you be comfortable explaining the default to the customer face-to-face? If no, redesign it.
 
 ## Key Takeaways
 
-- Defaults are the most powerful nudge, Johnson and Goldstein's organ-donor study showed a 75-point swing from a single tick-box flip.
-- Stack defaults, ordering, social proof, and friction together; one nudge is weak, four are decisive.
-- The ethical line is whose interest the default serves. If it serves yours at the user's expense, regulators and customers will eventually find out.
+- Johnson and Goldstein found a 40-percentage-point difference in hypothetical donor consent between opt-in and opt-out conditions.
+- Defaults, ordering, and friction can each shape a decision. Test changes so you can tell what helped.
+- The ethical line is whose interest the default serves. Make the alternatives visible and easy to choose.
+
+## Frequently Asked Questions
+
+### What is a default in choice architecture?
+
+A default is the option already selected if a person takes no action to change it.
+
+### How can marketers test whether a default helps customers?
+
+Keep the alternatives visible, then compare outcomes that matter to customers as well as the business. For shipping defaults, measure checkout completion and shipping-related support requests.
+
+### What did the taxi tipping study find?
+
+Near a $15 fare threshold, higher tip suggestions increased the average tip but also increased the share of riders who left no credit-card tip.
 
 <ResourceList resources={[
   { title: "Nudge (Thaler & Sunstein)  -  summary", url: "https://www.alexmurrell.co.uk/summaries/cass-sunstein-and-richard-thaler-nudge", type: "article", free: true },
   { title: "Choice Architecture  -  The Decision Lab", url: "https://thedecisionlab.com/reference-guide/psychology/choice-architecture", type: "article", free: true },
-  { title: "Persuasive e-commerce and consumer autonomy (2024 review)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12580249/", type: "article", free: true },
   { title: "Choice Architecture in CRO  -  OptiMonk", url: "https://www.optimonk.com/choice-architecture", type: "article", free: true },
 
   { title: "WsCube Tech, Choice Architecture and Nudges (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Choice+Architecture+and+Nudges", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },

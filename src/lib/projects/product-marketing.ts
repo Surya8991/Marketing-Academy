@@ -3082,7 +3082,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Using CRM data as a substitute for buyer interviews",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Anova Consulting and Klue's 2025 research found 85% of CRM loss-reason fields are inaccurate, reps guess, or record whatever is least embarrassing to log.",
+            "A CRM category can hide more than one objection. Compare the account team’s tag with what the buyer described.",
           question:
             "The CRM tags 9 of 12 losses as 'Price.' The buyer-interview transcripts for those same 9 deals only mention price directly in 2. What do you trust for the analysis?",
           toolName: "Google Sheets",
@@ -3097,7 +3097,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           healthy: "The analysis is built entirely from interview_theme columns; CRM fields are used only to spot the gap, never as evidence.",
           unhealthy: "Building the loss-reason chart straight from the CRM's crm_reason column because it's already there and tagged.",
           interpret:
-            "A CRM field that agrees with the interview only 22% of the time is not data, it's a guess with a dropdown attached.",
+            "Only two of the nine interviews mention price. Check other evidence before reclassifying the seven remaining deals.",
           soWhat: [
             {
               symptom: "CRM loss-reason report says 'we lose on price'",
@@ -3114,7 +3114,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "A theme appearing in 40% of losses and 5% of wins is a priority signal. A theme appearing at similar rates in both wins and losses is noise, not a fix target.",
           question:
-            "Re-coded, 'implementation timeline concern' appears in 7 of 12 losses (58%) and 1 of 8 wins (12.5%). 'Sales rep responsiveness' appears in 3 of 12 losses (25%) and 2 of 8 wins (25%). Which one is the priority signal?",
+            "Re-coded, 'implementation timeline concern' appears in 7 of 12 losses (58.3%) and 1 of 8 wins (12.5%). 'Sales rep responsiveness' appears in 3 of 12 losses (25%) and 2 of 8 wins (25%). Which one is the priority signal?",
           toolName: "Google Sheets",
           where: "Same sheet, new pivot tab: theme x outcome (win/loss) counts.",
           procedure: [
@@ -3123,7 +3123,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Sort by the gap between loss% and win%, largest gap first",
           ],
           outputSample:
-            "THEME                          LOSS%   WIN%   GAP\nImplementation timeline         58%    12.5%   45.5 pts  <- priority\nSales rep responsiveness        25%    25%     0 pts     <- noise\nUnclear ROI framing             33%    25%     8 pts",
+            "Implementation timeline = 7/12 losses (58.3%) vs 1/8 wins (12.5%), a 45.8-point gap.\nSales responsiveness = 3/12 losses vs 2/8 wins, both 25%.\nInvestigate implementation first.",
           healthy: "'Implementation timeline concern' gets flagged to product marketing as the priority theme with a 45.5-point gap.",
           unhealthy: "Treating 'Sales rep responsiveness' as equally urgent because it also showed up in a quarter of the losses, ignoring that it shows up just as often in wins.",
           interpret: "A theme is only a signal relative to its own base rate in the win pool, not its raw frequency in losses.",
@@ -3143,7 +3143,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Segmentation reveals insights aggregate data hides. Deal size, vertical, and competitor matchup can flip the story a headline number tells.",
           question:
-            "The overall win rate against Competitor X is 45%. Segmented by deal size, it's 70% under $50K and 20% above $50K. What does the aggregate number hide?",
+            "In this exercise you win six of eight deals below $50K and one of four at or above $50K against Competitor X. Which difference does the overall rate hide?",
           toolName: "Google Sheets",
           where: "Add a deal_size_band column, pivot win rate by competitor x deal_size_band.",
           procedure: [
@@ -3152,9 +3152,9 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Flag any competitor where the size-banded win rates diverge by more than 20 points",
           ],
           outputSample:
-            "vs Competitor X          Win rate\n  Under $50K (8 deals)      70%\n  Over $50K (4 deals)       20%\n  Blended (12 deals)        45%  <- hides both realities",
+            "Under $50K = 6/8 (75%)\nAt least $50K = 1/4 (25%)\nCombined = 7/12 (58.3%). Check additional deals before generalizing.",
           healthy: "The recommendation is scoped: 'we win the SMB segment against Competitor X, we lose the enterprise segment' with different actions for each.",
-          unhealthy: "Reporting a single 45% win rate against Competitor X and recommending one fix for both segments.",
+          unhealthy: "Reporting a single 58.3% win rate against Competitor X and recommending one fix for both segments.",
           interpret: "A blended win rate is an average of two different competitive stories, act on the segments, not the blend.",
           soWhat: [
             {
@@ -3181,7 +3181,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page loss-reason report that replaces the CRM's guessed reasons with interview-coded themes, ranks them by loss% minus win% gap, and segments the top competitor matchup by deal size.",
       sampleOutput:
-        "Nubank Business, Q2 Loss-Reason Report (excerpt)\n\nPRIORITY SIGNAL: Implementation timeline concern (58% of losses, 12.5% of wins, 45.5-pt gap)\nNOISE: Sales rep responsiveness (25% of losses, 25% of wins, 0-pt gap)\n\nvs Competitor Y: blended win rate 52% hides a 78%/24% split between SMB and enterprise deals. Recommend: enterprise-specific onboarding proof points, not a blanket fix.",
+        "Nubank Business practice report\nImplementation timing came up in 7 of 12 losses and 1 of 8 wins, a 45.8-point gap. Responsiveness came up in 25% of each group.\nCheck implementation requirements with more buyers before changing the sales process.",
       successCriteria: [
         "Correctly identifies that the CRM's crm_reason field disagrees with the interview themes on the majority of flagged rows",
         "Ranks themes by the loss% minus win% gap, not raw loss frequency",

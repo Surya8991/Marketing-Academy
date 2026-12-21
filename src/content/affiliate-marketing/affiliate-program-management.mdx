@@ -6,15 +6,15 @@ export const lessonMeta = {
 
 # Affiliate Program Management: Tracking, Payouts, Relationships
 
-A launched affiliate program is not a finished one. Most of the work, and most of the revenue, happens after the sign-up form closes.
+After launch, your team needs to reconcile tracked sales, pay partners and respond to questions.
 
 ## Quick Summary
 
-- Tracking is the foundation: [server-to-server (S2S) postback tracking is now the most accurate method](https://www.affilitizer.com/news/affiliate-tracking-in-2026-a-guide-to-s2s-cookieless-and-compliance), since it skips the browser entirely and survives cookie restrictions.
-- Pixel-based, cookie-dependent tracking still works but degrades under ad blockers and Safari's privacy defaults.
+- Choose a tracking method you can reconcile with your order and refund records.
+- Test browser-side tracking against the conditions your shoppers use.
 - Payout thresholds and schedules are a trust signal, not just an accounting detail.
-- The 80/20 rule applies hard here: a small set of affiliates drives most conversions, and they need a different relationship than the long tail.
-- Retention beats recruitment. Re-engaging one dormant top affiliate is cheaper than onboarding five new ones.
+- Review how sales and contribution are distributed across partners before setting tiers.
+- Compare the cost and results of re-engagement against recruiting new partners.
 
 ## Tracking Tech: Pick the Right Layer
 
@@ -22,14 +22,14 @@ Every affiliate program runs on one core mechanic: attributing a sale to the aff
 
 **Cookie-based tracking** drops a browser cookie when someone clicks an [affiliate link](/learn/affiliate-marketing/affiliate-cookie-tracking-technical), then checks for that cookie at checkout. It is simple to set up and works with almost any tracking platform.
 
-The problem is fragility. Safari's Intelligent Tracking Prevention and ad blockers can wipe the cookie before the sale happens, silently costing your affiliate their commission.
+Browser policies can affect whether a conversion can be linked to its referral. [WebKit’s tracking documentation](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) describes Safari’s blocking of third-party cookies.
 
 **Server-to-server (S2S) postback tracking** skips the browser. Your checkout server fires a direct HTTP call to the tracking platform the moment an order confirms, carrying the click ID, order value, and order ID.
 
-Because [no browser is involved, there is no cookie loss, no ad-blocker interference, and no iOS privacy impact](https://www.affilitizer.com/news/affiliate-tracking-in-2026-a-guide-to-s2s-cookieless-and-compliance). This is why S2S has become the default architecture for programs run in 2026.
+The conversion call itself runs between servers. It still depends on capturing a valid referral identifier, honoring user choices and processing order events accurately. Test the full click-to-payout path.
 
 <Callout type="info">
-Most mature programs run both: a pixel as a fallback signal, and S2S postback as the source of truth for actual payout calculations. Never pay out on pixel data alone if S2S is available.
+If you use two reporting methods, agree on which record drives payouts. Deduplicate by order and reconcile cancellations and refunds.
 </Callout>
 
 ## Payout Schedules and Thresholds
@@ -38,22 +38,22 @@ How and when you pay affiliates shapes who stays in your program. Get this wrong
 
 Three decisions matter most:
 
-- **Payout frequency.** Monthly is standard; weekly or bi-weekly builds more trust with high-volume affiliates who treat this as real income.
-- **Minimum threshold.** A $25-$50 minimum keeps admin costs low without frustrating casual affiliates who rarely hit it.
-- **Holding period.** Commissions should stay "pending" through your return window (often 30-45 days) before locking, so refunds and chargebacks can be deducted cleanly.
+- **Payout frequency.** Choose a schedule the team can reliably meet and publish it in the terms.
+- **Minimum threshold.** Account for the cost of each transfer and how long smaller partners may wait.
+- **Holding period.** Define how refund and return windows affect which commissions are approved.
 
-Document all three publicly in your affiliate terms. Ambiguity about "when do I get paid" is the single biggest driver of affiliate distrust, and distrust kills promotion volume long before it kills anything else.
+Document all three in the terms so affiliates can check when they will be paid.
 
-Automate the holding-period-to-approved transition wherever your platform allows it. Manual payout approval that drags past 60 days reads as bad faith even when it is just a backlog.
+If you automate approvals, reconcile orders and refunds and route exceptions for review.
 
 ## Keeping Top Affiliates Engaged
 
-Most programs follow a steep power curve: a handful of affiliates generate the majority of revenue, and a long tail generates almost nothing. Treat these two groups differently.
+Check your own revenue and margin by partner before deciding which accounts should receive more support.
 
 For your top tier, build a real relationship instead of a transactional one:
 
 1. **Tiered incentives.** Bump commission rates as affiliates cross volume milestones. This rewards growth instead of just existence.
-2. **Early access.** Give top affiliates new products, discount codes, or landing pages before the general list. They convert better when they feel like insiders.
+2. **Early access.** Give top affiliates new products, discount codes, or landing pages before the general list.
 3. **Direct communication.** A quarterly email blast is not a relationship. A named account contact who checks in personally is.
 4. **Performance transparency.** Share a simple dashboard so affiliates see their own click-to-sale conversion rate, not just total earnings.
 
@@ -61,17 +61,31 @@ For your top tier, build a real relationship instead of a transactional one:
 Segment your affiliate email list by performance tier before you send anything. A "new product launch" email to your top 10 affiliates should read differently than the same announcement to affiliate #400, even if the underlying offer is identical.
 </Callout>
 
-A dormant top affiliate is a bigger loss than an unrecruited new one. Before chasing new sign-ups, audit your top 20 affiliates for the last 90 days of activity and personally reach out to anyone who has gone quiet.
+Review once-active accounts for recent changes before deciding which partners to contact.
 
 Pull a list of previously active partners and decide [which affiliates to re-engage](/learn/affiliate-marketing/affiliate-churn-reactivation) first.
 
 ## Key Takeaways
 
-- S2S postback tracking is the 2026 standard; keep pixel tracking only as a fallback signal, not the source of truth.
-- Publish your payout frequency, minimum threshold, and holding period, ambiguity here is the top driver of affiliate distrust.
-- A small set of top affiliates drives most of your revenue; give them tiered incentives, early access, and a named contact.
-- Retention of top affiliates is cheaper and more reliable than constant new recruitment.
+- Test attribution and reconcile order events before relying on the reports for payout.
+- Publish the payout frequency, threshold and holding period.
+- Use contribution by partner to decide where to invest in support and incentives.
+- Compare recruiting and re-engagement with the same measures.
 - Audit your top 20 affiliates quarterly and personally re-engage anyone who has gone dormant.
+
+## Frequently Asked Questions
+
+### Is server-to-server tracking immune to browser restrictions?
+
+A server can send the order event directly. Attribution still depends on how the referral identifier was captured and whether the match is valid.
+
+### What payout terms should I publish?
+
+State the payment frequency, minimum threshold and holding period. Explain how returns or refunds affect pending commissions.
+
+### What should I check when more than one tool reports a sale?
+
+Reconcile conversions against the order record. Define the source used for payouts and count each eligible order once.
 
 <ResourceList resources={[
   { title: "Affiliate Tracking in 2026: A Guide to S2S, Cookieless, and Compliance (Affilitizer)", url: "https://www.affilitizer.com/news/affiliate-tracking-in-2026-a-guide-to-s2s-cookieless-and-compliance", type: "article", free: true },

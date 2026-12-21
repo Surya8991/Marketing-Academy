@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # No-Code and Low-Code for Marketers
 
-Every marketing team has a backlog of ideas blocked by engineering. A new landing page variant. A lead-routing rule. A campaign tracker. No-code and low-code tools collapse that backlog by letting marketers ship the work themselves, often in hours instead of sprints. This lesson is for marketers who want to stop filing tickets and start shipping.
+No-code tools can help marketers build landing-page variants, route leads and keep campaign records. Pick a small workflow with a clear owner and test it before relying on it in production.
 
 ## What It Actually Is
 
@@ -18,27 +18,24 @@ No-code platforms let you build software using visual interfaces, drag-and-drop 
   where="Autotorino's CRM and digital team"
   why="Lead intake from dozens of sources was hitting Salesforce through inconsistent, manual, copy-paste workflows, creating data errors and wasted rep time."
   what="Riccardo Berta on the CRM team rebuilt lead intake as 109 production Zaps, each triggered by a specific lead source or process, all writing directly into Salesforce as the single system of record."
-  benefit="Returned 2,394 hours to the CRM team in 2025 and eliminated a whole class of copy-and-paste data errors."
+  benefit="Autotorino calculated that it returned 2,394 hours to its CRM team in 2025 and removed a class of copy-and-paste errors."
   timeframe="Calculated across 2025"
   date="2025"
   source="https://zapier.com/blog/autotorino-lead-intake-inbound-call-automation/"
 />
 
-## Why It Matters (with data)
+## What a no-code team can measure
 
-The category is no longer fringe. The low-code application development market is estimated at $21.17 billion in 2025 and is projected to reach $81.35 billion by 2030, a 30.9% CAGR according to [Akveo's industry roundup](https://www.akveo.com/low-code-adoption-statistics). Gartner's forecast that 70% of new enterprise applications would be built on no-code or low-code platforms by 2025 landed on schedule, and Gartner now projects the share climbing to 75% by 2026 as citizen developers keep expanding their footprint.
-
-Marketing is the heaviest internal adopter. Per [Zebracat's 2025 statistics report](https://www.zebracat.ai/post/no-code-low-code-statistics), 81% of marketing teams now use no-code or low-code tooling for campaign tracking and automation, and Airtable alone is used by 34% of them. Teams report development time reductions of up to 90% on the projects they take in-house.
+Measure the work the team needs to change. Track the time to publish a page, missed handoffs, data errors or the number of tests run in a planned period.
 
 <InAction
   concept="No-code experimentation replacing dev-ticket A/B tests"
   companyName="Lattice"
   where="Lattice's growth marketing team, on their Webflow-built marketing site"
-  why="Every landing-page test used to need an engineering ticket, so the team ran only a handful of experiments a quarter and iteration was slow."
-  what="The team moved testing onto Webflow's visual site builder and ran six to eight A/B tests every six weeks without filing a single dev ticket."
-  benefit="Site-wide conversion rate increased 20% and organic traffic increased 20% from the faster experimentation cadence."
-  timeframe="Ongoing testing program, results as of 2025"
-  date="2025"
+  why="Lattice wanted its team to publish and experiment more quickly."
+  what="Webflow reports that Lattice ran six to eight A/B tests every six weeks."
+  benefit="Webflow reports 20% higher site-wide conversion and 20% higher organic traffic. It connects organic traffic to changes such as ungating resources."
+  timeframe="Vendor customer story without a dated comparison window"
   source="https://webflow.com/customers/lattice"
 />
 
@@ -59,27 +56,38 @@ A typical first project, in order:
 - Document the system in a Notion page so the next marketer can edit it.
 
 <Callout type="example">
-User Interviews, the research recruiting platform, rebuilt its marketing site on Webflow and wired it to Airtable, Zapier, and Zendesk. Their Participant Contact Form now collects thousands of submissions per year and triages each one automatically: Zapier creates a Zendesk ticket, fires a Slack alert, and routes the record into Airtable. The growth marketing team runs the entire system in-house with no backend engineers. Webflow and Zapier formalized the pattern with a native integration via the Workflow API in December 2024, per [CMSWire's case study](https://www.cmswire.com/customer-experience/from-manual-to-magical-how-webflow-and-zapier-power-user-interviews-high-performance-website/).
+For a hypothetical support workflow, send a website contact form to an automation tool. Create a support ticket, notify the team and store the submission in the approved system of record.
 </Callout>
 
 ## Common Mistakes
 
 - Building before mapping. Marketers open Zapier first and discover the logic is broken three steps in. Sketch the workflow on a whiteboard before you click anything.
-- Treating Airtable as a CRM forever. It is great for prototypes and lightweight ops, but once a record has 12 linked tables and 4,000 rows, migrate to HubSpot or Salesforce.
-- Ignoring task volume pricing. Zapier and Make bill per task or operation. A single high-traffic form can burn through a starter plan in a week. Estimate volume before you commit.
+- Keeping a prototype after it outgrows its requirements. Review whether the tool can meet new permission, data quality and reporting needs.
+- Ignoring usage limits. Estimate how many actions each submission triggers and compare the resulting volume with the limits of your plan.
 - No version control or change log. When a Zap silently breaks at 2 a.m., nobody knows what changed. Keep a shared doc with every automation, its owner, and its last edit date.
-- Skipping security review. A Zap that posts form data to a public Google Sheet is a GDPR incident waiting to happen. Loop in legal or IT for anything touching PII.
+- Skipping security review. Review who can access customer information before you connect an automation to a spreadsheet or inbox.
 
 ## Key Takeaways
 
-- No-code is the marketing team's leverage: 81% of marketing teams already use it, and the market is on track to nearly quadruple by 2030.
+- Choose a measurable workflow and check whether the automation improves it.
 - Pick one tool per layer, front end, data, glue, and resist stacking redundant platforms.
 - Map workflows before building, document every automation, and plan a migration path off prototypes that outgrow their tools.
 
+## Frequently Asked Questions
+
+### What is the difference between no-code and low-code?
+
+No-code uses visual tools and configuration to build a workflow. Low-code also lets you add code when a workflow needs custom logic.
+
+### What should I test before switching on a lead automation?
+
+Use sample submissions to check field mapping, destinations and alerts. Test the failure path and record who will maintain the workflow.
+
+### What should I measure after automating a workflow?
+
+Choose a measure tied to the work you changed, such as handling time, missed handoffs or data errors.
+
 <ResourceList resources={[
-  { title: "Akveo: Low-Code Adoption Statistics 2025", url: "https://www.akveo.com/low-code-adoption-statistics", type: "article", free: true },
-  { title: "Zebracat: 50+ No-Code and Low-Code Statistics", url: "https://www.zebracat.ai/post/no-code-low-code-statistics", type: "article", free: true },
-  { title: "CMSWire: How Webflow and Zapier Power User Interviews", url: "https://www.cmswire.com/customer-experience/from-manual-to-magical-how-webflow-and-zapier-power-user-interviews-high-performance-website/", type: "article", free: true },
   { title: "Zapier University", url: "https://zapier.com/learn", type: "course", free: true },
   { title: "Webflow University", url: "https://university.webflow.com/", type: "docs", free: true },
   { title: "Airtable", url: "https://airtable.com/", type: "tool", free: true },
