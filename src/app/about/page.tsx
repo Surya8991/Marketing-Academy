@@ -128,9 +128,11 @@ export default function AboutPage() {
               &ldquo;I watched a YouTube video&rdquo; and &ldquo;I can actually do this&rdquo; is huge.
             </p>
             <p>
-              Marketing Academy is an attempt to close that gap. Every lesson is written from
-              scratch, uses real research and real company examples, and progresses from
-              fundamentals to advanced in a logical sequence. No fluff, no upsells.
+              Marketing Academy pairs explanations with worked examples, quizzes and projects
+              so you can practise making marketing decisions.{" "}
+              <Link href="/editorial-policy" className="text-accent underline underline-offset-4">
+                How we write and check sources
+              </Link>
             </p>
             <p>
               Every lesson also includes multilingual resources in Hindi, Tamil, and Telugu,
