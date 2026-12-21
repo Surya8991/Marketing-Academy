@@ -708,7 +708,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
     description: "Learn how PR for local government, neighborhood groups and regional press differs from trade press, and why retail and real estate brands need it.",
   },
   "pr-communications/crisis-pr-media-response": {
-    description: "Learn the media-facing crisis rules: name one spokesperson, draft holding statements early, and handle reporter calls without making things worse.",
+    description: "Assign a spokesperson, prepare holding statements around confirmed information, and coordinate replies during a crisis.",
   },
   "pr-communications/investor-relations-pr": {
     description: "Learn how investor relations differs from consumer and trade press PR, who it serves, and how the two overlap as a company nears an IPO or raise.",

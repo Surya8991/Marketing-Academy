@@ -6,79 +6,73 @@ export const lessonMeta = {
 
 # Marketing Mix Modeling
 
-When iOS 14.5 nuked IDFA and [third-party cookies](/learn/analytics/privacy-sandbox) started crumbling, the reported ROAS in every ad platform became fiction. Marketing Mix Modeling (MMM) is how serious teams answer "did this channel actually drive sales?" without relying on user-level tracking. This lesson is for analytics leads, growth heads, and finance partners who own media allocation decisions north of a few million dollars a year.
+Marketing mix modeling estimates how media and other factors contribute to an outcome using aggregate data. Use it to explore budget decisions and check how conclusions change when you vary assumptions.
 
 ## What It Actually Is
 
-MMM is a statistical technique, typically Bayesian regression these days, that uses aggregate, time-series data (weekly spend per channel, sales, price, promotions, weather, macro factors) to estimate each channel's incremental contribution to a KPI. It needs no personal data, which is why it has roared back into fashion.
+[Google’s Meridian guide](https://developers.google.com/meridian/docs/basics/meridian-introduction) describes an MMM approach that combines outcomes, media and controls. The model’s assumptions inform its estimates of contribution.
 
-Concrete example: you feed the model 156 weeks of spend by channel (Meta, Google Search, YouTube, TV, podcasts) plus weekly revenue. The model outputs a response curve per channel, an adstock (carryover) parameter, a saturation point, and a recommended reallocation. You learn that podcasts have a 6-week carryover, Meta saturates above 800k per week, and TV is 23% under-invested.
+Suppose you give a model 156 weeks of spend by channel (Meta, Google Search, YouTube, TV, podcasts) plus weekly revenue. The model outputs a response curve per channel, an adstock (carryover) parameter, a saturation point, and a recommended reallocation. Compare response curves within spend ranges with enough historical data, and record uncertainty before moving budget.
 
 ## Why It Matters (with data)
 
-<InAction
-  concept="MMM's incremental media contribution"
-  companyName="Nexon"
-  where="Nexon's marketing analytics team, working with Analytic Edge and Google"
-  why="Last-click attribution couldn't isolate how YouTube was indirectly lifting the performance of Nexon's other paid channels, so the video-game publisher needed a top-down model that could separate real causal contribution from correlation."
-  what="Nexon built an MMM approach enhanced with causal inference and machine learning across its Search, Display, and YouTube spend, accounting for confounders like a game rebrand and major sporting events."
-  benefit="A 20% increase in Google's measured incremental media contribution to Nexon's core acquisition KPI once the model correctly credited YouTube's indirect lift on other channels."
-  timeframe="Case study published May 2025"
-  date="2025"
-  source="https://business.google.com/us/think/measurement/marketing-mix-modelling-growth-engine/"
-/>
+[Google’s Nexon case study](https://business.google.com/us/think/measurement/marketing-mix-modelling-growth-engine/) describes how the game publisher and Analytic Edge examined Google Search, Display and YouTube together. The analysis found that YouTube appeared to contribute partly through other media channels. Google reported a **20% increase in its estimated incremental media contribution** to Nexon’s core KPI in that analysis.
 
-Apple's App Tracking Transparency, live since April 2021, drove opt-in rates below 25%, breaking deterministic mobile attribution and pushing the entire industry toward privacy-durable measurement ([Improvado, 2026](https://improvado.io/blog/what-is-marketing-mix-modeling-complete-guide)).
+The reported change concerns what the model credited to Google media. Treat it as evidence that model specification can change the estimated contribution. To measure how a new budget would affect the KPI, Nexon would need evidence from that budget change or a credible experiment.
 
-Google Trends data shows search interest in MMM spiking from August 2025 onward as marketers planned 2026 budgets without reliable [last-click](/learn/analytics/attribution-models) data ([Sellforte, 2025](https://sellforte.com/blog/demand-for-marketing-mix-modeling-mmm-accelerating)).
+## How It Works — The Playbook
 
-The open-source tooling that made this accessible to mid-market brands matured fast. As of late 2025, Meta's Robyn had 1,200+ GitHub stars and 32 contributors, Google's Meridian had 1,200 stars and 209 forks, and PyMC-Marketing had 987 stars across 83 contributors ([Eliya, 2025](https://www.eliya.io/blog/media-mix-modeling/Meridian-vs-Robyn)). Three years ago, an MMM project meant a six-figure Nielsen engagement; today a competent data scientist can ship a first model in a quarter.
+1. **Choose an outcome and time interval.** Align revenue, spend and other inputs with the same geography and periods.
+2. **Collect relevant context.** Include plausible confounders such as promotions, prices and seasonality. Check missing data and changes in tracking.
+3. **Model delays and diminishing returns.** Adstock describes effect persisting after exposure. A saturation curve describes how incremental response can diminish as media increases.
+4. **Validate.** Compare out-of-sample predictions and calibrate against credible lift studies where possible. An accurate prediction can still have uncertain channel contributions.
+5. **Compare budget scenarios.** Report uncertainty and test what changes if inputs or control assumptions vary.
 
-## How It Works / The Playbook
+### Worked example: compare a budget shift with the current plan
 
-<InAction
-  concept="Optimize and reallocate using fitted response curves"
-  companyName="Resident"
-  where="Resident's performance marketing team, using Meta's open-source Robyn MMM package"
-  why="Resident's blended last-click attribution was undervaluing Facebook's contribution relative to channels that got more direct-response credit, so budget kept drifting away from a channel that was actually working."
-  what="Resident adopted Robyn as its measurement approach for monthly budget allocation, fitting response curves across its full channel mix and reallocating spend toward the channels the model showed as under-invested."
-  benefit="US revenue grew 20% quarter-over-quarter in the first half of 2021 while holding blended cost per acquisition steady, with Facebook's share of the media budget rising 15-20%."
-  timeframe="First half of 2021"
-  date="2021"
-  source="https://www.facebook.com/business/measurement/case-studies/resident"
-/>
+Suppose a retailer spends $40,000 a week on search and $20,000 on video. Finance wants to know whether moving $5,000 from search to video could improve weekly revenue without increasing the total budget. Compare the new $35,000/$25,000 mix with the current plan and hold other assumptions, such as promotions and distribution, constant.
 
-1. **Define the KPI and time grain.** Weekly revenue is the default. Daily works for short-cycle e-commerce; monthly only if you have 5+ years of history.
-2. **Collect 2-3 years of data.** You need at least 104 weeks to fit seasonality and decay. Pull spend by channel, impressions, sales, price, promo flags, distribution, competitor activity, and macro signals (Google Trends, CPI).
-3. **Transform the media variables.** Apply adstock (geometric or Weibull decay) for carryover, then a saturation curve (Hill or log) for diminishing returns. These two transforms are the heart of MMM.
-4. **Fit a Bayesian regression.** Use priors informed by past experiments. Meridian, Robyn, and PyMC-Marketing all give you this out of the box.
-5. **Calibrate against experiments.** This is the step amateurs skip. Run geo-lift or conversion-lift tests on your two biggest channels and use the measured lifts as priors in the model. Uncalibrated MMM is astrology.
-6. **Optimize and reallocate.** Use the fitted response curves to solve for the spend mix that maximizes revenue at the current budget, then stress-test at plus/minus 20% budget.
-7. **Refresh quarterly.** Response curves drift as creative, competition, and audiences change.
+| Change | Hypothetical estimate |
+| --- | ---: |
+| Spend on search | Down $5,000 |
+| Spend on video | Up $5,000 |
+| Revenue attributed to the added video spend | Up $9,000 |
+| Revenue attributed to the removed search spend | Down $6,000 |
+| Net estimated change in revenue | Up $3,000 |
 
-<Callout type="example">
-A direct-to-consumer brand saw Meta's reported ROAS collapse after iOS 14.5 and nearly cut spend by 40%. After implementing a Bayesian MMM with adstock, saturation, and offline conversion data calibrated against a geo-lift test, the team discovered Meta's true incremental contribution was roughly double what the platform's last-click attribution reported once view-through and halo effects were included. They held spend flat and redirected planned cuts into a podcast test instead ([ResearchGate, 2026](https://www.researchgate.net/publication/389619662_Measuring_digital_advertising_in_a_post-cookie_era_A_study_of_marketing-mix_models_attribution_and_incrementality)).
-</Callout>
+The point estimate is $3,000 more revenue on the same $60,000 budget. Suppose the model’s plausible range for the net change runs from a $2,000 loss to a $7,000 gain. That range supports a discussion about testing the change before committing to it across all markets.
+
+Check whether $25,000 of weekly video spend is within the range the model has observed. If video and search have historically moved together, try a design that varies the budget mix in test regions and holds it steady in comparison regions. Choose a test period that can capture carryover, then compare observed results with the model’s estimate.
+
+When you report the scenario, specify the outcome, period, affected market and range. If finance wants a profit estimate, apply a relevant contribution margin to the expected change in revenue and count any costs that change with the plan.
 
 ## Common Mistakes
 
-- **Skipping experimental calibration.** Without geo-lift or holdout tests as priors, the model will happily attribute revenue to whatever channel has the most spend variance. Garbage in, confident garbage out.
-- **Ignoring base sales.** If you do not include price, distribution, promos, and seasonality as control variables, paid media will absorb their effects and look heroic.
-- **Overfitting with 18 channels and 80 weeks of data.** Rule of thumb: at least 10 observations per parameter. Aggregate small channels into 'other paid' until you have the history.
-- **Treating the output as truth, not a range.** Bayesian MMM gives you posterior distributions for a reason. Report the 80% credible interval, not the point estimate, to finance.
-- **Refreshing once a year.** Creative fatigue, auction dynamics, and competitor entry shift response curves within a quarter.
+- Drawing strong conclusions about two channels whose spending almost always moved together.
+- Forecasting far beyond historical spend without checking assumptions.
+- Reporting point estimates without uncertainty or using the model as a substitute for experimental evidence.
 
 ## Key Takeaways
 
-- MMM is the privacy-durable backbone of modern measurement; attribution and incrementality testing are the other two legs of the stool, not replacements.
-- Open-source tooling (Meridian, Robyn, PyMC-Marketing) has collapsed the cost of entry from six figures to a single quarter of data-science time.
-- The single highest-leverage step is calibrating the model against real geo-lift or conversion-lift experiments. Skip it and the model is decoration.
+Use coherent input data, compare the model’s estimates with credible tests and report uncertainty before reallocating spend.
+
+## Frequently Asked Questions
+
+### What is marketing mix modeling?
+
+It uses aggregate outcomes, spending and other explanatory variables to estimate contribution to outcomes over time.
+
+### Why include adstock and saturation?
+
+Adstock represents delayed or lingering effects. Saturation represents diminishing incremental returns as spending increases.
+
+### Should I move budget based on one model estimate?
+
+Check uncertainty, test the underlying assumptions and compare with lift results before relying on the recommendation.
 
 <ResourceList resources={[
   { title: "Google Meridian: The future of MMM", url: "https://business.google.com/us/think/measurement/meridian-marketing-mix-model/", type: "docs", free: true },
-  { title: "Meridian vs Robyn comparison (Eliya, 2025)", url: "https://www.eliya.io/blog/media-mix-modeling/Meridian-vs-Robyn", type: "article", free: true },
   { title: "PyMC-Labs MMM Complete Guide", url: "https://www.pymc-labs.com/blog-posts/marketing-mix-modeling-a-complete-guide", type: "article", free: true },
-  { title: "Measuring digital advertising in a post-cookie era (2026 study)", url: "https://www.researchgate.net/publication/389619662_Measuring_digital_advertising_in_a_post-cookie_era_A_study_of_marketing-mix_models_attribution_and_incrementality", type: "article", free: true },
   { title: "MTA vs MMM (Haus)", url: "https://www.haus.io/blog/mta-vs-mmm-choosing-between-multi-touch-attribution-and-marketing-mix-modeling", type: "article", free: true },
   { title: "WsCube Tech, Marketing Mix Modeling (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Marketing+Mix+Modeling", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Analytics & Attribution", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Analytics+%26+Attribution", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },

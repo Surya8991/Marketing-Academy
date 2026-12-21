@@ -11,10 +11,9 @@ Your team adopted five AI tools this year and nobody wrote down the rules. That 
 ## Quick Summary
 
 - The FTC brought its first enforcement action against undisclosed AI-generated advertising in late 2025 and opened a dedicated AI enforcement unit in January 2026, with per-violation penalties now at $53,088.
-- The EU AI Act's Article 50 transparency rules apply from 2 August 2026, requiring machine-readable labels on AI-generated content and disclosure for deepfake-style marketing assets, backed by fines up to €15 million or 3% of global turnover.
-- Every AI marketing tool that touches customer data needs a signed Data Processing Addendum (DPA), no exceptions, no "we'll get to it later."
-- Governance is not a blocker, it is what lets your team use AI faster because nobody has to guess what is allowed.
-- A one-page internal AI usage policy prevents 90% of the mistakes that turn into compliance incidents.
+- Confirm who owns tool approval, vendor review and publication decisions.
+- Verify claims and endorsements before release and determine which disclosures apply to the use case.
+- Document permitted data and retention terms.
 
 ## Why Governance Can't Wait
 
@@ -24,23 +23,15 @@ Your team adopted five AI tools this year and nobody wrote down the rules. That 
   where="FTC enforcement action and settlement"
   why="Growth Cave marketed its 'AI software' GrowthBox to entrepreneurs as automating nearly all of the work of building an online education course, a claim nobody inside the company appears to have checked against what the tool actually did before it went out in marketing."
   what="The FTC found the technology actually required users to manually upload ads, set appointments, and write outbound messages themselves, and folded the AI-washing claim into a broader deceptive business-opportunity case."
-  benefit="The FTC secured a $48,597,538 judgment against Growth Cave and its operators, settled and announced 27 January 2026."
+  benefit="The FTC announced orders imposing $48,597,538 judgments, partially suspended because of the defendants’ inability to pay."
   timeframe="Settlement announced January 2026"
   date="2026-01-27"
   source="https://www.ftc.gov/news-events/news/press-releases/2026/01/ftc-secures-settlement-banning-growth-cave-defendants-marketing-selling-business-opportunities"
 />
 
-Marketing teams treat AI tools like any other software: sign up, start using, worry about the fine print never. That worked when the fine print was low-stakes.
+The [FTC’s review and testimonial rule guidance](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) explains how the rule applies to fake reviews and testimonials, including AI-generated ones. Disclosing the use of AI does not make a fabricated endorsement genuine.
 
-It stopped working in 2026. The FTC's AI enforcement unit is now active, and the [FTC's own guidance extends the Endorsement Guides to AI-generated and AI-modified content](https://www.ftc.gov/industry/technology/artificial-intelligence), meaning an AI-written testimonial without disclosure is treated the same as a fake human one. Penalties are per-violation, so one bad campaign template used across 100 posts is 100 separate violations, not one mistake.
-
-Europe raised the stakes further. [EU AI Act Article 50 transparency obligations apply from 2 August 2026](https://artificialintelligenceact.eu/article/50/), covering any business that uses [generative AI](/learn/ai-marketing/ai-marketing-101) to produce marketing text, images, or synthetic video, essentially every marketing team touching European audiences.
-
-The pattern is the same in both jurisdictions: regulators stopped treating AI disclosure as optional guidance and started treating it as an enforceable rule with real fines attached.
-
-<Callout type="warning">
-"We didn't know the tool stored that data" is not a defense once a DPA is legally required. Ignorance of a vendor's data practices is the exact gap governance closes.
-</Callout>
+The [European Commission’s Article 50 guidance](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) distinguishes provider duties for marking certain generated or manipulated outputs from deployer duties such as disclosing deepfakes. Check the applicable role, content and exceptions for each use case.
 
 ## The Three Risk Surfaces
 
@@ -49,20 +40,20 @@ The pattern is the same in both jurisdictions: regulators stopped treating AI di
   companyName="Air AI"
   where="FTC enforcement action and settlement"
   why="Air AI marketed its conversational AI as able to replace human customer service and generate significant earnings for small-business buyers, claims that were never held to the disclosure and accuracy standard the marketing implied."
-  what="The FTC charged Air AI with deceptive claims about business growth, earnings potential, and refund guarantees; consumers, many of them small-business owners, lost as much as $250,000 each relying on the claims."
-  benefit="The settlement includes an $18 million judgment and a permanent ban on Air AI, five related companies, and their owners from ever marketing a business opportunity again."
-  timeframe="Settlement announced March 2026"
+  what="The FTC charged Air AI with deceptive claims about business growth, earnings potential, and refund guarantees; the agency reported consumer losses."
+  benefit="The FTC announced a proposed order with an $18 million judgment, largely suspended, and a ban on marketing business opportunities."
+  timeframe="Proposed order announced March 2026"
   date="2026-03-24"
   source="https://www.ftc.gov/news-events/news/press-releases/2026/03/air-ai-its-owners-will-be-banned-marketing-business-opportunities-settle-ftc-charges-company-misled"
 />
 
 AI governance for marketing breaks into three distinct risk surfaces. Treat them separately, because the fix for one does not fix the others.
 
-**[Data privacy](/learn/legal-compliance/global-privacy-law-marketers).** Every time someone pastes a customer list, an email transcript, or campaign performance data into a chat-based AI tool, that data may leave your control permanently. If the tool is not covered by a signed DPA, you likely cannot say where that data is now.
+**[Data privacy](/learn/legal-compliance/global-privacy-law-marketers).** Confirm what a tool processes, whether it stores prompts or outputs and which data your team is authorized to share.
 
-**Disclosure.** AI-generated or AI-modified ad copy, images, video, and testimonials increasingly require a visible or machine-readable label. The FTC wants human-facing disclosure; the EU AI Act wants machine-readable marking too, they are related but not identical requirements.
+**Disclosure.** Evaluate the asset and jurisdiction before publishing. Keep required disclosures visible and test formats and placements.
 
-**Vendor risk.** Your AI tools have their own AI tools. A creator-matching platform, a content generator, an ad-optimization vendor, each one processes your data through models you did not choose and cannot audit directly. [A DPA specifies exactly what a vendor can collect, how long it retains data, and who else can access it](https://www.document.com/documents/ai-data-processing-addendum), so the contract is your only real visibility into that chain.
+**Vendor review.** Check contractual terms, retention and subprocessors. Where a vendor acts as a processor under GDPR, use the [Article 28 requirements](https://eur-lex.europa.eu/eli/reg/2016/679/oj) to review the agreement.
 
 <VerticalFlow
   title="Reviewing AI use in marketing"
@@ -86,46 +77,46 @@ AI governance for marketing breaks into three distinct risk surfaces. Treat them
   ]}
 />
 
-None of these three risks require slowing down. They require deciding the rules once, in writing, before someone improvises under deadline pressure.
+Use a written decision process with a named owner for exceptions and changes.
 
 ## Building Your AI Usage Policy
 
-A working policy fits on one page. Longer than that, nobody reads it.
+Start with an accessible policy and link to detailed procedures where needed.
 
 Six sections cover the ground that actually matters for a marketing team:
 
 1. **Approved tools list.** Name the specific AI tools your team may use, and require anything new to go through a quick review before it touches real work.
-2. **Data classification.** Define what can never be pasted into an AI prompt: customer PII, unreleased pricing, anything under NDA. [Customer or prospect PII should never enter a tool without a signed DPA covering that specific use](https://improvado.io/blog/data-privacy-and-compliance-for-marketers-guide).
+2. **Data classification.** Define what can never be pasted into an AI prompt: customer PII, unreleased pricing, anything under NDA. Use your privacy team’s instructions for approved personal-data use.
 3. **Disclosure rules.** State exactly when [AI-generated content](/learn/ai-marketing/ai-content-writing) gets a visible label, and who signs off before an AI-assisted testimonial or influencer post goes live.
-4. **Vendor checklist.** No new AI vendor gets connected to customer data without a DPA on file first. Make this a hard gate, not a suggestion.
-5. **Review cadence.** Regulations moved fast through 2025 and 2026. Revisit the policy quarterly, not annually.
-6. **Owner.** Name one person accountable for keeping the policy current. A policy with no owner goes stale within two quarters.
-
-<Callout type="tip">
-Start with the approved-tools list and the data-classification rule. Those two sections alone stop the majority of real incidents, disclosure and vendor sections can follow in week two.
-</Callout>
-
-Write the policy with your legal or privacy team if you have one, but do not wait for them to initiate it. Marketing usually adopts AI tools faster than legal reviews them, so bring a draft to that conversation instead of an empty one.
+4. **Vendor checklist.** Check the vendor’s role, required agreements, retention terms and approved uses before connecting customer data.
+5. **Review cadence.** Set a review interval and update when a relevant law, vendor or workflow changes.
+6. **Owner.** Name one person accountable for keeping the policy current.
 
 ## What Good Looks Like in Practice
 
-A mature setup looks boring, and that is the point. New AI tool requests go through a short intake form before anyone connects real data. Any AI-assisted testimonial, review, or influencer content carries a clear disclosure before publish. Every vendor touching customer data has a DPA on file, reviewed at renewal, not forgotten after signing.
+Suppose marketing wants to use a tool to create a synthetic demonstration. Ask whether the demo resembles a real person, represents a real testimonial or uses personal data. The reviewer checks the source material, merchant claims, planned labels and where it will appear.
 
-None of this requires a compliance department. [Marketing teams using agentic AI tools are treated as users of AI systems under the EU AI Act](https://www.mtm.video/blog/ai-agents-data-privacy-gdpr-ai-act-compliance-guide-2026/), meaning the obligations fall on whoever operates the tool, not just the vendor who built it. That responsibility sits with your team either way, the only choice is whether you meet it on purpose or by accident.
-
-<Callout type="example">
-A mid-size SaaS company connected an AI ad-optimization vendor without a DPA in early 2025. The vendor's own sub-processor had a breach months later. Because no DPA existed, the company had no contractual visibility into what customer data the sub-processor held, and no leverage to demand a remediation timeline.
-</Callout>
-
-Governance built now costs an afternoon. Governance built after an incident costs weeks of cleanup, legal fees, and trust you cannot easily rebuild.
+Save the approved version and the review decision with the campaign. Repeat the check if the asset is repurposed for a new market.
 
 ## Key Takeaways
 
-- FTC enforcement on undisclosed AI content is active in 2026, with per-violation penalties up to $53,088.
-- EU AI Act Article 50 transparency obligations apply from 2 August 2026, with fines up to €15 million or 3% of global turnover.
-- The three risk surfaces are data privacy, disclosure, and vendor risk, each needs its own control, not one blanket rule.
-- A one-page AI usage policy covering approved tools, data classification, disclosure rules, vendor checklist, review cadence, and an owner prevents most real incidents.
-- No AI vendor touches customer data without a signed DPA. Make that a hard gate before connection, not a follow-up task.
+- Assign someone to review tool and data use, vendor terms and public claims.
+- Match disclosure decisions to the applicable role, content and market.
+- Keep evidence and approvals with the published asset.
+
+## Frequently Asked Questions
+
+### Can a disclosure make a fake review acceptable?
+
+A statement about AI use does not make an invented experience authentic. Check the testimonial facts and applicable FTC rule before publication.
+
+### Who does Article 50 apply to?
+
+Obligations vary between providers and deployers and by content and use. Check the Commission guidance for the particular case.
+
+### What should an AI vendor review include?
+
+Record which data the tool receives, retention and deletion, subprocessors, approved uses and required contracts.
 
 <ResourceList resources={[
   { title: "Artificial Intelligence (FTC official guidance hub)", url: "https://www.ftc.gov/industry/technology/artificial-intelligence", type: "docs", free: true },

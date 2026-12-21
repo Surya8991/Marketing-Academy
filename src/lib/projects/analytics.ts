@@ -2930,7 +2930,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Reporting a credible interval instead of a point estimate",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes section: Bayesian MMM gives posterior distributions for a reason, report the 80% credible interval, not the point estimate, to finance.",
+            "The lesson explains how to communicate plausible ranges and uncertainty alongside model point estimates.",
           question:
             "The calibrated model now reports TV's contribution as a posterior with an 80% credible interval of 11%-25% (point estimate 18%). Finance asks for 'the number'. What do you send?",
           toolName: "Google Sheets",

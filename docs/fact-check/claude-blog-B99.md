@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Lines refer to original lesson text. Shared-file proposals use original baseline lines in `scratch/verify527/shared99.json`.
 
-30 claim groups.
+30 claim groups. V 6 · P 10 · W 0 · N 2 · R 5 · U 7.
 
 ## growth/network-effects
 

@@ -52,6 +52,7 @@ for (const file of batches) {
     const sections = report.split(lessonHeading);
     assert.ok(sections.length > 1, "missing lesson headings");
     let claimCount = 0;
+    const totals = new Map<string, number>();
     const scores = new Map(Object.entries({ V: "1.0", P: "0.8", W: "0.4", N: "0.0", R: "0.0", U: "N/A" }));
     for (let i = 1; i < sections.length; i += 2) {
       const rows = sections[i + 1].split("## Evidence")[0].split(/\r?\n/).filter(line => /^\| \d/.test(line));
@@ -60,14 +61,24 @@ for (const file of batches) {
       for (const row of rows) {
         const [, lines, claim, status, score, id, decision] = row.split("|").map(s => s.trim());
         assert.ok(/^[\d,]+$/.test(lines) && claim && decision && scores.has(status), row);
+        totals.set(status, (totals.get(status) ?? 0) + 1);
         assert.equal(score, scores.get(status), row);
         if (status === "U" && id === "-") continue;
-        const tier = evidence.get(id);
-        assert.ok(tier, `missing source or passage for ${row}`);
-        if (tier >= 4) assert.equal(status, "R", row);
+        for (const source of id.split(/,\s*/)) {
+          const tier = evidence.get(source);
+          assert.ok(tier, `missing source or passage for ${row}`);
+          if (tier >= 4) assert.equal(status, "R", row);
+        }
       }
     }
-    const declared = report.match(/^(\d+) claim groups\b/m);
-    if (declared) assert.equal(claimCount, Number(declared[1]), `${file} claim count`);
+    const declared = report.match(/^(\d+) claim groups\b(.*)$/m);
+    assert.ok(declared, `${file} needs a claim summary`);
+    assert.equal(claimCount, Number(declared[1]), `${file} claim count`);
+    const counts = [...declared[2].matchAll(/\b([VPWNRU])\)?\s*[:=]?\s*(\d+)\b/g)];
+    assert.equal(counts.length, scores.size, `${file} needs all six status counts`);
+    assert.equal(new Set(counts.map(match => match[1])).size, scores.size, `${file} duplicate status`);
+    for (const [, status, count] of counts) {
+      assert.equal(totals.get(status) ?? 0, Number(count), `${file} status ${status}`);
+    }
   });
 }

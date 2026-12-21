@@ -33,7 +33,7 @@ Each heatmap type records a different kind of user behavior. Use them together f
 
 ### 1. Click Maps
 
-A click map shows every place a user clicks (on desktop) or taps (on mobile). It answers: "What are people trying to interact with?"
+A click map aggregates recorded places where users click (on desktop) or taps (on mobile). It answers: "What are people trying to interact with?"
 
 Click maps reveal three critical insights:
 - **Which CTAs (calls-to-action) are getting clicks**: so you know what is working
@@ -44,7 +44,7 @@ Click maps reveal three critical insights:
 
 A scroll map estimates what share of recorded visits reached each depth. Check the legend and account for visitors who enter through links to a section farther down the page.
 
-Scroll maps answer: "How much of this page do people actually read?"
+Scroll maps show how far recorded visits moved down the page.
 
 Scroll depth tells you how far the page moved into view. A visitor can scroll past an entire article without reading it.
 
@@ -67,8 +67,8 @@ An attention map can estimate how long parts of a page remain visible. Check how
     "E": "Attention Map",
     "F": "Where do users click?",
     "G": "How far do users scroll?",
-    "H": "What do users look at?",
-    "I": "Where is attention focused?"
+    "H": "Where does the cursor move?",
+    "I": "What remained visible and for how long?"
   }}
   edges={[
     ["A","B"],
@@ -89,10 +89,10 @@ An attention map can estimate how long parts of a page remain visible. Check how
 You do not need to understand the technical details to use heatmaps effectively. But a basic understanding helps you interpret the data correctly.
 
 1. **You add a JavaScript snippet** to your website. This is a short piece of code that the heatmap tool gives you. You paste it into your site, or install it via Google Tag Manager.
-2. **The script records user interactions**, every click, scroll position, and mouse movement is logged and sent to the tool's servers.
+2. **The script records user interactions**, eligible interactions are logged and sent to the tool's servers.
 3. **The tool aggregates the data** across all users and generates a visual overlay. When you view a heatmap, you are seeing the combined behavior of potentially thousands of users layered onto a screenshot of your page.
 
-Most heatmap tools capture data continuously. You can view heatmaps for any time period, any device type (mobile vs desktop vs tablet), and any segment of users.
+Check sampling, retention and filtering for the tool. Verify the period and which visits contributed before reading a visual pattern.
 
 <Callout type="warning">
 **Common mistake: looking at heatmaps on the wrong device.**
@@ -104,23 +104,17 @@ A button visible immediately on desktop may sit below several stacked images on 
 
 ## The F-Pattern and Z-Pattern: How Users Actually Read Pages
 
-Two research findings from Nielsen Norman Group (one of the world's leading UX research firms) fundamentally change how you should design and analyze pages.
-
 ### The F-Pattern
 
-When users scan text-heavy pages (like articles, blog posts, or search results), they read the first line fully, then scan down the left side, occasionally darting right to read a few words. The heatmap of this behavior looks like the letter F. The right side of the page gets almost no attention.
+[Nielsen Norman Group’s eye-tracking research](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/) describes a pattern that can occur when people scan text. It is one of several patterns and depends on the reader’s goal and page design.
 
 ### The Z-Pattern
 
-On pages with less text (like landing pages or homepages), users scan left to right, then diagonally down to the bottom left, then left to right again. The heatmap looks like the letter Z.
+Designers sometimes use a Z-shaped path as a layout idea. Check the actual order of actions visitors take using your page and device data.
 
 ### What This Means for Your Pages
 
-- Put your most important content on the left side and near the top
-- Do not put critical CTAs only in the right column
-- The first two lines of any section get the most attention, make them count
-
----
+Make important headings and actions easy to find and use the heatmap with an observed task. Mouse movement is evidence about the pointer. Eye-tracking requires a separate measurement method.
 
 ## Reading a Heatmap: A Step-by-Step Process
 
@@ -177,7 +171,7 @@ Test a single change and decide the sample size before launch. Use the baseline 
 
 ### Example 1: Associated Spring Raymond, 130% More Form Conversions
 
-[TopSpot’s Associated Spring Raymond case study](https://www.topspotims.com/associated-spring-raymond/) explains how the agency investigated product filters in a manufacturer’s online catalog.
+[TopSpot’s Associated Spring Raymond case study](https://www.topspot.com/associated-spring-raymond/) explains how the agency investigated product filters in a manufacturer’s online catalog.
 
 More than a third of users selected “See More Results.” The team suspected that the existing filters left visitors with too many choices.
 
@@ -269,10 +263,24 @@ Once a heatmap suggests a change, choose [a platform for testing it](/learn/anal
 
 ---
 
+## Frequently Asked Questions
+
+### Does a move map show where someone looked?
+
+It shows cursor movement. Someone can keep the pointer still while looking at a different part of the page.
+
+### What does scroll depth measure?
+
+It estimates the portion of recorded visits that reached a point on the page. Reaching a section does not mean a visitor read it.
+
+### How should I test a heatmap finding?
+
+Identify a recurring pattern and compare the proposed change with the existing design. Track the relevant task and business outcomes.
+
 <ResourceList resources={[
-  { title: "Microsoft Clarity - Free Heatmap Tool (Official)", url: "https://clarity.microsoft.com/", type: "tool", free: true, note: "The best free heatmap tool - unlimited sessions, AI summaries, zero cost" },
+  { title: "Microsoft Clarity - Free Heatmap Tool (Official)", url: "https://clarity.microsoft.com/", type: "tool", free: true, note: "Product page for heatmaps" },
   { title: "Hotjar - Heatmaps Guide (Official Docs)", url: "https://help.hotjar.com/hc/en-us/sections/35766945221521-Heatmaps", type: "docs", free: true, note: "Official documentation for setting up and reading Hotjar heatmaps" },
-  { title: "Nielsen Norman Group - F-Pattern Reading Research", url: "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/", type: "article", free: true, note: "The original research paper on how users scan pages - required reading for anyone designing web pages" },
+  { title: "Nielsen Norman Group - F-Pattern Reading Research", url: "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/", type: "article", free: true, note: "Research discussion on the F-shaped scanning pattern" },
   { title: "How to Use Heatmaps to Improve Your Website (Neil Patel)", url: "https://neilpatel.com/blog/heatmaps-for-digital-marketing/", type: "article", free: true, note: "Practical guide with real examples from one of the top digital marketing educators" },
   { title: "Website Heatmap Tutorial - Microsoft Clarity (YouTube)", url: "https://www.youtube.com/watch?v=JmtpBVvjGxg", type: "video", free: true, note: "Step-by-step tutorial for setting up and reading heatmaps in Microsoft Clarity" },
   { title: "Hotjar for Beginners - Complete Heatmap Course (YouTube)", url: "https://www.youtube.com/watch?v=CzFRCqPJ5bI", type: "video", free: true, note: "Full walkthrough of Hotjar's heatmap and session recording features" },

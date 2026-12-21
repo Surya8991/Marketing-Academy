@@ -4890,7 +4890,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Exactly which AI crawlers visit, how often, and which pages they touch, data that exists nowhere else",
           lessonAnchor: "the-2026-reason-this-matters-more-than-ever",
           theoryRecap:
-            "The lesson's 2026 callout: non-Google AI crawler traffic now averages roughly 4% of all HTML requests network-wide, and Search Console cannot show you anything about GPTBot, ClaudeBot, or PerplexityBot activity. Only raw logs can confirm whether a robots.txt rule meant for one bot accidentally blocks another.",
+            "Use CDN or origin logs to measure verified non-Google crawler requests and confirm what responses were served. Record logging gaps before drawing conclusions about missing requests.",
           question:
             "412 pages (29.7% of the not-indexed total) are 'Blocked by robots.txt'. Before assuming this is fine because it was written for Googlebot, what does a raw-log check need to confirm about GPTBot, ClaudeBot, and PerplexityBot traffic to the same 412 URLs?",
           toolName: "Google Search Console",
@@ -11160,7 +11160,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Prioritizing personalized outreach for linkable assets",
           lessonAnchor: "the-outreach-numbers-you-need-to-know",
           theoryRecap:
-            "Personalized outreach yields a 33% response rate compared to just 8.5% for mass generic blasts. To maximize ROI, prioritize editors and content managers who recently covered related topics (within 6 months) and have demonstrated a history of citing external data.",
+            "Pitch relevant outlets using a finding they can verify. Track replies separately from placements.",
           question:
             "From the verified DR 40+ domains, which 5 editorial prospects represent the highest expected value based on topical fit, author recency, and contextual link placement opportunities?",
           toolName: "Google Sheets",
@@ -11279,7 +11279,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         },
         {
           mistake: "Sending generic blast pitches to unverified contact addresses",
-          explanation: "Mass cold outreach achieves an 8.5% response rate and risks blacklisting your sending domain. Personalizing pitches to specific articles raises response rates to ~33%.",
+          explanation: "The 2019 outreach dataset reported 8.5% replies across its sample. Measure your own replies and placements separately.",
         },
       ],
       keyTakeaway:
@@ -11422,7 +11422,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "Effective digital PR pitches are brief (under 150 words), personalized to the journalist's recent coverage beat, and lead directly with the newsworthy insight rather than promotional company fluff.",
           question:
-            "How do you draft a 3-paragraph personalized pitch for a hospitality business journalist that achieves the benchmark 33% response rate?",
+            "How do you draft a tailored pitch for a hospitality business journalist using verifiable data?",
           toolName: "Google Docs",
           where: "Google Docs digital PR outreach template document.",
           procedure: [
@@ -12684,7 +12684,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Classifying decay patterns from Search Console deltas",
           lessonAnchor: "how-to-systematically-find-decaying-pages",
           theoryRecap:
-            "The lesson splits decay into three patterns from a six-month-vs-prior-six-month Search Console comparison: cliff decay (a sudden 40-60% drop after 18+ stable months), slow bleed (5-10% fewer clicks every month for six months), and position drift (rank falls while impressions hold, so users stop clicking).",
+            "Compare equal periods in Search Console and check seasonality. Separate a sudden fall in clicks from a gradual decline or a loss of position for specific queries. Check impressions and click-through rate before deciding what changed.",
           question:
             "Row 3, 'car-insurance-renewal-guide', held steady at ~9,200 clicks/month for 14 months, then dropped to 3,600 clicks in the most recent quarter with impressions falling the same amount. Row 11, 'two-wheeler-claim-process', still gets the same impressions but clicks fell from 4,100 to 2,050 as average position slid from 3.8 to 7.9. Which pattern is each row?",
           toolName: "Google Sheets",
@@ -12706,7 +12706,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Cliff decay usually points to a SERP feature change or algorithm update and needs investigation before rewriting; position drift with flat impressions means Google still shows the page but users don't click it, which is a freshness or snippet problem, not a ranking problem.",
           soWhat: [
             {
-              symptom: "A page shows cliff decay after 18+ stable months",
+              symptom: "A page suddenly loses clicks after a long stable period.",
               action: "Check for a named algorithm update or new SERP feature on that query before rewriting a single word",
               effort: "30 min",
             },

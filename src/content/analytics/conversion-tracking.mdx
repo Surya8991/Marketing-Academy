@@ -14,60 +14,50 @@ Conversion tracking is the practice of capturing the specific user actions that 
 
 ## Why It Matters (with data)
 
-<InAction
-  concept="Server-side tracking"
-  companyName="World4You"
-  where="An Austrian web hosting provider serving 125,000+ customers, working with analytics agency WEBkiste and the JENTIS Data Capture Platform"
-  why="Browser-only GA4 tracking was losing revenue and users to ad blockers and ITP, matching the exact iOS/Safari loss pattern this lesson describes"
-  what="Moved GA4 to a fully server-side setup instead of firing tags from the browser, making the server container the single source of truth"
-  benefit="25% more revenue tracked in GA4, plus 50% longer recorded customer journeys from better user recognition"
-  timeframe="First fully server-side GA4 deployment of its kind, reported 2025"
-  date="2025"
-  source="https://www.jentis.com/case-studies/pure-server-side-tracking-for-ga4"
-/>
+[JENTIS reports](https://www.jentis.com/case-studies/pure-server-side-tracking-for-ga4) that World4You measured 25% more revenue and 50% longer customer journeys after changing its GA4 collection. The vendor describes differences in recorded activity. Use order totals to distinguish measurement changes from business growth.
 
-The measurement environment has gotten meaningfully harder. According to industry analysis, advertisers with significant iOS traffic now lose between 30 and 60 percent of iOS conversions to browser-side tracking alone, and the worst-hit accounts see 50 to 70 percent total data loss across stacked tracking layers ([Cometly](https://www.cometly.com/post/conversion-tracking-ios-update)). Safari's Intelligent Tracking Prevention caps first-party cookies at seven days, and iOS 17 extended link tracking protection across Mail, Messages, and Private Browsing, stripping known click identifiers from URLs ([Collective Measures](https://www.collectivemeasures.com/insights/are-you-ready-for-ios17)).
-
-The fix the major platforms now recommend is [server-side tracking](/learn/analytics/server-side-tracking). Sending events from your server to GA4 or Meta bypasses ad blockers and ITP, and Google's own guidance is to make the server container the single source of truth rather than firing the same event from both browser and server ([Tracklution](https://www.tracklution.com/learn/server-side-tracking/ga4-guide/)). A reasonable accuracy target for a modern stack is 85 percent or higher matched conversions.
+Compare each reporting tool with your order or CRM records. Differences can come from event definitions, consent, browser restrictions, timing, duplicate events, and attribution. For server or offline collection, Google describes the [GA4 Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4) as a supplement to automatic tagging.
 
 ## How It Works / The Playbook
 
-<InAction
-  concept="Deduplicating browser and server events with a shared event_id"
-  companyName="Bodyline Center"
-  where="A maternity and postpartum products brand running Facebook Conversions API alongside its browser pixel, implemented via Google Tag Manager"
-  why="Browser pixel and server-side CAPI were both capable of firing the same lead event, risking the double-count this lesson's Common Mistakes section warns about"
-  what="Assigned matching unique event_id values to identical events fired from both the browser pixel and the server-side Conversions API so Meta could deduplicate them"
-  benefit="CPM decreased 15% and leads increased 50%, both ahead of the campaign's original 10% CPM and 30% lead-growth targets"
-  timeframe="Campaign optimization period following CAPI + deduplication rollout"
-  date="2025"
-  source="https://eminence.ch/en/portfolio-item/bodyline-facebook-conversions-api/"
-/>
-
-1. **Write a conversion inventory.** List every event that matters, in plain English, before you touch a tag manager. For a SaaS: signup_started, signup_completed, trial_activated, plan_upgraded. For ecommerce: view_item, add_to_cart, begin_checkout, purchase. Assign each a monetary value, even if estimated.
-2. **Use GA4's recommended event names.** Stick to snake_case and the standard names (purchase, generate_lead, sign_up) wherever they fit. Google's automated reports, audiences, and Ads integrations only light up when you do.
-3. **Mark only the real ones as key events.** In GA4, flag the bottom-of-funnel events as key events. Upstream signals stay as regular events so smart bidding does not optimize toward newsletter signups.
-4. **Implement server-side.** Set up a GTM server container, or send events directly via the GA4 Measurement Protocol and Meta's Conversions API. Pass a hashed email or phone for enhanced conversions and CAPI matching.
-5. **Deduplicate.** If you must run a browser tag alongside the server tag during migration, send a shared event_id on both so the platform collapses them. Otherwise you double-count.
-6. **QA with the DebugView and the Events report.** Fire each conversion in a real session, confirm it lands once, with the right value, currency, and source/medium.
+1. **Write a conversion inventory.** Define the action, owner, trigger, eligible records, and destination. Label a purchase, qualified lead, or trial activation separately from an upstream engagement event.
+2. **Use recommended event names where they fit.** For example, use purchase for a completed order and generate_lead when a lead is generated.
+3. **Set business and advertising goals deliberately.** Google distinguishes [GA4 key events from advertising conversions](https://support.google.com/analytics/answer/13965727). Choose which actions count for each campaign’s bidding strategy.
+4. **Choose where each event is sent.** A confirmation from the order system can be a reliable trigger for purchases. Respect the user’s consent and destination requirements in browser and server implementations.
+5. **Deduplicate using the destination’s documented field.** GA4 uses a unique [transaction ID for web purchase deduplication](https://support.google.com/analytics/answer/12313109). Avoid reusing the ID across orders or sending an empty value.
+6. **Test the full journey.** Validate event name, amount, currency, and order ID. Retry the same order event and confirm the destination records the intended count.
 
 <Callout type="example">
-Pearmill's analysis of Meta accounts running for two years after the iOS 14.5 privacy changes found that advertisers who moved to the Conversions API with proper event matching recovered a large share of the attribution Meta had been missing, and that accounts running CAPI plus enhanced matching consistently outperformed pixel-only setups on reported ROAS ([Pearmill](https://pearmill.com/blog/tracking-meta-conversions-2-years-after-ios-privacy-changes-what-we-know)).
+Place a test purchase for $25 in USD and reload the confirmation page. Check your order system and GA4 to see whether the repeat interaction still produces one recognized purchase for the same order ID.
 </Callout>
 
 ## Common Mistakes
 
-- Marking every micro-event as a key event. Smart bidding then optimizes toward whichever fires most, usually the cheapest and least valuable.
-- Firing the same purchase event from the browser pixel and the server container without a shared event_id, inflating revenue by up to 2x.
-- Forgetting to pass a currency parameter on purchase events. GA4 silently drops the revenue from monetization reports.
-- Treating form submissions as conversions before lead qualification. You end up optimizing for bots and tire-kickers.
-- Letting [consent mode](/learn/analytics/consent-mode) block events without configuring Consent Mode v2 modeling, which loses you the modeled conversions Google would otherwise return.
+- Optimizing campaigns for upstream actions when the business goal is purchases or qualified leads.
+- Sending the same order from two sources without verifying deduplication.
+- Omitting currency when sending monetary values.
+- Treating all form submissions as qualified leads.
+- Changing collection or consent behavior without rechecking report coverage and intended data use.
 
 ## Key Takeaways
 
-- The conversion list is a business decision, not a tracking decision. Write it before opening Tag Manager.
-- Server-side is now the default, not the upgrade. Browser-only tracking loses 30 to 60 percent of iOS conversions.
-- One event, one source of truth, deduplicated by event_id. Audit your stack for double-fires quarterly.
+- Define business events before setting up tracking.
+- Choose authoritative sources for each event and test the destination’s deduplication rules.
+- Reconcile reporting against actual orders or CRM records after any collection change.
+
+## Frequently Asked Questions
+
+### What is the difference between a GA4 key event and an Ads conversion?
+
+A key event marks an important action in Analytics. An advertising conversion measures an action for campaign reporting or bidding.
+
+### How do I deduplicate GA4 web purchases?
+
+Send a unique nonempty transaction ID for each order and keep it the same when retrying that order’s purchase event.
+
+### Does server-side tracking change consent obligations?
+
+Collection architecture does not replace consent and policy checks. Apply the relevant requirements to both collection paths.
 
 <ResourceList resources={[
   { title: "GA4 Server-Side Tracking Guide", url: "https://www.tracklution.com/learn/server-side-tracking/ga4-guide/", type: "article", free: true },

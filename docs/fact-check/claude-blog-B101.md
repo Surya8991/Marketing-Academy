@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Lines refer to original lessons. Shared-file proposals use baseline lines in `scratch/verify527/shared101.json`.
 
-30 claim groups.
+30 claim groups. V 5 · P 15 · W 0 · N 2 · R 0 · U 8.
 
 ## paid-ads/youtube-ads
 

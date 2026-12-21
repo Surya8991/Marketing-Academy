@@ -1450,7 +1450,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "The Constraint Prompt & Negative Rules",
           lessonAnchor: "3-the-constraint-prompt",
           theoryRecap:
-            "Pattern 3 teaches that restrictions and negative constraints force the model away from generic phrasing and improve output quality by up to 76% (MIT Sloan 2024).",
+            "Pattern 3 uses clear restrictions and style constraints to guide the first draft. Compare the results with the brief and have a reviewer check claims and tone.",
           question:
             "What brand background, product differentiators, and explicit negative constraints must be included in the Context block?",
           toolName: "Google Docs",

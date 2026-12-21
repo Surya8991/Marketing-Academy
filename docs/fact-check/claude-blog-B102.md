@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Line ranges refer to original MDX. Proposed shared edits use original lines in `scratch/verify527/shared102.json`.
 
-21 claim groups.
+21 claim groups. V 5 · P 5 · W 0 · N 2 · R 2 · U 7.
 
 ## pr-communications/pitching-journalists
 

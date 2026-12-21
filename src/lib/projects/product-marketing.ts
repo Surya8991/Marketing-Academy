@@ -3715,7 +3715,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Recruiting across the 5-5-5 tiers instead of defaulting to the loudest customers",
           lessonAnchor: "step-2-recruit-with-the-5-5-5-framework",
           theoryRecap:
-            "The lesson's 5-5-5 framework splits a 12-15 member CAB into three roughly equal tiers: Power Users, Strategic Buyers, and Adjacent Thinkers, recruited through Customer Success, not by picking the loudest fans or complainers.",
+            "The sample 5-5-5 grid helps recruit power users, buying decision-makers, and adjacent perspectives. The exercise sets its own roster size.",
           question:
             "Of the 14 candidates, how many fall into each tier, and does the mix support a balanced board once you cut down to 12?",
           toolName: "Google Sheets",
@@ -3746,7 +3746,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Excluding at-risk or mid-dispute accounts from the CAB",
           lessonAnchor: "step-2-recruit-with-the-5-5-5-framework",
           theoryRecap:
-            "The lesson warns against recruiting customers who are mid-contract dispute or in active churn risk. A CAB is not the forum to save an at-risk account, and one such member poisons the dynamic for everyone else.",
+            "Use the existing account process for unresolved individual support or contract issues. This exercise excludes two flagged accounts so its roster can focus on the stated priorities.",
           question:
             "Two of the 14 candidates carry CRM flags: one has a churn-risk score of 8/10, one is 45 days into an active contract dispute. What happens to them, and who backfills their seats?",
           toolName: "Google Sheets",
@@ -3804,16 +3804,16 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "50 minutes",
       timeMinutes: 50,
       objective:
-        "Given raw facilitator notes from a CAB meeting, build the three-part written follow-up the lesson requires within 5 business days, then flag which commitments are at risk under the 60-day rule.",
+        "Draft a three-part written follow-up from raw meeting notes using the exercise’s five-day deadline and 60-day progress check.",
       companyId: "wise",
       scenario:
-        "You run customer marketing at Wise, six days after the company's first in-person CAB summit. You have raw facilitator notes from two strategic topics and the roadmap-reaction session, and 5 business days left to send a written summary before members start disengaging.",
+        "In this scenario, you run customer marketing at Wise and have five business days to share a written recap of the CAB summit.",
       brief:
-        "Turn messy notes into the heard / doing / not-doing summary the lesson prescribes, then attach ship dates and flag anything that risks the 60-day rule.",
+        "Summarize what you heard, what you committed to, and what you deferred. Review the promised dates against the exercise’s progress check.",
       mode: "build",
       conceptsCovered: [
         "Structuring a written follow-up as heard / doing / not doing",
-        "The 60-day rule as the biggest predictor of CAB attendance health",
+        "Tracking decisions against an agreed follow-up date",
       ],
       steps: [
         {
@@ -3849,10 +3849,10 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-60-day-flag",
-          concept: "The 60-day rule as the biggest predictor of CAB attendance health",
+          concept: "Tracking decisions against an agreed follow-up date",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson's Common Mistakes section names the 60-day rule as the single biggest predictor of long-term CAB health: if members don't see visible movement on their input within 60 days, attendance starts dropping.",
+            "This exercise sets a 60-day follow-up date. Use it to check progress and tell members when they can expect another update.",
           question:
             "Of the 3 items now in 'What We're Doing,' which ones have a ship date inside 60 days, and which need to be escalated to stay on the clock?",
           toolName: "Google Sheets",
@@ -3896,7 +3896,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Sorts all 6 raw feedback items into heard / doing / not-doing with no vague language in the not-doing section",
         "Attaches a ship date to every 'doing' commitment",
-        "Flags and escalates any commitment that risks breaking the 60-day rule",
+        "Flags and escalates commitments that risk missing the exercise’s progress check",
       ],
       portfolioReady: true,
     },
@@ -4741,7 +4741,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           stepId: "step-2-measurement-plan",
           concept: "Distinguishing partner-sourced from partner-influenced revenue",
           lessonAnchor: "measuring-partner-performance",
-          theoryRecap: "The lesson separates partner-sourced pipeline (the partner brought the opportunity) from partner-influenced revenue (the partner helped close a deal Snowflake already had), noting influenced revenue typically runs 3-5x larger.",
+          theoryRecap: "A partner sources an opportunity when it brings the deal to the team. A partner can also influence an existing opportunity by helping the buyer evaluate or adopt the offer. Define the credit rules before adding up revenue.",
           question: "Snowflake's sales team wants one number to report to the board. Do you report sourced, influenced, or both, and why does it matter which?",
           toolName: "Google Sheets",
           where: "Add two columns to the partner tracking sheet: sourced pipeline and influenced revenue, tagged by deal.",
@@ -5983,7 +5983,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "100% of the listed metrics are operational output counts; zero revenue or commercial-influence metrics appear anywhere on the slide",
               severity: "critical",
               whyItMatters:
-                "The lesson's tier framework and its own warning callout say a scorecard reading 80%+ operational gets leadership reading PMM as a production shop, not a strategic function.",
+                "The lesson separates operational activity from commercial influence. Add relevant outcomes such as asset use, launch adoption, or win rate with denominators and limitations.",
               lessonRef: "a-scorecard-framework-that-survives-executive-scrutiny",
               owner: "you",
             },

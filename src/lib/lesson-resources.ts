@@ -3206,7 +3206,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "Marty Neumeier - The Brand Gap", url: "https://www.amazon.com/Brand-Gap-Distance-Business-Strategy/dp/0321348109" },
-      { title: "Rebrand 100 Annual Awards and Case Studies", url: "https://www.rebrand100.com" },
+      { title: "Amazon brand architecture case study", url: "https://www.oneclub.org/awards/theoneshow/-award/57506/amazon-brand-architecture/" },
       { title: "Lippincott - Brand Valuation Methodology", url: "https://www.lippincott.com/ideas/" },
       { title: "Jaguar Rebrand Analysis - Marketing Week", url: "https://www.marketingweek.com" },
       { title: "Brand Positioning Workshop (CXL Institute)", url: "https://cxl.com/institute/" },
@@ -3366,9 +3366,9 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Ahrefs: AI Overviews Reduce Clicks by 58% (2025 Update)", url: "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/" },
+      { title: "Ahrefs: AI Overviews and desktop clicks (2026 study)", url: "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/" },
       { title: "SEO Statistics 2025 - SEO Sherpa", url: "https://seosherpa.com/seo-statistics/" },
-      { title: "HubSpot SEO Collapse: What Went Wrong (Search Engine Land)", url: "https://searchengineland.com/hubspot-seo-organic-traffic-drop-451096" },
+      { title: "HubSpot organic traffic estimates (Search Engine Land)", url: "https://searchengineland.com/hubspot-seo-organic-traffic-drop-451096" },
       { title: "Google Helpful Content Update: HCU Impact Data (Boomcycle)", url: "https://boomcycle.com/blog/googles-helpful-content-update-hcu/" },
       { title: "RankTracker: SEO Statistics 2025", url: "https://www.ranktracker.com/blog/seo-statistics-2025/" },
       { title: "Surfer SEO: How to Analyze Search Intent", url: "https://surferseo.com/blog/analyze-search-intent" },

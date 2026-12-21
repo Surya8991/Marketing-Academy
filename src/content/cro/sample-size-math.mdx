@@ -154,7 +154,7 @@ In [their 2017 paper](https://arxiv.org/abs/1710.08217), Booking.com researchers
 <Callout type="example">
 **Netflix and continuous monitoring**
 
-In February 2024, [Netflix engineers](https://netflixtechblog.com/sequential-a-b-testing-keeps-the-world-streaming-netflix-part-1-continuous-data-cba6c7ed49df) explained how they checked whether playback slowed after a software change. In one simulation with no difference between groups, repeated checks using a fixed-sample test flagged a difference at least once in 70% of runs.
+In February 2024, [Netflix engineers](https://netflixtechblog.com/sequential-a-b-testing-keeps-the-world-streaming-netflix-part-1-continuous-data-cba6c7ed49df) explained how they checked whether playback slowed after a software change. In one simulation with no difference between groups, repeated checks using a fixed-sample test flagged a difference at least once in 66 of 100 runs in the chart.
 
 That percentage depends on the simulation. Netflix used a sequential method designed to control false alarms across repeated checks.
 </Callout>
@@ -184,17 +184,17 @@ That percentage depends on the simulation. Netflix used a sequential method desi
   why="Booking is a rare, low-frequency conversion event, so a standard fixed-horizon A/B test needed an impractically large sample to reach significance on ranking changes"
   what="Built an interleaving framework that blends results from two ranking algorithms for the same user in a single session, instead of splitting users into separate control and treatment groups"
   benefit="Reached the same conclusion as the equivalent A/B test using only 4% of the traffic and 0.5% of the running time"
-  timeframe="Framework built and adopted starting 2021"
+  timeframe="Reported for a search-ranking comparison"
   date="2021"
   source="https://airbnb.tech/data/beyond-a-b-test-speeding-up-airbnb-search-ranking-experimentation-through-interleaving/"
 />
 
-If your site gets fewer than 10,000 monthly visitors to the page you are testing, standard A/B testing is difficult to do well. Your options:
+If your eligible traffic cannot meet the planned sample in the time available, consider changing the design or the outcome before launch.
 
-- **Widen your MDE.** Only test changes you genuinely believe will produce 20%+ improvements. This means bigger, bolder changes, not button color tweaks.
+- **Test for a larger effect.** Recalculate sample size for a change whose minimum useful effect is larger and plausible.
 - **Test higher in the funnel.** If your checkout page gets 500 visits per month, test your homepage or category page where traffic is higher.
 - **Plan interim checks.** If early decisions matter, use a sequential design that specifies when you can stop and how it controls error. It still needs enough traffic to detect the intended change.
-- **Run for longer.** A 16-week test is not ideal, but it is better than a 2-week underpowered test that gives you a wrong answer you act on.
+- **Run for longer when feasible.** Check for product or audience changes that could complicate comparisons during a long test.
 - **Aggregate across segments.** If no single page has enough traffic, consider testing a change across an entire content category at once.
 
 <Callout type="info">
@@ -211,6 +211,20 @@ There is no statistical trick that lets you get reliable results from a sample t
 - Use a stopping rule that matches the statistical method.
 
 ---
+
+## Frequently Asked Questions
+
+### What determines the sample needed for an A/B test?
+
+The baseline rate, minimum detectable effect, target power, significance level, allocation, and analysis method all affect the sample.
+
+### Is sample size calculated per group or for the whole test?
+
+Check the tool you use. R’s power.prop.test reports observations per group, so a two-arm test with equal allocation needs twice that many observations in total.
+
+### Can I stop a test if the result looks significant early?
+
+Follow the stopping rule declared before launch. Use a sequential design if you need to evaluate results repeatedly and stop without losing error control.
 
 <ResourceList resources={[
   { title: "Evan Miller's Sample Size Calculator", url: "https://www.evanmiller.org/ab-testing/sample-size.html", type: "tool", free: true, note: "The standard calculator used by most CRO practitioners" },

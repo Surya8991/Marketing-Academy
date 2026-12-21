@@ -2075,7 +2075,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Flag that participation (i) is only half of K; note that conversion (c) still needs a separate audit",
           ],
           outputSample:
-            "Current: one-sided, Rs.300 to referrer only, 8% participation\nProjected: two-sided, matching Rs.300 credit to referee, ~24% participation (3x ReferralCandy benchmark)\nOpen question: participation lift alone doesn't tell us what happens to conversion on the recipient side",
+            "Illustrative referral scenario\nCurrent: Rs. 300 sender-only reward with 8% participation.\nTest: Rs. 300 for each participant after qualification.\nCompare participation, recipient conversion, and costs. No lift is assumed.",
           healthy: "The team recognizes a participation lift on i still needs a c-side check before declaring the fix complete.",
           unhealthy: "The team ships the two-sided incentive and assumes K triples, without checking whether the recipient landing page converts those extra invites.",
           interpret:
@@ -2094,7 +2094,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Recipient landing page conversion is usually the highest-leverage fix",
           lessonAnchor: "why-k-factor-matters-more-than-referral-rate-alone",
           theoryRecap:
-            "Redpoint's 2024 benchmark found referral landing page conversion varies 3-10x across comparable SaaS products, while sender participation only varies 1.5-2x; the recipient page is usually the bigger lever, not the sender incentive.",
+            "When invitation volume is strong but recipient conversion is low, inspect the recipient page and signup steps before increasing sender incentives.",
           question:
             "FirstCry's referral link currently sends every recipient to the generic homepage, not a page mentioning the friend who referred them or the specific discount. Given the Redpoint finding, which of the two fixes (two-sided incentive vs. a personalized recipient page) should be built first?",
           toolName: "Google Sheets",
@@ -3368,18 +3368,18 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         "Given the lesson's real visitor-to-signup and signup-to-paid benchmarks, calculate how many paying customers each of the three acquisition models produces from the same 50,000 monthly visitors, and recommend a model for a new seller-analytics add-on.",
       companyId: "flipkart",
       scenario:
-        "Flipkart's Seller Hub team wants to launch a paid analytics add-on for third-party sellers and is deciding between freemium, an opt-in trial, and an opt-out (card-required) trial. You have 50,000 monthly seller-portal visitors and the industry benchmarks from this lesson.",
+        "Flipkart's Seller Hub team wants to launch a paid analytics add-on for third-party sellers and is deciding between freemium, an opt-in trial, and an opt-out (card-required) trial. Model 50,000 monthly seller-portal visitors using the scenario assumptions below.",
       brief:
-        "Apply the lesson's visitor-signup rates and signup-to-paid conversion rates to each model, calculate paying customers per month, and recommend a model with the tradeoff stated explicitly.",
+        "Apply the scenario's visitor-to-signup rates and signup-to-paid conversion rates, calculate paying customers per month, and recommend a model with the tradeoff stated explicitly.",
       mode: "diagnostic",
-      conceptsCovered: ["Choosing between freemium and free trial using real conversion benchmarks"],
+      conceptsCovered: ["Comparing freemium and trial funnel economics"],
       steps: [
         {
           stepId: "step-1-model-three-funnels",
-          concept: "Choosing between freemium and free trial using real conversion benchmarks",
+          concept: "Comparing freemium and trial funnel economics",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "The lesson cites: opt-in trials convert 8.9% of trial signups to paid but only 7.8% of visitors sign up. Opt-out trials convert 49.9% of signups but only 2.4% of visitors sign up (card requirement filters hard at the door). Freemium converts 3-5% of a much larger signup pool to paid over time.",
+            "For this exercise, assume 10% signup and 3% signup-to-paid for freemium, 7.8% and 8.9% for opt-in trials, and 2.4% and 49.9% for opt-out trials. Use these inputs to compare funnel economics and test sensitivity.",
           question:
             "From 50,000 monthly visitors, which of the three models produces the most paying customers this month, and which produces the most total signed-up users (future upgrade candidates)?",
           toolName: "Google Sheets",
@@ -3388,7 +3388,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
             "Freemium: assume a 10% visitor-to-signup rate (low friction, no card) x 50,000 = 5,000 signups; apply 3% freemium-to-paid = 150 paying customers this month.",
             "Opt-in trial: 7.8% visitor-to-signup x 50,000 = 3,900 signups; apply 8.9% trial-to-paid = ~347 paying customers.",
             "Opt-out trial: 2.4% visitor-to-signup x 50,000 = 1,200 signups; apply 49.9% trial-to-paid = ~599 paying customers.",
-            "Compare total signed-up users too: freemium leaves 4,850 unconverted-but-active free users; opt-out leaves only ~601 non-converters, most of whom never signed up at all.",
+            "Compare signed-up users too: freemium leaves 4,850 unconverted free users and opt-out leaves about 601 non-converters from the 1,200 trial signups.",
             "Weigh cost-to-serve: an analytics add-on with real compute cost per seller favors the model with fewer non-paying users on the infrastructure bill.",
           ],
           outputSample:
@@ -3456,7 +3456,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Forecasting freemium-only growth against a hybrid model transition",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "Freemium-to-paid conversion in this lesson's benchmark sits at 3-5%, and it compounds slowly because it depends on users hitting a usage ceiling over time, not a fixed deadline. Month-over-month paid growth from a flat signup base plateaus once the addressable pool of 'about to hit the ceiling' users is exhausted.",
+            "Measure the proportion of each free signup cohort that upgrades over the same time window. A usage limit can prompt an upgrade weeks after signup, so compare cohorts of the same age before concluding that growth has stalled.",
           question:
             "Months 1-6 show 4,000 new freemium signups/month and a steady 3.5% eventual conversion rate, but months 5 and 6 both added only ~40 net new paying customers versus ~140 in month 2. What's happening, and what does months 7-12 look like if nothing changes?",
           toolName: "Google Sheets",
@@ -3491,13 +3491,13 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           theoryRecap:
             "The lesson describes the hybrid model (Canva, Loom, Webflow): a freemium base handles distribution, and a time-boxed premium trial layered on top handles conversion urgency, converting users who already built a habit on the free tier.",
           question:
-            "If month 7 adds a 14-day premium trial for freemium users who've hit the usage ceiling (targeting the plateaued ~3,650 free users from the first 6 months, not new signups), and that trial converts at the opt-out benchmark of 49.9% among the ~15% who actually start a trial, what does that add to the 12-month total?",
+            "If month 7 adds a 14-day premium trial for roughly 3,650 existing free users nearing their usage limit, what happens to the annual total if 15% start a trial and 49.9% of trial starters convert in this scenario?",
           toolName: "Google Sheets",
           where: "Add a one-time cohort row for the existing plateaued free base, separate from the ongoing new-signup rows.",
           procedure: [
             "Identify the plateaued pool: ~3,650 free users from months 1-6 who never converted under freemium alone.",
             "Apply a 15% trial-start rate (users who've already built a habit are the most likely to try a premium trial) = ~548 trial starts.",
-            "Apply the 49.9% opt-out conversion benchmark to those trial starts = ~273 additional paying customers, one-time, in month 7.",
+            "Apply the assumed 49.9% trial-to-paid rate to those trial starts for roughly 273 additional paying customers in month 7.",
             "Add this to the freemium-only forecast: ~730 (freemium-only) + ~273 (hybrid trial layer) = ~1,003 paying customers by month 12.",
             "Note the caveat: this is a one-time unlock of the existing plateaued pool, not a new steady-state rate, month 8-12 still needs its own hybrid cohort math for a real model.",
           ],
@@ -3578,7 +3578,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Defer everything that is not value",
           lessonAnchor: "step-3-defer-everything-that-is-not-value",
           theoryRecap:
-            "The lesson's Step 3 says every field required before the aha moment costs roughly 10% of remaining signups, and the fix is deferring billing, profile setup, and tours until after activation.",
+            "Identify the first action that delivers value. Move steps behind that action when they are unnecessary for delivering or measuring it.",
           question:
             "Given TAC Security's 8-step funnel below, which steps happen before the activation event (first completed vulnerability scan), and what percentage of signups are lost to those pre-activation steps combined?",
           toolName: "Google Sheets",

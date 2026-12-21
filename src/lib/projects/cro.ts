@@ -795,7 +795,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "3. The Single CTA Button",
           lessonAnchor: "3-the-single-cta-button",
           theoryRecap:
-            "The Ofspace 2024 finding: 27% of startup hero sections had multiple equally-weighted CTA buttons, and those sites were nearly 3x more likely to also lack trust signals.",
+            "Ofspace’s 2025 audit found multiple equally weighted primary CTAs on 27 of 100 reviewed pages. Evaluate whether a clear primary action helps on this page.",
           question:
             "This hero has 'Start Free Trial' and 'Watch Demo' as two equal-sized buttons side by side. What does the formula say to do?",
           toolName: "Google Sheets",
@@ -3558,27 +3558,27 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
           concept: "Measure the lift against a control before rolling out",
           lessonAnchor: "how-it-works-the-four-stage-playbook",
           theoryRecap:
-            "Stage 4 requires an A/B test of the variant against the control within the segment, at 95% statistical confidence, and the lesson's Mistake 1 sets the practical floor at roughly 500 monthly visitors per segment.",
+            "Estimate the sample required for each segment using its baseline conversion rate, the smallest effect worth detecting, a significance level and desired power. Compare that target with expected eligible traffic.",
           question:
-            "Given the 3 segments' expected monthly traffic (fitness-app: 1,800, retargeting: 640, general: 4,200), which segments can realistically reach a confident result in 30-60 days, and what's the rollout rule for each?",
+            "The three segments bring 1,800, 640 and 4,200 visits per month. How will you decide which can supply enough eligible visitors for a meaningful test?",
           toolName: "Google Sheets",
           where: "Add a 'measurement plan' row under each segment with expected traffic and the go/no-go rule.",
           procedure: [
-            "List each segment's expected monthly traffic next to its 500-visitor floor",
-            "Mark all 3 as eligible to test, since all exceed 500/month",
-            "Write the rollout rule: variant wins at 95% confidence rolls out to 100% of that segment, otherwise the control stays live",
+            "Estimate eligible users per month and compare them with the required total across both variants.",
+            "Calculate duration for each segment. Defer any test that cannot reach its sample target in the available window.",
+            "Write a decision rule that includes sample size, a minimum useful effect and guardrail metrics.",
           ],
           outputSample:
-            "Segment                     Monthly traffic   Eligible?   Rollout rule\nFitness-app partnership     1,800             Yes         Variant wins at 95% conf. -> 100% rollout\nDiet-conscious retargeting  640               Yes (near floor, expect a longer test window)\nGeneral awareness           4,200             Yes         Fastest segment to reach significance",
+            "Example only, assuming 2,000 eligible users across both arms and one eligible user per visit. At 1,800 monthly visits allow about 1.1 months, at 640 about 3.1 months, and at 4,200 about half a month. Round up to complete business cycles.",
           healthy:
-            "All 3 segments get an explicit rollout rule before launch, and the retargeting segment (closest to the 500 floor) is flagged to expect a longer test window rather than an early false read.",
+            "All three segments have a decision rule. The low-volume retargeting segment may need more time than the launch allows.",
           unhealthy:
-            "The team eyeballs a lift after 2 weeks on the 640-visitor retargeting segment and rolls it out without checking for 95% confidence.",
+            "The team rolls out a variant after seeing an early uptick without checking the planned sample or guardrails.",
           interpret:
             "Setting the confidence threshold and rollout rule before launch, not after seeing an early number, is what keeps personalization decisions honest.",
           soWhat: [
             {
-              symptom: "A near-floor segment shows an early lift after only 2 weeks",
+              symptom: "A low-volume segment shows an early lift after only two weeks.",
               action: "Hold the test open until the sample size calculator's target is actually reached before declaring a winner",
               effort: "5 min",
             },
@@ -3610,7 +3610,7 @@ export const CRO_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 3-segment personalization spec: signal, the 1-3 changed elements with actual copy, and the measurement/rollout rule per segment, ready to hand to engineering.",
       sampleOutput:
-        "Lenskart, blue-light lens launch personalization spec (excerpt)\n\nSegment: Retargeting - viewed blue-light lenses twice\nSignal: Cookie (page_view_count >= 2 on blue-light PDP)\nHeadline swap: 'Still deciding on blue-light lenses? Here's 15% off your first pair'\nCTA swap: 'Claim your discount'\nMonthly traffic: 1,100 | Eligible: Yes | Rollout rule: 95% conf. -> 100% rollout, else control stays",
+        "Lenskart, blue-light lens launch personalization spec (excerpt)\n\nSegment: Retargeting - viewed blue-light lenses twice\nSignal: Cookie (page_view_count >= 2 on blue-light PDP)\nHeadline swap: 'Still deciding on blue-light lenses? Here's 15% off your first pair'\nCTA swap: 'Claim your discount'\nMonthly traffic: 1,100 | Confirm sample feasibility first. Require the planned sample, a useful improvement at the chosen confidence level and no guardrail harm before rollout.",
       successCriteria: [
         "Assigns a signal to each segment that matches its actual funnel position",
         "Limits every variant to 1-3 changed elements, layout untouched",

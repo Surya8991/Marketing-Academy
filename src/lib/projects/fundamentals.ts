@@ -1923,9 +1923,9 @@ export const FUNDAMENTALS_PROJECTS: Record<string, Project[]> = {
                 "Lacks credibility and objective evaluation heuristics, destroying trust during the buyer's critical research phase",
               severity: "critical",
               whyItMatters:
-                "Buyers do 57-70% of research independently; one-sided 'all-green vs all-red' matrices are dismissed as biased propaganda, pushing buyers back to Reddit and third-party review sites.",
+                "Buyers can compare offers independently. A table that awards every advantage to your own product gives them little reason to trust your conclusions.",
               lessonRef:
-                "Why the Customer Journey Exists: Buyers do 57-70% of their research before ever contacting a company; they read reviews and check comparisons",
+                "Why the Customer Journey Exists: How buyers use reviews and comparisons before contacting a company",
               owner: "you",
             },
           ],

@@ -6,53 +6,28 @@ export const lessonMeta = {
 
 # SEO for Agentic Commerce: Getting Found by AI Shopping Agents
 
-Your next customer might never see your [product page](/learn/seo/ecommerce-product-page-seo). An AI agent might read your feed, compare five competitors, and check out in under a second, all on someone else's behalf.
+A shopper can ask an assistant to narrow a product list before visiting a store. Merchants can help these systems represent products accurately by maintaining their feeds and testing the path from recommendation to purchase.
 
 ## Quick Summary
 
-- Agentic commerce means an AI assistant searches, compares, and sometimes completes checkout for the shopper, instead of the shopper clicking through your site.
-- [OpenAI's Instant Checkout](https://openai.com/index/buy-it-in-chatgpt/), Perplexity's Buy with Pro, and Google's Agent Payments Protocol (AP2) are the three real 2026 implementations, and none of them are anywhere near mainstream volume yet.
-- Agents read structured product data, not marketing copy. `Product` and `Offer` schema, GTIN and MPN identifiers, live price, and live availability are the inputs that decide if you get shown at all.
-- Review counts, star ratings, and return policy data feed directly into an agent's "which option do I recommend" decision, so thin review profiles quietly disqualify you.
-- Treat this as a hedge, not a pivot. Traditional SEO and your existing product feed still do most of the work; agentic commerce adds requirements on top, it does not replace them.
+- Agentic commerce covers delegated shopping tasks, from comparing products to completing a purchase where supported.
+- A channel’s product feed and its checkout integration solve different problems.
+- Verify identifiers, price, stock, and variant details before investing in channel-specific work.
 
 ## What Agentic Commerce Actually Looks Like in 2026
 
-<InAction
-  concept="AI-attributed commerce moving from novelty to measurable order volume"
-  companyName="Shopify"
-  where="Across Shopify's global merchant network, reported on its Q3 2025 earnings call"
-  why="Shopify wanted to know whether AI assistants like ChatGPT and Perplexity were actually driving purchases, not just browsing traffic, as agentic commerce infrastructure rolled out through 2025"
-  what="Shopify reported that AI-referred traffic to its merchants' stores grew 7x since January 2025, and AI-attributed orders grew 11x over the same period"
-  benefit="11x growth in AI-attributed orders across the merchant network in under a year, the clearest evidence yet that agent-readable product data converts into real transactions, not just impressions"
-  timeframe="January 2025 to Q3 2025 earnings call"
-  date="2025-11-05"
-  source="https://www.cbcommerce.eu/blog/2025/11/05/shopify-says-ai-traffic-is-up-7x-since-january-ai-driven-orders-are-up-11x/"
-/>
+[OpenAI announced Instant Checkout](https://openai.com/index/buy-it-in-chatgpt/) in September 2025 for single-item purchases from U.S. Etsy sellers. In March 2026 it announced richer product discovery and said it was putting more emphasis on merchant-owned checkout experiences. Check the integration available to your business before planning an in-chat purchase flow. [OpenAI’s product discovery update](https://openai.com/index/powering-product-discovery-in-chatgpt/)
 
-"Agentic commerce" means a shopper delegates part or all of a purchase to an AI system instead of browsing a store directly. Three implementations exist right now, at very different maturity levels.
-
-OpenAI launched Instant Checkout in February 2026 with Etsy and a small first wave of Shopify merchants including Glossier and Vuori. It hit real friction fast: [CNBC reported OpenAI pulled back to roughly 30 live Shopify merchants](https://www.cnbc.com/2026/03/20/open-ai-agentic-shopping-etsy-shopify-walmart-amazon.html) after onboarding proved harder than expected, and pivoted toward routing users to retailer-owned checkout apps instead of completing the purchase inside ChatGPT itself.
-
-Perplexity's "Buy with Pro" is the furthest along. It expanded to all Shopify merchants in January 2026 and opened free agentic checkout to all US users the next month, reportedly reaching over 5,000 merchants through PayPal-powered checkout.
-
-Google's Agent Payments Protocol (AP2), announced with 60-plus launch partners including Mastercard and PayPal, is infrastructure rather than a shopping surface. [AP2 defines signed "Mandates"](https://ap2-protocol.org/) that let any AI agent prove a user authorized a specific purchase, the plumbing other agents can build checkout on top of.
-
-None of this is mass adoption. It is three companies laying track in the same year, at different speeds, and merchants are still figuring out which one matters.
+[Google’s Agent Payments Protocol documentation](https://ap2-protocol.org/) describes separate checkout and payment mandates that record authorization. AP2 is a protocol that an integration can implement. A merchant still needs a storefront or another shopping surface where customers discover the products.
 
 ## The Feed and Schema Requirements Agents Actually Read
 
-An AI shopping agent does not read your homepage copy or your brand story. It reads [structured, machine-parseable product data](/learn/seo/schema-structured-data), and it discards anything incomplete.
+Treat [structured product data](/learn/seo/schema-structured-data) as a way to supply accurate facts that assistants and shopping platforms can parse. The [Google Merchant Center specification](https://support.google.com/merchants/answer/7052112) documents fields and rules for that channel. Check each additional channel’s specification before reusing the feed.
 
-The baseline requirements, consistent across Perplexity's merchant program and the Agentic Commerce Protocol, are:
-
-- **`Product` and `Offer` schema.org markup** on every product page, with price, currency, and availability kept current, not cached from launch day.
-- **GTIN or MPN identifiers**, the same universal product codes retailers have used for barcodes for decades, now doubling as the key an agent uses to match your listing against competitors.
-- **High-resolution product images** tagged correctly in the feed, since agents render these directly in chat without a human ever landing on your site.
-- **Real-time price and stock accuracy.** An agent that transacts on a stale price either fails the checkout or, worse, completes it and creates a support ticket you did not expect.
-- **Review volume and star rating**, pulled into the feed so the agent can justify a recommendation the way a human salesperson would.
-
-Perplexity has been explicit that feed completeness is a direct ranking input: the more complete your data, the more the agent has to work with when it writes a pros-and-cons comparison or matches your product to a specific query.
+- Keep product titles and images specific enough to distinguish variants.
+- Supply genuine GTIN or manufacturer part numbers when the product has them.
+- Match price, currency, and availability against the offer the shopper can actually buy.
+- Maintain product and offer markup on the landing page where applicable. Use accurate review and return-policy data in fields the destination supports.
 
 <LessonFlow
   title="How an agent completes a purchase"
@@ -65,52 +40,40 @@ Perplexity has been explicit that feed completeness is a direct ranking input: t
         ["Agent search", "Checks merchant feeds and schema"],
         ["Comparison", "Weighs price, reviews and availability"],
         ["Recommendation", "Suggests a product or shortlists options"],
-        ["Checkout", "Uses an ACP or AP2 mandate"],
+        ["Checkout", "Routes to merchant checkout or another supported checkout"],
         ["Merchant", "Fulfills the order as the system of record"],
       ],
     },
   ]}
 />
 
-Notice the merchant only enters this flow twice: as a feed the agent reads, and as the fulfillment system at the end. Everything in between happens without a human visiting your site.
+A shopper can approve the purchase through a separate checkout step. Test how an out-of-stock variant or a price change is shown before you launch.
 
 ## What This Means for a Merchant, Concretely
 
-<InAction
-  concept="Being an early, feed-ready launch partner for a new agentic checkout channel"
-  companyName="Etsy"
-  where="Nasdaq, the day OpenAI announced Instant Checkout"
-  why="OpenAI needed a retail partner with structured, sellable product data ready at launch to prove Instant Checkout could work end-to-end inside ChatGPT"
-  what="OpenAI launched Instant Checkout in ChatGPT with Etsy as its first retail partner, letting US shoppers complete single-item Etsy purchases without leaving the chat"
-  benefit="Etsy shares closed up nearly 16% the day of the announcement, a direct market read on the value of being agent-checkout-ready before competitors"
-  timeframe="Announcement day"
-  date="2025-09-29"
-  source="https://www.cnbc.com/2025/09/29/chatgpt-instant-checkout-etsy-shopify.html"
-/>
+Audit the feed against the storefront. Start with a small set of high-volume products and compare the variant ID, image, price, stock, and landing URL for each one. If a product has no assigned GTIN, consult the destination’s rules for that product rather than making up a code.
 
-Optimizing for AI shopping agents is closer to feed management than content marketing. Four things move the needle today.
-
-**Audit your product feed like it is the product page.** If you run Shopify, [Google Merchant Center](/learn/paid-ads/google-shopping-pmax) feed quality already maps closely to what Perplexity and the Agentic Commerce Protocol expect, so a feed health check does double duty.
-
-**Close the identifier gaps.** Products without a GTIN or MPN are effectively invisible to systems built around universal matching. Backfill these before anything else on this list.
-
-**Treat reviews as acquisition infrastructure, not just trust signal.** Agents summarize review sentiment into their recommendation; a product with 4 reviews loses to a near-identical competitor with 400, regardless of actual quality.
-
-**Keep price and stock feeds synced in near-real time.** A checkout failure from stale data is worse for trust than never appearing in results at all, since the agent completed a transaction the merchant then has to unwind.
-
-<Callout type="warning">
-This is still early. Instant Checkout covers a few dozen merchants, AP2 is infrastructure most shoppers will never notice directly, and Perplexity's 5,000-merchant footprint is a fraction of any major marketplace. Do not restructure your SEO roadmap around agentic commerce in 2026. Do the feed and schema hygiene work because it also improves Google Shopping and traditional search, and treat agent-specific gains as a bonus, not the plan.
-</Callout>
-
-Feed hygiene is unglamorous work that pays off twice, once now in traditional search and shopping ads, once later if agentic checkout actually reaches scale.
+Imagine that a shopper chooses a blue jacket in size M after comparing products in chat. If the listing opens the size S variant or shows yesterday’s sale price, the shopper has to redo the comparison. Check both the feed record and the exact landing URL, then fix the synchronization so the catalog does not drift.
 
 ## Key Takeaways
 
-- Agentic commerce in 2026 means Instant Checkout (OpenAI), Buy with Pro (Perplexity), and AP2 (Google's payment infrastructure), each at an early and different stage of adoption.
-- Agents read `Product`/`Offer` schema, GTIN/MPN identifiers, live pricing, and review data, not marketing copy, so feed completeness is the real ranking lever.
-- Perplexity currently has the broadest live merchant footprint; OpenAI pulled back after early friction; AP2 is plumbing other agents build on top of.
-- Stale price or stock data creates failed or unwanted transactions, a worse outcome than simply not appearing.
-- Prioritize this as a byproduct of good feed hygiene, not a standalone strategy, until adoption numbers justify more investment.
+- The same product can appear in on-site search, shopping feeds, and assistant recommendations.
+- A valid feed is worth maintaining even when a channel offers limited checkout support.
+- Measure referral traffic and completed orders separately so you can tell discovery from actual sales.
+
+## Frequently Asked Questions
+
+### Does every shopping assistant support checkout?
+
+Checkout depends on the channel, merchant integration, region, and supported purchase flow.
+
+### Do I need to invent a GTIN for a product without one?
+
+Use the rules for products without identifiers. Supply a genuine identifier when one has been assigned.
+
+### What should I compare in a feed audit?
+
+Compare the title, variant, image, price, stock, and landing page against the offer shoppers can buy.
 
 <ResourceList resources={[
   { title: "Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol (OpenAI)", url: "https://openai.com/index/buy-it-in-chatgpt/", type: "article", free: true },

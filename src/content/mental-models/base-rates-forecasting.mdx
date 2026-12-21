@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Base Rates and Reference-Class Forecasting",
   level: "Intermediate",
-  summary: "Before predicting how your campaign will do, look up how often campaigns like it actually work. The single most reliable fix for marketing overconfidence.",
+  summary: "Before predicting how your campaign will do, look up how often campaigns like it actually work.",
 };
 
 # Base Rates and Reference-Class Forecasting
@@ -13,49 +13,29 @@ Ask any marketer to predict a launch and they will build a bottom-up story: feat
 - The base rate is the historical frequency of an outcome across all cases like yours.
 - Human intuition ignores it: we default to the "inside view" (this project's specific details) and skip the "outside view" (how often projects like this succeed).
 - Reference-class forecasting: predict by starting from the base rate, then adjust for what makes your case different.
-- Adopted correctly, it cuts overconfidence by 30-50% on average in academic studies of forecasting.
+- Score forecasts after the outcome so you can compare approaches.
 
 ## What It Actually Is
 
-<InAction
-  concept="What It Actually Is"
-  companyName="Microsoft"
-  where="Bing Experimentation Platform and digital feature rollouts"
-  why="Calibrating team expectations on campaign and feature win rates against empirical historical baselines"
-  what="Analyzed outcomes across tens of thousands of controlled experiments to establish the objective outside-view baseline for growth hypotheses"
-  benefit="Established an empirical 10%–20% feature win rate base rate, preventing overconfident budget allocation on untested intuition"
-  timeframe="2015 – 2020"
-  date="2020"
-  source="https://exp-platform.com/trustworthy-online-controlled-experiments/"
-/>
+For a marketing example, start by looking up the percentage of comparable campaigns that reached the same target in the same time window.
 
-Daniel Kahneman and Amos Tversky named the two views in their Nobel-winning work on judgment. The **inside view** builds a prediction from the specifics of your project. The **outside view** places your project in a reference class of similar projects and starts from that class's actual track record.
+The **inside view** uses the specifics of the current project. The **outside view** starts with a set of comparable projects and their observed outcomes.
 
-Human brains almost always start with the inside view. It is more vivid, more familiar, and makes us feel like experts. Unfortunately, the outside view is more accurate almost every time.
+A detailed plan can feel persuasive even when its assumptions differ from past outcomes. Use historical comparisons to check the starting point.
 
 A marketer predicting "this webinar will get 500 signups" from the inside view thinks about the topic, the speaker, the promotion plan. A marketer predicting from the outside view asks: what did our last 15 webinars average? That number is a better starting point than any story.
 
 ## Why It Matters
 
-The forecasting literature is unusually clean on this. Bent Flyvbjerg's studies of megaproject budgets found that reference-class forecasting reduced overrun rates significantly compared to bottom-up estimates. Kahneman describes the inside view as ["the single most important source of error in most forecasts."](https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow)
+[Flyvbjerg describes using reference-class forecasts](https://arxiv.org/abs/1302.3642) for transportation project costs. The method starts from a distribution of outcomes for comparable projects, then accounts for relevant differences.
 
 In marketing, the same failure mode shows up as overconfident goal-setting. Teams promise pipeline numbers based on the story of the campaign, not the historical hit rate of campaigns like it. When the number misses, the retro asks "what went wrong with execution?" when the honest answer is "the goal was set from the wrong reference point."
 
-Base rates are also how the professionals bet. Every good investor, poker player, and epidemiologist starts from the base rate and adjusts. Marketers are the last team in most companies still forecasting inside-view first.
+For campaigns, compare the result with the simple baseline and record whether your adjustments reduced forecast error.
 
 ## The Playbook: Four Steps
 
-<InAction
-  concept="The Playbook: Four Steps"
-  companyName="McKinsey & Company"
-  where="Strategic enterprise planning and new business launch forecasting"
-  why="Eliminating executive optimism bias in multi-million dollar product and campaign projections"
-  what="Implemented Kahneman & Lovallo's 4-step reference-class forecasting model by identifying comparable past initiative classes, computing base-rate distributions, and constraining upward adjustments"
-  benefit="30% to 50% reduction in forecasting error and budget overruns compared to traditional bottom-up inside-view models"
-  timeframe="2003"
-  date="2003"
-  source="https://hbr.org/2003/07/delusions-of-success-how-optimism-undermines-executives-decisions"
-/>
+Define the outcome and planning horizon before selecting comparable cases. Report exclusions and show how sensitive the estimate is to them.
 
 <VerticalFlow
   title="Forecasting from a base rate"
@@ -77,7 +57,7 @@ Base rates are also how the professionals bet. Every good investor, poker player
   ]}
 />
 
-**Step 1: Pick a reference class.** The class should be broad enough to have data (at least 5 to 10 cases) and narrow enough to be comparable (same channel, same customer type, same rough scale).
+**Step 1: Pick a reference class.** The class should be broad enough to have data and narrow enough to be comparable (same channel, same customer type, same rough scale).
 
 **Step 2: Get the base rate.** Compute the mean and range of the class. "Launches like this land between 300 and 900 signups; the average is 550."
 
@@ -85,15 +65,17 @@ Base rates are also how the professionals bet. Every good investor, poker player
 
 **Step 4: Write it down.** Include the prediction, the reference class you used, and your confidence range. Score it after the fact. Calibration only improves when it is measurable.
 
-## A Real Example
+<span id="a-real-example" />
 
-In 2023, an analytics-tools company was setting a Q1 goal for a new product launch. The team's inside-view forecast was 2,500 signups in 30 days, based on the launch plan, the audience, and the influencer list.
+## A Worked Example
 
-Their previous eight product-line launches had averaged 720 signups in the same window, with a range of 400 to 1,100. The team was predicting 3.5x the historical top of their own reference class, and no one had asked why.
+Suppose an analytics-tool team forecasts 2,500 launch signups from its new plan.
 
-They rebuilt the forecast from the base rate. Starting at 720, they adjusted upward for a larger audience list (+30%), better positioning research (+10%), and an influencer partnership (+15%), landing at ~1,180 signups. That became the plan-of-record.
+Their previous eight product-line launches had averaged 720 signups in the same window, with a range of 400 to 1,100. The estimate was about 3.5 times the historical mean and 2.3 times the highest comparison.
 
-Actual result at day 30: 1,240 signups. The base-rate forecast was accurate; the inside-view one would have been off by 100%.
+Illustratively, multiplying the baseline of 720 by 1.30 for audience size, 1.10 for positioning, and 1.15 for an influencer partnership gives about 1,184 signups. Actual adjustments need evidence and should avoid counting the same factor twice.
+
+If 1,240 signups came in, the adjusted forecast would be about 56 below the outcome and the plan-based estimate would be 1,260 above it. Keep the same error definition when comparing forecasts.
 
 <Callout type="tip">
 When you have no internal data, look for public reference classes. Industry newsletters, State-of reports, and case study collections publish enough numbers that you can usually find a comparable class within a few searches. A messy public benchmark is a better anchor than a confident guess.
@@ -108,7 +90,7 @@ When you have no internal data, look for public reference classes. Industry news
 **Mistake 3: Skipping calibration.** If you never score your predictions, you never learn whether your adjustments are helping or hurting. Predictions without scoring are entertainment.
 
 <Callout type="warning">
-Kahneman's warning applies here: "the inside view is the tempting one, and it is the wrong one." When the base rate says one thing and the story says another, default to the base rate and require evidence to override it, not the reverse.
+Show audiences the historical baseline, each adjustment, and a range of plausible outcomes. Revisit after the same measurement period.
 </Callout>
 
 If the forecast is wrong, how much [margin of safety](/learn/mental-models/margin-of-safety-marketing) would keep the campaign within budget?
@@ -120,6 +102,20 @@ If the forecast is wrong, how much [margin of safety](/learn/mental-models/margi
 - Use the outside view first, the inside view second. Reverse the order most marketers use.
 - One case is not a class; widen the sample even at the cost of tight comparability.
 - Track prediction accuracy over time. Calibration compounds; guessing does not.
+
+## Frequently Asked Questions
+
+### What is a base rate?
+
+It is how often an outcome occurred in a defined group of comparable cases.
+
+### How do I choose a useful reference class?
+
+Use cases similar in outcome, measurement period, audience, channel, and scale. Record where they differ.
+
+### When should I adjust the baseline?
+
+Adjust only for differences supported by evidence. Show how your forecast changes when the assumptions change.
 
 <ResourceList resources={[
   { title: "Thinking, Fast and Slow (Daniel Kahneman)", url: "https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow", type: "article", free: false, note: "The definitive treatment of the inside/outside view distinction" },

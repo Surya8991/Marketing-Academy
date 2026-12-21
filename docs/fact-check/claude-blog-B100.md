@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Line references describe original lessons. Shared-file proposals use baseline lines in `scratch/verify527/shared100.json`.
 
-27 claim groups.
+27 claim groups. V 3 · P 8 · W 0 · N 4 · R 4 · U 8.
 
 ## marketing-leadership/marketing-mentorship-coaching
 

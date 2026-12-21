@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Related pre-edit claims share rows. Scores describe evidence support.
 
-17 claim groups. Verified (V) 4 · Paraphrase (P) 7 · Weak (W) 0 · Not found or mismatched (N) 0 · Rejected (R) 0 · Unverified (U) 6.
+19 claim groups. Verified (V) 4 · Paraphrase (P) 9 · Weak (W) 0 · Not found or mismatched (N) 0 · Rejected (R) 0 · Unverified (U) 6.
 
 ## social/influencer-marketing
 
@@ -19,7 +19,9 @@ Checked against `b2b4cae` on 2026-12-21. Related pre-edit claims share rows. Sco
 | --- | --- | --- | --- | --- | --- |
 | 14,16,64,84 | Feed ranking and topic authority | P | 0.8 | feed | Cited LinkedIn’s announcement and removed universal tag and topic ratios. |
 | 20,22,32,34,42,54,58,60,124 | Universal post lengths, link reach penalty and preview card causation | U | N/A | - | Replaced with account-level tests. |
-| 72,84,104,106,112,113,114,115,116,119 | Authority gain, universal posting times and format causal rankings | U | N/A | - | Removed unsupported or non-generalizable claims. |
+| 54,58,60 | LinkedIn link format and reach differences | P | 0.8 | mp | Replaced older claimed penalty with dated same-creator observational results, separated from ranking causation. |
+| 72,84,104,106,112,113,114,115,116,119 | Authority gain, universal posting times and format causal rankings | U | N/A | - | Removed universal claims. Added context-qualified observational format data in a separate row. |
+| 112,113,114,115,116,119 | LinkedIn format multipliers | P | 0.8 | au | Restored document and poll estimates with period, sample, normalization and non-causal scope. |
 | 95,97,98 | 58 posts, 60 days and 568,000 impressions in a Buffer-run test | P | 0.8 | dunay | Restored actual experimenter, Jena Dunay, and kept totals. |
 
 ## analytics/dashboards
@@ -59,3 +61,5 @@ Fetched 2026-12-21.
 | shinola | T1 | [Measured customer case](https://info.measured.com/hubfs/Case%20studies/Measured%20Case%20Study_Shinola%20.pdf) | “the incremental contribution of the media was 14.3%” |
 | stella | T2 | [Stella benchmark report](https://www.stellaheystella.com/blog/2025-dtc-digital-advertising-incrementality-benchmarks) | “Overall median iROAS is 2.31x” |
 | lift | T1 | [Google Ads Conversion Lift](https://support.google.com/google-ads/answer/12003020?hl=en) | “People who don't see your ads (control group)” |
+| mp | T2 | [MagicPost link study](https://magicpost.in/studies/linkedin-link-penalty) | “We don't see how LinkedIn ranks posts, so we don't claim a cause.” |
+| au | T2 | [AuthoredUp format analysis](https://authoredup.com/blog/best-performing-content-on-linkedin) | “Multipliers are relative to each profile's own median performance.” |

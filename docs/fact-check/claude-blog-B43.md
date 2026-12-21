@@ -2,7 +2,7 @@
 
 Checked against `b2b4cae` on 2026-12-21. Related pre-edit claims share rows. Scores describe evidence support.
 
-14 claim groups. Verified (V) 3 · Paraphrase (P) 4 · Weak (W) 0 · Not found or mismatched (N) 0 · Rejected (R) 0 · Unverified (U) 7.
+15 claim groups. Verified (V) 3 · Paraphrase (P) 5 · Weak (W) 0 · Not found or mismatched (N) 0 · Rejected (R) 0 · Unverified (U) 7.
 
 ## social/linkedin
 
@@ -34,9 +34,10 @@ Checked against `b2b4cae` on 2026-12-21. Related pre-edit claims share rows. Sco
 
 | Lines | Claim | Status | Score | Source | Scope and action |
 | --- | --- | --- | --- | --- | --- |
-| 9,13,31,33,122 | Threads monthly and mobile daily users and comparison with X | P | 0.8 | threads | Used Meta’s later dated monthly milestone. |
+| 9,13,31,33,122 | Threads monthly and mobile daily users and comparison with X | P | 0.8 | threads | Used Meta’s later dated monthly milestone and noted the end of Communities beta. |
 | 14,34,39,100,102,159,160 | Benchmarks, ideal times, demographic mix and engagement by format | U | N/A | - | Removed thresholds and broad comparisons that do not generalize. |
 | 15,16,25,43,78,98,104,106,116,137,142,158 | Ranked signals, reach multiples, company case outcomes and time thresholds | U | N/A | - | Replaced with practical tests. |
+| 78,84 | Buffer employee account follower outcome | P | 0.8 | bufferthreads | Kept the individual follower count and removed causal brand reach comparison. |
 
 ## Evidence
 
@@ -51,3 +52,4 @@ Fetched 2026-12-21.
 | pew | T2 | [Pew adult survey](https://www.pewresearch.org/internet/2025/11/20/americans-social-media-use-2025/) | “(84%) say they ever use YouTube. Most Americans (71%) also report using Facebook.” |
 | teens | T2 | [Pew teen survey table](https://www.pewresearch.org/wp-content/uploads/sites/20/2025/12/PI_2025.12.09_Teens-Social-Media-AI_REPORT.pdf#page=6) | “U.S. teens \| 92 / 68 / 63 / 55 / 31” |
 | threads | T1 | [Meta’s June 2026 announcement](https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users/?product=breeze) | “Threads has reached 500 million monthly active users” |
+| bufferthreads | T1 | [Buffer staff examples](https://buffer.com/resources/how-to-grow-on-threads/) | “gained over 2,000 followers in just a few months” |

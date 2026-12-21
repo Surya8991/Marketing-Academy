@@ -1237,7 +1237,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           concept: "Personalization Signals That Prove You Did the Work",
           lessonAnchor: "personalization-signals-that-prove-you-did-the-work",
           theoryRecap:
-            "True personalization connects your news to a specific recent piece written by the reporter. Citing their article by name and showing how your data fills their coverage gap lifts response rates from 3% to 24%+.",
+            "Connect your news to a recent piece by the reporter. Name the article and explain what your evidence adds to the story.",
           question:
             "What specific article references and editorial angles must be tailored for Enterprise Tech, AI Workplace, and Management beats?",
           toolName: "Gmail",
@@ -1403,7 +1403,7 @@ export const PR_COMMUNICATIONS_PROJECTS: Record<string, Project[]> = {
           concept: "Research the Beat Before You Reach Out",
           lessonAnchor: "research-the-beat-before-you-reach-out",
           theoryRecap:
-            "A reporter's beat is specific and narrow. 86% of journalists ignore pitches outside their beat entirely. Reading a reporter's last 10 articles reveals their true coverage focus, source quoting preferences, and editorial angle.",
+            "A reporter's beat may be narrower than the outlet's industry label. Review recent coverage for recurring topics, sources, and audience concerns before choosing a pitch angle.",
           question:
             "What criteria determine whether a candidate journalist's recent 10 articles match Ola Electric's battery manufacturing news angle?",
           toolName: "Google Sheets",

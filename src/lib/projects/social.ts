@@ -2966,11 +2966,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-length-band-classification",
           concept: "Classifying posts by character-length band before judging performance",
-          lessonAnchor: "length-the-rule-actually-changed",
+          lessonAnchor: "how-to-test-post-length",
           theoryRecap:
-            "Three independent 2026 studies agree engagement rises with length up to roughly 2,500 characters, well past the old 800-1,000 character guidance.",
+            "The lesson compares post-length bands using comparable subjects and formats. The exercise uses band medians and sample sizes to choose a follow-up test.",
           question:
-            "The export has posts ranging from 180 to 2,700 characters. Which length band should the team standardize on next quarter?",
+            "The export has posts ranging from 180 to 2,700 characters. Which length band should the team test next quarter?",
           toolName: "Google Sheets",
           where: "Import the export, freeze the header row, add a computed `length_band` column.",
           procedure: [
@@ -2981,10 +2981,10 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           ],
           outputSample:
             "LENGTH BAND MEDIANS (20 posts)\n  Under 400 chars (6 rows): 2,100 median impressions\n  400-1,300 chars (8 rows): 3,400 median impressions\n  1,301-2,500 chars (5 rows): 4,950 median impressions\n  Over 2,500 chars (1 row): 3,600 median impressions",
-          healthy: "The 1,301-2,500 band leads on both impressions and engagement rate, so next quarter's guidance targets that band.",
+          healthy: "Use the leading band as a test candidate and check whether topic and format account for the gap.",
           unhealthy: "Standardizing on 'keep it short' because that's the inherited house style, with no export ever checked.",
           interpret:
-            "Length is a distribution lever with real ceiling data behind it now, not a stylistic preference to default to the shortest option.",
+            "The export shows a descriptive difference between bands. The team can test length with comparable topics before treating it as a cause.",
           soWhat: [
             {
               symptom: "Team keeps posts under 400 characters out of habit",
@@ -4546,7 +4546,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Auditing creator tier fit against engagement benchmarks",
           lessonAnchor: "finding-and-vetting-creators",
           theoryRecap:
-            "The lesson sets tier benchmarks (nano ~18% TikTok engagement, micro ~12%, macro ~8%) and warns that a creator with 200K followers and 1% engagement, or a sudden follower spike, is a bot-inflation red flag worth a fake-follower scan before signing.",
+            "Compare a creator's historical engagement and reach with recent posts of a similar format. Ask for platform data when performance changes sharply; follower counts and spikes alone do not establish fraud.",
           question:
             "Of the six creators in the export, which pass their tier's engagement benchmark, which show inflation red flags, and which need a 90-day brand-safety check before any offer goes out?",
           toolName: "Google Sheets",
@@ -4598,7 +4598,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A six-row audit table with tier, benchmark comparison, red-flag status, and a go/no-go recommendation per creator.",
       sampleOutput:
-        "Zillow home-content creator audit (excerpt)\n\nCreator: @firsttimehomebuyerdiaries, 28K followers (micro), 13.2% engagement, clean 90-day history\nVerdict: SIGN, recommend affiliate/commission tied to mortgage-partner referral link\n\nCreator: @luxurylistings_official, 310K followers (macro), 1.1% engagement, no recent controversy but engagement well below the 8% macro benchmark\nVerdict: HOLD, request platform-level reach data before any offer",
+        "Synthetic Zillow-style creator audit\n\nCreator A: 28K followers, 13.2% engagement in the sample. Request audience location and campaign history before a test.\nCreator B: 310K followers, 1.1% engagement in the sample. Ask for recent platform reach by format and audience fit before making an offer.",
       successCriteria: [
         "Correctly benchmarks each creator's engagement against their tier",
         "Flags the follower-spike account as a bot-inflation risk, not just a low performer",
@@ -4662,7 +4662,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Negotiating whitelisting rights before the deal closes",
           lessonAnchor: "whitelisting-your-paid-ads-secret-weapon",
           theoryRecap:
-            "The lesson shows whitelisted creator ads deliver 1.5-2x higher ROAS than standard brand creative, but activating it requires explicit written permission and account access agreed in the partnership agreement, negotiated upfront, since it is far harder to add after a deal closes.",
+            "Obtain written permission before using creator content in paid ads. Record permitted platforms, access, duration, and spend, then compare paid performance with your other creative.",
           question:
             "The contract is being drafted. What has to be in it now so the paid-media team can whitelist this creator's content in six weeks without going back to renegotiate?",
           toolName: "Google Docs",

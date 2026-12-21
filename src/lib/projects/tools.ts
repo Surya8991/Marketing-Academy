@@ -446,7 +446,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       scenario:
         "You're a marketer on a small regional growth pod modeled on Duolingo's playful, high-output content style. Leadership approved a $150/month AI tool budget starting next quarter and wants a rollout plan, not a wish list.",
       brief:
-        "Sequence tool adoption across the five categories (writing, image, video, research, automation) inside a $150/month cap, following the lesson's 'one writing tool plus one automation tool covers 70% of savings' rule of thumb.",
+        "Sequence tool adoption across writing, image, video, research, and automation within the scenario's $150 monthly cap. Prioritize the tasks with the clearest expected time savings.",
       mode: "diagnostic",
       conceptsCovered: [
         "Five-category framework for mapping tools to jobs",
@@ -490,7 +490,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Start with one writing tool and one automation tool before expanding",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's rule of thumb: start with one writing tool plus one automation tool, that combination covers roughly 70% of weekly time savings before image or video tools are even considered.",
+            "Estimate time saved with one writing tool and one automation tool. Add another category when a specific workflow and expected savings justify the cost.",
           question:
             "With $150/month and writing (8 hrs) plus automation (4 hrs) as the top two unsupported categories, which specific tools from the lesson's category map fit inside budget for month 1, and what gets pushed to month 2 or 3?",
           toolName: "Google Sheets",
@@ -565,7 +565,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Data residency and PII exposure in consumer AI accounts",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson names pasting customer lists into a consumer ChatGPT account as the #1 reason 40% of marketers cite data privacy as their top AI adoption blocker. Enterprise tiers with zero-retention agreements are the fix.",
+            "Customer data belongs only in approved tools and workflows with appropriate terms, permissions, retention, and access controls. Use synthetic or de-identified data for this exercise.",
           question:
             "Of the 8 logged interactions, 2 involve pasting a customer email list into a free-tier consumer chatbot account to draft a segmented campaign. What makes this specifically a governance violation rather than just a workflow shortcut?",
           toolName: "Google Sheets",
@@ -573,12 +573,12 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "List each interaction with tool name, account tier, and data type used",
             "Flag any interaction that pastes customer PII into a free consumer-tier account",
-            "Note which of those flagged items used an account with no zero-retention agreement",
+            "Note any use of customer data outside approved tools, workflows, or retention settings.",
           ],
           outputSample:
             "Interaction                          Account tier    PII involved?   Flag\nSegment email list via ChatGPT free   Free consumer    Yes             VIOLATION\nDraft ad headline via Claude free     Free consumer    No              OK\nSummarize interview via NotebookLM    Team workspace    Yes (names)     Needs review",
           healthy:
-            "Every interaction touching customer PII runs through an enterprise or team-tier account with a zero-retention agreement on file.",
+            "Interactions use the least data necessary and comply with the organization's approved tools and data-handling settings.",
           unhealthy:
             "A customer email list gets pasted into a free consumer chatbot account with no data agreement, exactly the pattern the lesson flags as the top-cited adoption blocker.",
           interpret:
@@ -586,7 +586,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Any interaction pastes customer PII into a free-tier consumer AI account",
-              action: "Move that workflow to an enterprise/team-tier account with a signed zero-retention agreement before it repeats",
+              action: "Stop the unapproved workflow and redesign it to use approved tooling or synthetic data.",
               effort: "30 min",
             },
           ],
@@ -640,7 +640,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "An 8-row governance audit log flagging every PII-exposure and skipped-review violation, each with a specific one-line fix.",
       sampleOutput:
-        "Warby Parker regional team, AI usage audit (excerpt)\n\nInteraction                     Flag         Fix\nCustomer list segmentation      PII exposure  Move to enterprise-tier account with zero-retention agreement\nSame-day blog publish            No review     Require a named reviewer before publish, minimum 2-hour gap",
+        "Illustrative regional AI workflow audit\n\nCustomer segmentation: sensitive data risk. Use synthetic examples for testing and approved handling in production.\nSame-day blog publication: assign a named reviewer and verify claims before release.",
       successCriteria: [
         "Correctly identifies both PII-exposure interactions using account tier as the deciding factor, not just tool name",
         "Correctly flags the same-day publish gap as a review-skip risk using timestamp evidence",
@@ -3754,7 +3754,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Routing an analytics question to the correct tool by job-to-be-done, not by brand",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's playbook routes by question type: 'Where is traffic coming from?' goes to GA4 (session-based, tuned for channel attribution). 'Where are users dropping off in onboarding?' goes to Mixpanel or Amplitude (event-based, built for funnels and cohorts). 'Why are they dropping off?' goes to a qualitative tool, not either analytics platform.",
+            "Use GA4 for acquisition. Use Mixpanel or Amplitude when that workflow fits the product funnel and cohort analysis you need. Use qualitative research to develop a hypothesis about why users drop off.",
           question:
             "The product team asks: (1) which paid channel drove the most Move app installs last month, (2) at which onboarding step do new users abandon the app, (3) why users abandon at that step. Which tool answers each, and which question can neither GA4 nor Mixpanel/Amplitude answer alone?",
           toolName: "Google Sheets",
@@ -3766,7 +3766,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
             "Check the lesson's Common Mistakes list before finalizing: confirm the team hasn't already tried using GA4 for question 2, which the lesson names as the single most common tool-fit mistake",
           ],
           outputSample:
-            "ROUTING TABLE\n\nQ1 (which channel drove installs) -> GA4. Session-based attribution is exactly what GA4 is tuned for.\nQ2 (where do users drop off in onboarding) -> Mixpanel or Amplitude. Needs event-based funnel/cohort analysis, not GA4's session sampling.\nQ3 (why do they drop off) -> NEITHER. This needs a qualitative tool (session recordings, heatmaps) layered on top of whichever event tool answers Q2.",
+            "ROUTING TABLE\n\nQ1 (which channel drove installs) -> GA4 acquisition reports.\nQ2 (where do users drop off in onboarding) -> Mixpanel or Amplitude for product funnels.\nQ3 (why do they drop off) -> Qualitative research, such as relevant session recordings, alongside event counts.",
           healthy: "Each question lands on a different tool category, and Q3 is correctly flagged as needing a qualitative layer neither analytics platform provides.",
           unhealthy: "Trying to answer all three questions with GA4 because it's already installed and free.",
           interpret: "A single 'analytics tool' can't answer every kind of question. The lesson's stack has four layers for a reason, and skipping straight to the free/familiar one is the most common mistake it names.",
@@ -3779,7 +3779,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       toolStack: {
         free: [
           { toolName: "Google Analytics 4", role: "Answer the channel-attribution question", why: "Free, already the default for most acquisition reporting", required: true, lastVerified: "2026-08" },
-          { toolName: "Mixpanel", role: "Answer the onboarding drop-off question with event-based funnels", why: "Free tier covers up to 20M events/month, enough for most early-stage funnel analysis", required: true, lastVerified: "2026-08" },
+          { toolName: "Mixpanel", role: "Answer the onboarding drop-off question with event-based funnels", why: "Build funnels on the defined product events and compare onboarding cohorts", required: true, lastVerified: "2026-08" },
         ],
         paid: [
           { toolName: "Amplitude", role: "Alternative to Mixpanel for the funnel question if the team already has an Amplitude contract", why: "Same job-to-be-done as Mixpanel, pick one, not both, per the lesson", required: false, lastVerified: "2026-08" },
@@ -3880,7 +3880,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       },
       deliverable: "A ranked mistake-diagnosis table plus a one-page fix-order memo with a week-one deliverable and a 30-day checkpoint.",
       sampleOutput:
-        "Go Digit General Insurance, analytics stack audit note (excerpt)\n\nFinding: policy-renewal team uses Hotjar's 35 free sessions/day as their sole evidence for a funnel redesign decision. Mistake 3 (treating Hotjar as a statistical tool) — 35 sessions/day is not a sample size for a decision this size. Recommend pairing with Mixpanel funnel data before committing engineering time to the redesign.",
+        "Go Digit General Insurance, synthetic analytics stack audit note (excerpt)\n\nFinding: the policy-renewal team used a small set of Hotjar recordings alone to decide on a funnel redesign. Pair those observations with funnel event data to validate how often the problem occurs.",
       successCriteria: [
         "Correctly matches all three present symptoms to their named lesson mistakes",
         "Ranks the $52K underused contract as the highest-cost issue, not just the easiest to name",

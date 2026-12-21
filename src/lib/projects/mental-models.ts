@@ -603,7 +603,7 @@ export const MENTAL_MODELS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Every single adjustment is positive with zero acknowledgment of regional friction or operational bottlenecks.",
           interpret:
-            "A disciplined reference-class forecast typically adjusts the base rate by no more than ±20% to ±30% unless a foundational business model shift is proven.",
+            "Show the base rate and document the evidence behind each adjustment. Compare the adjusted forecast with the unadjusted one and test how sensitive it is to each assumption.",
           soWhat: [
             {
               symptom: "Total net adjustment exceeds +50% over the base rate",

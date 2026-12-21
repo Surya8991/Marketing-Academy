@@ -90,7 +90,7 @@ A direct installation with `gtag.js` is another option. If two installations sen
   where="An online car dealership's GA4 implementation audit"
   why="Conversions and signups were being counted at up to 3x their real volume, with no obvious cause in the reports themselves."
   what="The analytics team found duplicate gtag.js and GTM installations both firing on the same pages, then consolidated all conversion tracking into a single GTM container and removed the hardcoded gtag snippet."
-  benefit="3x conversion overcounting removed, plus a related login and signup miscount fixed"
+  benefit="The agency reports removing duplicate installations that produced about threefold conversion overcounting."
   timeframe="One implementation audit and cleanup pass"
   date="2026"
   source="https://ga4experts.com/case-studies/"
@@ -126,8 +126,8 @@ In Admin, open Events and mark outcomes such as `generate_lead` or `sign_up` as 
   where="The McDonald's app and mobile ordering funnel in Hong Kong"
   why="Foot traffic had dropped and the team needed a way to identify which app users were actually likely to place a mobile order, not just browse the menu."
   what="With key events and predictive audiences properly configured in GA4, the team built a predicted-purchaser audience and linked it to Google Ads to retarget high-likelihood 7-day buyers."
-  benefit="550% increase in in-app orders, a 560% increase in revenue from likely purchasers, and a 63% drop in cost-per-acquisition"
-  timeframe="Within two months of the GA4 rollout"
+  benefit="Google reports 550% more conversions, 560% higher revenue and 63% lower acquisition cost for the likely seven-day purchasers group."
+  timeframe="Two-month comparison for the modeled audience"
   date="2022"
   source="https://marketingplatform.google.com/about/resources/mcdonald-hong-kong-uses-google-analytics-4-to-increase-in-app-orders-by-550-percent/"
 />
@@ -203,7 +203,7 @@ A custom name like `product_purchased` lacks the standard meaning of `purchase` 
 3. **Renaming purchase events.** Use the recommended ecommerce event and its parameters.
 4. **Skipping custom definitions.** Register the custom dimensions you need to report on.
 5. **Not separating staging and production.** Test events pollute live reports and silently inflate key event counts.
-6. **Skipping DebugView.** Shipping events to production and discovering three weeks later that `value` was a string instead of a number is a real, recurring problem.
+6. **Skipping DebugView.** Check the `value` type before sending new events to production.
 </Callout>
 
 ## Real-World Impact: Why This Setup Matters

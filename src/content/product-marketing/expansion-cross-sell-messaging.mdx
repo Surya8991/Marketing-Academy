@@ -6,49 +6,44 @@ export const lessonMeta = {
 
 # Expansion & Cross-Sell Messaging for Existing Customers
 
-A new-customer campaign can be generic and still convert on volume. An expansion message to someone already paying you has to be right, or it just annoys them.
+Existing customers bring firsthand experience to an upgrade decision. Explain how the offer relates to work they already do.
 
 ## Quick Summary
 
-- Expansion messaging targets people who already trust you, so the failure mode is not "unconvincing," it is "presumptuous."
-- [Best-in-class SaaS companies post net revenue retention of 110-130%](https://www.saasmag.com/net-revenue-retention-defining-saas-metric/), and expansion now gets roughly 40% of product roadmap investment at leading firms.
-- Usage-based, milestone-triggered prompts convert better than blanket upgrade campaigns because they arrive at the moment the value is obvious.
-- [Expansion CAC runs 20-40% of new-customer acquisition cost](https://www.saasmag.com/net-revenue-retention-defining-saas-metric/), which is the whole economic case for building this messaging deliberately instead of bolting it onto sales quotas.
-- The fix for "cash grab" messaging is a simple framework: earned context, named constraint, reversible next step.
+- Start with what the account has accomplished or requested.
+- Test messages timed to a genuine need, such as an approaching limit.
+- Compare the incremental revenue with the cost to sell and support the offer.
+- Give customers the terms and a practical next step.
 
 ## Why This Is a Different Skill Than Acquisition
 
 <InAction
-  concept="Expansion revenue compounding from account-specific usage evidence rather than blanket campaigns"
+  concept="Using net dollar retention to observe changes in existing-account revenue"
   companyName="Figma"
   companyId="figma"
-  where="Design and collaboration SaaS, enterprise accounts with $10K+ ARR"
-  why="Figma needed proof that expansion driven by usage-based seat and tier growth inside existing accounts outperforms new-logo acquisition alone"
-  what="Its Q4 FY2025 results showed net dollar retention climbing to 136%, up 5 points quarter over quarter and the highest in ten quarters, driven by seat and tier expansion inside accounts that already trusted the product"
-  benefit="136% net dollar retention, the highest in 10 quarters; net-new $100K+ ARR customers up 46% year over year"
-  timeframe="Q4 fiscal year 2025, quarter ended January 2026"
+  where="Figma’s fourth-quarter and full-year 2025 results"
+  why="Reported retention metrics help readers see how recurring revenue from an existing customer cohort changed"
+  what="Figma reported 136% net dollar retention as of December 31, 2025, for its cohort of paying customers with more than ,000 in annual recurring revenue one year earlier"
+  benefit="The reported metric combines expansion and contraction within the cohort, including churn"
+  timeframe="Quarter ended December 31, 2025"
   date="2026-02-18"
   source="https://www.sec.gov/Archives/edgar/data/1579878/000162828026009024/fy25pressrelease.htm"
 />
 
-Acquisition messaging has one job: make a stranger believe your product solves their problem. It works at scale because every recipient is roughly the same distance from the truth, zero information about you.
+In an acquisition campaign, explain the problem and show how the product helps. Existing customers can compare an upgrade with the workflow they use today.
 
-Expansion messaging starts from the opposite position. The recipient already has a verdict on your product, formed from actual usage, not a landing page.
-
-That changes what "convincing" means. You are not building belief from nothing, you are answering one specific question: is this next purchase worth it *given what I already know about you*. Get that wrong and the message reads as if you stopped paying attention to who they are.
-
-This is why blanket "upgrade now!" campaigns sent to an entire customer base perform so poorly, and often generate [churn risk](/learn/growth/churn-prediction-early-warning) instead of revenue. The message ignores the one advantage you have: data on what this specific account actually does with your product.
+A generic offer can still be worth testing as a baseline. Compare it with a message prompted by an observable customer need, and monitor upgrades, dismissals and [churn](/learn/growth/churn-prediction-early-warning).
 
 <VerticalFlow
   title="From acquisition to expansion messaging"
   icon="Target"
   nodes={{
-    "A": "Acquisition messaging\nstranger, zero context",
-    "B": "Convince from scratch\nbroad claims, social proof",
-    "C": "Expansion messaging\ncustomer, rich context",
-    "D": "Confirm from evidence\ntheir own usage data",
-    "E": "Works at scale,\nsame message to everyone",
-    "F": "Works per-account,\ndifferent trigger per usage pattern"
+    "A": "New prospects",
+    "B": "Explain the problem and value",
+    "C": "Existing customers",
+    "D": "Connect the offer to an observed need",
+    "E": "Test by audience segment",
+    "F": "Test against a comparison group",
   }}
   edges={[
     ["A","B"],
@@ -58,38 +53,23 @@ This is why blanket "upgrade now!" campaigns sent to an entire customer base per
   ]}
 />
 
-Acquisition scales through repetition. Expansion scales through relevance, one usage signal at a time.
+Both campaigns benefit from segmentation. Expansion campaigns can additionally use signals from the product.
 
 ## Timing the Ask Around Real Usage Signals
 
-<InAction
-  concept="Requesting a locked feature as one of the clearest usage-based upgrade triggers"
-  companyName="Notion"
-  companyId="notion"
-  where="All-in-one workspace SaaS, free and Plus-tier teams using AI features"
-  why="Notion needed a trigger-based way to convert free and Plus teams into its higher-priced tier without a blanket upgrade blast"
-  what="In 2025 Notion folded full AI access, including its autonomous Notion Agent, exclusively into the $20/user/month Business tier, so any team whose workflow depended on AI hit the upgrade prompt at the exact moment they tried to use the locked feature, not on a fixed calendar date"
-  benefit="AI-enabled customers grew to over 50% of ARR, up 2x year over year, on Notion's roughly $600M ARR base"
-  timeframe="Through late 2025"
-  date="2025-11"
-  source="https://www.arr.club/notion/notion-ai-growing-3x-year-over-year-powers-60-of-revenue"
-/>
+[Notion’s September 2025 release notes](https://www.notion.com/releases/2025-09-18) introduced its rebuilt AI features as Agents. Imagine a team interested in trying that feature. An upgrade prompt could show the plan, explain any limits, and tell the user whether they have permission to purchase. This is an example design, separate from Notion’s actual checkout.
 
-Median time to a customer's first expansion purchase is 6-14 months, not day one. That window exists because trust and usage both need to build before a bigger ask lands.
+Test signals relevant to your product. Three starting points follow.
 
-The signal, not the calendar, should trigger the message. Three signals do most of the work:
-
-- **Hitting a hard limit.** A team about to blow past its seat cap or message quota has an obvious, self-evident reason to upgrade.
-- **Requesting a locked feature.** A user who clicks into a Pro-only setting has already told you what they want, you just have to answer.
-- **Team growth.** New logins from unfamiliar teammates signal the account has outgrown its current plan shape.
-
-Real products build entire interaction patterns around this. Slack's free-tier message cap, Asana's gated Portfolios and Workload views, and Intercom's Pro-only publish options all convert well precisely because [the prompt appears the moment the user tries to do the thing the upgrade unlocks](https://www.appcues.com/blog/upselling-prompts-saas). The user supplied their own intent; the product just reflected it back.
+- **Approaching a limit.** Explain what stops working and when.
+- **Requesting a feature.** Show how the requested feature can be accessed and on which terms.
+- **Team growth.** Check whether new teammates need access before assuming the account needs more seats.
 
 <Callout type="tip">
-If your upgrade prompt could be sent to every customer on the same day regardless of what they did this week, it is not usage-triggered, it is a blast in disguise. Rebuild it around an event, not a date on the calendar.
+Define the event and eligibility rule explicitly, then confirm that the message will stop once the need has passed.
 </Callout>
 
-Contextual timing does something acquisition timing cannot: it lets the customer's own behavior make your argument before you say a word.
+Review timing and wording together. Even a relevant prompt can interrupt someone who is trying to finish a task.
 
 ## A Framework That Doesn't Feel Like a Cash Grab
 
@@ -101,24 +81,37 @@ Even well-timed expansion messages fail if the copy sounds like a quota push. Th
 
 **3. Reversible next step.** Offer a trial of the upsell, a downgrade path, or a no-penalty opt-out. A reversible ask signals you believe in the value, not just the close.
 
-Skip any of the three and the message drifts toward pushy. Skip all three and you get the generic "upgrade now" blast that customers have learned to ignore or resent.
+Include the price and what happens to existing work if the customer declines or later downgrades.
 
 <Callout type="warning">
-Never route expansion messaging through the same cadence as acquisition drip campaigns. A shared sequence tool makes it easy to accidentally send a stranger-tone message to someone who has been paying you for two years, and that mismatch is what actually reads as a cash grab.
+Use separate eligibility rules for acquisition and expansion sends, and suppress expansion prompts for accounts for which the offer adds no value.
 </Callout>
 
-Get the three moves right and the customer experiences the message as a helpful nudge that happened to also be a sale.
+Compare a usage-based message with a control group before attributing upgrades to the prompt.
 
 ## Key Takeaways
 
-- Expansion messaging answers "is this worth it given what you already know about me," not "should you trust this company."
-- First expansion typically lands 6-14 months in; trigger the ask on usage signals (limits, locked features, team growth), not a fixed date.
-- Expansion CAC sits at 20-40% of acquisition CAC, the economic reason to invest in this messaging deliberately.
-- Use earned context, a named constraint, and a reversible next step to keep the ask from reading as a cash grab.
-- Never reuse acquisition-campaign tooling or cadence for expansion sends, the tone mismatch is what erodes trust fastest.
+- Connect the offer to a specific account need.
+- Test limits, feature requests and team growth as signals.
+- Explain the constraint, price and reversible next step where available.
+- Compare incremental upgrades and support impact with a control group.
+
+## Frequently Asked Questions
+
+### When should an existing customer see an upgrade message?
+
+When you can identify a need the paid feature addresses and explain why it matters in that customer’s workflow.
+
+### What is a useful expansion measurement?
+
+Compare incremental upgrades and revenue against a control group and track support contacts or cancellations.
+
+### What should upgrade copy explain?
+
+Name the current constraint, the change the upgrade provides, the price and the terms for declining or reversing it.
 
 <ResourceList resources={[
-  { title: "Why Net Revenue Retention Is the Defining SaaS Metric of 2026 (SaaS Mag)", url: "https://www.saasmag.com/net-revenue-retention-defining-saas-metric/", type: "article", free: true },
+  { title: "Figma Fourth Quarter and Fiscal Year 2025 Results", url: "https://www.sec.gov/Archives/edgar/data/1579878/000162828026009024/fy25pressrelease.htm", type: "article", free: true },
   { title: "Upselling prompts: 8 excellent examples from B2C, B2B, and SaaS companies (Appcues)", url: "https://www.appcues.com/blog/upselling-prompts-saas", type: "article", free: true },
   { title: "18 SaaS in-app messaging examples to improve engagement in 2026 (Knock)", url: "https://knock.app/blog/in-app-messaging-examples", type: "article", free: true },
   { title: "Product Qualified Leads (PQLs) are the key to revenue expansion (Correlated Blog)", url: "https://www.getcorrelated.com/blog/product-qualified-leads-help-you-expand-revenue", type: "article", free: true },

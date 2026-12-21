@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Log File Analysis for SEO",
   level: "Advanced",
-  summary: "Search Console shows what Google says happened, your server logs show what actually happened, including every AI crawler in 2026.",
+  summary: "Use server and CDN logs to check which URLs verified crawlers request and what responses they get.",
   category: "seo",
   slug: "log-file-analysis",
   relatedConcepts: ["technical-seo", "llms-txt-ai-crawler-management", "core-web-vitals"],
@@ -11,66 +11,25 @@ export const lessonMeta = {
 
 ## The Ground Truth Search Console Cannot Give You
 
-Log files are your server's raw, unfiltered record of every single request it receives, including every visit from [Googlebot](/learn/seo/how-search-works), Bingbot, and every AI crawler now roaming the web. Search Console shows you a sampled, Google-only, aggregated summary. Your logs show you exactly what happened, to the URL, to the second, to the specific bot.
-
-This distinction matters more in 2026 than it ever has, because Search Console literally cannot show you anything about how GPTBot, ClaudeBot, or PerplexityBot interact with your site. If you want to know whether AI crawlers can even reach your most important pages, log files are the only place that question can be answered.
+Access logs record requests seen by the layer that writes them. An origin server can miss requests served from a CDN cache, so check coverage, sampling, and retention before counting visits. Google’s Crawl Stats summarizes Google activity and [Google recommends raw access logs](https://developers.google.com/search/blog/2024/12/crawling-december-resources) for examining requested resources.
 
 ## Quick Summary
 
-- Log files record every request to your server, unfiltered, unlike Search Console's sampled and Google-only data
-- Search Console cannot show you anything about AI crawler behavior, GPTBot, ClaudeBot, and PerplexityBot activity is invisible there
-- Non-Google AI bot traffic now averages roughly 4% of all HTML requests site-wide, large enough to matter for both server capacity and content strategy
-- Always verify a bot's identity via reverse DNS lookup, user-agent strings alone can be spoofed by scrapers pretending to be Googlebot
-- This should be a recurring monthly habit, not a one-time audit, since crawl behavior shifts after every major release
+- Use CDN and origin logs to trace requests and responses for individual URLs.
+- Verify crawler identities against the provider’s published procedure.
+- Compare request counts and response codes before and after significant releases.
 
 ---
 
 ## What a Log File Actually Contains
 
-<InAction
-  concept="Verifying bot identity instead of trusting the user-agent string"
-  companyName="Cloudflare"
-  where="investigating widespread reports that an AI crawler kept fetching pages after site owners had blocked it"
-  why="publishers wanted proof of who was really behind requests claiming to be legitimate agents, not just what the User-Agent header said"
-  what="cross-referenced network-level signals, IP ranges, ASN ownership, and rotating user-agent behavior against declared crawler identities instead of trusting the User-Agent header alone"
-  benefit="found the stealth crawling activity spanned tens of thousands of domains and millions of requests per day, evidence strong enough to de-list the crawler as verified and block it network-wide"
-  timeframe="within days of opening the investigation"
-  date="Aug 2025"
-  source="https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/"
-/>
+A log line may contain the client IP, time, URL, HTTP status, and user agent. A user agent is a preliminary label supplied by the client. To [verify Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests), use Google’s published IP ranges or check the reverse DNS hostname against Google’s documented patterns and resolve it forward to confirm the original IP.
 
-A single log line typically records the requesting IP address, timestamp, requested URL, HTTP status code returned, and the user-agent string claiming to identify the bot or browser making the request. Multiply that by every request your server handles in a day, and you have a complete, if overwhelming, record of who is actually visiting your site.
-
-**What you can learn that no other tool tells you:**
-
-1. **Which pages get crawled most and least often**, revealing a mismatch between what you consider important and what bots actually prioritize
-2. **Response codes served to bots specifically**, a page returning a 500 error to Googlebot but 200 to real users is invisible in most dashboards
-3. **Orphaned pages that bots reach only via the sitemap**, never through an internal link, a sign of weak site architecture
-4. **Exactly which AI crawlers visit, how often, and which pages they touch**, data that exists nowhere else
-
-<Callout type="info">
-**Verify bot identity, do not trust the user-agent string alone.** Any scraper can set its user-agent to say "Googlebot." The reliable way to confirm a request is genuinely from Google is a reverse DNS lookup on the IP address, it should resolve to a `googlebot.com` or `google.com` domain, then a forward lookup back to confirm the IP matches. Tools like Screaming Frog's Log File Analyser automate this verification step.
-</Callout>
+Join the log data against your sitemap and an internal-link crawl. This tells you which requested pages lack internal links. A log entry by itself cannot establish how the crawler discovered a URL.
 
 ## The 2026 Reason This Matters More Than Ever
 
-<InAction
-  concept="Non-Google AI crawler traffic now large enough to matter for capacity planning"
-  companyName="Read the Docs"
-  where="running a community-funded documentation-hosting platform on a tight bandwidth budget"
-  why="AI crawlers were downloading huge volumes of built documentation files, some ignoring crawl-delay and re-fetching the same pages repeatedly"
-  what="analyzed server logs, found one crawler alone downloaded 73 TB of zipped HTML in a single month, then blocked abusive AI crawlers by user-agent and IP range"
-  benefit="bandwidth for downloaded files dropped 75%, from about 800GB/day to about 200GB/day, saving an estimated $1,500/month in bandwidth costs"
-  timeframe="within the month after the block went live"
-  date="Jul 2024"
-  source="https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/"
-/>
-
-Before AI answer engines existed, log file analysis was a specialist's tool, useful mainly for very large sites worried about crawl budget. That has changed. A new category of crawler now visits every site on the web with real, measurable volume, and none of it shows up in Search Console.
-
-<Callout type="warning">
-**Non-Google AI crawler traffic now averages roughly 4% of all HTML requests network-wide, peaking near 6%.** That is a meaningful share of your server's total traffic, large enough to matter for capacity planning, and it is entirely invisible unless you look at raw logs. If you want to know whether GPTBot, PerplexityBot, or ClaudeBot can actually reach your key pages, before you spend any effort optimizing content for them, logs are the only way to check.
-</Callout>
+At [Read the Docs](https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/), one crawler downloaded 73 TB of zipped HTML in May 2024 and the team reported over $5,000 in bandwidth charges. Use your own byte totals and response counts to spot capacity concerns.
 
 <VerticalFlow
   title="Reading crawler activity in server logs"
@@ -78,7 +37,7 @@ Before AI answer engines existed, log file analysis was a specialist's tool, use
   nodes={{
     "A": "Export 30 days of raw server logs",
     "B": "Parse with Screaming Frog Log File Analyser or SEOlyzer",
-    "C": "Verify bot identity via reverse DNS",
+    "C": "Use the provider’s documented verification",
     "D": "Segment by bot: Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot",
     "E": "Priority pages being crawled?",
     "F": "Fix internal linking or sitemap gaps",
@@ -99,31 +58,36 @@ Before AI answer engines existed, log file analysis was a specialist's tool, use
 
 ## A Practical First Analysis
 
-1. **Export at least 30 days of raw access logs** from your server, CDN, or hosting provider, most platforms offer a download option even without a dedicated logging tool.
-2. **Parse the file with a dedicated tool.** Screaming Frog's Log File Analyser and SEOlyzer are the two most common choices, both handle the reverse DNS verification step automatically.
-3. **Segment traffic by bot.** Look at Googlebot and Bingbot first for classic SEO health, then specifically isolate GPTBot, ClaudeBot, and PerplexityBot to see whether AI crawlers reach your site at all.
-4. **Cross-reference against your sitemap and [site architecture](/learn/seo/internal-linking).** Pages you consider important but that bots rarely visit are strong candidates for an internal linking fix.
-5. **Check response codes served specifically to bots.** A page returning intermittent 500 errors only under crawler load, perhaps due to rate limiting or server strain, will quietly suppress both indexing and AI visibility.
+1. **Collect a representative window.** Record the CDN and origin logs available and any sampling or gaps.
+2. **Verify crawler identity before grouping requests.** Keep unverified traffic in a separate group.
+3. **Join request paths with your sitemap and [internal-link crawl](/learn/seo/internal-linking).** Check URLs that are important but rarely requested.
+4. **Break down HTTP responses by crawler and time.** Google’s [crawl budget guidance](https://developers.google.com/crawling/docs/crawl-budget?hl=en) explains that server errors and rate limits can reduce crawl capacity.
 
 <Callout type="example">
-**Worked example: the blocked pages nobody noticed**
-
-A B2B software company had invested heavily in content but saw flat AI Overview and LLM citation numbers for six months, despite genuinely good writing. A log file analysis revealed that their `robots.txt` was blocking GPTBot and PerplexityBot entirely, a defensive rule added early on during a "protect our content" phase and never revisited.
-
-Once the block was lifted for the retrieval-focused agents (while still blocking pure training crawlers), server logs confirmed AI bots reaching the site within days. Citation activity followed within a few weeks, since the content itself had never been the problem, visibility was.
+Suppose several product pages return 503 to Googlebot immediately after a release. Compare edge and origin logs to locate the error, then check the same URLs after the fix. A successful fetch confirms access at that time. Use Search Console for indexing status.
 </Callout>
 
 ## Making This a Habit, Not a One-Time Audit
 
-Crawl behavior shifts after every major release: a redesign, a robots.txt change, a new CDN configuration, or a migration can all silently change which pages get crawled and how often. A single analysis tells you today's picture. A monthly cadence tells you whether things are trending in the right direction or quietly breaking.
-
-<Callout type="success">
-**This is one of the highest-leverage, lowest-glamour habits in technical SEO.** It rarely gets the attention that content strategy or link building gets, but a blocked or misrouted crawler means zero visibility potential, regardless of how good everything else is.
-</Callout>
+Record a baseline and repeat the check after a migration, robots.txt change, or redesign. Schedule additional reviews according to crawl volume and how often the site changes.
 
 ## The One-Line Takeaway
 
-**Search Console shows you Google's summary of your site, log files show you the truth, including the AI crawlers no dashboard tracks, make checking them a monthly habit, not a one-time audit.**
+Use access logs for URL-level request and response evidence and Search Console for Google’s crawl and indexing reports.
+
+## Frequently Asked Questions
+
+### Can origin logs miss crawler visits?
+
+Yes. A request served from a CDN cache might never reach the origin. Check edge logs as well.
+
+### How do I verify Googlebot?
+
+Match against published IP ranges or follow Google’s reverse and forward DNS verification steps.
+
+### Does a successful request mean a page is indexed?
+
+No. A successful response confirms that the request was served. Use URL Inspection to check Google’s index status.
 
 <ResourceList resources={[
   { title: "GoAccess open-source server log analyzer", url: "https://goaccess.io/", type: "tool", free: true, note: "Analyze an access log locally and export an HTML report." },
@@ -178,4 +142,4 @@ Crawl behavior shifts after every major release: a redesign, a robots.txt change
 
 - [Technical SEO](/learn/seo/technical-seo), log files are the verification layer for every crawling and indexing decision technical SEO makes.
 - [llms.txt and AI Crawler Management](/learn/seo/llms-txt-ai-crawler-management), robots.txt directives for AI bots are only as good as your ability to verify they are actually being honored, which is exactly what logs show.
-- [Core Web Vitals](/learn/seo/core-web-vitals), server response times under real crawl load, visible in logs, directly affect the field data Google uses for page-experience scoring.
+- [Core Web Vitals](/learn/seo/core-web-vitals), field metrics answer a separate question about the experience of real visitors.

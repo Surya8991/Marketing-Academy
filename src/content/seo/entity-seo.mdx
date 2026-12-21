@@ -17,7 +17,7 @@ Entity SEO is the practice of getting Google to recognize your brand, your found
 
 - Google's Knowledge Graph launched in 2012 with 500 million entities and has since grown to over 5 billion entities and 500 billion facts.
 - Entity SEO shifts your goal from "rank this page for this keyword" to "become the recognized, trusted object that Google associates with this topic."
-- A 2025 BrightEdge study found that 74% of AI Overview citations went to brands with an established Knowledge Graph presence, even when smaller publishers had better on-page SEO.
+- Use Organization structured data to describe and distinguish the business on its home or about page.
 - Your "entity home" (almost always your `/about` page) is the single URL where you declare your identity using structured data (JSON-LD) and links to third-party records like Wikidata.
 - Building personal entities for founders and executives reinforces the parent company entity, which is why CEOs with their own Knowledge Panels measurably lift their company's entity authority.
 
@@ -37,9 +37,9 @@ The practical effect: Google now ranks based on *which entity a page is about* a
 
 The stakes for entity SEO have jumped since 2024, and stayed high through 2026, for five reasons.
 
-**[AI Overviews](/learn/seo/ai-overviews-geo) and AI chat cite entities, not URLs.** When Google's AI Overview answers a question, it doesn't scan pages, it retrieves trusted entities. A 2025 BrightEdge study found that 74% of AI Overview citations went to brands with Knowledge Graph presence. If your brand isn't in the graph, AI search effectively doesn't know you exist.
+[Google’s guidance for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says no special structured data is required. Continue to publish accurate, useful pages and monitor where they appear.
 
-**Knowledge Panels compress the entire SERP.** When Google shows a Knowledge Panel for your brand name, branded search click-through rates typically rise 30-50%. Competitors lose the ability to insert themselves into searches for your brand.
+A Knowledge Panel can show business details in search. Check what appears for your own brand and report click-through separately.
 
 **Google ran a "Clarity Cleanup" in June 2025.** Google removed approximately 3 billion low-quality entity entries from the Knowledge Graph in a single purge. This shows that entity authority now requires genuine third-party corroboration, not just adding a schema tag to your homepage.
 
@@ -50,30 +50,22 @@ The stakes for entity SEO have jumped since 2024, and stayed high through 2026, 
 ## Real-World Example: HubSpot's Entity Moat
 
 <Callout type="example">
-HubSpot didn't just rank for "inbound marketing", they *became* the entity that Google associates with the concept. By 2024, HubSpot had a Wikidata entry (Q5926631), a Wikipedia page, a full Knowledge Panel, and over 12,000 co-citation mentions across authoritative domains. Their `/about` page carries a complete Organization JSON-LD block linking founders Brian Halligan and Dharmesh Shah as named Person entities, each with their own Knowledge Panels.
-
-Result: HubSpot ranks number 1 for the head term "inbound marketing" (1.2M+ monthly US searches per Ahrefs, 2024), captures the AI Overview citation for that term, and sits in the top 0.1% of B2B SaaS companies for unlinked brand mentions according to SparkToro's 2024 brand-strength index. Unlinked mentions are a primary signal Google uses to verify entity authority.
+[Wikidata's HubSpot item](https://www.wikidata.org/wiki/Q5926631) shows how a public database describes a company. Treat it as a data record and verify each field against the cited source.
 </Callout>
 
 ## The Omnisend vs. Klaviyo Entity Test
 
-Backlinko ran a 2025 co-citation study to test how entity authority affects AI search presence. They ran 15 variations of email marketing queries through [Google AI Mode](/learn/seo/ai-mode-search-optimization).
-
-- Omnisend appeared in 12 of 15 total queries (80% presence).
-- Klaviyo dominated 5 of 5 ecommerce-specific queries.
-- In deliverability-focused searches, Omnisend maintained presence while Klaviyo completely disappeared.
-
-The takeaway: Klaviyo had stronger Organization schema with multiple declared software products, while Omnisend had stronger unstructured co-citation across general email marketing discussions. Each brand "owned" the entity space that matched its third-party corroboration. Entity authority is specific, not general.
+For a hypothetical email-software audit, run a documented list of generic and ecommerce-specific queries. Record which brands appear by query, date, and surface. Different results across categories do not isolate the effect of any individual schema field.
 
 ## How Google Builds an Entity Record
 
-Google triangulates signals from three sources:
+Compare your organization’s own details with reliable records elsewhere. These are three practical places to check:
 
 1. **Structured data you publish.** JSON-LD schema on your own website declares who you are.
 2. **Authoritative third-party databases.** Wikipedia, Wikidata, Crunchbase, LinkedIn, government registries, and industry databases corroborate your identity.
 3. **Unstructured corroboration.** Press mentions, podcast appearances, co-citations, and forum discussions where your brand appears alongside other known entities in your space.
 
-When enough signals agree, Google merges them into a stable entity record with a unique MID. You now "exist" in the graph.
+[Google recommends Organization markup](https://developers.google.com/search/docs/appearance/structured-data/organization) on the home or organization page to help disambiguate the business. It is an input you can inspect, rather than a guarantee of a Knowledge Panel.
 
 <VerticalFlow
   title="Building an entity record"
@@ -81,7 +73,7 @@ When enough signals agree, Google merges them into a stable entity record with a
   nodes={{
     "A": "Entity Home: /about page",
     "B": "Wikidata Q-number",
-    "C": "Google Knowledge Graph MID",
+    "C": "Review search results",
     "D": "Press + Podcast Mentions",
     "E": "Content Clusters",
     "F": "Founder Person Entities",
@@ -92,7 +84,7 @@ When enough signals agree, Google merges them into a stable entity record with a
     ["A","B","JSON-LD + sameAs"],
     ["A","C","Organization schema"],
     ["B","C"],
-    ["D","C","Unlinked co-citations"],
+    ["D","C","Compare published details"],
     ["E","A","mainEntityOfPage links"],
     ["F","A","founder property"],
     ["C","G"],
@@ -116,25 +108,15 @@ All other pages on your site should reference this `@id` using `mainEntityOfPage
 
 Wikidata is Google's most heavily weighted third-party entity source. A 2024 update made verified identifiers (Wikidata Q-IDs, ISNI numbers, LEI codes, government business registration numbers) worth far more than social profile URLs inside `sameAs`.
 
-Wikidata accepts any company with verifiable third-party sources. You do not need a Wikipedia page first. A clean Wikidata record with cited references is often the fastest path into the Knowledge Graph for companies under $50M in revenue, yet over 90% of mid-market companies still do not have one.
+Review [Wikidata’s notability policy](https://www.wikidata.org/wiki/Wikidata:Notability) before proposing any change. A clearly identifiable entity described by serious public references is one qualifying route.
 
 ### Step 3: Build Person entities for founders and executives
 
-<InAction
-  concept="Founder Person Entities"
-  companyName="HubSpot"
-  where="HubSpot's Organization JSON-LD names Brian Halligan and Dharmesh Shah as founders, each linked out to their own verified Wikidata items and Person schema."
-  why="A founder with a corroborated, standalone Person entity feeds authority back into the parent Organization entity through the founder property, which is exactly what the lesson's Step 3 describes."
-  what="Both co-founders carry their own Google Knowledge Panels, distinct from HubSpot's company panel, each cross-referencing the other."
-  benefit="HubSpot's own entity record (Wikidata Q5926631) carries a full Knowledge Panel and over 12,000 co-citation mentions across authoritative domains."
-  timeframe="as of 2024"
-  date="2024"
-  source="https://www.wikidata.org/wiki/Q5926631"
-/>
+Use a factual founder bio and link to matching public profiles when relevant.
 
-Founder and executive Person entities feed directly back into the parent Organization through `founder` and `employee` schema properties. A CEO with their own Knowledge Panel measurably increases the company's entity confidence score.
+Accurate `Person` and `Organization` markup can describe relationships explicitly. Check names and roles against visible pages.
 
-This is why YC-backed founders increasingly publish a Person schema on their bio page with `sameAs` linking to:
+When you link to external profiles, check that they refer to the same person:
 
 - LinkedIn
 - GitHub
@@ -143,20 +125,9 @@ This is why YC-backed founders increasingly publish a Person schema on their bio
 
 ### Step 4: Earn third-party co-citations
 
-<InAction
-  concept="Co-citation & Entity Specificity"
-  companyName="Klaviyo"
-  companyId="klaviyo"
-  where="Backlinko's 2025 co-citation study ran 15 email-marketing query variations through Google AI Mode, comparing Klaviyo against Omnisend."
-  why="Klaviyo had stronger Organization schema declaring multiple named software products, giving Google a more specific entity to cite for commerce-heavy queries."
-  what="Klaviyo dominated every ecommerce-specific query in the test, while Omnisend's strength showed up instead in general email-marketing and deliverability discussions where its unstructured co-citation was stronger."
-  benefit="Klaviyo won 5 of 5 ecommerce-specific queries outright; Omnisend still appeared in 12 of 15 total queries by owning a different, more general entity space."
-  timeframe="2025 study"
-  date="2025"
-  source="https://backlinko.com/entity-seo"
-/>
+Third-party coverage gives readers another source to consult. Record where the company is mentioned, what is said, and which page or organization it refers to.
 
-Co-citations are mentions of your brand alongside other known entities in your space, even without a link. An appearance on a respected industry podcast mentioning you alongside your main competitors is worth more to entity authority than 20 low-quality backlinks. Target:
+Co-citations are mentions of your brand alongside other known entities in your space, even without a link. Examples include:
 
 - Industry publication roundups ("10 best tools for X").
 - Podcast mentions on shows that cover your topic.
@@ -170,11 +141,11 @@ Every content cluster on your site should reinforce exactly one entity relations
 Competing signals (a blog post about "SEO tips" on an email marketing platform) dilute the entity signal. Pick your semantic territory and own it completely.
 
 <Callout type="warning">
-**Common mistake: redefining Organization schema on every page.** Many sites place a full Organization JSON-LD block on the homepage, blog posts, and product pages. This creates duplicate entity signals that confuse Google's merging algorithm. Define the Organization entity with its `@id` exactly once, on your entity home. On every other page, reference it with `"mainEntityOfPage": {"@id": "https://yourbrand.com/#organization"}` rather than redefining the whole object.
+**Keep Organization details consistent.** Google recommends placing organization information on a home or organization page and says you do not need to include it everywhere.
 </Callout>
 
 <Callout type="warning">
-**Common mistake: thinking "we're not famous enough for Wikidata."** Wikidata is not Wikipedia. It accepts entries for any company with at least two verifiable third-party sources (a news article, a Crunchbase listing, a government registration record). Most mid-market companies qualify right now and simply have not filed. A Wikidata Q-number is one of the highest-leverage single actions available to a growing brand.
+**Check Wikidata’s criteria before contributing.** Verify details and follow the community’s sourcing and notability policies.
 </Callout>
 
 ## Measuring Entity Authority
@@ -189,6 +160,20 @@ Entity SEO is harder to measure than keyword rankings, but these signals tell yo
 ## The One-Line Takeaway
 
 **Stop optimizing pages for keywords; build a verifiable, well-connected entity that Google's Knowledge Graph can trust, cite, and recommend in an AI-first world.**
+
+## Frequently Asked Questions
+
+### Where should I put Organization markup?
+
+Google recommends the homepage or a single page that describes the organization, such as About.
+
+### Is a Wikidata item required for AI Overviews?
+
+Google’s AI search guidance does not require special structured markup or a Wikidata item.
+
+### How can I measure visibility by topic?
+
+Record a consistent set of queries, dates, surfaces, brand mentions, and cited pages, then compare over time.
 
 <ResourceList resources={[
   { title: "Backlinko: Entity SEO - How to Build Digital Brand Visibility in AI Search", url: "https://backlinko.com/entity-seo", type: "article", note: "Comprehensive 2025 guide with real co-citation experiments and case studies from Backlinko.", free: true },
