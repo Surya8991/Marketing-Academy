@@ -588,7 +588,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
     description: "Learn how FTC guidance treats native ads and advertorials, what makes a 'Sponsored' label valid, and how to check your content before launch.",
   },
   "legal-compliance/sms-tcpa-compliance": {
-    description: "Learn how the Telephone Consumer Protection Act governs marketing texts, when written consent is required, and what the 2025 opt-out changes mean for SMS.",
+    description: "Learn when the Telephone Consumer Protection Act requires written consent for marketing texts and how the FCC's current opt-out rules work.",
   },
   "marketing-leadership/building-hiring-marketing-team": {
     description: "Learn which marketing role to hire first at each stage, how to write job descriptions that attract the right people, and which interviews predict performance.",

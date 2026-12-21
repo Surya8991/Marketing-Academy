@@ -106,69 +106,69 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [x] `product-marketing/renewal-marketing`
 - [x] `product-marketing/category-creation`
 - [x] `affiliate-marketing/micro-influencer-affiliate-hybrid`
-- [ ] `email/winback`
-- [ ] `copywriting/voice-and-tone`
-- [ ] `marketing-leadership/marketing-leader-negotiating-offer`
-- [ ] `psychology/digital-dopamine-design`
-- [ ] `psychology/maslow-marketing`
-- [ ] `tools/headless-cms-selection`
-- [ ] `affiliate-marketing/affiliate-cookie-tracking-technical`
-- [ ] `affiliate-marketing/influencer-vs-affiliate`
+- [x] `email/winback`
+- [x] `copywriting/voice-and-tone`
+- [x] `marketing-leadership/marketing-leader-negotiating-offer`
+- [x] `psychology/digital-dopamine-design`
+- [x] `psychology/maslow-marketing`
+- [x] `tools/headless-cms-selection`
+- [x] `affiliate-marketing/affiliate-cookie-tracking-technical`
+- [x] `affiliate-marketing/influencer-vs-affiliate`
 - [x] `legal-compliance/state-privacy-law-patchwork-2026`
 - [x] `affiliate-marketing/affiliate-program-management`
 - [x] `affiliate-marketing/international-affiliate-programs`
 - [x] `content/content-demand-research`
-- [ ] `marketing-leadership/hiring-marketing-generalists-specialists`
-- [ ] `mental-models/red-queen-effect-marketing`
-- [ ] `tools/revenue-intelligence-tools`
-- [ ] `ai-marketing/ai-content-writing`
-- [ ] `ai-marketing/ai-voice-content`
-- [ ] `fundamentals/value-proposition`
-- [ ] `seo/ai-mode-search-optimization`
-- [ ] `affiliate-marketing/affiliate-onboarding-enablement`
-- [ ] `events-experiential/post-event-nps-feedback`
-- [ ] `marketing-leadership/marketing-diversity-inclusive-teams`
-- [ ] `psychology/emotion-vs-logic`
-- [ ] `psychology/status-belonging-identity`
-- [ ] `affiliate-marketing/recruiting-vetting-affiliates`
-- [ ] `ai-marketing/prompt-injection-ai-security-risks`
-- [ ] `events-experiential/vip-experience-design`
-- [ ] `legal-compliance/loyalty-referral-program-law`
-- [ ] `marketing-leadership/marketing-performance-reviews`
-- [ ] `growth/churn-prediction-early-warning`
-- [ ] `analytics/product-vs-marketing-analytics`
-- [ ] `brand-strategy/brand-strategy-101`
-- [ ] `growth/growth-team-operating-cadence`
-- [ ] `content/content-strategy`
-- [ ] `marketing-leadership/marketing-kpi-north-star`
-- [ ] `ai-marketing/ai-analytics`
-- [ ] `cro/post-purchase-cro`
-- [ ] `seo/ai-overviews-geo`
-- [ ] `social/algorithm-basics`
-- [ ] `social/tiktok`
-- [ ] `events-experiential/events-marketing-101`
-- [ ] `psychology/why-psychology-matters`
-- [ ] `cro/app-store-in-app-cro`
-- [ ] `marketing-leadership/marketing-succession-planning`
-- [ ] `paid-ads/budget-pacing-optimization`
-- [ ] `legal-compliance/cookie-consent-tracking-law`
-- [ ] `pr-communications/press-kit-media-kit`
+- [x] `marketing-leadership/hiring-marketing-generalists-specialists`
+- [x] `mental-models/red-queen-effect-marketing`
+- [x] `tools/revenue-intelligence-tools`
+- [x] `ai-marketing/ai-content-writing`
+- [x] `ai-marketing/ai-voice-content`
+- [x] `fundamentals/value-proposition`
+- [x] `seo/ai-mode-search-optimization`
+- [x] `affiliate-marketing/affiliate-onboarding-enablement`
+- [x] `events-experiential/post-event-nps-feedback`
+- [x] `marketing-leadership/marketing-diversity-inclusive-teams`
+- [x] `psychology/emotion-vs-logic`
+- [x] `psychology/status-belonging-identity`
+- [x] `affiliate-marketing/recruiting-vetting-affiliates`
+- [x] `ai-marketing/prompt-injection-ai-security-risks`
+- [x] `events-experiential/vip-experience-design`
+- [x] `legal-compliance/loyalty-referral-program-law`
+- [x] `marketing-leadership/marketing-performance-reviews`
+- [x] `growth/churn-prediction-early-warning`
+- [x] `analytics/product-vs-marketing-analytics`
+- [x] `brand-strategy/brand-strategy-101`
+- [x] `growth/growth-team-operating-cadence`
+- [x] `content/content-strategy`
+- [x] `marketing-leadership/marketing-kpi-north-star`
+- [x] `ai-marketing/ai-analytics`
+- [x] `cro/post-purchase-cro`
+- [x] `seo/ai-overviews-geo`
+- [x] `social/algorithm-basics`
+- [x] `social/tiktok`
+- [x] `events-experiential/events-marketing-101`
+- [x] `psychology/why-psychology-matters`
+- [x] `cro/app-store-in-app-cro`
+- [x] `marketing-leadership/marketing-succession-planning`
+- [x] `paid-ads/budget-pacing-optimization`
+- [x] `legal-compliance/cookie-consent-tracking-law`
+- [x] `pr-communications/press-kit-media-kit`
 
 ## Tier 2: crawled but not indexed (67)
 
-- [ ] `affiliate-marketing/affiliate-churn-reactivation`
-- [ ] `affiliate-marketing/affiliate-content-sites-seo`
-- [ ] `affiliate-marketing/affiliate-seasonal-promotions`
-- [ ] `affiliate-marketing/b2b-partner-referral-programs`
-- [ ] `affiliate-marketing/de-influencing-affiliate-trust`
+- [x] `affiliate-marketing/affiliate-churn-reactivation`
+- [x] `affiliate-marketing/affiliate-content-sites-seo`
+- [x] `affiliate-marketing/affiliate-seasonal-promotions`
+- [x] `affiliate-marketing/b2b-partner-referral-programs`
+- [x] `affiliate-marketing/de-influencing-affiliate-trust`
 - [ ] `affiliate-marketing/saas-affiliate-programs`
 - [ ] `ai-marketing/ai-chatbots-marketing-strategy`
 - [ ] `ai-marketing/ai-image-generation-social-content`
 - [ ] `ai-marketing/ai-marketing-101`
-- [ ] `ai-marketing/ai-measurement-attribution`
-- [ ] `ai-marketing/automating-content-pipelines`
-- [ ] `ai-marketing/choosing-marketing-automation-stack`
-- [ ] `ai-marketing/mcp-marketing`
+- [x] `ai-marketing/ai-measurement-attribution`
+- [x] `ai-marketing/automating-content-pipelines`
+- [x] `ai-marketing/choosing-marketing-automation-stack`
+- [x] `ai-marketing/mcp-marketing`
 - [ ] `ai-marketing/no-code-marketing-automation`
 - [ ] `brand-strategy/trademark-brand-protection-basics`
 - [ ] `content/case-studies`
@@ -177,10 +177,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `content/lead-magnets`
 - [ ] `content/long-form-vs-short-form-strategy`
 - [ ] `content/podcasting`
-- [ ] `content/topic-clusters`
-- [ ] `content/webinars`
-- [ ] `cro/cro-for-ai-referred-traffic`
-- [ ] `cro/statistical-pitfalls-in-cro`
+- [x] `content/topic-clusters`
+- [x] `content/webinars`
+- [x] `cro/cro-for-ai-referred-traffic`
+- [x] `cro/statistical-pitfalls-in-cro`
 - [ ] `email/sms-marketing`
 - [ ] `events-experiential/community-meetup-programs`
 - [ ] `events-experiential/conference-speaking-thought-leadership`
@@ -268,10 +268,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `growth/ice-rice-prioritization`
 - [ ] `paid-ads/apple-search-ads`
 - [ ] `paid-ads/ios-attribution`
-- [ ] `product-marketing/beta-programs`
-- [ ] `product-marketing/icp`
-- [ ] `seo/llmo`
-- [ ] `social/content-calendar`
+- [x] `product-marketing/beta-programs`
+- [x] `product-marketing/icp`
+- [x] `seo/llmo`
+- [x] `social/content-calendar`
 - [ ] `social/substack-notes`
 - [ ] `tools/google-analytics`
 - [ ] `ai-marketing/ai-seo`
@@ -348,10 +348,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `tools/ahrefs-semrush`
 - [ ] `tools/notion-airtable`
 - [ ] `ai-marketing/agentic-marketing-workflows`
-- [ ] `ai-marketing/ai-search-ranking`
-- [ ] `ai-marketing/multimodal-ai`
-- [ ] `analytics/experimentation-platforms`
-- [ ] `brand-strategy/brand-book`
+- [x] `ai-marketing/ai-search-ranking`
+- [x] `ai-marketing/multimodal-ai`
+- [x] `analytics/experimentation-platforms`
+- [x] `brand-strategy/brand-book`
 - [ ] `brand-strategy/brand-pillars`
 - [ ] `brand-strategy/visual-identity`
 - [ ] `content/editorial-calendar`
@@ -428,10 +428,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `analytics/ga4-setup`
 - [ ] `analytics/heatmaps`
 - [ ] `analytics/mmm`
-- [ ] `brand-strategy/brand-voice-system`
-- [ ] `copywriting/testimonial-case-study-copywriting`
-- [ ] `cro/behavioral-design-patterns`
-- [ ] `cro/checkout-optimization`
+- [x] `brand-strategy/brand-voice-system`
+- [x] `copywriting/testimonial-case-study-copywriting`
+- [x] `cro/behavioral-design-patterns`
+- [x] `cro/checkout-optimization`
 - [ ] `cro/cro-cancellation-retention-flows`
 - [ ] `cro/cro-vs-growth-experiments`
 - [ ] `email/cold-email`
@@ -468,10 +468,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `affiliate-marketing/affiliate-program-launch-checklist`
 - [ ] `ai-marketing/measuring-ai-marketing-roi`
 - [ ] `analytics/conversion-tracking`
-- [ ] `analytics/funnel-analytics`
-- [ ] `analytics/marketing-data-governance`
-- [ ] `analytics/signal-based-measurement`
-- [ ] `brand-strategy/brand-guidelines-enforcement`
+- [x] `analytics/funnel-analytics`
+- [x] `analytics/marketing-data-governance`
+- [x] `analytics/signal-based-measurement`
+- [x] `brand-strategy/brand-guidelines-enforcement`
 - [ ] `brand-strategy/global-vs-local-brand`
 - [ ] `brand-strategy/sonic-branding-audio-identity`
 - [ ] `copywriting/fascination-bullets`
@@ -552,10 +552,10 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [ ] `legal-compliance/international-marketing-compliance`
 - [ ] `legal-compliance/ip-for-marketers`
 - [ ] `legal-compliance/marketing-contracts-basics`
-- [ ] `legal-compliance/sms-tcpa-compliance`
-- [ ] `legal-compliance/sweepstakes-contest-law`
-- [ ] `legal-compliance/trademark-clearance-marketing`
-- [ ] `legal-compliance/user-generated-content-legal`
+- [x] `legal-compliance/sms-tcpa-compliance`
+- [x] `legal-compliance/sweepstakes-contest-law`
+- [x] `legal-compliance/trademark-clearance-marketing`
+- [x] `legal-compliance/user-generated-content-legal`
 - [ ] `legal-compliance/website-accessibility-ada`
 - [ ] `marketing-leadership/first-90-days-cmo`
 - [ ] `marketing-leadership/marketing-career-paths`
@@ -614,4 +614,23 @@ See the [Claude Blog reports](#claude-blog-report-index) below. Use the [project
 - [B14](claude-blog-B14.md) · `paid-ads/google-shopping-pmax`, `psychology/behavioral-economics`, `ai-marketing/ai-paid-ads`, `seo/brand-serp-control`
 - [B15](claude-blog-B15.md) · `tools/marketing-tool-migration`, `psychology/habit-loops`, `psychology/endowment-effect`, `fundamentals/revops-for-marketers`
 - [B16](claude-blog-B16.md) · `pr-communications/data-driven-pr`, `product-marketing/renewal-marketing`, `product-marketing/category-creation`, `affiliate-marketing/micro-influencer-affiliate-hybrid`
+- [B17](claude-blog-B17.md) · `email/winback`, `copywriting/voice-and-tone`, `marketing-leadership/marketing-leader-negotiating-offer`, `psychology/digital-dopamine-design`
+- [B18](claude-blog-B18.md) · `psychology/maslow-marketing`, `tools/headless-cms-selection`, `affiliate-marketing/affiliate-cookie-tracking-technical`, `affiliate-marketing/influencer-vs-affiliate`
 - [B19](claude-blog-B19.md) · `legal-compliance/state-privacy-law-patchwork-2026`, `affiliate-marketing/affiliate-program-management`, `affiliate-marketing/international-affiliate-programs`, `content/content-demand-research`
+- [B20](claude-blog-B20.md) · `marketing-leadership/hiring-marketing-generalists-specialists`, `mental-models/red-queen-effect-marketing`, `tools/revenue-intelligence-tools`, `ai-marketing/ai-content-writing`
+- [B21](claude-blog-B21.md) · `ai-marketing/ai-voice-content`, `fundamentals/value-proposition`, `seo/ai-mode-search-optimization`, `affiliate-marketing/affiliate-onboarding-enablement`
+- [B22](claude-blog-B22.md) · `events-experiential/post-event-nps-feedback`, `marketing-leadership/marketing-diversity-inclusive-teams`, `psychology/emotion-vs-logic`, `psychology/status-belonging-identity`
+- [B23](claude-blog-B23.md) · `affiliate-marketing/recruiting-vetting-affiliates`, `ai-marketing/prompt-injection-ai-security-risks`, `events-experiential/vip-experience-design`, `legal-compliance/loyalty-referral-program-law`
+- [B24](claude-blog-B24.md) · `marketing-leadership/marketing-performance-reviews`, `growth/churn-prediction-early-warning`, `analytics/product-vs-marketing-analytics`, `brand-strategy/brand-strategy-101`
+- [B25](claude-blog-B25.md) · `growth/growth-team-operating-cadence`, `content/content-strategy`, `marketing-leadership/marketing-kpi-north-star`, `ai-marketing/ai-analytics`
+- [B26](claude-blog-B26.md) · `cro/post-purchase-cro`, `seo/ai-overviews-geo`, `social/algorithm-basics`, `social/tiktok`
+- [B27](claude-blog-B27.md) · `events-experiential/events-marketing-101`, `psychology/why-psychology-matters`, `cro/app-store-in-app-cro`, `marketing-leadership/marketing-succession-planning`
+- [B28](claude-blog-B28.md) · `paid-ads/budget-pacing-optimization`, `legal-compliance/cookie-consent-tracking-law`, `pr-communications/press-kit-media-kit`, `affiliate-marketing/affiliate-churn-reactivation`
+- [B29](claude-blog-B29.md) · `affiliate-marketing/affiliate-content-sites-seo`, `affiliate-marketing/affiliate-seasonal-promotions`, `affiliate-marketing/b2b-partner-referral-programs`, `affiliate-marketing/de-influencing-affiliate-trust`
+- [B31](claude-blog-B31.md) · `ai-marketing/ai-measurement-attribution`, `ai-marketing/automating-content-pipelines`, `ai-marketing/choosing-marketing-automation-stack`, `ai-marketing/mcp-marketing`
+- [B34](claude-blog-B34.md) · `content/topic-clusters`, `content/webinars`, `cro/cro-for-ai-referred-traffic`, `cro/statistical-pitfalls-in-cro`
+- [B56](claude-blog-B56.md) · `product-marketing/beta-programs`, `product-marketing/icp`, `seo/llmo`, `social/content-calendar`
+- [B76](claude-blog-B76.md) · `ai-marketing/ai-search-ranking`, `ai-marketing/multimodal-ai`, `analytics/experimentation-platforms`, `brand-strategy/brand-book`
+- [B96](claude-blog-B96.md) · `brand-strategy/brand-voice-system`, `copywriting/testimonial-case-study-copywriting`, `cro/behavioral-design-patterns`, `cro/checkout-optimization`
+- [B106](claude-blog-B106.md) · `analytics/funnel-analytics`, `analytics/marketing-data-governance`, `analytics/signal-based-measurement`, `brand-strategy/brand-guidelines-enforcement`
+- [B127](claude-blog-B127.md) · `legal-compliance/sms-tcpa-compliance`, `legal-compliance/sweepstakes-contest-law`, `legal-compliance/trademark-clearance-marketing`, `legal-compliance/user-generated-content-legal`

@@ -22,7 +22,7 @@ Search for a definition and an AI Overview may appear above the usual results. L
 ## What Changed in Search
 
 <Callout type="info">
-**The zero-click shift is real.** Searches that trigger an AI Overview end without a click around 83% of the time, and that number climbs to roughly 93% inside Google's separate AI Mode experience (see the companion lesson, 'Optimizing for [Google AI Mode](/learn/seo/ai-mode-search-optimization)'). For informational queries (how-to, what-is, why-does), the rate runs even higher. This does not mean SEO is dead, it means the game changed. Getting cited inside the AI answer is now the new 'ranking number one.'
+[Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) studied Google browsing data from 900 U.S. adults in March 2025. Users clicked a traditional result on 8% of visits to pages with a summary, versus 15% without one. A link in the summary received a click on 1% of visits to pages with a summary.
 </Callout>
 
 Here is what the AI Overview process actually looks like under the hood:
@@ -76,15 +76,15 @@ For the off-site side of visibility, see the [localized community example](/lear
 
 GEO is not a replacement for SEO, it is an extension of it. Here is the core logic:
 
-**Answer-first structure.** Every major section should open with a direct, quotable sentence that states the key point. Then back it up. AI systems are built to lift the clearest statement from a page. If your direct answer is buried in paragraph four, the AI will use paragraph one from a competitor instead. Max 20 words for that opening sentence.
+**Answer-first structure.** If a section answers a clear question, put the answer near the beginning. Then show the evidence and any limitations needed to interpret it.
 
-**Structured formatting.** Numbered lists, definition blocks, comparison tables, and FAQ sections are the formats AI retrieval systems parse most efficiently. A wall of prose is hard to excerpt cleanly. A numbered how-to list is trivially easy.
+**Structured formatting.** Use lists for sequences, tables for comparisons and paragraphs for explanations when they help people follow your reasoning.
 
-**Credibility signals.** Name the author, link to primary research and date time-sensitive claims. [Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) requires indexing and snippet eligibility for generative search and says no special markup is needed.
+**Credibility and eligibility.** Name the author, link primary research and date time-sensitive claims. [Google’s guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says a page needs indexing and snippet eligibility, plus inclusion in generative AI features in Search Console. Google requires no special markup for these features.
 
-**Brand mentions over backlinks.** The research is clear: getting your brand name mentioned in context across Reddit threads, YouTube comments, review sites, and [forums](/learn/seo/reddit-forum-seo) is now more valuable for AI visibility than collecting backlinks. AI models are trained on the whole internet, not just link graphs.
+**Third-party sources.** Monitor discussions and reviews so you can identify common questions and outdated information. Google describes its generative features as using core Search ranking and quality systems.
 
-**Content depth and topical authority.** A niche blog with Domain Rating 30 can outrank Forbes (DR 90) in AI answers if it covers a topic more precisely. Breadth of related content matters too, a site with 20 interlinked articles on email marketing is more likely to be cited on any email marketing question than a site with one article.
+**Topic coverage.** Add examples or original research where they help answer the question. Link related pages when they supply useful context.
 
 <MindMap
   title="GEO Signals"
@@ -102,7 +102,7 @@ GEO is not a replacement for SEO, it is an extension of it. Here is the core log
   concept="Answer-first structure"
   companyName="HubSpot"
   where="A dedicated FAQ glossary answering awareness-stage definitional queries like 'what is marketing automation?'"
-  why="Long, narrative glossary pages buried the actual definition; AI retrieval systems need the answer in the first sentence to extract and cite it."
+  why="HubSpot identified awareness-stage questions where its brand was often absent in the prompts it tracked"
   what="Rebuilt glossary entries as direct-answer blocks, each opening with a one-sentence definition before any elaboration."
   benefit="HubSpot reported a 60% increase in citation share for related prompts and a 35 percentage point increase in awareness-stage visibility when the glossary was cited."
   timeframe="2025-2026"
@@ -110,9 +110,9 @@ GEO is not a replacement for SEO, it is an extension of it. Here is the core log
   source="https://blog.hubspot.com/marketing/hubspot-aeo-case-study"
 />
 
-**HubSpot, 28% lift in branded impressions (2024).** HubSpot restructured over 200 pillar blog posts to include concise definition blocks, numbered how-to steps, and named research citations. After Google launched AI Overviews, HubSpot's blog appeared as a cited source for competitive terms like "what is a CRM" and "inbound marketing strategy." Internal data shared at INBOUND 2024 showed pages with this structure achieved a 28% increase in branded impressions in Search Console, brand visibility went up even as traditional click-through rates fell. The lesson: format changes alone, on content you already have, can move the needle.
 
-**Virayo SaaS client, 20+ free trial signups per month from ChatGPT (2025).** A B2B SaaS company worked with agency Virayo to build content clusters around their core use cases and systematically earn citations in ChatGPT responses. The result was more than 20 free trial signups per month sourced directly from ChatGPT citations, a channel that did not exist two years earlier. The key tactic: identifying the exact questions prospects ask ChatGPT before buying, then creating content that directly answers those questions with clear attribution.
+
+[Virayo reports](https://virayo.com/blog/generative-engine-optimization-strategies/) that one unnamed SaaS client generated more than 20 free trial signups per month attributed to ChatGPT citations in its case. The agency describes changes to content topics and internal links. Use your own analytics and attribution rules when assessing signups.
 
 <Callout type="example">
 **Worked example, "How to build an email list from scratch":**
@@ -130,13 +130,13 @@ A GEO-optimized answer block:
 4. Promote the lead magnet in your social bio and in relevant Reddit or forum threads.
 5. Set up a welcome email sequence that delivers value immediately.
 
-The second version is structured for both humans and AI retrieval. The AI can quote any of those steps verbatim. The first version is a vague sentence that gets skipped.
+The second version gives readers individually checkable steps.
 </Callout>
 
 ## Common Mistakes
 
 <Callout type="warning">
-**Burying the answer.** If the first two sentences of a section do not contain a direct, quotable answer to the implied question, the AI will likely skip your passage. Long narrative introductions, clever hooks, and meandering context paragraphs are the enemy of GEO. Every H2 section should be able to stand alone as a mini-answer.
+**Burying the answer.** Put the definition or answer where a reader can find it quickly. Add supporting detail or qualifications close by.
 </Callout>
 
 <Callout type="warning">
@@ -144,31 +144,45 @@ The second version is structured for both humans and AI retrieval. The AI can qu
 </Callout>
 
 <Callout type="tip">
-**Add a TL;DR block to every long article.** A two-to-three sentence synthesis at the top of your article is the single highest-leverage GEO tactic. It is exactly the format AI systems prefer to quote verbatim. It also improves the human reading experience, so there is no downside. Write it as a self-contained mini-answer, not a teaser.
+**Summarize long material when useful.** A short summary can orient readers before they move into the main text.
 </Callout>
 
 <Callout type="tip">
-**Monitor your brand in AI answers.** Use tools like Brandwatch, Mention, or the free tool at GEOJon.com to check how ChatGPT, Perplexity, and Google AI describe your brand. AI models sometimes hallucinate wrong pricing, wrong features, or outdated positioning. Catching and correcting these descriptions, by publishing authoritative content that sets the record straight, is now a critical brand protection task.
+**Monitor your brand in AI answers.** Check the same questions over time and document incorrect pricing, features or positioning. Update any authoritative source you control.
 </Callout>
 
 ## Your GEO Action Checklist
 
-For every important page on your site, run through these:
+Check important pages against the questions readers need answered:
 
-1. Does the first sentence of each H2 section directly answer the implied question? (If not, rewrite the opener.)
-2. Are key how-to processes written as numbered lists, not paragraphs?
-3. Is there a TL;DR or Key Takeaway block near the top?
+1. Can readers find the main definition or answer quickly?
+2. Do the headings and formatting help readers navigate the material?
+3. Can readers tell what each number measures?
 4. Does the page have a named author with a bio and credentials?
 5. Are statistics cited with source names and years?
-6. Can Google index the page and display a snippet from it?
-7. Has the topic been discussed authentically on Reddit, forums, or YouTube?
-8. Are there 5+ interlinked articles on related sub-topics pointing to this page?
+6. Can Google index the page and show a snippet, and is the site included in Search generative features?
+7. Could you add an original example or clearer source?
+8. Would links to related pages help the reader?
 
 To check whether your changes helped, [track citations and visibility in AI answers](/learn/seo/ai-search-visibility-metrics) for the same set of questions over time. For a step-by-step walkthrough on one page, see [how to run a GEO audit](/blog/run-a-geo-audit).
 
 ## The One-Line Takeaway
 
-**Structure your expertise so clearly that an AI has no excuse to cite anyone else.**
+**Write definitions that readers can verify and track whether the resulting answers cite them accurately.**
+
+## Frequently Asked Questions
+
+### What is a Google AI Overview?
+
+It is a generated summary that may appear with Google search results and include links to supporting sources.
+
+### Does a page need special markup to be eligible?
+
+Google says its generative AI features do not require special schema. Check indexing, snippet eligibility and whether your site is included in generative AI features in Search Console.
+
+### How do I audit a definition used by an AI answer?
+
+Check the cited passage against the definition and each factual claim. Record the source, date and denominator so the statement still makes sense in isolation.
 
 <ResourceList resources={[
   {
@@ -182,7 +196,7 @@ To check whether your changes helped, [track citations and visibility in AI answ
     title: "Princeton/Georgia Tech GEO Research Paper (2024)",
     url: "https://arxiv.org/abs/2311.09735",
     type: "article",
-    note: "The original academic study testing 10,000 queries that found pages ranked 5th could see 115% visibility gains with proper GEO techniques.",
+    note: "The Cite Sources method increased benchmark visibility by 115.1% for the fifth-ranked group in the study. This is not a Google traffic estimate.",
     free: true,
   },
   {
@@ -249,4 +263,4 @@ To check whether your changes helped, [track citations and visibility in AI answ
 ## Related Concepts
 - [E-E-A-T](/learn/seo/eeat), the trust and expertise framework Google uses to evaluate sources, which directly determines whether your content is eligible to appear in AI Overviews
 - [Schema & Structured Data](/learn/seo/schema-structured-data) covers how to describe visible facts for supported rich results.
-- [Content Clusters](/learn/seo/content-clusters), building deep topical coverage across interlinked pages, which signals the breadth of expertise AI models look for when selecting authoritative sources
+- [Content Clusters](/learn/seo/content-clusters), organizing related pages so readers can navigate to more detail

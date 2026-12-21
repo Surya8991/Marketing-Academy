@@ -7,8 +7,8 @@ export const lessonMeta = {
 ## Quick Summary
 
 - Correct sample size does not protect you from peeking, multiple comparisons, or Simpson's Paradox, these are separate failure modes.
-- Checking a test daily and stopping at the first significant result can push your true false positive rate from 5% to 20% or higher.
-- Running 20 simultaneous A/B tests at alpha 0.05 gives you roughly a 64% chance of at least one false 'win' by pure chance.
+- Repeatedly checking an ordinary fixed-horizon test and stopping on significance can inflate false positives.
+- Running 20 independent tests at alpha 0.05 when all null hypotheses are true gives you roughly a 64% chance of at least one false 'win' by pure chance.
 - Simpson's Paradox can make a variant look like a loser overall while it wins in every single segment underneath.
 - Pre-registering your analysis plan (what you'll check, when, and how conflicts get resolved) closes all three loopholes at once.
 
@@ -21,8 +21,8 @@ export const lessonMeta = {
   companyName="RevenueCat"
   where="RevenueCat's internal experimentation platform, used to evaluate A/B tests for subscription app monetization"
   why="The team needed to know whether the common assumption, that a Bayesian test can be checked repeatedly and stopped the moment its posterior probability clears a threshold, actually holds up"
-  what="They ran a simulation study peeking at test results at fixed intervals and stopping on the first 'significant' read, then measured the true false-positive rate against the nominal 5%"
-  benefit="Peeking every 100 observations pushed the false positive rate to 80%, a 16x inflation over the intended 5% threshold, showing that stop-on-first-significance is unsafe even under Bayesian methods"
+  what="They ran a simulation study peeking at test results at fixed intervals and stopping on the first 'significant' read, and measured the resulting false-positive rate using a 95% posterior cutoff"
+  benefit="With its chosen threshold and assumptions, the simulation reported an 80% false-positive rate when it checked every 100 observations."
   timeframe="Published October 2025"
   date="2025-10-30"
   source="https://www.alexmolas.com/2025/10/30/bayesian-ab-test-peeking.html"
@@ -32,9 +32,9 @@ Peeking means checking your test dashboard mid-flight and stopping the moment yo
 
 Here is the mechanism. A p-value calculated for a fixed [sample size](/learn/cro/sample-size-math) assumes you look once, at the end. Every extra look is another roll of the dice, and random noise crosses the significance line constantly during a test even when there is zero real effect. If you keep watching, you eventually catch it crossing and stop right there.
 
-A concrete illustration: you launch a new homepage design, and after three days the conversion rate reads +4% with p = 0.04. That looks like a clean win. But a 2024 write-up on p-hacking in A/B testing notes this is a textbook p-hack, the more often you check, the higher the odds you catch a false signal that happens to look real ([Medium, P-hacking and peeking](https://medium.com/@r_valeev/p-hacking-and-peeking-6c829264f901)).
+Imagine checking a homepage test after three days and seeing p = 0.04. If the plan was to evaluate at a larger fixed sample, this interim result alone does not satisfy the planned rule.
 
-The scale of the damage is well documented. Analytics Toolkit's glossary on peeking (also called 'optional stopping') describes it as a threat that can uncontrollably inflate Type I error and render significance calculations meaningless ([Analytics Toolkit, Peeking glossary](https://www.analytics-toolkit.com/glossary/peeking/)). Other write-ups on the same problem put daily peeking's effective error rate at 20% or more, four times the nominal 5% you think you're running at.
+The resulting error rate depends on how often you check, the stopping rule and the model. Use an analysis method that supports planned early stopping if you need that option.
 
 **Fix:** decide your sample size and end date before launch, then don't look at significance until you hit it. If you genuinely need to monitor live, use a sequential testing method built for it (like GrowthBook's or Optimizely's always-valid p-values), not a standard fixed-horizon calculator checked every morning.
 
@@ -46,17 +46,7 @@ Never stop a test early because it "reached significance." A significant p-value
 
 ## Multiple Comparisons, When Running Many Tests Inflates Everything
 
-<InAction
-  concept="Multiple Comparisons Problem"
-  companyName="Google"
-  where="Google Search results page link color"
-  why="Designers disagreed about which shade of blue would drive the most clicks on search result links, and Marissa Mayer's team wanted a data-backed answer instead of a design opinion"
-  what="Google ran 41 shades of blue as simultaneous variants shown to small traffic slices, then applied rigorous significance testing rather than picking whichever shade happened to look best, exactly the discipline the multiple comparisons problem demands when testing dozens of variants at once"
-  benefit="The winning shade (a slightly purpler blue) generated an estimated $200 million in additional annual ad revenue"
-  timeframe="2009, cited widely since"
-  date="2009"
-  source="https://bambrick.com.au/blog/google-increased-revenue-200-million-just-finding-perfect-shade-blue/"
-/>
+
 
 Peeking corrupts one test over time. The multiple comparisons problem corrupts your whole testing program at once.
 
@@ -83,15 +73,15 @@ This is the strangest of the three, and the hardest to catch, because the aggreg
 
 Simpson's Paradox happens when a trend inside every subgroup reverses once you combine the subgroups. In CRO this usually comes from uneven traffic mix between variants, not the button color you're testing.
 
-Here's a real numeric case, drawn from a documented CRO scenario. A site gets 1 million visitors daily. On Friday, 1% of traffic is routed to the treatment variant. On Saturday, that allocation is raised to 50%.
+Consider a hypothetical site with one million visitors each day. Treatment receives 1% of traffic on Friday and 50% on Saturday.
 
 | Day | Control CVR | Treatment CVR | Winner |
 |---|---|---|---|
 | Friday | 2.02% | 2.30% | Treatment |
 | Saturday | 1.00% | 1.20% | Treatment |
-| Combined | 1.68% | 1.20% | Control (!) |
+| Combined | 1.68% | 1.22% | Control (!) |
 
-Treatment beats control on both individual days. Combined across the two days, treatment appears to lose, because Saturday (treatment's weaker day for both variants) contributed far more of treatment's total traffic once the split moved to 50/50 ([getDalton, Simpson's Paradox: The Statistical Trap That Ruins A/B Tests](https://www.getdalton.com/blogs/simpsons-paradox-ab-testing)). The math is correct on both levels. The interpretation without segmentation is not.
+Treatment beats control on each day. In aggregate, treatment has 6,230 conversions from 510,000 visits and control has 24,998 from 1,490,000. The two arms weight the lower-converting Saturday differently.
 
 The usual triggers: changing traffic allocation mid-test, an uneven device split between variants (mobile converts differently than desktop), or a new campaign that only reaches one arm of the test. Optimizely's own support documentation flags this directly, warning that segment-level splits should inform discovery, not override a properly randomized shipping decision ([Optimizely, Simpson's Paradox](https://support.optimizely.com/hc/en-us/articles/18208725352589-Simpson-s-Paradox-Discover-possibilities-with-your-segments-not-shipping-decisions)).
 
@@ -140,7 +130,7 @@ Catching this one is mostly about not changing the experiment while it's running
 ---
 
 <Callout type="example">
-**Booking.com and the discipline behind 25,000+ tests a year**
+**Keeping analysis decisions consistent**
 
 Booking.com's experimentation team runs an enormous test volume and treats all three of these pitfalls as solved problems, not open debates. Sample size and end date are set automatically before launch, closing off peeking. Metric hierarchies (one primary, everything else diagnostic) keep multiple comparisons from silently inflating win rates across their metric-rich dashboards. New analysts are trained that stopping a test early or reinterpreting a "losing" test by segment after the fact corrupts the decision database for everyone downstream, treated internally as a serious process violation.
 </Callout>
@@ -149,13 +139,27 @@ Booking.com's experimentation team runs an enormous test volume and treats all t
 
 ## Key Takeaways
 
-- Peeking and stopping at first significance can turn a nominal 5% error rate into 20%+, fix your sample size and end date before launch.
+- Choose a fixed sample or use a method that controls errors under planned monitoring.
 - Testing many metrics or many variants without correction (Bonferroni or Benjamini-Hochberg) means you're likely to see a false winner somewhere.
 - Simpson's Paradox lets every segment win while the aggregate loses, usually from a traffic mix that shifted mid-test.
 - All three failure modes are fixed the same way: decide your analysis plan (metric, sample, allocation) before the test starts, not after you see the data.
 - A correctly sized test is necessary but not sufficient, discipline in execution matters as much as the math up front.
 
 ---
+
+## Frequently Asked Questions
+
+### Why can stopping at the first significant result be misleading?
+
+An ordinary fixed-horizon threshold is designed for a planned analysis. Repeated looks with early stopping change the probability of a false positive.
+
+### Why do many comparisons increase false positives?
+
+There are more opportunities for a chance result. With 20 independent true nulls tested at 0.05, the chance of at least one false positive is about 64%.
+
+### How can Simpson’s paradox reverse a result?
+
+Groups can have different weights across test arms. In the Friday and Saturday example, treatment gets a larger share of its traffic on the lower-converting day.
 
 <ResourceList resources={[
   { title: "getDalton - Simpson's Paradox: The Statistical Trap That Ruins A/B Tests", url: "https://www.getdalton.com/blogs/simpsons-paradox-ab-testing", type: "article", free: true, note: "Worked numeric example of Simpson's Paradox from a shifting traffic allocation" },

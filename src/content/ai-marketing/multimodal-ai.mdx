@@ -6,21 +6,17 @@ export const lessonMeta = {
 
 # Multimodal AI for Marketers
 
-In 2026, the most productive marketing teams are not just using AI to write copy faster. They are feeding AI a product photo, a campaign brief, a competitor video, and a customer voicemail at the same time, and getting back a fully aligned creative package in minutes.
+A campaign brief, product photo and rough audio track each tell a different part of the story. A multimodal workflow lets you check how those inputs fit together before drafting assets.
 
 ## Quick Summary
 
-- Multimodal AI understands and generates text, images, audio, and video together in a single workflow, not in separate tools.
-- The global multimodal AI market hit USD 2.51 billion in 2025 and is on track for USD 42 billion by 2034, a 36.9% CAGR ([Precedence Research](https://www.precedenceresearch.com/multimodal-ai-market)).
-- Gartner projects that 40% of generative AI solutions will be multimodal by 2027, up from under 10% in 2024.
-- Google Lens now processes 20 billion visual searches per month, with 20% being shopping queries. That is 4 billion image-based shopping searches monthly where keyword-only brands are invisible.
-- 91% of marketers use AI in some form, but only 41% can prove ROI. Multimodal workflows are where that gap closes because they replace five separate tools with one coherent system.
+- Multimodal models accept or produce more than one type of data. Check which formats your chosen tool supports.
+- Use a brief and reference assets to draft creative for several placements.
+- Compare every draft with the source assets and approved claims before publishing.
 
 ## What It Actually Is
 
-**Plain English definition:** Multimodal AI is an AI system that processes multiple types of data, called modalities, at the same time. Those modalities are typically text, images, audio, and video. Instead of sending your product photo to one tool and your campaign brief to another, you give everything to one model and it reasons across all of them together.
-
-**The analogy that makes it click:** Think of a senior creative director reviewing a new campaign. They read the brief, study the product shots, watch the rough video cut, and listen to the voiceover recording, all at once, and give you feedback that accounts for all four at the same time. A traditional AI tool is a junior who can only read documents. A multimodal AI is that creative director.
+A **modality** is a type of data, such as text, images, sound or video. A model that accepts both text and images can use a brief and a product photo in the same request. Supported inputs and outputs depend on the model.
 
 For example, [Google introduced Veo 3.1 in October 2025](https://developers.googleblog.com/en/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/) with support for reference images and generated audio. A marketer could use a product photo and a written brief to create a short video with sound.
 
@@ -28,43 +24,33 @@ Compare the result with the original photo before using it. Look for changes to 
 
 ## Why It Matters (with data)
 
-**The market is moving fast.** The global multimodal AI market was valued at USD 2.51 billion in 2025 and is projected to reach USD 42.38 billion by 2034 at a CAGR of 36.92%, according to [Precedence Research](https://www.precedenceresearch.com/multimodal-ai-market). Generative multimodal AI already commands a 51.8% market share within the broader multimodal AI category, meaning more than half of all multimodal AI usage today is generative, producing new content rather than just analyzing existing content.
+In October 2024, [Google reported](https://blog.google/products/ads-commerce/google-lens-ai-overviews-ads-marketers/) nearly 20 billion visual searches per month on Lens and said 20% were shopping-related. Multiplying those rounded figures gives roughly 4 billion shopping-related searches per month at that time. That counts searches on Lens.
 
-**Visual search has already arrived.** Google Lens processes 20 billion visual searches per month, with 20% being shopping-related ([Google](https://blog.google/products/google-lens/)). Brands that only optimize for typed keywords are now invisible to 4 billion monthly shopping intents. Visual search optimization, including structured image data, high-resolution product photography, and descriptive alt text, is now a baseline requirement for product discovery.
-
-**Agentic multimodal AI is the next wave.** By 2028, 60% of brands will use agentic AI for one-to-one customer interactions, according to a 2025 industry forecast. By 2026, 40% of enterprise applications will include task-specific AI agents, up from under 5% in 2025. These agents will need to handle customer photos, audio queries, and video content, not just chat messages.
-
-**The tool fragmentation problem is costing time.** Most marketing teams run five to eight disconnected tools: one for copy, one for image editing, one for video, one for analytics, one for social scheduling. Each tool sees only its slice of the campaign. Multimodal AI collapses this into a single reasoning layer that sees the whole picture.
-
-<Callout type="example">
-**Google Lens: 4 Billion Shopping Searches Per Month, No Keywords Required**
-
-Google Lens handles roughly 20 billion visual searches monthly heading into 2026, up from 12 billion in 2023. One in five is a shopping query: a user points their camera at a product and the intent is "where do I buy this?" IKEA's app lets shoppers point at any piece of furniture they see in the real world and instantly surface matching products in the IKEA catalog, combining image recognition, inventory data, and personalized recommendations in one interaction. Brands that have not optimized product images for visual search are missing a traffic channel that does not require a single typed keyword to reach purchase intent.
-</Callout>
+Try searching with a photo of a product you sell. Note what the tool identifies and whether the images or descriptions make your variant distinguishable.
 
 ## How It Works: The Playbook
 
 <InAction
-  concept="Cross-modal brand-compliance guardrails at scale"
+  concept="Giving creators approved reference assets"
   companyName="Coca-Cola"
-  where="Coca-Cola's 'Create Real Magic' generative AI platform, March 2023"
-  why="Thousands of user-submitted AI remixes needed brand-safe guardrails without a human reviewing every submission individually"
-  what="The platform enforced pre-approved brand colors, compositions, and asset combinations across every generated piece before the best submissions ran on digital billboards in Times Square and Piccadilly Circus"
-  benefit="Thousands of AI-generated brand variations produced in weeks at roughly one-tenth typical production cost, in the same quarter net revenue rose 5%"
-  timeframe="March-April 2023"
+  where="The Create Real Magic platform"
+  why="Coca-Cola invited creators to make artwork using elements from the brand archive"
+  what="The platform combined GPT-4 and DALL-E and provided recognizable brand assets for creators to work with"
+  benefit="Creators could submit artwork for consideration for Coca-Cola digital billboards in New York and London"
+  timeframe="March 2023"
   date="2023-03"
-  source="https://almcorp.com/blog/how-coca-cola-uses-ai-in-marketing-and-product-development/"
+  source="https://www.coca-colacompany.com/media-center/coca-cola-invites-digital-artists-to-create-real-magic-using-new-ai-platform?+Trends+Report=undefined"
 />
 
-A multimodal marketing workflow runs through five stages. Follow this sequence and you get consistent outputs. Skip any stage and you get the errors listed in the Common Mistakes section below.
+Use these five stages to plan a workflow and build in checks before publication.
 
 <VerticalFlow
   title="Combining inputs in different formats"
   icon="Zap"
   nodes={{
     "A": "Stage 1: Collect All Inputs\nBrief, product images, past ads, brand guidelines, competitor video",
-    "B": "Stage 2: Cross-Modal Analysis\nAI finds relationships and flags mismatches across all formats",
-    "C": "Stage 3: Multi-Format Generation\nCopy variants, image concepts, video scripts, captions: all aligned",
+    "B": "Stage 2: Cross-Modal Analysis\nAsk the model to flag mismatches for review",
+    "C": "Stage 3: Multi-Format Generation\nDraft copy variants, image concepts, video scripts and captions",
     "D": "Stage 4: Human Review\nFact-check, brand accuracy, legal compliance, channel fit",
     "E": "Approved?",
     "F": "Stage 5: Channel-Specific Optimization\nResize images, trim captions, adapt specs per platform",
@@ -82,18 +68,18 @@ A multimodal marketing workflow runs through five stages. Follow this sequence a
   ]}
 />
 
-**Stage 1, Input Collection.** Feed the model everything that defines the campaign: the written brief, product photos, past ad performance data, brand voice guidelines, a competitor's recent video ad. The more relevant context you provide, the more coherent the output.
+**Stage 1, Input Collection.** Gather the brief, product images and approved references. Include only material you have permission to use with the chosen tool.
 
-**Stage 2, Cross-Modal Analysis.** The model does not process each input in isolation. It finds relationships across modalities. If your brief says "premium and minimal" but your product photos have busy backgrounds, it flags the contradiction before production starts. This is where multimodal AI pays for itself in saved revision cycles.
+**Stage 2, Cross-Modal Analysis.** Ask the model to flag conflicts, such as a brief that calls for a plain background paired with a photo that has a busy one. Confirm each mismatch before acting.
 
-**Stage 3, Multi-Format Generation.** One prompt run produces outputs across multiple formats simultaneously. A single session might yield three caption options, two image style concepts, a 30-second video script, a subject line for the email announcement, and a Pinterest pin description, all aligned to one creative direction.
+**Stage 3, Multi-Format Generation.** Use the same brief to draft three captions, two concepts and a video script. Keep the approved product claims visible as you review.
 
-**Stage 4, [Human Review](/learn/ai-marketing/ai-marketing-governance-compliance).** Non-negotiable. Multimodal models hallucinate with confidence. A generated product image may show the wrong button count on a shirt. A caption may reference a feature your product does not have. A video script may contradict a legal disclaimer. A human must verify every factual claim before anything publishes.
+**Stage 4, [Human Review](/learn/ai-marketing/ai-marketing-governance-compliance).** Check each draft against the original. Verify visible product details, written and spoken claims, and permissions for assets and likenesses.
 
-**Stage 5, Channel-Specific Optimization.** Multimodal generation produces aligned content, not platform-ready content. Instagram compresses images differently than Pinterest. LinkedIn captions have different optimal lengths than Twitter. Run every output through your existing channel checklists after generation.
+**Stage 5, Channel-Specific Optimization.** Adapt image dimensions, file sizes, captions and accessibility text to the intended placement. Review the exported asset before publishing.
 
 <Callout type="tip">
-**Start with analysis, not generation.** The fastest ROI from multimodal AI is auditing existing content, not creating new content. Upload your last 30 social posts including the images and ask the model to identify which visual-copy combinations drove the highest engagement rates. Then use those patterns to brief your next campaign. Analysis is lower risk, builds team confidence, and surfaces insights you likely missed when reviewing formats separately.
+Try an audit of existing assets first. Give the model approved examples and a rubric, then compare its classifications against your own. If you include performance figures, verify its arithmetic and use the patterns to form hypotheses for a later test.
 </Callout>
 
 ### Practical Prompt Patterns
@@ -109,62 +95,51 @@ Use these prompt structures to get reliable multimodal outputs:
 
 ### Coca-Cola: "Create Real Magic" Platform (2023-2024)
 
-Coca-Cola launched an AI platform using GPT-4 and DALL-E that invited artists to create original brand artwork using Coca-Cola's iconic visual assets. The system used multimodal guardrails to ensure every output, regardless of artistic style, used only pre-approved brand colors, compositions, and asset combinations. The best submissions ran on digital billboards in New York and London. The campaign gave Coca-Cola thousands of creative variations produced at near-zero marginal cost while maintaining brand compliance through the AI layer, not through a human review bottleneck.
-
-For their 2024 holiday campaign, Coca-Cola's agencies used tools including Leonardo, Luma, Runway, and Kling to generate environments, scenes, and motion, recreating classic holiday imagery including snowy landscapes, trucks, and polar bears entirely through AI-assisted production.
+The 2023 contest illustrates how a library of approved references can give creators a clear starting point. For your own project, record each allowed asset, its intended use and the person who approves the final draft.
 
 ### Sephora: Virtual Artist and Smart Skin Scan (2024-2025)
 
-<InAction
-  concept="Reasoning across image, behavioral, and text data at once"
-  companyName="Sephora"
-  where="Sephora's Virtual Artist AR try-on tool inside the Sephora app"
-  why="Customers wanted personalized product recommendations without waiting on a human beauty advisor"
-  what="Virtual Artist combines the live camera face image, structured skin-tone data, and past purchase and browsing history in one recommendation pass"
-  benefit="11% increase in conversion rate and a 30% reduction in product returns"
-  timeframe="Ongoing since the tool's 2024 relaunch"
-  date="2024"
-  source="https://cut-the-saas.com/ai/beauty-and-the-bot-how-sephora-reimagined-customer-experience-with-ai"
-/>
-
-Sephora's multimodal AI system combines facial recognition, deep learning trained on over 70,000 skin images, and purchase history data to deliver real-time product recommendations. The Virtual Artist tool lets customers try on makeup virtually using their phone camera. The AI simultaneously processes the visual input (face image), structured data (skin tone, undertone classification), and behavioral data (past purchases, browsing) to generate [personalized recommendations](/learn/ai-marketing/ai-personalization) and tutorials.
-
-The AI-powered chatbot component increased conversion rates by 11% and reduced customer support response times by 40%. The multimodal system works because it reasons across image, behavioral, and text data at the same time rather than in isolated steps.
-
-<Callout type="example">
-**Nike: Athlete Imagined Revolution (AIR) and Nike Fit**
-
-Nike's AIR program used generative AI to co-create athlete-specific shoe designs, processing input from athlete performance data, visual design archives, and natural language descriptions of performance needs. The Nike Fit app uses computer vision and augmented reality to measure foot dimensions via smartphone camera, with accuracy that reduced returns by an estimated 3-7%. Nike's broader AI investment drove digital sales from 10% of revenue in 2019 to 26% in 2023, a period during which multimodal AI tools were central to the personalization infrastructure.
-</Callout>
+Use virtual makeup try-on as a design exercise. A shopper can supply a camera view and select a shade, while the interface shows how that shade might look on screen. Ask what the preview should communicate about differences in lighting and displays before a shopper chooses a product.
 
 ## Common Mistakes
 
 **Mistake 1: Publishing the first output without human review.** Multimodal models are wrong with the same confidence they are right. A generated product image may have the wrong number of product features visible. A video script may contradict a legal disclaimer on your website. A caption may reference a color option that was discontinued. Always treat AI output as a first draft, not a final deliverable.
 
-**Mistake 2: Using one model for everything.** GPT-5, Gemini, and Claude each have different strengths. Gemini leads on video understanding and connects directly to Google Analytics 4 via Analytics Advisor (launched December 2025). Claude is stronger for complex multi-step instructions without drifting. GPT-5 performs well for mixed text-image-audio tasks in interactive workflows. For video generation, Veo 3.1 is the strongest all-rounder and Sora 2 leads on realism. Match the model to the task rather than defaulting to one tool.
+**Mistake 2: Using one model for everything.** Choose a tool that supports the formats you need. Run the same sample brief across candidate tools and check the drafts for product accuracy, handling of the reference image and the editing work they require.
 
 **Mistake 3: Skipping channel-specific optimization.** A multimodal AI can generate an image and caption together, but that does not mean the image file size suits Instagram, or that the caption length is optimized for LinkedIn's feed algorithm. Multimodal generation is creative alignment, not platform publishing. Always run outputs through your channel-specific specs and checklists.
 
-**Mistake 4: Starting with generation instead of analysis.** Most marketing teams jump to creating new content with multimodal AI before using it to analyze what they already have. Competitor ad analysis, content library audits, and campaign performance pattern identification are lower-risk entry points that build team capability and produce insights without the risks of publishing AI-generated content.
+**Mistake 4: Skipping a small trial.** Start with a few cleared assets and one specific task. Measure how much review and rework the results need.
 
-**Mistake 5: Treating multimodal AI as a one-person tool.** The biggest gains from multimodal AI come at the workflow level, not the individual prompt level. A single marketer using GPT-4o to generate one image-caption pair is a marginal efficiency gain. A team that has standardized its multimodal input templates, review checklists, and channel optimization steps is a different order of magnitude improvement. Build the workflow before you scale the usage.
+**Mistake 5: Keeping review steps in one person's head.** Write a shared brief template and checklist. Give reviewers access to the approved originals and record what they changed.
 
 <Callout type="warning">
-**The hallucination risk is higher in multimodal outputs than in text-only outputs.** When a model generates text alone, a human reader can usually spot a factual error on reading. When a model generates an image alongside a caption, the visual seems to confirm the text, reducing the reviewer's critical scrutiny. A product image showing the wrong variant next to a caption naming that variant looks internally consistent. It is wrong, but it reads as right. Build explicit fact-check steps into your review process that verify claims against source-of-truth documents, not against the AI's other outputs.
+A caption and a generated image can agree with each other while both describe the wrong product variant. Compare them separately with approved product information.
 </Callout>
 
 ## Key Takeaways
 
-- Multimodal AI is the first AI category that matches how campaigns actually work: text, image, audio, and video reasoned together, not in separate siloed tools.
-- The market is at USD 2.51 billion in 2025 and growing at 36.9% annually. This is not an experimental technology. It is entering standard marketing stacks now.
-- Start with analysis of existing content before generating new content. The ROI is faster and the risk is lower.
-- Match the model to the task: Gemini for video and Google integrations, Claude for complex multi-step workflows, GPT-5 for mixed-modality creative tasks, Veo 3.1 or Sora 2 for video generation.
-- Human review is not optional. Multimodal hallucinations are harder to catch than text hallucinations because the visual and textual outputs appear to confirm each other.
-- Build team workflows around multimodal AI, not individual prompts. The competitive advantage comes from systematizing the input templates, review steps, and channel optimization steps, not from individual productivity gains.
+- Check the input and output formats your tool actually supports.
+- Give each draft the same approved brief and references.
+- Measure the time it takes to get a usable output, including review and rework.
+- Verify product claims and creative details against original sources.
+- Apply placement requirements to the final export.
+## Frequently Asked Questions
+
+### What makes an AI workflow multimodal?
+
+It uses more than one data format, such as a written brief and a reference image. The supported combinations depend on the tool.
+
+### What should I check in generated product creative?
+
+Check the product variant, logo, packaging and every written or spoken claim against approved references.
+
+### How can I trial the workflow before using it in production?
+
+Choose one task and a few approved assets. Measure the time spent drafting, reviewing and fixing the output.
 
 <ResourceList resources={[
-  { title: "Precedence Research - Multimodal AI Market Size 2025-2034", url: "https://www.precedenceresearch.com/multimodal-ai-market", type: "article", free: true, note: "Market sizing data: USD 2.51B in 2025, 36.92% CAGR through 2034" },
-  { title: "Google Blog - How Google Lens Works for Shopping", url: "https://blog.google/products/google-lens/", type: "article", free: true, note: "Official Google source on the 20 billion monthly visual searches and shopping use cases" },
+  { title: "Google Lens shopping announcement", url: "https://blog.google/products/ads-commerce/google-lens-ai-overviews-ads-marketers/", type: "article", free: true },
   { title: "Influencer Marketing Hub - AI Marketing Benchmark Report 2025", url: "https://influencermarketinghub.com/ai-marketing-benchmark-report/", type: "article", free: true, note: "Primary research on how marketers actually use AI including multimodal adoption rates" },
   { title: "State of AI in Marketing 2025 - Averi AI", url: "https://www.averi.ai/blog/the-state-of-ai-in-marketing-2025-beyond-7-trends-shaping-the-next-5-years", type: "article", free: true, note: "Seven trends shaping AI in marketing with multimodal workflow analysis" },
   { title: "Google DeepMind - Gemini Multimodal Overview", url: "https://deepmind.google/technologies/gemini/", type: "article", free: true, note: "Technical overview of Gemini, natively multimodal from architecture up" },

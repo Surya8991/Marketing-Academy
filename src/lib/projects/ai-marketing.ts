@@ -291,7 +291,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given three candidate paragraphs written for the same factual claim, apply the lesson's citation-trigger scoring (quotations, sourced statistics, primary citations, defined terms, structure) to correctly separate the version an AI assistant is likely to cite from versions that read fine to a human but carry zero citation signal.",
+        "Given three candidate paragraphs about the same claim, score each one for the presence of quotations, sourced numbers, primary references, definitions and a clear structure.",
       companyId: "ola-electric",
       scenario:
         "You're reviewing draft paragraphs for Ola Electric's blog before publish, specifically the EV range and battery-life claims that show up whenever someone asks ChatGPT or Perplexity about electric scooter range in India.",
@@ -312,7 +312,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "No numeric range or charge time appears anywhere, 'impressive range' and 'easily handles' are unquantified claims with nothing an AI model can extract as a citable fact.",
               severity: "critical",
               whyItMatters:
-                "Citation requires an extractable fact, a number, a named source, a direct answer. This paragraph has none of the five citation triggers the lesson scores.",
+                "An analyst needs a specific claim and a source they can inspect before using it as supporting evidence.",
               lessonRef: "Step 2: Write With Citation Triggers",
               owner: "you",
             },
@@ -321,13 +321,13 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
                 "'Riders love how far it can go' is an unattributed opinion with no named source, survey, or reviewer behind it.",
               severity: "moderate",
               whyItMatters:
-                "Quotations from named experts or customers scored +27.2 points in the underlying study; an anonymous 'riders love' claim earns none of that lift.",
+                "A named and sourced quotation gives the reader something to check.",
               lessonRef: "Step 2: Write With Citation Triggers",
               owner: "you",
             },
           ],
           distractors: [
-            "It's from a brand's own blog, brand-authored content isn't automatically a defect, HubSpot and Notion both get cited from their own blogs elsewhere in this lesson.",
+            "A brand's own page may be appropriate evidence for a product specification if the page states the specification clearly.",
             "It mentions a specific product name (S1 Pro), naming the product is fine, the issue is the missing numbers and sourcing around it, not the naming.",
           ],
           partialCredit: true,

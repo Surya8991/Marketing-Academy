@@ -6,9 +6,9 @@ export const lessonMeta = {
 
 # Checkout Optimization
 
-You built the product, ran the ads, and earned the click. Then the customer opened your checkout and left. That is the most expensive moment in e-commerce, and it happens on roughly 70 out of every 100 carts.
+A shopper can add an item and leave before checkout, or abandon after starting to enter their details. Measure those exits separately so you know where to look for friction.
 
-**Quick Summary:** Checkout optimization is the practice of removing every unnecessary step, field, and doubt from the purchase flow so that buyers who intend to buy actually complete the transaction. Small changes here compound fast because they affect every order.
+**Quick Summary:** Checkout optimization is the practice of removing every unnecessary step, field, and doubt from the purchase flow so that buyers who intend to buy actually complete the transaction.
 
 ---
 
@@ -32,7 +32,7 @@ The goal is a frictionless, trustworthy path from "I want this" to "order confir
 [Baymard's review of 50 studies](https://baymard.com/blog/cart-abandonment-rate) published from 2006 through 2025 found an average cart abandonment rate of **70.22%**. In separate survey research, 42% of US online shoppers said they had abandoned a cart while browsing or before they were ready to buy.
 </Callout>
 
-On a store with $2 million in annual revenue, a 1% relative rise in checkout completion adds $20,000 if order value and checkout traffic stay constant. Check how many exits you can realistically address before forecasting a gain.
+Suppose a store earns $2 million annually from the checkout being tested. A 1% relative increase in completion would add $20,000 in revenue if traffic and average order value stayed constant.
 
 ---
 
@@ -43,24 +43,14 @@ On a store with $2 million in annual revenue, a 1% relative rise in checkout com
 Before changing anything, map where buyers leave. Use session recordings (Hotjar, Microsoft Clarity) and [funnel analytics](/learn/analytics/funnel-analytics) (GA4 or your platform's native reports) to find the exact step with the highest exit rate.
 
 Common drop-off nodes:
-- **Shipping cost reveal** (step 2 of most flows) -- often the single largest spike
-- **Account creation gate** -- forcing registration before purchase kills momentum
+- **Shipping cost reveal**
+- **Account creation gate** -- check whether shoppers leave at the sign-in screen
 - **Payment page** -- trust signals missing or preferred method not available
 - **Address form** -- too many fields, no autocomplete, mobile keyboard issues
 
 ### Step 2 -- Collapse the Flow
 
-<InAction
-  concept="Removing forced account creation from checkout"
-  companyName="ASOS"
-  where="ASOS's checkout flow for first-time online shoppers"
-  why="Shoppers were required to register an account before they could complete a purchase, and many abandoned at that exact screen rather than create login credentials for a one-time buy"
-  what="ASOS added guest checkout as an alternative to mandatory account creation, letting shoppers complete an order with just contact and payment details"
-  benefit="persuaded 50% more customers to complete checkout, cutting abandonment at the registration screen"
-  timeframe="following the guest checkout rollout"
-  date="2011"
-  source="https://www.wpfastestcache.com/blog/9-case-studies-for-optimising-your-checkout-conversion-rate/"
-/>
+[Baymard’s checkout research](https://baymard.com/research-articles/10-sales-ux-best-practices) illustrates the contrast between a prominent guest button at West Elm and a guest link that participants missed in a Walgreens mobile test. Watch shoppers find the guest path on your own site before testing purchases.
 
 <Callout type="example">
 Imagine moving 15 fields from five screens onto two. The checkout looks shorter on a flowchart, but buyers still need to enter the same information.
@@ -96,7 +86,7 @@ What to cut:
   why="Standard checkout still required buyers to manually type shipping, contact, and payment details on every purchase, adding friction on repeat and first-time orders alike"
   what="Shopify published an external comparison of its accelerated checkout with guest checkout"
   benefit="Shopify reported up to 50% higher conversion relative to guest checkout in that study"
-  timeframe="Study completed in April 2023"
+  timeframe="Comparison published by Shopify in 2023"
   date="2023-07-26"
   source="https://www.shopify.com/blog/shop-pay-checkout"
 />
@@ -105,8 +95,8 @@ Saved address and payment details can shorten repeat purchases. Compare adoption
 
 Choose methods that fit your shoppers and location.
 - Shop Pay, Apple Pay, or Google Pay (depending on your platform)
-- PayPal as a fallback (high consumer trust, especially for first-time buyers)
-- Buy Now Pay Later (Klarna, Afterpay) for higher-AOV categories
+- PayPal as a fallback
+- Buy Now Pay Later (such as Klarna or Afterpay) where appropriate
 
 ### Step 5 -- Recover Abandoned Carts
 
@@ -194,6 +184,20 @@ Once the order goes through, use [the confirmation page and follow-up](/learn/cr
 - Compare completed orders per eligible shopper using a preplanned test.
 
 ---
+
+## Frequently Asked Questions
+
+### How is cart abandonment different from checkout abandonment?
+
+Cart abandonment starts with carts created. Checkout abandonment starts with people who reach checkout. Choose a consistent counting unit and compare with purchases from the same group.
+
+### Should I cut screens or fields first?
+
+Check what shoppers must type and which entries are redundant. Removing unnecessary fields can save effort even if the number of screens stays the same.
+
+### How do I tell whether cart reminders generate extra purchases?
+
+Randomly keep some eligible shoppers out of the reminder sequence and compare orders per eligible shopper in both groups. If the reminder includes a discount, compare profit as well.
 
 <ResourceList resources={[
   { title: "Baymard Institute: E-Commerce Checkout Usability Research", url: "https://baymard.com/checkout-usability", type: "article", free: false, note: "The most comprehensive checkout research database available. Some reports free." },

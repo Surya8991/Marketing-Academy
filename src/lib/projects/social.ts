@@ -884,23 +884,23 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "tiktok-content-calendar-teardown",
       tier: "mini",
       archetype: "teardown",
-      title: "Spot the Reasons This Content Calendar Won't Get Distribution",
+      title: "Review a TikTok Content Calendar Before Filming",
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given a real-style draft TikTok content calendar (script + posting notes) for a mattress brand launch, find the specific platform-fit mistakes that will suppress FYP distribution before a single video is filmed.",
+        "Review a draft TikTok calendar for clear openings, useful captions, audio fit, and a cadence the team can sustain.",
       companyId: "casper-sleep",
       scenario:
         "You're the social lead at Casper Sleep reviewing a freelancer's draft TikTok plan before the team commits budget to filming.",
       brief:
-        "Read each planned video's script and posting notes against the playbook's native-content and search-first rules, flag what will tank distribution before it's shot.",
+        "Review the scripts and posting notes and recommend edits before filming.",
       mode: "teardown",
       conceptsCovered: [
-        "Shoot Native, Not 'TV-on-Phone'",
+        "Film for the format",
         "Write for Search (TikTok SEO)",
-        "Ride Sounds Inside the Rising Window",
-        "Post 3-5 Times Per Week, Not Daily",
-        "Optimize the First 15 Minutes After Posting",
+        "Pick audio that serves the idea",
+        "Choose a sustainable cadence",
+        "Review early results and respond",
       ],
       teardownItems: [
         {
@@ -908,37 +908,37 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           specimen:
             "VIDEO 1 — \"The Casper Difference\"\n0:00-0:03: Casper logo animation, upbeat brand jingle\n0:03-0:15: Studio-shot 16:9 footage of the mattress (cropped to vertical with black bars), voiceover by hired VO talent: \"Introducing the all-new Casper mattress.\"\n0:15-0:28: Product shots, professional lighting, no on-screen captions\nCaption: \"New mattress, who dis? 🛏️\"\nHashtags: #ad #mattress\nSound: original brand jingle (0 uses)",
           specimenSource: "synthetic-realistic",
-          prompt: "Which of this script's choices will suppress FYP distribution, and why?",
+          prompt: "Which choices would you revise to help the audience understand and watch the video?",
           answerKey: [
             {
               defect: "Brand logo and jingle open the video (seconds 0-3)",
               severity: "critical",
               whyItMatters:
-                "Front-loading the logo in seconds 0-3 is a retention killer; viewers trained by the FYP skip anything that reads as an ad in the first moment.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "The logo delays the first useful product detail. Try starting with a question or demonstration.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
               defect: "16:9 footage cropped to vertical with black bars",
               severity: "critical",
               whyItMatters:
-                "Letterboxed horizontal video signals \"repurposed ad\" to both the algorithm and the audience; completion collapses because the format mismatch is visible in the first frame.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "The black bars use space the product demonstration could fill.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
-              defect: "Hired VO talent instead of creator voiceover, no on-screen captions",
+              defect: "The voiceover is the only way to understand the demonstration",
               severity: "moderate",
               whyItMatters:
-                "Professional VO and missing native-style captions read as broadcast content, not native TikTok texture; native-looking content outperforms polished ads by 47%.",
-              lessonRef: "step-2-shoot-native-not-tv-on-phone",
+                "Captions and on-screen text help viewers follow with the sound off.",
+              lessonRef: "step-2-film-for-the-format",
               owner: "you",
             },
             {
               defect: "Caption and hashtags carry no target keyword, only #ad #mattress",
               severity: "moderate",
               whyItMatters:
-                "Over 40% of U.S. users search TikTok before Google; a caption with no spoken or on-screen keyword gets zero search-index weight.",
+                "Use recognizable topic terms in the script and caption so the intended audience can understand the subject.",
               lessonRef: "step-4-write-for-search-tiktok-seo",
               owner: "you",
             },
@@ -956,30 +956,30 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
             "POSTING PLAN, WEEK 1\nMon: Video A (sound: trending, 3.4M uses)\nTue: Video B\nWed: Video C\nThu: Video D\nFri: Video E\nSat: Video F\nSun: Video G\nNote: \"Post daily so the algorithm knows we're active. Reply to comments once a week on Fridays.\"",
           specimenSource: "synthetic-realistic",
           prompt:
-            "Two decisions in this posting plan work against the lesson's distribution rules. Which two, and why?",
+            "Which assumptions would you test or revise in this posting plan?",
           answerKey: [
             {
-              defect: "Posting daily (7x/week) instead of 3-5x/week",
+              defect: "Daily cadence chosen solely to signal activity",
               severity: "moderate",
               whyItMatters:
-                "Posting too often with mixed-quality videos confuses the algorithm's topic clustering and dilutes niche authority; optimal frequency is 3-5x/week, quality of retention signals beats volume.",
-              lessonRef: "step-6-post-3-5-times-per-week-not-daily",
+                "Choose the cadence based on production capacity and what you can learn from comparable posts.",
+              lessonRef: "step-6-choose-a-sustainable-cadence",
               owner: "you",
             },
             {
-              defect: "Chosen sound already has 3.4M uses",
+              defect: "Sound selected by popularity alone",
               severity: "critical",
               whyItMatters:
-                "Above 1 million uses a sound's trend is decaying and carries no novelty signal; the rising window is roughly 5,000-100,000 uses.",
-              lessonRef: "step-3-ride-sounds-inside-the-rising-window",
+                "Check audience fit and usage rights before producing the video.",
+              lessonRef: "step-3-pick-audio-that-serves-the-idea",
               owner: "you",
             },
             {
               defect: "Replying to comments only once a week",
               severity: "moderate",
               whyItMatters:
-                "The first hour of comments is a live ranking signal; replying fast increases comment velocity, which the algorithm reads as engagement momentum.",
-              lessonRef: "step-5-optimize-the-first-15-minutes-after-posting",
+                "Weekly comment review can delay answers to recurring product questions.",
+              lessonRef: "step-5-review-early-results-and-respond",
               owner: "you",
             },
           ],
@@ -995,8 +995,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "TikTok Ads",
-            role: "Check a sound's current use count in Creative Center before scheduling it",
-            why: "Free to use (you only pay if you run paid ads); Creative Center inside it shows real-time rising/peaked sound data",
+            role: "Review audio ideas in TikTok Creative Center",
+            why: "Use available charts as inspiration and check rights for the planned use.",
             required: true,
             lastVerified: "2026-08",
           },
@@ -1011,13 +1011,13 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A defect list for both draft videos, each tagged critical/moderate/cosmetic, with the fix needed before filming starts.",
+        "A prioritized revision list for the draft video and posting plan.",
       sampleOutput:
-        "Chewy, TikTok script review (excerpt)\n\nVIDEO 2 — \"Autoship Unboxing\"\nCRITICAL: opens on Chewy logo sting (0:00-0:04) — cut, open on the dog reacting to the box instead\nMODERATE: caption has no keyword — add \"dog food autoship\" spoken in first 5 seconds\nOK: native vertical footage, creator voiceover, sound at 42K uses (inside rising window)",
+        "Chewy, TikTok review (excerpt)\n\nVIDEO 2 — Autoship Unboxing\nCRITICAL: logo delays the payoff. Open on the dog reacting to the box.\nMODERATE: explain the demonstration in the caption.\nOK: vertical framing and audio fit the footage.",
       successCriteria: [
         "Correctly flags both critical native-vs-ad mistakes in Video 1",
-        "Identifies the stale sound and posting-cadence issues in the posting plan",
-        "Does not flag either distractor as a real defect",
+        "Checks audio fit and posting capacity separately.",
+        "Distinguishes the issues from the distractors.",
       ],
       portfolioReady: true,
     },
@@ -1029,41 +1029,41 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "35 minutes",
       timeMinutes: 35,
       objective:
-        "Produce a real 6-video, 2-week TikTok content plan for a subscription pet-products launch, applying hook patterns, native shooting rules, sound timing, and search captions from the playbook.",
+        "Produce a six-video TikTok plan for a pet-products launch, with opening, format, audio, and caption choices.",
       companyId: "chewy",
       scenario:
         "Chewy is launching a new Autoship flavor line and wants an organic TikTok plan before any paid spend; you're the freelance social strategist pitching the plan.",
       brief:
-        "Plan 6 videos across 2 weeks (3/week), each with a hook pattern, native shooting note, a sound inside the rising window, and a search-optimized caption.",
+        "Plan six videos across two weeks. Give each a clear opening, filming note, audio choice, and caption.",
       mode: "build",
       conceptsCovered: [
-        "Engineer the First 3 Seconds",
+        "Test the opening",
         "Write for Search (TikTok SEO)",
-        "Post 3-5 Times Per Week, Not Daily",
+        "Choose a sustainable cadence",
       ],
       steps: [
         {
           stepId: "step-1-hook-patterns",
-          concept: "Engineer the First 3 Seconds",
-          lessonAnchor: "step-1-engineer-the-first-3-seconds",
+          concept: "Test the opening",
+          lessonAnchor: "step-1-test-the-opening",
           theoryRecap:
-            "The lesson's Step 1 gives four hook patterns, pattern interrupt, contrarian claim, visual reveal, question loop, because if retention dips before second 5 the FYP buries the video immediately.",
+            "Use distinct openings so you can compare where viewers leave and which creative choices are worth revisiting.",
           question:
             "For a video about the new Autoship flavor line, which hook pattern fits video 1 of 6, and what's the exact opening line?",
           toolName: "Google Sheets",
           where: "Build the 6-video grid: column for hook pattern, opening line, format note.",
           procedure: [
             "List all 6 planned videos in rows",
-            "Assign one of the 4 hook patterns per video, no pattern repeated twice in a row",
+            "Assign a hook pattern per video and vary it across the series",
             "Write the literal first line of dialogue for each hook",
-            "Flag any video whose hook takes longer than 3 seconds to land",
+            "Flag any opening that delays the subject or payoff",
           ],
           outputSample:
             "VIDEO 1 (contrarian claim): \"Stop buying the same dog food flavor every month.\"\nVIDEO 2 (visual reveal): opens mid-unboxing, box already torn open, dog already sniffing",
           healthy:
-            "Every video's hook lands a claim, question, or visual before the 3-second mark, no logo, no brand name yet.",
-          unhealthy: "A hook that spends the first 3 seconds on a brand intro or slow establishing shot.",
-          interpret: "The hook is the only gate that matters before the algorithm even starts testing retention.",
+            "Every opening promptly makes the subject and reason to watch clear.",
+          unhealthy: "A brand intro or establishing shot delays the subject.",
+          interpret: "Use early retention and comparable videos to test the opening.",
           soWhat: [
             {
               symptom: "Two videos in the plan use the same hook pattern back to back",
@@ -1078,7 +1078,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Write for Search (TikTok SEO)",
           lessonAnchor: "step-4-write-for-search-tiktok-seo",
           theoryRecap:
-            "TikTok indexes spoken words, on-screen text, captions and descriptions; the target keyword should be said aloud in the first 5 seconds and placed in the caption.",
+            "Use recognizable topic language in the script and caption to make the subject clear.",
           question:
             "What is the one search keyword each of the 6 videos should say aloud and caption, and does it match something a dog owner would actually type into TikTok search?",
           toolName: "TikTok Ads",
@@ -1086,19 +1086,19 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Pull 3-5 pet-category search terms from Creative Center",
             "Assign one keyword per video, no duplicates across the 6",
-            "Write the exact spoken sentence containing the keyword for the first 5 seconds",
+            "Write a spoken sentence that introduces the topic naturally",
             "Add the same keyword into the caption plus 1-2 related hashtags",
           ],
           outputSample:
             "VIDEO 3 keyword: \"dog food subscription\" — spoken line: \"This is the easiest dog food subscription I've tried.\" Caption: \"The easiest dog food subscription, no more forgetting to reorder #dogfoodsubscription #chewy\"",
           healthy:
             "Every video's spoken keyword also appears in the caption, and the 6 keywords cover different search intents (not 6 videos chasing the same term).",
-          unhealthy: "A caption with only hashtags and no spoken or written keyword the algorithm can index.",
+          unhealthy: "A caption that leaves the subject unclear.",
           interpret:
-            "A hook earns the first 3 seconds; the keyword earns the search index. Both are required, neither substitutes for the other.",
+            "The opening and caption help viewers understand the topic and what they will learn.",
           soWhat: [
             {
-              symptom: "A video's caption has hashtags but no keyword said aloud",
+              symptom: "The subject is unclear from the script and caption",
               action: "Rewrite the first line of dialogue to include the keyword naturally",
               effort: "5 min",
             },
@@ -1107,31 +1107,31 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-3-cadence-sounds",
-          concept: "Post 3-5 Times Per Week, Not Daily",
-          lessonAnchor: "step-6-post-3-5-times-per-week-not-daily",
+          concept: "Choose a sustainable cadence",
+          lessonAnchor: "step-6-choose-a-sustainable-cadence",
           theoryRecap:
-            "Optimal posting frequency is 3-5 times per week; posting more with mixed quality dilutes the algorithm's topic clustering, so each of the 6 videos also needs a sound inside the 5,000-100,000-use rising window.",
+            "Three videos per week is the exercise constraint. Choose audio for each video based on fit and usage rights.",
           question:
-            "Spread across 2 weeks, which 3 days per week get a video, and which currently-rising sound (checked in Creative Center) pairs with each?",
+            "Which three publishing days fit the team each week, and what audio fits each video?",
           toolName: "TikTok Ads",
-          where: "TikTok Ads' Creative Center trending sounds tab, filtered to 'rising' and the pet/lifestyle category.",
+          where: "Browse audio ideas in TikTok Creative Center and check usage rights.",
           procedure: [
-            "Pick 3 posting days per week, spaced out, not three in a row",
-            "Filter Creative Center sounds to 'rising' with use counts between roughly 5,000 and 100,000",
-            "Assign one sound per video, checking the use count the day before filming, not the day the plan was written",
-            "Note a backup sound for any video whose assigned sound crosses 100,000 uses before filming",
+            "Choose three publishing days per week that fit the production schedule",
+            "Shortlist audio that fits the topic, audience, and production format",
+            "Check permission for each selected sound before filming",
+            "Note a rights-cleared backup if the first choice becomes unavailable",
           ],
           outputSample:
-            "Week 1: Mon/Wed/Fri. Video 1 sound: 34,200 uses (rising). Video 2 sound: 61,800 uses (rising). Video 3 sound: 12,100 uses (rising, backup ready).",
+            "Week 1: Mon/Wed/Fri. Video 1: original voiceover. Video 2: cleared instrumental. Video 3: recorded unboxing audio.",
           healthy:
-            "6 videos land on 6 non-consecutive days across 2 weeks, each paired to a sound still under 100,000 uses at filming time.",
+            "Six videos fit the publishing schedule, each with audio appropriate for its format and intended use.",
           unhealthy:
-            "A sound picked 2 weeks in advance that has since crossed 1 million uses and gone stale by the time it's filmed.",
+            "The team has no rights-cleared backup for a video that depends on licensed audio.",
           interpret:
-            "Cadence and sound freshness are both time-sensitive constraints, the plan has to be checked again right before filming, not just written once.",
+            "Review production capacity and audio availability before filming.",
           soWhat: [
             {
-              symptom: "A previously-rising sound has crossed 1M uses since the plan was written",
+              symptom: "The intended audio is unavailable for the use",
               action: "Swap in the backup sound noted for that video",
               effort: "5 min",
             },
@@ -1143,8 +1143,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         free: [
           {
             toolName: "TikTok Ads",
-            role: "Find rising sounds and category keywords in Creative Center",
-            why: "Free, official first-party data on sound age and keyword search",
+            role: "Explore audio ideas and category language in Creative Center",
+            why: "First-party inspiration for creative planning.",
             required: true,
             lastVerified: "2026-08",
           },
@@ -1170,16 +1170,16 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 6-video, 2-week TikTok content grid with hook pattern, opening line, target keyword, assigned sound, and posting day for each video.",
       sampleOutput:
-        "Casper Sleep, TikTok launch grid (excerpt)\n\nVIDEO 1 (Mon, contrarian claim): \"Stop breaking in a new mattress for 90 days.\" Keyword: \"mattress trial period\", sound at 28K uses.",
+        "Casper Sleep, TikTok launch grid (excerpt)\n\nVIDEO 1 (Mon, contrarian claim): Stop breaking in a new mattress for 90 days. Topic: mattress trial period. Audio: original voiceover.",
       successCriteria: [
-        "6 videos assigned across 3 non-consecutive days per week for 2 weeks",
+        "Six videos are assigned across two weeks with three planned per week.",
         "No hook pattern repeated on consecutive videos",
         "Every video's caption contains the spoken keyword",
-        "Every assigned sound is under 100,000 uses",
+        "The chosen audio suits each video and has been cleared for the intended use.",
       ],
       portfolioReady: true,
       stretch:
-        "Add a 7th 'reactive' video slot held open for whatever sound breaks into the rising window mid-campaign.",
+        "Reserve a seventh slot for a relevant audience question that comes up during the campaign.",
     },
   ],
   "youtube": [
@@ -2446,7 +2446,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Replying to comments after posting",
           lessonAnchor: "step-7-reply-to-comments-within-the-first-60-minutes",
           theoryRecap:
-            "The lesson cites a documented engagement lift, up to 42% on Threads and 30% on LinkedIn, from replying to comments within the first 60 minutes after a post goes live, and says the calendar must budget time for this.",
+            "The lesson cites Buffer's observed association between replies and engagement. Reserve time to check comments and learn what response coverage works for the account.",
           question:
             "Nowhere in this spreadsheet is there a task, block, or column for post-publish replies. What's the calendar missing?",
           toolName: "Google Sheets",
@@ -4730,47 +4730,47 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       id: "algorithm-basics-signal-audit",
       tier: "mini",
       archetype: "audit",
-      title: "The Weak-Signal Audit: Diagnosing Why a Post Underperformed",
+      title: "Compare Five Reels Against a Content Goal",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
       objective:
-        "Given a real 5-post Instagram Reels export with completion rate, saves, shares, comments, and likes, apply the lesson's signal-weighting table to identify the algorithmically weakest post and prescribe the fix, instead of ranking posts by raw engagement.",
+        "Use a five-post export to compare completion and saves with likes, then propose a creative test.",
       companyId: "go-digit-insurance",
       scenario:
         "You're the social media analyst at Go Digit General Insurance, the Bengaluru-headquartered, BSE/NSE-listed general insurer (543527), reviewing last month's Instagram Reels before the next content sprint.",
       brief:
-        "Score each post against the lesson's signal-weighting table (saves highest on Instagram, likes weakest everywhere), find the post with strong likes but weak saves/completion, and recommend the specific fix.",
+        "Use saves and completion as the exercise’s indicators for a tutorial people finish and want to revisit.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Completion rate, saves, and shares outrank likes as ranking signals",
+        "Choose measurements that match the content goal",
       ],
       steps: [
         {
           stepId: "step-1-signal-weighting",
-          concept: "Completion rate, saves, and shares outrank likes as ranking signals",
-          lessonAnchor: "content-signals-to-optimize",
+          concept: "Choose measurements that match the content goal",
+          lessonAnchor: "test-formats-on-your-own-account",
           theoryRecap:
-            "The lesson's Content Signals table shows likes as the weakest signal on every platform, while saves are Instagram's strongest and completion rate is Instagram's second-strongest.",
+            "The team wants people to finish tutorials and refer to them later. Completion and saves help assess that goal.",
           question:
             "Post 3 has the most likes (2,400) of the 5 posts but the lowest completion rate (18%) and almost no saves (12). Is it the strongest post?",
           toolName: "Google Sheets",
-          where: "Import the 5-post export, freeze the header row, add a computed 'algorithmic strength' column.",
+          where: "Import the five-post export and add a column for observations.",
           procedure: [
             "Import the export: post_id, likes, comments, shares, saves, completion_rate",
             "Rank posts by likes alone first, note the order",
-            "Re-rank posts weighting saves and completion rate highest, likes lowest, per the lesson's table",
+            "Rank by saves and compare completion rate. Note whether reach differs.",
             "Compare the two rankings; flag any post where the rankings diverge sharply",
           ],
           outputSample:
-            "POST PERFORMANCE, RAW LIKES RANK\n  1. Post 3 -- 2,400 likes, 18% completion, 12 saves\n  2. Post 1 -- 1,900 likes, 61% completion, 340 saves\n\nRE-RANKED BY ALGORITHMIC SIGNAL WEIGHT\n  1. Post 1 -- 340 saves, 61% completion (STRONG)\n  2. Post 3 -- 12 saves, 18% completion (WEAK, despite likes)",
-          healthy: "A post with high saves and completion rate, even with modest likes, gets flagged as the strongest performer.",
+            "Post 3: 2,400 likes, 18% completion, 12 saves.\nPost 1: 1,900 likes, 61% completion, 340 saves.\nPost 1 better matches the exercise’s tutorial goal on the provided measures.",
+          healthy: "The learner links the recommendation to the stated tutorial goal and notes reach differences.",
           unhealthy: "The content calendar keeps repeating Post 3's format because its like count looks impressive on a screenshot.",
           interpret:
-            "Likes are a vanity signal the algorithm barely weighs; saves and completion predict future distribution far better.",
+            "The measures describe observed behavior and guide creative tests. Ranking weights remain unknown.",
           soWhat: [
             {
               symptom: "A high-like, low-save post gets scheduled for a repeat next month",
-              action: "Re-score the content calendar using saves and completion rate before reusing any format",
+              action: "Review saves, completion, and exposure before deciding which format to test again.",
               effort: "30 min",
             },
           ],
@@ -4790,11 +4790,11 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A one-page signal diagnosis memo ranking all 5 posts by algorithmic strength (not raw engagement), with a specific fix recommended for the weakest post.",
+        "A one-page comparison of the five posts with a specific creative test and the measures that would evaluate it.",
       sampleOutput:
         "Acko General Insurance, Reels signal audit (excerpt)\n\nSTRONGEST: 'Claim in 3 taps' demo -- 410 saves, 58% completion, 890 likes\n  Why: viewers wanted to reference it later; hook lands in first 2 seconds.\n\nWEAKEST: 'Meet our new mascot' -- 2,100 likes, 9% completion, 6 saves\n  Fix: the mascot reveal has no reason to save or rewatch; rebuild around a problem the viewer can solve, not a brand moment.",
       successCriteria: [
-        "Correctly re-ranks all 5 posts by save rate and completion rate, not likes",
+        "Uses saves and completion to evaluate the tutorial goal.",
         "Identifies the specific post where the like-based and signal-based rankings diverge",
         "Recommends a concrete content fix, not a generic 'post more' suggestion",
       ],
@@ -4808,44 +4808,44 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "55 minutes",
       timeMinutes: 55,
       objective:
-        "Using the lesson's consistency-builds-predictable-history mechanic, LinkedIn's -34% YoY organic reach decline, and its 15x comment-weighting, forecast 90-day cumulative reach for a B2B company page under three posting strategies (pre-event burst, sparse, steady 3x/week) and recommend one with numbers.",
+        "Compare 90-day cumulative reach estimates for a B2B company page under a pre-event burst, a sparse schedule, and steady posting. State the assumptions and recommend one using the scenario inputs.",
       companyId: "jyoti-cnc-automation",
       scenario:
         "You run organic social for Jyoti CNC Automation, the Rajkot-founded, NSE-listed CNC and precision-engineering manufacturer (JYOTICNC), ahead of a decision on next quarter's LinkedIn posting cadence.",
       brief:
-        "Model reach under 3 strategies using the lesson's first-60-minutes velocity mechanic and consistency-beats-volume principle, then recommend one with a projected number, not a vibe.",
+        "Estimate cumulative exposures under three schedules using explicit assumptions, then recommend one and explain the tradeoffs.",
       mode: "diagnostic",
       conceptsCovered: [
-        "Consistency beats volume for distribution",
-        "Early engagement velocity determines whether a post's initial test distribution expands",
+        "Model posting frequency and expected exposures",
+        "Compare engagement in matched observation windows",
       ],
       steps: [
         {
           stepId: "step-1-consistency-model",
-          concept: "Consistency beats volume for distribution",
+          concept: "Model posting frequency and expected exposures",
           lessonAnchor: "posting-consistency",
           theoryRecap:
-            "The lesson explains that predictable posting histories make the algorithm's engagement-probability estimates more accurate, so it distributes more willingly. Three posts/week every week beats seven one week and none the next.",
+            "This exercise uses fictional per-post multipliers for the three schedules. Vary them to see how the recommendation changes.",
           question:
-            "Strategy A posts 12x in the 2 weeks before a trade show then goes silent for 10 weeks. Strategy B posts 3x/week for all 12 weeks. Both total roughly the same post count. Which builds more reach?",
+            "Compare 12 posts concentrated before a trade show, six sparse posts, and 36 steady posts. Which plan produces more modeled exposures?",
           toolName: "Google Sheets",
-          where: "Build a 12-week grid with columns for posts/week and a 'history predictability' multiplier.",
+          where: "Build a 12-week grid with posting volume and assumed exposures per post.",
           procedure: [
             "List all 3 strategies across 12 weeks: burst, sparse (1x every 2 weeks), steady (3x/week)",
-            "Apply a 1.0x baseline reach-per-post multiplier to steady, 0.6x to burst (post-history reset after the silent gap), 0.75x to sparse",
-            "Sum total projected reach per strategy across 12 weeks using LinkedIn's current 5-7% organic reach-per-follower baseline",
-            "Flag which strategy the lesson's mechanic favors even before adding real numbers",
+            "For this simulation use 1.0x for steady, 0.6x for burst, and 0.75x for sparse.",
+            "Calculate projected exposures using a fictional baseline of 500 per post.",
+            "Vary the baseline and multipliers and note which inputs would change your choice.",
           ],
           outputSample:
             "12-WEEK REACH FORECAST (10,000 follower base)\n  Burst (12 posts, 2 weeks): 12 x 500 x 0.6 = 3,600 total reach\n  Sparse (6 posts, spread): 6 x 500 x 0.75 = 2,250 total reach\n  Steady (36 posts, 3x/week): 36 x 500 x 1.0 = 18,000 total reach",
-          healthy: "Steady posting projects the highest cumulative reach despite the lowest per-post ceiling.",
-          unhealthy: "Leadership approves a 12-post pre-show burst expecting it to outperform a quieter, steady cadence.",
+          healthy: "The learner states the assumed multipliers and distinguishes cumulative exposures from unique viewers.",
+          unhealthy: "The learner presents the example projection as a guarantee.",
           interpret:
-            "Total post count matters less than the shape of the posting history the algorithm has learned to predict.",
+            "Under the example inputs, the volume and per-post assumptions determine projected exposures.",
           soWhat: [
             {
               symptom: "Marketing wants to save posts for a pre-trade-show burst",
-              action: "Redistribute the same post budget into a steady 3x/week cadence instead",
+              action: "Compare the options with the same post budget as a sensitivity check.",
               effort: "30 min",
             },
           ],
@@ -4853,28 +4853,28 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-velocity-check",
-          concept: "Early engagement velocity determines whether a post's initial test distribution expands",
-          lessonAnchor: "the-first-60-minutes",
+          concept: "Compare engagement in matched observation windows",
+          lessonAnchor: "use-consistent-measurement-windows",
           theoryRecap:
-            "LinkedIn's initial test distribution is small; if engagement in the first 60 minutes is flat, the post rarely recovers. Comments carry 15x the weight of likes.",
+            "Use a fictional planning score that counts each comment as 15 likes. Treat this as an exercise input and compare it with actual reach, which the score cannot predict.",
           question:
-            "A steady-cadence post gets 40 likes and 0 comments in the first hour. A less-liked post gets 8 likes and 6 comments. Which one is more likely to expand past the test audience?",
+            "In the first hour, Post A has 40 likes and zero comments. Post B has eight likes and six comments. Which has the higher exercise score?",
           toolName: "Google Sheets",
           where: "Add a weighted-engagement column: comments x 15 + likes x 1.",
           procedure: [
-            "Compute weighted engagement score for both posts using the 15x comment multiplier",
+            "Compute the two scores using the exercise’s 15x comment multiplier",
             "Compare against a same-account historical median weighted score",
-            "Flag which post clears the expansion threshold",
+            "Record which score exceeds the account’s example median.",
           ],
           outputSample:
             "Post A: (0 comments x 15) + (40 likes x 1) = 40\nPost B: (6 comments x 15) + (8 likes x 1) = 98\n\nPost B clears the account's median weighted score (75); Post A does not.",
-          healthy: "The team seeds a question in the first comment on every steady post to manufacture early comment velocity.",
-          unhealthy: "The team judges the first-hour success of a post by like count alone and stops promoting a comment-rich but like-poor post.",
-          interpret: "A quieter-looking post with real comment threads is outperforming algorithmically, even if it looks weaker on a dashboard sorted by likes.",
+          healthy: "The team uses the same observation window and checks the actual reach available for each post.",
+          unhealthy: "The team changes cadence solely because one post exceeded the example score.",
+          interpret: "The example score reflects the exercise’s assumptions. Compare it with observed reach before drawing conclusions.",
           soWhat: [
             {
               symptom: "Weekly reporting sorts posts by like count",
-              action: "Re-sort the reporting view by the weighted comment-first score before making cadence decisions",
+              action: "Report the engagement measures with the same observation window and reach.",
               effort: "5 min",
             },
           ],
@@ -4894,12 +4894,12 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         paid: [],
       },
       deliverable:
-        "A 90-day (12-week) reach forecast comparing burst, sparse, and steady posting strategies, plus a first-60-minutes weighted-engagement scoring method, ending in a single cadence recommendation.",
+        "A 12-week forecast comparing three posting strategies plus a matched-window engagement comparison and a cadence recommendation.",
       sampleOutput:
-        "TBO Tek, LinkedIn Q3 cadence recommendation (excerpt)\n\nRECOMMENDATION: Steady 3x/week cadence\nProjected 12-week reach: 18,400 vs. 3,900 for a pre-conference burst\n\nFIRST-HOUR RULE: seed a question in comment #1 on every post; team replies to every comment within 60 minutes.",
+        "TBO Tek, LinkedIn cadence exercise\n\nRECOMMENDATION: Test the steady three-per-week schedule. It has the highest modeled cumulative exposures at 18,000. Compare observed reach and engagement over matched windows.",
       successCriteria: [
-        "Correctly applies a higher multiplier to steady posting than burst posting, tied to the lesson's mechanic",
-        "Computes a weighted engagement score using the 15x comment multiplier, not raw likes",
+        "Labels all forecast multipliers as hypothetical.",
+        "Uses the fictional comment multiplier consistently and explains why the score does not establish reach",
         "Delivers one clear cadence recommendation backed by the forecast numbers",
       ],
       portfolioReady: true,

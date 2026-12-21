@@ -3112,7 +3112,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Quantifying themes across interviews",
           lessonAnchor: "stage-3-analysis-and-synthesis",
           theoryRecap:
-            "A theme appearing in 40% of losses and 5% of wins is a priority signal. A theme appearing at similar rates in both wins and losses is noise, not a fix target.",
+            "Compare the share of losses mentioning a theme with the share of wins. Report counts and investigate a gap before attributing the outcome to it.",
           question:
             "Re-coded, 'implementation timeline concern' appears in 7 of 12 losses (58.3%) and 1 of 8 wins (12.5%). 'Sales rep responsiveness' appears in 3 of 12 losses (25%) and 2 of 8 wins (25%). Which one is the priority signal?",
           toolName: "Google Sheets",
@@ -6319,7 +6319,7 @@ export const PRODUCT_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Structuring a beta-to-paid conversion offer before the beta opens",
           lessonAnchor: "phase-5-convert-to-advocates",
           theoryRecap:
-            "Phase 5 argues the beta's end is a conversion moment, not a finish line; a time-limited early-adopter rate converts at roughly 30% when the offer is exclusive and the relationship is strong.",
+            "Phase 5 asks the team to explain the paid offer, then measure how many eligible testers buy in a defined observation window.",
           question:
             "TBO Tek's 60 beta partners finish the program in 6 weeks. What's the specific offer, deadline, and ask that turns them into paying API customers?",
           toolName: "Google Docs",

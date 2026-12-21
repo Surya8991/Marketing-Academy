@@ -52,7 +52,7 @@ If you find six more eligible orders through the payment feed, coverage rises to
 
 [Identity resolution](/learn/analytics/identity-resolution-single-customer-view) means deciding when two records belong to the same customer. A signed-in account ID can connect two visits, while an order ID tells you whether two purchase messages describe the same transaction.
 
-For approved advertising uses, [Google Enhanced Conversions](https://support.google.com/google-ads/answer/9888656) and Meta Conversions API can accept identifiers such as an email transformed with SHA-256. This one-way calculation produces a **hash** that a platform can compare with its own records.
+For approved advertising uses, [Google Enhanced Conversions](https://support.google.com/google-ads/answer/9888656) can accept identifiers such as an email transformed with SHA-256. This one-way calculation produces a hash that a platform can compare with its own records.
 
 A hash can still identify someone through a match. Check permission for that destination and purpose before sending it, and keep identifiers out of unrelated analytics fields.
 
@@ -84,7 +84,7 @@ Three methods answer different questions.
 
 - **Conversion reporting** tells you which observed purchases a platform attributed to ads under its rules.
 - **[Media mix modeling](/learn/analytics/mmm) (MMM)** estimates how changes in aggregate sales relate to spend, seasonality and other factors over time.
-- **Incrementality testing** compares outcomes in groups randomly assigned to receive a campaign or to be held out of it.
+- **Incrementality testing** can use random assignment to a group eligible for the campaign or a holdout. Compare those assigned groups even if some eligible people never see an ad.
 
 In a hypothetical test, 120 of 5,000 customers assigned to the campaign buy, compared with 100 of 5,000 held out. The difference is 2.4% minus 2.0%, or 0.4 percentage points. That suggests 20 additional purchases in the campaign group.
 
@@ -99,6 +99,20 @@ The observed difference can arise by chance. Check the uncertainty around your e
 Start with one outcome and reconcile a week of eligible records using the same time zone, order status and currency. Compare distinct order IDs before comparing revenue.
 
 If the IDs disagree, investigate event delivery and duplication. If the IDs match but channel totals differ, check [attribution](/learn/analytics/attribution) windows and reporting rules before touching the checkout code.
+
+## Frequently Asked Questions
+
+### How do I measure purchase tracking coverage?
+
+Count distinct eligible paid orders with a matching analytics purchase record, then divide by the total number of eligible paid orders.
+
+### What does server-side tagging change?
+
+It can validate and route approved fields from an event. A feed based on payment confirmations can capture eligible orders missed when a buyer closes the browser confirmation page.
+
+### What does a holdout test tell marketers?
+
+Comparing purchase rates in randomly assigned campaign and holdout groups estimates additional purchases, with uncertainty.
 
 <ResourceList resources={[
   { title: "Server-Side Analytics in 2026 and Beyond", url: "https://www.bounteous.com/insights/2026/03/02/server-side-analytics-2026-and-beyond/", type: "article", free: true, note: "Deep breakdown of server-side architecture decisions" },

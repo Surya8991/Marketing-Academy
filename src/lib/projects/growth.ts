@@ -5531,7 +5531,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-async-backlog",
           concept: "Scoring a backlog asynchronously before the meeting, not during it",
-          lessonAnchor: "why-cadence-beats-headcount",
+          lessonAnchor: "what-a-review-cadence-changes",
           theoryRecap:
             "The lesson's live-prioritization failure mode wastes meeting time on math one person could do alone; scoring happens before Monday's 10-minute confirmation, not during it.",
           question:
@@ -5839,7 +5839,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Sorting accounts into the three churn signal families",
           lessonAnchor: "the-three-signal-families",
           theoryRecap:
-            "The lesson splits churn risk into three signal families: usage-decline (product usage drops ~41% the quarter before cancellation, login-frequency decline gives ~60 days of lead time), support-ticket sentiment (a sentiment spike correlates with ~3x higher churn risk), and feature-adoption stalling (accounts using <30% of core features show ~80% first-year churn).",
+            "The lesson uses three signal families: changes in usage, support sentiment, and feature adoption. Validate the signals and lead times against the account’s own history.",
           question:
             "Of the 25 accounts in this export, which ones show 2 or more of the three signal families active at the same time, and which show only one?",
           toolName: "Google Sheets",

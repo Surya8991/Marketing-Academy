@@ -4,7 +4,7 @@ export const lessonMeta = {
   summary: "Master modern A/B testing platforms and the statistical rigor behind them.",
 };
 
-Most teams run A/B tests like they're rolling dice. A/B testing platforms have evolved far beyond simple traffic splitting, they now handle feature flags, multivariate experiments, holdout groups, and sequential testing. Understanding the landscape and how to use these tools properly separates teams that learn from data from teams that chase statistical noise.
+Experimentation platforms can help assign variants and check whether an experiment is running as planned. The measurement depends on how you define, deliver and log each assignment.
 
 ## Beyond A/B: What Modern Platforms Do
 
@@ -46,13 +46,27 @@ To limit false positives across this family of comparisons, [Bonferroni correcti
 
 ## Building an Experiment Backlog
 
-Running every idea that sounds good wastes testing capacity. Use ICE scoring (Impact × Confidence × Ease) or PIE scoring (Potential × Importance × Ease) to rank which tests matter. A test with 50% expected impact, high confidence from user research, and low implementation effort scores higher than a hunch about button colour.
+Use ICE scoring (Impact × Confidence × Ease) or PIE scoring (Potential × Importance × Ease) to compare experiment ideas. Define your scales first and record the evidence behind each score.
 
 Pair experimentation roadmaps with your product roadmap. Don't run experiments in isolation, frame them as part of a release cycle. This prevents the trap of running small tests forever while missing the big leverage points.
 
 ## From Tests to Culture
 
-A testing culture doesn't happen from having Optimizely. It happens when leadership treats the results as fact, when shipping decisions get debated using data, when failed tests get learned from instead of buried, and when teams celebrate 'we learned the baseline' as much as 'we won a 23% lift.' This requires buy-in at the org level: patience to collect proper sample sizes, willingness to kill winning-looking ideas if the data is weak, and celebrating the experiments that killed bad intuitions.
+A testing culture depends on how teams make decisions. Share the original hypothesis, the uncertainty in the estimate and what the next decision depends on. Keep inconclusive tests in the record alongside clear results.
+
+## Frequently Asked Questions
+
+### What is sample ratio mismatch?
+
+It is an observed split between experiment groups that is unlikely under the planned allocation. Check assignment and exposure logging before interpreting lift.
+
+### Can I stop an experiment as soon as it looks significant?
+
+Follow the stopping rule you planned. A sequential design can account for interim decisions when you need to look before the final sample.
+
+### How does Bonferroni correction handle multiple comparisons?
+
+Divide the overall significance level by the number of comparisons in the family. For 20 comparisons at 0.05 overall, use 0.0025 for each.
 
 <ResourceList resources={[
   { title: 'Optimizely Experimentation Platform', url: 'https://www.optimizely.com/', type: 'tool', free: false },

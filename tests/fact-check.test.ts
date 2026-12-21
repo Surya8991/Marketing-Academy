@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { parseFaq } from "@/lib/faq";
 
 const root = "docs/fact-check";
 const read = (file: string) => readFileSync(`${root}/${file}`, "utf8");
@@ -23,6 +24,22 @@ test("checked lessons have saved reports and the open queue excludes reported le
   assert.deepEqual(new Set(rows.filter(row => row[1] === "x").map(row => row[2])), reported);
 });
 
+test("Claude Blog reviews retain a body citation and complete FAQs before the resources", () => {
+  for (const file of batches) {
+    for (const [, key] of read(file).matchAll(lessonHeading)) {
+      const source = readFileSync(`src/content/${key}.mdx`, "utf8")
+        .replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, "")
+        .replace(/`[^`\n]*`/g, "");
+      const [body, resources, duplicate] = source.split(/<ResourceList\b/);
+      assert.ok(resources && duplicate === undefined, `${key} needs one ResourceList`);
+      assert.match(body, /(?:\]\(https?:\/\/|<InAction\b[^>]*\bsource=["']https?:\/\/)/, key);
+      const faq = parseFaq(body);
+      assert.ok(faq.length === 3 || faq.length === 4, `${key} has ${faq.length} complete FAQs`);
+      assert.equal(new Set(faq.map(item => item.q)).size, faq.length, `${key} repeats a question`);
+    }
+  }
+});
+
 // Structural checks only. A reviewer still needs to read the linked passage in context.
 for (const file of batches) {
   test(`${file} links scored claims to evidence and rejects low-tier sources`, () => {
@@ -34,10 +51,12 @@ for (const file of batches) {
     }
     const sections = report.split(lessonHeading);
     assert.ok(sections.length > 1, "missing lesson headings");
+    let claimCount = 0;
     const scores = new Map(Object.entries({ V: "1.0", P: "0.8", W: "0.4", N: "0.0", R: "0.0", U: "N/A" }));
     for (let i = 1; i < sections.length; i += 2) {
       const rows = sections[i + 1].split("## Evidence")[0].split(/\r?\n/).filter(line => /^\| \d/.test(line));
       assert.ok(rows.length, `no claims for ${sections[i]}`);
+      claimCount += rows.length;
       for (const row of rows) {
         const [, lines, claim, status, score, id, decision] = row.split("|").map(s => s.trim());
         assert.ok(/^[\d,]+$/.test(lines) && claim && decision && scores.has(status), row);
@@ -48,5 +67,7 @@ for (const file of batches) {
         if (tier >= 4) assert.equal(status, "R", row);
       }
     }
+    const declared = report.match(/^(\d+) claim groups\b/m);
+    if (declared) assert.equal(claimCount, Number(declared[1]), `${file} claim count`);
   });
 }

@@ -5513,15 +5513,15 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
               defect: "The Indonesia page (grab.com/id/) has no self-referencing hreflang tag pointing to itself",
               severity: "critical",
               whyItMatters:
-                "The lesson's key rule is that every tagged page must include tags pointing to ALL alternate versions, including itself. A missing self-reference breaks the reciprocity Google requires and puts the whole cluster at risk of being ignored.",
-              lessonRef: "How hreflang Tags Work: every tagged page must include tags pointing to ALL alternate versions (including itself)",
+                "Add the page itself to the set of locale links and check separately that every included alternate links back.",
+              lessonRef: "How hreflang Tags Work, including self-references and return links",
               owner: "developer",
             },
             {
-              defect: "The Thailand page uses 'in-TH' instead of 'th-TH' for its own language code",
+              defect: "The Thailand page labels the Indonesian URL /id/ as in-TH instead of id-ID.",
               severity: "critical",
               whyItMatters:
-                "'in' is not a valid ISO 639-1 language code (it's not a real code at all; Thai is 'th'). An invalid hreflang value is typically ignored entirely by Google, silently dropping this page from the cluster right before a promo.",
+                "This link points to the Indonesian version for Indonesia. Use id-ID for that target and keep th-TH for the Thai page itself.",
               lessonRef: "How hreflang Tags Work: language codes use ISO 639-1 format",
               owner: "developer",
             },
@@ -5595,8 +5595,8 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
         "The same three-page check applied to a different Southeast Asian superapp's rollout (illustrative, GoTo/Gojek): the homepage and two of three regional pages reciprocated correctly, but the third used 'jv-ID' (a real but wrong code for a Javanese-language page meant to target Indonesian more broadly) instead of 'id-ID', caught only by checking the code against the ISO 639-1 list directly.",
       successCriteria: [
         "Identifies the missing self-referencing tag on the Indonesia page as critical, not cosmetic",
-        "Catches 'in-TH' as an invalid ISO 639-1 code, not just 'a typo'",
-        "Flags the 2,847-page rollout gap as the single biggest risk in the whole review, bigger than either single-page defect",
+        "Matches id-ID to the Indonesian URL and th-TH to the Thai URL.",
+        "Checks which of the 2,847 untagged pages need locale links for the promotion.",
         "Does not flag the homepage's tag order or the canonical tag as defects",
       ],
       portfolioReady: true,
@@ -5609,20 +5609,20 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
       ],
       decision: {
         prompt:
-          "With 48 hours to launch, the homepage and both regional pages have hreflang issues, but a site crawl also shows only 1 of 2,848 total pages carries any hreflang tags at all. What's the single highest-priority fix before the go/no-go call?",
+          "The proposed regional templates contain two tagging errors. The live crawl shows 2,847 pages without annotations. How should you prioritize the next 48 hours?",
         options: [
-          { id: "a", label: "Fix the 'in-TH' invalid language code first, since an invalid code is silently ignored by Google", correct: false },
-          { id: "b", label: "Add the missing self-referencing tag to the Indonesia page first, since reciprocity is the most fundamental requirement", correct: false },
-          { id: "c", label: "Treat the 2,847-page rollout gap as the top priority, since the lesson calls partial rollouts worse than no hreflang at all, and the individual page defects don't matter if the rollout itself doesn't happen", correct: true },
+          { id: "a", label: "Change only the code on the Thai page and skip the crawl review", correct: false },
+          { id: "b", label: "Fix only the self-reference and assume all return links work", correct: false },
+          { id: "c", label: "Prioritize the promotional pages and fix each affected group of alternate URLs before release", correct: true },
           { id: "d", label: "Launch as planned and fix all three issues in a post-launch patch within the first week", correct: false },
         ],
         explanation:
-          "The individual defects (missing self-reference, invalid language code) matter, but they affect two pages. The 2,847-page rollout gap affects the entire site and is the exact pattern the lesson warns is worse than having no hreflang at all, since it sends conflicting signals rather than a clean absence of signals. Fixing the two-page defects without addressing rollout scope still leaves the site in the higher-risk partial-rollout state; launching as-is risks the estimated 20-30% international traffic hit the lesson describes.",
+          "Check the promotional pages and their regional equivalents first. The crawl count alone cannot establish traffic loss. Include a self-reference and reciprocal links within each selected group.",
       },
       professionalRecommendation: {
         priority: "High",
         text:
-          "Recommend holding the 48-hour launch, or narrowing it to only the pages with correct hreflang, until the rollout gap closes. Fix the Indonesia page's missing self-reference and the Thailand page's invalid 'in-TH' code as immediate two-page corrections, but treat the 2,847-page missing-hreflang gap as the primary go/no-go blocker, since a partial rollout risks the estimated 20-30% international traffic loss the lesson describes, worse than shipping with no hreflang at all.",
+          "Correct the Indonesian self-reference and the link from the Thai page to the Indonesian URL. Test the promotional URLs in both directions. Release complete groups first and schedule the other pages separately.",
       },
       commonMistakes: [
         { mistake: "Fixing the two visible page-level defects and declaring the audit done", explanation: "the 2,847-page rollout gap is the larger risk by far and is easy to miss if the review stops at the pages already reviewed by hand." },
@@ -7761,7 +7761,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           concept: "Machine-readable answer blocks in the first 100 words",
           lessonAnchor: "step-2-build-a-machine-readable-answer-block-at-the-top-of-every-page",
           theoryRecap:
-            "The lesson's Step 2 says 44% of citations come from the first 30% of a page, so a 40-80 word direct answer belongs in the first 100 words, followed by a comparison table or cited stats.",
+            "Step 2 puts a direct, scoped answer near the top of the page. Include a comparison table or sources when they help a reader check differences among plans or regions.",
           question:
             "Draft A opens with three paragraphs of GoTo's 2021 merger history before ever mentioning what GoPay is. Draft B opens with a 55-word direct answer to 'what is GoPay' followed by a feature table. Which is citation-ready, and what's the fix for the other?",
           toolName: "Google Sheets",

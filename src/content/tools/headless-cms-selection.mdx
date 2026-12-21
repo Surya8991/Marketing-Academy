@@ -12,8 +12,8 @@ A developer on your team says 'we should go headless.' You nod, but what does th
 
 - Headless means content is decoupled from presentation, stored as structured data and delivered via API to any frontend.
 - Marketing teams adopt headless CMS for omnichannel publishing (web, app, kiosk, voice) and faster developer velocity.
-- The 2026 market has consolidated around three names: Sanity, Contentful, and Strapi, per [Sanity's own 2026 landscape review](https://www.sanity.io/top-5-headless-cms-platforms-2026).
-- The real tradeoff is technical setup cost versus flexibility, self-hosting Strapi can shift $50K-$100K a year in engineering time onto your team.
+- Compare CMS options using your requirements for editing, delivery channels, and hosting.
+- Compare engineering and infrastructure time as well as subscription fees.
 - This is a companion to `content-marketing-tools.mdx`, which covers the content production stack, not the CMS architecture decision.
 
 ## What 'Headless' Actually Means
@@ -34,13 +34,11 @@ The word 'headless' refers to the missing 'head', the presentation layer. The CM
   where="Media and newsletter publishing operations across 13 owned brands"
   why="A $50M+ media business needed editorial and ad teams to publish newsletters, landing pages, and event content across every brand without routing each change through engineering."
   what="Moved content into Sanity's structured Content Lake with custom editorial studios, so editors and marketers publish independently while a small engineering team maintains schema-driven content models instead of one-off scripts."
-  benefit="New brand launches dropped from multiple weeks to under one week, and developer shipping speed increased 3x, while the company runs all 13 brands with just 6 engineers."
-  timeframe="Ongoing, as of 2025"
-  date="2025"
+  benefit="Sanity reports that six engineers support 13 brands using a shared content system."
   source="https://www.sanity.io/customers/morning-brew"
 />
 
-Two forces push marketing teams toward headless architecture. First, omnichannel publishing: the same product description needs to appear on a website, inside a mobile app, on a retail kiosk, and possibly read aloud by a voice assistant. A traditional CMS forces you to re-enter or duplicate that content per channel. A headless CMS lets one entry feed every channel through the same API.
+Two forces push marketing teams toward headless architecture. First, omnichannel publishing: the same product description needs to appear on a website, inside a mobile app, on a retail kiosk, and possibly read aloud by a voice assistant. Check whether your system can already reuse the fields you need across channels. A headless CMS lets one entry feed every channel through the same API.
 
 Second, developer velocity. Traditional CMS themes tightly couple content structure to a specific templating system, so a frontend redesign often means rebuilding content models too. Headless separates the two: engineering can rebuild the frontend in a new framework without touching the content that already exists, and marketers can restructure content fields without waiting on a full site rebuild.
 
@@ -52,19 +50,17 @@ Second, developer velocity. Traditional CMS themes tightly couple content struct
   where="Marketing website deployment pipeline, moved off a legacy custom-built CMS onto Contentful"
   why="Deployments took 20-30 minutes, full site builds took over 500 seconds, and marketers could not change copy, translations, or images without waiting on engineering."
   what="Rebuilt the marketing site on Contentful's managed headless platform, using its APIs and marketplace to let the marketing team self-serve content changes while engineering owned the frontend."
-  benefit="Deployments got 13x faster (20-30 minutes down to about 90 seconds) and time to market improved 5x, with average page build time dropping from roughly two weeks to about two days."
-  timeframe="Published April 2024"
-  date="2024-04"
+  benefit="Deployments got 13x faster (about 20 minutes down to about 90 seconds) and time to market improved 5x, with average page build time dropping from roughly two weeks to about two days."
   source="https://www.contentful.com/case-studies/intercom/"
 />
 
-**Contentful** is the safe managed choice with the deepest enterprise feature set: robust roles/permissions, a mature app marketplace, and strong SLAs. It is also the most rigid of the group and its Team plan runs around $300/month, according to [recent 2026 comparisons](https://www.sanity.io/top-5-headless-cms-platforms-2026).
+**Contentful.** The [plan page](https://www.contentful.com/pricing/) lists managed plans with role and API usage limits. Lite is listed at $300 per month.
 
-**Sanity** is the developer-experience pick, praised in 2026 reviews as the strongest structured-content tooling in the market, with real-time collaborative editing and a flexible query language. It charges by usage (API calls, bandwidth, seats) with a generous free tier, which suits growing content teams that don't yet know their exact scale.
+**Sanity.** Compare [Sanity’s plans](https://www.sanity.io/pricing) for editorial features, seats, and API usage.
 
-**Strapi** is open-source and self-hosted, giving a team full control of the infrastructure and no vendor lock-in. The tradeoff: [comparison guides note](https://gautamkhorana.com/guides/headless-cms-comparison/) it requires meaningful developer resources to operate, upgrade, and secure over time.
+**Strapi.** The [Strapi documentation](https://docs.strapi.io/cms/intro) describes an open-source headless CMS with an extensible admin panel. Compare self-hosting with [Strapi Cloud](https://strapi.io/pricing-cloud).
 
-**WordPress-as-headless** strips the frontend rendering out of a familiar WordPress backend while keeping the editorial team's existing workflows and plugin ecosystem. It works best when you already run WordPress and want incremental modernization rather than a [full platform switch](/learn/tools/marketing-tool-migration).
+**WordPress-as-headless.** Keep WordPress as an editorial backend and build a separate frontend that gets content through its API. Check which themes or plugins need alternate handling before a [platform switch](/learn/tools/marketing-tool-migration).
 
 <VerticalFlow
   title="Selecting a headless CMS"
@@ -95,7 +91,7 @@ Second, developer velocity. Traditional CMS themes tightly couple content struct
 
 Every headless CMS shifts work that a traditional CMS used to hide inside its templates onto your engineering team upfront: building the frontend, wiring the API calls, and maintaining the rendering layer. In exchange, you get a content model that isn't locked to one website's design.
 
-The hidden cost that catches marketers off guard is ongoing engineering time, not just initial setup. Running a self-hosted option reliably, upgrades, backups, monitoring, plugin compatibility, typically consumes 0.25 to 0.5 FTE per year. At a senior engineer's fully-loaded cost, [that is roughly $50K to $100K annually](https://www.sanity.io/top-5-headless-cms-platforms-2026), which can dwarf the price difference against a managed platform's subscription fee.
+Estimate setup and recurring work separately. For self-hosting, include upgrades, backups, and monitoring. In both cases include content migration, editorial workflows, and frontend hosting.
 
 <Callout type="warning">
 Do not advocate for a headless CMS based on which name is trending in developer circles. The content shape (how structured, how many channels, how much editorial flexibility needed) should drive the choice; the brand rarely should.
@@ -105,9 +101,23 @@ Do not advocate for a headless CMS based on which name is trending in developer 
 
 - Headless separates content storage from presentation, letting one content entry feed a website, app, and any future channel through an API.
 - Marketing teams adopt headless mainly for omnichannel publishing and faster, decoupled development cycles.
-- Contentful favors enterprise safety, Sanity favors developer/editor experience, Strapi favors full control at the cost of ongoing maintenance, and headless WordPress favors incremental change for existing sites.
-- Self-hosting can quietly cost $50K-$100K a year in engineering time, factor that in before comparing subscription prices alone.
+- Compare access controls, publishing workflows, API limits, and hosting responsibilities.
+- Include ongoing engineering and hosting costs in your comparisons.
 - Pair this decision with the production stack covered in `content-marketing-tools.mdx`, the CMS is where content lives, not how it gets written or distributed.
+
+## Frequently Asked Questions
+
+### What makes a CMS headless?
+
+It stores and manages content separately from the presentation layer. A frontend reads content through an API.
+
+### When can a team benefit from headless publishing?
+
+It can help when several channels need the same structured content and the team can support separate frontends.
+
+### What costs should you compare?
+
+Include plan fees, integration and frontend work, and any hosting, backup, and maintenance responsibilities your team owns.
 
 <ResourceList resources={[
   { title: "Top 5 Headless CMS Platforms for 2026 (Sanity)", url: "https://www.sanity.io/top-5-headless-cms-platforms-2026", type: "article", free: true },

@@ -9430,10 +9430,10 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "35 minutes",
       timeMinutes: 35,
       objective:
-        "Given a 14-day daily-spend export for a business-hours-only Google Search campaign, diagnose whether the account has drifted into the June 2026 30.4x monthly-cap pacing pattern, identify the exact day the trend broke from flat to accelerating, and recommend an alert-threshold fix instead of a panic budget cut.",
+        "Use a synthetic 14-day export for a Google Search campaign that excludes weekends. Check where spend starts to accelerate and compare monthly projected spend with the plan.",
       companyId: "warby-parker",
       scenario:
-        "You're the paid media analyst at Warby Parker, reviewing a Google Search campaign restricted to weekday business hours (9am-6pm) after the June 2026 pacing change rolled out across the account.",
+        "Consider a synthetic eyewear Search campaign that runs Monday to Friday and excludes Saturday and Sunday.",
       brief:
         "Read a daily-spend table, calculate the 7-day rolling average and projected monthly spend, and flag the day pacing broke from flat to accelerating relative to the 75%/90% alert thresholds.",
       mode: "diagnostic",
@@ -9445,9 +9445,9 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-detect-cap-drift",
           concept: "Diagnosing the June 2026 30.4x monthly-cap overspend pattern on a restricted ad schedule",
-          lessonAnchor: "why-pacing-matters-and-why-accelerated-delivery-is-mostly-gone",
+          lessonAnchor: "how-scheduled-campaigns-pace-in-google-ads",
           theoryRecap:
-            "Since June 1, 2026, Google paces scheduled campaigns toward a full monthly cap of 30.4x the daily budget, even when the ad schedule only allows a fraction of the week, so restricted-schedule accounts can see 2-3x higher effective daily spend on active days than planned.",
+            "The June 2026 change affects schedules that exclude entire days. Compare the spend forecast with the planned monthly total.",
           question:
             "With a $150 daily budget (monthly cap: $150 x 30.4 = $4,560), this 14-day export shows spend holding flat for the first 8 business days, then rising sharply. Which day did pacing break, and what's the projected monthly overage if it continues?",
           toolName: "Google Sheets",
@@ -9475,7 +9475,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Starting Aug 11, daily spend jumps roughly 90% and the projected-monthly figure blows past the cap toward $7,174, a 57% overshoot.",
           interpret:
-            "The break lines up with the restricted-schedule pacing behavior the lesson describes: with only 45 active hours a week, Google compresses more of the monthly target into those hours once its pacing curve recalculates mid-flight.",
+            "Weekend exclusions make the campaign eligible for the updated pacing rules. The export alone does not establish why spend accelerated.",
           soWhat: [
             {
               symptom: "Projected-monthly column exceeds the cap by more than 10%",
@@ -9514,7 +9514,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "No alert thresholds configured on a restricted-schedule campaign",
-              action: "Enable 75%/90% alerts in Campaign settings > Budget, and review the ad schedule itself before touching the daily budget number",
+              action: "Set internal reporting reminders and review the active schedule before editing the daily budget.",
               effort: "5 min",
             },
           ],
@@ -9556,7 +9556,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Make a sequence of live-feeling budget decisions across a simulated 14-day Meta Andromeda learning phase, distinguishing real underperformance from learning-phase noise, and scaling budget in the lesson's 20%-per-step, days-apart pattern instead of a single aggressive jump.",
+        "Use a synthetic 14-day Meta campaign to practice checking learning status, changing one setting and monitoring the result.",
       companyId: "mvmt-watches",
       scenario:
         "You manage paid social for MVMT, the DTC watch brand now owned by Movado Group, and just launched a new Meta prospecting campaign at $50/day.",
@@ -9566,7 +9566,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
       conceptsCovered: [
         "Distinguishing learning-phase noise from real underperformance",
         "Reading pacing trend against alert thresholds before deciding to scale",
-        "Spacing budget increases 3-4 days apart to preserve algorithmic learning while scaling",
+        "Recording and reviewing budget changes while monitoring delivery",
       ],
       stages: [
         {
@@ -9592,8 +9592,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Cut daily budget 30% to control spend while it's rough",
                 verdict: "costly",
                 outcome:
-                  "The 30% cut exceeds Meta's roughly 20% reset threshold. Andromeda discards the 12 accumulated events and restarts the learning clock, adding another 7-14 days before you get a real read.",
-                why: "Post-Andromeda, budget changes above roughly 20% in a single edit are treated as a new configuration and reset accumulated signal.",
+                  "In this simulation the ad set returns to learning after the cut. The initial purchase count was too small for a reliable estimate.",
+                why: "Whether a Meta budget edit is significant depends on its magnitude and campaign circumstances.",
                 lessonRef: "The Learning-Phase-Reset Risk, the Mistake That Costs You Twice",
                 nextStageId: "day9-still-rough",
               },
@@ -9646,7 +9646,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           label: "Day 9, learning phase nearly done",
           elapsed: "Day 9 of 14",
           concept: "Reading pacing trend against alert thresholds before deciding to scale",
-          lessonAnchor: "why-pacing-matters-and-why-accelerated-delivery-is-mostly-gone",
+          lessonAnchor: "how-scheduled-campaigns-pace-in-google-ads",
           situation:
             "CPA has settled to $38, close to target, with 52 of the roughly 50 needed events logged. The campaign is about to exit learning.",
           dashboard:
@@ -9664,8 +9664,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Increase daily budget 20%, then hold and watch for 3-4 days",
                 verdict: "optimal",
                 outcome:
-                  "The increase stays under the reset threshold. Performance holds through the remaining flight because Andromeda treats it as a minor adjustment, not a new configuration.",
-                why: "The lesson's safe-scaling pattern: increase in roughly 20% increments, wait 3-4 days between each step.",
+                  "In this simulation the campaign remains stable after the increase. Check the reported delivery status and conversion volume.",
+                why: "Change one setting and monitor the effects before making another change.",
                 lessonRef: "The Learning-Phase-Reset Risk, the Mistake That Costs You Twice",
                 nextStageId: "day13-scaling-check",
               },
@@ -9674,8 +9674,8 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Increase daily budget 60% now to capture more volume before the flight ends",
                 verdict: "costly",
                 outcome:
-                  "The 60% jump resets learning again with only 5 days left in the flight, the campaign never has time to re-exit before the flight ends.",
-                why: "Budget changes above roughly 20% in one edit risk a full learning-phase reset, and a 5-day window isn't enough runway to absorb another 7-14 day recovery.",
+                  "In this simulation the ad set returns to learning after the large change, reducing the time available to assess performance.",
+                why: "The short remaining flight leaves little time to evaluate the effect of a large change.",
                 lessonRef: "The Learning-Phase-Reset Risk, the Mistake That Costs You Twice",
                 nextStageId: "end",
               },
@@ -9686,7 +9686,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
           stageId: "day13-scaling-check",
           label: "Day 13, results holding after the first step",
           elapsed: "Day 13 of 14",
-          concept: "Spacing budget increases 3-4 days apart to preserve algorithmic learning while scaling",
+          concept: "Reviewing results before making another budget increase",
           lessonAnchor: "a-practical-mid-flight-optimization-checklist",
           situation:
             "It's been 4 days since the 20% bump and CPA is still at $37. It's tempting to bump again immediately since it's clearly working.",
@@ -9705,7 +9705,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 label: "Hold budget for the final day and plan the next 20% step for the start of the next flight",
                 verdict: "optimal",
                 outcome:
-                  "The campaign finishes the flight with stable, trustworthy CPA data, and the next flight starts already outside learning, ready for the next scaling step on schedule.",
+                  "In this simulation results stay stable through the end of the flight. Recheck delivery status before the next change.",
                 why: "The checklist calls for one lever at a time and spacing changes several days apart, not stacking another edit one day after the last.",
                 lessonRef: "A Practical Mid-Flight Optimization Checklist",
                 nextStageId: "end",
@@ -9716,7 +9716,7 @@ export const PAID_ADS_PROJECTS: Record<string, Project[]> = {
                 verdict: "acceptable",
                 outcome:
                   "This lands right at the edge of the lesson's 3-4 day spacing guidance rather than clearly inside it, so results are noisier than the previous step but don't trigger a full reset.",
-                why: "The 3-4 day spacing rule is a guideline for re-stabilization, not a hard reset trigger like the 20% single-edit size, but cutting it this close removes your margin for error.",
+                why: "With one day remaining there is little time to evaluate another change.",
                 lessonRef: "A Practical Mid-Flight Optimization Checklist",
                 nextStageId: "end",
               },

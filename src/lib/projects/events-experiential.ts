@@ -60,7 +60,7 @@ export const EVENTS_EXPERIENTIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Reading cost-per-lead as a stage-of-funnel signal, not a pure efficiency score",
           lessonAnchor: "the-four-event-types",
           theoryRecap:
-            "The lesson notes trade shows return roughly $20.98 per $1 spent at $112 cost per lead, but also that owned events trade reach for depth, and experiential trades lead volume for brand memory.",
+            "The lesson compares event formats by what you need to achieve: owned meetings with customers, access to an industry audience, discussions with named accounts, or an experiential encounter.",
           question:
             "The CMO points out that trade-show cost-per-lead ($112) beats the owned event's cost-per-attendee ($850) by a wide margin, and asks why that alone doesn't settle the allocation debate. What's the answer?",
           toolName: "Google Sheets",

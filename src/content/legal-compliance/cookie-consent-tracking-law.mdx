@@ -14,11 +14,13 @@ Most marketers think "we added a cookie banner" means "we are compliant." That i
 
 For advertising trackers in the EU, plan for specific, informed consent before a tag stores or reads information on a device. National implementations of ePrivacy rules and the purpose of the tracker determine whether an exemption applies.
 
-In September 2025, France’s CNIL [fined SHEIN €150 million over cookie practices](https://www.cnil.fr/en/cookies-placed-without-consent-shein-fined-150-million-euros-cnil). Its [€325 million Google decision](https://www.cnil.fr/en/cookies-and-advertisements-inserted-between-emails-google-fined-325-million-euros-cnil) also covered ads inserted into Gmail inboxes without consent.
+On September 1, 2025, France’s CNIL [imposed a €150 million fine on SHEIN’s Irish subsidiary](https://www.cnil.fr/en/cookies-placed-without-consent-shein-fined-150-million-euros-cnil) for cookie violations. Its [€325 million Google decision](https://www.cnil.fr/en/cookies-and-advertisements-inserted-between-emails-google-fined-325-million-euros-cnil) also covered ads inserted into Gmail inboxes without consent.
+
+The CNIL [closed the related Google injunction in September 2026](https://www.cnil.fr/en/closure-injunction-google) after assessing the companies’ response to the order.
 
 ## What Counts as a Cookie, Legally
 
-The law does not actually say "cookie." It covers any technology that stores or accesses information on a user's device: cookies, but also local storage, pixels, SDKs, and device fingerprinting.
+Storage and access rules can apply to multiple technologies, including cookies, local storage, tracking pixels, SDKs and fingerprinting, depending on what they do.
 
 Cookies split into two categories that matter for consent:
 
@@ -36,7 +38,7 @@ This distinction matters for both compliance and for how much longer these cooki
 Check the purpose of each third-party script and whether a recipient reuses data. Browser restrictions alone cannot tell you whether your implementation respects the user’s choices.
 
 <Callout type="info">
-For example, [the UK ICO’s guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/) describes a statistical purposes exception with conditions including clear information and a simple way to object. Check those conditions before relying on it.
+For example, [the UK ICO’s guidance](https://cy.ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/) describes a statistical purposes exception with conditions including clear information and a simple way to object. Check those conditions before relying on it.
 </Callout>
 
 ## Consent Management Platforms, What They Actually Do
@@ -53,7 +55,7 @@ Test a fresh visit, rejection, partial acceptance and withdrawal. Compare the ne
 
 ## Designing a Banner That Actually Holds Up
 
-Regulators have been explicit about which banner designs constitute manipulative "dark patterns." A defensible banner needs:
+Use this banner design checklist and verify the local requirements and exceptions before launch.
 
 - **Reject as easy as accept.** A one-click "Reject all" next to "Accept all," not buried two menus deep.
 - **No pre-ticked boxes.** Every non-essential category starts unchecked.
@@ -90,13 +92,27 @@ Get this flow right and the rest of your compliance program has a solid foundati
 
 ## What This Means for Your Analytics and Ad Stack
 
-Every marketing tool you rely on, GA4, Meta Pixel, LinkedIn Insight Tag, HubSpot forms, sits behind this consent gate now. If your CMP is misconfigured, your attribution data is not just legally risky, it is also quietly wrong, because it is missing everyone who rejected tracking but still converted.
+Check which purposes each tag serves and which permissions it needs. For example, advertising tags and a form submission may serve different purposes and have different requirements.
 
 That gap is a real business cost, not just a legal one. Treat consent-rate and category-level opt-in data as a KPI your analytics team watches, the same way you'd watch bounce rate.
 
 Getting consent right protects the company and gives you cleaner data to work with, which is a rare case where compliance and marketing incentives actually point the same direction.
 
 If your site uses Google tags, check [how Consent Mode changes tag behavior](/learn/analytics/consent-mode) after each choice in the banner.
+
+## Frequently Asked Questions
+
+### Does adding a banner make my site compliant?
+
+Check whether each technology is configured to follow the applicable rules and choices. Test a fresh visit, rejection, partial acceptance and withdrawal.
+
+### Can UK statistical analytics qualify for an exception?
+
+Certain uses can qualify if the sole purpose meets the statistical exception and the provider meets its conditions, including clear information and a simple way to object.
+
+### What should I validate after a person changes their choice?
+
+Compare recorded preferences with browser requests and the downstream destinations that received data. Retest after changing tag or banner configuration.
 
 <ResourceList resources={[
   { title: "GDPR Cookie Consent Requirements for 2025", url: "https://secureprivacy.ai/blog/gdpr-cookie-consent-requirements-2025", type: "article", free: true },

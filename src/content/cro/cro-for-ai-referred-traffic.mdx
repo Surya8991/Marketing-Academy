@@ -11,8 +11,8 @@ A visitor from Google skimmed five blue links before clicking yours. A visitor f
 ## Quick Summary
 
 - AI-referred visitors convert differently than organic search visitors, and in 2026 the direction flipped from worse to meaningfully better.
-- Adobe's Q1 2026 data (1 trillion+ visits, 130+ North American retailers) found AI-driven traffic converting 42% better than non-AI traffic in March 2026, versus 38% *worse* in March 2025.
-- Most AI referral traffic is invisible to standard analytics: one 446,000-session analysis found 70.6% of AI-driven visits arrived with no referrer header, misclassified as "Direct."
+- In [Adobe’s March 2026 U.S. retail data](https://business.adobe.com/resources/sdk/.2026-q2-ai-traffic-report/q2-2026-adi-ai-sourced-traffic-insights.pdf#page=8), AI-referred visits converted at a 42% higher rate than non-AI visits in that month.
+- Analytics can only identify referrals where the source information is available.
 - These visitors did less pre-click evaluation, so your landing page carries the entire trust-building job that a search results page used to share with you.
 - The fix is not a new funnel, it is matching page content to what the AI likely already told the visitor, then front-loading trust signals that used to arrive earlier in the journey.
 
@@ -22,7 +22,7 @@ A Google searcher pre-qualifies themselves against a page of snippets, [star rat
 
 An AI-referred visitor skipped that step. ChatGPT or Perplexity synthesized an answer, cited your page as a source, and the visitor clicked to confirm or go deeper, not to shop around.
 
-That changes the intent profile. [Shopify's May 2026 commerce data](https://www.digitalapplied.com/blog/ai-traffic-converts-42-percent-better-2026-channel-strategy) found AI sessions converting at nearly 50% higher rates than organic search on product pages, with a 14% higher average order value. Adobe's parallel analysis found AI traffic spending 48% more time on-site and viewing 13% more pages per visit than non-AI traffic.
+Treat observed conversion differences as specific to the sample and time period. Compare your own landing pages and offers before generalizing to your visitors.
 
 Higher intent, less brand familiarity, and almost zero pre-click comparison shopping. Your landing page is now doing the job two channels used to split between them.
 
@@ -85,7 +85,7 @@ Every step traditional search visitors did before clicking, an AI-referred visit
 Before you optimize for a segment, confirm you can actually see it. Most teams cannot, yet.
 
 <Callout type="warning">
-An analysis of 446,000 website visits found 70.6% of AI-driven traffic arrived with no referrer header at all, landing in GA4 as "Direct" rather than "Referral." Google also does not separately report AI Overviews or AI Mode clicks, they are bundled into standard "google / organic," with no built-in way to isolate them. Any AI-referral conversion rate you calculate from raw GA4 channel groupings is very likely undercounting AI traffic, not showing you the true segment. Treat "AI referral" numbers in your own dashboard as a floor, not the full picture, until you build a proxy segment (new visitors landing directly on deep content pages with above-average engagement is one common heuristic) or add server-side UTM capture for known AI referrers.
+Some visits arrive without a usable referrer, and direct traffic cannot identify which of them came from an AI assistant. Google [added clicks and CTR to Search Console’s generative AI reports in December 2026](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights). Use those reports for Google’s Search features and use observed referral sources when examining traffic from external assistants.
 </Callout>
 
 Two things you can do this quarter without waiting for a perfect attribution fix: tag your GA4 channel groupings to catch known AI referrer strings (chat.openai.com, perplexity.ai, copilot.microsoft.com) before they fall into "Direct," and run a manual audit comparing conversion rate on pages your AI-citation-tracking tool flags as frequently cited versus pages it does not.
@@ -96,7 +96,21 @@ Two things you can do this quarter without waiting for a perfect attribution fix
 - Landing pages need to match the compressed answer the AI likely gave, lead with the specific claim it probably cited, and immediately answer the follow-up question the summary left out.
 - Trust has to be established in the first screen since there is no search-results warm-up phase; lead with proof, not brand adjectives.
 - Test on real in-app browsers (ChatGPT app, Perplexity app), not just standard mobile emulators.
-- Most AI referral traffic is currently misattributed as "Direct" in GA4; treat your own AI-referral numbers as an undercount until you build referrer-catching rules or a behavioral proxy segment.
+- Analytics can only identify referrals where the source information is available.
+
+## Frequently Asked Questions
+
+### Do AI referrals always convert better?
+
+Adobe observed higher relative conversion in its March 2026 retail data. Compare your own traffic under similar conditions before using that result as a benchmark.
+
+### Can direct traffic identify AI referrals?
+
+A direct visit gives no reliable evidence of an AI source. Keep it separate from explicitly identified referrals.
+
+### Can Search Console report clicks from Google’s AI features?
+
+Google added clicks and CTR to its generative AI performance reports in December 2026. Those reports cover Google’s features.
 
 <ResourceList resources={[
   { title: "AI Shoppers Now Convert 42% Better Than Google Traffic (Digital Applied, citing Adobe Q1 2026 data)", url: "https://www.digitalapplied.com/blog/ai-traffic-converts-42-percent-better-2026-channel-strategy", type: "article", free: true },

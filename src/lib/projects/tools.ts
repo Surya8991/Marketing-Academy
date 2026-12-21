@@ -658,10 +658,10 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Given Freshworks' real channel count, headcount, and workflow needs, build a cost and feature comparison to decide between Hootsuite and Buffer.",
+        "Given a hypothetical social team's headcount, channel count, and workflow needs, compare Hootsuite and Buffer.",
       companyId: "freshworks",
       scenario:
-        "You're the marketing ops lead at Freshworks. Your social team just grew from 2 to 4 people and now runs 8 channels across 3 product lines. Leadership wants a scheduling tool decision by Friday.",
+        "Imagine a Freshworks social team that grew from two to four people and now runs eight channels across three product lines. Leadership needs a scheduling tool decision.",
       brief:
         "Compare the two tools on pricing model, not just headline price, then match the feature list to what the team actually needs.",
       mode: "diagnostic",
@@ -675,23 +675,23 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Per-user vs per-channel pricing model",
           lessonAnchor: "hootsuite-pricing-2026",
           theoryRecap:
-            "The lesson's Hootsuite pricing section warns that Hootsuite bills per user, not per channel, so a 5-person team can cost $500+ per month even on modest plans.",
+            "The lesson compares channel-based and seat-based pricing. Use the same currency and billing period, and check that the plans support the required accounts and approvals.",
           question:
-            "Freshworks' team is 4 people managing 8 channels. Hootsuite's Team plan caps at 3 users, so you'd need an Enterprise quote; Buffer's Team plan is $12/channel with unlimited users. Which pricing model actually favors this team, and why?",
+            "Model a four-person team with eight channels. Assume Buffer costs $10 per channel per month, with all four seats included, and a qualifying Hootsuite plan costs $80 per seat per month. These are exercise inputs, not vendor quotes.",
           toolName: "Google Sheets",
-          where: "New sheet, two columns: Hootsuite Enterprise quote vs Buffer Team monthly cost",
+          where: "Spreadsheet comparing hypothetical monthly costs for Hootsuite and Buffer.",
           procedure: [
             "List headcount (4) and channel count (8) in two cells",
-            "Buffer: multiply 8 channels x $12 = $96/month regardless of headcount",
-            "Hootsuite: note the 3-user cap on Team ($249/mo), so 4 users forces an Enterprise quote, request one and log the number when it arrives",
-            "Recompute both totals if the team grows to 6 people, same 8 channels",
+            "Buffer: multiply eight channels by the assumed $10 per channel to get $80 per month.",
+            "Hootsuite: multiply four seats by the assumed $80 per seat to get $320 per month.",
+            "Recompute costs at six seats and eight channels: Buffer remains $80 and Hootsuite becomes $480.",
           ],
           outputSample:
-            "Freshworks tool cost model\n\n            4 people / 8 ch     6 people / 8 ch\nBuffer      $96/mo              $96/mo (unlimited users)\nHootsuite   Enterprise quote     Enterprise quote (still over the 3-user Team cap)\n            (sales says $620/mo)  (sales says $620/mo, same tier)",
+            "Hypothetical cost model\n\n4 people / 8 channels: Buffer $80/mo, Hootsuite $320/mo\n6 people / 8 channels: Buffer $80/mo, Hootsuite $480/mo\nAssumes $10 per Buffer channel and $80 per Hootsuite seat, with the needed workflow available in each plan.",
           healthy:
-            "The team recognizes Buffer's cost is flat as headcount grows because it bills per channel, while Hootsuite's per-user model means every new hire is a phone call to sales.",
+            "The team sees how costs change under the assumed per-seat and per-channel rates. It checks actual billing terms before signing.",
           unhealthy:
-            "Comparing only Hootsuite Professional's $99/month sticker price to Buffer without noticing Professional is a single-user plan that can't actually serve a 4-person team.",
+            "Comparing advertised rates without matching the billing periods, currencies, seats, channel limits, and approval features.",
           interpret:
             "The published sticker price on the pricing page isn't the price your team will actually pay. Model the real headcount and channel count before comparing numbers.",
           soWhat: [
@@ -708,21 +708,21 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Matching feature checklist to team workflow needs",
           lessonAnchor: "who-should-use-what",
           theoryRecap:
-            "The lesson's 'Who Should Use What' section splits the decision by need: approval workflows and social listening point to Hootsuite, simplicity and organic-only content point to Buffer.",
+            "The lesson recommends checking each plan for approvals, social listening, and ad management instead of assuming every feature is included.",
           question:
             "Freshworks needs an approval step (an intern drafts, a manager approves before anything goes live) but has no paid ad spend and no requirement to monitor brand mentions. Which tool's feature list actually matches that?",
           toolName: "Google Sheets",
           where: "Same sheet, new tab: feature checklist with a Yes/No column per tool",
           procedure: [
             "List Freshworks' 3 real requirements: approval routing, no ad management needed, no social listening needed",
-            "Mark Hootsuite Yes/No(unneeded)/Yes(unneeded) and Buffer Yes(Team plan)/No/No against each",
-            "Cross out the two Hootsuite features (ad management, social listening) this team would pay for but never use",
-            "Circle the one feature that actually decides it: does Buffer Team's collaboration cover approval routing, or does it need Hootsuite's more granular permissions?",
+            "Check both vendors' plan grids and record which plan supports the required approvals. Mark listening and ads as out of scope in this scenario.",
+            "Test a draft and approval before selecting a plan. Check whether it can prevent an unapproved post from being published.",
+            "Circle the plan that covers the actual workflow and has the lowest comparable cost.",
           ],
           outputSample:
-            "Freshworks feature match\n\nApproval routing     Buffer Team: shared drafts, no formal approval gate\n                     Hootsuite Team: role-based approval before publish -- MATCH\nAd management        Not needed by either -- irrelevant to this decision\nSocial listening      Not needed -- irrelevant to this decision",
+            "Hypothetical feature match\n\nApproval routing: Buffer Team lists content approvals; Hootsuite Advanced lists team review and approval. Verify both against the exact workflow.\nAd management and listening: out of scope for this exercise.",
           healthy:
-            "The team pays for Hootsuite's approval routing specifically, because it's the one feature this team will actually use every week, not because Hootsuite has more features overall.",
+            "The team verifies the approval rule in a trial and selects the plan that meets its workflow at the lowest comparable cost.",
           unhealthy:
             "Choosing Hootsuite because it 'has more features' without checking whether Freshworks needs any of the features Buffer lacks.",
           interpret:
@@ -757,7 +757,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Hootsuite",
-            role: "The enterprise-tier candidate being priced for a 4-person, 8-channel team",
+            role: "Compare a plan that meets the assumed four-person, eight-channel workflow.",
             why: "Professional/Team plans cap at 3 users, so a real quote here means calling sales",
             required: false,
             lastVerified: "2026-08",
@@ -769,63 +769,63 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A one-page recommendation memo for Freshworks leadership: recommended tool, monthly cost at current and projected headcount, and the single feature that decided it.",
       sampleOutput:
-        "Nykaa social team, tool recommendation memo (excerpt)\n\nRecommendation: Buffer Team, $12/channel\nCurrent cost: 6 channels x $12 = $72/month, unlimited users\nDeciding factor: Nykaa's team has no ad-management or listening need this quarter; Buffer's flat per-channel cost beats Hootsuite's per-user model as the team scales from 3 to 6 marketers.",
+        "Hypothetical social scheduling memo\n\nSix channels under the assumed $10 per-channel rate cost $60/month. Six seats at the assumed $80 per-seat rate cost $480/month. Check which vendor plans satisfy the approval and channel requirements before buying.",
       successCriteria: [
         "Cost model correctly reflects per-user vs per-channel billing at the team's real headcount and channel count",
         "Recommendation is tied to a specific matched feature, not a general 'has more features' claim",
       ],
       portfolioReady: true,
       stretch:
-        "Re-run the model assuming Freshworks doubles to 16 channels next year, at what channel count does Hootsuite's Enterprise quote become cheaper than Buffer's linear per-channel cost?",
+        "At fixed four-seat headcount, the assumed Hootsuite cost is $320/month. Find the number of channels where the assumed Buffer rate of $10/channel reaches that amount. Check actual channel limits before using the result.",
     },
     {
       id: "buffer-hootsuite-scaling-forecast",
       tier: "mini",
       archetype: "forecast",
-      title: "The Scaling Forecast: When Nykaa Outgrows Buffer",
+      title: "The Scaling Forecast: A Social Team Adds Channels",
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Given Nykaa's 12-month channel growth plan, forecast the cost and feature point at which Buffer's per-channel model gets more expensive than Hootsuite's flat team tiers, and the point at which Hootsuite's features become necessary.",
+        "Build a hypothetical forecast at three channel counts, then compare the cost decision with the decision about required features.",
       companyId: "nykaa",
       scenario:
-        "Nykaa's beauty brand social team runs 5 channels today and plans to launch channels for each new sub-brand and market, projected to reach 15 channels within 12 months, plus a paid social ads push starting month 6.",
+        "Imagine a Nykaa social team of four people with five channels today, planning for 15 channels within a year and a paid social launch in month six.",
       brief:
-        "Forecast cost at 5, 10, and 15 channels for both tools, then flag the month the team's needs (paid ads) outgrow Buffer's feature set entirely.",
+        "Forecast cost at 5, 10, and 15 channels and flag the paid ads need separately from the cost comparison.",
       mode: "calibration",
       conceptsCovered: [
-        "Volume discount thresholds in per-channel pricing",
+        "Modeling channel and seat costs",
         "Feature growth trigger: paid ad management",
       ],
       steps: [
         {
           stepId: "step-1-volume-discount-forecast",
-          concept: "Volume discount thresholds in per-channel pricing",
+          concept: "Modeling channel and seat costs",
           lessonAnchor: "buffer-pricing-2026",
           theoryRecap:
-            "The lesson's Buffer pricing section notes volume discounts apply above 10 channels, as low as $1-4/channel for large accounts, so the flat $12/channel rate does not hold forever.",
+            "Assume a qualifying plan costs $10/month per Buffer channel and $80/month per Hootsuite seat. Apply the same rates and four seats in each row. Use these inputs for illustration only.",
           question:
-            "At 5, 10, and 15 channels, what does Nykaa actually pay Buffer's Team plan, and does the volume discount kick in before or after Nykaa's 12-month target?",
+            "How do the monthly costs compare at 5, 10, and 15 channels for a four-person team under the stated assumptions?",
           toolName: "Google Sheets",
           where: "New sheet, one row per channel milestone (5, 10, 15)",
           procedure: [
-            "Row 1: 5 channels x $12 = $60/month, no discount yet",
-            "Row 2: 10 channels, the volume-discount threshold, flag this row",
-            "Row 3: 15 channels, estimate using the lesson's stated $1-4/channel range for large accounts, so cost could land between $105-180/month above the 10-channel base",
-            "Compare the 15-channel Buffer estimate to Hootsuite Team's flat $249/month (3 users, 20 accounts) to see which is cheaper at Nykaa's ceiling",
+            "At five channels: Buffer $50/month; Hootsuite $320/month for four seats.",
+            "At ten channels: Buffer $100/month; Hootsuite $320/month if the plan covers all ten channels.",
+            "At fifteen channels: Buffer $150/month; Hootsuite $320/month if the plan covers all fifteen channels.",
+            "Check channel and approval limits in actual plans and note whether they would change the comparison.",
           ],
           outputSample:
-            "Nykaa Buffer cost forecast\n\n5 channels   $60/month   (no discount)\n10 channels  ~$90-120/month  (volume discount threshold)\n15 channels  ~$105-180/month (estimated, large-account rate)\nHootsuite Team flat rate: $249/month regardless of channel count up to 20",
+            "Hypothetical monthly cost forecast\n5 channels: Buffer $50, Hootsuite $320\n10 channels: Buffer $100, Hootsuite $320\n15 channels: Buffer $150, Hootsuite $320\nRates in this exercise assume the comparison plan has enough seats and channels.",
           healthy:
-            "The team catches that Buffer likely stays cheaper than Hootsuite Team even at 15 channels once the volume discount applies, so cost alone doesn't force a switch.",
+            "Under the exercise assumptions Buffer costs less across all three milestones. The team still tests the new ads requirement independently.",
           unhealthy:
-            "Assuming Buffer's cost scales linearly at $12/channel all the way to 15 channels and overstating the case for switching to Hootsuite on cost grounds alone.",
+            "Treating exercise rates or caps as vendor quotes, or changing the chosen plan without recalculating the estimate.",
           interpret:
-            "A pricing forecast has to account for the discount tier the lesson actually states, a flat per-unit rate rarely holds at scale.",
+            "Check the current plan terms at each channel milestone before acting on a forecast.",
           soWhat: [
             {
-              symptom: "A 'we'll outgrow this tool' argument only checks the sticker rate, not the discount tier",
-              action: "Re-price every growth milestone against the vendor's actual published discount structure before forecasting a switch",
+              symptom: "The forecast omits the assumptions or plan requirements.",
+              action: "Repeat the comparison using actual quotes and compatible plans once the scope is known.",
               effort: "30 min",
             },
           ],
@@ -890,9 +890,9 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       deliverable:
         "A 12-month forecast memo: cost at 5/10/15 channels for both tools, plus the month-6 feature trigger flagged separately from the cost trigger.",
       sampleOutput:
-        "Freshworks social team, scaling forecast (excerpt)\n\nCost forecast: Buffer stays cheaper than Hootsuite Team through 8 channels even without a volume discount\nFeature trigger: Freshworks has no paid-ads plan this year, so the ad-management gap never applies -- stay on Buffer",
+        "Hypothetical forecast conclusion\nUnder the exercise assumptions Buffer costs less through 15 channels. At month six, test a dedicated ad workflow alongside Buffer and compare it with a plan that includes integrated ad management.",
       successCriteria: [
-        "Cost forecast correctly applies the lesson's stated volume-discount range instead of a flat linear rate",
+        "Channel and seat calculations match the stated assumptions, and plan limits are verified separately.",
         "Feature-need trigger (paid ads) is identified and evaluated separately from the cost trigger",
       ],
       portfolioReady: true,
@@ -7264,23 +7264,23 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           concept: "Calculating the hidden engineering cost of self-hosting",
           lessonAnchor: "the-real-tradeoff-setup-cost-vs-flexibility",
           theoryRecap:
-            "The lesson states that running a self-hosted option reliably (upgrades, backups, monitoring, plugin compatibility) typically consumes 0.25 to 0.5 FTE per year, which at a senior engineer's fully-loaded cost runs roughly $50K-$100K annually, often dwarfing a managed platform's subscription price.",
+            "The lesson recommends including recurring engineering, hosting, and maintenance alongside subscription fees.",
           question:
-            "Five-Star's senior engineers are fully loaded at ₹42L (~$50K) per year. Strapi self-hosting is estimated at 0.35 FTE. Contentful's Team plan runs ~$300/month. Which is actually cheaper on paper?",
+            "Assume self-hosting needs 0.35 of a $50,000 loaded engineer year plus $2,400 in infrastructure. Assume Contentful Lite costs $300/month plus $5,000 in annual engineering work. What are the illustrative annual totals?",
           toolName: "Google Sheets",
           where: "A simple two-row cost comparison spreadsheet.",
           procedure: [
-            "Row 1: Strapi annual cost = 0.35 FTE x $50,000 fully-loaded engineer cost = $17,500/year in engineering time alone.",
-            "Row 2: Contentful annual cost = $300/month x 12 = $3,600/year in subscription fees.",
-            "Compare the two totals directly, ignoring which option 'feels' more in-house or more modern.",
+            "Self-hosting: 0.35 × $50,000 = $17,500 in labor; add $2,400 in infrastructure for $19,900.",
+            "Managed: $300 × 12 = $3,600 in subscriptions; add $5,000 in labor for $8,600.",
+            "Under the example assumptions the difference is $11,300 per year. Check which assumptions are most likely to change.",
             "Flag any qualitative factor (vendor lock-in, data residency, customization ceiling) as a separate line, not folded into the dollar comparison.",
           ],
           outputSample:
-            "SELF-HOSTING COST AUDIT (Five-Star Business Finance)\n\nOption           Annual $ cost         Notes\nStrapi (self-host)  $17,500          0.35 FTE at $50K fully-loaded engineer cost\nContentful (Team)   $3,600           $300/month subscription, no engineering FTE required\n\nDelta: Strapi costs ~$13,900/year more once engineering time is priced in, despite having no subscription fee.",
+            "HYPOTHETICAL COST AUDIT\n\nSelf-hosted: $17,500 engineering + $2,400 infrastructure = $19,900/year\nManaged: $3,600 subscription + $5,000 engineering = $8,600/year\nDifference: $11,300/year under these assumptions. Costs are illustrative, not a quote.",
           healthy:
-            "The audit prices engineering time explicitly, so 'free and open-source' gets compared on the same basis as a subscription.",
+            "The audit prices labor and hosting for both options and flags any non-cost requirements separately.",
           unhealthy:
-            "Comparing Strapi's $0 license fee directly against Contentful's $300/month without ever pricing the engineering time Strapi requires.",
+            "Treating the self-hosted license or the managed subscription as the full cost of running the system.",
           interpret:
             "'Self-hosted' is not free, it is a cost that moved from a subscription line to a headcount line, and headcount lines are usually larger.",
           soWhat: [

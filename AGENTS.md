@@ -1099,3 +1099,5 @@ When a project asks learners to forecast revenue, trace the conversion rate back
 
 For the December queue, save the evidence before ticking a lesson. Run `node --import tsx --test tests/fact-check.test.ts` to check the queue against saved reports and validate the Claude Blog evidence tables. The test cannot tell whether the cited passage supports the claim. Read it in context.
 
+When replacing a weak example, preserve the opening `<ResourceList` tag and at least one reader-visible source supporting the revised lesson. Check for three or four complete, distinct FAQ questions before the resources. The report test checks these conditions and the declared claim count. Compile the MDX and verify the rendered anchors separately. When renaming a heading, update every matching project step for that lesson.
+

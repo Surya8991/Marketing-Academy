@@ -26,7 +26,7 @@ A contact may update an email preference in seconds, while the change takes hour
 
 ## The Four Pillars of Marketing Data Governance
 
-Strong governance rests on four pillars. Weak governance in even one pillar breaks the entire system.
+Use these four areas as a checklist and prioritize the failures that could affect a decision or a customer.
 
 ### Pillar 1: Data Quality
 
@@ -56,7 +56,7 @@ Who can see what? Who can edit what?
 
 A junior analyst should see campaign performance but not customer contact details. A sales rep should see their own customer data but not competitors' strategies. A contractor should see anonymized aggregate numbers but not individual customer records.
 
-Plan retention separately for each purpose. [Google Analytics offers 2- and 14-month settings for user-level data](https://support.google.com/analytics/answer/7667196), but choosing a setting does not set the retention policy for separate exports or other systems.
+Plan retention separately for each purpose. [Google Analytics lists 2- and 14-month settings for user-level data](https://support.google.com/analytics/answer/7667196), with shorter limits for some data and properties. Review exports and other destinations separately.
 
 **Use role-based access control (RBAC).** Define roles: Analyst, Sales Rep, Compliance Officer, Data Engineer. Assign permissions to roles, then assign people to roles. Update central, not per-tool.
 
@@ -64,19 +64,17 @@ Plan retention separately for each purpose. [Google Analytics offers 2- and 14-m
 
 Where did each piece of data come from? How did it get transformed? What downstream decisions depend on it?
 
-If a customer's "lifetime value" number is wrong in your dashboard, lineage tells you: This number comes from your data warehouse, which pulls from the CRM, which imports from the email platform's API, which has been returning incorrect open-rate calculations since June. Now you know where to fix it.
-
-Lineage also catches cascading errors. If you discover the email API is broken, you know immediately which reports, dashboards, and decisions depend on it and are now corrupted.
+If lifetime value is wrong, trace the metric from the dashboard to the warehouse model and the underlying payment and refund records. If duplicated payments caused the error, use the same lineage to find every report that needs a correction.
 
 **Document lineage in a data catalog.** For each important metric, document: source system, transformation logic, frequency of refresh, owner, downstream stakeholders.
 
 ## Common Governance Failures
 
-Most marketing teams hit the same problems.
+Use these scenarios to check where your own process can fail.
 
 **UTM Chaos.** Five people create tracking links, each with slightly different UTM conventions. Medium is "social" in one campaign, "socials" in another. Campaign names include dates, brand names, and creative variations. When you try to aggregate campaigns, nothing rolls up cleanly. Reports require manual reconciliation.
 
-**Duplicate Lead Records.** A prospect's email appears in two CRM records because they signed up once and were imported again from a partner database. You email them twice. You count them as two separate opportunities in your pipeline. Your close rate looks better than it actually is.
+**Duplicate Lead Records.** An old import creates a second record for the same prospect. The team sends the same message twice, while the pipeline report counts two opportunities for a single sale.
 
 **Different Numbers, Different Dashboards.** Your [marketing dashboard](/learn/analytics/dashboards) shows 1,200 leads generated last month. Sales says it was 800 because they count only sales-qualified leads. Finance says it was 950 because they deduped the records. Which number is used in board reporting? All three versions are "correct" but defined differently.
 
@@ -108,7 +106,7 @@ Used in: Sales pipeline forecast, demand gen reporting, board slides
 Known Issues: Scoring rule did not include webinar attendees until June 15, 2025. Cohorts before that date are incomplete.
 ```
 
-A data dictionary prevents arguments. When somebody asks "Why does your MQL count not match mine?", you pull up the definition and audit where they diverged.
+A data dictionary gives teams a starting point for reconciling disagreements. Compare the definition with both reports and confirm where the calculation diverged.
 
 ## Consent and First-Party Data Governance
 
@@ -132,13 +130,13 @@ Set review dates, assign responsibility and verify what happens if an older back
 
 ## Tools for Data Governance
 
-**dbt (Data Build Tool).** Every time data is transformed (raw events → user profiles → campaign audiences), that transformation should be documented and version-controlled. dbt is an open-source tool that lets you write SQL transformations, test them, and track lineage automatically. It answers "where did this number come from?" in seconds.
+**dbt (Data Build Tool).** The [dbt docs](https://docs.getdbt.com/docs/introduction) describe how SQL models can capture transformations, tests and lineage. Test a model against the intended definition before connecting it to a dashboard.
 
-**Atlan and Alation.** Enterprise data catalogs that document every dataset, metric, and transformation across your infrastructure. You tag which metrics are "source of truth," which are deprecated, which require which permissions. Both tools auto-scan your infrastructure to discover undocumented data assets.
+**Data catalogs.** Use the catalog to document owners, data lineage and current definitions. Check which sources a tool can discover before scoping the rollout.
 
-**OneTrust.** A consent management platform is one option for recording preferences. Test each connection to a downstream system before relying on it.
+**Consent management platforms.** A platform can help record preferences. Test each connection to a downstream system before relying on it.
 
-**Data validation tools.** Great Expectations (open-source) or Soda (paid) automatically test data quality: "This field should never be null. This number should never decrease. This date should never be in the future." When data violates these rules, alert the owner.
+**Data validation tools.** Write checks that reflect the data's meaning. A required order ID should be present, while a negative amount may be legitimate for a refund.
 
 ## A Five-Step Governance Starter Plan for a 10-Person Team
 
@@ -154,12 +152,12 @@ Pick your top 10 metrics (MQL, conversion, CAC, LTV, etc.). For each, document: 
 Write a one-page UTM naming standard. Examples: Medium is [email | social | paid | direct | referral]. Source is [newsletter | linkedin | twitter | ...]. Campaign is [initiative-MMYY]. Make it mandatory for all tracking links. Retrofit historical data where possible.
 
 **Month 4: Implement Consent Controls**
-If you email, add explicit consent tracking to your email platform. Document when each contact opted in and which consent version they approved. Export a suppression list monthly to ensure you are not emailing people who have unsubscribed.
+Set up controls for each email use. When relying on consent, retain the opt-in and wording records. Apply current suppression information before each send and check imports against it so older files cannot undo recent opt-outs.
 
 **Month 5: Set Up Data Quality Rules**
-Run Great Expectations on your CRM and data warehouse. Check: No null emails. Duplicate email detection. Phone number format consistency. Revenue numbers never negative. Create alerts for each broken rule and route to the data owner.
+Start with checks for missing required fields, duplicate records and implausible values. Route failures to the dataset owner and confirm that someone can act on the alerts.
 
-After five months, you have governance foundations. You can enforce it. You can audit it. You can sleep.
+This is an example schedule. Bring preference controls forward whenever you already send campaigns or import contacts.
 
 <Callout type="tip">
 Start with critical datasets only. Do not try to govern every spreadsheet on day one. Once teams see the value of a single data dictionary, they will demand the same governance for other datasets.
@@ -174,8 +172,22 @@ Trace one customer record through [the marketing data stack](/learn/tools/market
 - Common failures: UTM chaos, duplicate records, different dashboards showing different numbers, missing consent documentation, stale metric definitions.
 - A marketing data dictionary prevents arguments and enables collaboration. Document definition, source, owner, refresh frequency, and downstream usage for every critical metric.
 - Verify which rules apply to each use of data, assign retention owners and test that preferences reach every relevant destination.
-- Tools like dbt, Atlan, OneTrust, and Great Expectations automate governance at scale and catch data quality failures before they break your reports.
-- A five-step starter plan (critical datasets → dictionary → UTM standard → consent controls → data quality rules) takes five months and requires no new hiring.
+- Use tools to test defined rules and document dependencies. Assign people to review the results and resolve failures.
+- Treat the five-step starter plan as a planning example. Put urgent preference controls and data quality fixes ahead of routine improvements.
+
+## Frequently Asked Questions
+
+### What belongs in a marketing data dictionary?
+
+Record the metric definition, source system, owner, refresh schedule, downstream use and known limitations.
+
+### Why keep a suppression record after an objection?
+
+A minimal record can prevent an older import from adding someone back into a marketing audience.
+
+### How does data lineage help after a reporting error?
+
+It lets you trace a metric back to its source and identify the other reports that depend on the same data.
 
 <ResourceList resources={[
   { title: "What Is Data Governance?", url: "https://www.getdbt.com/blog/data-governance", type: "article", free: true },

@@ -6,27 +6,27 @@ export const lessonMeta = {
 
 ## Quick Summary
 
-- Every major platform uses a multi-stage AI pipeline to rank and distribute content
-- Completion rate, saves, and shares signal quality far more than simple likes
-- Organic reach is declining on Instagram and LinkedIn but rising on TikTok for quality content
-- Posting consistency and early engagement velocity both matter for initial distribution
-- Understanding the ranking stages lets you optimize at each step rather than guessing
+- Social platforms use models and rules to select and rank content for each visitor.
+- Watch time, reactions and user feedback can help systems estimate what a viewer will value.
+- Compare reach within the same format, surface and measurement period.
+- Use account data for decisions about cadence and which formats to test.
+- Separate what platforms publish about ranking from what you observe in your own metrics.
 
 ---
 
 ## What an Algorithm Actually Does
 
-The word 'algorithm' gets thrown around loosely. In practice, every social platform runs a machine-learning system that solves one problem: predict which piece of content will keep a specific user engaged long enough that they stay on the platform.
+A recommendation system estimates which available posts or videos a person might want to see. Platforms can combine behavioral signals with user feedback and other rules.
 
-That is it. The algorithm is not judging your brand or punishing you for posting too often. It is making a probability estimate. Content that historically drives completion, saves, shares, and return visits gets shown to more people. Content that gets scrolled past does not.
+A predicted share, a previous interaction or feedback can influence one surface in a platform. The same inputs can matter differently elsewhere.
 
-Meta's internal ranking system, updated to RankNet-7 in late 2024, reduced content abandonment by 27.4% by getting better at that exact prediction. When 27% fewer people abandon a session after seeing a post, the platform earns more ad revenue. That is the business logic behind every algorithmic decision.
+[Meta describes using multiple predictions](https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/) to rank content, including whether a person is likely to share it and signals from surveys.
 
 ---
 
 ## The Four-Stage Pipeline
 
-All major platforms use a similar architecture. Understanding the stages tells you where your content gets eliminated.
+Here is a simplified way to think about a recommendation system. The number and order of stages can vary by platform and feed.
 
 <VerticalFlow
   title="How feeds rank content"
@@ -52,9 +52,9 @@ All major platforms use a similar architecture. Understanding the stages tells y
 
 **Stage 2, Light Ranking:** Fast signals are applied to the candidates. These include recency, your past engagement with the creator, and basic content type preferences. This is cheap to compute and narrows the pool quickly.
 
-**Stage 3, Heavy Ranking:** The ML model scores remaining candidates on predicted engagement probability. This is where completion rate, comment depth, and share likelihood get weighted. For TikTok, completion rate accounts for 40-50% of algorithm weight at this stage.
+**Stage 3, Ranking.** A model estimates which remaining items the user may find valuable. Viewing behavior and previous interactions are examples of signals.
 
-**Stage 4, Re-Ranking:** Diversity filters are applied so you do not see ten identical posts in a row. Policy filters remove content that violates guidelines. Paid promotion slots are inserted. What survives this stage reaches the feed.
+**Stage 4, Reordering.** A system can apply additional choices about diversity or policy eligibility before displaying the feed.
 
 ---
 
@@ -62,138 +62,138 @@ All major platforms use a similar architecture. Understanding the stages tells y
 
 ### Instagram
 
-Instagram's [organic reach](/learn/social/organic-vs-paid) per post has settled at 5-7.6% of followers heading into 2026, down roughly 12% from 2024 to 2025 according to AutoFaceless's 2025-2026 benchmark report. Reels get higher initial distribution than static images or carousels because the platform is pushing video to compete with TikTok.
+[Meta’s system cards overview](https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/) distinguishes Feed, Stories, Reels and recommendations from accounts a viewer does not follow.
 
-Key signals Instagram weighs:
-- **Saves:** The single strongest signal. A save means the viewer wanted to return to the content, which predicts long-term platform value.
-- **Shares to Stories and DMs:** Indicates the content was valuable enough to pass along.
-- **Comments with replies:** Thread depth signals genuine conversation.
-- **Reels completion rate:** Watch-through to the end of a Reel is heavily weighted.
 
-What Instagram de-weights: posts that re-use TikTok watermarks (the algorithm detects the TikTok logo), content with low-quality image resolution, and posts that direct users off-platform too aggressively in captions.
+
+
+
+
+
+
 
 ### TikTok
 
-<InAction
-  concept="TikTok's engagement-signal-driven full-funnel targeting"
-  companyName="e.l.f. Cosmetics"
-  where="TikTok, working with agency Tinuiti on an always-engaged, full-funnel paid program layered on top of the #eyeslipsface organic campaign"
-  why="e.l.f. needed to convert TikTok's massive organic reach (nearly 5 million user videos, 7 billion views on #eyeslipsface) into efficient paid acquisition instead of relying on virality alone"
-  what="Ran In-Feed Ads for reach and engagement plus Dynamic Showcase Ads for conversion, doubling spend month-over-month so the algorithm had more engagement data to optimize delivery against"
-  benefit="56% reduction in add-to-cart cost-per-acquisition, conversion click-through rate 1.9x benchmark, and conversion cost-per-click 49% below benchmark"
-  timeframe="Ongoing paid program layered on the multi-year #eyeslipsface organic strategy"
-  date="2023"
-  source="https://tinuiti.com/work/ims-case-study-elf/"
-/>
 
-TikTok's algorithm is the most aggressive distribution engine of any major platform. A new account with zero followers can have a video reach millions within 48 hours if early signals are strong. This is because TikTok does not primarily rank by follower graph, it ranks by content quality signals from small test audiences.
 
-The engagement rate on TikTok averaged 3.70% in 2025, up 49% year-over-year, making it the highest-engagement platform by a large margin.
 
-The process works in batches:
-1. Video is shown to a small cohort of 200-500 users
-2. If completion rate, likes, and comments clear internal thresholds, the video gets shown to a larger cohort
-3. Each successful batch triggers an exponentially larger next batch
-4. A 70%+ completion rate is the target threshold for wide distribution beyond the initial cohort
 
-<Callout type="tip">
-Hook the first 2-3 seconds hard. TikTok measures how many people scroll past in the first second. A strong open line, a question, a surprising stat, or a visual that creates curiosity, is the single highest-ROI edit you can make to any short video.
-</Callout>
+
+
+
+
+
+
+
+
+[TikTok describes its For You feed](https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you?lang=en) as personalized using interactions, video information and settings. It gives finishing a longer video as an example of a strong interest signal without assigning a fixed weight.
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### LinkedIn
 
 <InAction
-  concept="LinkedIn's comment-weighted ranking"
+  concept="Testing a repeatable video format on LinkedIn"
   companyName="Gong"
   companyId="gong"
-  where="Gong's company LinkedIn Page, using a daily video series designed to spike comment volume"
-  why="Gong wanted to grow its built-in organic audience on LinkedIn quickly, knowing the platform's algorithm weights comment threads far more heavily than likes"
-  what="Released 10 short, casual videos over two weeks and explicitly asked viewers to leave simple comments, turning comment velocity into a deliberate growth lever rather than a side effect"
-  benefit="LinkedIn Page following grew 85% in 30 days, with likes up 194%, shares up 108%, and comments up 6,893% versus the prior period"
-  timeframe="2 weeks for the video series, effects measured over the following 30 days"
-  date="2023"
+  where="Gong’s LinkedIn Page"
+  why="Gong wanted to build an audience among sales professionals"
+  what="Published a short-video series organized around topics relevant to its prospective buyers"
+  benefit="LinkedIn reports that Gong’s Page following grew 85% over 30 days during the campaign"
+  timeframe="One month of the video approach described in the case"
+  date="Date unstated"
   source="https://business.linkedin.com/content/dam/me/business/en-us/marketing-solutions/case-studies/pdfs/lms_casestudy_gong.io_final.pdf"
 />
 
-LinkedIn's organic reach declined 34% from 2024 to 2025, driven by increased competition for feed space as more B2B brands shifted budget to the platform. Despite this, individual posts from genuine subject-matter experts still achieve significant reach because LinkedIn's algorithm heavily weights expertise signals.
+Use LinkedIn Page analytics to compare posts by format and objective. Treat a comment that explains a buyer concern differently from a reaction that simply acknowledges the post.
 
-LinkedIn's unique weighting factors:
-- **Comments carry 15x the weight of likes** in LinkedIn's ranking model. A post with 10 thoughtful comments outranks a post with 200 likes.
-- **Quality of comment threads is now measured,** not just count. Shallow one-word comments get discounted.
-- **Native content outperforms link posts.** LinkedIn suppresses posts where the primary purpose appears to be driving traffic off-platform. Native documents, carousels, and video all outperform link shares.
-- **Early velocity in the first hour** is critical. LinkedIn's initial test distribution is small, and if engagement is slow in the first 60 minutes, the post rarely recovers.
+
+
+
+
+
 
 ### YouTube
 
-YouTube's algorithm differs from the others because it serves two functions: feed recommendation and search. The key metrics are:
+[YouTube lists recommendation signals](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/) including clicks, watch time, shares and satisfaction surveys. For your own videos, review click-through rate and watch duration together.
 
 - **Click-through rate (CTR) from thumbnail and title:** Predicts whether the content will attract viewers
 - **Average view duration and average percentage viewed:** Measures whether the content delivered on the thumbnail's promise
 - **Viewer satisfaction surveys:** YouTube runs internal surveys that feed back into ranking
 
-A high CTR but low watch time tells the algorithm the title was clickbait. A low CTR but high watch time suggests the thumbnail needs work but the content is good. The ideal is both high.
+A high click-through rate and short view duration can suggest a mismatch between the title and the material shown. Check the audience and traffic source before drawing a conclusion.
 
 ---
 
-## Real Company Examples
+## Test formats on your own account
 
-### Duolingo on TikTok
 
-Duolingo grew from 50,000 to 15 million TikTok followers between 2021 and 2024 without a significant paid media budget. The strategy was built entirely on algorithm mechanics:
 
-- Videos consistently opened with a bizarre or unexpected visual in the first second
-- The brand leaned into trending audio tracks within 24 hours of a sound going viral
-- Comment sections were actively managed by the social team, with the Duolingo account replying to hundreds of comments, which pushed post-engagement scores up in subsequent ranking batches
-- No watermarked reposts from other platforms
 
-The result: individual videos routinely cleared 1 million views, and the brand became a case study cited by TikTok's own marketing team.
 
-### LinkedIn Native Carousel Case
 
-A B2B SaaS company (anonymized in LinkedIn's 2024 marketing report) tested three content formats for the same information: a link to a blog post, a text-only post, and a native PDF carousel.
 
-Results over 30 days on equivalent audience sizes:
-- Blog link post: average 180 impressions per post
-- Text-only post: average 1,400 impressions per post
-- Native carousel: average 4,200 impressions per post
 
-The carousel outperformed the link post by 23x. The algorithm's preference for native content is that pronounced on LinkedIn.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <Callout type="example">
-Test your own content mix using this approach: take one piece of content and publish it in three formats over three weeks, link, text summary, and native format (carousel or video). Track impressions-per-post, not total impressions, to control for posting frequency differences. The data will usually make the platform's preferences obvious within a single month.
+Take the same topic and make a link post, a text summary and a native visual. Measure results at the same age and track both distribution and the action your team wanted.
 </Callout>
 
 ---
 
 ## Practical Optimization Framework
 
-### The First 60 Minutes
+### Use consistent measurement windows
 
-For Instagram, TikTok, and LinkedIn, the first hour after posting is the most important window. The algorithm's initial test distribution is small. If engagement velocity in that window is high, the system expands distribution. If it is flat, the post rarely recovers.
+Compare posts after the same amount of time. Record publication schedule and format, and correct errors promptly.
 
-Tactics for the first 60 minutes:
-- Reply to every comment immediately. Each reply adds engagement weight.
-- Send the post to 3-5 people directly and ask for genuine reactions (not fake engagement).
-- Pin a question in the first comment to seed replies.
-- Do not edit the post. Platform systems often reset distribution when a post is edited shortly after publishing.
+Choose a metric based on what you want to learn.
+- If the topic needs further explanation, read the questions customers ask.
+- If you want visits, track clicks and what visitors do after they reach the site.
+- If you want viewers to finish a demo, track the point where people stop watching.
 
-### Content Signals to Optimize
 
-| Signal | Instagram | TikTok | LinkedIn | YouTube |
-|--------|-----------|--------|----------|---------|
-| Completion rate | High | Highest | Medium | High |
-| Saves | Highest | Medium | Low | Low |
-| Shares | High | High | High | High |
-| Comments | Medium | High | Highest | Medium |
-| Likes | Low | Low | Low | Low |
+### Review results in context
 
-This table summarizes why chasing likes is a low-ROI activity. Likes are the weakest signal on every platform. Optimizing for saves, shares, and comments moves the ranking needle more.
+
+
+
+
+
+
+
+
+One post is rarely enough to distinguish a format effect from a strong topic, a larger audience or unusually good timing. Look for repeated patterns across comparable posts.
 
 ### Posting Consistency
 
-Algorithms reward consistent posting not because they are punishing inconsistency, but because consistent creators build reliable engagement patterns. A creator who posts 5 days a week has a more predictable engagement history than one who posts in bursts. Predictable histories make the algorithm's probability estimates more accurate, so it is more willing to distribute the content.
+A sustainable publishing schedule gives you more opportunities to compare topics and formats.
 
-Consistency matters more than volume. Three posts per week every week outperforms seven posts one week and none the next.
+Set a cadence your team can support and adjust it based on results and production capacity.
 
 ---
 
@@ -201,9 +201,9 @@ Consistency matters more than volume. Three posts per week every week outperform
 
 A common mistake is treating the algorithm as all-seeing. Several things it cannot measure:
 
-- **Content quality in isolation.** The algorithm measures proxies for quality, completion rate, saves, comments, not the content itself. Bad content with a strong hook can outperform genuinely useful content with a weak one.
-- **[Brand safety](/learn/ai-marketing/ai-ethics-brand-safety) in nuanced contexts.** Automated content moderation makes errors. Policy appeals processes exist for a reason.
-- **Long-term brand value.** The algorithm optimizes for session-level engagement, not multi-year customer relationships. You still need a strategy that goes beyond what any single algorithm rewards.
+- **Value to your target audience.** Shares or comments can be useful, but review who engaged and what they wanted.
+- **Brand safety.** Review [brand safety](/learn/ai-marketing/ai-ethics-brand-safety) independently of what the feed promotes.
+- **Business outcomes.** Track qualified visits, leads and purchases separately from platform engagement.
 
 Understanding these limits prevents over-indexing on algorithmic optimization at the expense of the actual audience relationship.
 
@@ -211,11 +211,25 @@ Understanding these limits prevents over-indexing on algorithmic optimization at
 
 ## Key Takeaways
 
-1. Algorithms are prediction engines, not gatekeepers. Your content is competing to satisfy a probability estimate about user engagement.
-2. Completion rate and saves are the highest-value signals on most platforms. Optimize content to earn both.
-3. TikTok's batch distribution system means new accounts can achieve massive reach if early signals are strong, use this for testing content ideas cheaply.
-4. LinkedIn's comment weighting is an opportunity. A real reply to someone's comment can add more algorithmic weight than 50 passive likes.
-5. Consistency beats volume. Regular posting builds the engagement history algorithms rely on for distribution decisions.
+1. Feeds combine predictions and rules to select content for each person.
+2. Use platform documentation to check which signals it describes.
+3. Compare posts in the same format and after the same amount of time.
+4. Read audience responses to learn which questions the content raised.
+5. Judge performance against the outcome you set for the post.
+
+## Frequently Asked Questions
+
+### How do social feeds choose what to show?
+
+A recommendation system estimates which available content a person may value. Platforms can combine interaction history, predicted behavior and eligibility rules.
+
+### Is there one universal ranking signal?
+
+Signals and goals vary by feed. Platforms describe inputs such as watch time and survey feedback, but these descriptions do not provide universal thresholds.
+
+### How should I compare two different post formats?
+
+Use similar topics, choose a common goal and compare results after the same observation period. Track the action that matters along with how widely each post was seen.
 
 <ResourceList resources={[
   { title: "How the Instagram Algorithm Works in 2025", url: "https://later.com/blog/how-instagram-algorithm-works/", type: "article", free: true },

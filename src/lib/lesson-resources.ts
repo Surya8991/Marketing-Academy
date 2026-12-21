@@ -2675,13 +2675,13 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "Envive: 40 Brand Voice Consistency Statistics 2024", url: "https://www.envive.ai/post/brand-voice-consistency-statistics-in-ecommerce" },
+      { title: "Lucidpress: The State of Brand Consistency (2019)", url: "https://pub.lucidpress.com/6e525791-56c1-4b3b-b9c4-e3db88727507/document.pdf#page=33" },
       { title: "Sprinklr - Brand Voice Strategy Guide", url: "https://www.sprinklr.com/blog/brand-voice/" },
       { title: "Digital Silk - Brand Voice Examples and Guidelines 2025", url: "https://www.digitalsilk.com/digital-trends/brand-voice/" },
     ],
     docs: [
       { title: "Mailchimp Content Style Guide", url: "https://styleguide.mailchimp.com/" },
-      { title: "Duolingo Brand Guidelines - Voice", url: "https://design.duolingo.com/writing/voice" },
+      { title: "Mailchimp Voice and Tone", url: "https://styleguide.mailchimp.com/voice-and-tone/" },
       { title: "18F Content Guide - Voice and Tone", url: "https://content-guide.18f.gov/our-style/voice-and-tone/" },
     ],
     tools: [
@@ -12977,7 +12977,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "The State of Social Media Engagement 2025 - 52M+ Posts Analyzed (Buffer)", url: "https://buffer.com/resources/state-of-social-media-engagement-2026/" },
+      { title: "The State of Social Media Engagement 2026 (Buffer)", url: "https://buffer.com/resources/state-of-social-media-engagement-2026/" },
       { title: "Social Media Content Calendar: The Ultimate 2025 Guide (Skedsocial)", url: "https://skedsocial.com/blog/social-media-content-calendar" },
       { title: "How to Build a Social Media Calendar That Actually Drives Strategy (Sprout Social)", url: "https://sproutsocial.com/insights/social-media-calendar/" },
       { title: "Content Calendar Best Practices: Boost Your Workflow (EvergreenFeed)", url: "https://www.evergreenfeed.com/blog/content-calendar-best-practices/" },
