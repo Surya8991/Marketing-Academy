@@ -1095,5 +1095,7 @@ For lesson reviews use the [project fact-check skill](.agents/skills/lesson-fact
 
 Check callouts, diagrams, FAQs, narration inputs and quiz explanations for the same error. Write FAQs after the factual corrections. Recalculate worked examples and label hypothetical results. Do not infer that a claim is false merely because the source could not be reached.
 
+When a project asks learners to forecast revenue, trace the conversion rate back to the event being counted. Use paid orders per eligible visitor for sales forecasts. Keep clicks and signups separate. To estimate additional revenue, subtract the control purchase rate and state the traffic, order value and time period. Label assumed rates in both the exercise and sample answer.
+
 For the December queue, save the evidence before ticking a lesson. Run `node --import tsx --test tests/fact-check.test.ts` to check the queue against saved reports and validate the Claude Blog evidence tables. The test cannot tell whether the cited passage supports the claim. Read it in context.
 
