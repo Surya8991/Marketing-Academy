@@ -986,12 +986,12 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "20 minutes",
       timeMinutes: 20,
       objective:
-        "Audit a B2B outbound email setup to isolate primary domains, establish secondary domain warmup protocols, enforce daily inbox quotas, and verify list deliverability below a 2% bounce threshold.",
+        "Audit sender identity, domain authentication, contact eligibility and opt-out handling for a B2B outreach pilot.",
       companyId: "freshworks",
       scenario:
-        "You are an outbound sales strategist at Freshworks preparing a new SDR team for cold outreach to IT directors. The team wants to send 500 emails a day immediately from the primary company domain. You must audit their technical setup, domain warm-up status, daily volume caps, and list verification hygiene before any campaign goes live.",
+        "In this hypothetical scenario, a new sales team asks you to audit its outreach setup before launch. Check authentication, recipient eligibility, suppression and monitoring.",
       brief:
-        "Audit the technical infrastructure against the lesson's four-stage outbound model: separate sending domains, mailbox warmup protocols, bounce rate thresholds, and daily inbox send limits.",
+        "Review sender identity, recipient eligibility, message relevance and suppression before follow-up.",
       mode: "diagnostic",
       conceptsCovered: [
         "How It Works",
@@ -1003,36 +1003,36 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "How It Works",
           lessonAnchor: "how-it-works",
           theoryRecap:
-            "The lesson specifies using secondary sending domains (e.g., getacme.com instead of acme.com), warming them over 4-6 weeks, and keeping daily send volume under 30-50 emails per inbox to prevent domain blacklisting.",
+            "Authenticate the sending domain and verify applicable provider requirements before launch.",
           question:
-            "The SDR team proposes sending 250 cold emails per day directly from sdr@freshworks.com on day one. What risk does this create, and what is the required infrastructure fix?",
+            "What would you verify before the sales team sends the first pilot message?",
           toolName: "Google Sheets",
           where: "Outbound domain configuration and DNS record registry (SPF, DKIM, DMARC)",
           procedure: [
-            "Audit sending domain: verify that outreach originates from dedicated secondary domains (e.g., tryfreshworks.com).",
+            "Verify the sender identity matches the organization and sending domain.",
             "Check authentication records: ensure SPF, DKIM, and DMARC policies are configured and passing.",
-            "Verify warmup schedule: confirm 4-6 weeks of peer-to-peer mailbox warmup with gradual ramp-up.",
-            "Set hard inbox throttling: cap daily volume at 30-40 cold emails per mailbox.",
+            "Test that an opt-out removes the recipient from scheduled messages.",
+            "Plan bounce and complaint monitoring for the pilot.",
           ],
           outputSample:
-            "INFRASTRUCTURE AUDIT REPORT\nPrimary Domain: freshworks.com (PROTECTED - Zero outbound cold email allowed)\nOutbound Domains Configured:\n  1. tryfreshworks.com (Inboxes: 3 | SPF: PASS | DKIM: PASS | DMARC: PASS | Warmup: Week 5 (98% health score))\n  2. getfreshdesk.io (Inboxes: 3 | SPF: PASS | DKIM: PASS | DMARC: PASS | Warmup: Week 6 (99% health score))\nDaily Capacity: 6 inboxes x 35 emails/day = 210 emails/day total\nRisk Status: GREEN (Primary domain fully isolated)",
+            "INFRASTRUCTURE AUDIT REPORT\nSender identity: verified\nSPF, DKIM, DMARC: passing\nTest opt-out: followed through both tools\nMonitoring: assigned to campaign owner",
           healthy:
-            "Secondary domain usage with SPF/DKIM/DMARC authenticated, 4+ weeks warmup completed, and daily sends capped at ≤40 per inbox.",
+            "Sender identity and authentication verified, with successful opt-out test and monitoring assigned.",
           unhealthy:
-            "Blasting cold emails from primary corporate domain without warmup or exceeding 50 sends per inbox daily.",
+            "Launching before authentication passes or opt-outs suppress future sends.",
           interpret:
-            "Primary domains carry business-critical transactional and client communications; risking primary domain reputation with cold email can blackball company-wide email operations.",
+            "Protect recipients by addressing complaints and authentication failures before launch.",
           soWhat: [
             {
-              symptom: "SDR proposes sending from primary corporate domain",
+              symptom: "The proposed sender has unverified authentication",
               action:
-                "Block sending and provision secondary domains with automated warmup before launching",
+                "Resolve authentication and verify identity before sending",
               effort: "30 min",
             },
             {
               symptom: "Deliverability drop or emails landing in spam",
               action:
-                "Pause sending, check DMARC/DKIM records, and reduce volume to 20 emails/day during re-warmup",
+                "Pause sending and review authentication, complaints and suppression",
               effort: "half day",
             },
           ],
@@ -1043,7 +1043,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Common Mistakes",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "Hard bounces must stay strictly below 2% per campaign. Unverified lists with stale or invalid addresses rapidly trigger spam flags from Google and Microsoft.",
+            "A spike in delivery failures warrants investigation. Calculate hard bounces over attempted sends.",
           question:
             "An export of 1,200 prospect emails from an online directory shows 140 unverified addresses and 60 invalid syntax errors. What must you do before importing this list to the sending tool?",
           toolName: "Google Sheets",
@@ -1052,25 +1052,25 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
             "Import the prospect export into Google Sheets and check for syntax anomalies.",
             "Run the list through an email verification tool (e.g. MX record validation, SMTP handshake).",
             "Filter out all 'invalid', 'catch-all', and 'unverified' rows.",
-            "Calculate estimated bounce rate: must be under 2.0% of delivered contacts.",
+            "Measure hard bounces divided by attempted deliveries during an eligible pilot.",
           ],
           outputSample:
-            "LIST HYGIENE AUDIT: Q3 IT Director Prospect List\nTotal Raw Contacts: 1,200\nVerification Results:\n  - Valid (Deliverable): 984 (82.0%)\n  - Catch-All / Risky: 156 (13.0% - QUARANTINED)\n  - Invalid / Hard Bounce: 60 (5.0% - PURGED)\nApproved Outbound Batch: 984 verified contacts\nProjected Bounce Rate: < 0.8% (Target: < 2.0%)",
+            "LIST HYGIENE AUDIT (ILLUSTRATIVE)\nRaw entries: 1,200\nInvalid format: 60\nUnresolved: 140\nRemaining for eligibility review: 1,000",
           healthy:
-            "List verification performed prior to upload; bounce rate stays below 1.5% and spam complaints remain under 0.05%.",
+            "The export was screened for permission, validity and prior opt-outs before launch.",
           unhealthy:
-            "Importing unverified raw lead lists with >3% bounce rate, leading to ISP rate-limiting and domain reputation degradation.",
+            "Importing an unscreened list without checking eligibility or opt-outs.",
           interpret:
-            "Verification protects domain health. Discarding 15% risky emails preserves the deliverability of the remaining 85%.",
+            "Address validation helps identify likely failures. Check permission separately.",
           soWhat: [
             {
-              symptom: "Campaign bounce rate exceeds 2%",
+              symptom: "Campaign hard bounces rise unexpectedly",
               action:
                 "Immediately pause campaign, purge remaining unverified contacts, and re-verify list",
               effort: "30 min",
             },
             {
-              symptom: "Spam complaint rate approaches 0.1%",
+              symptom: "Spam complaints rise above the pilot baseline",
               action:
                 "Tighten ICP criteria and remove scraped directories with poor data accuracy",
               effort: "half day",
@@ -1100,21 +1100,21 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A complete Outbound Infrastructure & Deliverability Checklist verifying domain authentication, warmup status, inbox quotas, and list verification metrics.",
+        "An outbound audit verifying sender identity, authentication, audience eligibility and suppression.",
       sampleOutput:
-        "Zendesk — Outbound Infrastructure Audit (Pre-Flight)\n\n" +
+        "Hypothetical outreach audit\n" +
         "DOMAIN STATUS:\n" +
-        "  Primary: zendesk.com (Protected - No cold outreach)\n" +
-        "  Secondary 1: try-zendesk.com (SPF: Valid, DKIM: Valid, DMARC: p=quarantine, Warmup: 32 days, Health: 99%)\n" +
-        "  Secondary 2: get-zendesk.com (SPF: Valid, DKIM: Valid, DMARC: p=quarantine, Warmup: 28 days, Health: 97%)\n\n" +
+        "  Sender identity matches the business\n" +
+        "  SPF, DKIM and DMARC checks pass\n" +
+        "  Replies route to a monitored inbox\n" +
         "SENDING PROTOCOL:\n" +
-        "  Max per inbox: 35 emails/day\n" +
-        "  Sending window: Mon-Thu, 8:30 AM - 11:30 AM recipient local time\n" +
-        "  List Verification: 100% verified via SMTP check, bounce threshold set to auto-kill at 2.0%",
+        "  Owner reviews hard bounces and complaints after each pilot send\n" +
+        "  Scheduled sends check current eligibility\n" +
+        "  Opt-out test removes recipient from the next send",
       successCriteria: [
-        "Ensures complete domain isolation separating primary business domain from outreach domains",
-        "Enforces daily sending limits of under 50 emails per inbox with 4+ weeks warmup",
-        "Establishes pre-send verification ensuring bounce rates remain strictly below 2%",
+        "Verifies sender identity and domain authentication",
+        "Tests suppression and assigns monitoring",
+        "Checks contact eligibility separately from address validity",
       ],
       portfolioReady: true,
     },
@@ -2737,7 +2737,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       ],
       portfolioReady: true,
       stretch:
-        "Estimate how many weeks of clean sending it will likely take for the complaint-rate-driven reputation damage to recover, using the lesson's domain warm-up timeline as a reference point.",
+        "Define recovery criteria based on observed complaints and provider guidance.",
     },
     {
       id: "deliverability-dmarc-rollout-simulation",
@@ -3257,12 +3257,12 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "25 minutes",
       timeMinutes: 25,
       objective:
-        "Draft a compliant SMS welcome message and a 4-message monthly cadence plan that includes every required TCPA disclosure and stays inside the frequency cap.",
+        "Draft an SMS welcome message and a four-message example cadence plan for this scenario.",
       companyId: "instacart",
       scenario:
         "You're the retention marketer at Instacart launching a new SMS program and need to ship a welcome text that passes legal review on the first pass.",
       brief:
-        "Write the welcome message with frequency disclosure, rates disclosure, and STOP/HELP instruction, then plan 4 monthly sends that respect the 10am-8pm local-time window and lead with the brand name.",
+        "Use the exercise checklist for disclosures and choose a cadence and local sending window to review before launch.",
       mode: "build",
       conceptsCovered: [
         "Capturing consent with required disclosures",
@@ -3274,7 +3274,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Capturing consent with required disclosures",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 1 requires the welcome message to include rate/frequency ('up to 4 msgs/month'), 'msg and data rates may apply', and a STOP/HELP instruction, on top of a double opt-in with stored timestamp, IP, and disclosure text.",
+            "Use this exercise’s disclosure checklist and document the disclosure, opt-in source, and time. Review the current rules and provider requirements for an actual program.",
           question:
             "Your draft welcome text says 'Thanks for joining Instacart texts! Reply STOP to opt out.' What's missing before this can ship?",
           toolName: "Google Sheets",
@@ -3288,7 +3288,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
             "DRAFT (fails checklist): 'Thanks for joining Instacart texts! Reply STOP to opt out.'\nFIXED: 'Instacart: You're in! Up to 4 msgs/month. Msg & data rates may apply. Reply STOP to cancel, HELP for help.'",
           healthy: "The welcome message contains brand name, frequency, rates disclosure, and STOP/HELP, all four, in one text.",
           unhealthy: "Shipping a welcome text with only a STOP instruction and no frequency or rates disclosure.",
-          interpret: "Missing even one disclosure element is a documented TCPA compliance gap, not a style choice.",
+          interpret: "Treat the list as the exercise checklist. Confirm applicable requirements before using a draft in production.",
           soWhat: [
             {
               symptom: "Welcome draft only has a STOP line",
@@ -3303,7 +3303,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Writing for the lock screen",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 4 says lock-screen copy needs the brand name first, one link, one CTA, conversational tone, and a hard cap of 160 characters or fewer.",
+            "Keep the action clear and check the sending tool’s actual segment preview. The exercise uses a short draft for easy review.",
           question:
             "Your promo draft is 210 characters with two links. What has to go?",
           toolName: "Google Sheets",
@@ -3341,10 +3341,10 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         paid: [
           {
             toolName: "Klaviyo",
-            role: "Send the compliant welcome text and log consent timestamp/IP automatically",
-            why: "Handles the double opt-in confirmation reply and stores the consent record the lesson requires",
+            role: "Configure the welcome text and record consent details",
+            why: "Supports the confirmation and consent record when configured for the program",
             required: false,
-            fallback: "Log consent manually in a spreadsheet with timestamp and IP columns",
+            fallback: "Document the consent event and disclosure version in the approved system",
             lastVerified: "2026-08",
           },
         ],
@@ -3368,7 +3368,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
       timeEstimate: "45 minutes",
       timeMinutes: 45,
       objective:
-        "Given a table of messages-per-month, revenue-per-message, and cumulative opt-out rate, forecast the send frequency that maximizes net revenue without breaching the lesson's 3.5% industry-average opt-out benchmark.",
+        "Forecast which tested frequency maximizes projected net revenue under the exercise’s fictional 3.5% opt-out ceiling.",
       companyId: "zomato",
       scenario:
         "You're the CRM lead at Zomato modeling how many SMS sends per month the loyalty segment can absorb before opt-outs erode the list faster than incremental sends generate revenue.",
@@ -3385,7 +3385,7 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           concept: "Capping frequency against opt-out risk",
           lessonAnchor: "how-it-works--the-playbook",
           theoryRecap:
-            "The lesson's Step 3 caps most ecommerce SMS programs at 4-6 messages/month, warning that beyond that ceiling opt-outs spike and reach degrades, citing a 3.5% industry-average opt-out benchmark from the lesson's Bushbalm example.",
+            "The 3.5% ceiling is a planning assumption for this scenario. Use comparable test cohorts and define an acceptable opt-out level before selecting a cap.",
           question:
             "The test data shows opt-out rate holds near 1.2% through 4 sends/month, then jumps to 4.8% at 8 sends/month. Where does the curve break?",
           toolName: "Google Sheets",
@@ -3393,17 +3393,17 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
           procedure: [
             "Import frequency-test.csv with columns: sends/month, opt-out rate, revenue/message",
             "Plot opt-out rate against sends/month and locate where the curve bends upward sharply",
-            "Mark any frequency level above the 3.5% opt-out benchmark as over the safe cap",
+            "Flag scenarios above the exercise’s fictional 3.5% ceiling",
           ],
           outputSample:
-            "2 sends/mo: 0.6% opt-out\n4 sends/mo: 1.2% opt-out\n6 sends/mo: 2.9% opt-out\n8 sends/mo: 4.8% opt-out  <- exceeds 3.5% benchmark",
-          healthy: "The recommended frequency sits at or below the point where opt-out rate crosses the 3.5% benchmark.",
+            "2 sends/mo: 0.6% opt-out\n4 sends/mo: 1.2% opt-out\n6 sends/mo: 2.9% opt-out\n8 sends/mo: 4.8% opt-out, above the exercise ceiling",
+          healthy: "The recommendation fits the exercise’s stated opt-out ceiling.",
           unhealthy: "Recommending 8 sends/month because gross revenue is highest there, ignoring that opt-out rate has already broken the safe threshold.",
           interpret: "Gross revenue per send is the wrong optimization target once opt-out rate compounds against future list value.",
           soWhat: [
             {
               symptom: "The frequency recommendation is based on gross revenue alone",
-              action: "Cross-check the recommended frequency against the 3.5% opt-out benchmark before finalizing",
+              action: "Check the recommendation against the exercise ceiling and the projected list-value loss.",
               effort: "30 min",
             },
           ],
@@ -3461,11 +3461,11 @@ export const EMAIL_PROJECTS: Record<string, Project[]> = {
         ],
       },
       deliverable:
-        "A frequency-vs-revenue model recommending a monthly send cap, with the send budget split between automated triggers and broadcasts, and a written justification citing the opt-out benchmark.",
+        "Submit a frequency model with net revenue, a monthly cap, and the assumptions behind your proposed send mix.",
       sampleOutput:
-        "Instacart, SMS frequency model (excerpt)\n\nRecommended cap: 4 sends/month (1.2% opt-out, under the 3.5% benchmark)\nBudget split: 3 automated triggers (cart, browse, post-purchase) + 1 broadcast/month\nProjected net revenue: ₹1.94/recipient higher than the current 6-broadcast plan after accounting for opt-out list erosion",
+        "Instacart illustration: Test four monthly sends with a 1.2% opt-out rate in the scenario. Compare expected net revenue and retention across all modeled options.",
       successCriteria: [
-        "Frequency recommendation stays at or under the 3.5% opt-out benchmark",
+        "Recommendation fits the exercise’s hypothetical 3.5% opt-out ceiling",
         "Model compares net revenue, not just gross revenue, across frequency levels",
         "Send budget prioritizes automated triggers over broadcasts",
       ],

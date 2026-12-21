@@ -6,15 +6,14 @@ export const lessonMeta = {
 
 # Zapier Automation for Marketers
 
-Zapier is a tool that connects your apps and makes them talk to each other automatically. When something happens in one app (like a new lead filling a form), Zapier instantly does something in another app (like adding that lead to your CRM and sending you a Slack message). As of 2026, over 2.2 million businesses use Zapier across 8,000+ supported apps. The platform's annual recurring revenue has climbed toward $400M, roughly doubling since 2023. That growth signals something important: automating repetitive marketing tasks has moved from "nice to have" to standard operating procedure for competitive teams.
+Zapier connects apps through workflows called Zaps. A form submission can start a workflow that creates a CRM record and notifies your team.
 
 ## Quick Summary
 
 - Zapier connects apps without code, you set up "if this happens, do that" rules called Zaps
 - Each Zap has a Trigger (the event that starts it) and one or more Actions (what happens as a result)
-- Marketing automation delivers an average ROI of 544%, meaning every $1 spent returns $5.44 on average (Forrester)
 - Start with your highest-volume, most repetitive task and automate just that one thing first
-- The free plan gives 100 tasks per month and 5 Zaps, enough to test the approach before spending anything
+- [Zapier’s Free plan](https://zapier.com/pricing) lists 100 tasks per month and two-step Classic Zaps
 
 ---
 
@@ -24,20 +23,20 @@ Think of Zapier as a universal translator sitting between your apps.
 
 Without Zapier, each tool you use is an island. A lead fills your Typeform. You manually copy their details into your CRM. You remember (sometimes) to add them to your email list. You try to ping your sales team on Slack. Each step is manual, slow, and prone to being skipped.
 
-With Zapier, the moment someone fills that Typeform, all of those things happen automatically in under 10 seconds, while you are asleep, in a meeting, or doing something that actually requires your brain.
+A lead submission can start the sequence automatically. Timing depends on the trigger and connected apps.
 
 The vocabulary you need to know:
 
 - **Zap**: one complete automation. "When X happens in App A, do Y in App B."
 - **Trigger**: the event that starts the Zap (new form submission, new email, new payment, new row in a spreadsheet)
 - **Action**: what Zapier does after the trigger fires (create a contact, send a message, update a spreadsheet)
-- **Task**: one execution of one action step. Zapier's pricing is based on how many tasks you use per month.
+- **Task**: a unit of usage, typically charged when a billable action succeeds. Zapier's pricing is based on how many tasks you use per month.
 - **Multi-step Zap**: a Zap with one trigger and multiple actions (create CRM contact AND send Slack alert AND add to email list)
 - **Filter**: a condition that controls when a Zap runs (only trigger if the country is "United States," only if deal value exceeds $500)
 - **Paths**: branching logic, like an if/else. Send high-value leads one way, low-value leads another way.
 
 <Callout type="info">
-Zapier's pricing is based on "tasks." Each time an action step runs, it counts as one task. A 3-action Zap that runs 100 times per month uses 300 tasks. The free plan gives 100 tasks per month and 5 Zaps. Starter ($20/month) gives 750 tasks. Most small marketing teams land on Professional ($49/month) for 2,000 tasks, unlimited Zaps, and filters. Enterprise teams average $48,000 per year according to Zapier's 2026 revenue breakdown.
+If three billable actions each succeed and the Zap runs 100 times per month, it uses 300 tasks. Check the pricing page for workflow limits.
 </Callout>
 
 ---
@@ -57,7 +56,7 @@ Every Zap follows the same structure. Understanding this lets you design any aut
     "E": "Stop: skip this lead",
     "F": "Action 2\nAdd to Mailchimp list",
     "G": "Action 3\nSlack alert to sales",
-    "H": "Done in under 10 seconds"
+    "H": "Workflow finishes"
   }}
   decisions={["C"]}
   edges={[
@@ -71,7 +70,7 @@ Every Zap follows the same structure. Understanding this lets you design any aut
   ]}
 />
 
-Zapier polls your trigger app for new events on a schedule. Free and Starter plans check every 15 minutes. Professional and above check every 2-5 minutes. When a new event is detected, Zapier runs all action steps in sequence and logs the result.
+[Zapier documents polling and instant triggers](https://help.zapier.com/hc/en-us/articles/8496244568589-How-Classic-Zap-triggers-work). Classic Zap polling intervals are listed as 15 minutes on Free, two minutes on Professional, and one minute on Team or Enterprise.
 
 ---
 
@@ -84,15 +83,15 @@ These automations save the most time for the most marketers. Start with whicheve
 **Trigger:** New form submission (Typeform, Gravity Forms, Facebook Lead Ads, LinkedIn Lead Gen Forms)
 **Action:** Create or update contact in CRM (HubSpot, Salesforce, Pipedrive)
 
-This is the most common Zap in marketing. Research consistently shows that responding to a lead within 5 minutes increases conversion probability by 9x compared to waiting 30 minutes. Manual copy-paste is the enemy of speed.
+Measure the time from submission to sales follow-up before and after automating the handoff.
 
 <InAction
   concept="Lead Capture to CRM"
   companyName="Autotorino"
-  where="Autotorino, an Italian auto dealer group operating 74 locations and 23 brands"
+  where="Autotorino, an Italian auto dealer group"
   why="Sales inquiries, service bookings, and lead forms from dozens of sources each required someone to manually type the data into Salesforce before anyone could act on it"
-  what="Rebuilt lead intake as 109 production Zaps, each lead source with its own trigger, writing clean, formatted records straight into Salesforce the moment they're captured"
-  benefit="Returned 2,394 hours to the CRM team in a single year and largely eliminated copy-paste errors in the pipeline reporting data"
+  what="Built 109 Salesforce-writing Zaps tailored to specific triggers or processes"
+  benefit="Autotorino calculated that its workflows returned 2,394 hours to the CRM team in 2025"
   timeframe="2025"
   date="2025"
   source="https://zapier.com/blog/autotorino-lead-intake-inbound-call-automation/"
@@ -119,8 +118,8 @@ This eliminates the export-import cycle that causes list drift, the problem wher
   why="Sending the same generic email to their whole list meant most subscribers ignored campaigns that were irrelevant to what they actually printed or bought"
   what="Used Mailchimp's tags combined with Zapier automations to sync tag-based segments automatically, so each audience only received campaigns relevant to their behavior, without manually pulling lists"
   benefit="Saw as much as a 238% increase in open rates and a 525% increase in click-through rates compared to their audience average"
-  timeframe="Documented in Mailchimp's published customer story"
-  date="2024"
+  timeframe="Reported in Mailchimp’s June 2020 case study"
+  date="2020-06"
   source="https://mailchimp.com/resources/shapeways-increases-their-click-through-rate/"
 />
 
@@ -129,14 +128,14 @@ This eliminates the export-import cycle that causes list drift, the problem wher
 **Trigger:** New post published in WordPress (or new row in Airtable content calendar)
 **Action:** Post to LinkedIn, Twitter/X, and Facebook automatically
 
-This saves roughly an hour per content piece for most marketing teams. The content goes out the moment it publishes, not whenever someone remembers.
+Review captions and links for each destination before publishing.
 
 ### 5. Webinar Registration to Nurture Sequence
 
 **Trigger:** New Zoom or Eventbrite registrant
 **Action:** Add to HubSpot with tag "webinar-registered" and enroll in a pre-event email sequence
 
-No more manual Zoom-to-email-list migration before each event. The moment someone registers, the [nurture sequence](/learn/email/automation-drips) starts.
+No more manual Zoom-to-email-list migration before each event. When the sync runs someone registers, the [nurture sequence](/learn/email/automation-drips) starts.
 
 ### 6. E-commerce Purchase to Email Segmentation
 
@@ -157,14 +156,14 @@ Feedback stops living in survey tool silos and becomes part of the contact recor
 **Trigger:** Contact tagged "hot" or "SQL" (sales-qualified lead) in CRM
 **Action:** Add to Facebook Custom Audience for retargeting ads
 
-Instead of manually uploading CSV lists to Facebook Ads Manager every week, your hottest leads are automatically added to a retargeting audience the moment they hit the right score.
+Instead of manually uploading CSV lists to Facebook Ads Manager every week, your hottest leads are automatically added to a retargeting audience When the sync runs.
 
 ### 9. Google Ads Lead Form to CRM
 
 **Trigger:** New lead from Google Ads Lead Form Extension
 **Action:** Create HubSpot contact and trigger an email follow-up sequence
 
-Google's native Lead Form ads have no automatic CRM integration. Leads sit in the Google Ads interface until someone downloads them. Zapier fixes this immediately.
+[Google Ads documents automatic export](https://support.google.com/google-ads/answer/17051188?hl=en) through webhooks or its API. Zapier is one API integration partner.
 
 ### 10. Payment Received to Deal Closed
 
@@ -178,9 +177,7 @@ The sales cycle close is usually logged manually and often delayed. This closes 
 ## Real Results From Real Teams
 
 <Callout type="example">
-**Influencer marketing agencies (2024-2025):** A study published by Influencers Time in 2025 tracked mid-sized influencer marketing agencies using Zapier to automate campaign workflows: auto-tagging new creator contacts, routing campaign briefs, and syncing deliverable tracking to Google Sheets. Agencies that automated these handoffs cut campaign launch time from 11 days to 6 days on average, a 45% reduction. The time savings came from eliminating copy-paste between their outreach tool, CRM, and project management software.
-
-**Small marketing teams using Zapier as a force multiplier (2023-2024):** According to Zapier's own customer research, teams that automate lead routing and notification workflows see response times to new leads drop by 60-70% on average, without hiring additional staff. A solo founder or two-person marketing team with well-built Zaps can operationally match what a five-person team does manually. This explains why 94.7% of marketers using automation tools classify them as "mission-critical infrastructure" (Salesforce State of Marketing, 2025).
+In a hypothetical lead-routing pilot, log submission, CRM creation, and first sales response times. Compare median handoff time and the share of leads assigned to the correct owner before and after the change.
 </Callout>
 
 ---
@@ -223,7 +220,7 @@ The sales cycle close is usually logged manually and often delayed. This closes 
 
 **Mistake 2, Building before mapping.** Open a blank doc and write out the full logic first: "When X, AND if Y, then do A then B then C." Marketers who jump straight into the Zapier interface often discover broken logic three steps into a 5-action Zap.
 
-**Mistake 3, Ignoring task volume.** A single high-traffic lead form can burn through a free plan in days. Estimate before you build: if you get 400 form submissions per month and your Zap has 3 action steps, that is 1,200 tasks per month. Plan your tier before you launch.
+**Mistake 3, Ignoring task volume.** A single high-traffic lead form can burn through a free plan in days. Estimate before you build: if you get 400 form submissions per month and each run completes three actions that use one task each, that is 1,200 tasks per month. Plan your tier before you launch.
 
 **Mistake 4, No error notifications.** Zaps can fail silently if an app connection expires or an API limit is hit. Set up email notifications for Zap errors in your Zapier account settings so failures do not go undetected for days.
 </Callout>
@@ -236,9 +233,9 @@ Zapier is not the only automation tool. Here is the honest comparison:
 
 | Tool | Best For | Pricing Model | Technical Skill Needed |
 |------|----------|---------------|------------------------|
-| Zapier | Non-technical marketers, fastest setup, 8,500+ apps | Per task | None |
-| Make (formerly Integromat) | Complex branching logic, more affordable for high volume | Per operation (cheaper) | Low |
-| n8n | AI agent workflows, self-hosting, unlimited runs | Per execution or self-hosted free | Moderate |
+| Zapier | Common app handoffs | Tasks | Map fields using a connector |
+| [Make](https://www.make.com/pricing) | Visual branching workflows | Credits | Map modules and branches |
+| [n8n](https://n8n.io/pricing/) | Workflows you can host or run in the cloud | Executions on paid plans | Budget for setup and maintenance |
 
 **Use Zapier if:** You are a marketer without a developer, you want to launch in an afternoon, and you need reliable connectors for mainstream apps (HubSpot, Salesforce, Mailchimp, Shopify, Slack, Google Workspace).
 
@@ -250,17 +247,17 @@ Zapier is not the only automation tool. Here is the honest comparison:
 
 ## Zapier + AI: What's New Since 2025
 
-Zapier added "AI Actions" and native ChatGPT/Claude integration in 2024-2025, and AI steps have kept expanding since. This opens up a new category of automations:
+An AI action can turn text into a draft, label, or summary.
 
 - **Auto-summarize inbound emails** before routing them to the right team member
 - **Score a new lead** by sending their job title and company to ChatGPT and getting back a score from 1-10, then routing based on that score
 - **Generate a personalized first email draft** based on a lead's LinkedIn profile data the moment they enter your CRM
 - **Classify support tickets** by sentiment and topic before assigning to agents
 
-By H1 2026, 1.2 million Zapier workflows included at least one AI agent step, a 340% year-over-year increase. AI-assisted Zaps are no longer advanced; they are becoming the default for lead scoring and content workflows.
+Test suggested labels against reviewed examples before using them for routing.
 
 <Callout type="tip">
-The fastest way to add AI to your existing Zaps: add a "ChatGPT" or "Claude AI" action step that takes the raw data from your trigger and returns a transformed version. For example: trigger on a new support ticket, send the ticket text to Claude with the prompt "Classify this as billing, technical, or general, and rate urgency 1-3," and use that classification to route the ticket to the right [Slack channel](/learn/tools/slack-teams-marketing-workflows). This entire Zap takes about 15 minutes to build.
+The fastest way to add AI to your existing Zaps: add a "ChatGPT" or "Claude AI" action step that takes the raw data from your trigger and returns a transformed version. For example: trigger on a new support ticket, send the ticket text to Claude with the prompt "Classify this as billing, technical, or general, and rate urgency 1-3," and use that classification to route the ticket to the right [Slack channel](/learn/tools/slack-teams-marketing-workflows).
 </Callout>
 
 ---
@@ -271,8 +268,22 @@ The fastest way to add AI to your existing Zaps: add a "ChatGPT" or "Claude AI" 
 
 ---
 
+## Frequently Asked Questions
+
+### What starts a Zap?
+
+A trigger starts the workflow when it receives or detects an event.
+
+### How do I estimate task usage?
+
+Multiply expected runs by the number of billable actions that succeed on each run.
+
+### Can Google Ads send form leads directly to my CRM?
+
+Yes. Google Ads documents automatic export through webhooks and its API.
+
 <ResourceList resources={[
-  { title: "Zapier - Official Product (Free Plan)", url: "https://zapier.com/", type: "tool", free: true, note: "Start here. Free plan gives 5 Zaps and 100 tasks per month - enough to automate your first workflow today." },
+  { title: "Zapier - Official Product (Free Plan)", url: "https://zapier.com/", type: "tool", free: true, note: "Start here. Check the current task and workflow limits." },
   { title: "Zapier Marketing Automation Guide", url: "https://zapier.com/blog/marketing-automation-use-cases/", type: "article", free: true, note: "Official Zapier guide to marketing workflows - covers lead capture, CRM sync, social, and email use cases with real templates." },
   { title: "Zapier University (Free Official Courses)", url: "https://zapier.com/learn", type: "course", free: true, note: "Free courses from Zapier's own team. Learn Zapier in 14 Days covers AI actions, multi-step Zaps, and marketing-specific workflows." },
   { title: "Zapier Automation Tutorials for Marketers", url: "https://zapier.com/resources/marketing-tutorials", type: "video", free: true, note: "Official Zapier webinars and tutorials specifically for marketing teams - covers Facebook Lead Ads, Google Ads, HubSpot, and more." },

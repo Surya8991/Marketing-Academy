@@ -13649,7 +13649,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
           stepId: "step-1-unique-content-score",
           concept: "Detecting near-duplicate location page content via a unique-content word count",
           lessonAnchor: "the-duplicate-content-trap",
-          theoryRecap: "The lesson's duplicate-content section says a business with 40 nearly-identical pages isn't publishing 40 ranking opportunities, it's publishing 40 thin pages that cannibalize each other, and sets a 150-200 word bar for content that literally cannot be copy-pasted onto another location's page.",
+          theoryRecap: "Give each branch page a task a visitor can complete, with local details such as hours, services and directions.",
           question: "Across the 10-location export, 7 pages only vary the city name and address in an otherwise identical paragraph. The other 3 include a named store manager, specific service notes, and a local FAQ. Which pages are the cannibalization risk?",
           toolName: "Google Sheets",
           where: "Paste each location page's body copy into one row per location, run a manual unique-phrase comparison.",
@@ -13660,7 +13660,7 @@ export const SEO_PROJECTS: Record<string, Project[]> = {
             "Flag any location under 150 genuinely unique words as high cannibalization risk",
           ],
           outputSample: "Location: Koramangala   Unique words after strip: 22   Risk: HIGH\nLocation: Indiranagar   Unique words after strip: 24   Risk: HIGH\nLocation: Andheri West   Unique words after strip: 210 (named manager, service notes, local FAQ)   Risk: LOW",
-          healthy: "Every location clears roughly 150-200 words of content that could not be copy-pasted onto another location's page without literally being wrong.",
+          healthy: "Every branch page contains enough accurate local detail for a visitor to plan a visit or booking.",
           unhealthy: "7 of 10 pages differ only in the city name token, everything else is boilerplate.",
           interpret: "A low unique-word count isn't a style problem, it's the exact pattern the lesson says makes Google choose between your own pages and often suppress both, since a competitor with one genuinely useful page beats 7 near-identical ones.",
           soWhat: [

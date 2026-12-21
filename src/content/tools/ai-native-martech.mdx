@@ -12,85 +12,44 @@ export const lessonMeta = {
   where="Launch campaign for the 'Cardiac Cowboys' podcast, across broadcast, podcast, social, and live-event channels"
   why="A new scripted podcast needed a unified creative identity, positioning, taglines, and channel-specific content fast, work that would normally take weeks of back-and-forth between producers, strategists, and designers."
   what="iHeartMedia ran a single human-led build session with Jasper, an AI-native content platform, loading in the creative brief and generating a full set of launch assets, positioning, taglines, audio scripts, social cadence, and segment-specific messages, in one sitting."
-  benefit="Hundreds of launch assets produced in a single accelerated session instead of weeks of manual coordination; 'Cardiac Cowboys' became iHeartMedia's most successful binge podcast of the year."
-  timeframe="Single-day build session replacing a multi-week production cycle"
+  benefit="Jasper reports hundreds of assets across formats and describes Cardiac Cowboys as iHeartMedia’s most successful binge podcast of the year. The case gives no separate estimate of Jasper’s impact on listenership."
+  timeframe="Single-day build session, as reported by Jasper"
   date="2026"
   source="https://www.jasper.ai/case-studies/iheartmedia"
 />
 
-The difference between AI-native and AI-added tools is not subtle, it changes how they work, what they can do, and how much you trust them.
+Use AI-native to describe a product whose main workflow depends on model outputs, such as drafting campaign content from a brief. Use AI-added to describe model assistance inside an existing workflow, such as drafting an email from a CRM record.
 
-AI-added tools are legacy platforms that got a new feature. HubSpot added an AI copilot to its CRM.
-
-Salesforce grafted Einstein into its core product. These tools have decades of non-AI logic underneath.
-
-They're adding AI to existing workflows, which means the AI is in a box, it helps with email drafts and lead scoring, but it doesn't rethink how the entire product works.
-
-[AI-native tools](/learn/tools/ai-native-tools) are built from the ground up assuming AI does the heavy lifting. Jasper assumes you describe what you want, and AI generates the first draft. Obviously AI assumes your data already exists and AI extracts insights from it without you building queries. The entire product architecture is different, input, processing, output, because AI is the engine, not the helper.
+These are practical labels for evaluating a workflow. Ask which steps depend on the model and what the team can still do when the model or service is unavailable.
 
 ## Four Categories Defining 2026
 
-Four categories of AI-native martech are emerging and hardening now. Understanding them helps you decide which tools fit your stack.
+Group tools by the job you need them to do. The same product can cover more than one category.
 
-**AI content production** is the oldest category and the most crowded. Jasper, Writer, Copy.ai, and Typeface generate marketing copy, blog posts, email sequences, and ad creative. They're good at speed and consistency. The quality floor is higher than 2024, they don't produce gibberish anymore, but quality ceiling is lower than human writers for brand-defining work. Most teams use them for high-volume, lower-stakes content like product descriptions and social posts.
-
-**AI creative** tools generate, edit, and style images and video. Adobe Firefly, Midjourney API integrations, and Canva AI let non-designers produce graphics and landing pages. These tools are fast and lower skill barrier, but they still need human direction, you have to brief them well and review output. A junior designer can do in 30 minutes what would take a contractor days.
-
-**[AI analytics](/learn/ai-marketing/ai-analytics) and insights** tools (Pecan AI, Obviously AI, Akkio) sit on top of your data warehouse and answer questions without SQL. You upload a CSV or connect a database, describe what you want to understand, "Why are signups dropping on weekends?", and the tool explores, tests hypotheses, and shows you the answer. These are powerful for teams without data scientists, but they can't replace domain expertise. They find patterns; you have to decide if the pattern matters.
-
-**AI personalisation and experimentation** tools (Dynamic Yield, Mutiny, Intellimize) change website content, email, or app flows based on visitor behavior and AI prediction. They run experiments automatically and declare winners faster than traditional A/B testing. The risk is autopilot, if the AI is wrong, it can hurt conversion until you catch it.
+- **Content production.** Generate draft variations from an approved brief and compare factual accuracy, voice and editing time.
+- **Creative.** Explore compositions and backdrops. Use an approved product image as the reference for packaging and color.
+- **Analytics.** Use [AI-assisted analytics](/learn/ai-marketing/ai-analytics) to propose explanations. Verify the metric definition and reproduce important results against the underlying data.
+- **Personalization and experimentation.** Compare proposals for audience-specific content and decide which changes need approval before release.
 
 ## Evaluating AI-Native Tools
 
-Three questions will save you from wasted spend and broken projects.
+Compare a vendor with your existing process on the same briefs. Rate drafts without telling reviewers where each one came from. Record editing time as well as generation time and define what counts as a publishable result.
 
-First: **Does it improve output quality or just speed?** If a tool only saves time but output quality is the same or worse, you're trading hours for risk. Jasper saves hours on email copy, but does the email convert better than what your team writes? Obviously AI finds patterns, but do those patterns tell you something you didn't know? Run a pilot where you measure output quality (conversions, engagement, accuracy) before you measure time saved.
+Check how much oversight remains. If a model saves two hours drafting and adds ninety minutes of review, the net saving is thirty minutes before integration and maintenance.
 
-Second: **How much human oversight does it need?** Some AI tools need zero review, an analytics tool finds a trend, you act on it. Other tools need someone to review every output before it ships.
-
-Midjourney images usually need tweaking. AI-generated cold emails need legal/compliance review.
-
-If your tool requires 80% human review effort after AI generates, you haven't really freed up capacity, you've just shifted the bottleneck.
-
-Third: **How does it handle data privacy?** Where does your data go? Does the tool train on it?
-
-Is it encrypted in transit and at rest? Many AI-native startups default to cloud training, they use your data to improve their models.
-
-That's a non-starter for regulated industries (healthcare, finance, legal) or companies with IP-sensitive data. Ask for their data policy in writing before piloting.
+Ask the vendor where data is processed, whether it is used to train models, who can access it and what can be deleted. Review encryption, retention and contract terms before providing sensitive data.
 
 ## The Consolidation Problem
 
-Using six point-solution AI tools creates its own headache: integration hell, data silos, and a bill that adds up.
+A dedicated tool may fit one workflow well. An integrated tool may reuse the records and permissions your team already maintains. Test both with a real handoff, such as passing an approved audience segment from the CRM to your email tool.
 
-You have Jasper for content, Obviously AI for analytics, Midjourney for images, Mutiny for personalization, a vendor for AI customer service, and another for AI lead scoring. Now your data lives in six places.
-
-When lead scoring flags a buyer, does content generation know? When Mutiny optimizes for time-on-site, does customer service know?
-
-Probably not. You've traded vendor risk for integration risk.
-
-This is why HubSpot and Salesforce added AI. One platform, one data model, less orchestration.
-
-The tradeoff: their AI probably won't beat the best point solution. HubSpot's copy generation won't beat Jasper.
-
-But 85% of Jasper's quality, in-system, with data flowing between tools? That's often the right choice for mid-market companies.
-
-For enterprises, best-of-breed AI natives still win because they're willing to build custom integrations.
+Record which systems need the segment, which one owns it and how a correction or opt-out reaches each destination. Include that maintenance in the pilot cost.
 
 ## The Human-in-the-Loop Consideration
 
-Not all AI tools are created equal on automation. Some require human hands at every stage. Others can run unsupervised.
+Assign review based on what happens if the output is wrong. A draft can wait for approval. A live change to pricing, eligibility or messaging can affect customers before anyone notices.
 
-Typeface, a copy tool, is designed for AI to generate, humans to review, then publish. Zero risk of garbage shipping.
-
-But it's slower, every piece goes through edit. Mutiny, the personalization tool, runs experiments and publishes winners automatically.
-
-Fast, but if the AI is wrong, it changes your site without you noticing.
-
-The rule: higher automation = higher brand risk. You have to trust the AI, the training data, and the feedback loop.
-
-For customer-facing content, most teams want humans in the loop. For internal analytics, you can go fully automated.
-
-Where you draw that line depends on your risk tolerance, not the tool's capabilities.
+Specify the owner who can pause the workflow, what they should see in the run log and how they can reverse an incorrect change.
 
 ## Building Your Evaluation Framework
 
@@ -98,11 +57,11 @@ Where you draw that line depends on your risk tolerance, not the tool's capabili
   concept="Building Your Evaluation Framework"
   companyName="Cushman & Wakefield"
   where="Global research and marketing content operations, integrated into the firm's internal AI+ platform"
-  what="After integrating Jasper into its internal AI+ platform, the firm's research and marketing teams used it to draft reports and web copy, then measured the resulting time savings against their prior fully-loaded production cost, the same ROI math this lesson's framework recommends before scaling a pilot."
+  what="After integrating Jasper into its internal AI+ platform, the firm's research and marketing teams used it to draft reports and web copy, and Jasper published the reported time savings."
   why="Cushman & Wakefield produces 1,700+ research reports a year plus ongoing website copy, work that ties up analyst and marketing hours that could go toward higher-value analysis."
-  benefit="10,000+ hours saved annually and 50% faster creation of website copy and taglines, across 1,700+ reports produced per year."
+  benefit="Jasper reports more than 10,000 hours saved annually and 50% faster creation of website copy and taglines. The case lists 1,700+ reports written per year."
   timeframe="Ongoing, integrated into standard operations"
-  date="2026-04-13"
+  date="Date unspecified"
   source="https://www.jasper.ai/case-studies/cushman-wakefield"
 />
 
@@ -112,11 +71,25 @@ Good pilots follow a repeatable checklist. Here's a framework.
 
 **Success metrics:** Before you start, decide what "working" looks like. Is it time saved? Quality maintained or improved? Cost per output? Cost per outcome (cost per converted customer, not cost per email)? Measure before the pilot, measure during, measure after.
 
-**Security review checklist:** Does the tool have SOC 2 Type II certification? Is data encrypted? What's the data retention policy? Can you delete data on request? Do they train on your data? Get this in writing.
+**Security review checklist:** Does the tool have a SOC 2 Type II report? Is data encrypted? What's the data retention policy? Can you delete data on request? Do they train on your data? Get this in writing.
 
-**ROI calculation methodology:** Time saved is not ROI. You're ROI-positive only if the tool saves time AND the output quality stays flat or improves, AND the cost is less than your fully-loaded team cost for that work. A tool that saves 5 hours a month at $500/month is not ROI-positive if your team costs $150/hour. Build a simple spreadsheet: hours saved × hourly cost, minus tool cost. If the number is positive and the math holds, you have a winner.
+**Pilot economics.** Suppose a tool saves five net hours per month after review and the team values that capacity at $150 an hour. That is $750 of capacity against a $500 monthly license, or $250 before any other ongoing cost.
 
-Most teams skip this and just count "we spent $500 and saved 20 hours," which is not the same as having 20 free hours to use elsewhere. The best pilots measure actual downstream impact: did this AI tool result in a customer win that wouldn't have happened otherwise?
+Check whether the hours can be redeployed and include setup, maintenance and usage fees. Record quality separately and use the results to decide whether to renew.
+
+## Frequently Asked Questions
+
+### What makes a workflow AI-native?
+
+Its main workflow depends on model output. In an AI-added workflow, a model assists a process the product already supports.
+
+### How should I compare two AI tools?
+
+Give them the same briefs and compare accepted outputs, review time and total workflow cost.
+
+### What should I ask about before sharing data?
+
+Ask where the vendor processes the data, who can access it, how long it is held and whether it is used for training.
 
 <ResourceList resources={[
   { title: 'The State of AI in Marketing 2025', url: 'https://www.forrester.com/report/the-state-of-ai-in-marketing-2025', type: 'report', free: false },

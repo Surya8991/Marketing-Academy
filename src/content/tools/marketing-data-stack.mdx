@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # Activating Warehouse Audiences with Reverse ETL
 
-The warehouse lists 1,200 eligible accounts. The CRM shows 1,260. Launching now could message people who left the audience yesterday.
+Suppose the warehouse lists 1,200 eligible accounts. The CRM shows 1,260. Launching now could message people who left the audience yesterday.
 
 **Reverse ETL** moves modeled data from a warehouse into operational tools. Your goal here is to prove that one audience arrives correctly and stays correct when records change.
 
@@ -21,24 +21,18 @@ Decide whether the destination supports that relationship. If the CRM accepts on
 <InAction
   concept="Composable CDP architecture (collection, warehouse, reverse ETL)"
   companyName="XP Inc."
-  where="XP Inc., Brazil's largest independent investment platform, rebuilt its customer-acquisition data stack around Hightouch reverse ETL syncing predictive models out of its warehouse"
+  where="XP Inc.’s customer acquisition program"
   why="Ad platforms were bidding on raw lead volume instead of predicted account-funding likelihood, wasting spend on low-quality traffic"
   what="XP's data science team scored leads for funding likelihood inside the warehouse, then used Hightouch to sync those scores directly into ad-platform bidding signals, no manual export"
-  benefit="62.5% improvement in lead qualification and $66M in incremental revenue, including $38M from performance media optimization"
+  benefit="Hightouch reports a 62.5% improvement in lead qualification and attributes $38M of the overall $66M incremental revenue to performance media."
   timeframe="Not stated in source"
-  date="2025"
+  date="Date unspecified"
   source="https://hightouch.com/customers/xpinc"
 />
 
-Traditional [Customer Data Platforms](/learn/analytics/cdp), or CDPs, are packaged systems. They collect customer data and store it in their own proprietary databases.
+A [customer data platform](/learn/analytics/cdp) brings customer data together for uses such as segmentation and activation. A packaged CDP can combine those functions in one product. In a composable design, separate services handle the jobs.
 
-This structure creates another data silo. Your marketing team sees different customer profiles than your business intelligence team.
-
-The modern solution is a composable CDP. This architecture splits the CDP into three distinct layers.
-
-First, a collection tool like Segment gathers event data from your website and mobile applications. Second, a cloud warehouse like Google BigQuery stores and cleans all customer profiles.
-
-Third, a reverse ETL tool like Hightouch reads the warehouse data and syncs it to your marketing applications. This keeps your data warehouse at the center of your operations.
+Here is one example. An event collector sends activity into a warehouse, where models define customer profiles and eligibility. Reverse ETL then syncs selected fields and audience memberships to operational tools.
 
 Let us map out this architecture visually.
 
@@ -62,7 +56,7 @@ Let us map out this architecture visually.
   ]}
 />
 
-This setup ensures that every marketing tool works with the exact same customer records. Let us look at the activation process.
+A common warehouse model gives tools a shared starting point. Check whether each destination applies its own identity matching, transformations or update schedule.
 
 ## Activating Data with Reverse ETL
 
@@ -72,9 +66,9 @@ This setup ensures that every marketing tool works with the exact same customer 
   where="IntelyCare, a nurse-staffing platform, built a warehouse stack pairing Snowflake and Hightouch to activate its customer data"
   why="Manually building and re-uploading applicant audiences for retargeting was expensive and slow to react to changing supply and demand"
   what="IntelyCare synced warehouse-scored applicant and facility segments directly into its lifecycle and ad-targeting tools via Hightouch, replacing manual list-building"
-  benefit="300% year-over-year growth during COVID-era demand while saving over $1 million in marketing spend"
-  timeframe="Documented during 2020-2022 COVID-era scaling"
-  date="2022"
+  benefit="Hightouch reports over $1 million in annual marketing savings. It also reports 360% year-over-year business growth between 2020 and 2021."
+  timeframe="Growth comparison covers 2020 to 2021"
+  date="2020–2021"
   source="https://hightouch.com/customers/intelycare"
 />
 
@@ -99,38 +93,42 @@ Back to the 1,200 records. If 30 eligible IDs are missing, the two systems share
 Keep a suppression in the destination even when the next warehouse snapshot shows an older eligible state. Test this before any replay and pause the campaign if permission data is stale.
 </Callout>
 
-## Case Study 1: Gorgias (2024 Stack Modernization)
+## Case Study 1: Gorgias and ad matching
 
-In 2024, Gorgias migrated from a packaged CDP to a composable [data stack](/learn/tools/marketing-data-stack-2026). They used BigQuery as their central repository and Hightouch for data activation.
+[Hightouch reports](https://hightouch.com/customers/gorgias) that Gorgias enriched conversion signals with its own customer data from the warehouse and nearly doubled match rates across advertising platforms. Match rate describes how often a destination can associate the uploaded records with its own users. Track it separately from conversions.
 
-They synced customer usage metrics from BigQuery back into Meta Ads and Google Ads. This allowed their marketing team to suppress active users and target lookalikes of high-value customers.
+## Case Study 2: Nando's loyalty personalization
 
-This integration resulted in a 60% increase in customer acquisition and doubled their ad match rates. They also reduced their engineering workload because marketers could build custom audiences without writing code.
+[Hightouch credits Fivetran and Hightouch](https://hightouch.com/customers/nandos) with saving time on data integration for Nando's. The case describes a team that spent less of its time moving data and could spend more time creating and analyzing campaigns.
 
-Their success showed that centralizing data in the warehouse is the key to scaling campaigns. Control yields performance.
-
-## Case Study 2: Nando's (2024 Loyalty Personalization)
-
-During 2024, restaurant chain Nando's rebuilt its customer loyalty engine. They implemented Segment for event tracking and synced the data to their cloud warehouse.
-
-Using a reverse ETL pipeline, they personalized their email and mobile app offers based on purchase history. They targeted customers with specific menu recommendations based on their past visits.
-
-This stack reduced their data integration timeline by 80%. It also allowed them to launch personalized loyalty campaigns in hours rather than weeks.
-
-By utilizing a composable stack, they scaled customer lifetime value across millions of members. Agility drives retention.
+Measure time updating and validating a list before and after you automate it. Count the time you spend fixing failed syncs as part of the new workload.
 
 ## Common Mistakes
 
 - **Storing customer data in isolated tool databases.** If tools do not share a warehouse, profiles will quickly become inconsistent.
 - **Relying on manual CSV uploads.** Manual uploads are insecure, prone to human error, and represent out-of-date data.
-- **Syncing sensitive PII without encryption.** Hashing emails and phone numbers is required before sending data to ad networks.
-- **Ignoring user opt-outs.** Failing to sync user consent preferences across tools can lead to heavy regulatory fines.
+- **Syncing sensitive PII without encryption.** Check each destination’s field, transport and hashing requirements before syncing personal data.
+- **Ignoring user opt-outs.** Include suppression in the destination and verify that opt-outs propagate before a campaign is eligible to send.
 - **Writing ad-hoc integrations.** Building custom API connections for every new marketing tool increases maintenance costs.
 - **Neglecting warehouse costs.** Running complex, unoptimized queries every hour in BigQuery can lead to high cloud bills.
 
 ## Release the audience
 
 Save the expected set, the exceptions and the last successful run time. Start with a small test group. If you see a duplicate invitation, pause delivery before replaying the sync. Replaying the same event can send a second message even when the contact count stays unchanged.
+
+## Frequently Asked Questions
+
+### What does reverse ETL do?
+
+It moves modeled warehouse records into operational systems such as a CRM or messaging platform.
+
+### Why compare contact IDs in both directions?
+
+Extra records can hide missing eligible records when you compare only totals.
+
+### What should I test before turning on campaign delivery?
+
+Test additions, removals and retries with sending paused. Verify that suppression survives a replay.
 
 <ResourceList resources={[
   { title: "Google BigQuery Fundamentals Course", url: "https://cloud.google.com/training", type: "course", free: true },

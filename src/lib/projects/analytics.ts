@@ -4521,7 +4521,7 @@ export const ANALYTICS_PROJECTS: Record<string, Project[]> = {
           concept: "Treating DDA as ground truth",
           lessonAnchor: "common-mistakes",
           theoryRecap:
-            "The lesson warns that DDA is a model trained on your leaky tracking data, not a measurement of reality, and needs volume (historically around 600 conversions and 400 non-converting paths in 30 days per property) to be reliable.",
+            "The lesson emphasizes that data-driven credit is based on observed paths and depends on tracking coverage. Attribution does not establish incrementality.",
           question:
             "GA4's DDA report shows Email getting 22% credit this month, but the property only logged 140 total conversions in the last 30 days. Should that number be trusted for a budget decision?",
           toolName: "Google Analytics 4",

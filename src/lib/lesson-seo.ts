@@ -403,7 +403,7 @@ export const LESSON_SEO: Record<string, LessonSeo> = {
     description: "Learn why mobile converts below desktop and how to close the gap with a playbook of speed, UX fixes, analytics setup and systematic testing.",
   },
   "cro/progressive-disclosure-cognitive-load": {
-    description: "Learn how revealing information in stages reduces cognitive load and lifts conversion, and when hiding complexity starts costing you sales.",
+    description: "Learn what to show at each checkout step, which details to reveal on demand and how to test whether the design helps shoppers complete an order.",
   },
   "cro/social-proof-engineering": {
     description: "Learn six types of social proof, where to place them, how to design review widgets and live signals, and how to test them without losing credibility.",

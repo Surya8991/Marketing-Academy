@@ -6,11 +6,7 @@ export const lessonMeta = {
 
 UX writing is the practice of designing the words users read and interact with inside digital products. [Microcopy](/learn/copywriting/microcopy) refers to the small pieces of text on buttons, form fields, error states, and transactional alerts that guide users through an interface.
 
-These tiny fragments of copy are often the difference between a successful conversion and a frustrated bounce. When microcopy is clear and empathetic, it reduces cognitive load, which is the mental effort required to use a product.
-
-Good microcopy acts as a quiet guide. It addresses user anxieties before they arise, making the interaction feel seamless.
-
-Every touchpoint in a user journey contains microcopy. Designing this text requires a deep understanding of human psychology and usability guidelines.
+Small pieces of text shape what people expect an interface to do. A label such as “Review order” gives the user information they can act on before clicking.
 
 ## The Psychology of Friction and Reassurance
 Friction is any obstacle that slows down or prevents a user from completing a task. It can be cognitive, such as confusing terms, or physical, such as long forms.
@@ -19,42 +15,32 @@ Reassurance microcopy is text placed near high-friction zones to ease user anxie
 
 A trial signup can say "No credit card required" if people can actually start without one. Check the entire signup flow before publishing that promise.
 
-It is important to anticipate objections. Address them directly in the microcopy before the user hesitates.
-
-A clear reassurance statement builds immediate trust. It makes the user feel safe during critical decisions.
+Ask people what they expect at a sensitive step. Then address uncertainty with details the service can actually honor.
 
 ## Action-Oriented CTA Buttons
-Generic buttons like 'Submit' or 'Click Here' create user friction. They fail to explain what happens next, raising user anxiety.
+A [call-to-action](/learn/copywriting/cta-copy) (CTA) is the control that invites a user to do something. Name the next step in plain language.
 
-Effective call-to-action (CTA) [button copy](/learn/copywriting/cta-copy) is specific and value-driven. The copy should complete the sentence: 'I want to...' from the user's perspective.
-
-For example, 'Start my free trial' is far more compelling than 'Register.' It sets clear expectations about the immediate outcome of the click.
-
-When users see exactly what they get, their confidence increases. Avoid clever wordplay on buttons that might confuse the user.
-
-Clarity is always superior to cleverness in interface design. The button must tell the user exactly where the link leads.
-
-Keep button text brief. Limit the copy to two or three words when possible.
+For example, use “Start free trial” if the click starts the trial or “Review trial terms” if it opens a review step. Keep the label short enough to scan while preserving the words the user needs.
 
 ## Inline Error Validation States
 Error messages are moments of extreme user friction. Traditional errors like 'Invalid input' or 'Error code 403' leave users feeling blamed and confused.
 
 Inline validation shows feedback next to the field that needs attention. A warning while someone is still typing can interrupt a correct answer.
 
-Instead of writing 'Password too short,' write 'Passwords must be at least 8 characters.' Use an empathetic, helpful tone that keeps the user moving forward.
+If your product uses a minimum password length, name the product’s actual requirement and say how to correct the entry.
 
 Never use hostile language. Avoid blaming the user for input mistakes.
 
 Timing depends on the task. [GOV.UK's design system](https://design-system.service.gov.uk/patterns/validation/) recommends waiting until someone tries to continue, while [Baymard's checkout research](https://baymard.com/research-articles/inline-form-validation) describes benefits of earlier feedback when shoppers have finished an entry.
 
 <VerticalFlow
-  title="Guiding users through an entry"
+  title="One approach after the user finishes entering a value"
   icon="FileText"
   nodes={{
     "A": "User completes entry",
     "B": "Valid input?",
     "C": "Clear any previous error",
-    "D": "Show Empathetic Guidance",
+    "D": "Explain what to correct",
     "E": "User corrects entry"
   }}
   decisions={["B"]}
@@ -70,7 +56,7 @@ Timing depends on the task. [GOV.UK's design system](https://design-system.servi
 ## Transactional Email Alerts
 People open [transactional emails](/learn/email/transactional-emails) to complete a task or check what just happened. A shipping confirmation should make it easy to find the order number and expected delivery window.
 
-Every transactional alert is an opportunity to build trust. Clear subject lines and direct instructions prevent confusion and reduce customer support volume.
+Use a subject line someone can recognize in an inbox. In the body, give the details needed to complete the task or resolve a problem.
 
 Instead of a generic subject line like 'Alert: Update Info,' use 'Action required: Confirm your new email address.' Keep the body copy concise and place the primary action link near the top.
 
@@ -87,7 +73,7 @@ Draft multiple copy options for every button and error state. Test these drafts 
 
 Collaborate closely with product designers and developers. This ensures that the copy fits the visual space and technical constraints of the interface.
 
-Refine the copy based on user testing data. Small changes in words can produce major shifts in conversion rates.
+Revise from observed misunderstandings. If you also want to estimate an effect on conversions, choose a completion metric and test one change at a time.
 
 Keep the product voice consistent across all channels. This builds a unified brand identity that users recognize.
 
@@ -97,7 +83,7 @@ Always match button copy with the user's immediate intent. If they are signing u
 
 ## Case study in matching words to the product
 
-[In a 2020 account of its experiment](https://blog.duolingo.com/improving-the-streak/), Duolingo explained how it separated maintaining a streak from reaching a personal daily goal. Completing one lesson could now keep the streak going.
+[In its account of the experiment](https://blog.duolingo.com/improving-the-streak/), Duolingo explained how it separated maintaining a streak from reaching a personal daily goal. Completing one lesson could now keep the streak going.
 
 The team reported a relative increase of 3.3% in retention after 14 days and 1% in daily active learners. The experiment changed the rules of the product, so these figures can't tell you how a button label alone would perform.
 
@@ -117,6 +103,20 @@ If people also hesitate over a phone number field, check how the service uses it
 - Place reassurance copy near buttons where users share sensitive data.
 - Avoid technical jargon that could alienate non-technical customers.
 - Test button copy variants to see which actions resonate best.
+
+## Frequently Asked Questions
+
+### How do I write a good button label?
+
+Name what will happen next. Use a short verb phrase such as Create account when the click completes that action.
+
+### When should I show an inline error?
+
+Choose timing based on the task. Give people time to finish a value, and write the error next to the field with instructions for fixing it.
+
+### What should transactional email microcopy explain?
+
+Tell the reader what happened or what they need to do next. Include the details needed to act and a way to get help.
 
 <ResourceList resources={[
   { title: "Duolingo, improving the streak", url: "https://blog.duolingo.com/improving-the-streak/", type: "article", lang: "en", free: true },

@@ -1,7 +1,7 @@
 export const lessonMeta = {
   title: "Progressive Disclosure & Cognitive Load in CRO",
   level: "Intermediate",
-  summary: "Why showing less, then more, converts better than showing everything at once, and the exact point where hiding complexity starts costing you sales instead of saving them.",
+  summary: "Decide which checkout details to show now, which to reveal later and how to test whether the change helps shoppers finish.",
 };
 
 # Progressive Disclosure & Cognitive Load in CRO
@@ -10,31 +10,27 @@ A checkout with 11 visible [form fields](/learn/cro/form-optimization) does not 
 
 ## Quick Summary
 
-- Cognitive load is the mental effort a brain spends processing a screen before it can act; every extra visible field or option adds to that bill.
-- Progressive disclosure pays the bill in installments, showing only what the current step needs and deferring the rest until the user asks for it.
-- [Baymard Institute's 2026 research](https://baymard.com/lists/cart-abandonment-rate) found the average checkout carries 5.1 steps and 11.3 form fields, while a well-built one needs as few as 7-8, and roughly 1 in 5 shoppers abandon over a checkout that feels "too long or complicated."
-- Multi-step is not automatically better. It wins for complex, high-value, or first-time purchases; single-page wins for low-value, impulse, repeat-buyer flows.
-- Hiding a required decision (price, shipping cost, a mandatory field) is not progressive disclosure, it is a trust violation that backfires immediately.
+- Cognitive load is the mental effort a task requires.
+- Progressive disclosure keeps the current action visible and puts optional detail within reach.
+- [Baymard’s 2024 benchmark](https://baymard.com/research-articles/checkout-flow-average-form-fields) reported an average of 5.1 steps from cart to order review for a new shopper and 11.3 form fields.
+- Compare checkout formats with the required information held constant, then test whether reducing fields helps.
+- Show purchase-critical information early, including which costs you can calculate and any requirements the buyer needs to prepare for.
 
 ## What Cognitive Load Actually Is
 
-Cognitive load theory comes from educational psychologist John Sweller, who described working memory as a small, fixed-size workspace, not a warehouse. Every visible field, label, and choice on a page occupies a slot in that workspace before the visitor has decided anything.
+John Sweller and colleagues describe [working-memory constraints](https://link.springer.com/article/10.1007/s10648-019-09465-5) in research on learning and instructional design. Use the distinction as a design lens when you review checkout effort.
 
-George Miller's classic finding backs this up: people reliably juggle only a handful of "chunks" of information at once. A form with 15 visible fields does not overload the user's patience, it overloads their processing capacity, before their cursor even reaches the first box.
-
-This is why a page can be objectively short and still feel exhausting. It is not word count that drains people, it is decision count.
-
-Two kinds of load matter for CRO. **Intrinsic load** is the unavoidable difficulty of the task itself, entering a shipping address has to happen somehow. **Extraneous load** is friction your design adds on top: unclear labels, fields nobody needed shown up front, a pricing table with nine tiers stacked in one view. CRO cannot remove intrinsic load, but it can strip out nearly all extraneous load.
+**Intrinsic load** comes from the task, such as supplying a delivery address. **Extraneous load** can come from unclear labels or asking people to reenter an address the site already has.
 
 ## Progressive Disclosure Patterns That Actually Work
 
 Progressive disclosure means showing the minimum needed for the current step, then revealing the next layer only once the user signals they are ready for it. Three patterns cover most real checkout, signup, and pricing work.
 
-**Multi-step forms over single long forms.** Splitting an 11-field checkout into three short screens, contact, shipping, payment, does not remove any fields, it just stops showing them all simultaneously. [2026 checkout data shows multi-step flows outperform single-page by 28-35% for complex or high-value products](https://cartylabs.com/blog/one-page-vs-multi-step-checkout/), especially with a visible progress bar and no filler fields. A single page still wins for cheap, impulse, mobile-first purchases where the whole point is speed.
+**Multi-step forms.** Splitting checkout into contact, shipping and payment screens changes what is visible together. Compare layouts and check whether shoppers can see their progress and edit earlier answers.
 
-**"Show more" and expandable sections.** Product specs, FAQ answers, and detailed shipping policies belong collapsed by default. The visitor scanning for "does this ship to my country" should not have to scroll past six paragraphs of brand story first.
+**Expandable sections.** Put detailed specifications behind a descriptive control. Keep information someone needs for the current decision, such as whether a product fits their device, easy to find.
 
-**Tiered pricing reveal.** Leading with three plans instead of nine feature rows respects the same limit Miller described. Advanced tiers, add-ons, and enterprise details sit behind a "compare all features" link for the smaller group of visitors who actually need them.
+**Tiered pricing reveal.** Start with a comparison of common plans. Put detailed specifications in a separate view while keeping prices and important limits visible.
 
 <VerticalFlow
   title="Revealing information as needed"
@@ -43,7 +39,7 @@ Progressive disclosure means showing the minimum needed for the current step, th
     "A": "Visitor arrives with one goal",
     "B": "Show only what that goal needs now",
     "C": "Wants more detail?",
-    "D": "Completes step low cognitive load",
+    "D": "Completes current step",
     "E": "Reveals next layer on demand"
   }}
   decisions={["C"]}
@@ -56,37 +52,49 @@ Progressive disclosure means showing the minimum needed for the current step, th
   ]}
 />
 
-Each pattern does the same job: it delays a decision until the visitor has already committed to the ones before it. Momentum, not memory, carries them to the end.
+Check whether the details stay discoverable. Ask a test participant to find the shipping estimate or plan limit and watch how many steps it takes.
 
 ## When Progressive Disclosure Backfires
 
-Hiding the wrong thing is worse than showing too much. [Baymard's abandonment research](https://baymard.com/lists/cart-abandonment-rate) consistently flags surprise costs and hidden requirements, not surprise simplicity, as top abandonment reasons.
+[Baymard’s abandonment survey](https://baymard.com/blog/cart-abandonment-rate) lists 17% of US online shoppers citing a long or complicated checkout. Its table separates extra costs being too high from being unable to see the total cost up front.
 
-Three failure modes show up again and again.
-
-- **Hiding price or shipping cost.** Deferring cost to a later step feels like a bait-and-switch the moment it's revealed, and it is the single most cited cart-abandonment trigger in the industry.
-- **Burying a mandatory field.** If a field is required, showing it late doesn't remove the friction, it just adds a jarring "oh, one more thing" moment right before the finish line.
-- **Stacking disclosure layers too deep.** Nielsen Norman Group's guidance on multi-level menus and tours applies here too: beyond two layers of "click to reveal," people lose track of where they are and abandon rather than dig further.
+- **Hiding price or shipping cost.** Show costs as soon as you can calculate them and explain which amounts depend on the shipping address.
+- **Burying a mandatory field.** Tell shoppers early when they will need information they may have to look up.
+- **Adding disclosure layers.** [Nielsen Norman Group’s guidance](https://www.nngroup.com/articles/progressive-disclosure/) describes usability problems in many designs with more than two layers. Test whether users can still find details and return to the original task.
 
 <Callout type="warning">
 Progressive disclosure hides sequence, never information the user needs to decide. If a fact would change whether someone buys, price, total cost, a required document, show it before they invest effort, not after.
 </Callout>
 
-The test is simple: would hiding this field speed someone up, or would it just delay them finding out something that changes their decision? The first is good UX. The second is a trust tax you'll pay for in your abandonment rate.
+Check whether revealing something later makes the task easier or delays a decision the shopper needs to make now.
 
 ## Key Takeaways
 
-- Cognitive load is decision count, not word count. Every visible field or option costs working-memory capacity before action happens.
-- Progressive disclosure defers non-essential complexity to a later step; it never hides essential facts like price.
-- The average checkout carries 11.3 form fields against an achievable 7-8, per Baymard's 2026 benchmark.
-- Multi-step wins for complex or high-value purchases (28-35% lift); single-page wins for cheap, impulse, mobile flows.
-- Cap disclosure at two layers deep. Past that, users lose their place and leave instead of digging further.
+- Look for avoidable effort, such as confusing terms or repeated entry.
+- Keep prices, major limits and required information easy to find.
+- Date the benchmark. Baymard’s 2024 average was 11.3 form fields.
+- Test single-page and multi-step designs with the same required fields.
+- Observe whether users can navigate disclosure layers and return to the main task.
+
+## Frequently Asked Questions
+
+### What is progressive disclosure in checkout?
+
+Show what people need for the current task and give them a clear way to open more detail. Keep price and requirements easy to find before they commit.
+
+### Does a multi-step checkout always convert better?
+
+Compare a single page with multiple steps using the same required fields. Measure completed orders and observe where buyers get stuck.
+
+### Which checkout information should stay visible?
+
+Display the price, relevant limits and required information early enough for people to decide whether to continue. Explain any cost that depends on a later input.
 
 <ResourceList resources={[
   { title: "50 Cart Abandonment Rate Statistics 2026 (Baymard Institute)", url: "https://baymard.com/lists/cart-abandonment-rate", type: "article", free: true },
   { title: "Progressive UX Case Study (Baymard Institute)", url: "https://baymard.com/ux-benchmark/case-studies/progressive", type: "article", free: true },
   { title: "What is Progressive Disclosure? (Interaction Design Foundation, 2026)", url: "https://ixdf.org/literature/topics/progressive-disclosure", type: "article", free: true },
-  { title: "One-Page vs Multi-Step Checkout: Which Actually Converts Better? (Cartylabs, 2026)", url: "https://cartylabs.com/blog/one-page-vs-multi-step-checkout/", type: "article", free: true },
+  { title: "Baymard checkout form-field benchmark", url: "https://baymard.com/research-articles/checkout-flow-average-form-fields", type: "article", free: true },
   { title: "Your Multi-Step Forms Are Killing Conversions, The Data (Ivy Forms)", url: "https://ivyforms.com/blog/your-multi-step-forms-are-killing-conversions/", type: "article", free: true },
   { title: "Progressive Disclosure in Onboarding (userTourKit)", url: "https://usertourkit.com/blog/progressive-disclosure-onboarding", type: "article", free: true },
   { title: "WsCube Tech, Progressive Disclosure & Cognitive Load in CRO (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Progressive+Disclosure+%26+Cognitive+Load+in+CRO", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

@@ -2905,7 +2905,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring backlog items with ICE before committing engineering time",
           lessonAnchor: "gear-2-prioritization",
           theoryRecap:
-            "Gear 2 requires every hypothesis to be scored (ICE or PXL) before anyone commits engineering time. 58% of teams skip this entirely, and that single gap kills velocity more than anything else.",
+            "Gear 2 calls for scoring experiment ideas before committing engineering time. Record why each test earned its priority.",
           question:
             "None of Nubank's 18 backlog rows carry an Impact, Confidence, or Ease score. Engineering picks the next test from whichever PM asked most recently. What does this tell you about Gear 2, and what's the fix?",
           toolName: "Google Sheets",
@@ -2923,7 +2923,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           unhealthy:
             "Zero rows carry a score, and the next test is chosen by seniority or urgency of the request, not evidence.",
           interpret:
-            "Missing ICE scores plus a HiPPO-driven pick order is the exact failure mode the lesson calls out: 58% of teams skip prioritization, and it is the single most common reason velocity collapses.",
+            "Missing ICE scores make it hard to explain why this test went first. Record the criteria behind each priority.",
           soWhat: [
             {
               symptom: "Engineering picks tests by whoever asked most recently",
@@ -3017,7 +3017,7 @@ export const GROWTH_PROJECTS: Record<string, Project[]> = {
           concept: "Scoring backlog items with ICE before committing engineering time",
           lessonAnchor: "gear-2-prioritization",
           theoryRecap:
-            "Score every hypothesis on Impact x Confidence x Ease before committing engineering time. 58% of teams skip this, and it's the single biggest reason velocity collapses.",
+            "Score each hypothesis for impact, confidence and ease before committing engineering time.",
           question:
             "You now have 5 hypotheses. Score each 1-10 on Impact, Confidence, and Ease, then rank them. Which one ships first?",
           toolName: "Google Sheets",

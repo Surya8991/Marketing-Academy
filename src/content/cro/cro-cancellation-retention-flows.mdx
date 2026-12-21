@@ -1,70 +1,57 @@
 export const lessonMeta = {
   title: "CRO for Cancellation & Retention Flows",
   level: "Advanced",
-  summary: "How to design a cancellation flow that legitimately saves 10-34% of leaving customers, and where the line sits between a real retention offer and an FTC-flagged dark pattern.",
+  summary: "Design a clear cancellation path, offer an optional alternative and measure retained subscriptions.",
 };
 
 # CRO for Cancellation & Retention Flows
 
-Most CRO work happens at the top of the funnel: landing pages, checkout, onboarding. The cancellation flow is the one moment nobody wants to optimize, and it is exactly why it is so valuable.
+A subscriber who opens account settings to cancel should be able to end renewal. If you offer a downgrade or pause, give the subscriber enough information to decide and an immediate path to cancel.
 
 ## Quick Summary
 
-- A well-designed cancellation flow saves 10-34% of attempted cancellations, and it does this without deception, by matching a retention offer to the customer's actual stated reason for leaving.
-- The regulatory ground shifted hard in 2025-2026: the FTC's "click-to-cancel" rule was vacated by the Eighth Circuit in July 2025, but the FTC reopened rulemaking in January 2026 and enforcement against deceptive subscription practices continues regardless of the rule's status.
-- California's amended Automatic Renewal Law, effective July 2025, caps you at a single retention offer during cancellation and requires the click-to-cancel option to be shown at the same time.
-- The line between "retention offer" and "dark pattern" is simple to state and hard to hold under pressure: friction and personalization are fine, hiding or delaying the actual exit is not.
-- Design the flow around one non-negotiable, the customer must always be one click away from a confirmed cancellation.
+- Keep cancellation visible and usable throughout the flow.
+- An optional offer can help if it addresses a problem the customer wants solved.
+- Check the rules where you sell and measure how many customers remain by choice.
 
 ## Why This Moment Matters for CRO
 
-CRO usually means moving someone toward a purchase. Cancellation flows are CRO in reverse, and they are higher-stakes than almost anything else you design.
+A subscriber who no longer needs a tool may want to pause. Someone who needs fewer seats may prefer a downgrade. Invite the subscriber to give a reason after they can already cancel, or ask them to share it on the confirmation page.
 
-The person in front of you has already decided to leave. That is a fact, not a negotiating position.
-
-What you can influence is *why* they think they are leaving. A user who cancels because they forgot the product exists needs a different intervention than one who cancels because a competitor is cheaper.
-
-This is also the highest-trust moment in the entire customer lifecycle. Handle it clumsily and the customer churns loud, on review sites, on social, in your support inbox, and comes back never. Handle it well and roughly a third of them stay, on terms they chose.
-
-The mechanism is not manipulation. It is relevance: an exit survey question that actually informs the very next screen, instead of every user seeing the same generic "wait, don't go" offer regardless of what they said.
+Count all eligible cancellation attempts and compare voluntary continuation, later cancellations and billing complaints. In a hypothetical test, 18 of 200 eligible customers stay in the offer group and 10 of 200 stay in the comparison group after one renewal cycle. That is a four-percentage-point difference.
 
 ## The Regulatory Line: Legitimate Offers vs Dark Patterns
 
-The legal backdrop moved twice in twelve months, and both directions matter for how you build.
+On July 8, 2025, the [Eighth Circuit vacated](https://infobytes.orrick.com/wp-content/uploads/Per-Curiam-Order-3.pdf) the FTC’s 2024 amendment after finding that the agency failed to follow the preliminary regulatory analysis procedure. The FTC [announced a new advance notice in March 2026](https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-seeks-public-comment-response-advance-notice-proposed-rulemaking-regarding-negative-option) soliciting input on possible approaches.
 
-In July 2025, the Eighth Circuit vacated the FTC's Click-to-Cancel rule, [ruling the agency skipped a required economic-impact analysis](https://www.sidley.com/en/insights/newsupdates/2025/07/us-ftc-click-to-cancel-rule-struck-down) before finalizing it. That killed the specific federal rule, not the underlying legal theory.
+The federal [Restore Online Shoppers’ Confidence Act](https://uscode.house.gov/us/usc/119-120/t15/s8403/) requires simple mechanisms for consumers to stop recurring charges on covered online negative-option transactions. A negative option is a purchase arrangement that treats the customer’s failure to cancel as agreement to continue.
 
-By January 2026, [the FTC had submitted a new rulemaking notice to reopen the process](https://www.goodwinlaw.com/en/insights/publications/2026/02/alerts-practices-ba-ftcs-click-to-cancel-rule-gets-new-life), and legal analysts expect any revived rule to closely resemble the original. Meanwhile the FTC and state attorneys general never stopped enforcing existing unfair-and-deceptive-practices law against subscription businesses.
+[California AB 2863](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2863) amended the state’s rules for covered contracts entered into, amended or extended on or after July 1, 2025. When a business presents an online retention offer in response to cancellation, the law calls for a prominent, continuously visible direct cancellation control close to the offer. Process cancellation promptly when the subscriber uses it.
 
-State law filled the gap in the interim. California's amended Automatic Renewal Law, effective July 2025, is now the practical compliance floor for any subscription business with California users: one retention offer maximum, and the plain cancel option must appear on the same screen, not buried after it.
-
-<Callout type="warning">
-Federal rulemaking status is unsettled, but "the rule got vacated" is not license to add friction. State AGs and the FTC's general unfair-and-deceptive-practices authority still apply, and California's rule is stricter than the vacated federal one. Build to the strictest applicable standard, not the weakest currently-enforced one.
-</Callout>
-
-The practical test that separates a legitimate offer from a [dark pattern](/learn/growth/growth-hacking-ethics-dark-patterns): would this step survive if the customer could see your internal metrics? A one-screen discount offer with a visible "no thanks, cancel" button survives. A flow that requires a phone call, hides the cancel link behind three menus, or repeats the same offer after a "no" does not.
+Check whether a proposed design adds steps that obstruct or delay cancellation. This is a common form of [dark pattern](/learn/growth/growth-hacking-ethics-dark-patterns).
 
 ## A Compliant, High-Performing Flow
 
-The shape below fits both the stricter state rules and the FTC's general direction, while still capturing the 10-34% save opportunity.
+Use the direct exit in this example when a subscriber provides no reason or declines an offer.
 
 <VerticalFlow
   title="Responding to a cancellation"
   icon="MousePointerClick"
   nodes={{
-    "A": "Customer clicks Cancel",
-    "B": "Exit survey\none question, why leaving",
+    "A": "Customer opens cancellation controls",
+    "B": "Optional reason selection",
     "C": "Reason category",
     "D": "Single discount offer\nor downgrade tier",
     "E": "Single roadmap note\nor workaround",
     "F": "Single pause option\ninstead of cancel",
     "G": "Skip straight to confirm",
-    "H": "Clear Confirm Cancel button\nalways visible",
+    "H": "Direct Cancel button remains visible",
     "I": "Cancellation confirmed\nno further steps"
   }}
   decisions={["C"]}
   edges={[
-    ["A","B"],
+    ["A","H","Cancel now"],
+    ["A","B","Optional feedback"],
     ["B","C"],
     ["C","D","Price"],
     ["C","E","Missing feature"],
@@ -78,30 +65,37 @@ The shape below fits both the stricter state rules and the FTC's general directi
   ]}
 />
 
-Four design rules make this both compliant and effective:
+Use these design checks before testing an offer:
 
-- **One question, one offer.** The exit survey asks a single question; the response routes to exactly one matched offer, never a stack of counter-offers.
-- **Pause beats discount for "not using it" churn.** A one-click pause (skip 1-3 billing cycles, keep the account) resolves inactivity-driven cancellations without touching price, and it is the single highest-converting non-price offer teams report.
-- **The confirm button never moves.** It is visible on every screen in the flow, styled with normal visual weight, not greyed out or shrunk relative to the offer.
-- **No repeat asks.** If the customer declines the offer, cancel immediately. A second offer on the same visit is the number-one pattern regulators cite as coercive.
-
-Momentum matters here too: a flow that respects "no" the first time is the flow customers describe as painless when they leave a review, and painless reviews are what let you win them back later.
+- **Feedback stays optional.** The subscriber can skip the question and cancel.
+- **Show terms up front.** If offering a pause, give the resumption date and next charge. For a downgrade, explain what access changes.
+- **Keep the direct control visible.** Try the flow on a small screen and with keyboard navigation.
+- **Confirm the result.** Give the date billing stops and the date access ends. Check that the account and payment system agree.
 
 ## Key Takeaways
 
-- Cancellation flows are CRO with the highest trust stakes in the funnel; treat the exit survey response as your only personalization signal, not a formality.
-- The FTC's Click-to-Cancel rule was vacated in July 2025 and is back in active rulemaking as of January 2026, so build to the strictest currently enforced standard (California's amended ARL), not the loosest.
-- One retention offer per cancellation attempt, always paired with a visible, working cancel button, is both the compliant design and the highest-performing one.
-- Pause-instead-of-cancel is frequently the best-converting non-price retention lever for inactivity churn.
-- If a flow would embarrass you shown to a regulator, it is a dark pattern regardless of your intent.
+- Make cancellation easy to find and test that the request stops renewal.
+- Treat a matched offer as an optional choice and explain its billing terms.
+- Calculate voluntary retention and check for later cancellations, disputes and support contacts.
+
+## Frequently Asked Questions
+
+### Does the 2025 decision remove federal cancellation obligations?
+
+The court vacated the 2024 amendment. The Restore Online Shoppers’ Confidence Act still requires a simple way to stop recurring charges in covered online transactions.
+
+### Can I offer a discount during online cancellation in California?
+
+For covered contracts, California allows an offer alongside a prominent, continuously visible and nearby direct cancellation control. The business must promptly process cancellation if the consumer uses that control.
+
+### How should I measure whether a retention offer works?
+
+Compare the share of all assigned eligible attempts still subscribed after the same period. Check later cancellations, complaints and billing disputes alongside that result.
 
 <ResourceList resources={[
-  { title: "U.S. FTC Click-to-Cancel Rule Struck Down (Sidley Austin)", url: "https://www.sidley.com/en/insights/newsupdates/2025/07/us-ftc-click-to-cancel-rule-struck-down", type: "article", free: true },
-  { title: "FTC's Click-to-Cancel Rule Gets New Life (Goodwin Law, Feb 2026)", url: "https://www.goodwinlaw.com/en/insights/publications/2026/02/alerts-practices-ba-ftcs-click-to-cancel-rule-gets-new-life", type: "article", free: true },
   { title: "FTC and State AGs Continue To Scrutinize Subscription Practices (Arnold & Porter, Feb 2026)", url: "https://www.arnoldporter.com/en/perspectives/advisories/2026/02/ftc-and-state-ags-continue-to-scrutinize-subscription-practices", type: "article", free: true },
   { title: "Cancellation Flow Strategies to Reduce Subscription Churn", url: "https://www.recurpay.com/blog/reduce-subscription-churn-2026-guide", type: "article", free: true },
   { title: "Cancellation Flow Examples in 2026: What They Recover and What They Miss (Userpilot)", url: "https://userpilot.com/blog/cancellation-flow-examples/", type: "article", free: true },
-  { title: "Subscription Cancellation Compliance 2026 (AccordShield)", url: "https://accordshield.com/blog-click-to-cancel-saas-subscription-law", type: "article", free: true },
   { title: "WsCube Tech, CRO for Cancellation & Retention Flows (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=CRO+for+Cancellation+%26+Retention+Flows", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, Conversion Rate Optimization", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Conversion+Rate+Optimization", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Conversion Rate Optimization", url: "https://www.youtube.com/@ODMTtelugu/search?query=Conversion+Rate+Optimization", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

@@ -11,14 +11,13 @@ export const lessonMeta = {
 
 Most people who visit your website leave without buying anything. That's just the reality of online shopping. People browse, compare prices, get distracted by a text message, and move on.
 
-On average, only 1-3% of first-time visitors to an e-commerce site will purchase. That means 97-99% of the money you spent getting them there walks out the door.
+People can leave a product page or cart and return later. A retargeting campaign gives eligible previous visitors a relevant reason to come back.
 
 Retargeting (also called remarketing) is how you get a second chance with those people. You show ads specifically to previous visitors after they leave your site. Those ads follow them across Facebook, Instagram, YouTube, Google's display network, and thousands of other websites.
 
 ## Quick Summary
 
-- Only 1-3% of visitors convert on their first visit, retargeting recovers the other 97%
-- Retargeted visitors are 70% more likely to convert than cold audiences (people who have never seen your brand)
+- Use a comparison group to estimate what retargeting adds beyond visits and purchases that would happen anyway.
 - The key is audience segmentation: cart abandoners, product viewers, and past buyers each need a different message
 - Frequency caps (limiting how often one person sees your ad) prevent "ad stalking" and budget waste
 - Always exclude recent purchasers from retargeting, showing them a buy-now ad is annoying and wasteful
@@ -34,10 +33,6 @@ When someone sees your ad for the first time, they're skeptical. They don't know
 Psychologists call this the "mere exposure effect": people develop a preference for things simply because they've encountered them before. Retargeting uses this. The person you're targeting already gave you their attention once, they're far closer to buying than a stranger.
 
 The numbers back this up:
-- Retargeted users are **70% more likely to convert** than cold visitors (AdRoll, 2024)
-- Retargeting ads see a **0.7% average click-through rate** vs. 0.07% for standard display ads, that's 10x better
-- Abandoned cart retargeting specifically can lift conversions from **8% to 26%** (DemandSage, 2025)
-- **92% of marketers** say retargeting outperforms all other ad tactics for ROI
 
 ## How Retargeting Actually Works
 
@@ -85,17 +80,7 @@ Later, when that same person opens Facebook or searches Google, those platforms 
 
 ## The Three Core Audience Segments
 
-<InAction
-  concept="The Three Core Audience Segments"
-  companyName="Wayfair"
-  where="Google Display Network and Google Ads In-Market audience targeting across US and Canadian home goods shoppers"
-  why="Generic broad display campaigns generated low response rates because top-of-funnel visitors were treated identically to shoppers actively comparing furniture specifications and pricing."
-  what="Segmented display remarketing audiences by purchase intent using Google In-Market audience signals, isolating consumers on the cusp of purchasing from early-stage browsers and delivering tailored ad creatives."
-  benefit="Increased ad response rates by up to 20% and lifted short-term conversion behavior by 10% to 30%."
-  timeframe="Multi-week campaign deployment and measurement period"
-  date="2017"
-  source="https://www.thinkwithgoogle.com/marketing-strategies/search/wayfair-consumer-intent/"
-/>
+Compare ad messages for distinct behaviors such as browsing a product and starting checkout. Build the audiences using permitted signals.
 
 This is where most beginners go wrong. They create one giant "everyone who visited my site" audience and show them all the same generic ad. That's a waste.
 
@@ -108,25 +93,15 @@ These people are curious but not committed. They're at the top of the funnel (th
 These people looked at specific products. They're evaluating you. Show them social proof: star ratings, review snippets, user-generated content. If you have a strong guarantee or free return policy, this is the audience to tell.
 
 **3. Cart Abandoners (High Intent)**
-These people almost bought. Something stopped them, price, distraction, or uncertainty. Show them urgency ("Only 3 left!"), a small incentive (10% off, free shipping), or a reminder of what they left behind. This segment consistently has the highest conversion rate of all three.
+A cart starter may still have questions about shipping, fit or returns. Try a reminder that answers one of those questions and verify that any stated stock limit is accurate.
 
 <Callout type="example">
-**Watchfinder Case Study (Google Display, 2024 replication of their benchmark strategy):** Watchfinder, a UK luxury pre-owned watch retailer, built 20 audience segments based on on-site behavior: which watch brand page someone viewed, how long they spent on a listing, whether they visited financing pages, and more. Each segment got a tailored ad creative. The result was a **1,300% ROI** on their retargeting spend and a **34% lower cost-per-acquisition** than their non-brand search campaigns. They also saw a **13% increase in average order value** because buyers who returned via retargeting were better informed and more confident. The core lesson: the more specific your segments, the better your results.
+[Google’s original Watchfinder case study](https://www.thinkwithgoogle.com/_qs/documents/2246/watchfinder-increases-roi-by-remarketing-with-google-analytics_case-studies_1.pdf) reports 1,300% ROI after six months and 34% lower acquisition cost than the retailer’s non-brand search campaigns. These are campaign results for one retailer and a comparison with a separate channel.
 </Callout>
 
 ## Dynamic Retargeting: The Automated Version
 
-<InAction
-  concept="Dynamic Retargeting (Dynamic Product Ads)"
-  companyName="Leroy Merlin Poland"
-  where="Leroy Merlin Poland, the home-improvement retailer, worked with an agency to replace static catalog ads with Dynamic Product Ads on Meta, refreshing the product feed every two hours so retargeting creative always matched real-time pricing and stock."
-  why="Static catalog ads were showing outdated prices and discounts, weakening the retargeting message for shoppers who had already viewed specific products."
-  what="They rebuilt the retargeting setup around Enriched Catalog Ads and Dynamic Product Ads powered directly by the store's product feed, with creative that auto-displayed current pricing, discounts, and campaign themes per shopper."
-  benefit="ROAS climbed 79% year-over-year in the first full month and reached 514% year-over-year by month four, with conversion rate up 353% in month one and peaking at 910% year-over-year in month four"
-  timeframe="March-July 2025"
-  date="2025"
-  source="https://cropink.com/meta-ads-examples"
-/>
+Connect product data to eligible ad formats and check that the price, availability and URL match the current landing page.
 
 For e-commerce stores with many products, manually creating ads for each product is impossible. **Dynamic retargeting** solves this. You upload a product catalog (a data feed with product names, prices, images, and URLs) to Meta or Google. The platform automatically builds an ad featuring the exact product a specific user viewed.
 
@@ -145,7 +120,7 @@ Dynamic retargeting on Meta is called **Dynamic Product Ads (DPAs)**. On Google,
   where="Foodbag, a direct-to-consumer meal kit delivery service in Belgium, ran a dynamic retargeting campaign across French- and Flemish-speaking regions with weekly creative rotation instead of one static ad shown on repeat."
   why="A single ad shown too often to the same small retargeting pool risks the 'ad stalking' effect this lesson warns about, so the team rotated creative and personalized offers weekly to keep ads feeling fresh."
   what="They combined dynamic retargeting with contextually placed, weekly-refreshed creative and real-time discount messaging aimed specifically at past visitors."
-  benefit="the campaign drove 5,976 unique conversions at a cost per acquisition of €4.90, with visitors spending an average of nearly 6 minutes on site after clicking through"
+  benefit="StackAdapt reports 5,976 unique conversions, a €4.90 CPA and 5 minutes 57 seconds average time on site for the campaign."
   timeframe="campaign period reported in the case study"
   date="2024"
   source="https://www.stackadapt.com/case-studies/dynamic-retargeting-boost-conversions"
@@ -153,7 +128,7 @@ Dynamic retargeting on Meta is called **Dynamic Product Ads (DPAs)**. On Google,
 
 The biggest risk in retargeting is overexposure. If someone sees your ad 20 times in a week without buying, they're not going to suddenly change their mind. They'll start to resent your brand.
 
-**[Frequency cap](/learn/paid-ads/ad-frequency-creative-fatigue)** (the setting that limits how many times one person sees your ad per week) is essential. Most practitioners cap at 5-10 impressions per person per week. On Meta, you set this in the ad set settings under "Frequency cap." On Google Display, it's under campaign settings.
+A **[frequency cap](/learn/paid-ads/ad-frequency-creative-fatigue)** limits exposure where the campaign provides that control. Review frequency and reach even when the setting is unavailable.
 
 Beyond caps, rotate your creative (the image and text of your ad). If someone has seen the same ad 3 times and hasn't clicked, switch to a different angle: try a video testimonial instead of a product photo, or lead with a guarantee instead of a discount.
 
@@ -190,7 +165,7 @@ Beyond caps, rotate your creative (the image and text of your ad). If someone ha
 ## Real Company Results
 
 <Callout type="example">
-**Myfix Cycles (Facebook Retargeting, 2017, still a benchmark strategy):** This Canadian bicycle retailer ran Facebook retargeting with just three audience segments: 14-day site visitors, cart abandoners, and 180-day past purchasers. The result was a **1,529% ROI** and a **6.38% click-through rate** ($15 earned per $1 spent). The key insight: past purchasers were targeted with complementary accessories, not the same bikes they already bought. That cross-sell audience outperformed the cart abandoner segment.
+When testing a cross-sell for prior purchasers, compare it with a group that did not receive the message. Keep that cohort separate from cart abandoners.
 </Callout>
 
 The Watchfinder and Myfix cases illustrate the same principle: segmentation is the multiplier. Neither brand had a magic product or a huge budget. They just matched the right message to the right person at the right moment.
@@ -201,7 +176,7 @@ The Watchfinder and Myfix cases illustrate the same principle: segmentation is t
 
 **Google Display Network (GDN) and YouTube:** Google's retargeting is called **Remarketing Lists for Search Ads (RLSA)** for search campaigns and **Display Remarketing** for banner ads across 2+ million sites. YouTube retargeting lets you show video ads to past visitors.
 
-**LinkedIn:** Higher cost-per-click, but strong for B2B (business-to-business) brands. LinkedIn retargeting delivers **32% higher post-click conversion rates** than cold audiences for B2B advertisers (LinkedIn, 2024). If you're selling software or professional services, this gap justifies the higher CPCs (cost per click).
+**LinkedIn:** Check which audience sources and exclusions are supported before running a B2B retargeting test.
 
 **Programmatic DSPs:** Platforms like AdRoll, Criteo, and The Trade Desk run retargeting across many networks simultaneously. Better for brands with large budgets and a need for cross-channel reach.
 
@@ -214,7 +189,7 @@ The Watchfinder and Myfix cases illustrate the same principle: segmentation is t
 
 2. **One audience, one ad.** A homepage visitor and a cart abandoner are in completely different mental states. One ad cannot speak to both. Build at minimum 3 segments: browsers, product viewers, and cart abandoners.
 
-3. **No frequency cap.** Without a cap, the same person can see your ad 30+ times in a week. This kills brand perception. Set a weekly frequency cap of 5-10 impressions.
+3. **Ignoring repeat exposure.** Review frequency alongside response and adjust the audience, creative or cap where supported.
 
 4. **Retargeting too broadly.** Retargeting every visitor from the past 180 days dilutes your budget. Start with a tight 30-day window and high-intent pages (product and cart pages). Expand the window only if you have enough budget and traffic.
 </Callout>
@@ -238,6 +213,20 @@ Here's the minimum viable setup to get results:
 ## The One-Line Takeaway
 
 **Retargeting is not about chasing people, it's about showing the right message to someone who already raised their hand, and the profit is in the segmentation.**
+
+## Frequently Asked Questions
+
+### Who can I retarget?
+
+Use eligible people who interacted with your site, app or brand. Honor consent, platform restrictions and exclusions.
+
+### What is dynamic retargeting?
+
+It uses a product feed and eligible activity to select a relevant product for an ad. Keep the feed accurate and current.
+
+### How do I tell whether retargeting changed sales?
+
+Use a comparison group where possible. Compare purchases and cost over the same period rather than crediting every returning customer to the ad.
 
 <ResourceList resources={[
   {

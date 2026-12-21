@@ -6,66 +6,34 @@ export const lessonMeta = {
 
 # AI Image and Video Creation
 
-In 2025, the average time to produce a 60-second marketing video dropped from 13 days to 27 minutes. If your team is still spending weeks on visual production, you are burning budget that AI can recover in an afternoon.
+Suppose you need a short product clip and already have a reliable still of the packaging. Use that image to test one camera movement, then check that the moving clip still represents the product accurately.
 
 ## Quick Summary
 
-- AI image generators such as Midjourney, GPT Image and Adobe Firefly can produce a still image from a description.
-- Video generators such as Runway and Kling can use a still image as the starting point for motion.
-- Traditional video production costs roughly $4,500 per minute. AI production costs around $400 per minute, a 91% reduction ([Zebracat, 2025](https://www.zebracat.ai/post/ai-video-creation-statistics)).
-- 78% of marketing teams now use AI-generated video in at least one campaign per quarter.
-- The hard skill is prompt writing and brand review, not clicking "generate."
+- Generate or edit a still to establish composition.
+- Use an approved still as a starting frame for motion.
+- Count briefing, rejected drafts, editing and review when estimating production cost.
+- Check the product, text and brand details at full size before publishing.
 
 ## What It Actually Is
 
-AI image and video creation tools convert a plain-English description into a visual asset. You type what you want; the model produces it. No camera, no studio, no designer required for a first draft.
+Image models can create a draft from a description or help edit an existing image. Video models can start from text or use reference media, depending on the model.
 
-Think of it like a vending machine for visuals: you put in a description, pull a lever, and get an output. The difference from a real vending machine is that the output is never exactly predictable, which means your job shifts from directing a shoot to iterating on prompts until the machine produces something on-brand.
-
-Two categories exist and they complement each other:
-
-- **Image generators** such as Midjourney and GPT Image can help you test a composition, a product backdrop or a social thumbnail.
-- **Video generators** such as Runway and Kling can animate an approved still for a short product demo. Check each tool’s input and duration limits before planning a sequence.
+[Runway’s image-to-video guide](https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide) describes a workflow where the input image becomes the first frame. It suggests using the accompanying text to describe what should move.
 
 If an older tutorial calls for DALL-E 3, [OpenAI has removed it from the API](https://developers.openai.com/api/docs/models/dall-e-3). Use the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) to choose a supported model and check its input format.
 
-The two workflows connect naturally: generate a still image first, then animate it using an image-to-video tool. This two-step approach gives you far more control than going straight to text-to-video.
+Using a still first lets you approve composition, lighting and product placement before spending time on motion.
 
 ## Why It Matters (with data)
 
-The case for AI visuals in 2025 is no longer theoretical. The numbers are large enough that ignoring them is a strategic choice with real cost implications.
+Compare the cost of approved clips instead of the cost of a single generation. Suppose a pilot costs $60 in credits and takes four staff hours valued at $40 an hour. If the team approves four clips, the total is $220, or $55 per approved clip.
 
-**Cost:**
-- Traditional video production averages $4,500 per minute of finished content.
-- AI-assisted production averages $400 per minute, a 91% cost reduction ([Zebracat, 2025](https://www.zebracat.ai/post/ai-video-creation-statistics)).
-- A typical 10-video social media campaign costs roughly $89 through AI tools versus $100,000+ through a traditional production agency.
-- Small businesses using AI video tools save 70 to 90% on visual production budgets.
-
-**Speed:**
-- The average 60-second marketing video dropped from 13 days to 27 minutes of production time ([Zebracat, 2025](https://www.zebracat.ai/post/ai-video-creation-statistics)).
-- AI videos cut marketing campaign launch timelines by 41% on average.
-- 57% of creative agencies report at least a 38% reduction in production timelines after adopting AI video tools.
-
-**Adoption:**
-- 78% of marketing teams now incorporate AI-generated video into at least one campaign per quarter ([Zebracat, 2025](https://www.zebracat.ai/post/ai-video-creation-statistics)).
-- 73% of Fortune 500 companies have integrated AI video tools into their content workflows.
-- 82% of ecommerce platforms now feature AI-generated product videos.
-- The global AI video generator market was valued at $716.8 million in 2025 and is projected to reach $3.35 billion by 2034 ([Grand View Research](https://www.grandviewresearch.com/industry-analysis/ai-video-generator-market-report)).
-
-**Performance:**
-- AI-generated interactive video ads achieve 52% higher engagement rates versus traditional ads.
-- 78% of social media ads now use AI-generated or AI-assisted video.
-- Over 55% of consumers say they prefer personalized AI-generated video content.
-
-Use these tools when:
-- You need more visual variants than your design budget allows.
-- You want to A/B test creative concepts before committing to a full production.
-- You are localizing content across 10+ markets and cannot afford 10 separate shoots.
-- Your campaign timeline is shorter than a traditional production cycle.
+Keep the brief and quality requirements the same when comparing with another workflow. A product image that requires precise label text may need more post-production than an abstract backdrop.
 
 ## How It Works: The Playbook
 
-The process is a loop, not a linear pipeline. Plan for 3 to 8 iterations before landing on something publishable.
+Run a small first batch and reserve time for review and revisions. Agree on the brief before generating variants.
 
 <VerticalFlow
   title="Creating visual assets from a brief"
@@ -73,7 +41,7 @@ The process is a loop, not a linear pipeline. Plan for 3 to 8 iterations before 
   nodes={{
     "A": "1. Define the brief\n(format, audience, platform, brand constraints)",
     "B": "2. Write a structured prompt\n(subject + setting + style + mood + format)",
-    "C": "3. Generate first batch\n(tool produces 2-4 variations)",
+    "C": "3. Generate first batch\n(save candidates for review)",
     "D": "4. Evaluate against brief\n(anatomy, brand colors, text, composition)",
     "E": "Passes review?",
     "F": "Refine prompt\n(add constraints, fix errors, rerun)",
@@ -102,11 +70,11 @@ Write down the format (square, 16:9, 9:16), the platform (LinkedIn, Instagram, Y
 <InAction
   concept="Structured Prompt Iteration for AI Video"
   companyName="Kalshi"
-  where="Kalshi's in-house creative team, using Google's Veo 3 text-to-video model"
-  why="A 30-second national-broadcast-quality commercial for the 2025 NBA Finals would normally cost seven figures and take months through traditional production"
-  what="The team wrote a script, broke it into a shot list, and iterated structured prompts through roughly 300 to 400 generations to land 15 usable clips, then edited them into a single ad"
-  benefit="The finished commercial aired during the 2025 NBA Finals for approximately $2,000 in production cost, completed in about 48 hours"
-  timeframe="Produced and aired within a 48-hour window during the June 2025 NBA Finals"
+  where="Filmmaker PJ Accetturo, using Google’s Veo 3"
+  why="Kalshi commissioned an ad for the NBA Finals"
+  what="Accetturo wrote a script, broke it into a shot list, and iterated structured prompts through roughly 300 to 400 generations to land 15 usable clips, then edited them into a single ad"
+  benefit="In eWeek’s account, Accetturo made the commercial in two days for about $2,000. That figure describes this production."
+  timeframe="Two days of production, as reported by eWeek"
   date="2025-06"
   source="https://www.eweek.com/news/ai-ad-kalshi-nba-finals/"
 />
@@ -126,11 +94,11 @@ Example of a strong prompt: "a young South Asian professional woman holding a wh
 
 ### Step 3: Generate and evaluate
 
-Most tools produce 2 to 4 variations per generation. Evaluate each one against your brief checklist: Is the anatomy correct? Are there extra fingers or distorted faces? Does the color palette match your brand? Is any text in the image readable and accurate?
+Generate a small set of variations. Evaluate each one against your brief checklist: Is the anatomy correct? Are there extra fingers or distorted faces? Does the color palette match your brand? Is any text in the image readable and accurate?
 
 ### Step 4: Iterate with targeted refinements
 
-Do not rewrite the entire prompt when one element is wrong. Isolate the problem: "add more background blur," "remove the text overlay," "make the lighting warmer." Surgical changes produce faster results than starting from scratch.
+Do not rewrite the entire prompt when one element is wrong. Isolate the problem: "add more background blur," "remove the text overlay," "make the lighting warmer." Keep the other prompt elements fixed so you can compare the effect of the change.
 
 ### Step 5: Apply the brand layer
 
@@ -140,23 +108,23 @@ Do not rewrite the entire prompt when one element is wrong. Isolate the problem:
   companyId="snowflake"
   where="Snowflake's internal marketing design team, using an internal AI agent called CoCo"
   why="Producing on-brand visual assets for fast-moving campaigns was bottlenecked on a small design team's manual turnaround time"
-  what="A designer used CoCo to take a task through ideation, generation, and brand-template application in a single AI-assisted pass instead of the usual multi-day manual process"
+  what="A motion graphics designer used CoCo to build an export pipeline for Summit."
   benefit="A task the designer described as a full week of work was compressed into about 20 minutes"
-  timeframe="Reported as part of Snowflake's 2025-2026 internal AI-native marketing rollout"
+  timeframe="Reported by Snowflake in June 2026"
   date="2026-06"
   source="https://www.snowflake.com/en/blog/snowflake-marketing-ai-council-ai-native-team/"
 />
 
-AI tools do not know your brand. They do not know your exact hex codes, your logo placement rules, or your legal disclaimer requirements. Every AI output must pass through a brand template before it is published. Tools like Adobe Firefly and Canva AI allow you to upload a brand kit, which reduces but does not eliminate this step.
+AI tools do not know your brand. They do not know your exact hex codes, your logo placement rules, or your legal disclaimer requirements. Every AI output must pass through a brand template before it is published. Check the draft against your approved assets and apply final typography and logos during editing.
 
 ### For video: use image-to-video as your starting point
 
 Text-to-video is powerful but unpredictable. The safer workflow for brand-controlled content:
 
 1. Generate a high-quality still image using an image generator.
-2. Import that still into Runway, Kling, or Pika.
+2. Import that still into a tool that accepts an image as input.
 3. Add motion: parallax shift, slow zoom, camera pan, ripple effect.
-4. Keep clips under 10 seconds for social use. Longer clips compound any errors.
+4. Choose a short test clip, then check whether movement changes important details.
 
 <Callout type="tip">
 **Try a two-step workflow.** First generate a still with the composition you want and check it against an approved product reference. Then use an image-to-video tool to add one motion, such as a slow camera move.
@@ -166,60 +134,54 @@ Compare the first, middle and last frames. If a logo changes shape or a label be
 
 ## Real Company Examples
 
-### Coca-Cola: AI Remake of a Classic Ad (November 2024)
+### Coca-Cola reimagines a holiday ad
 
-In November 2024, Coca-Cola released a fully AI-generated remake of its iconic 1995 "Holidays Are Coming" Christmas ad. The production team used Leonardo, Luma, Runway, and Kling to recreate the original environments and motion sequences frame by frame. The campaign ran globally across television and digital channels. The production required no location shoots, no travel budget, and no large crew. Coca-Cola repeated the experiment in November 2025 with a new AI-generated holiday ad produced by Secret Level.
+[Coca-Cola’s 2024 announcement](https://www.coca-colacompany.com/media-center/groundbreaking-digital-experience-and-films-fuse-holiday-heritage-with-cutting-edge-tech) describes three production houses involved in reimagining the 1995 commercial. [The 2025 campaign](https://www.coca-colacompany.com/media-center/coca-cola-refreshes-givers-of-the-season-embraces-ai-powered-storytelling-in-global-holiday-campaign) included two AI-led versions from Secret Level and Silverside AI.
 
-<Callout type="example">
-**Coca-Cola Holiday AI Ad (2024):** Coca-Cola used a stack of four AI tools, Leonardo for image generation, Luma and Runway for video synthesis, and Kling for motion refinement, to recreate a 30-year-old beloved Christmas ad with zero location production. The campaign demonstrated that a brand with a large asset library can use AI to reactivate legacy creative without a studio budget. The key enabler was the brand's existing archive: AI tools work best when they have clear reference material to work from, not a blank brief.
-</Callout>
+### H&M releases images with digital twins
 
-### H&M: AI Digital Twins of Real Models (2025)
+[H&M announced its first set of digital-twin images](https://press.hm.com/newsroom/2025/hm-continues-its-exploration-of-creativity-with-ai?dataId=2687) in July 2025. The release describes denim imagery set against fashion capitals.
 
-In 2025, H&M developed AI-generated digital twins of 30 real-world models. These digital avatars, built with each model's explicit consent and compensated at the same rate as a physical shoot, appeared in ecommerce product listings, social media ads, and seasonal campaign assets across dozens of markets. H&M used this approach to generate localized creative at a speed that traditional photography could not match. The campaign ran across 95 markets with localized creative variations produced in weeks, not months.
+### Mango’s Sunset Dream campaign
 
-### Mango: First Major Fashion Brand Full AI Campaign (July 2024)
+[Mango described its July 2024 campaign process](https://mangofashiongroup.com/en/w/mango-crea-la-primera-campa%C3%B1a-generada-con-inteligencia-artificial-para-su-l%C3%ADnea-teen) for the Teen line’s Sunset Dream collection. The team started by photographing the real garments. After generation, the art team selected and retouched the images in the studio.
 
-In July 2024, Mango became one of the first major fashion retailers to launch a campaign generated entirely with AI tools. The campaign was for its Teen line's Sunset Dream collection and ran in 95 markets. No models were flown to shoot locations. No sets were built. Every visual asset in the campaign, still images, video clips, social content, was AI-generated and brand-reviewed before publication.
+Try that sequence with a product you have permission to photograph. Use the approved photo as a reference for reviewers checking the generated drafts.
 
 ## Common Mistakes
 
-<Callout type="warning">
-**Mistake 1: Publishing raw AI output without a review pass.** The most damaging AI visual failures share a common cause: someone clicked "generate," liked the result at thumbnail size, and published it without zooming in. At 100% zoom, AI images frequently show anatomical errors (extra fingers, merged hands, asymmetric ears), text that is garbled or misspelled, brand colors that are off by a significant degree, and logo placements that violate brand guidelines. Build a mandatory 60-second checklist: finger count, face symmetry, text accuracy, color match, logo placement. This single step prevents the "AI fail" screenshots that end up going viral.
-</Callout>
-
-**Mistake 2: Writing vague [prompts](/learn/ai-marketing/prompt-engineering-marketers) and blaming the tool.**
-"A professional marketing image" is not a prompt. It is a request with no information. The model will guess, and its guess will be generic. Every hour you spend learning structured prompt writing saves you five hours of iteration. Study the prompt guides for each tool you use, they are free and cover the specific syntax each model responds to.
-
-**Mistake 3: Using AI video for everything, including things it handles poorly.**
-AI video generation in 2025 is excellent at: atmospheric scenes, product reveals, abstract motion, nature footage, and cinematic transitions. It is still unreliable for: sustained close-ups of human faces, hands, and fingers in motion, speech that requires lip-sync accuracy, and text that needs to be readable. Match the tool to the task.
-
-**Mistake 4: Skipping the brand layer step.**
-AI tools generate on-trend visuals, not on-brand visuals. "On-trend" means whatever the training data has most of. "On-brand" means your specific color codes, your typography, your logo placement rules, and your tone. These are not the same thing. Always pass AI output through a brand template.
-
-**Mistake 5: Not keeping a prompt library.**
-Most teams regenerate good prompts from scratch every time because no one saved the prompt that produced a strong result three weeks ago. After any successful generation, save the exact prompt, the tool, the settings, and the output in a shared document. Within two months you will have a prompt library that produces consistent results faster than starting from scratch each time.
+- **Publishing after a thumbnail check.** Inspect the still and sample frames at full size. Verify text, hands, product color and logos.
+- **Changing the whole prompt at once.** Test one change, such as scene lighting, and keep the working brief and output for comparison.
+- **Assuming every shot will behave the same way.** Test lip movement, close-up hands and readable text on the actual model and shot. Use conventional editing or footage when the draft misses the brief.
+- **Losing the production record.** Save the prompt, selected image, model and settings together so teammates can understand how the asset was made.
 
 If the stills will become a series of posts, [set a consistent visual style](/learn/ai-marketing/ai-image-generation-social-content) before generating the next image.
 
 ## Key Takeaways
 
-- The cost and time barrier to visual content production has dropped 90%+ in the past two years, this changes what is feasible for every team size.
-- AI image and video tools are iteration engines, not magic buttons. The skill is in the prompt and the review, not the generation.
-- The two-step workflow (generate still image, then animate it) gives you more control and fewer errors than text-to-video from scratch.
-- Every AI visual must pass through a brand review before publishing. The tool does not know your brand; you do.
-- Major brands (Coca-Cola, H&M, Mango) are already running global campaigns at scale using these tools. Early movers are building workflows and prompt libraries that will compound as the tools improve.
-- Save every prompt that works. A prompt library is the real competitive asset, not any single generated image.
+- Approve a still before testing motion when the composition matters.
+- Compare the cost of assets that pass review, including the time spent on rejected clips and editing.
+- Check both the opening frame and the motion for drift in product details.
+
+## Frequently Asked Questions
+
+### How do I turn a still into a video?
+
+Start with an approved still and describe one movement in the video prompt. Check that the product stays accurate across the clip.
+
+### What should I check before publishing an AI visual?
+
+Review product details, logos, text, anatomy and composition at full size. In a video, check several frames.
+
+### How do I measure the cost of AI video?
+
+Add generation credits, staff time and editing costs, then divide by the number of clips that pass review.
 
 <ResourceList resources={[
-  { title: "150+ AI Video Creation Statistics for 2025 - Zebracat", url: "https://www.zebracat.ai/post/ai-video-creation-statistics", type: "article", free: true, note: "Comprehensive stats on AI video adoption, cost savings, and engagement rates" },
-  { title: "AI Video Generator Market Size and Forecast to 2034 - Grand View Research", url: "https://www.grandviewresearch.com/industry-analysis/ai-video-generator-market-report", type: "article", free: true, note: "Market sizing, CAGR projections, and industry adoption data" },
-  { title: "11 Brands Making Video Ads With AI - Kapwing", url: "https://www.kapwing.com/resources/11-brands-making-video-ads-with-ai-its-not-just-coca-cola/", type: "article", free: true, note: "Real brand examples including Coca-Cola, Toys R Us, and more with campaign details" },
   { title: "Midjourney Documentation - Prompt Guide", url: "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics", type: "docs", free: true, note: "Official guide to writing effective Midjourney prompts with syntax examples" },
   { title: "Runway Gen-3 Alpha - Capabilities Overview", url: "https://runwayml.com/research/introducing-gen-3-alpha", type: "article", free: true, note: "Overview of Runway text-to-video and image-to-video capabilities" },
   { title: "Adobe Firefly for Enterprise", url: "https://www.adobe.com/products/firefly.html", type: "tool", free: false, note: "Brand-safe AI image generation with integrated brand kit support" },
   { title: "OpenAI image generation guide", url: "https://developers.openai.com/api/docs/guides/image-generation", type: "docs", free: true, note: "Supported models, image inputs and editing examples" },
-  { title: "9 AI Marketing Campaigns Pushing Creative Boundaries - Superside", url: "https://www.superside.com/blog/ai-marketing-campaigns", type: "article", free: true, note: "In-depth case studies on how leading brands structure AI visual campaigns" },
   { title: "WsCube Tech, AI Image & Video Creation (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AI+Image+%26+Video+Creation", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, AI in Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=AI+in+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, AI in Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=AI+in+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

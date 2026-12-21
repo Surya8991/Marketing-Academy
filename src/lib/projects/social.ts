@@ -2323,7 +2323,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           soWhat: [
             {
               symptom: "Every slot in the 4-week shell already has content assigned before week 1",
-              action: "Clear 2-3 slots per week back to empty and label them Reactive, resist filling them until the week arrives",
+              action: "Clear two or three slots across the 12-post month and label them Reactive. Fill them during the week they run.",
               effort: "5 min",
             },
           ],
@@ -2414,7 +2414,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           concept: "Reserved reactive slots",
           lessonAnchor: "step-3-set-the-702010-content-split",
           theoryRecap:
-            "The lesson requires the 20% reactive bucket to stay genuinely empty until the week arrives; locking 100% of slots to planned evergreen content removes the ability to respond to anything.",
+            "For this exercise, leave about 20% of the slots open until the week they run. That gives the team room to cover a timely customer story or trend.",
           question:
             "All 21 slots in this 3-week calendar were filled with evergreen pillar content the month before, none left blank. What happens when something worth reacting to comes up?",
           toolName: "Google Sheets",
@@ -3093,7 +3093,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           specimen:
             "Post opens: 'Today I wanted to take a moment to share some thoughts on something that's been on my mind lately as we think about how our industry continues to evolve in interesting ways, particularly around...' (the actual claim doesn't appear until character 260)",
           specimenSource: "synthetic-realistic",
-          prompt: "LinkedIn truncates at roughly 140 characters on mobile. Evaluate whether this opening survives that truncation.",
+          prompt: "Preview this opening on a mobile screen. Check whether the visible text gives readers a concrete reason to expand the post.",
           answerKey: [
             {
               defect: "The concrete claim doesn't appear until character 260, well past the ~140-character mobile truncation point, so the visible preview shows only throat-clearing",
@@ -4035,18 +4035,18 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       title: "The 90-Day Cadence Plan: Building a Daily Notes Content Calendar",
       timeEstimate: "30 minutes",
       timeMinutes: 30,
-      objective: "Build a 7-day rotating Notes content calendar using the lesson's four proven formats, sized to a realistic 1-to-3-Notes-per-day cadence, so a newsletter never faces a blank page.",
+      objective: "Build a seven-day Notes schedule around formats you can draft and review consistently.",
       companyId: "ustraa",
       scenario: "You run growth for Ustraa, the Gurugram-founded men's grooming D2C brand VLCC Health Care acquired in 2023 for roughly ₹61 crore. Leadership wants a Substack newsletter for grooming education content, and you have to prove daily Notes posting is sustainable before committing budget to it.",
       brief: "Build a 7-day rotating calendar mapping each day to one of the four Notes formats (contrarian take, vulnerable confession, generosity Note, behind-the-scenes), so posting never depends on daily inspiration.",
       mode: "build",
-      conceptsCovered: ["Posting cadence as the entry ticket for algorithmic distribution", "Rotating through the four proven Notes formats"],
+      conceptsCovered: ["Planning a sustainable posting cadence", "Rotating through four Notes formats"],
       steps: [
         {
           stepId: "step-1-cadence-calendar",
-          concept: "Posting cadence as the entry ticket for algorithmic distribution",
+          concept: "Planning a sustainable posting cadence",
           lessonAnchor: "the-daily-operational-playbook",
-          theoryRecap: "The lesson's Step 1 states creators who post weekly stall while daily posters compound, because each Note trains the algorithm on what the audience looks like. Step 2 gives four repeatable formats so daily output doesn't mean daily invention.",
+          theoryRecap: "Choose a cadence you can maintain and rotate a few formats so you can compare results across the same observation window.",
           question: "You have one week and four formats. How do you distribute them across 7 days at 1 to 3 Notes per day without repeating a format twice in a row?",
           toolName: "Google Sheets",
           where: "Open a new sheet with columns Day, Time Slot, Format, Draft Hook, Restack Target.",
@@ -4060,7 +4060,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           outputSample: "Mon: Contrarian take, 'Everyone says beard oil needs 10 ingredients. Here's why 3 is enough.', Restack: @groomingscience\nTue: Behind-the-scenes, screenshot of a failed 2019 product batch, Restack: @menshealthindia\nWed: Generosity Note, recommend 6 grooming/skincare writers, Restack: (n/a, this IS the generosity Note)\nThu: Vulnerable confession, 'Our first Notes month got 40 subscribers, here's the mistake', Restack: @d2cindia\nFri: Data-backed industry insight, one stat from the newsletter's last issue, Restack: @beautyops\nSat: Contrarian take, restack-with-comment only (lighter day), Restack: @groomingscience\nSun: Behind-the-scenes, weekly analytics screenshot, Restack: @menshealthindia",
           healthy: "Every day has an assigned format before the week starts, and no two consecutive days share a format.",
           unhealthy: "A blank calendar with only 'post something' as the plan, which is how creators stall after week one.",
-          interpret: "A pre-built rotation removes the daily decision of what to post, the single biggest reason creators quit before day 30 per the lesson's Common Mistakes section.",
+          interpret: "Drafting the next week's hooks makes the calendar easier to maintain and gives the team time to review the mix.",
           soWhat: [
             { symptom: "Team keeps missing days because no one knows what to post", action: "Pre-fill the 7-day rotation one week ahead every Sunday", effort: "30 min" },
             { symptom: "Same format posted 3 days running, engagement flattening", action: "Enforce the no-repeat-adjacent-day rule in the calendar", effort: "5 min" },
@@ -4101,8 +4101,8 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
         {
           stepId: "step-1-subscriber-ranking",
           concept: "Subscriber-conversion rate per impression as the real success metric",
-          lessonAnchor: "the-core-signals-the-algorithm-rewards",
-          theoryRecap: "The lesson's algorithm-signals section states Notes that drive subscribe clicks get more distribution than Notes that just collect likes, and the Key Takeaways section warns a 500-like Note that drives 5 subscribers loses to a 50-like Note that drives 30.",
+          lessonAnchor: "the-core-signals-to-review",
+          theoryRecap: "The lesson separates likes, followers and subscriptions. This diagnostic compares subscribers per 100 likes as a descriptive ratio, since the supplied data does not include impressions.",
           question: "Note #7 has 940 likes but only 6 new subscribers. Note #3 has 180 likes and 61 new subscribers. Which one gets repeated next month?",
           toolName: "Google Sheets",
           where: "Import the 12-row Notes export, add a calculated Subscribers-per-100-Likes column.",
@@ -4116,7 +4116,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
           outputSample: "Note #7 (Poll, meme format): 940 likes, 55 restacks, 6 subscribers -> 0.6 per 100 likes. FALSE POSITIVE, high likes, low conversion.\nNote #3 (Generosity Note): 180 likes, 41 restacks, 61 subscribers -> 33.9 per 100 likes. TOP PERFORMER.\nNote #9 (Vulnerable confession): 210 likes, 18 restacks, 44 subscribers -> 20.9 per 100 likes.\nNote #1 (Contrarian take): 305 likes, 29 restacks, 38 subscribers -> 12.5 per 100 likes.\n... 8 more rows, sorted by conversion rate",
           healthy: "The repeat list is built from the conversion-rate ranking, generosity Notes and vulnerable confessions dominate the top 3.",
           unhealthy: "The repeat list is built from raw like counts, which would put the poll-meme Note back in rotation next month.",
-          interpret: "Likes measure attention, subscribers-per-100-likes measures whether that attention converts to the platform's actual currency, an owned email address.",
+          interpret: "Subscribers per 100 likes is a descriptive ratio. It does not show which people liked and subscribed, so do not treat it as a conversion rate.",
           soWhat: [
             { symptom: "Team keeps making poll and meme Notes because they get the most likes", action: "Switch the monthly reporting metric from total likes to subscribers-per-100-likes", effort: "5 min" },
             { symptom: "No one can tell which format to double down on", action: "Sort the export by conversion rate before every monthly content review", effort: "30 min" },
@@ -4135,7 +4135,7 @@ export const SOCIAL_PROJECTS: Record<string, Project[]> = {
       successCriteria: [
         "Correctly identifies the high-like, low-conversion Note as a false positive",
         "Ranks all 12 Notes by the calculated subscribers-per-100-likes metric",
-        "Recommends exactly 3 formats to repeat, matching the top 3 by conversion rate",
+        "Recommends exactly three formats to test again based on the sample results",
       ],
       portfolioReady: true,
     },

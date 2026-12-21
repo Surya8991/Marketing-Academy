@@ -18,7 +18,7 @@ A SaaS referral can earn a one-time bounty or a share of eligible subscription p
 
 ## Why Recurring Commission Exists
 
-A one-time e-commerce affiliate payout is simple: customer buys, affiliate gets a cut, done. SaaS doesn't work that way because the product itself is a subscription, so a single "sale" isn't really a sale, it's the start of an ongoing relationship.
+A subscription can create several commissionable payments, while a one-time program pays for one eligible purchase. Some subscription programs also pay a one-time bounty.
 
 [HubSpot's affiliate programme](https://www.hubspot.com/partners/affiliates) illustrates a capped arrangement. Its starter offer pays 30% recurring commission for up to one year.
 
@@ -36,36 +36,50 @@ Here's the problem recurring commission creates: what happens when the customer 
 
 If the affiliate already got paid for month two and the customer churned after month one, the company overpaid. A **clawback** is the mechanism that reverses that commission, either by deducting it from a future payout or by holding a reserve balance against exactly this scenario.
 
-Clawback policy typically covers three triggers:
+A contract may specify these reasons for reversing commission.
 
 - **Refunds.** If the company refunds the customer, the affiliate loses the commission tied to that payment.
-- **Chargebacks.** A disputed credit card charge triggers the same reversal.
-- **Early churn.** Some programs claw back the signup bonus if the customer cancels within a defined window, often 30 to 90 days.
+- **Chargebacks.** A disputed payment may lead to a reversal under the program terms.
+- **Early churn.** Some programs claw back the signup bonus if the customer cancels within a defined window, defined in the contract.
 
 <Callout type="warning">
-The cleanest churn-safe design pays strictly in arrears on confirmed billing events, using something like a Stripe webhook: no payment, no commission, period. Programs that pay commission upfront on signup, before the first successful charge even clears, are the ones that end up chasing affiliates for clawbacks later. Design the payment trigger correctly from day one and you avoid most of the dispute.
+Define when a payment becomes eligible and when it becomes final. An arrears policy can wait for a collected payment, while the agreement establishes how to handle later refunds and disputes.
 </Callout>
 
 ## How This Changes Affiliate Behavior
 
-Because SaaS commission is tied to retention, the affiliates who succeed long-term think differently than a typical e-commerce affiliate. Sending someone who will churn in month one isn't just a wasted click, it actively costs the affiliate money down the line through clawbacks.
+Under a recurring agreement, commission depends on how long customers continue making eligible payments. A refund can also reduce the affiliate’s payout depending on the terms.
 
 This pushes good SaaS affiliates toward a few habits:
 
-- **Qualifying traffic before the click.** A detailed comparison article that filters for buyer intent converts better and retains longer than a generic "best tools" listicle.
-- **Explaining the product honestly**, including who it's a bad fit for, since a mismatched signup is a near-guaranteed churn and clawback.
+- **Qualifying traffic before the click.** A detailed comparison article that filters for buyer intent lets readers assess product fit before signing up.
+- **Explaining the product honestly**, including who it's a bad fit for, since a mismatched signup is may lead to a refund or cancellation.
 - **Tracking cohort retention**, not just signup volume, sophisticated SaaS affiliates watch how their referred customers behave at 30, 60, and 90 days.
 - **[Negotiating](/learn/affiliate-marketing/affiliate-program-negotiation) commission caps or floors** upfront, so both sides know exactly how clawbacks will be calculated before any money moves.
 
-This is the core difference from e-commerce affiliate economics: an e-commerce affiliate's job ends at the click-to-cart. A SaaS affiliate's earnings depend on decisions made weeks or months after the click, decisions the affiliate has no direct control over but every financial stake in.
+Check the payout period, eligibility rules, and reversals for each program. A one-time purchase can also be refunded.
 
 ## Key Takeaways
 
 - Model eligible billings, commission rate and payout duration separately.
 - Clawbacks reverse commission when a customer refunds, disputes a charge, or churns within an early window, protecting the company from overpaying on customers who didn't stick.
-- Paying strictly in arrears on confirmed billing events, rather than upfront on signup, is the cleanest way to avoid painful clawback disputes later.
+- Specify when payment is confirmed and how to handle later reversals.
 - Good SaaS affiliates optimize for retention and fit, not just clicks, because their long-term earnings depend on customers who actually stay subscribed.
-- This recurring, churn-adjusted model is fundamentally different from one-time-purchase e-commerce affiliate economics, where the transaction closes the moment the sale completes.
+- A recurring model uses several eligible bills. A one-time model counts one approved result.
+
+## Frequently Asked Questions
+
+### What is a recurring SaaS affiliate commission?
+
+It pays a share of eligible subscription payments for the period in the agreement.
+
+### What is a clawback?
+
+It reverses previously credited commission under terms such as refunds, disputes, or early cancellation.
+
+### How do you model the payout?
+
+Multiply eligible billing by the commission rate and apply the duration and reversal rules.
 
 <ResourceList resources={[
   { title: "Best SaaS Affiliate Programs 2026 (Operator Guide) (Track360)", url: "https://track360.io/blog/best-saas-affiliate-programs-2026", type: "article", free: true },

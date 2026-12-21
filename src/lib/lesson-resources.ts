@@ -140,11 +140,11 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "AI Agent Statistics 2025: Adoption, ROI, and Market Trends", url: "https://www.warmly.ai/p/blog/ai-agents-statistics" },
-      { title: "88% of AI Agent Early Adopters See Positive ROI (Google Cloud)", url: "https://inkeep.com/blog/google-cloud-agent-roi" },
-      { title: "Agentic AI Marketing: Autonomous Strategy and Campaigns", url: "https://azariangrowthagency.com/agentic-ai-marketing-shift/" },
-      { title: "10 Ways Sephora is Using AI - Case Study 2025", url: "https://digitaldefynd.com/IQ/sephora-using-ai-case-study/" },
-      { title: "Top 10 AI Marketing Agents Transforming Campaigns in 2025", url: "https://superagi.com/top-10-ai-marketing-agents-transforming-campaigns-in-2025-real-world-use-cases/" },
+      { title: "Building effective AI agents", url: "https://www.anthropic.com/research/building-effective-agents" },
+      { title: "Google Cloud on its 2025 ROI of AI report", url: "https://cloud.google.com/blog/products/ai-machine-learning/get-started-with-vertex-ai-agent-builder" },
+      { title: "Klarna’s Q1 2024 AI production account", url: "https://www.klarna.com/international/press/ai-helps-klarna-cut-marketing-agency-spend-by-25-and-run-more-campaigns/" },
+      { title: "Google Cloud architecture for generative AI", url: "https://cloud.google.com/architecture/ai-ml" },
+      { title: "Anthropic on measuring agent performance", url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" },
       { title: "AI Agents in LangGraph - DeepLearning.AI Short Course", url: "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/" },
     ],
     docs: [
@@ -399,8 +399,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       ],
     },
     articles: [
-      { title: "150+ AI Video Creation Statistics for 2025 - Zebracat", url: "https://www.zebracat.ai/post/ai-video-creation-statistics" },
-      { title: "AI Video Generator Market Size and Forecast to 2034 - Grand View Research", url: "https://www.grandviewresearch.com/industry-analysis/ai-video-generator-market-report" },
+      { title: "Runway image-to-video prompting guide", url: "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" },
+      { title: "OpenAI image generation guide", url: "https://developers.openai.com/api/docs/guides/image-generation" },
       { title: "11 Brands Making Video Ads With AI - Kapwing", url: "https://www.kapwing.com/resources/11-brands-making-video-ads-with-ai-its-not-just-coca-cola/" },
       { title: "Runway Gen-3 Alpha - Capabilities Overview", url: "https://runwayml.com/research/introducing-gen-3-alpha" },
       { title: "9 AI Marketing Campaigns Pushing Creative Boundaries - Superside", url: "https://www.superside.com/blog/ai-marketing-campaigns" },
@@ -651,7 +651,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "Semrush: Best AI SEO Tools for 2025", url: "https://www.semrush.com/blog/best-ai-seo-tools/" },
       { title: "AIMultiple: Top 12 AI SEO Use Cases with Case Studies", url: "https://aimultiple.com/seo-ai" },
       { title: "Schema App: Entity Linking Increases AIO Visibility by 19.72%", url: "https://www.schemaapp.com/schema-markup/case-study-entity-linking-increases-aio-visibility/" },
-      { title: "Similar AI: RVshare Internal Linking Case Study", url: "https://similar.ai/platform/internal-linking/" },
+      { title: "Similar AI: Revenue-Based Internal Linking Case Study", url: "https://similar.ai/case-studies/high-value-page-boosting-results/" },
       { title: "Quattr: Automated Internal Linking for Enterprises", url: "https://www.quattr.com/blog/automated-internal-linking-tools-for-enterprises" },
       { title: "AirOps: Using AI to Improve Internal and External Linking", url: "https://www.airops.com/blog/using-ai-to-improve-seo-exploring-internal-links-and-backlinks" },
     ],
@@ -1124,8 +1124,8 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
     },
     articles: [
       { title: "MarTech: A guide to attribution models in GA4", url: "https://martech.org/a-guide-to-attribution-models-in-ga4/" },
-      { title: "PPC Land: Google Analytics drops three major features", url: "https://ppc.land/google-analytics-drops-three-major-features-that-will-reshape-how-marketers-track-campaigns/" },
-      { title: "Cometly: First Touch vs Last Touch Attribution", url: "https://www.cometly.com/post/first-touch-vs-last-touch-attribution-426e5" },
+      { title: "Google Analytics funnel exploration", url: "https://support.google.com/analytics/answer/9327974" },
+      { title: "eBay paid search field experiment", url: "https://faculty.haas.berkeley.edu/stadelis/Tadelis.pdf" },
       { title: "Airbnb Q4 2022 Shareholder Letter", url: "https://news.airbnb.com/airbnb-q4-2022-and-full-year-financial-results/" },
     ],
     docs: [
@@ -4339,7 +4339,7 @@ export const LESSON_RESOURCES: Record<string, LessonResourceData> = {
       { title: "WordStream: Google Ads Benchmarks 2025", url: "https://www.wordstream.com/blog/2025-google-ads-benchmarks" },
       { title: "Meta for Business: Ad copy creative best practices", url: "https://www.facebook.com/business/help/270061959870963" },
       { title: "Billo: What Is a Good CTR for Ads? 2025 Benchmarks Across Platforms", url: "https://billo.app/blog/what-is-a-good-ctr/" },
-      { title: "GoInflow: Facebook Ads Case Study - 785% Revenue in 30 Days", url: "https://www.goinflow.com/blog/facebook-ads-case-study-seltzer-goods/" },
+      { title: "GoInflow: Seltzer Goods Facebook Ads Case Study", url: "https://www.goinflow.com/blog/facebook-ads-case-study-seltzer-goods/" },
       { title: "Madgicx: Facebook Ads A/B Testing Strategies That Actually Work", url: "https://madgicx.com/blog/a-b-testing-facebook" },
     ],
     docs: [

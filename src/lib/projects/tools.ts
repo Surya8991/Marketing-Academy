@@ -2783,7 +2783,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
       ],
       toolStack: {
         free: [
-          { toolName: "Google Analytics 4", role: "Review the events list, mark key events, check tagging instructions", why: "Free for any site under 10 million hits per month, no paid tier needed", required: true, lastVerified: "2026-08" },
+          { toolName: "Google Analytics 4", role: "Review the events list, mark key events, check tagging instructions", why: "Standard GA4 properties support event collection and reports. Check property limits against your needs.", required: true, lastVerified: "2026-08" },
         ],
         paid: [],
       },
@@ -3433,7 +3433,7 @@ export const TOOLS_PROJECTS: Record<string, Project[]> = {
           {
             toolName: "Zapier",
             role: "Where the designed spec actually gets built once the logic is confirmed",
-            why: "Free plan (5 Zaps, 100 tasks/month) is enough to build and test one Zap from this spec",
+            why: "The Free plan lists 100 tasks and two-step Classic Zaps. Test a single-action version or use a plan that supports the complete multi-step workflow",
             required: true,
             lastVerified: "2026-08",
           },

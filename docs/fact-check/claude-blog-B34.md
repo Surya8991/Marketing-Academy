@@ -53,3 +53,4 @@ Fetched 2026-12-21.
 | molas | T2 | [Molas simulation](https://www.alexmolas.com/2025/10/30/bayesian-ab-test-peeking.html) | “the false positive rate increases to” |
 | statsig | T1 | [Statsig multiple comparisons](https://www.statsig.com/perspectives/multiple-comparisons-abtests-care) | “Now you're looking at a 64% chance that at least one of those "significant" results is bogus.” |
 | opti | T1 | [Optimizely segment documentation](https://docs.optimizely.com/experimentation-strategy/docs/simpson-s-paradox-discover-possibilities-with-your-segments-not-shipping-decisions) | “Interpreting metric movements at the segment level” |
+| gb | T1 | [GrowthBook multiple testing corrections](https://docs.growthbook.io/statistics/multiple-corrections) | “simply multiplies p-values by the number of tests in the family.” |

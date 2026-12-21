@@ -1,50 +1,32 @@
 export const lessonMeta = {
   title: "SEO for Site Migrations",
   level: "Advanced",
-  summary: "How to move a domain, platform, or URL structure without losing the rankings that took years to build, and what to do in the first 48 hours if you did anyway.",
+  summary: "Map old URLs, test a site move and diagnose changes in organic search traffic.",
 };
 
 # SEO for Site Migrations
 
-A migration is the one SEO project where 'it looks fine to me' means nothing. Google has to re-crawl, re-evaluate, and re-trust every single URL, and it does that on its own schedule, not yours.
+When a migration changes URLs, Google has to discover and process their replacements. Plan the move on a URL-by-URL basis.
 
 ## Quick Summary
 
-- Most migrations lose organic traffic: [industry data puts the failure rate at 60-80%, with only about 1 in 10 migrations ending in improved rankings](https://www.digitalapplied.com/blog/seo-site-migration-2026-zero-traffic-loss-playbook).
-- A 'migration hangover' is a 50%+ traffic drop lasting 12-18 months, versus normal post-launch volatility of 10-30% that settles in 2-6 weeks.
-- Real-world damage is severe when redirects are skipped: [WooCommerce's organic visibility fell over 90% after its 2023 domain move](https://www.digitalapplied.com/blog/seo-site-migration-2026-zero-traffic-loss-playbook), and a documented 2025 Volusion-to-Shopify replatform saw organic clicks drop roughly 58%.
-- The single biggest cause of ranking loss is missing or broken 301 redirects, not content quality or platform choice.
-- Recovery is slow: the industry average is [523 days to fully recover lost rankings, and 17% of sites never do](https://www.digitalapplied.com/blog/seo-site-migration-2026-zero-traffic-loss-playbook).
+- Follow [Google’s site move guide](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) to map old URLs, test redirects and monitor both sites.
+- Expect fluctuations while Google recrawls the site. Diagnose redirect failures and indexing blocks as soon as you find them.
+- Use your own baseline to measure the move.
 
 ## Why Migrations Are the Riskiest SEO Project You'll Run
 
-Every other SEO task is additive. You add a page, a link, a fix, and rankings respond gradually.
+Backlinks and bookmarks still point to the previous URLs. Map each old address to a useful replacement where one exists.
 
-A migration is subtractive first. The moment you flip the switch, every old URL, every [backlink](/learn/seo/link-building) target, every indexed page in Google's memory points at something that may no longer exist.
-
-Google does not instantly transfer trust from old URL to new URL. It has to re-crawl each one, confirm a 301 redirect is in place, and slowly reassign the ranking signals, a process that can take weeks even when everything is done right.
-
-That lag is why teams get blindsided. The old site looked healthy on the day of launch, then traffic quietly cratered over the following month as Google worked through its crawl queue.
+Google says a medium-sized site can take a few weeks for most pages to move in its index. A larger site can take longer.
 
 <Callout type="warning">
-The most common fatal mistake is treating the migration as a one-time redirect file with no post-launch monitoring. Teams build the perfect redirect map, launch, and then stop watching, missing the crawl errors, orphaned redirects, or a leftover staging `noindex` tag that quietly deindexes the entire new site for weeks before anyone notices.
+Monitor the live site after deploying the redirects. Check for failed redirects and staging indexing restrictions that reached production.
 </Callout>
 
 ## The Three-Phase Migration Checklist
 
-<InAction
-  concept="Executing a domain migration with disciplined pre-launch and post-launch monitoring"
-  companyName="PinkNews"
-  where="moving its entire news publication from a .co.uk domain to a new .com domain to support wider global reach"
-  why="the .co.uk domain signaled a UK-only audience and capped the publication's international growth ambitions"
-  what="executed a full domain migration to a new .com domain with a mapped redirect structure and post-launch tracking of rankings and indexed pages"
-  benefit="monthly organic visitors grew from 539,000 to 1.2 million (+122%), and keywords ranking in the top 100 grew from 669,000 to 958,000 (+43%)"
-  timeframe="following the migration"
-  date="2023"
-  source="https://susodigital.com/work/pink-news-site-migration-case-study"
-/>
-
-Think of a migration as three phases, not one launch day. Skipping the 'during' or 'after' phase is where most of the damage happens.
+Give each phase its own checklist and assign someone to verify the results.
 
 <VerticalFlow
   title="The three phases of a site migration"
@@ -58,7 +40,7 @@ Think of a migration as three phases, not one launch day. Skipping the 'during' 
     "F": "During\nfirst 48 hours",
     "G": "Verify redirects live\nno unexpected noindex",
     "H": "Submit new sitemap\nupdate Search Console property",
-    "I": "Post-Migration\nweeks 1 to 8",
+    "I": "Post-Migration\nongoing monitoring",
     "J": "Daily crawl error checks",
     "K": "Weekly ranking and traffic review",
     "L": "Fix regressions fast"
@@ -82,19 +64,17 @@ Think of a migration as three phases, not one launch day. Skipping the 'during' 
   ]}
 />
 
-**Pre-migration** is where the real work happens. Crawl the entire existing site and export every indexed URL, then build a 1:1 redirect map, no many-to-one redirects to a homepage, ever.
+**Pre-migration** starts with inventory. Combine old URLs from your crawl, sitemaps, analytics and link data, then map each to the closest equivalent.
 
 Capture a baseline: current rankings, organic traffic, top backlinks, and [Core Web Vitals](/learn/seo/core-web-vitals) scores. Without this, you cannot prove what changed after launch.
 
-Test every 301 redirect in a staging environment before launch day, not after. A redirect that works in staging but silently fails to deploy to production is the single most common cause of a migration hangover.
+Test redirect rules in staging. After deployment, check the same requests on the public site.
 
 **During launch** is a narrow, high-attention window. Confirm redirects are live in production immediately, check for any leftover `noindex` meta tag or `Disallow` rule inherited from staging, and submit a fresh [XML sitemap](/learn/seo/technical-seo) the moment the new site is live.
 
-If the domain changed, use Google Search Console's Change of Address tool and add the new property alongside the old one, don't delete the old property, Google still needs to see the redirects from it.
+For an eligible domain change, follow [Google’s Change of Address instructions](https://support.google.com/webmasters/answer/9370220) after setting up redirects. Keep access to both Search Console properties.
 
-**Post-migration** monitoring runs for 6-8 weeks minimum, not until it 'looks fine.' Check crawl errors daily for the first two weeks, then weekly.
-
-Track rankings and organic traffic against your baseline every week. A 10-30% dip that stabilizes within 2-6 weeks is normal volatility; anything beyond that, still falling after 4 weeks, is a hangover in progress and needs intervention now, not next quarter.
+**Post-migration** monitoring continues while traffic and indexing transfer. Compare page groups with their pre-move baselines and investigate unexpected losses.
 
 ## Common Mistakes That Cause Ranking Loss
 
@@ -103,30 +83,41 @@ Track rankings and organic traffic against your baseline every week. A 10-30% di
   companyName="Today's Closeout"
   where="replatforming an online wholesale retail store from Volusion to BigCommerce"
   why="the team wanted a more scalable ecommerce platform but treated the move as a straightforward lift-and-shift"
-  what="launched with over 15,000 URLs mis-redirected or 404ing, a carelessly changed URL structure, and entire product categories disabled without redirects"
-  benefit="daily organic clicks collapsed from about 70 to zero within two months of the migration, before a recovery specialist restored the missing redirects and metadata"
+  what="the recovery agency documented over 15,000 incorrect redirects after the move"
+  benefit="the agency reports daily organic clicks fell from 70 to zero"
   timeframe="within two months of launch"
-  date="late 2024"
   source="https://makdigitaldesign.com/platforms/bigcommerce-blog/fixing-todays-closeouts-seo-after-a-failed-ecommerce-migration/"
 />
 
-Most migration failures trace back to a small set of repeatable mistakes. Knowing them in advance is cheaper than discovering them in a Search Console graph.
+Review these failure modes before launch and check for them afterward.
 
-- **Missing or many-to-one redirects.** Redirecting ten unique pages to a single homepage tells Google those pages no longer exist, killing their accumulated authority instead of transferring it.
-- **Leftover staging noindex tags.** The single most common cause of a post-launch traffic cliff, a `noindex` tag or `robots.txt Disallow` that was fine on staging but never got removed for production.
-- **Restructuring URLs unnecessarily.** Changing URL slugs at the same time as a platform or domain move forces Google to reassess every page from scratch, compounding the risk for no SEO benefit.
-- **Content 'cleanup' during migration.** Rewriting or trimming page content in the same release as the technical move makes it impossible to isolate whether a ranking drop is technical or content-driven.
-- **No rollback plan.** If crawl errors spike or rankings collapse in week one, you need a tested way to revert, not a scramble to figure one out under pressure.
+- **Irrelevant redirects.** Sending unrelated pages to the homepage can be treated as a soft 404. Multiple old pages can share a destination when their content was genuinely consolidated there.
+- **Leftover staging restrictions.** Check crawler access and indexing directives on public URLs after launch.
+- **Unnecessary URL changes.** If you can change platforms while preserving public URLs, you can avoid a separate URL migration.
+- **Several changes at once.** Rewriting content during a site move makes traffic changes harder to diagnose.
+- **No recovery plan.** Assign someone to fix redirect failures, indexing blocks and broken internal links.
 
 Each of these is preventable with a checklist and a second set of eyes. None of them require new tooling, just discipline.
 
 ## Key Takeaways
 
-- Treat migrations as three phases: pre-migration mapping and testing, a tightly monitored launch window, and 6-8 weeks of active post-launch tracking.
-- Build a 1:1 redirect map for every indexed URL; never redirect multiple pages to one destination.
-- Capture a traffic, ranking, and backlink baseline before launch so you can measure real impact afterward.
-- The most fatal mistake is silence after launch, watch crawl errors and rankings weekly, not just on launch day.
-- Recovery from a bad migration averages over 500 days industry-wide; the cheapest fix is never needing one.
+- Plan and test the move, validate it at launch and continue monitoring afterward.
+- Map old addresses to the closest relevant destinations.
+- Capture a traffic, ranking and backlink baseline before launch.
+
+## Frequently Asked Questions
+
+### Can several old URLs redirect to one new page?
+
+Yes, if the new page genuinely consolidates their content. Redirecting unrelated URLs to the homepage can cause soft 404s.
+
+### When should I use Change of Address?
+
+Use it for an eligible domain change after redirects are live. Follow Google’s ownership and submission instructions.
+
+### How long does search traffic take to recover?
+
+The timing varies by site and type of move. Compare traffic and indexing against your own baseline and investigate changes as they appear.
 
 <ResourceList resources={[
   { title: "SEO Site Migration in 2026: Zero-Traffic-Loss Playbook (Digital Applied)", url: "https://www.digitalapplied.com/blog/seo-site-migration-2026-zero-traffic-loss-playbook", type: "article", free: true },

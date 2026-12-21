@@ -23,42 +23,23 @@ Once the trace works, decide [which actions need approval](/learn/ai-marketing/a
 
 ## Quick Summary
 
-- An AI agent is software that plans, decides, and acts across multiple steps without human approval at each step, unlike a chatbot, which only responds.
-- Marketing agents can autonomously research competitors, write copy, launch campaigns, monitor performance, and file reports.
-- 88% of agentic AI early adopters report positive ROI, and businesses using agents see 3-15% revenue uplift on average.
-- The biggest risk is confident wrongness: agents complete tasks incorrectly with no hesitation, so human review checkpoints are essential in the first weeks.
-- Start with one high-frequency task, weekly reporting, competitor monitoring, or first-draft copy, before expanding.
+- A model-driven agent can choose its next tool call based on what previous calls return.
+- Give a first agent read-only tools and a narrow question whose answer you can check.
+- Record the evidence, decide when the system should stop and specify how it should report gaps.
 
 ## What It Actually Is
 
-An AI agent is a software program that uses a large language model (LLM) as its reasoning engine, then connects that reasoning to tools: web browsers, spreadsheets, ad dashboards, CRMs, and email platforms. The combination of reasoning plus tool access lets the agent work through a goal step-by-step without waiting for instructions after each step.
-
-Think of it like hiring a very capable intern who never sleeps. You give them a goal, "put together a competitor analysis and flag any gaps in our ad coverage", and they go off, open browser tabs, read pages, synthesize notes, and return with a finished document. A chatbot, by contrast, only responds to one question at a time and forgets everything between conversations. An agent holds context, makes decisions, executes actions, checks the result, and keeps going until the job is done.
-
-The "agentic" part is the loop. The agent perceives its environment (reads data, checks tools), plans its next action, executes it, observes what happened, and repeats, all automatically.
+An agent connects a model to tools and repeats a cycle. It observes a tool result, decides what to do next and either calls another tool or returns an answer. In the pricing example the tool is a page reader and the answer includes the supporting passage.
 
 ## Why It Matters (with data)
 
-The numbers from 2025 make a strong case for paying attention now rather than later.
+[Google Cloud’s 2025 report summary](https://cloud.google.com/blog/products/ai-machine-learning/get-started-with-vertex-ai-agent-builder) says 88% of agentic AI early adopters surveyed were seeing a positive return on generative AI. That population and outcome differ from the return on a marketing agent pilot.
 
-- The global AI agents market grew from $5.4 billion in 2024 to **$7.6 billion in 2025**, projected to reach $47.1 billion by 2030 ([Warmly, 2025](https://www.warmly.ai/p/blog/ai-agents-statistics)).
-- **88% of early adopters** report positive ROI from agentic AI deployments ([Google Cloud / Inkeep, 2025](https://inkeep.com/blog/google-cloud-agent-roi)).
-- Businesses report **3-15% revenue uplift** and up to **37% [cost savings](/learn/ai-marketing/measuring-ai-marketing-roi)** in marketing operations after deploying agents ([Warmly, 2025](https://www.warmly.ai/p/blog/ai-agents-statistics)).
-- Human-AI collaborative teams show **60% greater productivity** versus human-only teams doing the same work.
-- HubSpot's 2025 AI Trends report found marketers recover an average of **6.1 hours per week** by delegating repetitive tasks to AI agents.
-- Verizon used Google's AI sales assistant and achieved a **nearly 40% increase in sales** ([Warmly, 2025](https://www.warmly.ai/p/blog/ai-agents-statistics)).
-
-The flip side: **42-54% of organizations scrapped AI initiatives in 2025** due to integration failures and poor data quality. The technology works when set up correctly, but it is not plug-and-play.
-
-<Callout type="warning">
-**Why agents fail: bad data in, confident garbage out.**
-
-Agents do not second-guess themselves. If your CRM data is dirty, your product catalog is outdated, or your brand guidelines are not clearly defined, the agent will confidently produce outputs that are wrong at scale. Before deploying any marketing agent, audit the data sources it will rely on. Garbage in, confident garbage out.
-</Callout>
+For your pilot, compare the time a person takes to answer the same question with and without the agent. Record review time and ask the reviewer to mark claims without supporting evidence.
 
 ## How It Works: The Playbook
 
-A marketing AI agent runs through a continuous loop: perceive, plan, act, observe, repeat. Here is what that looks like in practice for a campaign research agent.
+In this research workflow the loop stops once the evidence is sufficient or the read budget is exhausted. If the budget runs out first, draft a report that lists the unresolved claims.
 
 <VerticalFlow
   title="How a marketing agent carries out a task"
@@ -71,7 +52,8 @@ A marketing AI agent runs through a continuous loop: perceive, plan, act, observ
     "E": "Goal complete?",
     "F": "Draft report with recommendations",
     "G": "Human reviews and approves",
-    "H": "Agent executes next campaign step"
+    "H": "Save reviewed research notes",
+    "I": "Report evidence gaps"
   }}
   decisions={["E"]}
   edges={[
@@ -79,8 +61,9 @@ A marketing AI agent runs through a continuous loop: perceive, plan, act, observ
     ["B","C"],
     ["C","D"],
     ["D","E"],
-    ["E","B","No, need more data"],
+    ["E","B","More evidence and reads remain"],
     ["E","F","Yes"],
+    ["E","I","Budget exhausted"],
     ["F","G"],
     ["G","H"]
   ]}
@@ -88,91 +71,34 @@ A marketing AI agent runs through a continuous loop: perceive, plan, act, observ
 
 ### The four components every marketing agent needs
 
-<InAction
-  concept="The four components every marketing agent needs"
-  companyName="Klarna"
-  where="Global marketing operations across 30+ regional campaign rollouts"
-  why="External agencies took 6 weeks to deliver localized campaign images and copy, inflating operational overhead"
-  what="Deployed autonomous generative AI image and copy agents connected to brand voice guidelines and creative assets, running an internal Copy Assistant and Midjourney/Firefly pipeline"
-  benefit="Shortened the creative development cycle from 6 weeks to 7 days, generated 1,000+ campaign images in Q1 2024, and cut external agency spend by 25% ($4M annualized savings)"
-  timeframe="Q1 2024"
-  date="2024"
-  source="https://www.marketingdive.com/news/klarna-ai-marketing-campaigns-cut-costs-agencies-q1-2024/717462/"
-/>
+[Klarna reported](https://www.klarna.com/international/press/ai-helps-klarna-cut-marketing-agency-spend-by-25-and-run-more-campaigns/) generating more than 1,000 images with AI in the first three months of 2024. It reported that the image development cycle went from six weeks to seven days including checks for brand consistency, image quality and compliance. This illustrates a reviewed production workflow. To design an agent, specify which tool decisions the model can make within its assigned task.
 
-**1. The LLM brain.** This is the reasoning layer, GPT-5, Claude, or Gemini, that decides what to do next based on the goal and what the agent has learned so far.
-
-**2. Tools.** These are the actions the agent can take. Common marketing tools include:
-- Web search and page fetching
-- Google Ads and Meta Ads API access
-- CRM read/write (HubSpot, Salesforce)
-- Email platform connectors (Klaviyo, Mailchimp)
-- Analytics dashboards (GA4, Looker)
-- Content management systems
-
-**3. Memory.** Short-term memory holds context within a single task run. Long-term memory (stored in a vector database) lets the agent remember past campaigns, brand voice guidelines, and lessons from previous runs.
-
-**4. The orchestration loop.** Platforms like CrewAI, AutoGen, and LangGraph manage how the agent sequences its steps, handles errors, and knows when to stop.
+1. **Model.** It uses the goal and the current evidence to choose the next action.
+2. **Tools.** Start with an approved reader and limit its inputs to the pages needed for the assignment.
+3. **Memory.** Keep the URLs, retrieved passages and unresolved questions available during the run. If you need to reuse results, persist the reviewed evidence with its retrieval date.
+4. **Loop.** Count calls and apply a stop rule outside the model, so an inaccessible link cannot trigger endless retries.
 
 ### Setting up your first marketing agent: step-by-step
 
-<InAction
-  concept="Setting up your first marketing agent: step-by-step"
-  companyName="Siemens"
-  where="Global corporate communications and multi-channel content operations across dozens of business units"
-  why="Communications teams faced rising demand for platform-specific, localized social content without compromising strict enterprise brand safety and messaging compliance"
-  what="Built the internal NEO.CM platform hosting over 300 governed, role-specific AI bots (including Social Media Copy Assistants and Analytics Assistants) grounded in centralized performance data with mandatory human review workflows"
-  benefit="Scaled localized, multi-platform social media and technical storytelling across hundreds of business units while maintaining 100% brand voice consistency and zero compliance breaches"
-  timeframe="2024-2025"
-  date="2024"
-  source="https://instituteforpr.org/how-siemens-uses-generative-ai-in-communications-and-public-relations/"
-/>
-
-1. **Pick one high-frequency task** that currently takes a skilled person more than 2 hours per week.
-2. **Define the goal clearly** in writing. Vague goals produce vague outputs. "Monitor competitor ads weekly and flag any new angles we are not covering" beats "watch competitors."
-3. **Connect only the tools the agent needs** for that task. Do not give it access to publish-without-review on day one.
-4. **Run in shadow mode for 2-4 weeks.** The agent produces outputs, a human reviews and rates them. You are building a track record before removing the safety net.
-5. **Establish a feedback loop.** Log every time the agent is wrong and why. Feed corrections back into its instructions.
-6. **Expand scope incrementally.** Once the agent is reliable at task one, add task two.
+1. **Choose one recurring question.** Write down what a reviewer needs to see to accept an answer.
+2. **Assign the tools and read budget.** Require a citation for every plan feature the answer confirms.
+3. **Compare against reviewed examples.** Include missing pages, conflicting plan names and stale prices.
+4. **Run alongside the existing workflow.** Have a person check each report before downstream use and log why any claim failed review.
 
 ### Platform options for marketing teams
 
-- **HubSpot AI Agents**: built into the CRM, easiest starting point for most marketing teams
-- **Salesforce Einstein Copilot**: deep CRM integration, strong for lead scoring and email sequencing
-- **CrewAI**: open-source, lets you define teams of agents with different roles
-- **Microsoft AutoGen**: strong for complex multi-step research workflows
-- **n8n or Make with AI nodes**: no-code option for connecting agents to existing marketing stacks
+Pick the tool that lets you inspect calls, constrain their inputs and enforce a stop rule. Test it on a small set of public pages before adding internal data.
 
 ## Real Company Examples
 
-### Coca-Cola: 8 Million Autonomous Actions in One Campaign
+Klarna’s report gives a concrete example of comparing production time after human checks. For a research agent, apply the same accounting principle to review. Suppose a manual lookup takes twenty minutes and the agent takes four minutes to run plus eight minutes for a reviewer to reconcile citations. The team saves eight minutes per lookup before setup and maintenance.
 
-In a two-month promotional campaign in Saudi Arabia, Coca-Cola deployed an autonomous AI agent that executed approximately **8 million actions**, scouring TikTok, LinkedIn, and Pinterest to identify consumers who engaged with fast food content, then delivering 828,000 targeted coupon ads for discounted Coke products. The marketing team did not review individual decisions. The agent identified audiences, selected placements, and served ads without human approval at each step ([The Cooldown / Agentic AI reporting, 2025](https://azariangrowthagency.com/agentic-ai-marketing-shift/)).
-
-<Callout type="example">
-**Coca-Cola: 828,000 coupon ads, 8 million agent actions, zero per-decision human sign-off.**
-
-The campaign used an agent connected to social listening tools, an ad serving platform, and a coupon distribution system. The agent's goal was clear: find consumers likely to buy fast food and get them a Coke discount. It sequenced the steps, audience identification, creative selection, timing, distribution, on its own. This is what "agentic" means at enterprise scale: the marketer sets the goal, the agent executes the full plan.
-</Callout>
-
-### Sephora: 20% Conversion Rate Increase from Real-Time Personalization
-
-Sephora deployed an agentic AI system that analyzes real-time customer interactions and adjusts personalization on the fly. When a customer engages with skincare tutorial content, the agent immediately reprioritizes their homepage to surface skincare products and triggers targeted offers. The result: a **20% increase in conversion rates** and measurably higher customer retention ([DigitalDefynd, 2025](https://digitaldefynd.com/IQ/sephora-using-ai-case-study/)). Sephora is actively building toward a fully autonomous promotion orchestration engine that integrates predictive demand forecasting, customer lifetime value modeling, and real-time competitor pricing.
-
-### Verizon: 40% Sales Lift from an AI Sales Agent
-
-Verizon used Google's AI-powered sales assistant agent to support its sales team, and the result was a nearly **40% increase in sales** ([Warmly, 2025](https://www.warmly.ai/p/blog/ai-agents-statistics)). The agent handled lead qualification, follow-up sequencing, and real-time coaching suggestions, freeing human reps to focus on closing.
-
-<Callout type="example">
-**What these three cases have in common: the agent owned a process end-to-end.**
-
-Coca-Cola's agent owned the targeting and ad delivery process. Sephora's agent owns the personalization layer. Verizon's agent owns the sales follow-up sequence. In each case, the agent was not assisting a human through one task, it was running a defined process autonomously. That is the distinction that produces the measurable outcomes.
-</Callout>
+Run the comparison across easy and hard lookups. For each one, record whether the cited passage supports the specific claim and whether the agent reported evidence gaps accurately.
 
 ## Common Mistakes
 
 **Mistake 1: Giving the agent publish access before building a track record.**
-Agents will confidently execute tasks that are subtly wrong. They may publish copy with incorrect product specs, target the wrong audience segment, or scale a failing campaign because they misread a metric. Start every agent deployment in review-before-publish mode. Remove the human checkpoint only after 2-4 weeks of verified reliable output.
+Agents will confidently execute tasks that are subtly wrong. They may publish copy with incorrect product specs, target the wrong audience segment, or scale a failing campaign because they misread a metric. Start every agent deployment in review-before-publish mode. Decide who approves changes to the workflow after reviewing the errors found in the pilot.
 
 **Mistake 2: Setting a vague goal.**
 "Improve our marketing" is not an agent goal. "Monitor our top five competitors' Facebook ad libraries weekly, flag any new ad angles we are not running, and draft a brief summary with recommended tests" is. The more specific the goal, the more useful the output.
@@ -188,22 +114,28 @@ When an agent makes a mistake, it will likely make the same mistake again unless
 
 ## Key Takeaways
 
-- AI agents combine an LLM reasoning engine with real tool access, that combination is what makes them genuinely autonomous, not just responsive.
-- The global AI agents market is $7.6 billion in 2025 and growing at 45.8% annually. This is not a niche experiment.
-- 88% of early adopters report positive ROI, but 42-54% of AI initiatives failed in 2025 due to poor data and integration problems. Setup quality determines outcomes.
-- Coca-Cola, Sephora, and Verizon each saw major results because the agent owned a process end-to-end, not just assisted with a task.
-- Always start one task, review-before-publish, 2-4 weeks of shadow mode. Trust is built through a track record.
-- The failure mode to fear is not the agent refusing to act, it is the agent acting confidently and wrongly at scale.
+- A predefined workflow suits a stable sequence. Use a model-driven agent when the next lookup depends on what the first one finds.
+- Save evidence as you go and set a finite tool-call budget.
+- Measure time including review, and check evidence quality with deliberately incomplete test cases.
+
+## Frequently Asked Questions
+
+### When should I use a fixed workflow?
+
+Use a fixed workflow when the same known sequence of steps answers the question every time.
+
+### What happens if the agent reaches its read limit?
+
+It should stop and report which claims it could confirm and which remain unresolved.
+
+### What belongs in the run log?
+
+Record the query, tool calls, source addresses, retrieval dates, supporting excerpts and the reason the run stopped.
 
 <ResourceList resources={[
-  { title: "AI Agent Statistics 2025: Adoption, ROI, and Market Trends", url: "https://www.warmly.ai/p/blog/ai-agents-statistics", type: "article", free: true, note: "Comprehensive stats roundup on agentic AI adoption and performance" },
-  { title: "88% of AI Agent Early Adopters See Positive ROI (Google Cloud)", url: "https://inkeep.com/blog/google-cloud-agent-roi", type: "article", free: true, note: "Google Cloud survey on real-world agentic AI ROI results" },
-  { title: "Agentic AI Marketing: Autonomous Strategy and Campaigns", url: "https://azariangrowthagency.com/agentic-ai-marketing-shift/", type: "article", free: true, note: "Covers the Coca-Cola 8 million actions campaign case study" },
-  { title: "10 Ways Sephora is Using AI - Case Study 2025", url: "https://digitaldefynd.com/IQ/sephora-using-ai-case-study/", type: "article", free: true, note: "Deep-dive on Sephora's agentic personalization and 20% conversion lift" },
   { title: "CrewAI - Multi-Agent Framework for Marketing Teams", url: "https://www.crewai.com/", type: "tool", free: true, note: "Open-source framework for building coordinated marketing agent teams" },
   { title: "AutoGen by Microsoft - Agent Orchestration Docs", url: "https://microsoft.github.io/autogen/", type: "docs", free: true, note: "Official docs for one of the leading multi-agent orchestration libraries" },
   { title: "AI Agents in LangGraph - DeepLearning.AI Short Course", url: "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/", type: "course", free: false, note: "Hands-on course on building agent workflows by Andrew Ng" },
-  { title: "Top 10 AI Marketing Agents Transforming Campaigns in 2025", url: "https://superagi.com/top-10-ai-marketing-agents-transforming-campaigns-in-2025-real-world-use-cases/", type: "article", free: true, note: "SuperAGI overview of marketing agent use cases with real examples" },
   { title: "WsCube Tech, Build an AI Marketing Agent (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=Build+an+AI+Marketing+Agent", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },
   { title: "Mr Digital Marketing Tamil, AI in Marketing", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=AI+in+Marketing", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, AI in Marketing", url: "https://www.youtube.com/@ODMTtelugu/search?query=AI+in+Marketing", type: "video", lang: "te", free: true, note: "Telugu digital marketing training" },

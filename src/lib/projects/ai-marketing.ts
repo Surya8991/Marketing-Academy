@@ -443,7 +443,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Why AI Citation Differs From SEO Rankings",
           lessonAnchor: "why-ai-citation-differs-from-seo-rankings",
           theoryRecap:
-            "The lesson's Leapd AI analysis found only 12% of AI-cited URLs rank in Google's top 10 for the same query, and a 2026 Semrush study found organic traffic predicts AI category ownership only 48.4% of the time. Ranking well on Google is not a proxy for getting cited by an AI assistant.",
+            "Search rankings and AI citations measure different things. Use the same prompts each time and record brand mentions, linked sources and visits separately. A high search position alone cannot tell you which page an assistant cited.",
           question:
             "Of these 10 category queries, Beyond Meat ranks Google top-10 for 7 of them but gets cited by at least one AI assistant for only 2. What does that 5-query gap tell you about where to focus first?",
           toolName: "Google Sheets",
@@ -956,7 +956,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
         "Evaluate 5 core B2B SaaS marketing workflows across task boundedness, hallucination exposure, brand voice fragility, and compliance risk to determine which operations can be automated, which require human-in-the-loop validation, and which must remain strictly human-led.",
       companyId: "freshworks",
       scenario:
-        "You are a Senior Marketing Operations Lead at Freshworks (Nasdaq: FRSH). Following executive interest in generative AI adoption across product marketing, customer success, and demand generation, you have been tasked with auditing five active team workflows. With the team aiming to recover 6+ hours per week per marketer while safeguarding against costly brand hallucinations ($67.4B global business loss risk in 2024) and regulatory exposure, you need to establish clear deployment guardrails.",
+        "In this simulated Freshworks exercise, you are a marketing operations lead evaluating five workflows. The team sets a goal of saving six hours per marketer each week while reducing the risk of publishing incorrect claims or policies.",
       brief:
         "Audit five distinct marketing workflows against the lesson's 6-step playbook and failure modes. Classify each workflow's risk tier, identify specific hallucination triggers, define mandatory human checkpoints, and build an operational triage matrix in Google Sheets.",
       mode: "diagnostic",
@@ -1012,7 +1012,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Hallucination Risk & Factual Verification",
           lessonAnchor: "where-ai-reliably-fails",
           theoryRecap:
-            "The lesson highlights that AI reliably fails at accurate statistics, citations, quotes, and pricing policies, with hallucinations costing global businesses $67.4B in 2024 and leading models hallucinating on 15% to 27% of complex prompts.",
+            "Generated statistics, citations, quotes, and pricing policies need to be checked against their original sources. Review the impact of an inaccurate answer before deciding which work can be automated.",
           question:
             "Which of the candidate workflows carry direct legal, financial, or reputation risks if the model hallucinates a statistic, citation, or commercial commitment?",
           toolName: "Google Sheets",
@@ -1025,7 +1025,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
             "Establish mandatory source-lookup protocols for any workflow touching numbers or policy rules",
           ],
           outputSample:
-            "HALLUCINATION RISK MATRIX:\n- Pricing/Refund Bot: CRITICAL RISK | Liability: Binding contract claims | Fact-Check: 100% hardcoded deterministic rules\n- Competitor Comparison Post: HIGH RISK | Liability: False advertising/defamation | Fact-Check: Manual verification of every feature claim against live competitor docs\n- Ad Copy Generation: LOW RISK | Liability: Disapproved ad | Fact-Check: Fast human scan against approved claim sheet\n- Case Study First Draft: MODERATE RISK | Liability: Client misquote | Fact-Check: Mandatory client approval and transcript cross-reference",
+            "HALLUCINATION RISK MATRIX:\n- Pricing/Refund Bot: CRITICAL | Risk: Incorrect policy commitment | Control: Approved policy and human escalation for exceptions\n- Competitor Comparison Post: HIGH | Risk: Incorrect feature claims | Control: Verify each claim against current competitor documentation\n- Ad Copy Generation: VARIES BY CLAIM | Risk: Unsupported ad claims | Control: Review against an approved claims sheet\n- Case Study First Draft: MODERATE | Risk: Customer misquote | Control: Verify against approved source material",
           healthy:
             "Workflows with factual claims require a human reviewer to open every primary source and verify numbers against internal source-of-truth documents.",
           unhealthy:
@@ -2374,7 +2374,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Map Internal Links with Embeddings",
           lessonAnchor: "stage-3-map-internal-links-with-embeddings",
           theoryRecap:
-            "The lesson highlights that embeddings-based internal linking maps semantic relationships using vector similarity. RVshare achieved a 47% traffic lift and 237% more Googlebot crawls by using AI to distribute internal links to semantically relevant supporting pages.",
+            "Semantic similarity can help identify possible links for editorial review. Similar AI's published case tested increasing links to pages selected by revenue per session, in one site and market.",
           question:
             "In this 10-page Squarespace cluster, which high-similarity page pairs (>0.80 cosine similarity) currently have zero internal links connecting them?",
           toolName: "Google Sheets",
@@ -3764,7 +3764,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Visual search optimization for product images",
           lessonAnchor: "why-it-matters-with-data",
           theoryRecap:
-            "Google Lens processes 20 billion visual searches a month, 20% of them shopping queries, roughly 4 billion monthly image-based purchase intents that a keyword-only brand never sees.",
+            "In October 2024 Google reported nearly 20 billion monthly Lens searches, 20% related to shopping. The figures count searches rather than purchases or shoppers.",
           question:
             "Given 15 product-listing images from TBO Tek's B2B travel marketplace, which ones lack the alt text and structured data a visual search engine needs to surface them?",
           toolName: "ChatGPT",
@@ -4085,7 +4085,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
               defect: "Headline reads 'FREE DELVIERY' instead of 'FREE DELIVERY', a transposed-letter typo",
               severity: "critical",
               whyItMatters:
-                "A misspelled headline word is the most visible trust-breaking error a brand can publish; the lesson's baseline is 2-4 wrong characters per 60 words, so a full-character proofread pass is a mandatory gate, not an occasional annoyance.",
+                "A misspelled headline is easy to see once published. Proofread generated lettering against the approved copy and use editable text when precision matters.",
               lessonRef: "The Problem Nobody Warns You About",
               owner: "you",
             },
@@ -5517,7 +5517,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Specifying a structured output format the next node can parse",
           lessonAnchor: "what-an-llm-node-actually-does",
           theoryRecap:
-            "Structured output modes constrain the model to return valid JSON matching a schema, guaranteeing the field names and types the next node expects, instead of a paragraph you have to regex apart.",
+            "A supported JSON schema constrains completed, non-refusal output. Handle incomplete results and refusals, and verify meaning separately.",
           question:
             "The Slack-posting node downstream needs a category string and a numeric quantity field. Write the JSON schema the LLM node should be told to return.",
           toolName: "Zapier",
@@ -5599,7 +5599,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Keeping a human approval step on anything that sends, publishes, or routes to someone outside the team",
           lessonAnchor: "building-this-without-breaking-things",
           theoryRecap:
-            "The lesson's guardrail is explicit: keep a human approval step on anything that sends, publishes, or routes to a person outside your team, at least until accuracy is verified on 50+ real runs.",
+            "Use human review for consequential external actions and define the evidence needed to approve them.",
           question:
             "The diagram shows: form submitted -> LLM drafts a reply -> reply auto-sends via email, no approval node anywhere. Where does the fix go, and what does it change?",
           toolName: "n8n",
@@ -7123,7 +7123,7 @@ export const AI_MARKETING_PROJECTS: Record<string, Project[]> = {
           concept: "Mapping documents to roles before building retrieval-layer access control",
           lessonAnchor: "data-governance-and-access-control",
           theoryRecap:
-            "The lesson's governance section says RBAC has to sit at the retrieval layer, not just the app layer, so the AI itself only searches documents a given user is cleared to see, and that unrestricted retrieval is the top cited barrier to broader AI adoption at 73% of enterprises.",
+            "The lesson’s governance section recommends restricting retrieval to documents the requesting user is authorized to read and testing the policy with different roles.",
           question:
             "Given four document categories (public case studies, current pricing sheets, unreleased product roadmaps, internal sales scripts) and three roles (content marketer, sales rep, marketing lead), who gets retrieval access to what?",
           toolName: "Notion",

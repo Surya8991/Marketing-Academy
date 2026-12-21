@@ -6,7 +6,7 @@ export const lessonMeta = {
 
 # AI-Native Marketing Tools
 
-Most '[AI features](/learn/tools/ai-native-martech)' you see in 2025 are chatbots glued onto legacy SaaS. AI-native tools are different: the product would not exist without the model. For marketers, the gap between the two is now a productivity multiplier, not a rounding error. This lesson covers the four tools quietly rewiring how modern marketing teams research, write, meet, and ship.
+AI-native tools use a model for a central task such as synthesizing research or editing code. Evaluate them on the work your team needs to do.
 
 ## What It Actually Is
 
@@ -20,17 +20,14 @@ Concrete example: Perplexity is not 'Google plus a chatbot.' It generates a synt
   concept="Cursor for production work"
   companyName="Salesforce"
   where="Salesforce's engineering teams, adopted bottom-up starting with a small pilot group"
-  why="Legacy code maintenance and day-to-day feature work were slower than the team's roadmap needed"
-  what="Salesforce rolled out Cursor team by team after an early pilot proved the impact, with one team also using it to cut legacy code coverage time"
-  benefit="Accelerated development velocity by over 30% and reduced legacy code coverage time by 85% on the team that piloted it"
-  timeframe="Rolled out over several months"
-  date="2026"
+  why="The engineering team evaluated effects on delivery and quality"
+  what="Salesforce rolled out Cursor across engineering teams"
+  benefit="Cursor reports more than 30% higher development velocity and an 85% reduction in legacy code coverage time on one Salesforce team"
+  timeframe="vendor case study measurement period"
   source="https://cursor.com/blog/salesforce"
 />
 
-The AI-native category is scaling faster than any SaaS wave on record. Cursor (made by Anysphere) went from zero to $1B ARR in roughly two years and crossed $2B ARR by April 2026, the fastest B2B scaling ever recorded, with 70% of the Fortune 1,000 as customers ([TechCrunch](https://techcrunch.com/2025/06/05/cursors-anysphere-nabs-9-9b-valuation-soars-past-500m-arr/), [The Next Web](https://thenextweb.com/news/cursor-anysphere-2-billion-funding-50-billion-valuation-ai-coding)).
-
-Perplexity hit roughly $200M ARR by late 2025, doubled from $100M in six months, and now serves around 45M active users with 780M queries logged in May 2025 alone ([TechStory](https://techstory.in/perplexity-tops-450m-arr-after-record-breaking-month/), [Business of Apps](https://www.businessofapps.com/data/perplexity-ai-statistics/)). Granola, the meeting notes tool, has become the default for VC and product teams precisely because it does not join calls as a bot; it listens locally and merges your scratch notes with the transcript.
+These are engineering outcomes reported by the tool vendor. A marketing pilot can compare review time and the number of revisions for the same type of landing-page change.
 
 For marketing teams, the implication is simple: the people using these tools are shipping campaigns, briefs, and competitive analyses in hours instead of days.
 
@@ -39,46 +36,55 @@ For marketing teams, the implication is simple: the people using these tools are
 <InAction
   concept="Granola for meetings and discovery"
   companyName="Vanta"
-  where="Vanta's post-sales and customer-facing teams, deployed org-wide across 1:1s, standups, and cross-functional syncs"
-  why="Reps and account teams needed accurate meeting records without a visible notetaker bot joining every customer call"
-  what="Vanta rolled out Granola across the company, including SOC 2-compliant Granola Enterprise, so device-audio notes and transcripts merge automatically after each call"
-  benefit="260+ hours saved annually per user, with 69% company-wide adoption within 6 months"
-  timeframe="6 months"
-  date="2026"
+  where="Vanta’s company-wide rollout"
+  why="Wanted to capture and share useful meeting details"
+  what="Used Granola to produce meeting notes and share follow-ups"
+  benefit="Granola reports an annual estimate of over 260 hours saved per user and 69% company-wide adoption after six months"
+  timeframe="adoption measured within six months"
   source="https://www.granola.ai/customers/vanta"
 />
 
 Build an AI-native stack around four jobs:
 
-1. **Research**, replace Google for any 'what is the current state of X' question with **Perplexity**. Use Pro Search for multi-step queries and Spaces to keep brand-specific context (your ICP, competitors, positioning) persistent across sessions.
-2. **Meetings and discovery**, install **Granola** for customer interviews, sales handoffs, and weekly syncs. Take rough notes during the call; Granola produces a structured summary, action items, and a follow-up email draft within seconds of hangup. No bot in the meeting, no awkward 'is this being recorded' moment.
-3. **Production work**, use **Cursor** for anything code-adjacent: landing pages, A/B test variants, tracking pixel debugging, MDX content, Zapier-style scripts. Cursor's Composer agent can edit across multiple files at once, which is how marketing engineers ship microsites in an afternoon.
-4. **Live calls and presentations**, **Cluely** acts as an always-on assistant during sales demos, webinars, and exec briefings. It listens to the audio in real time and surfaces talking points, objection handlers, or fact lookups in an overlay only you can see.
+1. **Research.** Try Perplexity for a sourced starting point, then open the underlying evidence and verify the dates and claims.
+2. **Meeting notes.** Try Granola on an approved meeting with participant notice and any required consent. Verify names, decisions and action items before circulating notes.
+3. **Production.** Try Cursor on a small landing-page edit. Review the diff, test the public behavior and include human review in the time estimate.
+4. **Live assistance.** If considering Cluely, try an approved practice session and check what data the product captures and retains.
 
-Sequence matters. Most teams adopt Perplexity first (lowest switching cost), then Granola (slots into existing meetings), then Cursor and Cluely as the team's confidence grows.
+Choose one test based on the work your team repeats most often.
 
 <Callout type="example">
-Anysphere itself runs lean on AI-native tooling. The company crossed $500M ARR in June 2025 with fewer than 60 employees, then $1B ARR by November 2025, hitting $2B ARR by April 2026, growth largely powered by a product their own team uses daily ([TechCrunch](https://techcrunch.com/2025/06/05/cursors-anysphere-nabs-9-9b-valuation-soars-past-500m-arr/)). The marketing team ships product launches, docs, and pricing page experiments through Cursor itself, treating the website as a codebase rather than a CMS.
+In a hypothetical meeting-notes pilot, compare the time to draft and review five summaries with your manual process. Log corrections before sending the notes.
 </Callout>
 
 ## Common Mistakes
 
-- **Treating Perplexity like ChatGPT.** ChatGPT is for generation; Perplexity is for cited, current-day research. Using one for the other wastes both.
-- **Letting Granola replace listening.** The transcript is a backup, not a substitute for paying attention in a discovery call. Reps who stop taking notes lose the synthesis muscle.
-- **Hiring 'a Cursor person' instead of upskilling marketers.** The whole point is that anyone on the marketing team can now ship code-level changes. Gatekeeping it to one engineer recreates the bottleneck.
+- **Trusting research summaries without opening sources.** Check the evidence before publishing a claim.
+- **Sending meeting notes without review.** Confirm who owns each action and when it is due.
+- **Shipping tool-generated changes without testing.** Review and test changes through the same path you use for other edits.
 - **Ignoring data egress.** Cluely, Granola, and Perplexity all touch customer conversations and proprietary research. Get security sign-off on data retention before rollout, especially in regulated industries.
 
 ## Key Takeaways
 
-- AI-native tools collapse without the model; bolted-on AI is a feature, not a product. The distinction predicts which tools will compound for your team.
-- Adoption sequence: Perplexity for research, Granola for meetings, Cursor for production, Cluely for live calls. Start with the lowest-friction tool.
-- The growth numbers (Cursor at $2B ARR in three years, Perplexity at 45M users) reflect a real productivity delta, not hype. Marketers who skip this stack will be outshipped by ones who do not.
+- Pick a real task and define what an acceptable result looks like.
+- Include review time when comparing the assisted and manual workflows.
+- Check how the tool collects and handles any material you intend to share.
+
+## Frequently Asked Questions
+
+### What makes a tool AI-native in this lesson?
+
+The model performs a central task in the product, such as synthesizing meeting notes or proposing code edits.
+
+### How should I measure a pilot?
+
+Compare the same type of task with your existing workflow. Count review time and corrections alongside drafting time.
+
+### What should I check before summarizing a call?
+
+Check company approval, participant notice and any required consent. Review what the product sends and retains.
 
 <ResourceList resources={[
-  { title: "Cursor hits $2B ARR, talks $50B valuation", url: "https://thenextweb.com/news/cursor-anysphere-2-billion-funding-50-billion-valuation-ai-coding", type: "article", free: true },
-  { title: "Anysphere $9.9B valuation, past $500M ARR (TechCrunch)", url: "https://techcrunch.com/2025/06/05/cursors-anysphere-nabs-9-9b-valuation-soars-past-500m-arr/", type: "article", free: true },
-  { title: "Perplexity tops $450M ARR (TechStory)", url: "https://techstory.in/perplexity-tops-450m-arr-after-record-breaking-month/", type: "article", free: true },
-  { title: "Perplexity revenue and usage statistics", url: "https://www.businessofapps.com/data/perplexity-ai-statistics/", type: "article", free: true },
   { title: "Cursor docs", url: "https://docs.cursor.com/", type: "docs", free: true },
   { title: "Granola", url: "https://www.granola.ai/", type: "tool", free: true },
   { title: "WsCube Tech, AI-Native Marketing Tools (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=AI-Native+Marketing+Tools", type: "video", lang: "hi", free: true, note: "Top Hindi digital marketing channel" },

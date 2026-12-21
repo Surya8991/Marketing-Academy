@@ -1,83 +1,97 @@
 export const lessonMeta = {
   title: "SMS Marketing",
   level: "Intermediate",
-  summary: "98 percent open rates, brutal opt-out costs: how to do SMS without burning the list.",
+  summary: "Build permission-based SMS campaigns, choose a sending cadence, and measure opt-outs and conversion.",
   category: "email",
   slug: "sms-marketing",
 };
 
 # SMS Marketing
 
-SMS is the most intimate channel in your stack. You are sitting inside someone's lock screen next to messages from their mother, and they granted that access in exchange for something specific. Treat it like email and you will hemorrhage subscribers in a week. Treat it like a paid concierge channel and it becomes the highest-ROI line on your dashboard.
+A text arrives on a device people check throughout the day. Give subscribers a clear reason to welcome the message and make it easy for them to stop receiving it.
 
 ## What It Actually Is
 
-SMS marketing is sending promotional or transactional text messages to a list of customers who have explicitly opted in. The classic example: a shopper enters their phone number at checkout to get 15 percent off, then receives a short text two weeks later announcing a flash sale with a one-click link to the product page. Unlike email, there is no inbox to triage, no preview pane, and no spam folder. The message is read or ignored within minutes.
+SMS marketing uses texts for promotional offers and lifecycle messages. Keep marketing permission distinct from the phone number a customer gives you to complete an order, and route service messages based on their own purpose and applicable requirements.
 
-## Why It Matters (with data)
+## Measuring results and honoring consent
 
-The headline numbers explain the gold rush. SMS messages hit a roughly 98 percent open rate, and 90 percent of recipients open a text within three minutes of delivery, according to industry benchmarks compiled by [Omnisend](https://www.omnisend.com/blog/sms-marketing-statistics/). Conversion rates sit between 21 and 40 percent depending on the offer, and automated flows like abandoned cart texts earn between 3.07 and 10.78 dollars per message sent.
+Measure delivery, link clicks, orders, and unsubscribes. Use a holdout group when you need to estimate sales that the message caused beyond what the store would have earned anyway.
 
-The U.S. SMS marketing market reached roughly 12.6 billion dollars in 2026, growing at a 20.3 percent CAGR per Grand View Research, and some revised forecasts now put it closer to 16 billion dollars given faster RCS adoption and AI automation. But the same channel that prints money also prints lawsuits. The FCC's updated [TCPA](/learn/legal-compliance/sms-tcpa-compliance) consent revocation rules took effect on April 11, 2025, requiring senders to honor opt-out requests within 10 business days, down from 30, and to accept revocation through any reasonable method, not just the keyword STOP. As of January 2026, consent cannot be shared across brands or sold to third parties: each sender entity needs its own documented consent per consumer, as outlined by [Infobip's 2026 TCPA guide](https://www.infobip.com/blog/tcpa-compliance-sms).
+For covered U.S. calls and texts, the [FCC’s rules effective November 25, 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm) require covered revocations to be processed within a reasonable time, at most 10 business days. Callers may designate certain exclusive methods with clear disclosure. Where they designate none, they must process requests made by reasonable means.
 
-Statutory damages run 500 to 1,500 dollars per non-compliant message with no cap on total liability. Recent settlements include Clover Network at 15 million dollars in 2024 and Cash App at 12.5 million dollars in 2025. One sloppy bulk send can end a company.
+An opt-out in response to advertising or telemarketing applies to that caller’s future covered marketing calls and texts. The [Eleventh Circuit vacated the FCC’s 2023 one-to-one consent amendment](https://media.ca11.uscourts.gov/opinions/pub/files/202410277.pdf) in January 2025. Document what each subscriber agreed to and check the requirements for the planned send.
 
 ## How It Works / The Playbook
 
-1. **Capture consent properly.** Use a double opt-in: a checkbox at signup plus a confirmation reply. Store timestamp, IP, and the exact disclosure text shown. Include rate frequency ('up to 4 msgs/month'), 'msg and data rates may apply', and a STOP/HELP instruction in the welcome message.
+1. **Capture consent and preserve the record.** Use clear opt-in language and keep the timestamp, collection source, message categories, and disclosure version. A confirmation step can help catch mistaken signups. Test the disclosed opt-out methods before launch.
 2. **Segment by intent, not demographics.** A VIP who spent 800 dollars last quarter should not get the same blast as a list-grower who entered a sweepstakes. Build segments around purchase recency, AOV, and product category.
-3. **Cap frequency hard.** Four to six messages per month is the upper bound for most ecommerce lists. Beyond that, opt-outs spike and reach degrades.
-4. **Write for the lock screen.** 160 characters or fewer. Brand name first so it is recognizable. One link. One CTA. Conversational tone, not corporate.
-5. **Trigger on behavior.** Abandoned cart at 30 minutes, browse abandonment at 4 hours, post-purchase review request at day 7. Automated flows beat broadcasts on revenue per recipient by 3 to 10 times.
+3. **Set a frequency cap.** Choose an initial cadence based on what you promised at signup. Watch unsubscribes and conversions by cohort and adjust the cap when performance changes.
+4. **Make the sender and action clear.** Identify the brand and give readers one main action. Check the preview and billable segments in your messaging tool.
+5. **Trigger on behavior.** For eligible subscribers, test cart reminders, browse reminders, and post-purchase messages separately. Exclude people who have already bought or opted out.
 
 <InAction
   concept="Trigger on behavior (automated abandoned-cart SMS)"
   companyName="Grunt Style"
-  where="Grunt Style, a patriotic apparel ecommerce brand, on its Postscript-powered abandoned cart SMS automation"
-  why="Shoppers were leaving carts on mobile with no automated recovery touch beyond email"
-  what="Deployed a two-way abandoned cart SMS flow (built with Postscript and agency MuteSix) triggered automatically after cart abandonment, alongside a welcome series and targeted promotions"
-  benefit="More than $4 in revenue per SMS sent, a 25% click-through rate, and a 45% cart recovery rate on opened texts, $100,000 in revenue in the first two weeks, scaling to $650,000 within 45 days"
+  where="Grunt Style’s ecommerce SMS program, built with Postscript and MuteSix"
+  why="The company wanted additional revenue from SMS while continuing its email program"
+  what="Used welcome messages, cart reminders, and targeted promotions"
+  benefit="Postscript attributes $650,000 over 45 days to the broader program. The cart flow separately returned over $4 per message sent and a 25% click-through rate in the vendor report."
   timeframe="45 days"
-  date="2023"
+  date="Case published May 2020"
   source="https://postscript.io/blog/guide-sms-for-ecommerce-abandoned-cart-sms"
 />
 6. **A/B test the offer, not the punctuation.** Test discount depth, urgency framing, and product featured. Subject-line-level optimization does not exist here.
 
 <Callout type="example">
-Skincare brand Bushbalm reported via Klaviyo case study that their SMS program drove 23 percent of total revenue from 9 percent of contacts, with [abandoned cart](/learn/email/abandon-cart) texts converting at 24 percent. They kept frequency to 4 messages monthly and segmented heavy buyers into a VIP-only early-access list, which had a sub-1 percent opt-out rate compared to the 3.5 percent industry average reported by [Optimonk's 2026 SMS statistics roundup](https://www.optimonk.com/sms-marketing-statistics).
+For a cart-reminder experiment, enroll only eligible subscribers, set aside an eligible holdout group, and compare purchases over the same time window. Also report opt-outs per delivered message.
 </Callout>
 
 ## Common Mistakes
 
-<InAction
-  concept="Buying or scraping numbers without documented consent"
-  companyName="Steve Madden"
-  where="Steve Madden's SMS marketing program, subject of a TCPA class action"
-  why="Sent bulk promotional texts without properly documented prior express written consent from recipients"
-  what="Sent over 200,000 unsolicited promotional text messages to consumers, triggering a class action under the Telephone Consumer Protection Act"
-  benefit="Settled the case for 10 million dollars, illustrating the statutory 500-1,500 dollar per-message liability this lesson's compliance section warns about"
-  timeframe="Class action settlement"
-  date="2024"
-  source="https://topclassactions.com/lawsuit-settlements/investigations/tcpa-spam-text-lawsuit/"
-/>
 
-- **Buying or scraping numbers.** Every message is a 500 to 1,500 dollar TCPA liability. There is no gray area in 2026.
-- **Treating SMS like email.** Long copy, multiple links, daily sends. The unsubscribe rate will tell you within a week.
-- **Sending at 7 am or 11 pm.** Local time matters. Stick to 10 am to 8 pm in the recipient's timezone or get reported as spam.
-- **Skipping the brand prefix.** A message that opens with 'Flash sale!' instead of 'Bushbalm: Flash sale!' gets flagged as a scam and opted out.
-- **No HELP keyword handler.** Required by carriers. Missing it gets your sender ID blocked by T-Mobile and Verizon, not just regulators.
+
+
+
+
+
+
+
+
+
+
+
+- **Buying or scraping numbers.** A phone number alone gives you no record of permission to send promotional messages.
+- **Sending too often.** Review frequency across campaigns and automated flows so subscribers receive the cadence you described.
+- **Ignoring local time.** Check sending-hour rules for the recipient’s location and configure the platform to respect local time.
+- **Leaving out the sender.** Give recipients enough context to recognize the brand and why it is contacting them.
+- **Skipping opt-out and help testing.** Test the actual sender setup and review applicable provider and carrier requirements.
 
 ## Key Takeaways
 
-- SMS rewards restraint. Four high-quality sends per month beat fifteen mediocre ones every time.
-- Compliance is now a 10-business-day clock with cross-brand consent banned: build your stack assuming an auditor will read your logs.
-- Automated flows (cart, browse, post-purchase) are where the money lives. Broadcasts are the seasoning, not the meal.
+- Set expectations at signup and track frequency across automated and scheduled messages.
+- Record consent and process opt-outs promptly across applicable campaigns.
+- Measure revenue and opt-outs together and compare against a holdout when testing incremental impact.
+
+## Frequently Asked Questions
+
+### Is a checkout phone number permission for marketing texts?
+
+Collect and document the permission for the messages you plan to send. Review the applicable requirements and preserve the disclosure shown at signup.
+
+### Can we wait ten business days to process every opt-out?
+
+The FCC rule requires a reasonable processing time and sets ten business days as the maximum for covered revocations. Configure suppression promptly and test it.
+
+### How do I tell whether a cart text led to a purchase?
+
+Compare an eligible group receiving the text with an eligible holdout over the same observation window. Report both incremental purchases and opt-outs.
 
 <ResourceList resources={[
-  { title: "Omnisend 2025 SMS Marketing Statistics", url: "https://www.omnisend.com/blog/sms-marketing-statistics/", type: "article", free: true },
-  { title: "Infobip 2026 Guide to TCPA Compliance for SMS", url: "https://www.infobip.com/blog/tcpa-compliance-sms", type: "docs", free: true },
-  { title: "Optimonk SMS Marketing Statistics", url: "https://www.optimonk.com/sms-marketing-statistics", type: "article", free: true },
-  { title: "Bloomreach TCPA and CTIA Compliance Guide", url: "https://www.bloomreach.com/en/blog/understanding-tcpa-and-ctia-compliance-for-sms-marketing-in-the-us", type: "docs", free: true },
+  { title: "FCC Consent Revocation Final Rule", url: "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm", type: "docs", free: true },
+  { title: "Eleventh Circuit Decision on FCC 2023 Consent Amendment", url: "https://media.ca11.uscourts.gov/opinions/pub/files/202410277.pdf", type: "docs", free: true },
+
+
   { title: "WsCube Tech, SMS Marketing (Hindi)", url: "https://www.youtube.com/@WsCubeTech/search?query=SMS+Marketing", type: "video", lang: "hi", free: true, note: "India's top Hindi digital marketing channel - search for this lesson topic" },
   { title: "Mr Digital Marketing Tamil, Email & Lifecycle", url: "https://www.youtube.com/channel/UCQpgJad_YaHAW_CVFTBNyiw/search?query=Email+%26+Lifecycle", type: "video", lang: "ta", free: true, note: "Tamil digital marketing tutorials" },
   { title: "ODMT Telugu, Email & Lifecycle", url: "https://www.youtube.com/@ODMTtelugu/search?query=Email+%26+Lifecycle", type: "video", lang: "te", free: true, note: "Telugu digital marketing training by Subhash Mangalam" },

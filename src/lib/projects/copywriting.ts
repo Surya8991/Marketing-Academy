@@ -747,7 +747,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
                 "The Action step is passive and frictionless-free: 'whenever you have a moment' paired with a generic '[Learn more]' link offers no compelling reason to act now.",
               severity: "critical",
               whyItMatters:
-                "The lesson notes personalized, specific CTAs convert 202% better; passive placeholders fail to drive next steps.",
+                "A specific call to action prepares the reader for the next step. Test the wording against the action you want the reader to take.",
               lessonRef: "Common Mistakes: Mistake 2, Using a generic Action in AIDA",
               owner: "you",
             },
@@ -2501,7 +2501,7 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
       mode: "diagnostic",
       conceptsCovered: [
         "The Anatomy of a High-Converting Value Prop",
-        "The 5-Second Test: Your Only Objective Measure",
+        "The 5-Second Test",
       ],
       steps: [
         {
@@ -2544,10 +2544,10 @@ export const COPYWRITING_PROJECTS: Record<string, Project[]> = {
         },
         {
           stepId: "step-2-five-second-test",
-          concept: "The 5-Second Test: Your Only Objective Measure",
-          lessonAnchor: "the-5-second-test-your-only-objective-measure",
+          concept: "The 5-Second Test",
+          lessonAnchor: "the-5-second-test",
           theoryRecap:
-            "The 5-second test asks three fixed questions: what does this do, who is it for, why choose it over the alternative. Fewer than 4 of 5 strangers passing all three means the value prop fails.",
+            "Show the page briefly, then ask what the product does, who it serves and why someone would choose it. Use missed answers to plan a rewrite. This exercise measures recall and understanding, not conversion.",
           question:
             "Given the anatomy gaps you just found in step 1, predict which of the 3 test questions strangers will fail, and why.",
           toolName: "Google Sheets",
