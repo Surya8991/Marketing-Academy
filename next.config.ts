@@ -98,6 +98,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Narration/blog audio is immutable content. Long-cache it so repeat plays
+        // are served from the CDN instead of re-fetching from origin (Fast Origin
+        // Transfer). A changed clip ships under a new path, so `immutable` is safe.
+        source: "/audio/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
     ];
   },
 };

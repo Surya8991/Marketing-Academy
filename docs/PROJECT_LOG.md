@@ -1,5 +1,7 @@
 # Marketing Academy, Master Project Log
 
+> Last audited on 2026-12-21 for Session 122. Vercel usage optimization: a dashboard review found **ISR Reads at ~96% of the monthly cap (957K/1M)**, driven entirely by the on-demand-ISR project pages (the only ISR route). Reverted `/projects/[category]/[slug]` to build-time SSG (`dynamicParams = false`, all 807 params prerendered, no `revalidate`) so that traffic moves to CDN Requests / Fast Data Transfer, which have headroom — see the updated AGENTS.md Rule 60. Also long-cache `/audio/*` (`immutable`) to cut Fast Origin Transfer on repeat narration plays. Build now prerenders the 807 project pages again (~142 MB artifact); reclaim Deployment Storage by deleting old deployments. `tsc`, ESLint, tests and the production build pass.
+
 > Last audited on 2026-12-21 for Session 121. All local branches were integrated into local `main` at `da44609`. The [fix plan](FIX_PLAN_2026-12-21.md) separates completed work from pending evidence and release checks. Nothing was pushed or deployed.
 
 > Last audited on 2026-12-21 for Session 120. Worked through the [fix plan](FIX_PLAN_2026-12-21.md): blog posts got Key takeaways boxes, the audit's wording fixes and two diagrams; each post now has two incoming lesson links; `/learn` and `/learn/seo` have distinct intro copy (new optional `intro` field on categories); README points to the live domain. Search-only titles and descriptions now cover 264 lessons (233 added in wave B). TypeScript, ESLint, tests and the production build pass.
