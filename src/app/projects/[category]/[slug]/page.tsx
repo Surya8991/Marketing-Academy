@@ -12,18 +12,17 @@ import { fitTitle, clip, shareImage, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
-// ISR: project detail pages render on demand and cache at the edge instead of
-// being pre-rendered into every deployment. This keeps ~800 project pages
-// (~142 MB of .rsc + .html) out of the build artifact, which is the single
-// biggest contributor to this project's Vercel Deployment Storage. Pages still
-// self-canonicalize (see generateMetadata) and stay in the sitemap, so SEO is
-// unchanged; the first request to a cold page renders server-side, then caches.
-// An unknown slug still 404s via notFound() in the page body below.
-export const dynamicParams = true;
-export const revalidate = 86400; // re-generate a page at most once per day
+// Static SSG: every project detail page is prerendered at build and served from
+// the CDN. These pages were briefly on-demand ISR to keep ~142 MB of .rsc + .html
+// out of the build artifact (Deployment Storage), but that made every project-page
+// request an ISR Read, which became the binding Vercel limit (~96% of the monthly
+// cap). Full SSG shifts that traffic to CDN Requests / Fast Data Transfer, both
+// far from their caps, at the cost of the build-artifact size. See AGENTS.md
+// Rule 60. dynamicParams=false so an unknown slug 404s at the edge.
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  return []; // prerender none at build; each page is generated on first request
+export function generateStaticParams() {
+  return projectCatalog.map((p) => ({ category: p.category, slug: p.id }));
 }
 
 const BASE = SITE_URL;
