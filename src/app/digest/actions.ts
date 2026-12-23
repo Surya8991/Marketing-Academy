@@ -3,7 +3,9 @@
 import { headers } from "next/headers";
 import { guestDigestEnabled } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
+import { db } from "@/server/db/client";
 import { address, confirmDigest, requestDigest } from "@/server/guest-digest";
+import { allowMail } from "@/server/mail-limit";
 
 export async function subscribe(_state: string, form: FormData) {
   if (!guestDigestEnabled()) return "disabled";
@@ -13,6 +15,7 @@ export async function subscribe(_state: string, form: FormData) {
   if (!rateLimit("guest-signup:" + ip, 5, 15 * 60_000)) return "limited";
   // Same response for pending and subscribed addresses. Never reveal list membership.
   try {
+    if (!(await allowMail(db))) return "limited";
     await requestDigest(email.data);
     return "submitted";
   } catch {

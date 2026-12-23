@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/server/db/client";
 import { progress } from "@/server/db/schema";
 import { rateLimit } from "@/lib/rate-limit";
+import { saveProgress } from "@/server/progress-store";
 // auth() directly, not requireUser(): requireUser() redirects unauthenticated
 // callers rather than returning null, which is correct for a page but wrong
 // for an API route consumed by fetch() — a redirect response confuses a
@@ -54,11 +55,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Payload too large (max 512KB)" }, { status: 413 });
   }
 
-  const now = new Date();
-  await db
-    .insert(progress)
-    .values({ userId, data: bodyStr, updatedAt: now })
-    .onConflictDoUpdate({ target: progress.userId, set: { data: bodyStr, updatedAt: now } });
+  // The server time this tab last saw. Absent from clients older than this check.
+  const header = req.headers.get("x-sync-base");
+  const base = header === null ? null : Number(header);
+  if (base !== null && !Number.isFinite(base)) {
+    return NextResponse.json({ error: "Invalid x-sync-base" }, { status: 400 });
+  }
+  const updatedAt = await saveProgress(db, userId, bodyStr, base);
+  // Another device wrote since then. The client pulls, merges and retries.
+  if (updatedAt === null) return NextResponse.json({ error: "Conflict" }, { status: 409 });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, updatedAt });
 }

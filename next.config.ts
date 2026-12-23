@@ -53,22 +53,24 @@ const nextConfig: NextConfig = {
   },
 
   /**
-   * Security headers applied to every response.
+   * Security headers applied to every response. This is the only place they
+   * are set: a `headers` block in vercel.json overrides this one on Vercel,
+   * and the two copies drifted apart (AGENTS.md Rule 102).
    *
    * CSP notes:
    *   - 'unsafe-inline' + 'unsafe-eval' are required by Next.js App Router (inline
    *     hydration scripts) and Mermaid (runtime code generation). Cannot be removed.
-   *   - PostHog domains are whitelisted for analytics (script-src + connect-src).
    *   - frame-ancestors 'none' prevents clickjacking (equivalent to X-Frame-Options DENY,
    *     but CSP takes precedence in modern browsers; both are set for compatibility).
    *
-   * If you add a new third-party script or font, update script-src / connect-src here.
+   * If you add a new third-party script, update script-src here.
    */
   async headers() {
     return [
       {
         source: "/(.*)", // applies to every route
         headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           // Prevent this site from being embedded in an iframe (clickjacking protection)
           { key: "X-Frame-Options", value: "DENY" },
           // Stop browsers from MIME-sniffing responses away from the declared content-type
@@ -76,20 +78,23 @@ const nextConfig: NextConfig = {
           // Only send full referrer to same origin; send origin-only to cross-origin HTTPS
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // Disable browser features this site doesn't use
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
           {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              // 'unsafe-inline' needed for Next.js inline scripts; 'unsafe-eval' needed for Mermaid
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://us-assets.i.posthog.com https://us.i.posthog.com https://www.googletagmanager.com",
+              // 'unsafe-inline' needed for Next.js inline scripts; 'unsafe-eval' needed for Mermaid; GA4 loads gtag.js
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
               // Tailwind v4 generates inline <style> tags at runtime
               "style-src 'self' 'unsafe-inline'",
               // data: for base64 images, blob: for Mermaid SVG blobs, https: for any CDN image
-              "img-src 'self' data: blob: https:",
-              "font-src 'self'",
-              // PostHog and Google Analytics
-              "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+              "img-src 'self' data: https: blob:",
+              "font-src 'self' data:",
+              // Google Analytics collects over several hosts
+              "connect-src 'self' https:",
+              "frame-src 'none'",
+              "object-src 'none'",
+              "base-uri 'self'",
               // Service worker scope
               "worker-src 'self'",
               // Stronger clickjacking block (CSP version of X-Frame-Options DENY)

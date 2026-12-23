@@ -10,7 +10,7 @@ const LIVE_HOST = "academy.suryalokesh.com";
 
 /**
  * GA4 loads only on the live domain, so localhost and Vercel previews never
- * reach the reports, and it honours Do Not Track like PostHog does.
+ * reach the reports, and it honours Do Not Track.
  *
  * Consent mode: no analytics cookies for visitors in the EEA, UK and
  * Switzerland (no cookie banner here); ad storage is off everywhere.

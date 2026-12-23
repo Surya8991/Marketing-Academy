@@ -74,6 +74,20 @@ export const geoAuditLimits = sqliteTable("geoAuditLimits", {
   resetAt: integer("resetAt").notNull(), // Unix seconds from the database clock
 });
 
+// Counters for limits that must hold across server instances (sign-in mail).
+export const rateLimits = sqliteTable("rateLimits", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  resetAt: integer("resetAt").notNull(), // Unix seconds from the database clock
+});
+
+// The last issue of each engagement email claimed for a user, written before sending.
+export const emailSends = sqliteTable("emailSends", {
+  userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  category: text("category").notNull(),
+  issue: text("issue").notNull(), // ISO date, compared as text
+}, (t) => ({ pk: primaryKey({ columns: [t.userId, t.category] }) }));
+
 // No row until explicit publication. Retaining the handle when private prevents
 // someone else taking over the learner's existing shared links.
 export const sharedProfiles = sqliteTable("sharedProfiles", {

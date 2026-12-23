@@ -1,7 +1,7 @@
 // tests/sync-merge.test.ts
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { mergeSnapshots } from "../src/lib/sync-client";
+import { mergeOnConflict, mergeSnapshots } from "../src/lib/sync-client";
 
 describe("mergeSnapshots", () => {
   test("newer local wins when local is more recent", () => {
@@ -75,5 +75,24 @@ describe("mergeSnapshots", () => {
     const result = mergeSnapshots(local, 9_000, remote, 8_999);
     assert.equal(result.winner, "local");
     assert.deepEqual(result.data, local);
+  });
+});
+
+describe("mergeOnConflict", () => {
+  const lastSynced = { ma_bookmarks: ["a"], ma_completed: ["x"] };
+
+  test("two devices that changed different keys both keep their work", () => {
+    const remote = { ma_bookmarks: ["a", "b"], ma_completed: ["x"] }; // laptop added a bookmark
+    const local = { ma_bookmarks: ["a"], ma_completed: ["x", "y"] };  // this stale tab completed a lesson
+    assert.deepEqual(mergeOnConflict(local, lastSynced, remote), { ma_bookmarks: ["a", "b"], ma_completed: ["x", "y"] });
+  });
+
+  test("the same key changed on both sides goes to this tab", () => {
+    const merged = mergeOnConflict({ ma_bookmarks: ["a", "mine"] }, lastSynced, { ma_bookmarks: ["a", "theirs"] });
+    assert.deepEqual(merged.ma_bookmarks, ["a", "mine"]);
+  });
+
+  test("a key only the server has is kept", () => {
+    assert.deepEqual(mergeOnConflict({}, {}, { ma_note_x: "note" }), { ma_note_x: "note" });
   });
 });

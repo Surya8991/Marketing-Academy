@@ -100,6 +100,13 @@ public/        Static assets, PWA manifest, service worker
 - `src/app/digest/` contains the blog signup and `/digest/confirm` flow. `src/server/guest-digest.ts` manages consent and delivery. The guest edition comes from `src/lib/email/templates/guest-digest.ts`. GitHub Actions calls `POST /api/cron/guest-digest`. Signed opt-outs use `/api/email/unsubscribe`.
 - `src/components/LessonResources.tsx` connects each MDX list to its canonical lesson. `src/components/RelatedLessons.tsx` selects one row of suggestions.
 - `src/server/geo-audit-access.ts` enforces 10 attempts per account per minute across instances for `/api/geo-audit`.
+- `src/server/public-fetch.ts` fetches the page for `/api/geo-audit`. It validates the address inside the socket lookup, so the address checked is the one connected to.
+- `src/server/mail-limit.ts` limits sign-in links (one per address per minute, plus a daily allowance shared with guest sign-ups) before Auth.js runs, in `src/app/api/auth/[...nextauth]/route.ts`.
+- `src/server/email-sends.ts` claims each account email (streak, resume, weekly) before it is sent, so a repeated cron run never mails twice. `GET /api/email/unsubscribe` shows a confirm button and `POST` applies it.
+- `src/server/progress-store.ts` refuses a sync push that is based on an older copy (HTTP 409). `src/lib/sync-client.ts` then merges and retries.
+- Security headers and the CSP are set only in `next.config.ts`. There is no `vercel.json`.
+- `/privacy` describes what the site stores and how to delete it.
+- Migration `0006_mail_limits_email_sends` adds the `rateLimits` and `emailSends` tables. Apply it to the production database before deploying: until then the account email jobs return an error and sign-in is not rate limited.
 - [App icons and install checks](docs/SEO_TASKS.md) cover the Apple touch icon, favicons and the three PNGs declared in `public/manifest.json`.
 
 ## Deploy

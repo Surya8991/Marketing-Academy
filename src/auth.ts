@@ -60,7 +60,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             maxAge: 10 * 60, // 10-minute link expiry
             async sendVerificationRequest({ identifier, url }) {
               const { subject, html, text } = magicLinkEmail({ url });
-              await sendMail({ to: identifier, subject, html, text });
+              // sendMail() never throws. Without this the form says "Check your inbox" for a mail that was never sent.
+              if (!(await sendMail({ to: identifier, subject, html, text }))) throw new Error("Sign-in email could not be sent");
             },
           }),
         ]
@@ -127,29 +128,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
       }
       // Welcome email (IMPROVEMENT_PLAN §D2), transactional, first sign-in
-      // only. Best-effort, sendMail() never throws, so a mail failure can't
-      // break sign-in itself.
+      // only. Awaited so the function is not frozen mid-send; sendMail() never
+      // throws, so a mail failure can't break sign-in itself.
       if (isNewUser) {
-        void sendMail({ to: user.email, ...welcomeEmail({ name: user.name }) });
+        await sendMail({ to: user.email, ...welcomeEmail({ name: user.name }) });
       }
     },
   },
   pages: { signIn: "/login" },
 });
 
+/** What the session() callback above puts on `session.user`. There is no `role` here. */
+export type SessionUser = {
+  id: string;
+  email: string;
+  name?: string;
+  image?: string;
+  isAdmin?: boolean;
+  isSuperAdmin?: boolean;
+  isSuspended?: boolean;
+};
+
 export async function requireUser() {
   const session = await auth();
   const id = (session?.user as { id?: string } | undefined)?.id;
   if (!session?.user || !id) redirect("/login");
-  const user = session.user as {
-    id: string;
-    email: string;
-    name?: string;
-    image?: string;
-    isAdmin?: boolean;
-    isSuperAdmin?: boolean;
-    isSuspended?: boolean;
-  };
+  const user = session.user as SessionUser;
   // Cuts off an already-active session immediately once suspended, rather
   // than waiting for it to naturally expire (#30), see the signIn callback
   // above for the future-sign-in-time block.

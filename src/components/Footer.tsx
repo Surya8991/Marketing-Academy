@@ -87,6 +87,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link href="/about" className="hover:underline">About</Link>
             <Link href="/editorial-policy" className="hover:underline">Editorial policy</Link>
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
             <Link href="/sitemap" prefetch={false} className="font-medium text-foreground hover:underline">Sitemap</Link>
             <a href="/sitemap.xml" className="hover:underline">XML sitemap</a>
             <a href="/feed.xml" className="flex items-center gap-1.5 hover:underline"><Rss size={14} aria-hidden />RSS</a>

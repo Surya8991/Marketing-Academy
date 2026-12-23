@@ -36,9 +36,10 @@ on:
           - guest-digest
 
 # The production origin. Overridable via an APP_URL repo variable if the
-# deployment URL ever changes; falls back to the current Vercel URL.
+# domain ever changes. Must be the final host: a redirect drops the
+# Authorization header and the run fails with HTTP 308.
 env:
-  APP_URL: ${{ vars.APP_URL || 'https://marketing-academy-roan.vercel.app' }}
+  APP_URL: ${{ vars.APP_URL || 'https://academy.suryalokesh.com' }}
 
 jobs:
   fire:
@@ -62,17 +63,25 @@ jobs:
 
       - name: Call the cron endpoint
         if: steps.pick.outputs.route != 'guest-digest'
+        timeout-minutes: 30
+        # The route stops before its time limit and answers "more": true. Each
+        # user is claimed before sending, so calling again never mails twice.
         run: |
-          status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" \
-            -X GET \
-            -H "Authorization: Bearer $CRON_SECRET" \
-            "$APP_URL/api/cron/${{ steps.pick.outputs.route }}")
-          echo "HTTP $status"
-          cat /tmp/body.txt
-          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
-            echo "::error::cron route returned HTTP $status"
-            exit 1
-          fi
+          for batch in {1..50}; do
+            status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" --max-time 90 \
+              -X GET \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              "$APP_URL/api/cron/${{ steps.pick.outputs.route }}")
+            echo "HTTP $status"
+            cat /tmp/body.txt; echo
+            if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+              echo "::error::cron route returned HTTP $status"
+              exit 1
+            fi
+            jq -e '.more == true' /tmp/body.txt >/dev/null || exit 0
+          done
+          echo "::error::Batch limit reached. Rerun for the remaining users."
+          exit 1
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
       - name: Send guest digest in bounded batches

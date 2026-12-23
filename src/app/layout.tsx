@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Fraunces, Public_Sans, IBM_Plex_Mono } from "next/fo
 import "./globals.css";
 import { THEME_KEY } from "@/lib/events";
 import Nav from "@/components/Nav";
-import { PostHogProvider } from "@/components/PostHogProvider";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SyncProvider from "@/components/SyncProvider";
 import Footer from "@/components/Footer";
@@ -94,7 +93,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <SyncProvider enabled={authConfigured()}>
-          <PostHogProvider>
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-[var(--accent-foreground)] focus:font-medium focus:text-sm"
@@ -109,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <OnboardingModal />
             <CommandPaletteLoader />
             <StorageWarning />
-          </PostHogProvider>
         </SyncProvider>
         {/* Service worker registration, PRODUCTION ONLY (AGENTS.md Rule 50/59): the
             SW caches JS/CSS bundles per-origin regardless of localhost vs prod, so a
@@ -123,16 +120,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `if('serviceWorker' in navigator){if(${JSON.stringify(process.env.NODE_ENV === "production")}){navigator.serviceWorker.register('/sw.js').catch(function(){});}else{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}}`,
           }}
         />
-        {/* PostHog analytics — CDN snippet loads only when the env key is set.
-            Uses the CDN instead of the posthog-js npm package because Turbopack
-            statically traces all import() expressions and crashes on posthog-js's
-            module factory in dev mode. See PostHogProvider.tsx for details. */}
-        {process.env.NEXT_PUBLIC_POSTHOG_KEY && (
-          <script dangerouslySetInnerHTML={{ __html: `
-            !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(/\\/$/, "")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onFeatureFlags onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-            posthog.init('${process.env.NEXT_PUBLIC_POSTHOG_KEY}',{api_host:'${process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com"}',capture_pageview:false,capture_pageleave:true,persistence:'localStorage',autocapture:false,disable_session_recording:true,respect_dnt:true});
-          ` }} />
-        )}
         <GoogleAnalytics />
       </body>
     </html>
