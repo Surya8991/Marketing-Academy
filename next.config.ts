@@ -82,14 +82,14 @@ const nextConfig: NextConfig = {
             value: [
               "default-src 'self'",
               // 'unsafe-inline' needed for Next.js inline scripts; 'unsafe-eval' needed for Mermaid
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://us-assets.i.posthog.com https://us.i.posthog.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://us-assets.i.posthog.com https://us.i.posthog.com https://www.googletagmanager.com",
               // Tailwind v4 generates inline <style> tags at runtime
               "style-src 'self' 'unsafe-inline'",
               // data: for base64 images, blob: for Mermaid SVG blobs, https: for any CDN image
               "img-src 'self' data: blob: https:",
               "font-src 'self'",
-              // PostHog analytics
-              "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com",
+              // PostHog and Google Analytics
+              "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
               // Service worker scope
               "worker-src 'self'",
               // Stronger clickjacking block (CSP version of X-Frame-Options DENY)
