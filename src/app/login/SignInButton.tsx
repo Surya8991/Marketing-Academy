@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { Mail } from "lucide-react";
+import { trackEvent } from "@/lib/ga";
 
 /**
  * Single email-input magic-link form (IMPROVEMENT_PLAN #26), no provider
@@ -20,6 +21,7 @@ export default function SignInButton({ redirectTo }: { redirectTo: string }) {
     try {
       const res = await signIn("nodemailer", { email: trimmed, redirect: false, redirectTo });
       setStatus(res?.error ? "error" : "sent");
+      if (!res?.error) trackEvent("login_link_sent");
     } catch {
       setStatus("error");
     }

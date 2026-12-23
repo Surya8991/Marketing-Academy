@@ -4,6 +4,7 @@ import "./globals.css";
 import { THEME_KEY } from "@/lib/events";
 import Nav from "@/components/Nav";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SyncProvider from "@/components/SyncProvider";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -132,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             posthog.init('${process.env.NEXT_PUBLIC_POSTHOG_KEY}',{api_host:'${process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com"}',capture_pageview:false,capture_pageleave:true,persistence:'localStorage',autocapture:false,disable_session_recording:true,respect_dnt:true});
           ` }} />
         )}
+        <GoogleAnalytics />
       </body>
     </html>
   );
