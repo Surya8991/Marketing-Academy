@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { eq } from "drizzle-orm";
 import { requireSuperAdmin, isSuperAdminEmail } from "@/auth";
 import { db } from "@/server/db/client";
@@ -87,7 +87,7 @@ export async function DELETE(_req: NextRequest, { params }: Props) {
     targetEmail: target.email,
   });
 
-  void sendMail({ to: target.email, ...accountDeletedEmail() });
+  after(() => sendMail({ to: target.email, ...accountDeletedEmail() }));
 
   return NextResponse.json({ ok: true });
 }

@@ -23,6 +23,11 @@ import { PROGRESS_CHANGED_EVENT } from "@/lib/events";
 
 const LOCAL_UPDATED_AT_KEY = "ma_sync_local_updated_at";
 
+// What this tab last agreed with the server on: the row's time and its contents.
+// `serverAt` stays null until a pull succeeds.
+let serverAt: number | null = null;
+let synced: Record<string, unknown> = {};
+
 type LocalStamp = { userId: string; at: number };
 
 /** Returns the local timestamp ONLY if it was written by `userId`; otherwise
@@ -81,6 +86,23 @@ export function mergeSnapshots(
   return { winner: "local", data: local };
 }
 
+/** Pure. Used when a push is refused because another device wrote first:
+ *  start from the server's copy and keep only the keys this tab has changed
+ *  since it last agreed with the server. Two devices that changed different
+ *  keys both keep their work; the same key changed on both still goes to
+ *  whoever pushes last. */
+export function mergeOnConflict(
+  local: Record<string, unknown>,
+  lastSynced: Record<string, unknown>,
+  remote: Record<string, unknown>
+): Record<string, unknown> {
+  const merged = { ...remote };
+  for (const [key, value] of Object.entries(local)) {
+    if (JSON.stringify(value) !== JSON.stringify(lastSynced[key])) merged[key] = value;
+  }
+  return merged;
+}
+
 /** Called once on sign-in (and on mount, if already signed in): pulls the
  *  server snapshot, merges with local, writes the winner back to both.
  *  Returns true when the merge completed (including a deliberate no-op),
@@ -97,12 +119,15 @@ export async function pullAndMerge(userId: string): Promise<boolean> {
     };
     const local = collectAllKeys();
     const merged = mergeSnapshots(local, localUpdatedAtFor(userId), remote, remoteUpdatedAt);
+    serverAt = remoteUpdatedAt ?? 0;
 
     if (merged.winner === "remote") {
       restoreAllKeys(merged.data);
       touchLocalUpdatedAt(userId);
+      synced = collectAllKeys();
       return true; // local now equals remote — no push needed to converge
     }
+    synced = merged.winner === "local" ? remote ?? {} : local;
     if (merged.winner === "local") {
       // Push so the server converges to local immediately rather than
       // waiting for the next debounced write.
@@ -121,16 +146,39 @@ export async function pullAndMerge(userId: string): Promise<boolean> {
   }
 }
 
-/** Pushes the current local snapshot to the server. Returns true on success. */
+async function post(data: Record<string, unknown>): Promise<boolean | "conflict"> {
+  const res = await fetch("/api/sync", {
+    method: "POST",
+    // shortcut: with no successful pull yet there is no base to send, so the server overwrites as before.
+    headers: { "Content-Type": "application/json", ...(serverAt === null ? {} : { "x-sync-base": String(serverAt) }) },
+    body: JSON.stringify(data),
+  });
+  if (res.status === 409) return "conflict";
+  if (!res.ok) return false;
+  serverAt = ((await res.json()) as { updatedAt?: number }).updatedAt ?? serverAt;
+  synced = data;
+  return true;
+}
+
+/** Pushes the current local snapshot to the server. Returns true on success.
+ *  If another device wrote first, takes its changes, keeps this tab's own, and
+ *  sends the result once. */
 export async function pushNow(): Promise<boolean> {
   try {
-    const data = collectAllKeys();
-    const res = await fetch("/api/sync", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    return res.ok;
+    const first = await post(collectAllKeys());
+    if (first !== "conflict") return first;
+
+    const res = await fetch("/api/sync");
+    if (!res.ok) return false;
+    const { data: remote, updatedAt } = (await res.json()) as {
+      data: Record<string, unknown> | null;
+      updatedAt: number | null;
+    };
+    if (!remote || updatedAt === null) return false;
+    restoreAllKeys(mergeOnConflict(collectAllKeys(), synced, remote));
+    serverAt = updatedAt;
+    synced = remote;
+    return (await post(collectAllKeys())) === true;
   } catch {
     return false;
   }

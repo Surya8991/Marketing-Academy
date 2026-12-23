@@ -76,6 +76,7 @@ export function directory() {
       page("/", "Home", 1, true),
       page("/about", "About Marketing Academy", 0.5),
       page("/editorial-policy", "How we write and check sources", 0.5),
+      page("/privacy", "Privacy", 0.3),
       page("/learn", "Browse all lessons", 0.9, true),
       page("/tracks", "Learning tracks", 0.8, true),
       page("/projects", "Practice projects", 0.8, true),

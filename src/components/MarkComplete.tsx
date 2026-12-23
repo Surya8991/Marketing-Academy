@@ -146,9 +146,6 @@ export default function MarkComplete({
     const newState = addXP("complete", id);
     const unlocked = checkAchievements(newState);
     window.dispatchEvent(new CustomEvent(ENGAGEMENT_EVENT, { detail: { state: newState, unlocked } }));
-    // PostHog loaded via CDN snippet (see layout.tsx) — use global, not npm import
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).posthog?.capture("lesson_completed", { lesson_id: id });
     completing.current = false;
   }
 

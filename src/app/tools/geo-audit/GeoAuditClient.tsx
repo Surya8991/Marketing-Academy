@@ -48,6 +48,18 @@ const SCORE_TIPS: Record<keyof ScoreMap, string> = {
   content_depth: "Comprehensive enough to be a definitive source",
 };
 
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_url: "Enter a full web address that starts with http:// or https://.",
+  blocked_target: "That address is not a public web page.",
+  too_many_redirects: "That page redirects too many times. Try its final address.",
+  response_too_large: "That page is too large to audit.",
+  too_little_text: "That page has too little text to audit.",
+  fetch_failed: "We couldn't load that page. Check the URL and try again.",
+  llm_error: "The analysis service returned an error. Please try again.",
+  invalid_llm_response: "The analysis came back incomplete. Please try again.",
+  parse_failed: "The analysis came back incomplete. Please try again.",
+};
+
 function gradeColor(grade: string) {
   if (grade === "A") return "var(--success)";
   if (grade === "B") return "var(--info)";
@@ -133,7 +145,7 @@ function Auditor({ access }: { access: "loading" | "suspended" | "guest" | "unav
       } else if (res.status === 503) {
         setError("The auditor is temporarily unavailable. Please try again later.");
       } else if (!res.ok || !data.ok) {
-        setError(data.detail ?? data.error ?? "Audit failed. Check the URL and try again.");
+        setError(ERROR_MESSAGES[data.detail ?? data.error] ?? data.detail ?? "Audit failed. Check the URL and try again.");
       } else {
         setResult(data.result as AuditResult);
         setAuditedUrl(data.url);

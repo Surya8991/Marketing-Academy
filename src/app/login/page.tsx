@@ -40,6 +40,10 @@ export default async function LoginPage({ searchParams }: Props) {
             {" "}Enter your email and we&apos;ll send a one-time sign-in link.
           </p>
           <SignInButton redirectTo={destination} />
+          <p className="mt-4 text-xs text-[var(--muted-foreground)]">
+            We use your email to sign you in and send account messages. See the{" "}
+            <Link href="/privacy" className="underline underline-offset-4">privacy page</Link>.
+          </p>
         </>
       ) : (
         <p className="text-sm text-[var(--muted-foreground)] border border-[var(--border)] rounded-lg p-4">

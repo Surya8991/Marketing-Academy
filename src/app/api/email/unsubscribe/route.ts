@@ -32,7 +32,19 @@ function page(title: string, body: string): NextResponse {
 // Public and intentionally so, a one-click unsubscribe from an email client
 // has no session to check. Token-verified instead (see unsubscribe-token.ts).
 // No auth() call here is a deliberate design choice, not an oversight.
+//
+// GET only shows a button. Mail scanners and link previews open links on their
+// own, so a GET that changed data unsubscribed people who never clicked.
 export async function GET(req: NextRequest) {
+  return handle(req, false);
+}
+
+// The button above, and the List-Unsubscribe-Post header mail clients use.
+export async function POST(req: NextRequest) {
+  return handle(req, true);
+}
+
+async function handle(req: NextRequest, apply: boolean) {
   const token = req.nextUrl.searchParams.get("token") ?? "";
   if (!rateLimit(`unsubscribe:${req.headers.get("x-forwarded-for") ?? "unknown"}`, 20, 60_000)) {
     return page("Too many requests", "Please try again in a minute.");
@@ -40,6 +52,11 @@ export async function GET(req: NextRequest) {
 
   const verified = verifyUnsubscribeToken(token);
   if (!verified) return page("Invalid link", "This unsubscribe link is invalid or has expired.");
+  if (!apply) {
+    const label = verified.category === "guestDigest" ? "guest marketing digest" : CATEGORY_LABELS[verified.category] + " emails";
+    return page("Unsubscribe?", `Stop receiving ${label}.</p><form method="post" action="?token=${encodeURIComponent(token)}">
+      <button type="submit" style="font:inherit;padding:10px 20px;border:0;border-radius:8px;background:#D43D1A;color:#fff;cursor:pointer;">Unsubscribe</button></form><p>`);
+  }
 
   if (verified.category === "guestDigest") {
     await db.delete(guestSubscribers).where(eq(guestSubscribers.id, verified.userId));
@@ -49,10 +66,4 @@ export async function GET(req: NextRequest) {
   await db.update(users).set({ [column]: false }).where(eq(users.id, verified.userId));
 
   return page("Unsubscribed", `You won't receive any more ${CATEGORY_LABELS[verified.category]} emails. You can re-enable this any time in Settings.`);
-}
-
-// Email clients use the List-Unsubscribe-Post header. The signed link already
-// contains the only authority needed to opt out, even when signup is disabled.
-export async function POST(req: NextRequest) {
-  return GET(req);
 }

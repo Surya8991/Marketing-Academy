@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
 import { subscribe } from "./actions";
@@ -42,7 +43,9 @@ function SignupForm() {
               {pending ? "Requesting…" : "Get the weekly digest"}
             </button>
           </div>
-          <p className="mt-3 text-sm">We’ll send a confirmation link first. Unsubscribe from any issue.</p>
+          <p className="mt-3 text-sm">We’ll send a confirmation link first. Unsubscribe from any issue. See the{" "}
+            <Link href="/privacy" className="underline underline-offset-4">privacy page</Link>.
+          </p>
           {state && <p role="alert" className="mt-3 text-sm font-medium">
             {state === "invalid" ? "Please enter a valid email address."
               : state === "limited" ? "Too many requests. Please try again in 15 minutes."
